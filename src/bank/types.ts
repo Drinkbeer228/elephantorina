@@ -20,6 +20,8 @@ export interface ChoiceQuestion {
   optionNotes?: (string | undefined)[];
   /** Глава или раздел книги, где искать ответ (заголовок h2/h3 книги). */
   section?: string;
+  /** Точный якорь главы книги (`h` из каталога библиотеки Research Station). */
+  anchor?: string;
 }
 
 /** Клинический или полевой случай: ситуация и варианты действий с обратной связью к каждому. */
@@ -32,6 +34,8 @@ export interface CaseQuestion {
   situation: string;
   options: { text: string; correct: boolean; feedback: string }[];
   section?: string;
+  /** Точный якорь главы книги (`h` из каталога библиотеки Research Station). */
+  anchor?: string;
 }
 
 export type Question = ChoiceQuestion | CaseQuestion;
@@ -45,7 +49,7 @@ export interface Term {
 
 /** Откуда пришёл материал темы. */
 export type TopicSource =
-  | { kind: 'course'; course: string; lesson: string; lessonTitle: string }
+  | { kind: 'course'; course: string; lesson: string; lessonTitle: string; section?: string; anchor?: string }
   | { kind: 'bank'; file: string };
 
 export interface Topic {
@@ -56,6 +60,12 @@ export interface Topic {
   sources: TopicSource[];
 }
 
+export interface BookHeading {
+  level: 2 | 3;
+  text: string;
+  h: string;
+}
+
 /** Запись каталога библиотеки (снимок `books.json`). */
 export interface Book {
   id: string;
@@ -63,6 +73,7 @@ export interface Book {
   title: string;
   shortTitle: string;
   readingMinutes: number;
+  headings?: BookHeading[];
 }
 
 export interface Discipline {

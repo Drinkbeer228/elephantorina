@@ -17,7 +17,14 @@ const known = new Set(disciplines.map((d) => d.id));
 // Тесты бывают только по статьям: обзоры дисциплин, словарь и служебные книги не берём.
 const books = catalog.books
   .filter((b) => b.kind === 'article' && known.has(b.discipline) && b.id !== 'anatomy/tiny')
-  .map(({ id, discipline, title, shortTitle, readingMinutes }) => ({ id, discipline, title, shortTitle, readingMinutes }));
+  .map(({ id, discipline, title, shortTitle, readingMinutes, headings }) => ({
+    id,
+    discipline,
+    title,
+    shortTitle,
+    readingMinutes,
+    headings: Array.isArray(headings) ? headings.map(({ level, text, h }) => ({ level, text, h })) : [],
+  }));
 
 const out = { generatedAt: catalog.generatedAt, source: catalog.source, disciplines, books };
 await writeFile(new URL('../src/bank/books.json', import.meta.url), JSON.stringify(out, null, 2) + '\n');
