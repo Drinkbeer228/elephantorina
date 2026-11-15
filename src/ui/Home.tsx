@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { BANK } from '../bank';
 import { catalogUrl } from '../app/station';
+import { TRAINERS, loadTrainerRecords } from '../practice/trainers';
 import { mistakes as mistakeIds, topicStatus, type Progress } from '../test/progress';
 import { Transfer } from './Transfer';
 import { Icon, Link, bookLabel, discColor, plural, topicCounts } from './common';
@@ -75,6 +76,43 @@ export function Home({ progress, update }: { progress: Progress; update: (fn: (p
           <p className="muted mt-1 text-[14.5px]">Чтобы проверить, что осталось в памяти.</p>
         </Link>
       </section>
+
+      {!query && (
+        <section className="mt-8 stand-home-panel" aria-labelledby="pavilion-stand-heading">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <div className="stand-eyebrow">Учебный стенд павильона · 3–4 этапы стажировки</div>
+              <h2 id="pavilion-stand-heading" className="h2 mt-1">Практикум с Борисом Сергеевичем</h2>
+            </div>
+            <Link to={{ kind: 'practice' }} className="text-[13.5px] font-semibold underline underline-offset-2" style={{ color: '#2E5A44' }}>
+              Все разборы
+            </Link>
+          </div>
+          <p className="mt-1.5 mb-0 text-[14.5px] leading-relaxed stand-muted">
+            Полевые ситуации у вольера, в шлюзовой камере и на утренней уборке — выбор тактики и немедленный разбор.
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {TRAINERS.map((trainer) => {
+              const rec = loadTrainerRecords()[trainer.id];
+              return (
+                <Link key={trainer.id} to={{ kind: 'practice', id: trainer.id }} className="stand-card stand-card-link">
+                  <div>
+                    <div className="stand-eyebrow">
+                      {rec ? `Пройдено · ${rec.score}/100` : plural(trainer.cases.length, 'ситуация', 'ситуации', 'ситуаций')}
+                    </div>
+                    <div className="serif text-[16.5px] font-semibold leading-snug mt-1.5">{trainer.title}</div>
+                    <p className="mt-1.5 mb-0 text-[13.5px] leading-snug stand-muted">{trainer.subtitle}</p>
+                  </div>
+                  <div className="flex items-center justify-between text-[13.5px] font-semibold pt-1" style={{ color: '#2E5A44' }}>
+                    <span>{rec ? 'Повторить' : 'Начать разбор'}</span>
+                    <Icon name="arrow-right" size={15} />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {recent.length > 0 && !query && (
         <section className="mt-10">

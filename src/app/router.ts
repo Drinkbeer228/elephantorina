@@ -3,6 +3,7 @@
  * Входящие ссылки из библиотеки: `?book=<id>`; старые ссылки на уроки: `?course=&lesson=`.
  */
 import { useEffect, useState } from 'react';
+import { getTrainer, type TrainerId } from '../practice/trainers';
 
 export type Mode = 'practice' | 'exam';
 
@@ -13,6 +14,7 @@ export type Route =
   | { kind: 'test'; scope: 'book'; id: string; mode: Mode }
   | { kind: 'test'; scope: 'mix'; discipline: string | null; mode: Mode }
   | { kind: 'test'; scope: 'mistakes'; mode: Mode }
+  | { kind: 'practice'; id?: TrainerId }
   | { kind: 'list' };
 
 const BOOK_ID = /^[a-z]+\/[a-z0-9-]+$/;
@@ -30,6 +32,10 @@ export function parseHash(hash: string): Route {
   if (seg[0] === 'test' && seg[1] === 'book' && BOOK_ID.test(rest(2))) return { kind: 'test', scope: 'book', id: rest(2), mode };
   if (seg[0] === 'test' && seg[1] === 'mix') return { kind: 'test', scope: 'mix', discipline: params.get('d'), mode };
   if (seg[0] === 'test' && seg[1] === 'mistakes') return { kind: 'test', scope: 'mistakes', mode };
+  if (seg[0] === 'practice') {
+    const trainer = getTrainer(seg[1]);
+    return trainer ? { kind: 'practice', id: trainer.id } : { kind: 'practice' };
+  }
   if (seg[0] === 'list') return { kind: 'list' };
   return { kind: 'home' };
 }
@@ -42,6 +48,8 @@ export function href(r: Route): string {
       return `#/book/${r.id}`;
     case 'terms':
       return `#/terms/${r.id}`;
+    case 'practice':
+      return r.id ? `#/practice/${r.id}` : '#/practice';
     case 'list':
       return '#/list';
     case 'test': {
@@ -60,6 +68,11 @@ export function href(r: Route): string {
  */
 export function incomingHash(search: string, lessonToBook: (lesson: string | null) => string | null): string | null {
   const p = new URLSearchParams(search);
+  const trainerId = p.get('trainer') ?? p.get('practice');
+  if (trainerId !== null) {
+    const trainer = getTrainer(trainerId);
+    return href(trainer ? { kind: 'practice', id: trainer.id } : { kind: 'practice' });
+  }
   const book = p.get('book');
   if (book && BOOK_ID.test(book)) return href({ kind: 'book', id: book });
   const legacy = lessonToBook(p.get('lesson'));

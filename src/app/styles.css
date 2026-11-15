@@ -533,3 +533,184 @@ a {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* ── Учебный стенд павильона (палитра станции) ── */
+.stand-home-panel {
+  background: #e8e4da;
+  color: #2c302e;
+  border: 1.6px solid #2c302e;
+  border-radius: 18px;
+  padding: 20px;
+}
+.stand-card {
+  background: #f4f1ea;
+  color: #2c302e;
+  border: 1.6px solid rgba(44, 48, 46, 0.35);
+  border-radius: 14px;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+.stand-card-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  min-height: 44px;
+  text-decoration: none;
+  color: #2c302e;
+}
+.stand-card-link:hover {
+  border-color: #2e5a44;
+  transform: translateY(-1px);
+}
+.stand-page {
+  background: #e8e4da;
+  color: #2c302e;
+  min-height: calc(100vh - 61px);
+  padding: 24px 0 64px;
+}
+.stand-surface {
+  background: #f4f1ea;
+  color: #2c302e;
+  border: 1.6px solid #2c302e;
+  border-radius: 16px;
+}
+.stand-eyebrow {
+  font: 700 11.5px/1.3 var(--ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2e5a44;
+}
+.stand-muted {
+  color: rgba(44, 48, 46, 0.76);
+}
+.stand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1.6px solid #2c302e;
+  background: #f4f1ea;
+  color: #2c302e;
+  font: 650 14.5px/1.2 var(--ui);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+.stand-btn:hover:not(:disabled) {
+  background: #e8e4da;
+  transform: translateY(-1px);
+}
+.stand-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.stand-btn.accent {
+  background: #2e5a44;
+  border-color: #2e5a44;
+  color: #ffffff;
+}
+.stand-btn.accent:hover:not(:disabled) {
+  background: #254a38;
+}
+.stand-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: 12px;
+  border: 1.6px solid rgba(44, 48, 46, 0.34);
+  background: #e8e4da;
+  color: #2c302e;
+  font: 500 15px/1.45 var(--ui);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.stand-opt:hover:not(:disabled) {
+  border-color: #2e5a44;
+  background: #f4f1ea;
+}
+.stand-opt:disabled {
+  cursor: default;
+}
+.stand-opt.is-right {
+  border-color: #2e5a44;
+  background: #dfe8df;
+  color: #2c302e;
+}
+.stand-opt.is-wrong {
+  border-color: #b85d42;
+  background: #f4e0d6;
+  color: #2c302e;
+}
+.stand-opt.is-dim {
+  opacity: 0.62;
+}
+.stand-opt-key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(44, 48, 46, 0.42);
+  background: #f4f1ea;
+  color: #2c302e;
+  font: 700 12.5px/1 var(--mono);
+}
+.stand-opt.is-right .stand-opt-key {
+  background: #2e5a44;
+  border-color: #2e5a44;
+  color: #ffffff;
+}
+.stand-opt.is-wrong .stand-opt-key {
+  background: #b85d42;
+  border-color: #b85d42;
+  color: #ffffff;
+}
+.stand-feedback {
+  border-radius: 12px;
+  padding: 16px 18px;
+  border: 1.6px solid #2e5a44;
+  background: #e8e4da;
+  color: #2c302e;
+}
+.stand-feedback.is-wrong {
+  border-color: #b85d42;
+  background: #f4e0d6;
+}
+.stand-diagram {
+  margin: 0;
+}
+.stand-diagram-cap {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(44, 48, 46, 0.78);
+}
+.stand-step {
+  flex: 1;
+  height: 8px;
+  min-width: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(44, 48, 46, 0.18);
+  cursor: pointer;
+}
+.stand-step.is-ok {
+  background: #2e5a44;
+}
+.stand-step.is-no {
+  background: #b85d42;
+}
+.stand-step.is-cur {
+  outline: 2px solid #2c302e;
+  outline-offset: 2px;
+}

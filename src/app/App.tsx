@@ -8,6 +8,7 @@ import { TopicPage } from '../ui/TopicPage';
 import { TestRunner } from '../ui/TestRunner';
 import { Terms } from '../ui/Terms';
 import { ListPage } from '../ui/ListPage';
+import { TrainerView } from '../ui/TrainerView';
 import { useProgress } from '../ui/useProgress';
 import { incomingHash, useRoute } from './router';
 import { postTitle } from './embed';
@@ -24,9 +25,20 @@ export default function App() {
   const [progress, update] = useProgress();
 
   useEffect(() => {
-    const titles: Record<string, string> = { home: 'Elephantorina · Research Station', list: 'Список · Elephantorina' };
+    const titles: Record<string, string> = {
+      home: 'Elephantorina · Research Station',
+      list: 'Список · Elephantorina',
+      practice: 'Учебный стенд павильона · Elephantorina',
+    };
     document.title = titles[route.kind] ?? 'Elephantorina';
-    const labels: Record<string, string> = { home: 'Главная', list: 'Список вопросов', book: 'Книга', terms: 'Термины', test: route.kind === 'test' && route.mode === 'exam' ? 'Зачёт' : 'Тренировка' };
+    const labels: Record<string, string> = {
+      home: 'Главная',
+      list: 'Список вопросов',
+      book: 'Книга',
+      terms: 'Термины',
+      practice: 'Учебный стенд павильона',
+      test: route.kind === 'test' && route.mode === 'exam' ? 'Зачёт' : 'Тренировка',
+    };
     postTitle(labels[route.kind] ?? 'Elephantorina');
   }, [route]);
 
@@ -36,6 +48,7 @@ export default function App() {
       {route.kind === 'book' && <TopicPage id={route.id} progress={progress} />}
       {route.kind === 'terms' && <Terms id={route.id} />}
       {route.kind === 'test' && <TestRunner route={route} progress={progress} update={update} />}
+      {route.kind === 'practice' && <TrainerView id={route.id} />}
       {route.kind === 'list' && <ListPage />}
     </Shell>
   );

@@ -26,3 +26,35 @@ test('запись идёт в свой ключ; отказ памяти не �
   assert.equal(JSON.parse(data.get(STATION_PROGRESS_KEY)!).module, 'elephantorina');
   assert.doesNotThrow(() => writeStationSummary(emptyProgress(), { setItem: () => { throw new Error('quota'); } }));
 });
+
+test('writeStationSummary сохраняет завершённые тренажёры павильона', () => {
+  const data = new Map<string, string>();
+  data.set(
+    STATION_PROGRESS_KEY,
+    JSON.stringify({
+      schema: 'ers.progress/1',
+      module: 'elephantorina',
+      updatedAt: '2026-11-15T06:00:00.000Z',
+      items: {
+        'ethogram-body-signals': {
+          kind: 'scenario',
+          status: 'done',
+          score: 80,
+          at: '2026-11-15T06:00:00.000Z',
+          ref: { trainer: 'ethogram-body-signals' },
+        },
+      },
+    }),
+  );
+  const p = emptyProgress();
+  p.topics['anatomy/a'] = { best: 90, last: 90, attempts: 1, passed: true, at: '2026-11-14T00:00:00.000Z' };
+  writeStationSummary(p, {
+    getItem: (k) => data.get(k) ?? null,
+    setItem: (k, v) => void data.set(k, v),
+  });
+  const saved = JSON.parse(data.get(STATION_PROGRESS_KEY)!);
+  assert.equal(saved.schema, 'ers.progress/1');
+  assert.equal(saved.items['anatomy/a'].status, 'done');
+  assert.equal(saved.items['ethogram-body-signals'].status, 'done');
+  assert.equal(saved.items['ethogram-body-signals'].score, 80);
+});
