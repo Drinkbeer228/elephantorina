@@ -4,6 +4,10 @@ import {
   STATION_PROGRESS_KEY,
   TRAINERS,
   createTrainerSession,
+  formatMentorNote,
+  formatOptionFeedback,
+  getCompletionVerdict,
+  getStandLabels,
   getTrainer,
   goToTrainerCase,
   loadTrainerRecords,
@@ -14,6 +18,7 @@ import {
 } from './trainers';
 
 const WEB_LEAK_RE = /(?:сайт|браузер|вкладк|страниц|приложени|интернет|клик|ссылк|онлайн|сервер|веб|https?:\/\/)/i;
+const CHARACTER_NAME_RE = /борис|сергеевич/i;
 
 test('три тренажёра павильона заполнены корректно и без дублей id', () => {
   assert.equal(TRAINERS.length, 3);
@@ -25,10 +30,60 @@ test('три тренажёра павильона заполнены корре
       caseIds.add(c.id);
       assert.ok(c.options.length >= 3, `${c.id} should have 3+ options`);
       assert.ok(c.correctIndex >= 0 && c.correctIndex < c.options.length);
-      assert.ok(c.borisSummary.includes(' ') && c.borisSummary.length > 20);
-      assert.ok(c.options[c.correctIndex]!.feedback.includes('Борис Сергеевич'));
+      assert.ok(c.summaryNote.includes(' ') && c.summaryNote.length > 20);
+      assert.ok(c.options[c.correctIndex]!.feedback.length > 20);
     }
   }
+});
+
+test('в автономном режиме нет упоминаний персонажа, а в режиме станции присутствует Борис Сергеевич', () => {
+  const standaloneLabels = getStandLabels(false);
+  assert.equal(standaloneLabels.protocolHeading, 'Протокол кипера');
+  assert.equal(standaloneLabels.cueLabel, 'Разбор ситуации');
+  assert.match(standaloneLabels.feedbackOk, /Методический комментарий/i);
+  assert.equal(CHARACTER_NAME_RE.test(JSON.stringify(standaloneLabels)), false);
+
+  for (const s of [0, 60, 100]) {
+    const verdict = getCompletionVerdict(s, false);
+    assert.equal(CHARACTER_NAME_RE.test(verdict), false);
+    assert.match(verdict, /Методический комментарий/);
+
+    const stationVerdict = getCompletionVerdict(s, true);
+    assert.match(stationVerdict, /Борис Сергеевич/);
+  }
+
+  for (const t of TRAINERS) {
+    const standaloneTexts: string[] = [
+      t.title,
+      t.subtitle,
+      t.stage,
+      t.mentorNote,
+      formatMentorNote(t.mentorNote, false),
+    ];
+    for (const c of t.cases) {
+      standaloneTexts.push(
+        c.stageTag,
+        c.title,
+        c.diagramCaption,
+        c.observationCue,
+        c.situation,
+        c.summaryNote,
+      );
+      for (const o of c.options) {
+        standaloneTexts.push(o.label, o.feedback, formatOptionFeedback(o.feedback, false));
+      }
+    }
+    for (const text of standaloneTexts) {
+      assert.equal(CHARACTER_NAME_RE.test(text), false, `character leak in standalone mode (${t.id}): ${text}`);
+    }
+
+    assert.match(formatMentorNote(t.mentorNote, true), /Борис Сергеевич/);
+    assert.match(formatOptionFeedback(t.cases[0]!.options[0]!.feedback, true), /Борис Сергеевич/);
+  }
+
+  const stationLabels = getStandLabels(true);
+  assert.match(stationLabels.heading, /Борисом Сергеевичем/);
+  assert.match(stationLabels.feedbackOk, /Бориса Сергеевича/);
 });
 
 test('тренажёры покрывают обязательные темы стажировки 3–4 этапов', () => {
@@ -60,7 +115,7 @@ test('в текстах тренажёров нет веб-терминов и �
   for (const t of TRAINERS) {
     const fields: string[] = [t.title, t.subtitle, t.stage, t.mentorNote];
     for (const c of t.cases) {
-      fields.push(c.stageTag, c.title, c.diagramCaption, c.observationCue, c.situation, c.borisSummary);
+      fields.push(c.stageTag, c.title, c.diagramCaption, c.observationCue, c.situation, c.summaryNote);
       for (const o of c.options) fields.push(o.label, o.feedback);
     }
     for (const text of fields) {
@@ -96,7 +151,6 @@ test('подсчёт балла 0–100 и список допущенных о�
 
 test('saveTrainerCompletion пишет ers.progress/1 в ers_progress_v1:elephantorina со статусом done и числовым score', () => {
   const mem = new Map<string, string>();
-  // Предсуществующий книжный тест должен сохраниться.
   mem.set(
     STATION_PROGRESS_KEY,
     JSON.stringify({

@@ -3,6 +3,10 @@ import { navigate } from '../app/router';
 import {
   TRAINERS,
   createTrainerSession,
+  formatMentorNote,
+  formatOptionFeedback,
+  getCompletionVerdict,
+  getStandLabels,
   getTrainer,
   goToTrainerCase,
   loadTrainerRecords,
@@ -19,43 +23,52 @@ import {
 import { TrainerDiagram } from './TrainerIllustrations';
 import { Icon, Link, plural } from './common';
 
-export function TrainerView({ id }: { id?: TrainerId }) {
+export function TrainerView({ id, stationMode = false }: { id?: TrainerId; stationMode?: boolean }) {
   const trainer = id ? getTrainer(id) : undefined;
   const [records, setRecords] = useState<TrainerProgressMap>(() => loadTrainerRecords());
+  const labels = getStandLabels(stationMode);
 
   const handleReturnToStation = useCallback(() => {
     sendTrainerCloseRequest(window.parent, window.location.origin);
     if (window.parent === window) {
-      navigate({ kind: 'home' });
+      navigate({ kind: 'home', ...(stationMode ? { station: true as const } : {}) });
     }
-  }, []);
+  }, [stationMode]);
 
   if (!trainer) {
     return (
       <main className="stand-page">
         <div className="wrap">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <Link to={{ kind: 'home' }} className="stand-btn">
+            <Link
+              to={{ kind: 'home', ...(stationMode ? { station: true as const } : {}) }}
+              className="stand-btn"
+            >
               <Icon name="arrow-left" size={16} />
-              На стенд и к книгам
+              К книгам и тестам
             </Link>
-            <button type="button" onClick={handleReturnToStation} className="stand-btn accent">
-              <Icon name="arrow-left" size={16} />
-              Вернуться на станцию
-            </button>
+            {stationMode && (
+              <button type="button" onClick={handleReturnToStation} className="stand-btn accent">
+                ← На станцию
+              </button>
+            )}
           </div>
 
           <section className="stand-surface p-6 sm:p-7">
-            <div className="stand-eyebrow">Учебный стенд павильона · 3–4 этапы стажировки</div>
-            <h1 className="h1 mt-2">Практические разборы Бориса Сергеевича</h1>
+            <div className="stand-eyebrow">{labels.eyebrow}</div>
+            <h1 className="h1 mt-2">{labels.heading}</h1>
             <p className="mt-3 text-[15.5px] leading-relaxed stand-muted max-w-[600px]">
-              Полевые ситуации павильона и перегонов: считывание поз стада, работа у шлюзовых шиберов и копрологический разбор рациона.
+              Полевые ситуации у вольера, в шлюзовой камере и на утренней уборке: считывание поз, порядок перегона и копрологическая оценка рациона.
             </p>
             <div className="mt-6 grid gap-3">
               {TRAINERS.map((item) => {
                 const rec = records[item.id];
                 return (
-                  <Link key={item.id} to={{ kind: 'practice', id: item.id }} className="stand-card stand-card-link">
+                  <Link
+                    key={item.id}
+                    to={{ kind: 'practice', id: item.id, ...(stationMode ? { station: true as const } : {}) }}
+                    className="stand-card stand-card-link"
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="stand-eyebrow">{item.stage}</span>
                       {rec && (
@@ -87,6 +100,7 @@ export function TrainerView({ id }: { id?: TrainerId }) {
     <ActiveTrainer
       key={trainer.id}
       trainer={trainer}
+      stationMode={stationMode}
       onSaved={setRecords}
       onReturnToStation={handleReturnToStation}
     />
@@ -95,15 +109,19 @@ export function TrainerView({ id }: { id?: TrainerId }) {
 
 function ActiveTrainer({
   trainer,
+  stationMode,
   onSaved,
   onReturnToStation,
 }: {
   trainer: TrainerSpec;
+  stationMode: boolean;
   onSaved: (next: TrainerProgressMap) => void;
   onReturnToStation: () => void;
 }) {
   const [session, setSession] = useState<TrainerSession>(() => createTrainerSession(trainer));
   const [summary, setSummary] = useState<TrainerSummary | null>(null);
+  const labels = getStandLabels(stationMode);
+  const listRoute = { kind: 'practice' as const, ...(stationMode ? { station: true as const } : {}) };
 
   const currentCase = trainer.cases[session.index]!;
   const picked = session.picks[session.index] ?? null;
@@ -160,25 +178,21 @@ function ActiveTrainer({
   }, [summary, currentCase.options.length, revealed, handleNext, session.index, isLast]);
 
   if (summary) {
-    const verdict =
-      summary.score >= 80
-        ? 'Борис Сергеевич: «Уверенная смена. Сигналы считаны чисто, порядок павильона выдержан».'
-        : summary.score >= 50
-          ? 'Борис Сергеевич: «Неплохо, но в спорных точках была спешка. Разбери промахи ниже и закрепи ещё раз».'
-          : 'Борис Сергеевич: «В реальный прогон с такими промахами рано. Прочитай каждый разбор и повтори тренажёр»';
+    const verdict = getCompletionVerdict(summary.score, stationMode);
 
     return (
       <main className="stand-page">
         <div className="wrap">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <Link to={{ kind: 'home' }} className="stand-btn">
+            <Link to={listRoute} className="stand-btn">
               <Icon name="arrow-left" size={16} />
-              Назад к стенду
+              К списку тренажёров
             </Link>
-            <button type="button" onClick={onReturnToStation} className="stand-btn accent">
-              <Icon name="arrow-left" size={16} />
-              Вернуться на станцию
-            </button>
+            {stationMode && (
+              <button type="button" onClick={onReturnToStation} className="stand-btn accent">
+                ← На станцию
+              </button>
+            )}
           </div>
 
           <section className="stand-surface p-6 sm:p-8">
@@ -195,10 +209,10 @@ function ActiveTrainer({
               </div>
               <div>
                 <h1 className="h1 text-[28px]">
-                  {summary.mistakes.length === 0 ? 'Все ситуации пройдены без ошибок' : 'Разбор смены завершён'}
+                  {summary.mistakes.length === 0 ? 'Все ситуации пройдены без ошибок' : 'Разбор ситуаций завершён'}
                 </h1>
                 <p className="mt-2 text-[15px] leading-relaxed num">
-                  Верных решений: <strong>{summary.correct} из {summary.total}</strong>. Зачёт в журнал стажёра записан.
+                  Верных решений: <strong>{summary.correct} из {summary.total}</strong>. Результат сохранён.
                 </p>
               </div>
             </div>
@@ -212,10 +226,15 @@ function ActiveTrainer({
                 <Icon name="repeat" size={16} />
                 Пройти заново
               </button>
-              <button type="button" onClick={onReturnToStation} className="stand-btn accent">
-                <Icon name="arrow-left" size={16} />
-                Вернуться на станцию
-              </button>
+              {stationMode ? (
+                <button type="button" onClick={onReturnToStation} className="stand-btn accent">
+                  ← На станцию
+                </button>
+              ) : (
+                <Link to={listRoute} className="stand-btn accent">
+                  К списку тренажёров
+                </Link>
+              )}
             </div>
           </section>
 
@@ -240,11 +259,11 @@ function ActiveTrainer({
                           <Icon name="check" size={16} />
                         </span>
                         <span>
-                          <strong>Верная тактика:</strong> {m.correctLabel}
+                          <strong>Верный протокол:</strong> {m.correctLabel}
                         </span>
                       </div>
                     </div>
-                    <p className="mt-3 mb-0 text-[14.5px] leading-relaxed stand-muted">{m.borisSummary}</p>
+                    <p className="mt-3 mb-0 text-[14.5px] leading-relaxed stand-muted">{m.summaryNote}</p>
                   </article>
                 ))}
               </div>
@@ -259,14 +278,15 @@ function ActiveTrainer({
     <main className="stand-page">
       <div className="wrap">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <Link to={{ kind: 'home' }} className="stand-btn">
+          <Link to={listRoute} className="stand-btn">
             <Icon name="arrow-left" size={16} />
-            Назад к стенду
+            К списку тренажёров
           </Link>
-          <button type="button" onClick={onReturnToStation} className="stand-btn accent">
-            <Icon name="arrow-left" size={16} />
-            Вернуться на станцию
-          </button>
+          {stationMode && (
+            <button type="button" onClick={onReturnToStation} className="stand-btn accent">
+              ← На станцию
+            </button>
+          )}
         </div>
 
         <section className="stand-surface p-5 sm:p-7">
@@ -296,7 +316,9 @@ function ActiveTrainer({
             })}
           </div>
 
-          <p className="mt-4 mb-0 text-[14px] leading-relaxed stand-muted">{trainer.mentorNote}</p>
+          <p className="mt-4 mb-0 text-[14px] leading-relaxed stand-muted">
+            {formatMentorNote(trainer.mentorNote, stationMode)}
+          </p>
 
           <article key={currentCase.id} className="mt-5">
             <div className="stand-eyebrow">{currentCase.stageTag}</div>
@@ -313,13 +335,13 @@ function ActiveTrainer({
               style={{ background: '#E8E4DA', border: '1.2px solid rgba(44, 48, 46, 0.22)' }}
             >
               <div className="font-semibold text-[13.5px] mb-1" style={{ color: '#2E5A44' }}>
-                Наблюдение на посту: {currentCase.observationCue}
+                {labels.cueLabel}: {currentCase.observationCue}
               </div>
               <p className="m-0">{currentCase.situation}</p>
             </div>
 
-            <div className="stand-eyebrow mt-6 mb-2.5">Выбор тактики кипера</div>
-            <div className="grid gap-2.5" role="radiogroup" aria-label="Выбор тактики кипера">
+            <div className="stand-eyebrow mt-6 mb-2.5">{labels.protocolHeading}</div>
+            <div className="grid gap-2.5" role="radiogroup" aria-label={labels.protocolHeading}>
               {currentCase.options.map((opt, idx) => {
                 const isSelected = picked === idx;
                 let stateClass = '';
@@ -357,12 +379,14 @@ function ActiveTrainer({
               <div className={`stand-feedback mt-5 ${isRight ? '' : 'is-wrong'}`} aria-live="polite">
                 <div className="flex items-center gap-2 font-bold mb-1.5" style={{ color: isRight ? '#2E5A44' : '#B85D42' }}>
                   <Icon name={isRight ? 'check' : 'x'} size={17} />
-                  <span>{isRight ? 'Тактика верна' : 'Тактика ошибочна'}</span>
+                  <span>{isRight ? labels.feedbackOk : labels.feedbackWrong}</span>
                 </div>
-                <p className="m-0 text-[15px] leading-relaxed font-medium">{chosenOption.feedback}</p>
+                <p className="m-0 text-[15px] leading-relaxed font-medium">
+                  {formatOptionFeedback(chosenOption.feedback, stationMode)}
+                </p>
                 {!isRight && (
                   <p className="mt-2.5 mb-0 text-[14.5px] leading-relaxed">
-                    <strong>Памятка павильона:</strong> {currentCase.borisSummary}
+                    <strong>{labels.takeawayLabel}:</strong> {currentCase.summaryNote}
                   </p>
                 )}
               </div>

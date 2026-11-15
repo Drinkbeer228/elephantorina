@@ -1,12 +1,21 @@
 import { useMemo, useState } from 'react';
 import { BANK } from '../bank';
 import { catalogUrl } from '../app/station';
-import { TRAINERS, loadTrainerRecords } from '../practice/trainers';
+import { TRAINERS, getStandLabels, loadTrainerRecords } from '../practice/trainers';
 import { mistakes as mistakeIds, topicStatus, type Progress } from '../test/progress';
 import { Transfer } from './Transfer';
 import { Icon, Link, bookLabel, discColor, plural, topicCounts } from './common';
 
-export function Home({ progress, update }: { progress: Progress; update: (fn: (p: Progress) => Progress) => void }) {
+export function Home({
+  progress,
+  update,
+  stationMode = false,
+}: {
+  progress: Progress;
+  update: (fn: (p: Progress) => Progress) => void;
+  stationMode?: boolean;
+}) {
+  const standLabels = getStandLabels(stationMode);
   const [q, setQ] = useState('');
   const query = q.trim().toLowerCase();
 
@@ -81,21 +90,29 @@ export function Home({ progress, update }: { progress: Progress; update: (fn: (p
         <section className="mt-8 stand-home-panel" aria-labelledby="pavilion-stand-heading">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <div className="stand-eyebrow">Учебный стенд павильона · 3–4 этапы стажировки</div>
-              <h2 id="pavilion-stand-heading" className="h2 mt-1">Практикум с Борисом Сергеевичем</h2>
+              <div className="stand-eyebrow">{standLabels.eyebrow}</div>
+              <h2 id="pavilion-stand-heading" className="h2 mt-1">{standLabels.heading}</h2>
             </div>
-            <Link to={{ kind: 'practice' }} className="text-[13.5px] font-semibold underline underline-offset-2" style={{ color: '#2E5A44' }}>
+            <Link
+              to={{ kind: 'practice', ...(stationMode ? { station: true as const } : {}) }}
+              className="text-[13.5px] font-semibold underline underline-offset-2"
+              style={{ color: '#2E5A44' }}
+            >
               Все разборы
             </Link>
           </div>
           <p className="mt-1.5 mb-0 text-[14.5px] leading-relaxed stand-muted">
-            Полевые ситуации у вольера, в шлюзовой камере и на утренней уборке — выбор тактики и немедленный разбор.
+            Полевые ситуации у вольера, в шлюзовой камере и на утренней уборке — выбор протокола кипера и методический комментарий.
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {TRAINERS.map((trainer) => {
               const rec = loadTrainerRecords()[trainer.id];
               return (
-                <Link key={trainer.id} to={{ kind: 'practice', id: trainer.id }} className="stand-card stand-card-link">
+                <Link
+                  key={trainer.id}
+                  to={{ kind: 'practice', id: trainer.id, ...(stationMode ? { station: true as const } : {}) }}
+                  className="stand-card stand-card-link"
+                >
                   <div>
                     <div className="stand-eyebrow">
                       {rec ? `Пройдено · ${rec.score}/100` : plural(trainer.cases.length, 'ситуация', 'ситуации', 'ситуаций')}
