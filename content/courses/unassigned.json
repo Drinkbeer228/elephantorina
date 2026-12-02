@@ -122,6 +122,11 @@
             {
               "id": "lsn:general-quiz-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -139,6 +144,11 @@
             {
               "id": "lsn:general-quiz-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -156,6 +166,11 @@
             {
               "id": "lsn:general-quiz-3",
               "title": "Вопросы 9–11",
+              "auto_title": {
+                "kind": "questions",
+                "from": 9,
+                "to": 11
+              },
               "review": {
                 "status": "draft"
               },

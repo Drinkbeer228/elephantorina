@@ -1,0 +1,953 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "crs:taxonomy",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Taxonomy and Evolution",
+        "subtitle": "Classification of Proboscidea, phylogeny, species and evolutionary branches."
+      },
+      "src_hash": "ff765211b62a"
+    },
+    {
+      "id": "crs:anatomy",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Anatomy and Physiology",
+        "subtitle": "Morphology of the trunk, tusks and teeth, the musculoskeletal system and thermoregulation."
+      },
+      "src_hash": "f4e7e97d804e"
+    },
+    {
+      "id": "crs:ethogram",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Ethology and Behaviour",
+        "subtitle": "Matriarchal structure, infrasonic communication, rituals and social hierarchy."
+      },
+      "src_hash": "8b37bfe31e77"
+    },
+    {
+      "id": "crs:cognition",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Cognition and Memory",
+        "subtitle": "The mirror self-recognition test, long-term spatial memory and tool use."
+      },
+      "src_hash": "88318ce6243f"
+    },
+    {
+      "id": "crs:veterinary",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Veterinary Medicine and Pathology",
+        "subtitle": "Elephant endotheliotropic herpesvirus (EEHV), pododermatitis, anaesthesia and preventive medicine."
+      },
+      "src_hash": "abb0734f624c"
+    },
+    {
+      "id": "crs:ecology",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Ecology and Habitat",
+        "subtitle": "The ecosystem-shaping role of megaherbivores, seed dispersal, zoogenic hydrology and the feeding budget."
+      },
+      "src_hash": "1e64cbc33be6"
+    },
+    {
+      "id": "crs:conservation",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Conservation",
+        "subtitle": "Fighting poaching, habitat fragmentation, migration corridors and population monitoring."
+      },
+      "src_hash": "03197dfde172"
+    },
+    {
+      "id": "crs:culture",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Anthropozoology and Culture",
+        "subtitle": "Elephants in mythology, the religions of the East, ancient warfare and the ethics of coexistence."
+      },
+      "src_hash": "d45bdeb83e1f"
+    },
+    {
+      "id": "crs:paleontology",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Paleontology and Fossils",
+        "subtitle": "Mammoth fauna, mastodons, gomphotheres, deinotheres and island dwarfism."
+      },
+      "src_hash": "cbd73629ca45"
+    },
+    {
+      "id": "crs:genomics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Genomics and Molecular Biology",
+        "subtitle": "Peto’s paradox, the TP53 gene, ancient mammoth DNA and epigenetic adaptations."
+      },
+      "src_hash": "dae879ac2322"
+    },
+    {
+      "id": "crs:unassigned",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Material without a book",
+        "subtitle": "Questions and theory from the old course that have not yet found a book in the library. They have no sources."
+      },
+      "src_hash": "eaf0b5c2ae96"
+    },
+    {
+      "id": "unit:taxonomy/deinotheriidae-evolution-and-functional-morphology",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Deinotheriidae: evolution and functional morphology"
+      },
+      "src_hash": "997799559679"
+    },
+    {
+      "id": "unit:taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Gomphotheriidae and Amebelodontidae: evolution"
+      },
+      "src_hash": "fb6bda38085c"
+    },
+    {
+      "id": "unit:taxonomy/mammuthus-evolution-and-island-dwarfism",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Mammuthus: evolution and island dwarfism"
+      },
+      "src_hash": "95a19090b212"
+    },
+    {
+      "id": "unit:taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Mammutidae versus Elephantidae: evolution and biomechanics"
+      },
+      "src_hash": "f67a0aaadc29"
+    },
+    {
+      "id": "unit:taxonomy/palaeoloxodon-evolution-and-gigantism",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Palaeoloxodon: evolution and gigantism"
+      },
+      "src_hash": "7928de674e80"
+    },
+    {
+      "id": "unit:taxonomy/proboscidea-early-evolution-and-stem-groups",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Early evolution of Proboscidea and stem groups"
+      },
+      "src_hash": "794b1085dea1"
+    },
+    {
+      "id": "unit:taxonomy/proboscidea-evolution-and-phylogeny",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Evolution and phylogeny of Proboscidea"
+      },
+      "src_hash": "6ad247954970"
+    },
+    {
+      "id": "unit:taxonomy/proboscidea-paleontology-and-trunk-evolution",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Paleontology of Proboscidea and the evolution of the trunk"
+      },
+      "src_hash": "02771f7492f3"
+    },
+    {
+      "id": "unit:anatomy/cardiovascular-system-and-hemodynamics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The cardiovascular system and haemodynamics"
+      },
+      "src_hash": "c11181198ace"
+    },
+    {
+      "id": "unit:anatomy/digestive-system-macroanatomy-and-vascularization",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The digestive system: macroanatomy and blood supply"
+      },
+      "src_hash": "9e6f9c66b77c"
+    },
+    {
+      "id": "unit:anatomy/integumentary-system-and-skin-morphology",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The integumentary system and skin morphology"
+      },
+      "src_hash": "2edea1d77a59"
+    },
+    {
+      "id": "unit:anatomy/microbiome-and-hindgut-fermentation",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The microbiome and hindgut fermentation"
+      },
+      "src_hash": "f763206b099e"
+    },
+    {
+      "id": "unit:anatomy/muscular-hydrostat-and-trunk-biomechanics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The muscular hydrostat and trunk biomechanics"
+      },
+      "src_hash": "7a33fda15e39"
+    },
+    {
+      "id": "unit:anatomy/respiratory-system-and-vocal-tract",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The respiratory system and vocal tract"
+      },
+      "src_hash": "62d20449d54d"
+    },
+    {
+      "id": "unit:anatomy/sensory-umwelt-and-multimodal-perception",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The sensory umwelt and multimodal perception"
+      },
+      "src_hash": "b54a759dd0cd"
+    },
+    {
+      "id": "unit:anatomy/skeletal-system-appendicular-and-biomechanics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The skeleton: limbs and biomechanics"
+      },
+      "src_hash": "1f0963b90e16"
+    },
+    {
+      "id": "unit:anatomy/skeletal-system-cranial-and-dentition",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The skeleton: skull and dentition"
+      },
+      "src_hash": "8d3c9e9332eb"
+    },
+    {
+      "id": "unit:anatomy/urogenital-system-and-reproductive-anatomy",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The urogenital system and reproductive anatomy"
+      },
+      "src_hash": "dceb17b64794"
+    },
+    {
+      "id": "unit:ethogram/aggression-dominance-and-reconciliation",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Aggression, dominance and reconciliation"
+      },
+      "src_hash": "8d9429e2ce37"
+    },
+    {
+      "id": "unit:ethogram/chemosensory-communication-and-vomeronasal-system",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Chemosensory communication and the vomeronasal system"
+      },
+      "src_hash": "69f90e6d6eb6"
+    },
+    {
+      "id": "unit:ethogram/comprehensive-ethogram-behavioral-catalogue",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "A comprehensive ethogram: a catalogue of behaviours"
+      },
+      "src_hash": "549f40413a4f"
+    },
+    {
+      "id": "unit:ethogram/fission-fusion-social-structure",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Fission–fusion social structure"
+      },
+      "src_hash": "cd64edb71e79"
+    },
+    {
+      "id": "unit:ethogram/inbreeding-avoidance-and-mate-choice",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Inbreeding avoidance and mate choice"
+      },
+      "src_hash": "70450c05d348"
+    },
+    {
+      "id": "unit:ethogram/musth-ethology-and-endocrinology",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Musth: ethology and endocrinology"
+      },
+      "src_hash": "a6c2dfe5ec88"
+    },
+    {
+      "id": "unit:ethogram/seismic-and-infrasonic-communication",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Seismic and infrasonic communication"
+      },
+      "src_hash": "f20682e60e58"
+    },
+    {
+      "id": "unit:ethogram/trauma-and-social-learning-breakdown",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Trauma and the breakdown of social learning"
+      },
+      "src_hash": "5b32fafa5ae2"
+    },
+    {
+      "id": "unit:cognition/cognitive-architecture-and-self-awareness",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Cognitive architecture and self-awareness"
+      },
+      "src_hash": "eb9a2b1d35ac"
+    },
+    {
+      "id": "unit:cognition/cognitive-thanatology-empathy-and-grief-rituals",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Cognitive thanatology: empathy and grief rituals"
+      },
+      "src_hash": "19f117bc8d77"
+    },
+    {
+      "id": "unit:cognition/cooperation-and-problem-solving",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Cooperation and problem solving"
+      },
+      "src_hash": "0a8e91c51eb7"
+    },
+    {
+      "id": "unit:cognition/empathy-and-mourning-rituals",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Empathy and mourning rituals"
+      },
+      "src_hash": "85350ab2f3df"
+    },
+    {
+      "id": "unit:cognition/neuroanatomy-brain-architecture-and-memory",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Neuroanatomy: brain architecture and memory"
+      },
+      "src_hash": "b4166070dc6d"
+    },
+    {
+      "id": "unit:cognition/spatial-cognition-mental-maps-and-navigation",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Spatial cognition, mental maps and navigation"
+      },
+      "src_hash": "ed3c057fa2f8"
+    },
+    {
+      "id": "unit:veterinary/chemical-immobilization-and-anesthesia",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Chemical immobilisation and anaesthesia"
+      },
+      "src_hash": "a2eca35f6ab8"
+    },
+    {
+      "id": "unit:veterinary/clinical-podiatry-and-foot-care",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Clinical podiatry and foot care"
+      },
+      "src_hash": "6671a7d2cd31"
+    },
+    {
+      "id": "unit:veterinary/clinical-welfare-and-protected-contact",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Clinical welfare and protected contact"
+      },
+      "src_hash": "d1071ff50889"
+    },
+    {
+      "id": "unit:veterinary/eehv-endotheliotropic-herpesvirus-protocols",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "EEHV (endotheliotropic herpesvirus): protocols"
+      },
+      "src_hash": "49c9a554ab8b"
+    },
+    {
+      "id": "unit:veterinary/elephant-neonatology-and-calves",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Neonatology and calf care"
+      },
+      "src_hash": "c326592f84e9"
+    },
+    {
+      "id": "unit:veterinary/gastrointestinal-physiology-and-colic",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Gastrointestinal physiology and colic"
+      },
+      "src_hash": "e63ac1c78587"
+    },
+    {
+      "id": "unit:ecology/climate-change-and-range-dynamics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Climate change and range dynamics"
+      },
+      "src_hash": "498b57605932"
+    },
+    {
+      "id": "unit:ecology/comparative-genomics-and-cancer-resistance",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Comparative genomics and cancer resistance"
+      },
+      "src_hash": "d7d0a7f9ebaf"
+    },
+    {
+      "id": "unit:ecology/ecosystem-breakdown-syndrome",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Ecosystem breakdown syndrome"
+      },
+      "src_hash": "740b11dfebe3"
+    },
+    {
+      "id": "unit:ecology/ecosystem-engineers-and-keystone-ecology",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Ecosystem engineers and keystone ecology"
+      },
+      "src_hash": "d396f7bfd796"
+    },
+    {
+      "id": "unit:ecology/feeding-ecology-nutrition-and-geophagy",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Feeding ecology, nutrition and geophagy"
+      },
+      "src_hash": "29a44df508e8"
+    },
+    {
+      "id": "unit:ecology/ontogeny-and-life-history",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Ontogeny and life history"
+      },
+      "src_hash": "90fb14fec39b"
+    },
+    {
+      "id": "unit:ecology/paleoecology-and-megafaunal-extinction",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Paleoecology and megafaunal extinction"
+      },
+      "src_hash": "02f172168744"
+    },
+    {
+      "id": "unit:ecology/thermoregulation-and-climate-stress-biophysics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Thermoregulation and the biophysics of climate stress"
+      },
+      "src_hash": "e5aa48caf310"
+    },
+    {
+      "id": "unit:conservation/cites-mike-and-anti-poaching-monitoring",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "CITES, MIKE and anti-poaching monitoring"
+      },
+      "src_hash": "8cc12e11d91b"
+    },
+    {
+      "id": "unit:conservation/climate-change-and-range-shift-projections",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Climate change and projected range shifts"
+      },
+      "src_hash": "6403b7fac99d"
+    },
+    {
+      "id": "unit:conservation/human-elephant-conflict-mitigation",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Mitigating human–elephant conflict"
+      },
+      "src_hash": "8795fe3e6925"
+    },
+    {
+      "id": "unit:conservation/ivory-trade-and-forensic-genetics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The ivory trade and forensic genetics"
+      },
+      "src_hash": "2b91e386daae"
+    },
+    {
+      "id": "unit:conservation/population-genetics-and-phylogeography",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Population genetics and phylogeography"
+      },
+      "src_hash": "017faacd9716"
+    },
+    {
+      "id": "unit:conservation/spatial-ecology-and-connectivity-corridors",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Spatial ecology and connectivity corridors"
+      },
+      "src_hash": "48da2df448a3"
+    },
+    {
+      "id": "unit:conservation/translocation-reintroduction-and-metapopulations",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Translocation, reintroduction and metapopulations"
+      },
+      "src_hash": "a1ddde4f054c"
+    },
+    {
+      "id": "unit:culture/china-elephant-retreat-and-environmental-history",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The retreat of elephants in China: an environmental history"
+      },
+      "src_hash": "e5d1f05d7f50"
+    },
+    {
+      "id": "unit:culture/historical-anthropology-and-cultural-domestication",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Historical anthropology and cultural domestication"
+      },
+      "src_hash": "95a9db46992d"
+    },
+    {
+      "id": "unit:culture/historical-ivory-trade-and-exploitation",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "The historical ivory trade and exploitation"
+      },
+      "src_hash": "162a29200af9"
+    },
+    {
+      "id": "unit:culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Sacred white elephants: inbreeding and captive genetics"
+      },
+      "src_hash": "64e8c03726fa"
+    },
+    {
+      "id": "unit:culture/war-elephants-history-tactics-and-veterinary",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "War elephants: history, tactics and veterinary care"
+      },
+      "src_hash": "6b1e96e3dd98"
+    },
+    {
+      "id": "unit:paleontology/isotopic-paleoecology-of-pleistocene-megafauna",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Isotopic paleoecology of Pleistocene megafauna"
+      },
+      "src_hash": "f2ace14ec782"
+    },
+    {
+      "id": "unit:paleontology/paleogenomics-vs-paleoproteomics-systematics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Paleogenomics versus paleoproteomics in systematics"
+      },
+      "src_hash": "c7c894c2feb6"
+    },
+    {
+      "id": "unit:paleontology/skeletal-paleopathology-and-biomechanics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Skeletal paleopathology and biomechanics"
+      },
+      "src_hash": "04a9791b9bcc"
+    },
+    {
+      "id": "unit:genomics/epigenetic-clocks-dna-methylation-and-aging",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Epigenetic clocks, DNA methylation and ageing"
+      },
+      "src_hash": "e5915433db5a"
+    },
+    {
+      "id": "unit:genomics/mhc-immunogenomics-and-eehv-resistance",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "MHC immunogenomics and EEHV resistance"
+      },
+      "src_hash": "9efb3dced699"
+    },
+    {
+      "id": "unit:lesson-0-1",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Who are the modern elephants"
+      },
+      "src_hash": "282bdb1fe25c"
+    },
+    {
+      "id": "unit:lesson-3-14-1",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Physiology of birth and obstetric pathology"
+      },
+      "src_hash": "45867dc03cbb"
+    },
+    {
+      "id": "unit:lesson-7-35-1",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Molecular genetics of tusklessness: the Campbell-Staton et al. (2021) study in Gorongosa, X-linked lethality and poaching selection"
+      },
+      "src_hash": "490d3480c7fb"
+    },
+    {
+      "id": "unit:general-quiz",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "General quiz"
+      },
+      "src_hash": "4a16e9b00e63"
+    }
+  ]
+}

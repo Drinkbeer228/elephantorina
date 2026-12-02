@@ -30,6 +30,11 @@
             {
               "id": "lsn:paleontology/isotopic-paleoecology-of-pleistocene-megafauna-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -50,6 +55,11 @@
             {
               "id": "lsn:paleontology/isotopic-paleoecology-of-pleistocene-megafauna-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -115,6 +125,9 @@
             {
               "id": "lsn:paleontology/paleogenomics-vs-paleoproteomics-systematics-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -188,6 +201,9 @@
             {
               "id": "lsn:paleontology/skeletal-paleopathology-and-biomechanics-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },

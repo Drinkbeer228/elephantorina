@@ -91,6 +91,9 @@
             {
               "id": "lsn:conservation/cites-mike-and-anti-poaching-monitoring-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -119,6 +122,11 @@
             {
               "id": "lsn:conservation/climate-change-and-range-shift-projections-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -139,6 +147,11 @@
             {
               "id": "lsn:conservation/climate-change-and-range-shift-projections-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -217,6 +230,9 @@
             {
               "id": "lsn:conservation/human-elephant-conflict-mitigation-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -304,6 +320,9 @@
             {
               "id": "lsn:conservation/ivory-trade-and-forensic-genetics-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -336,6 +355,11 @@
             {
               "id": "lsn:conservation/population-genetics-and-phylogeography-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -356,6 +380,11 @@
             {
               "id": "lsn:conservation/population-genetics-and-phylogeography-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -433,6 +462,9 @@
             {
               "id": "lsn:conservation/spatial-ecology-and-connectivity-corridors-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -498,6 +530,9 @@
             {
               "id": "lsn:conservation/translocation-reintroduction-and-metapopulations-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },

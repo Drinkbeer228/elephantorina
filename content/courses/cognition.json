@@ -80,6 +80,9 @@
             {
               "id": "lsn:cognition/cognitive-architecture-and-self-awareness-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -108,6 +111,11 @@
             {
               "id": "lsn:cognition/cognitive-thanatology-empathy-and-grief-rituals-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -128,6 +136,11 @@
             {
               "id": "lsn:cognition/cognitive-thanatology-empathy-and-grief-rituals-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -193,6 +206,9 @@
             {
               "id": "lsn:cognition/cooperation-and-problem-solving-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -259,6 +275,9 @@
             {
               "id": "lsn:cognition/empathy-and-mourning-rituals-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -287,6 +306,11 @@
             {
               "id": "lsn:cognition/neuroanatomy-brain-architecture-and-memory-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -307,6 +331,11 @@
             {
               "id": "lsn:cognition/neuroanatomy-brain-architecture-and-memory-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -372,6 +401,9 @@
             {
               "id": "lsn:cognition/spatial-cognition-mental-maps-and-navigation-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },

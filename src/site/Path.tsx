@@ -4,13 +4,14 @@ import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, useAsync } 
 import { IconBook, IconCards, IconCheck, IconList, IconStar, IconTrophy, Mascot } from './icons';
 import { useT } from './i18n';
 import { href } from './logic';
-import { locCourseMeta, locLesson, locUnitTitle } from './localize';
+import { displayLessonTitle, locCourseMeta, locLesson, locUnitTitle } from './localize';
 import { getProgress, updateProgress, useProgress } from './state';
 import { LESSON_XP, mistakeCount, streak, type Progress as P } from './store';
 import { THEMES, setTheme, useTheme, type Theme } from './theme';
 import { CountsBar, ErrorBox, LangSwitch, Loading, Page, Progress, StatusBadge, TransBadge } from './ui';
 
 const UNIT_COLORS = ['var(--green)', 'var(--blue)', 'var(--terra)', '#9b6bd1', 'var(--gold-d)'];
+const MASCOT_POSES = ['hello', 'onward', 'explain', 'threeq'] as const;
 const WAVE = [0, -42, -66, -42, 0, 42, 66, 42];
 export const REVIEW_PREFIX = 'review:';
 const REVIEW_MIN = 3;
@@ -30,6 +31,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const ovr = useAsync(() => loadLangCourse(lang, chosen), [lang, chosen]);
   const [open, setOpen] = useState<string | null>(null);
+  useEffect(() => { if (open) window.setTimeout(() => document.getElementById(`pop-${open}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, [open]);
   useEffect(() => { if (getProgress().course !== chosen) updateProgress((x) => ({ ...x, course: chosen })); }, [chosen]);
   useEffect(() => { if (c.state === 'ready' && unit) document.getElementById(unit)?.scrollIntoView({ block: 'start' }); }, [c.state, unit]);
   if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
@@ -77,20 +79,20 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                 const isCur = current?.id === n.id;
                 const isOpen = open === n.id;
                 const ll = n.lesson ? locLesson(n.lesson, ov) : null;
-                const title = n.kind === 'review' ? t('path.reviewTitle') : ll!.text.title;
-                const ruNode = n.kind === 'lesson' && lang !== 'ru' && !ll!.translated;
+                const title = n.kind === 'review' ? t('path.reviewTitle') : displayLessonTitle(n.lesson!, ov, n.indexInUnit, lang, t).text;
+                const ruNode = false;
                 const go = n.kind === 'review' ? href.lesson(course.slug, n.id) : href.lesson(course.slug, n.lesson!.id);
                 const rec = p.lessons[n.id];
                 return (
-                  <div key={n.id} className="nodebox" style={{ marginLeft: off * 2 }}>
-                    {i % 3 === 1 && <span className="mascot-slot" style={{ [off >= 0 ? 'right' : 'left']: 92 }} aria-hidden><Mascot mood={isCur ? 'cheer' : 'hi'} size={84} /></span>}
+                  <div key={n.id} className={`nodebox${isCur ? ' cur' : ''}`} style={{ marginLeft: off * 2 }}>
+                    {i % 3 === 1 && <span className="mascot-slot" style={{ [off >= 0 ? 'right' : 'left']: 96 }} aria-hidden><Mascot pose={MASCOT_POSES[(ui + i) % MASCOT_POSES.length]} size={104} /></span>}
                     {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
                     {isCur && <span className="ring"><i /></span>}
                     <button className={`node ${n.done ? 'done' : isCur ? 'cur' : 'todo'}`} aria-label={title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
                       {n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : lessonIcon(n.lesson!)}
                     </button>
                     {isOpen && (
-                      <div className="pop" onClick={(e) => e.stopPropagation()}>
+                      <div className="pop" id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
                         <h3 {...(ruNode ? { lang: 'ru' } : {})}>{title}</h3>
                         <div className="sub">{t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}</div>
                         <div className="row tight">
@@ -113,7 +115,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           </section>
         );
       })}
-      <div className="center" style={{ padding: '10px 0 30px' }}><Mascot mood="think" size={96} /><p className="mut small">{t('path.end')}</p><a className="btn alt" href={href.courses}>{t('path.courses')}</a></div>
+      <div className="center" style={{ padding: '10px 0 30px' }}><Mascot pose="curious" size={130} /><p className="mut small">{t('path.end')}</p><a className="btn alt" href={href.courses}>{t('path.courses')}</a></div>
     </div>
   );
 }
@@ -170,7 +172,7 @@ export function Profile() {
   };
   return (
     <Page title={t('profile.title')}>
-      <div className="center"><Mascot mood="cheer" size={110} /></div>
+      <div className="center"><Mascot pose="front" size={150} /></div>
       <div className="stat-grid">
         <div className="stat"><b>{p.xp ?? 0}</b><span className="small mut">{t('profile.xp')}</span></div>
         <div className="stat"><b>{streak(p)}</b><span className="small mut">{t('profile.streak')}</span></div>

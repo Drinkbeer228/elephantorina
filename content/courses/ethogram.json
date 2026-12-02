@@ -50,6 +50,11 @@
             {
               "id": "lsn:ethogram/aggression-dominance-and-reconciliation-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -70,6 +75,11 @@
             {
               "id": "lsn:ethogram/aggression-dominance-and-reconciliation-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -97,6 +107,11 @@
             {
               "id": "lsn:ethogram/chemosensory-communication-and-vomeronasal-system-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -117,6 +132,11 @@
             {
               "id": "lsn:ethogram/chemosensory-communication-and-vomeronasal-system-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -144,6 +164,11 @@
             {
               "id": "lsn:ethogram/comprehensive-ethogram-behavioral-catalogue-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -164,6 +189,11 @@
             {
               "id": "lsn:ethogram/comprehensive-ethogram-behavioral-catalogue-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -191,6 +221,11 @@
             {
               "id": "lsn:ethogram/fission-fusion-social-structure-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -211,6 +246,11 @@
             {
               "id": "lsn:ethogram/fission-fusion-social-structure-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -276,6 +316,9 @@
             {
               "id": "lsn:ethogram/inbreeding-avoidance-and-mate-choice-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -342,6 +385,9 @@
             {
               "id": "lsn:ethogram/musth-ethology-and-endocrinology-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -405,6 +451,11 @@
             {
               "id": "lsn:ethogram/trauma-and-social-learning-breakdown-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -425,6 +476,11 @@
             {
               "id": "lsn:ethogram/trauma-and-social-learning-breakdown-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },

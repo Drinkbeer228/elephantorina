@@ -122,10 +122,14 @@ test('числа в вариантах стоят на тех же местах,
   assert.ok(checked >= 100);
 });
 
-test('у каждого языка своё покрытие: в английском переведён весь пилот, термины тоже', () => {
+test('покрытие английского: пилот переведён целиком, у остальных курсов переведены названия курса и разделов', () => {
   const d = buildLangData(real).en!;
   assert.equal(d.manifest.coverage.exercises.translated, 48);
   assert.equal(d.manifest.coverage.lessons.translated, 8);
-  assert.equal(d.manifest.coverage.courses.translated, 1);
-  assert.deepEqual(d.manifest.overlays, ['who-is-the-elephant']);
+  // Названия курсов и разделов переведены у всех курсов; содержимое уроков — только у пилота.
+  assert.equal(d.manifest.coverage.courses.translated, real.courses.length);
+  assert.ok(d.manifest.overlays.includes('who-is-the-elephant'));
+  assert.equal(d.manifest.overlays.length, real.courses.length);
+  const unitTr = Object.values(d.courses).reduce((a, o) => a + Object.keys(o.units).length, 0);
+  assert.equal(unitTr, real.courses.reduce((a, c) => a + c.units.length, 0), 'у каждого раздела есть английское название');
 });

@@ -23,7 +23,7 @@ const KEYS = {
   review: ['status', 'level', 'reviewer', 'reviewed_at', 'notes'],
   course: ['id', 'title', 'subtitle', 'discipline', 'level', 'sources', 'units', 'review'],
   unit: ['id', 'title', 'library_book_id', 'lessons'],
-  lesson: ['id', 'title', 'review', 'origin', 'legacy_lesson_ids', 'intro_cards', 'source_ids', 'exercise_ids', 'term_ids'],
+  lesson: ['id', 'title', 'auto_title', 'review', 'origin', 'legacy_lesson_ids', 'intro_cards', 'source_ids', 'exercise_ids', 'term_ids'],
   bank: ['schema', 'source_id', 'exercises', 'terms'],
 };
 

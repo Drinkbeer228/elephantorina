@@ -184,6 +184,19 @@ await en.waitForSelector('.node');
 await en.click('.langs button:has-text("RU")');
 ok((await en.locator('.node.done').count()) === 8, 'прогресс общий для обоих языков: 8 из 8 уроков пилота пройдены');
 await en.click('.langs button:has-text("EN")');
+// Курс из старого материала по-английски: названия курса, разделов и уроков — на английском, без русского в оболочке.
+await goto(en, BASE + '#/course/anatomy');
+await en.waitForSelector('.banner');
+await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Anatomy and Physiology', null, { timeout: 15000 }).catch(() => undefined);
+const heads = await en.locator('h1, .banner .bh').allTextContents();
+ok(heads.every((x) => !/[А-Яа-я]/.test(x)), `английский: названия курса и разделов без русского (${heads.slice(0, 2).join(' | ')})`);
+await en.locator('.node').first().click();
+await en.waitForSelector('.pop');
+ok(!/[А-Яа-я]/.test(await en.locator('.pop h3').textContent()), 'английский: название урока в карточке без русского');
+const pop = await en.locator('.pop').boundingBox();
+const nextBanner = await en.locator('.banner').nth(1).boundingBox();
+const z = await en.evaluate(() => [getComputedStyle(document.querySelector('.pop')).zIndex, getComputedStyle(document.querySelector('.banner')).zIndex]);
+ok(Number(z[0]) > Number(z[1]), `карточка урока выше плашек разделов (z ${z[0]} > ${z[1]})`);
 for (const p of ['#/courses', '#/library', '#/glossary', '#/about', '#/review', '#/practice', '#/profile']) {
   await goto(en, BASE + p);
   await en.waitForSelector('main');

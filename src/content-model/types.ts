@@ -131,6 +131,8 @@ export interface IntroCard {
 export interface Lesson {
   id: string; // lsn:…
   title: string;
+  /** Название создано раскладкой, а не взято из материала («Вопросы 1–4», «Термины»): сайт показывает его на языке интерфейса. */
+  auto_title?: { kind: 'questions'; from: number; to: number } | { kind: 'terms' };
   /** Состояние проверки карточек и урока в целом; без поля действует состояние курса. */
   review?: Review;
   origin?: Origin;

@@ -47,3 +47,15 @@ export function locTerm(t: Term, ov: { terms?: CourseOverlay['terms'] } | Record
   const it = m?.[t.id];
   return it ? { text: { term: it.text.term, definition: it.text.definition }, translated: true, tstatus: it.status } : { text: { term: t.term, definition: t.definition }, translated: false };
 }
+
+/**
+ * Название урока для показа. По-русски — как в материале. На другом языке: перевод, если он есть; иначе название, созданное
+ * раскладкой («Вопросы 1–4», «Термины»), на языке интерфейса; иначе «Урок N»: заголовок карточки остаётся русским и виден внутри урока.
+ */
+export function displayLessonTitle(l: SiteLesson, ov: CourseOverlay | null, index: number, lang: string, t: (k: 'lesson.autoQuestions' | 'lesson.autoTerms' | 'lesson.n', p?: Record<string, string | number>) => string): { text: string; original: boolean } {
+  const loc = locLesson(l, ov);
+  if (lang === 'ru' || loc.translated) return { text: loc.text.title, original: false };
+  if (l.auto_title?.kind === 'questions') return { text: t('lesson.autoQuestions', { a: l.auto_title.from, b: l.auto_title.to }), original: false };
+  if (l.auto_title?.kind === 'terms') return { text: t('lesson.autoTerms'), original: false };
+  return { text: t('lesson.n', { n: index + 1 }), original: false };
+}

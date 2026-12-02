@@ -14,6 +14,7 @@ export { shownStatus, type ShownStatus };
 export interface SiteLesson {
   id: string;
   title: string;
+  auto_title?: Lesson['auto_title'];
   status: ShownStatus;
   review: Review;
   cards: IntroCard[];
@@ -78,7 +79,7 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
         const terms = (l.term_ids ?? []).map((id) => tmById.get(id)!);
         for (const sid of l.source_ids ?? []) use(sid, c, u.id, l);
         for (const e of [...exercises, ...terms]) for (const r of e.source_refs) use(r.source_id, c, u.id, l);
-        return { id: l.id, title: l.title, status: shownStatus(review), review, cards: l.intro_cards ?? [], source_ids: l.source_ids ?? [], legacy_lesson_ids: l.legacy_lesson_ids ?? [], exercises, terms };
+        return { id: l.id, title: l.title, ...(l.auto_title ? { auto_title: l.auto_title } : {}), status: shownStatus(review), review, cards: l.intro_cards ?? [], source_ids: l.source_ids ?? [], legacy_lesson_ids: l.legacy_lesson_ids ?? [], exercises, terms };
       }),
     }));
     for (const u of units) if (u.library_book_id) legacyBooks[u.library_book_id] = { course: slugOf(c.id), unit: u.id };

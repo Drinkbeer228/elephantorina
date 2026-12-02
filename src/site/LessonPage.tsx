@@ -5,7 +5,7 @@ import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content
 import { loadCourse, loadLangCourse, loadManifest, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
 import { hash, href, optionOrder, termQuestions } from './logic';
-import { locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
+import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
 import { Markup } from './md';
 import { getProgress, updateProgress } from './state';
 import { completeLesson, recordAnswer, visitLesson } from './store';
@@ -108,7 +108,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
   const unit = course.units.find((u) => u.id === unitId)!;
   const unitTitle = locUnitTitle(unit, ov);
-  const loc = review ? { text: { title: t('path.reviewTitle'), cards: [] as IntroCard[] }, translated: true, tstatus: undefined, cardsTranslated: true } : locLesson(lesson, ov);
+  const loc = review ? { text: { title: t('path.reviewTitle'), cards: [] as IntroCard[] }, translated: true, tstatus: undefined, cardsTranslated: true } : { ...locLesson(lesson, ov), text: { ...locLesson(lesson, ov).text, title: displayLessonTitle(lesson, ov, Math.max(0, unit.lessons.findIndex((l) => l.id === lesson.id)), lang, t).text } };
   const back = { to: href.course(course.slug, unitId), label: cm.text.title };
   const sources = new Map(manifest.sources.map((s) => [s.id, s]));
   const ruShown = lang !== 'ru';
@@ -134,7 +134,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
     return (
       <main className="page lessonpad">
         <div className="end">
-          <Mascot mood={wrong ? 'think' : 'cheer'} size={150} />
+          <Mascot pose={wrong ? 'sad' : 'congrats'} size={190} />
           <h1>{t('end.title')}</h1>
           {results.length > 0 ? <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p> : <p>{t('end.read')}</p>}
           {!review && <StatusBadge status={lesson.status} />}
@@ -227,7 +227,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
         <div className="checkbar"><div className="in"><button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button></div></div>
       ) : (
         <div className={`checkbar ${correct ? 'ok' : 'bad'}`} aria-live="polite"><div className="in">
-          <div className="verdict">{correct ? t('lesson.correct') : t('lesson.wrong')}</div>
+          <div className="verdict"><Mascot pose={correct ? 'joy' : 'sad'} size={64} />{correct ? t('lesson.correct') : t('lesson.wrong')}</div>
           <div className="sheet-text" {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
             {it.explanation && <p style={{ margin: '0 0 6px' }}>{it.explanation}</p>}
             <details className="evid"><summary>{t('lesson.evidence')}</summary><Evidence item={it} sources={sources} /></details>

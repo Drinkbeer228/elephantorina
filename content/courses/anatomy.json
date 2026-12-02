@@ -58,6 +58,11 @@
             {
               "id": "lsn:anatomy/cardiovascular-system-and-hemodynamics-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -78,6 +83,11 @@
             {
               "id": "lsn:anatomy/cardiovascular-system-and-hemodynamics-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -143,6 +153,9 @@
             {
               "id": "lsn:anatomy/digestive-system-macroanatomy-and-vascularization-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -171,6 +184,11 @@
             {
               "id": "lsn:anatomy/integumentary-system-and-skin-morphology-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -191,6 +209,11 @@
             {
               "id": "lsn:anatomy/integumentary-system-and-skin-morphology-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -218,6 +241,11 @@
             {
               "id": "lsn:anatomy/microbiome-and-hindgut-fermentation-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -238,6 +266,11 @@
             {
               "id": "lsn:anatomy/microbiome-and-hindgut-fermentation-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -310,6 +343,9 @@
             {
               "id": "lsn:anatomy/muscular-hydrostat-and-trunk-biomechanics-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -339,6 +375,11 @@
             {
               "id": "lsn:anatomy/respiratory-system-and-vocal-tract-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -359,6 +400,11 @@
             {
               "id": "lsn:anatomy/respiratory-system-and-vocal-tract-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -424,6 +470,9 @@
             {
               "id": "lsn:anatomy/sensory-umwelt-and-multimodal-perception-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -491,6 +540,9 @@
             {
               "id": "lsn:anatomy/skeletal-system-appendicular-and-biomechanics-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -556,6 +608,9 @@
             {
               "id": "lsn:anatomy/skeletal-system-cranial-and-dentition-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -616,6 +671,9 @@
             {
               "id": "lsn:anatomy/urogenital-system-and-reproductive-anatomy-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },

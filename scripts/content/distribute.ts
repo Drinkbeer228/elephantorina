@@ -60,14 +60,14 @@ function makeLessons(idBase: string, exercises: Exercise[], terms: Term[], cards
     exChunks.forEach((ex, i) => {
       const cs = cardChunks[i] ?? [];
       const title = cs[0] ? trim(cs[0].heading) : `Вопросы ${from}–${from + ex.length - 1}`;
-      lessons.push({ id: `lsn:${idBase}-${i + 1}`, title, ...base, ...(opts.legacy.length ? { legacy_lesson_ids: opts.legacy } : {}), ...(cs.length ? { intro_cards: cs } : {}), ...(opts.sourceIds.length ? { source_ids: opts.sourceIds } : {}), exercise_ids: ex.map((e) => e.id) });
+      lessons.push({ id: `lsn:${idBase}-${i + 1}`, title, ...(cs[0] ? {} : { auto_title: { kind: 'questions' as const, from, to: from + ex.length - 1 } }), ...base, ...(opts.legacy.length ? { legacy_lesson_ids: opts.legacy } : {}), ...(cs.length ? { intro_cards: cs } : {}), ...(opts.sourceIds.length ? { source_ids: opts.sourceIds } : {}), exercise_ids: ex.map((e) => e.id) });
       from += ex.length;
     });
     // карточек больше, чем уроков: остаток разошёлся по ним выше; если карточек меньше — часть уроков без карточек
   } else if (cards.length) {
     lessons.push({ id: `lsn:${idBase}-1`, title: trim(cards[0].heading), ...base, ...(opts.legacy.length ? { legacy_lesson_ids: opts.legacy } : {}), intro_cards: cards, ...(opts.sourceIds.length ? { source_ids: opts.sourceIds } : {}), exercise_ids: [] });
   }
-  if (terms.length) lessons.push({ id: `lsn:${idBase}-terms`, title: 'Термины', review: { ...DRAFT }, origin: { kind: 'legacy-course', ref: opts.originRef }, ...(opts.sourceIds.length ? { source_ids: opts.sourceIds } : {}), exercise_ids: [], term_ids: terms.map((t) => t.id) });
+  if (terms.length) lessons.push({ id: `lsn:${idBase}-terms`, title: 'Термины', auto_title: { kind: 'terms' as const }, review: { ...DRAFT }, origin: { kind: 'legacy-course', ref: opts.originRef }, ...(opts.sourceIds.length ? { source_ids: opts.sourceIds } : {}), exercise_ids: [], term_ids: terms.map((t) => t.id) });
   return lessons;
 }
 

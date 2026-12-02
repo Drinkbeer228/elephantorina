@@ -76,6 +76,9 @@
             {
               "id": "lsn:culture/china-elephant-retreat-and-environmental-history-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -104,6 +107,11 @@
             {
               "id": "lsn:culture/historical-anthropology-and-cultural-domestication-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -124,6 +132,11 @@
             {
               "id": "lsn:culture/historical-anthropology-and-cultural-domestication-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -151,6 +164,11 @@
             {
               "id": "lsn:culture/historical-ivory-trade-and-exploitation-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -171,6 +189,11 @@
             {
               "id": "lsn:culture/historical-ivory-trade-and-exploitation-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -236,6 +259,9 @@
             {
               "id": "lsn:culture/sacred-white-elephants-inbreeding-and-captive-genetics-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -264,6 +290,11 @@
             {
               "id": "lsn:culture/war-elephants-history-tactics-and-veterinary-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -284,6 +315,11 @@
             {
               "id": "lsn:culture/war-elephants-history-tactics-and-veterinary-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },

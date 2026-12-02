@@ -122,12 +122,12 @@
       },
       "text": {
         "kind": "choice",
-        "prompt": "What was the difference between forest and savanna elephants compared with in the 2010 study?",
+        "prompt": "In the 2010 study, the difference between forest and savanna elephants was likened to which other difference?",
         "options": [
-          "With the difference between two subspecies of the Asian elephant",
-          "With the difference between Asian elephants and mammoths",
-          "With the difference between African elephants and mastodons",
-          "With the difference between males and females of savanna elephants"
+          "The difference between two subspecies of the Asian elephant",
+          "The difference between Asian elephants and mammoths",
+          "The difference between African elephants and mastodons",
+          "The difference between males and females of savanna elephants"
         ],
         "explanation": "Nuclear DNA showed that forest and savanna elephants diverged about as long ago as (or earlier than) Asian elephants and mammoths.",
         "option_notes": [
@@ -472,7 +472,7 @@
         "options": [
           "Two lineages: one related to the forest elephant and one related to the Asian elephant",
           "One lineage: it descended entirely from the forest elephant and its ancestors",
-          "Three: related to the ancestors of African elephants, to the forest elephant and to the mammoth",
+          "Three lineages: related to the ancestors of African elephants, to the forest elephant and to the mammoth",
           "Four lineages, and among them also a lineage of the American mastodon"
         ],
         "explanation": "Most of the straight-tusked elephant’s ancestry comes from a lineage related to the ancestor of African elephants; there are also notable contributions from lineages related to the forest elephant and the mammoth.",
@@ -651,7 +651,7 @@
           "Both move along straight lines without changing direction",
           "Both are controlled by the same nerve coming from the centre of the brain",
           "Both consist of the same number of muscles and tendons in each segment",
-          "Speed depends on the curvature of the path by a single power law"
+          "Both follow one power law linking speed to the curvature of the path"
         ],
         "explanation": "The speed of the trunk tip follows a power law of path curvature, just as in a human hand when drawing.",
         "option_notes": [
@@ -1489,14 +1489,14 @@
         "prompt": "What status did the African forest elephant receive in 2021?",
         "options": [
           "Critically Endangered",
-          "Vulnerable (at risk)",
+          "Vulnerable",
           "Least Concern",
           "Endangered"
         ],
         "explanation": "The forest elephant was assessed as Critically Endangered: over several decades its numbers fell because of killing for ivory and loss of habitat.",
         "option_notes": [
           null,
-          "That is the wording of the Vulnerable status that the single species had until 2021.",
+          "That is the Vulnerable status that the single species had until 2021.",
           "It is assessed more strictly.",
           "That is the status of the savanna elephant."
         ]
