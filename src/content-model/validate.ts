@@ -21,9 +21,9 @@ const KEYS = {
   term: ['term', 'definition'],
   ref: ['source_id', 'section', 'anchor', 'citation_text', 'basis', 'evidence_note', 'verified'],
   review: ['status', 'level', 'reviewer', 'reviewed_at', 'notes'],
-  course: ['id', 'title', 'subtitle', 'level', 'sources', 'units', 'review'],
-  unit: ['id', 'title', 'lessons'],
-  lesson: ['id', 'title', 'intro_cards', 'source_ids', 'exercise_ids', 'term_ids'],
+  course: ['id', 'title', 'subtitle', 'discipline', 'level', 'sources', 'units', 'review'],
+  unit: ['id', 'title', 'library_book_id', 'lessons'],
+  lesson: ['id', 'title', 'review', 'origin', 'legacy_lesson_ids', 'intro_cards', 'source_ids', 'exercise_ids', 'term_ids'],
   bank: ['schema', 'source_id', 'exercises', 'terms'],
 };
 
@@ -148,7 +148,7 @@ export function validateContent(set: ContentSet): Finding[] {
         const lw = `${cw}/${l.id}`;
         claim(l.id, lw);
         unknownKeys(l, KEYS.lesson, lw, out);
-        if ((l.intro_cards?.length ?? 0) > 0 && !(l.source_ids?.length)) out.push(f('error', 'lesson_cards_no_source', lw, 'у вводных карточек не указаны источники'));
+        if ((l.intro_cards?.length ?? 0) > 0 && !(l.source_ids?.length)) out.push(f((l.review ?? c.review).status === 'verified' ? 'error' : 'warning', 'lesson_cards_no_source', lw, 'у вводных карточек не указаны источники'));
         for (const sid of l.source_ids ?? []) {
           if (!sourceIds.has(sid)) out.push(f('error', 'source_missing', lw, `источника «${sid}» нет`));
           else if (c.review.status === 'verified' && !c.sources.some((x) => x.source_id === sid)) out.push(f('error', 'lesson_source_not_in_course', lw, `источника «${sid}» нет в списке источников курса`));

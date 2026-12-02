@@ -24,6 +24,11 @@ export function loadContent(dir = CONTENT): ContentSet {
   } catch {
     // курсов пока нет
   }
+  try {
+    for (const f of readdirSync(join(dir, 'courses')).filter((n) => n.endsWith('.json')).sort()) courses.push(...read<CoursesFile>(join(dir, 'courses', f)).courses);
+  } catch {
+    // отдельных файлов курсов нет
+  }
   const banks = jsonFiles(join(dir, 'bank'))
     .sort()
     .map((p) => ({ path: relative(dir, p).replace(/\\/g, '/'), file: read<BankFile>(p) }));

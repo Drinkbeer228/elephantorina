@@ -120,10 +120,23 @@ export interface Term extends Base {
   definition: string;
 }
 
+export interface IntroCard {
+  heading: string;
+  /** Текст в простой разметке: абзацы, `###` заголовки, списки, таблицы, `**жирный**`, `*курсив*`. */
+  body: string;
+  /** id шага теории старого курса, из которого карточка перенесена. */
+  legacy_id?: string;
+}
+
 export interface Lesson {
   id: string; // lsn:…
   title: string;
-  intro_cards?: { heading: string; body: string }[];
+  /** Состояние проверки карточек и урока в целом; без поля действует состояние курса. */
+  review?: Review;
+  origin?: Origin;
+  /** Уроки старого курса, из которых собран этот урок. */
+  legacy_lesson_ids?: string[];
+  intro_cards?: IntroCard[];
   /** Источники вводных карточек (обязательны, если карточки есть). */
   source_ids?: string[];
   exercise_ids: string[];
@@ -133,6 +146,8 @@ export interface Lesson {
 export interface Unit {
   id: string; // unit:…
   title: string;
+  /** id книги каталога, если раздел собран по одной книге. */
+  library_book_id?: string;
   lessons: Lesson[];
 }
 
@@ -146,6 +161,7 @@ export interface Course {
   id: string; // crs:…
   title: string;
   subtitle?: string;
+  discipline?: string;
   level: 'beginner' | 'intermediate' | 'advanced' | 'clinical';
   sources: CourseSourceLink[];
   units: Unit[];

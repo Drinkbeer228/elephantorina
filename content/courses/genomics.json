@@ -1,0 +1,121 @@
+{
+  "schema": "slonolingo.content/1",
+  "courses": [
+    {
+      "id": "crs:genomics",
+      "title": "Геномика и Молекулярная биология",
+      "subtitle": "Парадокс Пето, ген TP53, древняя ДНК мамонтов и эпигенетические адаптации.",
+      "discipline": "genomics",
+      "level": "intermediate",
+      "sources": [
+        {
+          "source_id": "src:elephantology/genomics/epigenetic-clocks-dna-methylation-and-aging",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/genomics/mhc-immunogenomics-and-eehv-resistance",
+          "role": "required"
+        }
+      ],
+      "units": [
+        {
+          "id": "unit:genomics/epigenetic-clocks-dna-methylation-and-aging",
+          "title": "Эпигенетическая регуляция развития",
+          "library_book_id": "genomics/epigenetic-clocks-dna-methylation-and-aging",
+          "lessons": [
+            {
+              "id": "lsn:genomics/epigenetic-clocks-dna-methylation-and-aging-1",
+              "title": "Вопросы 1–4",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/genomics/epigenetic-clocks-dna-methylation-and-aging"
+              ],
+              "exercise_ids": [
+                "ex:epi-clock-01",
+                "ex:epi-clock-02",
+                "ex:epi-clock-03",
+                "ex:epi-clock-04"
+              ]
+            },
+            {
+              "id": "lsn:genomics/epigenetic-clocks-dna-methylation-and-aging-2",
+              "title": "Вопросы 5–8",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/genomics/epigenetic-clocks-dna-methylation-and-aging"
+              ],
+              "exercise_ids": [
+                "ex:epi-clock-05",
+                "ex:epi-clock-06",
+                "ex:epi-clock-07",
+                "ex:epi-clock-08"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:genomics/mhc-immunogenomics-and-eehv-resistance",
+          "title": "Иммуногеномика Elephantidae",
+          "library_book_id": "genomics/mhc-immunogenomics-and-eehv-resistance",
+          "lessons": [
+            {
+              "id": "lsn:genomics/mhc-immunogenomics-and-eehv-resistance-1",
+              "title": "Вопросы 1–4",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/genomics/mhc-immunogenomics-and-eehv-resistance"
+              ],
+              "exercise_ids": [
+                "ex:mhc-eehv-01",
+                "ex:mhc-eehv-02",
+                "ex:mhc-eehv-03",
+                "ex:mhc-eehv-04"
+              ]
+            },
+            {
+              "id": "lsn:genomics/mhc-immunogenomics-and-eehv-resistance-2",
+              "title": "Вопросы 5–8",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/genomics/mhc-immunogenomics-and-eehv-resistance"
+              ],
+              "exercise_ids": [
+                "ex:mhc-eehv-05",
+                "ex:mhc-eehv-06",
+                "ex:mhc-eehv-07",
+                "ex:mhc-eehv-08"
+              ]
+            }
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft"
+      }
+    }
+  ]
+}

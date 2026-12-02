@@ -124,7 +124,9 @@ test('набор проверенных заданий: правильный о�
 test('вводные карточки требуют источников; источник урока должен быть в курсе', () => {
   const ex = choice();
   const mk = (lesson: object, sources = [{ source_id: 'src:t/a', role: 'required' as const }]) => ({ id: 'crs:a', title: 'A', level: 'beginner' as const, sources, units: [{ id: 'unit:1', title: 'U', lessons: [{ id: 'lsn:1', title: 'L', exercise_ids: [ex.id], ...lesson }] }], review: { status: 'draft' as const } });
-  assert.ok(codes(set([ex], { courses: [mk({ intro_cards: [{ heading: 'h', body: 'b' }] })] }), 'error').includes('lesson_cards_no_source'));
+  assert.ok(codes(set([ex], { courses: [mk({ intro_cards: [{ heading: 'h', body: 'b' }] })] }), 'warning').includes('lesson_cards_no_source'));
+  const vcourse = { ...mk({ intro_cards: [{ heading: 'h', body: 'b' }] }), review: { status: 'verified' as const, level: 'editorial' as const, reviewer: 'я', reviewed_at: '2026-12-02' } };
+  assert.ok(codes(set([ex], { courses: [vcourse] }), 'error').includes('lesson_cards_no_source'));
   const verified = { ...mk({ source_ids: ['src:t/a'] }, []), review: { status: 'verified' as const, level: 'editorial' as const, reviewer: 'я', reviewed_at: '2026-12-02' } };
   assert.ok(codes(set([ex], { courses: [verified] }), 'error').includes('lesson_source_not_in_course'));
 });

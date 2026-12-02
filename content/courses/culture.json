@@ -1,0 +1,312 @@
+{
+  "schema": "slonolingo.content/1",
+  "courses": [
+    {
+      "id": "crs:culture",
+      "title": "Антропозоология и Культура",
+      "subtitle": "Слоны в мифологии, религиях Востока, военном деле античности и этика сосуществования.",
+      "discipline": "culture",
+      "level": "intermediate",
+      "sources": [
+        {
+          "source_id": "src:elephantology/culture/china-elephant-retreat-and-environmental-history",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/culture/historical-anthropology-and-cultural-domestication",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/culture/historical-ivory-trade-and-exploitation",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/culture/war-elephants-history-tactics-and-veterinary",
+          "role": "required"
+        }
+      ],
+      "units": [
+        {
+          "id": "unit:culture/china-elephant-retreat-and-environmental-history",
+          "title": "Экологическая история и 3000-летнее",
+          "library_book_id": "culture/china-elephant-retreat-and-environmental-history",
+          "lessons": [
+            {
+              "id": "lsn:culture/china-elephant-retreat-and-environmental-history-1",
+              "title": "1. Историческая биогеография: Слоны в бассейне Хуанхэ и эпоха д…",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "track-9-conservation/lesson-9-51-1"
+              },
+              "legacy_lesson_ids": [
+                "lesson-9-51-1"
+              ],
+              "intro_cards": [
+                {
+                  "heading": "1. Историческая биогеография: Слоны в бассейне Хуанхэ и эпоха династии Шан (~1300 г. до н.э.)",
+                  "body": "### 3000 лет экологического отступления (Mark Elvin, 2004)\nВ бронзовом веке (династия Шан, ~1300–1000 гг. до н.э.) азиатский слон (*Elephas maximus*) населял северную часть Китая вплоть до **36° с.ш. (бассейн реки Хуанхэ / Желтой реки)**, где климат отличался высокой влажностью и субтропическими лесами.\n\n* **Археологические и лингвистические свидетельства:**\n  * Иероглиф «слон» (*Xiàng* 象) присутствует на гадательных костях (*oracle bones*) династии Шан.\n  * Бронзовые ритуальные сосуды в форме слонов и военное использование слонов в армиях государства Шан.\n* **Постепенный сдвиг ареала на юг:**\n  За 3000 лет непрерывной аграрной колонизации ареал слонов отступил на **сотни километров на юг**, сократившись до южной провинции Юньнань (округ Сишуанбаньна).\n\n```\n Бассейн Хуанхэ (36° с.ш., Династия Шан) ──► 3000 лет сельскохозяйственной распашки\n                                                              │\n                                                              ▼\n Отступление к реке Янцзы ──► Вытеснение в Юньнань (Сишуанбаньна, ~300 особей)\n```",
+                  "legacy_id": "step-9-51-1-1"
+                },
+                {
+                  "heading": "2. Двойной драйвер вытеснения: Климатическое похолодание vs Антропогенная распашка",
+                  "body": "### Дискуссия о причинах исчезновения: Климат или аграрный пресс?\nИсторик Марк Элвин (*Mark Elvin*) доказал, что ключевым двигателем вытеснения слонов была не просто климатическая динамика, а триада антропогенных факторов.\n\n1. **Масштабное вырубание лесов под пашни (*Agricultural Deforestation*):**\n   * Расширение рисоводческих чеков и распашка долин уничтожили непрерывный тропический и субтропический лесной покров.\n2. **Сезонный и военный отстрел:** Истребление слонов ради слоновой кости, защиты посевов и использования в военных кампаниях династий Хань, Тан и Сун.\n3. **Климатическое остепнение (Малый ледниковый период):** Похолодание климата снизило границу произрастания тропической растительности, однако именно человек лишил слонов адаптационных экологических коридоров.\n\n| Историческая эпоха | Северная граница ареала | Географические регионы | Главный драйвер сдвига |\n| :--- | :--- | :--- | :--- |\n| **Династия Шан (~1300 до н.э.)** | **36° с.ш.** (Бассейн Хуанхэ) | Провинции Хэнань, Шаньдун | Субтропический климат, влажные леса |\n| **Династия Тан (618–907 гг.)** | **30° с.ш.** (Бассейн Янцзы) | Река Янцзы, Чжэцзян | Масштабная вырубка лесов под рис |\n| **Династия Мин/Цин (1368–1911)**| **23° с.ш.** (Провинция Гуандун) | Южный Китай, Гуанси | Плотность населения и военный отстрел |\n| **Современность (XXI век)** | **21° с.ш.** (Сишуанбаньна, Юньнань) | Изолированные рефугиумы | **Остаточная популяция (~300 особей)** |",
+                  "legacy_id": "step-9-51-1-2"
+                },
+                {
+                  "heading": "3. Феномен великой миграции 2020–2021 годов и современный заповедник Сишуанбаньна",
+                  "body": "### Возвращение на север: Поведенческий марш юньнаньских слонов\nВ 2020–2021 годах стадо из 15 азиатских слонов из Национального заповедника Сишуанбаньна совершило беспрецедентный миграционный марш на север протяженностью более **500 километров**, пройдя через окраины Куньмина.\n\n* **Экологические причины марша:**\n  1. Фрагментация рефугиумов плантациями каучуконосов (*Hevea brasiliensis*) и чая Пуэр.\n  2. Успешная охрана популяций (рост численности с 140 до ~300 особей), вызвавшая локальное превышение емкости среды (*carrying capacity*).\n* **Уроки исторической экологии:** Великая миграция продемонстрировала сохранившуюся пространственную память вида и необходимость срочного создания трансграничных экокоридоров между Китаем и Лаосом.\n\n[HISTORICAL GUIDANCE]\n**Вывод исторической экологии:**\nИстория отступления слонов в Китае показывает, что разрушение среды обитания человеком способно вытеснить экологически пластичный вид на 15° широты за несколько тысячелетий. Защита остаточной популяции в Юньнани требует жесткого контроля за плантациями монокультур.",
+                  "legacy_id": "step-9-51-1-3"
+                }
+              ],
+              "source_ids": [
+                "src:elephantology/culture/china-elephant-retreat-and-environmental-history"
+              ],
+              "exercise_ids": [
+                "ex:step-9-51-1-4",
+                "ex:step-9-51-1-6"
+              ]
+            },
+            {
+              "id": "lsn:culture/china-elephant-retreat-and-environmental-history-terms",
+              "title": "Термины",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "track-9-conservation/lesson-9-51-1"
+              },
+              "source_ids": [
+                "src:elephantology/culture/china-elephant-retreat-and-environmental-history"
+              ],
+              "exercise_ids": [],
+              "term_ids": [
+                "tm:step-9-51-1-5#0",
+                "tm:step-9-51-1-5#1",
+                "tm:step-9-51-1-5#2",
+                "tm:step-9-51-1-5#3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:culture/historical-anthropology-and-cultural-domestication",
+          "title": "Историческая антропология и культурная",
+          "library_book_id": "culture/historical-anthropology-and-cultural-domestication",
+          "lessons": [
+            {
+              "id": "lsn:culture/historical-anthropology-and-cultural-domestication-1",
+              "title": "Вопросы 1–4",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/culture/historical-anthropology-and-cultural-domestication"
+              ],
+              "exercise_ids": [
+                "ex:hist-anthro-01",
+                "ex:hist-anthro-02",
+                "ex:hist-anthro-03",
+                "ex:hist-anthro-04"
+              ]
+            },
+            {
+              "id": "lsn:culture/historical-anthropology-and-cultural-domestication-2",
+              "title": "Вопросы 5–8",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/culture/historical-anthropology-and-cultural-domestication"
+              ],
+              "exercise_ids": [
+                "ex:hist-anthro-05",
+                "ex:hist-anthro-06",
+                "ex:hist-anthro-07",
+                "ex:hist-anthro-08"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:culture/historical-ivory-trade-and-exploitation",
+          "title": "Исторический трафик слоновой кости",
+          "library_book_id": "culture/historical-ivory-trade-and-exploitation",
+          "lessons": [
+            {
+              "id": "lsn:culture/historical-ivory-trade-and-exploitation-1",
+              "title": "Вопросы 1–4",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/culture/historical-ivory-trade-and-exploitation"
+              ],
+              "exercise_ids": [
+                "ex:ivory-hist-01",
+                "ex:ivory-hist-02",
+                "ex:ivory-hist-03",
+                "ex:ivory-hist-04"
+              ]
+            },
+            {
+              "id": "lsn:culture/historical-ivory-trade-and-exploitation-2",
+              "title": "Вопросы 5–8",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/culture/historical-ivory-trade-and-exploitation"
+              ],
+              "exercise_ids": [
+                "ex:ivory-hist-05",
+                "ex:ivory-hist-06",
+                "ex:ivory-hist-07",
+                "ex:ivory-hist-08"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+          "title": "Сакральные «белые слоны» Юго-Восточной",
+          "library_book_id": "culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+          "lessons": [
+            {
+              "id": "lsn:culture/sacred-white-elephants-inbreeding-and-captive-genetics-1",
+              "title": "1. Священный статус Chang Samkhan и концепция праведного правит…",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "track-9-conservation/lesson-9-48-1"
+              },
+              "legacy_lesson_ids": [
+                "lesson-9-48-1"
+              ],
+              "intro_cards": [
+                {
+                  "heading": "1. Священный статус Chang Samkhan и концепция праведного правителя (Чакравартина)",
+                  "body": "### Сакральная этнография и государственность Юго-Восточной Азии\nВ культуре и буддийской традиции стран Юго-Восточной Азии (Таиланд, Мьянма, Лаос, Камбоджа) **«белый слон» (*Chang Samkhan*)** исторически являлся не просто редким животным, а высшим сакральным символом легитимности монаршей власти.\n\n* **Концепция Чакравартина (*Chakravartin*):** Согласно буддийской космологии, обладание священным белым слоном подтверждало, что правитель является «поворачивающим колесо дхармы» праведным императором.\n* **Канонические морфологические признаки священного слона:**\n  1. Розовая или светло-коричневая пигментация кожи при намокании.\n  2. Желто-перламутровая или светлая ирис глаз.\n  3. Белый или светлый цвет ногтей на стопах (по 5 на передних и 4 на задних).\n  4. Светлый волосяной покров ушей и хвоста.\n* **Финансово-политическое бремя:** Содержание *Chang Samkhan* требовало гигантских свита, золотых украшений и ритуалов, что породило идиому «подарить белого слона» — разорительный дар, который нельзя эксплуатировать на работах и невозможно отказаться.\n\n```\n   Обнаружение розовато-светлой особи (Chang Samkhan) ──► Аудит 7 священных канонических признаков\n                                                                       │\n                                                                       ▼\n   Присвоение королевского титула и пожизненный уход ──► Легитимация власти монарха (Чакравартина)\n```",
+                  "legacy_id": "step-9-48-1-1"
+                },
+                {
+                  "heading": "2. Молекулярная генетика цветных морф: Лейцизм vs Окулокожный альбинизм",
+                  "body": "### Генетическая природа гипопигментации у Elephas maximus\nС научной точки зрения так называемые «белые слоны» не являются истинными альбиносами.\n\n1. **Лейцизм (*Leucism / Hypopigmentation*):**\n   * Большинство «белых слонов» страдают **лейцизмом** — частичной или полной утратой меланоцитов в кожных покровах из-за мутаций в генах миграции нейроэктодермальных клеток (*KIT*, *EDNRB*, *MITF*).\n   * *Фенотип:* Кожа имеет розовато-серый или мраморный оттенок, но глаза сохраняют нормальную пигментацию и нормальное зрение.\n2. **Окулокожный альбинизм (*Oculocutaneous Albinism, OCA*):**\n   * Редкая автосомно-рецессивная мутация в генах тирозиназы (*TYR* или *TYRP1*), блокирующая синтез меланина при нормальном количестве меланоцитов.\n   * *Клиника:* Полное отсутствие пигмента кожи, розовая радужка, светобоязнь (*фотофобия*) и повышенная уязвимость к солнечному ожоговому дерматиту и меланоме в тропиках.\n\n| Генетическая морфа | Этиологический локус | Пигментация кожи | Состояние радужки глаз | Светочувствительность |\n| :--- | :--- | :--- | :--- | :--- |\n| **Нормальный тип** | Канонические генотипы | Тёмно-серая / черная | Темно-каряя | Нормальная устойчивость |\n| **Лейцизм (Chang Samkhan)** | *KIT / EDNRB / MITF* | Розовато-мраморная | Каряя или светлая | Умеренная чувствительность |\n| **Альбинизм (OCA)** | *TYR / TYRP1* | Полностью розовая | Красная / Розовая | **Экстремальная фотофобия** |",
+                  "legacy_id": "step-9-48-1-2"
+                },
+                {
+                  "heading": "3. Дипломатия «белых слонов» и современный переход к защищенному контакту (Protected Contact)",
+                  "body": "### Эволюция содержания слонов в неволе: От королевских конюшен к Protected Contact\nИсторически белые слоны становились причиной кровопролитных войн (например, Бирманско-сиамская война 1563 года, «Война за белого слона»). В XXI веке подход к содержанию любых слонов в неволе принципиально пересмотрен.\n\n* **«Белая дипломатия»:** Использование редких животных в качестве межгосударственных подарков (аналогично «панда-дипломатии» Китая).\n* **Стандарт Protected Contact (PC):**\n  * Полный отказ от доминирования и традиционных жестких инструментов (*bullhook / анкуш*).\n  * Вся работа ветеринаров и киперов строится за защитным барьером с использованием **положительного подкрепления (*Positive Reinforcement*)** и кликер-тренинга.\n  * Животные добровольно предоставляют стопы для обработок, дают брать кровь из вен ушей и проводить УЗИ.\n\n[VETERINARY GUIDANCE]\n**Протокол содержания гипопигментированных особей:**\nПри содержании слонов с лейцизмом или альбинизмом в зоопарках и центрах спасения обязательна организация затененных вольеров, защита от прямого ультрафиолета (UV) и нанесение минеральных грязевых ванн для предотвращения ожогового актинического дерматита.",
+                  "legacy_id": "step-9-48-1-3"
+                }
+              ],
+              "source_ids": [
+                "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+              ],
+              "exercise_ids": [
+                "ex:step-9-48-1-4",
+                "ex:step-9-48-1-6"
+              ]
+            },
+            {
+              "id": "lsn:culture/sacred-white-elephants-inbreeding-and-captive-genetics-terms",
+              "title": "Термины",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "track-9-conservation/lesson-9-48-1"
+              },
+              "source_ids": [
+                "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+              ],
+              "exercise_ids": [],
+              "term_ids": [
+                "tm:step-9-48-1-5#0",
+                "tm:step-9-48-1-5#1",
+                "tm:step-9-48-1-5#2",
+                "tm:step-9-48-1-5#3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:culture/war-elephants-history-tactics-and-veterinary",
+          "title": "Боевые слоны в военном искусстве",
+          "library_book_id": "culture/war-elephants-history-tactics-and-veterinary",
+          "lessons": [
+            {
+              "id": "lsn:culture/war-elephants-history-tactics-and-veterinary-1",
+              "title": "Вопросы 1–4",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/culture/war-elephants-history-tactics-and-veterinary"
+              ],
+              "exercise_ids": [
+                "ex:war-eleph-01",
+                "ex:war-eleph-02",
+                "ex:war-eleph-03",
+                "ex:war-eleph-04"
+              ]
+            },
+            {
+              "id": "lsn:culture/war-elephants-history-tactics-and-veterinary-2",
+              "title": "Вопросы 5–8",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/culture/war-elephants-history-tactics-and-veterinary"
+              ],
+              "exercise_ids": [
+                "ex:war-eleph-05",
+                "ex:war-eleph-06",
+                "ex:war-eleph-07",
+                "ex:war-eleph-08"
+              ]
+            }
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft"
+      }
+    }
+  ]
+}

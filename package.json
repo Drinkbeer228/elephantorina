@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "npm run content:site && vite",
+    "build": "npm run content:site && vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
@@ -13,7 +13,9 @@
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "content:migrate": "tsx scripts/content/migrate.ts",
     "content:check": "tsx scripts/content/check.ts",
-    "content:review-page": "tsx scripts/content/review-page.ts"
+    "content:review-page": "tsx scripts/content/review-page.ts",
+    "content:distribute": "tsx scripts/content/distribute.ts",
+    "content:site": "tsx scripts/content/build-site-data.ts"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.2.9",
