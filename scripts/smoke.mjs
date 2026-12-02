@@ -104,6 +104,7 @@ await en.waitForSelector('.course');
 ok((await en.getAttribute('html', 'lang')) === 'en', 'английский: язык по умолчанию для чужого браузера');
 ok((await en.textContent('.top nav')).includes('Courses'), 'английский: меню');
 ok((await en.textContent('.hero')).includes('Courses about elephants'), 'английский: главная');
+await en.waitForFunction(() => document.querySelector('.grid .course .ct')?.textContent === 'Who Is an Elephant?', null, { timeout: 15000 }).catch(() => undefined);
 ok((await en.locator('.grid .course .ct').first().textContent()) === 'Who Is an Elephant?', 'английский: название курса переведено');
 await en.click('.langs button:has-text("RU")');
 ok((await en.textContent('.top nav')).includes('Курсы') && (await en.getAttribute('html', 'lang')) === 'ru', 'переключатель RU возвращает русский');
@@ -117,8 +118,8 @@ await en.waitForSelector('.opt');
 ok((await en.textContent('.q')).startsWith('How many species'), 'английский: вопрос переведён');
 await en.locator('.opt').first().click(); await en.click('.go');
 ok((await en.textContent('.fb')).match(/Correct|Not quite/) !== null, 'английский: разбор переведён');
-// Урок без перевода: русский оригинал с пометкой.
-await en.goto(BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-2-kin');
+// Урок без перевода (курс из старого материала): русский оригинал с пометкой.
+await en.goto(BASE + '#/lesson/anatomy/lsn%3Aanatomy/muscular-hydrostat-and-trunk-biomechanics-1');
 await en.waitForSelector('.md');
 ok((await en.locator('.fallback').count()) > 0 && (await en.locator('[lang="ru"]').count()) > 0, 'английский: нет перевода — показан русский с пометкой');
 // Все уроки по-английски проходятся.
