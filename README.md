@@ -26,6 +26,7 @@
 | `content/courses.json` | Пилот «Кто такой слон?» |
 | `content/pilot/` | Описание пилота, таблица «что чем подтверждено», страница просмотра `review.html` |
 | `content/i18n/<язык>/` | Переводы содержимого: по записи на сущность оригинала, со своим статусом |
+| `public/mascot/`, `art-source/mascot-sheet.jpg` | Персонаж-слонёнок: лист с позами и вырезанные из него прозрачные картинки (`python3 scripts/make-mascot.py <лист> public/mascot`) |
 | `src/site/` | Сайт (React). Данные берёт из `public/content/`, собирается из `content/` |
 | `src/bank/`, `scripts/content/migrate.ts` | Старый банк и перенос из него; старый интерфейс (`src/app`, `src/ui`) оставлен как есть и не используется |
 

@@ -227,6 +227,9 @@ export const ru = {
   'lib.tabGlossary': 'Глоссарий',
   'lesson.evidence': 'Источники и состояние',
   'lesson.continue': 'Продолжить',
+  'lesson.autoQuestions': 'Вопросы {a}–{b}',
+  'lesson.autoTerms': 'Термины',
+  'lesson.n': 'Урок {n}',
 } as const satisfies Record<string, Msg>;
 
 export type Key = keyof typeof ru;

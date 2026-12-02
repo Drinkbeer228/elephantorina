@@ -3,7 +3,7 @@ import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/sit
 import { loadCourse, loadGlossary, loadIdMap, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
 import { useT, type Key } from './i18n';
 import { href } from './logic';
-import { locExercise, locLesson } from './localize';
+import { displayLessonTitle, locExercise } from './localize';
 import { getProgress, updateProgress, useProgress } from './state';
 import { LEGACY_PROGRESS_KEY, dueForReview, migrateLegacy, mistakeCount } from './store';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
@@ -138,11 +138,11 @@ export function Review() {
   if (courses.state === 'loading') return <Page><Loading /></Page>;
   if (courses.state === 'error') return <Page><ErrorBox message={courses.message} /></Page>;
   const info = new Map<string, { course: string; lesson: string; lessonTitle: string; title: string; ru: boolean }>();
-  for (const { c, ov } of courses.value) for (const l of lessonsOf(c)) {
-    const ll = locLesson(l, ov);
+  for (const { c, ov } of courses.value) for (const u of c.units) for (const l of u.lessons) {
+    const lti = displayLessonTitle(l, ov, Math.max(0, u.lessons.findIndex((x) => x.id === l.id)), lang, t).text;
     for (const e of l.exercises) {
       const le = locExercise(e, ov);
-      info.set(e.id, { course: c.slug, lesson: l.id, lessonTitle: ll.text.title, title: le.text.kind === 'choice' ? le.text.prompt : le.text.title, ru: lang !== 'ru' && !le.translated });
+      info.set(e.id, { course: c.slug, lesson: l.id, lessonTitle: lti, title: le.text.kind === 'choice' ? le.text.prompt : le.text.title, ru: lang !== 'ru' && !le.translated });
     }
   }
   const known = due.filter((id) => info.has(id));

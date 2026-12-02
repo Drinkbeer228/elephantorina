@@ -20,21 +20,10 @@ export const IconCheck = ({ size = 30 }: { size?: number }) => <svg width={size}
 export const IconBolt = ({ size = 20 }: { size?: number }) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="currentColor" /></svg>;
 export const IconMistake = ({ size = 20 }: { size?: number }) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" /><path d="M12 7v6M12 16.500v.5" stroke="var(--on-chip,#fff)" strokeWidth="2.5" strokeLinecap="round" /></svg>;
 
-/** Слонёнок-проводник: простой вектор в палитре сайта. `mood` меняет глаза и рот. */
-export function Mascot({ mood = 'hi', size = 120 }: { mood?: 'hi' | 'think' | 'cheer'; size?: number }) {
-  return (
-    <svg className="mascot" width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="">
-      <ellipse cx="60" cy="108" rx="34" ry="6" fill="#000" opacity=".18" />
-      <path d="M30 70c0-24 14-40 32-40s32 16 32 40c0 18-12 32-32 32S30 88 30 70z" fill="var(--m-body,#8ea6b0)" />
-      <path d="M26 54c-14-4-18 14-8 24 6 6 14 2 16-6z" fill="var(--m-ear,#7a929c)" />
-      <path d="M94 54c14-4 18 14 8 24-6 6-14 2-16-6z" fill="var(--m-ear,#7a929c)" />
-      <path d="M60 70c-2 14-1 26 8 30 5 2 9-1 9-5 0-3-3-4-5-3-3 1-5-3-4-9z" fill="var(--m-body,#8ea6b0)" stroke="var(--m-line,#5f7882)" strokeWidth="1.5" />
-      <path d="M44 88c-3 4-1 9 3 8M76 88c3 4 1 9-3 8" stroke="#f6f1e4" strokeWidth="4" strokeLinecap="round" fill="none" />
-      <circle cx="48" cy="60" r="6" fill="#fff" /><circle cx="72" cy="60" r="6" fill="#fff" />
-      <circle cx={mood === 'think' ? 50 : 48} cy={mood === 'think' ? 58 : 61} r="2.8" fill="#1b2622" /><circle cx={mood === 'think' ? 74 : 72} cy={mood === 'think' ? 58 : 61} r="2.8" fill="#1b2622" />
-      {mood === 'cheer' && <path d="M52 76q8 8 16 0" stroke="#1b2622" strokeWidth="2.5" strokeLinecap="round" fill="none" />}
-      {mood === 'hi' && <path d="M54 78q6 4 12 0" stroke="#1b2622" strokeWidth="2.2" strokeLinecap="round" fill="none" />}
-      {mood === 'think' && <path d="M55 79h10" stroke="#1b2622" strokeWidth="2.2" strokeLinecap="round" />}
-    </svg>
-  );
+/** Слонёнок-проводник: позы с листа персонажа (`public/mascot`). Картинка декоративная, подписи у неё нет. */
+export type Pose = 'front' | 'threeq' | 'side' | 'joy' | 'curious' | 'thinking' | 'surprise' | 'sad' | 'hello' | 'explain' | 'congrats' | 'onward';
+
+export function Mascot({ pose = 'hello', size = 120 }: { pose?: Pose; size?: number }) {
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  return <img className="mascot" src={`${base}mascot/${pose}.webp`} alt="" width={size} height={size} style={{ height: size, width: 'auto', maxWidth: size * 1.4 }} decoding="async" draggable={false} />;
 }

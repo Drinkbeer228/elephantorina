@@ -68,7 +68,7 @@ h1{font-size:26px;margin:.2em 0 .3em}h2{font-size:20px;margin:1.2em 0 .4em}h3{fo
 .bubble{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--unit,var(--green2));font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:14px;animation:hop 1.2s ease-in-out infinite}
 .bubble:after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:var(--bg);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
 @keyframes hop{50%{transform:translateX(-50%) translateY(-4px)}}
-.pop{position:absolute;z-index:6;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:min(320px,86vw);padding:16px;border-radius:18px;background:var(--unit,var(--green));color:#fff;text-align:left}
+.pop{position:absolute;z-index:15;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:min(320px,86vw);padding:16px;border-radius:18px;background:var(--unit,var(--green));color:#fff;text-align:left}
 .pop:before{content:"";position:absolute;left:50%;top:-8px;width:16px;height:16px;background:var(--unit,var(--green));transform:translateX(-50%) rotate(45deg)}
 .pop h3{margin:0 0 2px;font-size:18px}.pop .sub{opacity:.9;font-size:14px}
 .pop .btn{display:block;width:100%;margin-top:12px;background:#fff;color:var(--unit,var(--green));text-align:center;border-bottom-color:rgba(0,0,0,.2)}
@@ -134,3 +134,12 @@ h1{font-size:26px;margin:.2em 0 .3em}h2{font-size:20px;margin:1.2em 0 .4em}h3{fo
 .fallback{margin:4px 0}
 .lessonpad{padding-bottom:150px}
 @media (prefers-reduced-motion:reduce){.bubble{animation:none}}
+
+.mascot{display:block;object-fit:contain}
+[data-theme="dark"] .mascot,[data-theme="auto"] .mascot{filter:drop-shadow(0 0 1px #f4efe3) drop-shadow(0 0 2px rgba(244,239,227,.55))}
+@media (prefers-color-scheme:light){[data-theme="auto"] .mascot{filter:none}}
+.verdict .mascot{flex:none}
+
+.nodebox.cur{margin-top:46px}
+.unit{position:relative}
+.path{padding-bottom:60px}

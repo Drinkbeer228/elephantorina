@@ -26,6 +26,11 @@
             {
               "id": "lsn:genomics/epigenetic-clocks-dna-methylation-and-aging-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -46,6 +51,11 @@
             {
               "id": "lsn:genomics/epigenetic-clocks-dna-methylation-and-aging-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -73,6 +83,11 @@
             {
               "id": "lsn:genomics/mhc-immunogenomics-and-eehv-resistance-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -93,6 +108,11 @@
             {
               "id": "lsn:genomics/mhc-immunogenomics-and-eehv-resistance-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },

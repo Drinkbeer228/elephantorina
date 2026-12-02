@@ -227,4 +227,7 @@ export const en: Record<Key, Msg> = {
   'lib.tabGlossary': 'Glossary',
   'lesson.evidence': 'Sources and status',
   'lesson.continue': 'Continue',
+  'lesson.autoQuestions': 'Questions {a}–{b}',
+  'lesson.autoTerms': 'Terms',
+  'lesson.n': 'Lesson {n}',
 };

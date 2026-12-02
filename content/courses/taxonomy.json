@@ -88,6 +88,9 @@
             {
               "id": "lsn:taxonomy/deinotheriidae-evolution-and-functional-morphology-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -154,6 +157,9 @@
             {
               "id": "lsn:taxonomy/gomphotheriidae-and-amebelodontidae-evolution-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -227,6 +233,9 @@
             {
               "id": "lsn:taxonomy/mammuthus-evolution-and-island-dwarfism-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -255,6 +264,11 @@
             {
               "id": "lsn:taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -275,6 +289,11 @@
             {
               "id": "lsn:taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -340,6 +359,9 @@
             {
               "id": "lsn:taxonomy/palaeoloxodon-evolution-and-gigantism-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -406,6 +428,9 @@
             {
               "id": "lsn:taxonomy/proboscidea-early-evolution-and-stem-groups-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -479,6 +504,9 @@
             {
               "id": "lsn:taxonomy/proboscidea-evolution-and-phylogeny-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -509,6 +537,11 @@
             {
               "id": "lsn:taxonomy/proboscidea-paleontology-and-trunk-evolution-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -529,6 +562,11 @@
             {
               "id": "lsn:taxonomy/proboscidea-paleontology-and-trunk-evolution-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },

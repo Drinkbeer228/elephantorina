@@ -88,6 +88,9 @@
             {
               "id": "lsn:ecology/climate-change-and-range-dynamics-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -172,6 +175,9 @@
             {
               "id": "lsn:ecology/comparative-genomics-and-cancer-resistance-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -242,6 +248,9 @@
             {
               "id": "lsn:ecology/ecosystem-breakdown-syndrome-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -326,6 +335,9 @@
             {
               "id": "lsn:ecology/ecosystem-engineers-and-keystone-ecology-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -396,6 +408,9 @@
             {
               "id": "lsn:ecology/feeding-ecology-nutrition-and-geophagy-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -424,6 +439,11 @@
             {
               "id": "lsn:ecology/ontogeny-and-life-history-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -444,6 +464,11 @@
             {
               "id": "lsn:ecology/ontogeny-and-life-history-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
@@ -509,6 +534,9 @@
             {
               "id": "lsn:ecology/paleoecology-and-megafaunal-extinction-terms",
               "title": "Термины",
+              "auto_title": {
+                "kind": "terms"
+              },
               "review": {
                 "status": "draft"
               },
@@ -537,6 +565,11 @@
             {
               "id": "lsn:ecology/thermoregulation-and-climate-stress-biophysics-1",
               "title": "Вопросы 1–4",
+              "auto_title": {
+                "kind": "questions",
+                "from": 1,
+                "to": 4
+              },
               "review": {
                 "status": "draft"
               },
@@ -557,6 +590,11 @@
             {
               "id": "lsn:ecology/thermoregulation-and-climate-stress-biophysics-2",
               "title": "Вопросы 5–8",
+              "auto_title": {
+                "kind": "questions",
+                "from": 5,
+                "to": 8
+              },
               "review": {
                 "status": "draft"
               },
