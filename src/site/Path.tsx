@@ -12,7 +12,8 @@ import { CountsBar, ErrorBox, LangSwitch, Loading, Page, Progress, StatusBadge, 
 
 const UNIT_COLORS = ['var(--green)', 'var(--blue)', 'var(--terra)', '#9b6bd1', 'var(--gold-d)'];
 const MASCOT_POSES = ['hello', 'onward', 'explain', 'threeq'] as const;
-const WAVE = [0, -42, -66, -42, 0, 42, 66, 42];
+/** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
+const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
 export const REVIEW_PREFIX = 'review:';
 const REVIEW_MIN = 3;
 
@@ -66,6 +67,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         const ut = locUnitTitle(u, ov);
         const src = u.library_book_id ? sources.get(`src:elephantology/${u.library_book_id}`) : undefined;
         const mine = nodes.filter((n) => n.unitIndex === ui);
+        const before = nodes.filter((n) => n.unitIndex < ui).length;
         const color = UNIT_COLORS[ui % UNIT_COLORS.length];
         return (
           <section key={u.id} id={u.id} className="unit" style={{ ['--unit' as string]: color }}>
@@ -75,7 +77,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             </div>
             <div className="path">
               {mine.map((n, i) => {
-                const off = WAVE[i % WAVE.length];
+                const off = waveOffset(before + i);
                 const isCur = current?.id === n.id;
                 const isOpen = open === n.id;
                 const ll = n.lesson ? locLesson(n.lesson, ov) : null;
@@ -84,7 +86,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                 const go = n.kind === 'review' ? href.lesson(course.slug, n.id) : href.lesson(course.slug, n.lesson!.id);
                 const rec = p.lessons[n.id];
                 return (
-                  <div key={n.id} className={`nodebox${isCur ? ' cur' : ''}`} style={{ marginLeft: off * 2 }}>
+                  <div key={n.id} className={`nodebox${isCur ? ' cur' : ''}`} style={{ left: off }}>
                     {i % 3 === 1 && <span className="mascot-slot" style={{ [off >= 0 ? 'right' : 'left']: 96 }} aria-hidden><Mascot pose={MASCOT_POSES[(ui + i) % MASCOT_POSES.length]} size={104} /></span>}
                     {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
                     {isCur && <span className="ring"><i /></span>}

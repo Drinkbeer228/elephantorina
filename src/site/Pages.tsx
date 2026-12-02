@@ -23,10 +23,12 @@ export function useLegacyMigration() {
   }, []);
 }
 
+const NO_TOPIC = '__none';
 export function Library({ source }: { source?: string }) {
   const { t } = useT();
   const man = useAsync(loadManifest, []);
   const [q, setQ] = useState('');
+  const [topic, setTopic] = useState('');
   useEffect(() => {
     if (man.state === 'ready' && source) document.getElementById(source)?.scrollIntoView({ block: 'center' });
   }, [man.state, source]);
@@ -35,34 +37,35 @@ export function Library({ source }: { source?: string }) {
   const m = man.value;
   const ql = q.trim().toLowerCase();
   const match = (s: SiteSource) => !ql || `${s.title} ${(s.authors ?? []).join(' ')} ${s.year ?? ''} ${s.library_book_id ?? ''}`.toLowerCase().includes(ql);
-  const checked = m.sources.filter((s) => s.bibliography_status === 'verified' && match(s));
-  const articles = m.sources.filter((s) => s.bibliography_status !== 'verified' && match(s));
   const courseOf = new Map(m.courses.map((c) => [c.id, c]));
-  const card = (s: SiteSource) => (
-    <article key={s.id} id={s.id} className={`src${source === s.id ? ' hl' : ''}`}>
-      <div className="row tight"><span className="tag">{t(`lib.kind.${s.kind}` as Key)}</span>
-        <span className={`tag ${s.bibliography_status === 'verified' ? 'tg' : 'tw'}`}>{s.bibliography_status === 'verified' ? t('lib.bib.verified') : t('lib.bib.unverified')}</span>
-        <span className="tag">{t(`lib.rights.${s.rights}` as Key)}</span></div>
-      <h3 lang={s.library_book_id ? 'ru' : undefined}>{s.citation ?? s.title}</h3>
-      {s.library_book_id && <div className="small mut">{t('lib.articleOf', { id: s.library_book_id })}</div>}
-      <div className="small row tight">{s.doi && <a href={`https://doi.org/${s.doi}`} target="_blank" rel="noreferrer">DOI</a>}{s.url && <a href={s.url} target="_blank" rel="noreferrer">{t('lib.read')}</a>}</div>
-      {s.checked_via && <div className="small mut" lang="ru">{t('lib.checkedVia', { via: s.checked_via, date: s.checked_at ?? '—' })}</div>}
-      {s.used_in.length > 0 ? (
-        <details><summary className="small">{t('lib.usedIn', { n: s.used_in.length })}</summary>
-          <ul className="small">{s.used_in.slice(0, 40).map((u) => <li key={u.lesson}><a href={href.lesson(courseOf.get(u.course)?.slug ?? '', u.lesson)}>{courseOf.get(u.course)?.title}: {u.lessonTitle}</a></li>)}</ul></details>
-      ) : <div className="small mut">{t('lib.unused')}</div>}
-    </article>
-  );
+  const bySource = (s: SiteSource) => new Set(s.used_in.map((u) => u.course));
+  const visible = m.sources.filter((s) => match(s) && (!topic || (topic === NO_TOPIC ? s.used_in.length === 0 : bySource(s).has(topic))));
+  const countFor = (cid: string) => m.sources.filter((s) => bySource(s).has(cid)).length;
+  const loose = m.sources.filter((s) => s.used_in.length === 0).length;
+  const card = (s: SiteSource) => {
+    const title = s.citation ?? s.title;
+    return (
+      <article key={s.id} id={s.id} className={`src${source === s.id ? ' hl' : ''}`}>
+        <h3 lang={s.library_book_id ? 'ru' : undefined}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{title}</a> : title}</h3>
+        {s.used_in.length > 0 && (
+          <details><summary className="small">{t('lib.usedIn', { n: s.used_in.length })}</summary>
+            <ul className="small">{s.used_in.slice(0, 40).map((u) => <li key={u.lesson}><a href={href.lesson(courseOf.get(u.course)?.slug ?? '', u.lesson)}>{courseOf.get(u.course)?.title}: {u.lessonTitle}</a></li>)}</ul></details>
+        )}
+      </article>
+    );
+  };
   return (
     <Page title={t('lib.title')}>
       <LibTabs active="sources" />
       <p className="mut">{t('lib.intro')}</p>
+      <div className="topics" role="tablist" aria-label={t('lib.topics')}>
+        <button className={`topic${topic === '' ? ' on' : ''}`} onClick={() => setTopic('')}>{t('lib.all')} <span className="mut">{m.sources.length}</span></button>
+        {m.courses.map((c) => <button key={c.id} className={`topic${topic === c.id ? ' on' : ''}`} onClick={() => setTopic(c.id)}>{c.title} <span className="mut">{countFor(c.id)}</span></button>)}
+        {loose > 0 && <button className={`topic${topic === NO_TOPIC ? ' on' : ''}`} onClick={() => setTopic(NO_TOPIC)}>{t('lib.loose')} <span className="mut">{loose}</span></button>}
+      </div>
       <input className="search" type="search" placeholder={t('lib.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('lib.search')} />
-      <h2>{t('lib.checked', { n: checked.length })}</h2>
-      {checked.map(card)}
-      <h2>{t('lib.articles', { n: articles.length })}</h2>
-      <p className="small mut">{t('lib.articlesNote')}</p>
-      {articles.map(card)}
+      <p className="small mut">{t('lib.shown', { n: visible.length })}</p>
+      {visible.map(card)}
     </Page>
   );
 }
