@@ -54,6 +54,19 @@ ok((await page.textContent('.pop')).includes('+10 опыта'), 'путь: ка�
 await page.click('.pop .btn');
 await page.waitForSelector('.md');
 ok(page.url().includes('#/lesson/who-is-the-elephant/'), 'путь: «Начать» открывает урок');
+await page.waitForSelector('.lbar .x');
+await page.locator('.lbar .x').click();
+ok(await page.locator('.leavebox').count() === 1 && page.url().includes('#/lesson/'), 'урок: «✕» спрашивает подтверждение и не уходит');
+await page.locator('.leavebox .go').click();
+ok(await page.locator('.leavebox').count() === 0 && page.url().includes('#/lesson/'), 'урок: «Остаться» закрывает вопрос');
+await page.goBack();
+await page.waitForTimeout(300);
+ok(await page.locator('.leavebox').count() === 1 && page.url().includes('#/lesson/'), 'урок: «назад» браузера тоже спрашивает');
+await page.locator('.leavebox .btn').click();
+await page.waitForFunction(() => !location.hash.includes('#/lesson/'));
+ok(!page.url().includes('#/lesson/'), 'урок: «Выйти» уходит из урока');
+await page.goBack().catch(() => {});
+await page.goto(BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-1-species', { waitUntil: 'load' });
 
 // Список курсов.
 await goto(page, BASE + '#/courses');
