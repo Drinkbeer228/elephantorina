@@ -1,0 +1,49 @@
+/**
+ * Тексты содержимого на выбранном языке: оригинал плюс перевод, если он есть и не устарел.
+ * Порядок вариантов у перевода совпадает с оригиналом, поэтому ответы и прогресс не зависят от языка.
+ */
+import type { Exercise, IntroCard, Term } from '../content-model/types';
+import type { CourseOverlay, LangManifest, ShownStatus, SiteLesson, TItem } from '../content-model/siteData';
+
+export interface Loc<T> { text: T; translated: boolean; tstatus?: ShownStatus }
+
+const pick = <T>(orig: T, item: TItem<Partial<T>> | undefined): Loc<T> => (item ? { text: { ...orig, ...item.text }, translated: true, tstatus: item.status } : { text: orig, translated: false });
+
+export function locCourseMeta(c: { id: string; title: string; subtitle?: string }, lm: LangManifest | null): Loc<{ title: string; subtitle?: string }> {
+  return pick({ title: c.title, ...(c.subtitle ? { subtitle: c.subtitle } : {}) }, lm?.courses[c.id]);
+}
+export function locUnitTitle(u: { id: string; title: string }, ov: CourseOverlay | null): Loc<string> {
+  const it = ov?.units[u.id];
+  return it ? { text: it.text.title, translated: true, tstatus: it.status } : { text: u.title, translated: false };
+}
+export function locLesson(l: SiteLesson, ov: CourseOverlay | null): Loc<{ title: string; cards: IntroCard[] }> & { cardsTranslated: boolean } {
+  const it = ov?.lessons[l.id];
+  if (!it) return { text: { title: l.title, cards: l.cards }, translated: false, cardsTranslated: false };
+  const tc = it.text.cards;
+  const cards = l.cards.map((c, i) => ({ ...c, ...(tc?.[i] ?? {}) }));
+  return { text: { title: it.text.title, cards }, translated: true, tstatus: it.status, cardsTranslated: !!tc && tc.length === l.cards.length };
+}
+
+export type LocExercise =
+  | { kind: 'choice'; prompt: string; options: string[]; explanation: string; notes: (string | null)[] }
+  | { kind: 'case'; title: string; situation: string; options: { text: string; feedback: string }[] };
+
+export function locExercise(e: Exercise, ov: CourseOverlay | null): Loc<LocExercise> {
+  const it = ov?.exercises[e.id];
+  if (e.type === 'single_choice') {
+    const orig: LocExercise = { kind: 'choice', prompt: e.prompt, options: e.options, explanation: e.explanation, notes: e.option_notes ?? e.options.map(() => null) };
+    const t = it?.text as { prompt?: string; options?: string[]; explanation?: string; option_notes?: (string | null)[] } | undefined;
+    if (!t || !t.prompt || t.options?.length !== e.options.length) return { text: orig, translated: false };
+    return { text: { kind: 'choice', prompt: t.prompt, options: t.options, explanation: t.explanation ?? e.explanation, notes: t.option_notes ?? orig.notes }, translated: true, tstatus: it!.status };
+  }
+  const orig: LocExercise = { kind: 'case', title: e.title, situation: e.situation, options: e.options.map((o) => ({ text: o.text, feedback: o.feedback })) };
+  const t = it?.text as { title?: string; situation?: string; options?: { text: string; feedback: string }[] } | undefined;
+  if (!t || !t.situation || t.options?.length !== e.options.length) return { text: orig, translated: false };
+  return { text: { kind: 'case', title: t.title ?? e.title, situation: t.situation, options: t.options }, translated: true, tstatus: it!.status };
+}
+
+export function locTerm(t: Term, ov: { terms?: CourseOverlay['terms'] } | Record<string, TItem<{ term: string; definition: string }>> | null): Loc<{ term: string; definition: string }> {
+  const m = ov && 'terms' in ov ? (ov as { terms?: CourseOverlay['terms'] }).terms : (ov as Record<string, TItem<{ term: string; definition: string }>> | null);
+  const it = m?.[t.id];
+  return it ? { text: { term: it.text.term, definition: it.text.definition }, translated: true, tstatus: it.status } : { text: { term: t.term, definition: t.definition }, translated: false };
+}

@@ -54,3 +54,7 @@ h1{font-size:26px;margin:.2em 0 .3em}h2{font-size:20px;margin:1.2em 0 .4em}h3{fo
 .stand-diagram{margin:10px 0}.stand-diagram svg{width:100%;height:auto;display:block}.stand-diagram-cap{font-size:13px;color:var(--mut);margin-top:4px}
 .srclink{text-decoration:underline}
 @media (prefers-reduced-motion:no-preference){.node:hover .circ{transform:translateY(-2px)}}
+.langs{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.langs button{border:0;background:var(--paper);padding:4px 10px;font-size:13px;font-weight:700;color:var(--mut)}.langs button.on{background:var(--green);color:#fff}
+.badge.tb{background:#e6eaf6;color:#27407a;border-color:#bcc8e6}.t-editorial{background:#dbe4f7}.t-expert{background:#27407a;color:#fff}
+.fallback{margin:4px 0}

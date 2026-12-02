@@ -1,6 +1,7 @@
 /** Загрузка данных сайта: манифест, курсы, глоссарий, таблица прежних id. Каждый файл — один раз. */
 import { useEffect, useState } from 'react';
-import type { GlossaryEntry, Manifest, SiteCourse, SiteData } from '../content-model/siteData';
+import type { CourseOverlay, GlossaryEntry, LangManifest, Manifest, SiteCourse, SiteData, TItem } from '../content-model/siteData';
+import type { Lang } from './i18n';
 
 const base = () => import.meta.env.BASE_URL.replace(/\/?$/, '/');
 let version = '';
@@ -28,6 +29,23 @@ export const loadManifest = async (): Promise<Manifest> => {
 export const loadCourse = async (slug: string): Promise<SiteCourse> => { await loadManifest(); return load<SiteCourse>(`content/courses/${slug}.json`); };
 export const loadGlossary = async (): Promise<GlossaryEntry[]> => { await loadManifest(); return load<GlossaryEntry[]>('content/glossary.json'); };
 export const loadIdMap = async (): Promise<SiteData['idMap']> => { await loadManifest(); return load<SiteData['idMap']>('content/id-map.json'); };
+
+/** Переводы: манифест языка и наложения курсов. Для русского — ничего (оригинал). Файлы запрашиваются, только если они есть. */
+export const loadLangManifest = async (lang: Lang): Promise<LangManifest | null> => {
+  if (lang === 'ru') return null;
+  await loadManifest();
+  return load<LangManifest>(`content/i18n/${lang}/manifest.json`).catch(() => null);
+};
+export const loadLangCourse = async (lang: Lang, slug: string): Promise<CourseOverlay | null> => {
+  const lm = await loadLangManifest(lang);
+  if (!lm || !lm.overlays.includes(slug)) return null;
+  return load<CourseOverlay>(`content/i18n/${lang}/courses/${slug}.json`).catch(() => null);
+};
+export const loadLangGlossary = async (lang: Lang): Promise<Record<string, TItem<{ term: string; definition: string }>> | null> => {
+  if (lang === 'ru') return null;
+  await loadManifest();
+  return load<Record<string, TItem<{ term: string; definition: string }>>>(`content/i18n/${lang}/glossary.json`).catch(() => null);
+};
 
 export type Async<T> = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; value: T };
 

@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { en } from './messages.en';
+import { ru } from './messages.ru';
+import { detectLang, translate, translatePlural } from './i18n';
+import { locExercise, locLesson } from './localize';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+test('в английском словаре те же ключи, что в русском, и те же подстановки', () => {
+  const rk = Object.keys(ru).sort();
+  assert.deepEqual(Object.keys(en).sort(), rk);
+  const ph = (m: unknown) => (typeof m === 'string' ? [m] : Object.values(m as Record<string, string>)).flatMap((s) => [...s.matchAll(/\{(\w+)\}/g)].map((x) => x[1])).sort().filter((x, i, a) => a.indexOf(x) === i).join(',');
+  for (const k of rk as (keyof typeof ru)[]) {
+    assert.equal(ph(en[k]), ph(ru[k]), `подстановки в «${k}»`);
+    const e = en[k];
+    if (typeof ru[k] === 'object') assert.equal(typeof e, 'object', `«${k}» должен иметь формы числа`);
+    assert.notEqual(typeof e === 'string' ? e.trim() : 'x', '', k);
+  }
+});
+
+test('английский текст не содержит кириллицы', () => {
+  for (const [k, v] of Object.entries(en)) for (const s of typeof v === 'string' ? [v] : Object.values(v)) assert.ok(!/[А-Яа-яЁё]/.test(s ?? ''), `кириллица в «${k}»`);
+});
+
+test('язык по умолчанию: выбор, затем адрес, затем язык браузера', () => {
+  const st = (v: string | null) => ({ getItem: () => v });
+  assert.equal(detectLang(st('en'), '', 'ru-RU'), 'en');
+  assert.equal(detectLang(st('ru'), '', 'en-US'), 'ru');
+  assert.equal(detectLang(st(null), '?lang=en', 'ru'), 'en');
+  assert.equal(detectLang(st(null), '', 'ru-RU'), 'ru');
+  assert.equal(detectLang(st(null), '', 'de-DE'), 'en');
+  assert.equal(detectLang(undefined, '', undefined), 'ru');
+  assert.equal(detectLang(st('xx'), '', 'en'), 'en');
+});
+
+test('множественные числа: русский — три формы, английский — две', () => {
+  assert.equal(translatePlural('ru', 'lesson', 1), 'урок');
+  assert.equal(translatePlural('ru', 'lesson', 3), 'урока');
+  assert.equal(translatePlural('ru', 'lesson', 11), 'уроков');
+  assert.equal(translatePlural('en', 'lesson', 1), 'lesson');
+  assert.equal(translatePlural('en', 'lesson', 5), 'lessons');
+  assert.equal(translate('en', 'home.checked', { n: 3, total: 9 }), 'Checked: 3 of 9');
+});
+
+test('перевод содержимого: при отсутствии перевода показывается оригинал; порядок вариантов сохраняется', () => {
+  const e = { id: 'ex:a', legacy_ids: [], type: 'single_choice' as const, prompt: 'В', options: ['а', 'б', 'в'], correct_index: 1, explanation: 'п', option_notes: ['x', null, 'z'], source_refs: [], review: { status: 'draft' as const }, origin: { kind: 'topic-file' as const, ref: '' } };
+  assert.equal(locExercise(e, null).translated, false);
+  assert.equal(locExercise(e, null).text.kind === 'choice' && locExercise(e, null).text.options[1], 'б');
+  const ov = { lang: 'en' as const, units: {}, lessons: {}, terms: {}, exercises: { 'ex:a': { status: 'draft' as const, text: { prompt: 'Q', options: ['a', 'b', 'c'], explanation: 'e', option_notes: ['x', null, 'z'] } } } };
+  const l = locExercise(e, ov);
+  assert.equal(l.translated, true);
+  assert.equal(l.text.kind === 'choice' && l.text.options[1], 'b');
+  // перевод с другим числом вариантов не принимается
+  const bad = { ...ov, exercises: { 'ex:a': { status: 'draft' as const, text: { prompt: 'Q', options: ['a', 'b'], explanation: 'e' } } } };
+  assert.equal(locExercise(e, bad).translated, false);
+});
+
+test('название урока можно перевести без карточек: карточки остаются русскими', () => {
+  const lesson = { id: 'lsn:x', title: 'Урок', status: 'draft' as const, review: { status: 'draft' as const }, cards: [{ heading: 'З', body: 'Т' }], source_ids: [], legacy_lesson_ids: [], exercises: [], terms: [] };
+  const ov = { lang: 'en' as const, units: {}, exercises: {}, terms: {}, lessons: { 'lsn:x': { status: 'draft' as const, text: { title: 'Lesson' } } } };
+  const r = locLesson(lesson, ov);
+  assert.equal(r.text.title, 'Lesson');
+  assert.equal(r.cardsTranslated, false);
+  assert.equal(r.text.cards[0].heading, 'З');
+});
+
+test('в исходниках сайта нет русских строк в разметке (всё идёт через словарь)', () => {
+  const dir = fileURLToPath(new URL('.', import.meta.url));
+  const files = readdirSync(dir).filter((f) => /\.tsx$/.test(f) && f !== 'md.tsx');
+  for (const f of files) {
+    const text = readFileSync(join(dir, f), 'utf8');
+    // Строки внутри JSX-текста и атрибутов: кириллица допустима только в комментариях.
+    const noComments = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\/\/ [^\n]*$/gm, '');
+    const hits = noComments.match(/[А-Яа-яЁё]{3,}/g);
+    assert.equal(hits, null, `${f}: русский текст в разметке: ${hits?.slice(0, 3).join(', ')}`);
+  }
+});

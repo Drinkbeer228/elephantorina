@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { BankFile, ContentSet, CoursesFile, IdMapFile, SourcesFile } from '../../src/content-model/types';
+import type { TranslationFile } from '../../src/content-model/i18n';
 
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const CONTENT = join(ROOT, 'content');
@@ -32,5 +33,15 @@ export function loadContent(dir = CONTENT): ContentSet {
   const banks = jsonFiles(join(dir, 'bank'))
     .sort()
     .map((p) => ({ path: relative(dir, p).replace(/\\/g, '/'), file: read<BankFile>(p) }));
-  return { sources, banks, courses, idMap };
+  const translations: NonNullable<ContentSet['translations']> = [];
+  try {
+    for (const lang of readdirSync(join(dir, 'i18n'))) {
+      for (const f of readdirSync(join(dir, 'i18n', lang)).filter((n) => n.endsWith('.json')).sort()) {
+        translations.push({ path: `i18n/${lang}/${f}`, file: read<TranslationFile>(join(dir, 'i18n', lang, f)) });
+      }
+    }
+  } catch {
+    // переводов пока нет
+  }
+  return { sources, banks, courses, idMap, translations };
 }
