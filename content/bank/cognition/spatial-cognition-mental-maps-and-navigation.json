@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/cognition/spatial-cognition-mental-maps-and-navigation",
+  "exercises": [
+    {
+      "id": "ex:step-5-28-1-4",
+      "legacy_ids": [
+        "step-5-28-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/spatial-cognition-mental-maps-and-navigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-28-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое поведение африканских слонов в эксперименте Люси Бейтс (Bates et al., 2008) доказало, что они обладают сверхемкой рабочей памятью и отслеживают расположение сородичей вне зоны видимости?",
+      "options": [
+        "Слоны проявляли повышенный ольфакторный интерес (trunk reaching), когда находили на тропе впереди себя запах члена семьи, идущего позади них",
+        "Слоны запоминали распознавание 10 различных цветов за один заход",
+        "Слоны закапывали запасы воды под землю и находили их по компасу",
+        "Слоны бежали назад к началу маршрута при любом запахе мочи"
+      ],
+      "correct_index": 0,
+      "explanation": "Реакция на нарушение ожидания (Expectancy-Violation) при обнаружении запаха идущего сзади родственника доказала, что слоны удерживают в памяти ментальную карту расположения 17–30 членов группы.",
+      "option_notes": [
+        null,
+        "Неверно! Эксперимент был основан на запаховых маркерах мочи и пространственном отслеживании kin-особей.",
+        "Неверно! Закапывание запасов воды по компасу не является фиксированным механизмом навигации слонов.",
+        "Неверно! Слоны не убегали, а внимательно обследовали неожиданный запах хоботом."
+      ]
+    },
+    {
+      "id": "ex:step-5-28-1-6",
+      "legacy_ids": [
+        "step-5-28-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/spatial-cognition-mental-maps-and-navigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-28-1"
+      },
+      "type": "case_decision",
+      "title": "Навигационные решения при катастрофической засухе",
+      "subject": {
+        "name": "Матриарх Echo (52 года) и семейная группа AA",
+        "age": 52,
+        "role": "Принятие навигационного решения во время экстремальной засухи"
+      },
+      "situation": "В национальном парке началась катастрофическая засуха: близлежащие болотные водопои полностью высохли. Молодая 22-летняя самка предлагает остаться около высохшего источника. 52-летняя матриарх Echo разворачивает семью и уводит ее на 180 км в незнакомый для молодых особей горный район. Какое научное объяснение описывает действия матриарха?",
+      "options": [
+        {
+          "text": "Действия Echo хаотичны и вызваны паническим старческим слабоумием",
+          "correct": false,
+          "feedback": "Ошибка! Опытные матриархи демонстрируют высший уровень экологических знаний, обеспечивающий выживание всей группы."
+        },
+        {
+          "text": "Echo использует долгосрочную гиппокампальную когнитивную карту: она помнит изолированный незамерзающий источник, который посещала во время аналогичной засухи 35 лет назад",
+          "correct": true,
+          "feedback": "Научно верно! Долгосрочная пространственная память старых матриархов сохраняет редкие маршруты выживания и снижает смертность молодняка."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-5-28-1-5#0",
+      "legacy_ids": [
+        "step-5-28-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/spatial-cognition-mental-maps-and-navigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-28-1"
+      },
+      "term": "Expectancy-Violation Paradigm",
+      "definition": "Экспериментальный метод фиксации удивления при обнаружении объекта или запаха в неожиданном пространственном месте."
+    },
+    {
+      "id": "tm:step-5-28-1-5#1",
+      "legacy_ids": [
+        "step-5-28-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/spatial-cognition-mental-maps-and-navigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-28-1"
+      },
+      "term": "Working Memory Capacity",
+      "definition": "Объем рабочей памяти слона, позволяющий одновременно отслеживать и обновлять координаты 17–30 членов семьи."
+    },
+    {
+      "id": "tm:step-5-28-1-5#2",
+      "legacy_ids": [
+        "step-5-28-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/spatial-cognition-mental-maps-and-navigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-28-1"
+      },
+      "term": "Cognitive Map",
+      "definition": "Детализированная гиппокампальная ментальная карта ландшафта, ресурсов и троп на площади в тысячи кв. км."
+    },
+    {
+      "id": "tm:step-5-28-1-5#3",
+      "legacy_ids": [
+        "step-5-28-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/spatial-cognition-mental-maps-and-navigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-28-1"
+      },
+      "term": "Least-Cost Path",
+      "definition": "Навигационная стратегия выбора маршрутов с минимальным уклоном для оптимизации энергетических затрат."
+    }
+  ]
+}

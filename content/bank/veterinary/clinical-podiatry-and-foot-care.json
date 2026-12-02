@@ -1,0 +1,160 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/veterinary/clinical-podiatry-and-foot-care",
+  "exercises": [
+    {
+      "id": "ex:step-3-6-1-4",
+      "legacy_ids": [
+        "step-3-6-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/clinical-podiatry-and-foot-care",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-6-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какова минимальная безопасная толщина роговой подошвы, которая должна оставаться при ортопедической расчистке?",
+      "options": [
+        "Не менее 5 мм",
+        "Не менее 10 мм",
+        "Не менее 15–22 мм",
+        "Не менее 30 мм"
+      ],
+      "correct_index": 2,
+      "explanation": "Безопасная толщина роговой подошвы должна составлять не менее 15–22 мм. Истончение подошвы менее 15 мм лишает сосочковый слой механической защиты и приводит к прямой бактериальной пенетрации."
+    },
+    {
+      "id": "ex:step-3-6-1-6",
+      "legacy_ids": [
+        "step-3-6-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/clinical-podiatry-and-foot-care",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-6-1"
+      },
+      "type": "case_decision",
+      "title": "Пододерматит II стадии",
+      "subject": {
+        "name": "Взрослая азиатская слониха",
+        "age": 25,
+        "role": "Содержание на бетонном полу вольера"
+      },
+      "situation": "При плановом осмотре стопы выявлены эрозивные дефекты глубиной 3–4 мм с черным «тряпичным» рогом и гнилостным запахом в межпальцевых складках задних конечностей. Слониха демонстрирует лёгкую опорную хромоту. Ваши действия?",
+      "options": [
+        {
+          "text": "Ограничиться промыванием водой и наблюдением — возможно, само заживёт",
+          "correct": false,
+          "feedback": "НЕДОПУСТИМО! Эрозивные дефекты 3–4 мм с гнилостным запахом = II стадия пододерматита по Фаулеру. Без кюретажа и антимикробной терапии процесс прогрессирует до III стадии (абсцесс) за 2–3 недели. Микробиология: Fusobacterium necrophorum + Trueperella pyogenes (85% случаев)."
+        },
+        {
+          "text": "Выполнить кюретаж рога, обработать 37.5% нафтенатом меди (Копертокс), назначить Метронидазол 15 мг/кг IV и усилить подстилку",
+          "correct": true,
+          "feedback": "ВЕРНО! Вы действуете по протоколу II стадии: кюретаж некротизированного рога + Копертокс (нафтенат меди) для антисептики + Метронидазол 15 мг/кг IV против анаэробов + улучшение условий содержания (сухая подстилка, увеличение площади движения). Прогноз благоприятный при соблюдении протокола."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-6-1-5#0",
+      "legacy_ids": [
+        "step-3-6-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/clinical-podiatry-and-foot-care",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-6-1"
+      },
+      "term": "Копертокс",
+      "definition": "37.5% нафтенат меди — препарат для обработки эрозивных дефектов II стадии пододерматита после кюретажа рога."
+    },
+    {
+      "id": "tm:step-3-6-1-5#1",
+      "legacy_ids": [
+        "step-3-6-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/clinical-podiatry-and-foot-care",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-6-1"
+      },
+      "term": "Epsom-соль",
+      "definition": "Сульфат магния (200–300 г на 10 л воды) для терапевтических вытягивающих ванн при абсцессах III стадии."
+    },
+    {
+      "id": "tm:step-3-6-1-5#2",
+      "legacy_ids": [
+        "step-3-6-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/clinical-podiatry-and-foot-care",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-6-1"
+      },
+      "term": "IVRP",
+      "definition": "Внутриартериальная регионарная перфузия — метод создания локальной концентрации антибиотика в костной ткани фаланг, превышающей системную дозу в 50–100 раз."
+    },
+    {
+      "id": "tm:step-3-6-1-5#3",
+      "legacy_ids": [
+        "step-3-6-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/clinical-podiatry-and-foot-care",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-6-1"
+      },
+      "term": "Elephant Boots",
+      "definition": "Съемный полиуретановый ботинок с мягкой подушкой 2.5 см для изоляции раны. Ношение ограничено 6 часами в сутки."
+    }
+  ]
+}

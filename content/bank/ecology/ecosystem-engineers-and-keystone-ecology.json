@@ -1,0 +1,324 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+  "exercises": [
+    {
+      "id": "ex:step-6-31-1-4",
+      "legacy_ids": [
+        "step-6-31-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-31-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какая ключевая экосистемная функция делает слонов облигатными «садовниками леса» (megagardeners) для реликтовых тропических деревьев (например, Panda oleosa и Balanites wilsoniana)?",
+      "options": [
+        "Способность заглатывать крупные семена (>5–10 см), скарифицировать их в ЖКТ и транспортировать на расстояние до 50–65 км",
+        "Закапывание семян в землю передними ногами на глубину 2 метра",
+        "Опыление цветков с помощью кончика хобота",
+        "Очистка коры деревьев от лишайников и мхов"
+      ],
+      "correct_index": 0,
+      "explanation": "Слоны заглатывают гигантские плоды, недоступные другим животным, скарифицируют их твердую оболочку в ЖКТ и переносят на расстояния до 50–65 км.",
+      "option_notes": [
+        null,
+        "Неверно! Слоны не закапывают семена ногами, а рассеивают их естественным путем с фекалиями.",
+        "Неверно! Слоны не являются опылителями цветков хоботом.",
+        "Неверно! Очистка коры от лишайников не относится к механизму лесной мегазоохории."
+      ]
+    },
+    {
+      "id": "ex:step-6-31-1-6",
+      "legacy_ids": [
+        "step-6-31-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-31-1"
+      },
+      "type": "case_decision",
+      "title": "Экологический симулятор: Ликвидация конфликта HEC у фермерских полей",
+      "subject": {
+        "name": "Фермерская община на границе с национальным парком",
+        "age": 2026,
+        "role": "Разработка нелетальной защиты урожая от набегов слонов"
+      },
+      "situation": "Семейные группы слонов регулярно выходят из парка на ночную фуражировку на кукурузные поля. Местные жители предлагают установить электрический забор высокого напряжения или отстреливать вожаков. Эколог предлагает внедрить систему Beehive Fences (защитные ульи с живыми пчелами вдоль границы полей). Какое решение наиболее эффективно и экологически безопасно?",
+      "options": [
+        {
+          "text": "Поддержать отстрел вожаков, чтобы заставить стадо бояться полей",
+          "correct": false,
+          "feedback": "Ошибка! Отстрел опытных особей разрушает социальную структуру, спровоцирует агрессию сирот и усилит набеги на поля."
+        },
+        {
+          "text": "Внедрить систему Beehive Fences! Акустика роя и страх укусов пчел заставят слонов отступить, а ульи принесут общине дополнительный доход от меда",
+          "correct": true,
+          "feedback": "Научно верно! Beehive Fences обеспечивает 80–90% детерренцию набегов, сохраняет жизни слонов и дает экономический профит местным жителям."
+        }
+      ]
+    },
+    {
+      "id": "ex:step-9-50-1-4",
+      "legacy_ids": [
+        "step-9-50-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-50-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое биоценотическое последствие, известное как «Синдром распада экосистемы» (Ecosystem Breakdown Syndrome), наблюдается в тропических лесах и саваннах при полной экстирпации (исчезновении) слонов?",
+      "options": [
+        "Прекращение возобновления крупносемянных деревьев, зарастание саванн монокультурным кустарником и гибель животных в сухой сезон из-за отсутствия гидравлических ям",
+        "Мгновенное превращение тропического леса в песчаную пустыню за 24 часа",
+        "Увеличение численности всех видов травоядных в 100 раз",
+        "Полное исчезновение кислорода в атмосфере"
+      ],
+      "correct_index": 0,
+      "explanation": "Утеря слонов прекращает скарификацию семян, блокирует дальнюю эндозоохорию, ведет к кустарниковой сукцессии саванн и лишает животных источника воды в сухой сезон.",
+      "option_notes": [
+        null,
+        "Неверно! Лес не превращается в пустыню за сутки, а постепенно деградирует из-за утраты видов растений.",
+        "Неверно! Численность мезогербиворов падает из-за ухудшения кормовой базы и отсутствия воды.",
+        "Неверно! Исчезновение слонов не обнуляет атмосферный кислород."
+      ]
+    },
+    {
+      "id": "ex:step-9-50-1-6",
+      "legacy_ids": [
+        "step-9-50-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-50-1"
+      },
+      "type": "case_decision",
+      "title": "Экологический симулятор: Диагностика синдрома распада экосистемы в лесном заповеднике",
+      "subject": {
+        "name": "Тропический лесной заповедник (Бассейн Конго)",
+        "age": 2026,
+        "role": "Аудит биоразнообразия после 20 лет отсутствия слонов"
+      },
+      "situation": "В заповеднике 20 лет назад были полностью браконьерски уничтожены лесные слоны (Loxodonta cyclotis). Ботанический аудит показал, что старые ценные деревья Panda oleosa доживают свой век, а новые проростки полностью отсутствуют. Лесничий заявляет, что деревья перестали расти из-за вредных насекомых. Каково верное научное заключение?",
+      "options": [
+        {
+          "text": "Согласиться с лесничим: необходимо обработать весь лес химикатами от насекомых",
+          "correct": false,
+          "feedback": "Ошибка! Химикаты отравят биоценоз, но не решат проблему прорастания твердых семян."
+        },
+        {
+          "text": "Опровергнуть! Причина — синдром распада экосистемы из-за утери слонов: семена Panda oleosa имеют толстую косточку и требуют желудочной скарификации и эндозоохории слонов для прорастания",
+          "correct": true,
+          "feedback": "Научно верно! Без прохождения через ЖКТ слонов твердые семена Panda oleosa не могут прорасти, что приводит к угасанию популяций деревьев."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-6-31-1-5#0",
+      "legacy_ids": [
+        "step-6-31-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-31-1"
+      },
+      "term": "Keystone Species",
+      "definition": "Ключевой вид, чье присутствие детерминирует структуру и устойчивость всего биоценоза."
+    },
+    {
+      "id": "tm:step-6-31-1-5#1",
+      "legacy_ids": [
+        "step-6-31-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-31-1"
+      },
+      "term": "Megazoochory (Мегазоохория)",
+      "definition": "Распространение крупных семян (>5 см) через пищеварительный тракт мегафауны на дальние расстояния."
+    },
+    {
+      "id": "tm:step-6-31-1-5#2",
+      "legacy_ids": [
+        "step-6-31-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-31-1"
+      },
+      "term": "Гидрологическое бурение",
+      "definition": "Раскапывание песчаных русел пересохших рек на глубину 1.0–1.5 м для доступа к грунтовым водам."
+    },
+    {
+      "id": "tm:step-6-31-1-5#3",
+      "legacy_ids": [
+        "step-6-31-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-31-1"
+      },
+      "term": "Beehive Fences",
+      "definition": "Заборы с ульями африканских пчел, использующие естественный страх слонов перед укусами для защиты полей."
+    },
+    {
+      "id": "tm:step-9-50-1-5#0",
+      "legacy_ids": [
+        "step-9-50-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-50-1"
+      },
+      "term": "Ecosystem Engineer",
+      "definition": "Организм, физически преобразующий структуры ландшафта и создающий новые микробиотопы для других видов."
+    },
+    {
+      "id": "tm:step-9-50-1-5#1",
+      "legacy_ids": [
+        "step-9-50-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-50-1"
+      },
+      "term": "Sand River Digging",
+      "definition": "Выкапывание слонами гидравлических ям в песчаных руслах рек, обеспечивающее водой всю экосистему сухой сезон."
+    },
+    {
+      "id": "tm:step-9-50-1-5#2",
+      "legacy_ids": [
+        "step-9-50-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-50-1"
+      },
+      "term": "Эндозоохория (Endozoochory)",
+      "definition": "Распространение семян растений через поедание плодов и прохождение их через пищеварительный тракт."
+    },
+    {
+      "id": "tm:step-9-50-1-5#3",
+      "legacy_ids": [
+        "step-9-50-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-50-1"
+      },
+      "term": "Bush Encroachment",
+      "definition": "Зарастание открытых саванн колючим монокультурным кустарником при отсутствии повала деревьев слонами."
+    }
+  ]
+}

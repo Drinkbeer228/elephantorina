@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/ecology/ecosystem-breakdown-syndrome",
+  "exercises": [
+    {
+      "id": "ex:step-6-32-1-4",
+      "legacy_ids": [
+        "step-6-32-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-breakdown-syndrome",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-32-1"
+      },
+      "type": "single_choice",
+      "prompt": "Каким образом лесные слоны (Loxodonta cyclotis), согласно исследованиям Фабио Берзаги (Berzaghi et al., 2019), увеличивают способность тропических лесов удерживать углерод (Carbon Sink)?",
+      "options": [
+        "Они избирательно прореживают мелкие деревья (<30 см), снижая конкуренцию за ресурсы и стимулируя рост гигантских высокоплотных деревьев-углерододепонировщиков",
+        "Они закопают угли после лесных пожаров глубоко под землю",
+        "Они выдыхают чистый кислород во время ночного сна",
+        "Они покрывают листья деревьев защитным слоем глины"
+      ],
+      "correct_index": 0,
+      "explanation": "Удаляя быстрорастущие мелкие деревья, слоны устраняют конкуренцию для медленнорастущих гигантских деревьев с высокой плотностью древесины, аккумуляторов углерода.",
+      "option_notes": [
+        null,
+        "Неверно! Слоны не занимаются тушением и закопанием углей.",
+        "Неверно! Слоны, как и все млекопитающие, потребляют O₂ и выделяют CO₂.",
+        "Неверно! Покрытие листьев глиной заблокирует фотосинтез, а не увеличит депонирование углерода."
+      ]
+    },
+    {
+      "id": "ex:step-6-32-1-6",
+      "legacy_ids": [
+        "step-6-32-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-breakdown-syndrome",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-32-1"
+      },
+      "type": "case_decision",
+      "title": "Экологический симулятор: Ревайлдинг и восстановление углеродного баланса",
+      "subject": {
+        "name": "Лесной заказник в бассейне реки Огове (Габон)",
+        "age": 2026,
+        "role": "Разработка программы климатической компенсации и ревайлдинга"
+      },
+      "situation": "Заказник перенес 20 лет браконьерства: слоны полностью уничтожены. В лесу зафиксировано падение доли крупносеменных деревьев на 35%, разрастание мягкодеревянистых лиан и снижение запасов надземного углерода на 8.5%. Администрация выбирает между закупкой химических удобрений для деревьев и программой реинтродукции (ревайлдинга) лесных слонов. Каково правильное научное решение?",
+      "options": [
+        {
+          "text": "Закупать минеральные удобрения и распылять их с вертолетов",
+          "correct": false,
+          "feedback": "Ошибка! Химические удобрения не заменят мегазоохорию, усугубят химический дисбаланс почвы и не заставят семена прорастать."
+        },
+        {
+          "text": "Запустить программу реинтродукции группы лесных слонов (Rewilding)! Слоны восстановят естественную зоохорию, проредят подлесок и за 10–15 лет вернут углеродный баланс леса",
+          "correct": true,
+          "feedback": "Научно верно! Возвращение аллогенных инженеров ликвидирует синдром «пустого леса» и восстановит климатический углеродный депо-эффект."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-6-32-1-5#0",
+      "legacy_ids": [
+        "step-6-32-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-breakdown-syndrome",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-32-1"
+      },
+      "term": "Empty Forest Syndrome",
+      "definition": "Состояние леса, утерявшего ключевую мегафауну: внешне густой лес теряет способность к возобновлению семян."
+    },
+    {
+      "id": "tm:step-6-32-1-5#1",
+      "legacy_ids": [
+        "step-6-32-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-breakdown-syndrome",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-32-1"
+      },
+      "term": "Bush Encroachment",
+      "definition": "Зарастание открытых злаковых саванн колючим кустарником при отсутствии сваливания деревьев слонами."
+    },
+    {
+      "id": "tm:step-6-32-1-5#2",
+      "legacy_ids": [
+        "step-6-32-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-breakdown-syndrome",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-32-1"
+      },
+      "term": "Carbon Sink Loss",
+      "definition": "Падение объема депонируемого углерода на 7–10% в дождевых лесах при исчезновении слонов-инженеров."
+    },
+    {
+      "id": "tm:step-6-32-1-5#3",
+      "legacy_ids": [
+        "step-6-32-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/ecosystem-breakdown-syndrome",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-32-1"
+      },
+      "term": "Trophic Cascade",
+      "definition": "Каскадная цепь изменений в пищевой сети и структуре биоценоза при изъятии ключевого вида (Keystone Species)."
+    }
+  ]
+}

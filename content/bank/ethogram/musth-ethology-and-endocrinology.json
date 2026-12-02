@@ -1,0 +1,187 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+  "exercises": [
+    {
+      "id": "ex:step-3-11-1-4",
+      "legacy_ids": [
+        "step-3-11-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-11-1"
+      },
+      "type": "single_choice",
+      "prompt": "Во сколько раз возрастает уровень тестостерона в фазе полного муста по сравнению с интер-мустным периодом?",
+      "options": [
+        "В 2–5 раз",
+        "В 10–15 раз",
+        "В 20–60 раз",
+        "В 100–200 раз"
+      ],
+      "correct_index": 2,
+      "explanation": "В фазе полного муста концентрация системного тестостерона возрастает в 20–60 раз по сравнению с интер-мустным периодом. Базовый уровень <1.0–10.0 нг/мл, пиковый уровень 30–150 нг/мл (в отдельных случаях до 250–390 нг/мл).",
+      "option_notes": [
+        "Неверно! В 2–5 раз — это слишком малый подъём. Такой уровень характерен для лёгкого возбуждения, а не для полного муста.",
+        "Неверно! В 10–15 раз — это промежуточный уровень, характерный для начала муста. Полный муст характеризуется подъёмом в 20–60 раз.",
+        null,
+        "Неверно! В 100–200 раз — это преувеличение. Даже в самых гиперактивных случаях тестостерон не превышает 390 нг/мл, что соответствует подъёму в 40–60 раз от базового уровня."
+      ]
+    },
+    {
+      "id": "ex:step-3-11-1-6",
+      "legacy_ids": [
+        "step-3-11-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-11-1"
+      },
+      "type": "case_decision",
+      "title": "Девиантный муст",
+      "subject": {
+        "name": "Молодой азиатский слон",
+        "age": 17,
+        "role": "Содержание в группе без старших быков"
+      },
+      "situation": "В заповеднике содержится группа из 8 молодых самцов 15–18 лет, изолированных от взрослых быков после браконьерского отстрела. У трёх самцов началась непрерывная секреция темпорина (TGS 3–4), подтекание мочи и гиперагрессия к персоналу и другим видам животных. Ваши действия?",
+      "options": [
+        {
+          "text": "Применить химическую иммобилизацию и кастрацию всех трёх мустующих самцов для прекращения агрессии",
+          "correct": false,
+          "feedback": "НЕВЕРНО! Кастрация не решает проблему социальной депривации и может усугубить поведенческие девиации. Гиперагрессия вызвана отсутствием старших доминантных быков, а не избытком тестостерона как таковым."
+        },
+        {
+          "text": "Завезти в группу 2–3 взрослых доминантных быков старше 40 лет для восстановления социальной иерархии и купирования девиантного муста",
+          "correct": true,
+          "feedback": "ВЕРНО! Вы следуете протоколу Slotow et al. (2000). Присутствие старших доминантных быков активирует механизм социальной супрессии: молодые самцы прекращают муст, уровень тестостерона падает, агрессия купируется за несколько недель. Это этиологическая терапия, а не симптоматическая."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-11-1-5#0",
+      "legacy_ids": [
+        "step-3-11-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-11-1"
+      },
+      "term": "Муст (Musth)",
+      "definition": "Периодическое нейроэндокринное состояние взрослых самцов с экстремальной гиперандрогенемией (тестостерон 30–150 нг/мл), гипервигитильностью и агрессией."
+    },
+    {
+      "id": "tm:step-3-11-1-5#1",
+      "legacy_ids": [
+        "step-3-11-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-11-1"
+      },
+      "term": "TGS (Temporal Gland Secretion)",
+      "definition": "Секреция височных желез — выделение темпорина (вязкий тёмно-коричневый секрет с феромоном фронталином). Шкала оценки 0–4."
+    },
+    {
+      "id": "tm:step-3-11-1-5#2",
+      "legacy_ids": [
+        "step-3-11-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-11-1"
+      },
+      "term": "Urine Dribbling (UD)",
+      "definition": "Синдром непрерывного подтекания мочи — потеря контроля сфинктера мочевого пузыря, выделение мочи до нескольких литров в час."
+    },
+    {
+      "id": "tm:step-3-11-1-5#3",
+      "legacy_ids": [
+        "step-3-11-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-11-1"
+      },
+      "term": "Green Penis (GP)",
+      "definition": "Синдром зелёного пениса — окрашивание препуция в тёмно-зелёный цвет из-за высыхания мочекислых солей и хромогенной бактериальной колонизации."
+    },
+    {
+      "id": "tm:step-3-11-1-5#4",
+      "legacy_ids": [
+        "step-3-11-1-5#4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-11-1"
+      },
+      "term": "Social Suppression",
+      "definition": "Механизм социального подавления — ингибирование муста у молодых самцов (15–25 лет) присутствием старших доминантных быков (35–50 лет)."
+    }
+  ]
+}

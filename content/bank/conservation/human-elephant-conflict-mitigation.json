@@ -1,0 +1,303 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+  "exercises": [
+    {
+      "id": "ex:step-4-7-1-3",
+      "legacy_ids": [
+        "step-4-7-1-3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-7-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой метод защиты агроценозов показывает наибольшую эффективность (80–86%)?",
+      "options": [
+        "Чили-барьеры",
+        "Электрические изгороди",
+        "Пчелиные изгороди",
+        "Акустический предупредительный шум"
+      ],
+      "correct_index": 2,
+      "explanation": "Пчелиные изгороди (Beehive Fences) предотвращают от 80% до 86% попыток вторжения слонов. Метод основан на эволюционном страхе слонов перед укусами пчел в чувствительные зоны и обеспечивает дополнительный доход от продажи слнобезопасного меда.",
+      "option_notes": [
+        "Неверно! Чили-барьеры показывают эффективность 60–75%, что ниже, чем у пчелиных изгородей. Кроме того, они требуют регулярного обновления после дождей.",
+        "Неверно! Электрические изгороди имеют эффективность 70–90%, но они дороги в установке и обслуживании. Быки также обучаются обрывать провода с помощью бивней.",
+        null,
+        "Неверно! Акустический предупредительный шум показывает эффективность лишь 50–70% из-за стремительной габитуации (привыкания) через 3–5 контактов."
+      ]
+    },
+    {
+      "id": "ex:step-4-7-1-5",
+      "legacy_ids": [
+        "step-4-7-1-5"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-7-1"
+      },
+      "type": "case_decision",
+      "title": "Клинико-экологический сценарий: Выбор метода защиты",
+      "subject": {
+        "name": "Сельскохозяйственная община",
+        "age": 2026,
+        "role": "Буферная зона национального парка"
+      },
+      "situation": "Местная община граничит с национальным парком. Слоны регулярно повреждают посевы кукурузы. Бюджет ограничен, требуется устойчивое решение с минимальными этологическими рисками и дополнительным доходом. Ваши рекомендации?",
+      "options": [
+        {
+          "text": "Установить электрические изгороди высокого напряжения (6–10 кВ) по периметру полей",
+          "correct": false,
+          "feedback": "НЕВЕРНО! Электрические изгороди имеют высокую стоимость установки и обслуживания, требуют регулярного удаления травы. Быки обучаются обрывать провода с помощью бивней или поваленных деревьев. Не обеспечивает дополнительный доход."
+        },
+        {
+          "text": "Внедрить пчелиные изгороди (Beehive Fences) с интервалом 10 м, обеспечивающие 80–86% защиту и доход от слнобезопасного меда",
+          "correct": true,
+          "feedback": "ВЕРНО! Пчелиные изгороди показывают наибольшую эффективность (80–86%), имеют низкую стоимость, минимальные этологические риски и обеспечивают дополнительный доход от продажи Elephant-Friendly Honey. Это устойчивое решение с положительной обратной связью для общины."
+        }
+      ]
+    },
+    {
+      "id": "ex:step-9-46-1-4",
+      "legacy_ids": [
+        "step-9-46-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-46-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое биологическое свойство африканских слонов лежит в основе высокого успеха (80–85%) системы Beehive Fences (Кинг и соавт., 2011) при защите полей?",
+      "options": [
+        "Аверсивный страх перед укусами пчел в область тонкой кожи хобота, глаз и заушных впадин, сочетающийся с распознаванием звука роя",
+        "Аллергия слонов на пчелиный пыльцу",
+        "Неспособность слонов видеть деревянные ульи в темноте",
+        "Привлечение пчелами крупных хищников (львов), которых боятся слоны"
+      ],
+      "correct_index": 0,
+      "explanation": "Слоны помнят болезненные укусы пчел в чувствительные зоны (хобот, вокруг глаз) и немедленно отступают при акустическом сигнале роя или встряхивании ульев.",
+      "option_notes": [
+        null,
+        "Неверно! Речь идет не об аллергии, а об этологическом аверсивном обучении и избегании укусов.",
+        "Неверно! Слоны отлично ориентируются в темноте благодаря слуху и обонянию.",
+        "Неверно! Пчелы не привлекают львов."
+      ]
+    },
+    {
+      "id": "ex:step-9-46-1-6",
+      "legacy_ids": [
+        "step-9-46-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-46-1"
+      },
+      "type": "case_decision",
+      "title": "Разработка защиты от набегов мустовых быков",
+      "subject": {
+        "name": "Фермерский кооператив на границе национального парка Амбосели",
+        "age": 2026,
+        "role": "Разработка схемы нелетальной защиты урожая кукурузы"
+      },
+      "situation": "Группа крупных самцов в состоянии муста каждую ночь ломает обычный проволочный забор и уничтожает урожай кукурузы. Фермеры требуют выдать лицензии на отстрел быков. Эколог предлагает установить комбинированную систему: ульевые заборы Beehive Fences в сочетании с чили-брикетами и GSM-оповещением. Каково оптимальное научно обоснованное решение?",
+      "options": [
+        {
+          "text": "Выдать лицензии на отстрел всех мустовых быков",
+          "correct": false,
+          "feedback": "Ошибка! Отстрел доминантных быков разрушит социальную структуру, вызовет гиперагрессию молодых слонов и усугубит конфликт."
+        },
+        {
+          "text": "Внедрить комбинированную нелетальную систему (Beehive Fences + капсаициновые чили-брикеты + GSM-оповещение)! Это снизит набеги на 85% и принесет доход от продажи меда",
+          "correct": true,
+          "feedback": "Научно верно! Комбинированный метод защитит поля, сохранит жизнь ценным быкам-производителям и даст общине устойчивый доход."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-4-7-1-4#0",
+      "legacy_ids": [
+        "step-4-7-1-4#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-7-1"
+      },
+      "term": "Beehive Fences",
+      "definition": "Пчелиные изгороди — ульи на высоте 1.5–1.8 м с интервалом 10 м, соединенные проволокой. Эффективность 80–86%."
+    },
+    {
+      "id": "tm:step-4-7-1-4#1",
+      "legacy_ids": [
+        "step-4-7-1-4#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-7-1"
+      },
+      "term": "Chilli Ropes",
+      "definition": "Защитные тросы, пропитанные техническим маслом с экстрактом чили (капсаицин ≥ 1.5%). Эффективность 60–75%."
+    },
+    {
+      "id": "tm:step-4-7-1-4#2",
+      "legacy_ids": [
+        "step-4-7-1-4#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-7-1"
+      },
+      "term": "Bee Panic Rumble",
+      "definition": "Инразвуковой рокот тревоги при вылете пчел, побуждающий стадо покидать территорию в радиусе до 100 метров."
+    },
+    {
+      "id": "tm:step-4-7-1-4#3",
+      "legacy_ids": [
+        "step-4-7-1-4#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-7-1"
+      },
+      "term": "Elephant-Friendly Honey",
+      "definition": "Слонобезопасный мед — дополнительный доход местных общин от пчелиных изгородей."
+    },
+    {
+      "id": "tm:step-9-46-1-5#0",
+      "legacy_ids": [
+        "step-9-46-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-46-1"
+      },
+      "term": "Crop-raiding",
+      "definition": "Ночной или дневной набег слонов на сельскохозяйственные угодья с целью поедания высококалорийных культур."
+    },
+    {
+      "id": "tm:step-9-46-1-5#2",
+      "legacy_ids": [
+        "step-9-46-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-46-1"
+      },
+      "term": "Virtual Geofencing",
+      "definition": "Цифровые границы вокруг полей, генерирующие автоматические тревожные SMS при входе слонов с GPS-ошейниками."
+    },
+    {
+      "id": "tm:step-9-46-1-5#3",
+      "legacy_ids": [
+        "step-9-46-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-46-1"
+      },
+      "term": "High-Risk, High-Gain Strategy",
+      "definition": "Поведенческая стратегия самцов слонов, рискующих жизнью на полях ради получения ценных питательных веществ."
+    }
+  ]
+}

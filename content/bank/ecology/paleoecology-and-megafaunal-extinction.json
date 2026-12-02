@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/ecology/paleoecology-and-megafaunal-extinction",
+  "exercises": [
+    {
+      "id": "ex:step-8-45-1-4",
+      "legacy_ids": [
+        "step-8-45-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/paleoecology-and-megafaunal-extinction",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-45-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое биогеохимическое изменение изотопного показателя nitrogen-15 (δ¹⁵N) в коллагене костей поздних шерстистых мамонтов перед вымиранием (Lister & Sher, 2013) подтвердило гипотезу заболачивания и деградации мамонтовой степи?",
+      "options": [
+        "Резкое падение уровня δ¹⁵N, вызванное избыточным увлажнением почв, таянием мерзлоты и замещением злаковых лугов моховыми болотами",
+        "Увеличение δ¹⁵N до +50‰ из-за перехода мамонтов на хищничество",
+        "Превращение изотопа азота в радиоактивный уран",
+        "Полное отсутствие азота в костях вымерших животных"
+      ],
+      "correct_index": 0,
+      "explanation": "Снижение высокое азотной аномалии (δ¹⁵N) у поздних мамонтов указывает на избыточное увлажнение ландшафта талыми водами и коллапс сухой злаковой тундростепи.",
+      "option_notes": [
+        null,
+        "Неверно! Мамонты были строго травоядными млекопитающими.",
+        "Неверно! Изотопы азота не превращаются в тяжелые радиоактивные металлы.",
+        "Неверно! Коллаген костей всегда содержит органический азот."
+      ]
+    },
+    {
+      "id": "ex:step-8-45-1-6",
+      "legacy_ids": [
+        "step-8-45-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/paleoecology-and-megafaunal-extinction",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-45-1"
+      },
+      "type": "case_decision",
+      "title": "Палеоэкологический симулятор: Реконструкция причин вымирания мастодонтов Great Lakes",
+      "subject": {
+        "name": "Выборка бивней Американского мастодонта (Mammut americanum)",
+        "age": 2026,
+        "role": "Анализ прироста дентина бивней по методу Дэниэла Фишера"
+      },
+      "situation": "При анализе годичных слоев ростовых слоев дентина бивней мастодонтов из региона Великих Озер (Fisher et al.) установлено, что самцы погибали в конце осени в хорошей физической форме, а возраст полового созревания самок сократился с 14 до 10 лет. Студент заявляет, что мастодонты вымерли исключительно от зимнего голода из-за засухи. Каково верное научное заключение?",
+      "options": [
+        {
+          "text": "Согласиться со студентом: гибель в конце осени доказывает отсутствие еды",
+          "correct": false,
+          "feedback": "Ошибка! При естественном голодании животные погибают в конце зимы или ранней весной в истощенном состоянии."
+        },
+        {
+          "text": "Опровергнуть! Осенний сезон гибели здоровых особей и раннее созревание самок указывает на прессинг охотников-людей (оверкилл), маскировавшийся под климатические изменения",
+          "correct": true,
+          "feedback": "Научно верно! Хорошая осенняя упитанность и ускорение созревания — характерные признаки компенсаторной реакции популяции на охотничий пресс человека."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-8-45-1-5#0",
+      "legacy_ids": [
+        "step-8-45-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/paleoecology-and-megafaunal-extinction",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-45-1"
+      },
+      "term": "Overkill / Blitzkrieg Hypothesis",
+      "definition": "Гипотеза Пола Мартина о стремительном истреблении мегафауны человеком из-за экологической наивности животных."
+    },
+    {
+      "id": "tm:step-8-45-1-5#1",
+      "legacy_ids": [
+        "step-8-45-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/paleoecology-and-megafaunal-extinction",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-45-1"
+      },
+      "term": "Мамонтовая степь (Тундростепь)",
+      "definition": "Утраченный сухой перигляциальный биом плейстоцена с высокой продуктивностью злакового яруса."
+    },
+    {
+      "id": "tm:step-8-45-1-5#2",
+      "legacy_ids": [
+        "step-8-45-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/paleoecology-and-megafaunal-extinction",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-45-1"
+      },
+      "term": "Pleistocene Rewilding",
+      "definition": "Концепция восстановления тундростепных экосистем Зимова через реинтродукцию травоядных для защиты мерзлоты."
+    },
+    {
+      "id": "tm:step-8-45-1-5#3",
+      "legacy_ids": [
+        "step-8-45-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/paleoecology-and-megafaunal-extinction",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-45-1"
+      },
+      "term": "Азотная аномалия (δ¹⁵N)",
+      "definition": "Высокий изотопный показатель азота в костях мамонтов, отражавший сухость и богатый азотный цикл тундростепных почв."
+    }
+  ]
+}

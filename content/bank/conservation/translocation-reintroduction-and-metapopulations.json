@@ -1,0 +1,160 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/conservation/translocation-reintroduction-and-metapopulations",
+  "exercises": [
+    {
+      "id": "ex:step-4-8-1-3",
+      "legacy_ids": [
+        "step-4-8-1-3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/translocation-reintroduction-and-metapopulations",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-8-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой коэффициент инбридинга (FIS) фиксируется в изолированных популяциях северо-восточной Индии?",
+      "options": [
+        "0.10–0.15",
+        "0.25–0.30",
+        "0.55–0.58",
+        "0.80–0.85"
+      ],
+      "correct_index": 2,
+      "explanation": "Популяционный коэффициент инбридинга (FIS) возрастает в изолированных рефугиумах северо-восточной Индии до 0.55–0.58, что сопровождается снижением устойчивости к патогенам и падением фертильности. Это требует применения методов Genetic Rescue."
+    },
+    {
+      "id": "ex:step-4-8-1-5",
+      "legacy_ids": [
+        "step-4-8-1-5"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/translocation-reintroduction-and-metapopulations",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-8-1"
+      },
+      "type": "case_decision",
+      "title": "Клинико-экологический сценарий: Изолированная популяция",
+      "subject": {
+        "name": "Изолированная субпопуляция",
+        "age": 2026,
+        "role": "Частный резерват, 45 особей"
+      },
+      "situation": "Генетический мониторинг показал коэффициент инбридинга FIS = 0.56, снижение аллельного богатства и падение фертильности. Популяция изолирована 15 лет. Ваши рекомендации?",
+      "options": [
+        {
+          "text": "Транслоцировать всю семейную группу (45 особей) в другой резерват для смешения с другой популяцией",
+          "correct": false,
+          "feedback": "НЕВЕРНО! Транслокация целой семейной группы вызывает утрату когнитивной карты, хоминг-эффект, хронический дистресс и высокую смертность. Это не решает проблему инбридинга, а создает новые ветеринарно-экологические риски."
+        },
+        {
+          "text": "Применить Genetic Rescue: точечную транслокацию 3–5 молодых половозрелых быков от генетически далекой популяции для восстановления генетического обмена",
+          "correct": true,
+          "feedback": "ВЕРНО! Метод Genetic Rescue предполагает точечную транслокацию молодняка или молодых половозрелых быков от генетически далеких популяций. Это восстанавливает нормальный генетический обмен без стресса полной транслокации семейной группы и снижает коэффициент инбридинга FIS."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-4-8-1-4#0",
+      "legacy_ids": [
+        "step-4-8-1-4#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/translocation-reintroduction-and-metapopulations",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-8-1"
+      },
+      "term": "Homing Instinct",
+      "definition": "Хоминг-эффект — стремление транслоцированных слонов преодолеть сотни километров для возвращения на родную территорию."
+    },
+    {
+      "id": "tm:step-4-8-1-4#1",
+      "legacy_ids": [
+        "step-4-8-1-4#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/translocation-reintroduction-and-metapopulations",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-8-1"
+      },
+      "term": "Allelic Richness (AR)",
+      "definition": "Показатель аллельного богатства — мониторинг генетического статуса через генотипирование навоза по 14–16 микросателлитным локусам."
+    },
+    {
+      "id": "tm:step-4-8-1-4#2",
+      "legacy_ids": [
+        "step-4-8-1-4#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/translocation-reintroduction-and-metapopulations",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-8-1"
+      },
+      "term": "FIS (Inbreeding Coefficient)",
+      "definition": "Популяционный коэффициент инбридинга. Значения 0.55–0.58 указывают на критическую изоляцию и необходимость Genetic Rescue."
+    },
+    {
+      "id": "tm:step-4-8-1-4#3",
+      "legacy_ids": [
+        "step-4-8-1-4#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/translocation-reintroduction-and-metapopulations",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-8-1"
+      },
+      "term": "Genetic Rescue",
+      "definition": "Генетическое спасение — точечная транслокация молодняка или молодых быков от генетически далеких популяций для восстановления генетического обмена."
+    }
+  ]
+}

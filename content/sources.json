@@ -1,0 +1,759 @@
+{
+  "schema": "slonolingo.content/1",
+  "sources": [
+    {
+      "id": "src:elephantology/taxonomy/deinotheriidae-evolution-and-functional-morphology",
+      "kind": "article",
+      "title": "Эволюционная радиация, краниодентальная биомеханика и палеоэкология Deinotheriidae",
+      "rights": "unknown",
+      "library_book_id": "taxonomy/deinotheriidae-evolution-and-functional-morphology",
+      "bibliography_status": "unverified",
+      "discipline": "taxonomy"
+    },
+    {
+      "id": "src:elephantology/taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+      "kind": "article",
+      "title": "Эволюционная радиация и биомеханика Gomphotheriidae и Amebelodontidae",
+      "rights": "unknown",
+      "library_book_id": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+      "bibliography_status": "unverified",
+      "discipline": "taxonomy"
+    },
+    {
+      "id": "src:elephantology/taxonomy/mammuthus-evolution-and-island-dwarfism",
+      "kind": "article",
+      "title": "Эволюционная радиация рода Mammuthus и биомеханика островной карликовости",
+      "rights": "unknown",
+      "library_book_id": "taxonomy/mammuthus-evolution-and-island-dwarfism",
+      "bibliography_status": "unverified",
+      "discipline": "taxonomy"
+    },
+    {
+      "id": "src:elephantology/taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics",
+      "kind": "article",
+      "title": "Филогенетическая дивергенция, краниодентальная биомеханика и палеоэкология Mammutidae",
+      "rights": "unknown",
+      "library_book_id": "taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics",
+      "bibliography_status": "unverified",
+      "discipline": "taxonomy"
+    },
+    {
+      "id": "src:elephantology/taxonomy/palaeoloxodon-evolution-and-gigantism",
+      "kind": "article",
+      "title": "Эволюционная радиация, краниальная архитектоника и экстремальный гигантизм рода Palaeoloxodon: биомеханика parieto-occipital crest, азиатский P. namadicus и сицилийский P. falconeri",
+      "rights": "unknown",
+      "library_book_id": "taxonomy/palaeoloxodon-evolution-and-gigantism",
+      "bibliography_status": "unverified",
+      "discipline": "taxonomy"
+    },
+    {
+      "id": "src:elephantology/taxonomy/proboscidea-early-evolution-and-stem-groups",
+      "kind": "article",
+      "title": "Базальная радиация и ранняя эволюция отряда Proboscidea в палеогене: от базальных афротериев к полуводным эоценовым формам",
+      "rights": "unknown",
+      "library_book_id": "taxonomy/proboscidea-early-evolution-and-stem-groups",
+      "bibliography_status": "unverified",
+      "discipline": "taxonomy"
+    },
+    {
+      "id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+      "kind": "article",
+      "title": "Филогения и макроэволюция хоботных (Proboscidea): от меритерия (Moeritherium) до современных линий Loxodonta и Elephas",
+      "rights": "unknown",
+      "library_book_id": "taxonomy/proboscidea-evolution-and-phylogeny",
+      "bibliography_status": "unverified",
+      "discipline": "taxonomy"
+    },
+    {
+      "id": "src:elephantology/taxonomy/proboscidea-paleontology-and-trunk-evolution",
+      "kind": "article",
+      "title": "Палеонтология и филогенетическая радиация Proboscidea: эволюция хобота, моляров и гигантизм",
+      "rights": "unknown",
+      "library_book_id": "taxonomy/proboscidea-paleontology-and-trunk-evolution",
+      "bibliography_status": "unverified",
+      "discipline": "taxonomy"
+    },
+    {
+      "id": "src:elephantology/anatomy/cardiovascular-system-and-hemodynamics",
+      "kind": "article",
+      "title": "Клиническая кардиология, сосудистая архитектоника и гравитационная гемодинамика Elephantidae: бифидный миокард, вазомоторная терморегуляция ушных раковин и венозный возврат",
+      "rights": "unknown",
+      "library_book_id": "anatomy/cardiovascular-system-and-hemodynamics",
+      "bibliography_status": "unverified",
+      "discipline": "anatomy"
+    },
+    {
+      "id": "src:elephantology/anatomy/digestive-system-macroanatomy-and-vascularization",
+      "kind": "article",
+      "title": "Клиническая макроанатомия, синтопия и сосудистая архитектоника желудочно-кишечного тракта Elephantidae: топография слепой кишки, брыжеечные артериальные сплетения и хирургическая топография брюшной полости",
+      "rights": "unknown",
+      "library_book_id": "anatomy/digestive-system-macroanatomy-and-vascularization",
+      "bibliography_status": "unverified",
+      "discipline": "anatomy"
+    },
+    {
+      "id": "src:elephantology/anatomy/integumentary-system-and-skin-morphology",
+      "kind": "article",
+      "title": "Клиническая дерматология, гистологическая архитектоника и физика терморегуляции покровной системы у Elephantidae",
+      "rights": "unknown",
+      "library_book_id": "anatomy/integumentary-system-and-skin-morphology",
+      "bibliography_status": "unverified",
+      "discipline": "anatomy"
+    },
+    {
+      "id": "src:elephantology/anatomy/microbiome-and-hindgut-fermentation",
+      "kind": "article",
+      "title": "Физиология ферментации в толстом кишечнике (Hindgut Fermentation), микробиомная архитектоника и биохимия летучих жирных кислот у Elephantidae: симбиотический метаболизм и кинетика гидролиза лигноцеллюлозы",
+      "rights": "unknown",
+      "library_book_id": "anatomy/microbiome-and-hindgut-fermentation",
+      "bibliography_status": "unverified",
+      "discipline": "anatomy"
+    },
+    {
+      "id": "src:elephantology/anatomy/muscular-hydrostat-and-trunk-biomechanics",
+      "kind": "article",
+      "title": "Клиническая миология, биомеханика мышечного гидростата и нейросенсорный контроль хобота (Proboscis) у Elephantidae: архитектоника мышечных пучков, гидростатический скелет и микроманипуляция",
+      "rights": "unknown",
+      "library_book_id": "anatomy/muscular-hydrostat-and-trunk-biomechanics",
+      "bibliography_status": "unverified",
+      "discipline": "anatomy"
+    },
+    {
+      "id": "src:elephantology/anatomy/respiratory-system-and-vocal-tract",
+      "kind": "article",
+      "title": "Клиническая пульмонология, биофизика дыхания и анатомия вокального тракта Elephantidae: облитерация плевральной полости, механика сноркелинга и акустическая архитектоника гортани",
+      "rights": "unknown",
+      "library_book_id": "anatomy/respiratory-system-and-vocal-tract",
+      "bibliography_status": "unverified",
+      "discipline": "anatomy"
+    },
+    {
+      "id": "src:elephantology/anatomy/sensory-umwelt-and-multimodal-perception",
+      "kind": "article",
+      "title": "Сенсорный умвельт (Umwelt) и мультимодальная нейрофизиология Elephantidae",
+      "rights": "unknown",
+      "library_book_id": "anatomy/sensory-umwelt-and-multimodal-perception",
+      "bibliography_status": "unverified",
+      "discipline": "anatomy"
+    },
+    {
+      "id": "src:elephantology/anatomy/skeletal-system-appendicular-and-biomechanics",
+      "kind": "article",
+      "title": "Клиническая остеология, гравипортальная биомеханика и анатомия локомоторного аппарата Elephantidae: колоннообразный скелет, препустепная дигитиградия и феномен ложного шестого пальца (Prepux)",
+      "rights": "unknown",
+      "library_book_id": "anatomy/skeletal-system-appendicular-and-biomechanics",
+      "bibliography_status": "unverified",
+      "discipline": "anatomy"
+    },
+    {
+      "id": "src:elephantology/anatomy/skeletal-system-cranial-and-dentition",
+      "kind": "article",
+      "title": "Клиническая краниология, остеологическая архитектоника и стоматологическая биомеханика Elephantidae: пневматизация диплоэ, альвеолярные ложа бивней и кинематика горизонтальной полифиодонтии",
+      "rights": "unknown",
+      "library_book_id": "anatomy/skeletal-system-cranial-and-dentition",
+      "bibliography_status": "unverified",
+      "discipline": "anatomy"
+    },
+    {
+      "id": "src:elephantology/anatomy/urogenital-system-and-reproductive-anatomy",
+      "kind": "article",
+      "title": "Клиническая урология, репродуктивная анатомия и эндокринология Elephantidae",
+      "rights": "unknown",
+      "library_book_id": "anatomy/urogenital-system-and-reproductive-anatomy",
+      "bibliography_status": "unverified",
+      "discipline": "anatomy"
+    },
+    {
+      "id": "src:elephantology/ethogram/aggression-dominance-and-reconciliation",
+      "kind": "article",
+      "title": "Иерархия доминирования, ритуализированная агрессия и постконфликтное примирение у Elephantidae: демонстрация силы, турнирные поединки и аффилиация",
+      "rights": "unknown",
+      "library_book_id": "ethogram/aggression-dominance-and-reconciliation",
+      "bibliography_status": "unverified",
+      "discipline": "ethogram"
+    },
+    {
+      "id": "src:elephantology/ethogram/chemosensory-communication-and-vomeronasal-system",
+      "kind": "article",
+      "title": "Хемосенсорная коммуникация, архитектоника вомероназального органа (Органа Якобсона) и биохимия феромонов у Elephantidae: морфология хоботно-небного тракта, реакция флемен (Flehmen) и детекция репродуктивного статуса",
+      "rights": "unknown",
+      "library_book_id": "ethogram/chemosensory-communication-and-vomeronasal-system",
+      "bibliography_status": "unverified",
+      "discipline": "ethogram"
+    },
+    {
+      "id": "src:elephantology/ethogram/comprehensive-ethogram-behavioral-catalogue",
+      "kind": "article",
+      "title": "Систематический этологический каталог и поведенческий репертуар Elephantidae: стандартизированная классификация паттернов покоя, локомоции, комфорта, аффилиации и защиты",
+      "rights": "unknown",
+      "library_book_id": "ethogram/comprehensive-ethogram-behavioral-catalogue",
+      "bibliography_status": "unverified",
+      "discipline": "ethogram"
+    },
+    {
+      "id": "src:elephantology/ethogram/fission-fusion-social-structure",
+      "kind": "article",
+      "title": "Многоуровневая социальная структура и динамика деления-объединения (Fission-Fusion) у Elephantidae",
+      "rights": "unknown",
+      "library_book_id": "ethogram/fission-fusion-social-structure",
+      "bibliography_status": "unverified",
+      "discipline": "ethogram"
+    },
+    {
+      "id": "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice",
+      "kind": "article",
+      "title": "Этологические механизмы избегания инбридинга, половой отбор и динамика расселения у Elephantidae",
+      "rights": "unknown",
+      "library_book_id": "ethogram/inbreeding-avoidance-and-mate-choice",
+      "bibliography_status": "unverified",
+      "discipline": "ethogram"
+    },
+    {
+      "id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+      "kind": "article",
+      "title": "Феноменология и этология муста у самцов Elephantidae: гормональный шторм, хемокоммуникация темпорина, иерархическое доминирование и аномалии поведения",
+      "rights": "unknown",
+      "library_book_id": "ethogram/musth-ethology-and-endocrinology",
+      "bibliography_status": "unverified",
+      "discipline": "ethogram"
+    },
+    {
+      "id": "src:elephantology/ethogram/seismic-and-infrasonic-communication",
+      "kind": "article",
+      "title": "Биофизика инфразвуковой и сейсмической коммуникации Elephantidae: волны Рэлея, форманты вокального тракта и пространственная триангуляция",
+      "rights": "unknown",
+      "library_book_id": "ethogram/seismic-and-infrasonic-communication",
+      "bibliography_status": "unverified",
+      "discipline": "ethogram"
+    },
+    {
+      "id": "src:elephantology/ethogram/trauma-and-social-learning-breakdown",
+      "kind": "article",
+      "title": "Психосоциальная травма, срыв социального обучения и распад традиционной культуры у Elephantidae: феноменология слоновьего ПТСР, утрата институциональной памяти матриархов и девиантное поведение",
+      "rights": "unknown",
+      "library_book_id": "ethogram/trauma-and-social-learning-breakdown",
+      "bibliography_status": "unverified",
+      "discipline": "ethogram"
+    },
+    {
+      "id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+      "kind": "article",
+      "title": "Когнитивная архитектура, зеркальное самосознание (MSR) и нейробиология высших психических функций у Elephantidae",
+      "rights": "unknown",
+      "library_book_id": "cognition/cognitive-architecture-and-self-awareness",
+      "bibliography_status": "unverified",
+      "discipline": "cognition"
+    },
+    {
+      "id": "src:elephantology/cognition/cognitive-thanatology-empathy-and-grief-rituals",
+      "kind": "article",
+      "title": "Когнитивная танатология, эмпатические коалиции и ритуалы скорби у Elephantidae: нейробиологические механизмы распознавания смерти и этология утешения",
+      "rights": "unknown",
+      "library_book_id": "cognition/cognitive-thanatology-empathy-and-grief-rituals",
+      "bibliography_status": "unverified",
+      "discipline": "cognition"
+    },
+    {
+      "id": "src:elephantology/cognition/cooperation-and-problem-solving",
+      "kind": "article",
+      "title": "Когнитивная этология и кооперативное поведение Elephantidae: парадигма совместного вытягивания каната, орудийная деятельность и спонтанный инсайт",
+      "rights": "unknown",
+      "library_book_id": "cognition/cooperation-and-problem-solving",
+      "bibliography_status": "unverified",
+      "discipline": "cognition"
+    },
+    {
+      "id": "src:elephantology/cognition/empathy-and-mourning-rituals",
+      "kind": "article",
+      "title": "Эволюционная танатология и эмпатия у Elephantidae: интерес к останкам сородичей, ритуалы погребения и утешительное поведение",
+      "rights": "unknown",
+      "library_book_id": "cognition/empathy-and-mourning-rituals",
+      "bibliography_status": "unverified",
+      "discipline": "cognition"
+    },
+    {
+      "id": "src:elephantology/cognition/neuroanatomy-brain-architecture-and-memory",
+      "kind": "article",
+      "title": "Клиническая нейроанатомия, цитоархитектоника коры и нейробиологические основы долговременной памяти у Elephantidae: гиппокампальный комплекс, гирификация, височные доли и латерализация",
+      "rights": "unknown",
+      "library_book_id": "cognition/neuroanatomy-brain-architecture-and-memory",
+      "bibliography_status": "unverified",
+      "discipline": "cognition"
+    },
+    {
+      "id": "src:elephantology/cognition/spatial-cognition-mental-maps-and-navigation",
+      "kind": "article",
+      "title": "Пространственный интеллект, ментальные карты и когнитивная экология Elephantidae: навигационные алгоритмы матриархов",
+      "rights": "unknown",
+      "library_book_id": "cognition/spatial-cognition-mental-maps-and-navigation",
+      "bibliography_status": "unverified",
+      "discipline": "cognition"
+    },
+    {
+      "id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+      "kind": "article",
+      "title": "Клиническая анестезиология и полевая химическая иммобилизация Elephantidae: протоколы сверхактивных опиоидов, антагонистическая десатурация и профилактика позиционного кардиореспираторного коллапса",
+      "rights": "unknown",
+      "library_book_id": "veterinary/chemical-immobilization-and-anesthesia",
+      "bibliography_status": "unverified",
+      "discipline": "veterinary"
+    },
+    {
+      "id": "src:elephantology/veterinary/clinical-podiatry-and-foot-care",
+      "kind": "article",
+      "title": "Клиническая подиатрия, ортопедическая патология и протоколы ветеринарного ухода за стопой Elephantidae: пододерматиты, абсцессы подошвы, трещины слиппера и хирургическая расчистка",
+      "rights": "unknown",
+      "library_book_id": "veterinary/clinical-podiatry-and-foot-care",
+      "bibliography_status": "unverified",
+      "discipline": "veterinary"
+    },
+    {
+      "id": "src:elephantology/veterinary/clinical-welfare-and-protected-contact",
+      "kind": "article",
+      "title": "Клиническое благополучие, этологический аудит и менеджмент безопасного взаимодействия с Elephantidae: система Protected Contact (PC), позитивное подкрепление (PRT) и когнитивное обогащение среды",
+      "rights": "unknown",
+      "library_book_id": "veterinary/clinical-welfare-and-protected-contact",
+      "bibliography_status": "unverified",
+      "discipline": "veterinary"
+    },
+    {
+      "id": "src:elephantology/veterinary/eehv-endotheliotropic-herpesvirus-protocols",
+      "kind": "article",
+      "title": "Клиническая вирусология, патогенез эндотелиального коллапса и протоколы интенсивной терапии эндотелиотропного герпесвируса слонов (EEHV / Elephant Endotheliotropic Herpesvirus)",
+      "rights": "unknown",
+      "library_book_id": "veterinary/eehv-endotheliotropic-herpesvirus-protocols",
+      "bibliography_status": "unverified",
+      "discipline": "veterinary"
+    },
+    {
+      "id": "src:elephantology/veterinary/elephant-neonatology-and-calves",
+      "kind": "article",
+      "title": "Клиническая неонатология и интенсивная терапия слонят: физиология родов, биохимия молока, искусственное вскармливание и протоколы выхаживания сирот",
+      "rights": "unknown",
+      "library_book_id": "veterinary/elephant-neonatology-and-calves",
+      "bibliography_status": "unverified",
+      "discipline": "veterinary"
+    },
+    {
+      "id": "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+      "kind": "article",
+      "title": "Физиология пищеварения, ферментация в толстом кишечнике и гастроэнтерологические патологии слонов",
+      "rights": "unknown",
+      "library_book_id": "veterinary/gastrointestinal-physiology-and-colic",
+      "bibliography_status": "unverified",
+      "discipline": "veterinary"
+    },
+    {
+      "id": "src:elephantology/ecology/climate-change-and-range-dynamics",
+      "kind": "article",
+      "title": "Биогеография и климатическое моделирование ареалов хоботных: прогнозирование сокращения пригодных биотопов к 2070 году (MaxEnt, IPCC SSP-сценарии) и управление рефугиумами",
+      "rights": "unknown",
+      "library_book_id": "ecology/climate-change-and-range-dynamics",
+      "bibliography_status": "unverified",
+      "discipline": "ecology"
+    },
+    {
+      "id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+      "kind": "article",
+      "title": "Сравнительная геномика слоновых: парадокс Пето, копийность TP53 и ген LIF6",
+      "rights": "unknown",
+      "library_book_id": "ecology/comparative-genomics-and-cancer-resistance",
+      "bibliography_status": "unverified",
+      "discipline": "ecology"
+    },
+    {
+      "id": "src:elephantology/ecology/ecosystem-breakdown-syndrome",
+      "kind": "article",
+      "title": "Синдром популяционного и экосистемного распада у Elephantidae: нейробиология трансгенерационной травмы, утрата социальной культуры и каскадные трофические эффекты",
+      "rights": "unknown",
+      "library_book_id": "ecology/ecosystem-breakdown-syndrome",
+      "bibliography_status": "unverified",
+      "discipline": "ecology"
+    },
+    {
+      "id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+      "kind": "article",
+      "title": "Хоботные как ключевые инженеры экосистем: модификация ландшафтов, зоохория крупных семян и гидрологическое бурение",
+      "rights": "unknown",
+      "library_book_id": "ecology/ecosystem-engineers-and-keystone-ecology",
+      "bibliography_status": "unverified",
+      "discipline": "ecology"
+    },
+    {
+      "id": "src:elephantology/ecology/feeding-ecology-nutrition-and-geophagy",
+      "kind": "article",
+      "title": "Экология питания, трофическая избирательность и биогеохимия геофагии у Elephantidae: browse vs graze, солевые лизунцы (salt licking), минеральный баланс и кинетика фуражирования",
+      "rights": "unknown",
+      "library_book_id": "ecology/feeding-ecology-nutrition-and-geophagy",
+      "bibliography_status": "unverified",
+      "discipline": "ecology"
+    },
+    {
+      "id": "src:elephantology/ecology/ontogeny-and-life-history",
+      "kind": "article",
+      "title": "Онтогенез, эволюционная стратегия жизненного цикла (Life History Theory) и возрастная демография у Elephantidae: неонатальный период, половой диморфизм соматического роста и гериатрия",
+      "rights": "unknown",
+      "library_book_id": "ecology/ontogeny-and-life-history",
+      "bibliography_status": "unverified",
+      "discipline": "ecology"
+    },
+    {
+      "id": "src:elephantology/ecology/paleoecology-and-megafaunal-extinction",
+      "kind": "article",
+      "title": "Позднеплейстоценовое вымирание хоботных (Quaternary Megafauna Extinction): климатическая перестройка, гипотеза антропогенного оверкилла (Overkill) и коллапс мамонтовой степи",
+      "rights": "unknown",
+      "library_book_id": "ecology/paleoecology-and-megafaunal-extinction",
+      "bibliography_status": "unverified",
+      "discipline": "ecology"
+    },
+    {
+      "id": "src:elephantology/ecology/thermoregulation-and-climate-stress-biophysics",
+      "kind": "article",
+      "title": "Экологическая физиология и биофизика выживания в экстремальном климате: механизмы защиты Elephantidae от гипертермии и обезвоживания",
+      "rights": "unknown",
+      "library_book_id": "ecology/thermoregulation-and-climate-stress-biophysics",
+      "bibliography_status": "unverified",
+      "discipline": "ecology"
+    },
+    {
+      "id": "src:elephantology/conservation/cites-mike-and-anti-poaching-monitoring",
+      "kind": "article",
+      "title": "Мониторинг CITES, программа MIKE и криминалистика браконьерства слоновой кости",
+      "rights": "unknown",
+      "library_book_id": "conservation/cites-mike-and-anti-poaching-monitoring",
+      "bibliography_status": "unverified",
+      "discipline": "conservation"
+    },
+    {
+      "id": "src:elephantology/conservation/climate-change-and-range-shift-projections",
+      "kind": "article",
+      "title": "Климатические модели и прогнозирование сокращения ареалов хоботных до 2100 года",
+      "rights": "unknown",
+      "library_book_id": "conservation/climate-change-and-range-shift-projections",
+      "bibliography_status": "unverified",
+      "discipline": "conservation"
+    },
+    {
+      "id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+      "kind": "article",
+      "title": "Экология и поведенческий менеджмент конфликта «человек — слон» (HEC): агроэкологические барьеры, биодетерренция и предиктивные ГИС-модели",
+      "rights": "unknown",
+      "library_book_id": "conservation/human-elephant-conflict-mitigation",
+      "bibliography_status": "unverified",
+      "discipline": "conservation"
+    },
+    {
+      "id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+      "kind": "article",
+      "title": "Криминалистическая генетика, стабильно-изотопный анализ и динамика нелегального оборота слоновой кости: методы отслеживания браконьерских синдикатов",
+      "rights": "unknown",
+      "library_book_id": "conservation/ivory-trade-and-forensic-genetics",
+      "bibliography_status": "unverified",
+      "discipline": "conservation"
+    },
+    {
+      "id": "src:elephantology/conservation/population-genetics-and-phylogeography",
+      "kind": "article",
+      "title": "Популяционная генетика, филогеография и геномика сохранения Elephantidae: митохондриально-ядерная дискордантность, аллельное разнообразие и популяционная структура метапопуляций",
+      "rights": "unknown",
+      "library_book_id": "conservation/population-genetics-and-phylogeography",
+      "bibliography_status": "unverified",
+      "discipline": "conservation"
+    },
+    {
+      "id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+      "kind": "article",
+      "title": "Пространственная экология, спутниковая телеметрия и ландшафтная связность у Elephantidae: расчет домашних ареалов, модели Least-Cost Path и проектирование миграционных коридоров",
+      "rights": "unknown",
+      "library_book_id": "conservation/spatial-ecology-and-connectivity-corridors",
+      "bibliography_status": "unverified",
+      "discipline": "conservation"
+    },
+    {
+      "id": "src:elephantology/conservation/translocation-reintroduction-and-metapopulations",
+      "kind": "article",
+      "title": "Транслокация, реинтродукция и управление метапопуляциями Elephantidae",
+      "rights": "unknown",
+      "library_book_id": "conservation/translocation-reintroduction-and-metapopulations",
+      "bibliography_status": "unverified",
+      "discipline": "conservation"
+    },
+    {
+      "id": "src:elephantology/culture/china-elephant-retreat-and-environmental-history",
+      "kind": "article",
+      "title": "Экологическая история и 3000-летнее отступление азиатского слона (Elephas maximus) в Китае: трансформация ландшафтов, климатический сдвиг и рефугиум в провинции Юньнань",
+      "rights": "unknown",
+      "library_book_id": "culture/china-elephant-retreat-and-environmental-history",
+      "bibliography_status": "unverified",
+      "discipline": "culture"
+    },
+    {
+      "id": "src:elephantology/culture/historical-anthropology-and-cultural-domestication",
+      "kind": "article",
+      "title": "Историческая антропология и культурная доместикация: от боевых элефантерий античности до института махаутов",
+      "rights": "unknown",
+      "library_book_id": "culture/historical-anthropology-and-cultural-domestication",
+      "bibliography_status": "unverified",
+      "discipline": "culture"
+    },
+    {
+      "id": "src:elephantology/culture/historical-ivory-trade-and-exploitation",
+      "kind": "article",
+      "title": "Исторический трафик слоновой кости: от палеолитического искусства резьбы до глобального кризиса дериватов XIX–XX веков",
+      "rights": "unknown",
+      "library_book_id": "culture/historical-ivory-trade-and-exploitation",
+      "bibliography_status": "unverified",
+      "discipline": "culture"
+    },
+    {
+      "id": "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+      "kind": "article",
+      "title": "Сакральные «белые слоны» Юго-Восточной Азии: генетика лейкизма, селекционный инбридинг и популяционный тупик captive-разведения",
+      "rights": "unknown",
+      "library_book_id": "culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+      "bibliography_status": "unverified",
+      "discipline": "culture"
+    },
+    {
+      "id": "src:elephantology/culture/war-elephants-history-tactics-and-veterinary",
+      "kind": "article",
+      "title": "Боевые слоны в военном искусстве античности и средневекового Востока: селекция видов, тактическое применение, психология паники и полевая ветеринария",
+      "rights": "unknown",
+      "library_book_id": "culture/war-elephants-history-tactics-and-veterinary",
+      "bibliography_status": "unverified",
+      "discipline": "culture"
+    },
+    {
+      "id": "src:elephantology/paleontology/isotopic-paleoecology-of-pleistocene-megafauna",
+      "kind": "article",
+      "title": "Изотопная палеоэкология плейстоценовой мегафауны: реконструкция диеты, миграций и климата мамонтовых степей по изотопам эмали щечных зубов",
+      "rights": "unknown",
+      "library_book_id": "paleontology/isotopic-paleoecology-of-pleistocene-megafauna",
+      "bibliography_status": "unverified",
+      "discipline": "paleontology"
+    },
+    {
+      "id": "src:elephantology/paleontology/paleogenomics-vs-paleoproteomics-systematics",
+      "kind": "article",
+      "title": "Палеогеномика vs палеопротеомика: разрешение филогенетических споров в систематике Proboscidea",
+      "rights": "unknown",
+      "library_book_id": "paleontology/paleogenomics-vs-paleoproteomics-systematics",
+      "bibliography_status": "unverified",
+      "discipline": "paleontology"
+    },
+    {
+      "id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+      "kind": "article",
+      "title": "Палеопатологии скелета древних Proboscidea: биомеханика травм, следы палеолитической охоты и сенильные дегенерации в ископаемой летописи",
+      "rights": "unknown",
+      "library_book_id": "paleontology/skeletal-paleopathology-and-biomechanics",
+      "bibliography_status": "unverified",
+      "discipline": "paleontology"
+    },
+    {
+      "id": "src:elephantology/genomics/epigenetic-clocks-dna-methylation-and-aging",
+      "kind": "article",
+      "title": "Эпигенетическая регуляция развития, метилирование ДНК и молекулярные часы старения у Elephantidae",
+      "rights": "unknown",
+      "library_book_id": "genomics/epigenetic-clocks-dna-methylation-and-aging",
+      "bibliography_status": "unverified",
+      "discipline": "genomics"
+    },
+    {
+      "id": "src:elephantology/genomics/mhc-immunogenomics-and-eehv-resistance",
+      "kind": "article",
+      "title": "Иммуногеномика Elephantidae: эволюция главного комплекса гистосовместимости (MHC) и генетические механизмы устойчивости к герпесвирусу EEHV",
+      "rights": "unknown",
+      "library_book_id": "genomics/mhc-immunogenomics-and-eehv-resistance",
+      "bibliography_status": "unverified",
+      "discipline": "genomics"
+    },
+    {
+      "id": "src:rohland-2010",
+      "kind": "paper",
+      "title": "Genomic DNA sequences from mastodon and woolly mammoth reveal deep speciation of forest and savanna elephants",
+      "authors": [
+        "Rohland N.",
+        "Reich D.",
+        "Mallick S.",
+        "Meyer M.",
+        "Green R.",
+        "Georgiadis N.",
+        "Roca A.",
+        "Hofreiter M."
+      ],
+      "year": 2010,
+      "doi": "10.1371/journal.pbio.1000564",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Rohland N. et al. (2010). Genomic DNA sequences from mastodon and woolly mammoth reveal deep speciation of forest and savanna elephants. PLoS Biology, 8(12), e1000564. https://doi.org/10.1371/journal.pbio.1000564",
+      "checked_via": "Crossref и Europe PMC (PMC3006346): выходные данные и полный текст (открытый доступ)",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:palkopoulou-2018",
+      "kind": "paper",
+      "title": "A comprehensive genomic history of extinct and living elephants",
+      "authors": [
+        "Palkopoulou E.",
+        "Lipson M.",
+        "Mallick S.",
+        "et al."
+      ],
+      "year": 2018,
+      "doi": "10.1073/pnas.1720554115",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Palkopoulou E. et al. (2018). A comprehensive genomic history of extinct and living elephants. Proceedings of the National Academy of Sciences, 115(11), E2566–E2574. https://doi.org/10.1073/pnas.1720554115",
+      "checked_via": "Crossref и Europe PMC (PMC5856550): выходные данные и аннотация",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:dagenais-2021",
+      "kind": "paper",
+      "title": "Elephants evolved strategies reducing the biomechanical complexity of their trunk",
+      "authors": [
+        "Dagenais P.",
+        "Hensman S.",
+        "Haechler V.",
+        "Milinkovitch M. C."
+      ],
+      "year": 2021,
+      "doi": "10.1016/j.cub.2021.08.029",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Dagenais P., Hensman S., Haechler V., Milinkovitch M. C. (2021). Elephants evolved strategies reducing the biomechanical complexity of their trunk. Current Biology, 31(21), 4727–4737.e4. https://doi.org/10.1016/j.cub.2021.08.029",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:schulz-2021",
+      "kind": "paper",
+      "title": "Suction feeding by elephants",
+      "authors": [
+        "Schulz A. K.",
+        "Ning Wu J.",
+        "Ha S. Y. S.",
+        "Kim G.",
+        "et al."
+      ],
+      "year": 2021,
+      "doi": "10.1098/rsif.2021.0215",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Schulz A. K. et al. (2021). Suction feeding by elephants. Journal of the Royal Society Interface, 18(179), 20210215. https://doi.org/10.1098/rsif.2021.0215",
+      "checked_via": "Crossref и Europe PMC (PMC8169210): выходные данные и аннотация",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:archie-2006",
+      "kind": "paper",
+      "title": "The ties that bind: genetic relatedness predicts the fission and fusion of social groups in wild African elephants",
+      "authors": [
+        "Archie E. A.",
+        "Moss C. J.",
+        "Alberts S. C."
+      ],
+      "year": 2006,
+      "doi": "10.1098/rspb.2005.3361",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Archie E. A., Moss C. J., Alberts S. C. (2006). The ties that bind: genetic relatedness predicts the fission and fusion of social groups in wild African elephants. Proceedings of the Royal Society B, 273(1586), 513–522. https://doi.org/10.1098/rspb.2005.3361",
+      "checked_via": "Crossref и Europe PMC (PMC1560064): выходные данные и аннотация",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:mccomb-2001",
+      "kind": "paper",
+      "title": "Matriarchs as repositories of social knowledge in African elephants",
+      "authors": [
+        "McComb K.",
+        "Moss C.",
+        "Durant S. M.",
+        "Baker L.",
+        "Sayialel S."
+      ],
+      "year": 2001,
+      "doi": "10.1126/science.1057895",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "McComb K. et al. (2001). Matriarchs as repositories of social knowledge in African elephants. Science, 292(5516), 491–494. https://doi.org/10.1126/science.1057895",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:lahdenpera-2016",
+      "kind": "paper",
+      "title": "Nearby grandmother enhances calf survival and reproduction in Asian elephants",
+      "authors": [
+        "Lahdenperä M.",
+        "Mar K. U.",
+        "Lummaa V."
+      ],
+      "year": 2016,
+      "doi": "10.1038/srep27213",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Lahdenperä M., Mar K. U., Lummaa V. (2016). Nearby grandmother enhances calf survival and reproduction in Asian elephants. Scientific Reports, 6, 27213. https://doi.org/10.1038/srep27213",
+      "checked_via": "Crossref и Europe PMC (PMC4901297): выходные данные и полный текст (открытый доступ)",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:iucn-elephas-maximus-2020",
+      "kind": "report",
+      "title": "Elephas maximus (Asian Elephant): оценка для Красного списка МСОП",
+      "authors": [
+        "Williams C.",
+        "Tiwari S. K.",
+        "Goswami V. R.",
+        "de Silva S.",
+        "Kumar A.",
+        "Baskaran N.",
+        "Yoganand K.",
+        "Menon V."
+      ],
+      "year": 2020,
+      "doi": "10.2305/IUCN.UK.2020-3.RLTS.T7140A45818198.en",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Williams C. et al. (2020). Elephas maximus. The IUCN Red List of Threatened Species 2020: e.T7140A45818198. https://doi.org/10.2305/IUCN.UK.2020-3.RLTS.T7140A45818198.en",
+      "checked_via": "Полный текст оценки (PDF, 31 с.) прочитан целиком; номер и авторы сверены с титульной страницей",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:iucn-loxodonta-africana-2021",
+      "kind": "report",
+      "title": "Loxodonta africana (African Savanna Elephant): оценка для Красного списка МСОП",
+      "authors": [
+        "Gobush K. S.",
+        "Edwards C. T. T.",
+        "Balfour D.",
+        "Wittemyer G.",
+        "Maisels F.",
+        "Taylor R. D."
+      ],
+      "year": 2021,
+      "doi": "10.2305/IUCN.UK.2021-1.RLTS.T181008073A181022663.en",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Gobush K. S. et al. (2021). Loxodonta africana. The IUCN Red List of Threatened Species 2021: e.T181008073A181022663. https://doi.org/10.2305/IUCN.UK.2021-1.RLTS.T181008073A181022663.en",
+      "checked_via": "Прочитан японский перевод полной оценки (Министерство окружающей среды Японии); номер и авторы сверены с титульной страницей перевода",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:iucn-press-2021-03-25",
+      "kind": "report",
+      "title": "African elephant species now Endangered and Critically Endangered (пресс-релиз МСОП, 25 марта 2021)",
+      "authors": [
+        "IUCN"
+      ],
+      "year": 2021,
+      "url": "https://iucn.org/news/species/202103/african-elephant-species-now-endangered-and-critically-endangered-iucn-red-list",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "IUCN (2021, 25 марта). African elephant species now Endangered and Critically Endangered — IUCN Red List. Пресс-релиз. https://iucn.org/news/species/202103/african-elephant-species-now-endangered-and-critically-endangered-iucn-red-list",
+      "checked_via": "Страница пресс-релиза открыта и прочитана; дата и текст сверены",
+      "checked_at": "2026-12-02"
+    }
+  ]
+}

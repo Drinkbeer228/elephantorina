@@ -1,0 +1,237 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+  "exercises": [
+    {
+      "id": "ex:step-3-20-1-4",
+      "legacy_ids": [
+        "step-3-20-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-20-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое палеогеографическое событие раннего миоцена (19–17 млн л.н.) обозначается термином «Proboscidean Datum Event»?",
+      "options": [
+        "Первая массовая миграция гомфотериев и мастодонтов из Африки в Евразию через образовавшийся Афро-Аравийский сухопутный мост",
+        "Падение астероида, вызвавшее вымирание динозавров и появление Eritherium",
+        "Полное вымирание мамонтов на острове Врангеля",
+        "Переход от вертикальной смены зубов к горизонтальному конвейеру у меритерия"
+      ],
+      "correct_index": 0,
+      "explanation": "«Proboscidean Datum Event» — это биостратиграфический рубеж смыкания плит (19–17 млн л.н.), открывший хоботным путь из Афро-Аравии в Евразию.",
+      "option_notes": [
+        null,
+        "Неверно! Вымирание динозавров произошло 66 млн л.н., за 47 млн лет до Proboscidean Datum Event.",
+        "Неверно! Изолированное вымирание мамонтов на острове Врангеля произошло около 4000 лет назад.",
+        "Неверно! Меритерии вымерли в олигоцене и не совершали миграций за пределы Северной Африки."
+      ]
+    },
+    {
+      "id": "ex:step-3-20-1-6",
+      "legacy_ids": [
+        "step-3-20-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-20-1"
+      },
+      "type": "case_decision",
+      "title": "Кладистическая атрибуция ископаемого черепа",
+      "subject": {
+        "name": "Ископаемый череп из миоценовых отложений (Экспедиция)",
+        "age": 2026,
+        "role": "Палеонтологическая экспертиза систематики хоботных"
+      },
+      "situation": "На раскопках в миоценовых слоях (12 млн л.н.) найден череп хоботного: нижняя челюсть экстремально удлинена, содержит пару плоских лопатообразных резцов, а спил моляра показывает бунодонтные бугорки без цемента в долинах. Ассистент утверждает, что найден древнейший представитель рода Mammuthus. Каково верное заключение?",
+      "options": [
+        {
+          "text": "Согласиться с ассистентом и отнести находку к роду Mammuthus",
+          "correct": false,
+          "feedback": "Ошибка! Род Mammuthus появился лишь в плиоцене (~4–3 млн л.н.), обладал короткой челюстью без нижних бивней и гипселодонтными цементированными молярами."
+        },
+        {
+          "text": "Опровергнуть утверждение! Морфология удлиненной челюсти с лопатообразными бивнями и бунодонтными молярами указывает на семейство Amebelodontidae (род Platybelodon / Amebelodon)",
+          "correct": true,
+          "feedback": "Палеонтологически верно! Удлиненный симфиз с лопаточными резцами и бунодонтные моляры без цемента — классические синапоморфии лопатобивневых амебелодонтид."
+        }
+      ]
+    },
+    {
+      "id": "ex:step-4-1-1-2",
+      "legacy_ids": [
+        "step-4-1-1-2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-1-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какая ключевая зубная адаптация позволила хоботным перейти к питанию жесткой злаковой растительностью (граминивории)?",
+      "options": [
+        "Появление постоянных клыков",
+        "Горизонтальная смена моляров (полифиодонтия)",
+        "Полная утрата всех резцов",
+        "Редукция эмалевого слоя"
+      ],
+      "correct_index": 1,
+      "explanation": "Горизонтальный зубной конвейер (прогрессивное смещение 6 смен зубов) позволил хоботным перетирать абразивные степные злаки с высоким содержанием фитолитов."
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-20-1-5#0",
+      "legacy_ids": [
+        "step-3-20-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-20-1"
+      },
+      "term": "Eritherium azzouzorum",
+      "definition": "Древнейший известный представитель Proboscidea (палеоцен, ~60 млн л.н., Марокко) массой 5–6 кг с базальными признаками афротериев."
+    },
+    {
+      "id": "tm:step-3-20-1-5#1",
+      "legacy_ids": [
+        "step-3-20-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-20-1"
+      },
+      "term": "Proboscidean Datum Event",
+      "definition": "Миоценовый биогеографический рубеж (19–17 млн л.н.) массовой экспансии хоботных из Африки в Евразию через сухопутный мост."
+    },
+    {
+      "id": "tm:step-3-20-1-5#2",
+      "legacy_ids": [
+        "step-3-20-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-20-1"
+      },
+      "term": "Platybelodon (Shovel-tusker)",
+      "definition": "Миоценовый амебелодон с лопатообразно сращенными нижними резцами, содержащими укрепляющие дентинные трубки."
+    },
+    {
+      "id": "tm:step-3-20-1-5#3",
+      "legacy_ids": [
+        "step-3-20-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-20-1"
+      },
+      "term": "Бревирострия",
+      "definition": "Эволюционное укорочение симфиза нижней челюсти и утрата нижних бивней у предков настоящих слонов (Elephantidae)."
+    },
+    {
+      "id": "tm:step-4-1-1-3#0",
+      "legacy_ids": [
+        "step-4-1-1-3#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-1-1"
+      },
+      "term": "Гравипортальность",
+      "definition": "Скелетные адаптации к удержанию экстремальной массы тела за счет колоннообразного расположения костей конечностей."
+    },
+    {
+      "id": "tm:step-4-1-1-3#1",
+      "legacy_ids": [
+        "step-4-1-1-3#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-1-1"
+      },
+      "term": "Полифиодонтия",
+      "definition": "Последовательная смена 6 генераций щечных зубов в течение жизни животного."
+    }
+  ]
+}

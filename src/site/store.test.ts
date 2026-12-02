@@ -1,0 +1,88 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { completeLesson, dueForReview, emptyProgress, migrateLegacy, mistakeCount, parseProgress, recordAnswer } from './store';
+import { legacySearchToHash, optionOrder, parseHash, plural, termQuestions } from './logic';
+import type { Term } from '../content-model/types';
+
+const T0 = new Date('2026-12-01T10:00:00Z');
+const day = (n: number) => new Date(T0.getTime() + n * 86_400_000);
+
+test('ошибка попадает в повторение сразу, верный ответ — через интервал коробки', () => {
+  let p = recordAnswer(emptyProgress(), 'ex:a', 'anatomy', false, T0);
+  assert.equal(mistakeCount(p), 1);
+  assert.deepEqual(dueForReview(p, T0), ['ex:a']);
+  p = recordAnswer(p, 'ex:a', 'anatomy', true, T0);
+  assert.equal(p.ex['ex:a'].box, 1);
+  assert.deepEqual(dueForReview(p, T0), []);
+  assert.deepEqual(dueForReview(p, day(1)), ['ex:a']);
+  p = recordAnswer(p, 'ex:a', 'anatomy', true, day(1));
+  assert.deepEqual(dueForReview(p, day(2)), []);
+  assert.deepEqual(dueForReview(p, day(4)), ['ex:a']);
+});
+
+test('ошибка сбрасывает коробку; пройденный урок помнится вместе с лучшим результатом', () => {
+  let p = recordAnswer(recordAnswer(emptyProgress(), 'ex:a', 'c', true, T0), 'ex:a', 'c', false, day(1));
+  assert.equal(p.ex['ex:a'].box, 0);
+  p = completeLesson(p, 'lsn:x', 'c', 60, T0);
+  p = completeLesson(p, 'lsn:x', 'c', 40, day(1));
+  assert.equal(p.lessons['lsn:x'].best, 60);
+  assert.equal(p.lessons['lsn:x'].n, 2);
+  assert.deepEqual(p.last, { lesson: 'lsn:x', course: 'c' });
+});
+
+test('повреждённое хранилище не ломает сайт', () => {
+  assert.deepEqual(parseProgress('{не json'), emptyProgress());
+  assert.deepEqual(parseProgress(null), emptyProgress());
+  assert.deepEqual(parseProgress(JSON.stringify({ v: 2 })), emptyProgress());
+});
+
+test('перенос прежнего прогресса: вопросы по таблице id, термины и неизвестные пропускаются', () => {
+  const legacy = JSON.stringify({ questions: { 'resp-vocal-01': { ok: true, n: 2, at: '2026-11-01T00:00:00Z' }, 'term:x': { ok: true, n: 1, at: 'x' }, 'нет-такого': { ok: false, n: 1, at: 'x' } }, topics: {} });
+  const r = migrateLegacy(emptyProgress(), legacy, { 'resp-vocal-01': 'ex:resp-vocal-01', 'term:x': 'tm:x' }, { 'ex:resp-vocal-01': 'anatomy' });
+  assert.equal(r.moved, 1);
+  assert.equal(r.skipped, 2);
+  assert.equal(r.progress.ex['ex:resp-vocal-01'].c, 'anatomy');
+  assert.equal(r.progress.migrated, true);
+  assert.equal(migrateLegacy(emptyProgress(), '{плохо', {}, {}).moved, 0);
+});
+
+test('порядок вариантов стабилен для попытки и меняется между попытками', () => {
+  assert.deepEqual(optionOrder('ex:a', 4, 0), optionOrder('ex:a', 4, 0));
+  assert.deepEqual([...optionOrder('ex:a', 4, 0)].sort(), [0, 1, 2, 3]);
+  const seen = new Set(Array.from({ length: 12 }, (_, a) => optionOrder('ex:a', 4, a).join()));
+  assert.ok(seen.size > 3);
+});
+
+test('вопросы на термины: определение верное, чужие определения — отвлекающие, без повторов', () => {
+  const t = (id: string, term: string, definition: string): Term => ({ id, legacy_ids: [], source_refs: [], review: { status: 'draft' }, origin: { kind: 'topic-file', ref: '' }, term, definition });
+  const pool = [t('tm:1', 'Альфа', 'Первая'), t('tm:2', 'Бета', 'Вторая'), t('tm:3', 'Гамма', 'Третья'), t('tm:4', 'Дельта', 'Четвёртая')];
+  const qs = termQuestions(pool, pool);
+  assert.equal(qs.length, 4);
+  for (const q of qs) {
+    assert.equal(q.options.length, 4);
+    assert.equal(new Set(q.options).size, 4);
+    assert.equal(q.options[q.answer], pool.find((x) => x.id === q.termId)!.definition);
+  }
+  assert.equal(termQuestions([pool[0]], [pool[0]]).length, 0);
+});
+
+test('адреса: новые, прежние (книга, тест по книге) и ссылки из библиотеки станции', () => {
+  assert.deepEqual(parseHash('#/'), { page: 'home' });
+  assert.deepEqual(parseHash('#/course/anatomy?unit=unit%3Aanatomy%2Fx'), { page: 'course', slug: 'anatomy', unit: 'unit:anatomy/x' });
+  assert.deepEqual(parseHash('#/lesson/anatomy/lsn%3Aanatomy/x-1'), { page: 'lesson', course: 'anatomy', id: 'lsn:anatomy/x-1' });
+  assert.deepEqual(parseHash('#/test/book/anatomy/muscular-hydrostat-and-trunk-biomechanics?mode=exam'), { page: 'book', id: 'anatomy/muscular-hydrostat-and-trunk-biomechanics' });
+  assert.deepEqual(parseHash('#/book/anatomy/x'), { page: 'book', id: 'anatomy/x' });
+  assert.deepEqual(parseHash('#/station'), { page: 'practice' });
+  assert.deepEqual(parseHash('#/что-то'), { page: 'home' });
+  assert.equal(legacySearchToHash('?book=anatomy/x'), '#/book/anatomy/x');
+  assert.equal(legacySearchToHash('?book=%D0%B1%D0%B5%D0%B7'), null);
+  assert.equal(legacySearchToHash('?course=a&lesson=b'), '#/');
+  assert.equal(legacySearchToHash(''), null);
+});
+
+test('склонение', () => {
+  assert.equal(plural(1, 'урок', 'урока', 'уроков'), 'урок');
+  assert.equal(plural(3, 'урок', 'урока', 'уроков'), 'урока');
+  assert.equal(plural(11, 'урок', 'урока', 'уроков'), 'уроков');
+  assert.equal(plural(22, 'урок', 'урока', 'уроков'), 'урока');
+});

@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/culture/china-elephant-retreat-and-environmental-history",
+  "exercises": [
+    {
+      "id": "ex:step-9-51-1-4",
+      "legacy_ids": [
+        "step-9-51-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/china-elephant-retreat-and-environmental-history",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-51-1"
+      },
+      "type": "single_choice",
+      "prompt": "До какой северной широты доходил ареал азиатских слонов в бронзовом веке (династия Шан, ~1300 г. до н.э.) согласно историко-экологическим исследованиям Марка Элвина (Mark Elvin, 2004)?",
+      "options": [
+        "До 36° с.ш. (бассейн реки Хуанхэ / Желтой реки на севере Китая)",
+        "До Северного полярного круга",
+        "Слоны никогда не жили в Китае и обитали только в Индии",
+        "Ареал ограничивался только островом Хайнань"
+      ],
+      "correct_index": 0,
+      "explanation": "3000 лет назад азиатские слоны обитали вплоть до бассейна реки Хуанхэ (36° с.ш.), что подтверждается бронзовыми сосудами и гадательными костями династии Шан.",
+      "option_notes": [
+        null,
+        "Неверно! На полярном круге азиатские слоны не обитают.",
+        "Неверно! В древности Китай владел огромными популяциями слонов.",
+        "Неверно! Ареал охватывал весь Центральный и Южный Китай."
+      ]
+    },
+    {
+      "id": "ex:step-9-51-1-6",
+      "legacy_ids": [
+        "step-9-51-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/china-elephant-retreat-and-environmental-history",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-51-1"
+      },
+      "type": "case_decision",
+      "title": "Экологический симулятор: Анализ причин блуждания стада в провинции Юньнань",
+      "subject": {
+        "name": "Группа азиатских слонов (15 особей, Юньнань)",
+        "age": 2026,
+        "role": "Экспертная оценка причин нетипичной северной миграции"
+      },
+      "situation": "Стадо азиатских слонов покинуло заповедник и ушло на 500 км на север в густонаселенные районы. Чиновник заявляет, что слоны сбежали из-за внезапной вспышки сумасшествия. Эколог утверждает, что причиной стали фрагментация первичного леса плантациями монокультур и рост плотности популяции. Каково правильное научное объяснение?",
+      "options": [
+        {
+          "text": "Согласиться с чиновником: поведение стада является неадекватной девиацией",
+          "correct": false,
+          "feedback": "Ошибка! Поведение диких животных строго целесообразно и диктуется поисками корма и территории."
+        },
+        {
+          "text": "Опровергнуть! Марш вызван сокращением первичных лесов из-за плантаций каучука и увеличением численности охраняемого стада (превышение carrying capacity)",
+          "correct": true,
+          "feedback": "Научно верно! Фрагментация монокультурами и ростовой баланс популяции заставили стадо искать новые кормовые территории."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-9-51-1-5#0",
+      "legacy_ids": [
+        "step-9-51-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/china-elephant-retreat-and-environmental-history",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-51-1"
+      },
+      "term": "The Retreat of the Elephants",
+      "definition": "Фундаментальный экологический процесс 3000-летнего сдвига ареала слонов на юг Китая под прессом аграрной колонизации."
+    },
+    {
+      "id": "tm:step-9-51-1-5#1",
+      "legacy_ids": [
+        "step-9-51-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/china-elephant-retreat-and-environmental-history",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-51-1"
+      },
+      "term": "Сишуанбаньна (Xishuangbanna)",
+      "definition": "Последний субтропический рефугиум азиатских слонов в провинции Юньнань (насчитывает ~300 особей)."
+    },
+    {
+      "id": "tm:step-9-51-1-5#2",
+      "legacy_ids": [
+        "step-9-51-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/china-elephant-retreat-and-environmental-history",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-51-1"
+      },
+      "term": "Гадательные кости (Oracle Bones)",
+      "definition": "Археологические артефакты династии Шан с древнейшими пиктограммами слонов (Xiàng)."
+    },
+    {
+      "id": "tm:step-9-51-1-5#3",
+      "legacy_ids": [
+        "step-9-51-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/china-elephant-retreat-and-environmental-history",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-51-1"
+      },
+      "term": "Миграция 2020–2021 гг.",
+      "definition": "Марш 15 слонов на 500 км на север к Куньмину, вызванный фрагментацией лесов каучуковыми плантациями."
+    }
+  ]
+}

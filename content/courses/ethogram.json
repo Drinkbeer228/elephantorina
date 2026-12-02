@@ -1,0 +1,453 @@
+{
+  "schema": "slonolingo.content/1",
+  "courses": [
+    {
+      "id": "crs:ethogram",
+      "title": "Этология и Поведение",
+      "subtitle": "Матриархальная структура, инфразвуковая коммуникация, ритуалы и социальная иерархия.",
+      "discipline": "ethogram",
+      "level": "intermediate",
+      "sources": [
+        {
+          "source_id": "src:elephantology/ethogram/aggression-dominance-and-reconciliation",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/ethogram/chemosensory-communication-and-vomeronasal-system",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/ethogram/comprehensive-ethogram-behavioral-catalogue",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/ethogram/fission-fusion-social-structure",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/ethogram/seismic-and-infrasonic-communication",
+          "role": "required"
+        },
+        {
+          "source_id": "src:elephantology/ethogram/trauma-and-social-learning-breakdown",
+          "role": "required"
+        }
+      ],
+      "units": [
+        {
+          "id": "unit:ethogram/aggression-dominance-and-reconciliation",
+          "title": "Иерархия доминирования",
+          "library_book_id": "ethogram/aggression-dominance-and-reconciliation",
+          "lessons": [
+            {
+              "id": "lsn:ethogram/aggression-dominance-and-reconciliation-1",
+              "title": "Вопросы 1–4",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/aggression-dominance-and-reconciliation"
+              ],
+              "exercise_ids": [
+                "ex:aggr-dom-01",
+                "ex:aggr-dom-02",
+                "ex:aggr-dom-03",
+                "ex:aggr-dom-04"
+              ]
+            },
+            {
+              "id": "lsn:ethogram/aggression-dominance-and-reconciliation-2",
+              "title": "Вопросы 5–8",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/aggression-dominance-and-reconciliation"
+              ],
+              "exercise_ids": [
+                "ex:aggr-dom-05",
+                "ex:aggr-dom-06",
+                "ex:aggr-dom-07",
+                "ex:aggr-dom-08"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:ethogram/chemosensory-communication-and-vomeronasal-system",
+          "title": "Хемосенсорная коммуникация",
+          "library_book_id": "ethogram/chemosensory-communication-and-vomeronasal-system",
+          "lessons": [
+            {
+              "id": "lsn:ethogram/chemosensory-communication-and-vomeronasal-system-1",
+              "title": "Вопросы 1–4",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/chemosensory-communication-and-vomeronasal-system"
+              ],
+              "exercise_ids": [
+                "ex:chemo-vomer-01",
+                "ex:chemo-vomer-02",
+                "ex:chemo-vomer-03",
+                "ex:chemo-vomer-04"
+              ]
+            },
+            {
+              "id": "lsn:ethogram/chemosensory-communication-and-vomeronasal-system-2",
+              "title": "Вопросы 5–8",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/chemosensory-communication-and-vomeronasal-system"
+              ],
+              "exercise_ids": [
+                "ex:chemo-vomer-05",
+                "ex:chemo-vomer-06",
+                "ex:chemo-vomer-07",
+                "ex:chemo-vomer-08"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:ethogram/comprehensive-ethogram-behavioral-catalogue",
+          "title": "Систематический этологический каталог",
+          "library_book_id": "ethogram/comprehensive-ethogram-behavioral-catalogue",
+          "lessons": [
+            {
+              "id": "lsn:ethogram/comprehensive-ethogram-behavioral-catalogue-1",
+              "title": "Вопросы 1–4",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/comprehensive-ethogram-behavioral-catalogue"
+              ],
+              "exercise_ids": [
+                "ex:etho-cat-01",
+                "ex:etho-cat-02",
+                "ex:etho-cat-03",
+                "ex:etho-cat-04"
+              ]
+            },
+            {
+              "id": "lsn:ethogram/comprehensive-ethogram-behavioral-catalogue-2",
+              "title": "Вопросы 5–8",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/comprehensive-ethogram-behavioral-catalogue"
+              ],
+              "exercise_ids": [
+                "ex:etho-cat-05",
+                "ex:etho-cat-06",
+                "ex:etho-cat-07",
+                "ex:etho-cat-08"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:ethogram/fission-fusion-social-structure",
+          "title": "Многоуровневая социальная структура",
+          "library_book_id": "ethogram/fission-fusion-social-structure",
+          "lessons": [
+            {
+              "id": "lsn:ethogram/fission-fusion-social-structure-1",
+              "title": "Вопросы 1–4",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/fission-fusion-social-structure"
+              ],
+              "exercise_ids": [
+                "ex:fiss-fus-01",
+                "ex:fiss-fus-02",
+                "ex:fiss-fus-03",
+                "ex:fiss-fus-04"
+              ]
+            },
+            {
+              "id": "lsn:ethogram/fission-fusion-social-structure-2",
+              "title": "Вопросы 5–8",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/fission-fusion-social-structure"
+              ],
+              "exercise_ids": [
+                "ex:fiss-fus-05",
+                "ex:fiss-fus-06",
+                "ex:fiss-fus-07",
+                "ex:fiss-fus-08"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:ethogram/inbreeding-avoidance-and-mate-choice",
+          "title": "Этологические механизмы избегания",
+          "library_book_id": "ethogram/inbreeding-avoidance-and-mate-choice",
+          "lessons": [
+            {
+              "id": "lsn:ethogram/inbreeding-avoidance-and-mate-choice-1",
+              "title": "1. Расселение самцов (Natal Dispersal) и потенциал встреч с род…",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "track-7-genomics/lesson-7-34-1"
+              },
+              "legacy_lesson_ids": [
+                "lesson-7-34-1"
+              ],
+              "intro_cards": [
+                {
+                  "heading": "1. Расселение самцов (Natal Dispersal) и потенциал встреч с родственным генофондом",
+                  "body": "### Демографическая структура и пространственная перекрываемость родственников\nУ Elephantidae самки демонстрируют пожизненную матрилокальность (*matrilocal*), оставаясь в родственном семейном стаде, тогда как самцы совершают дисперсальный уход (*natal dispersal*) по достижении половой зрелости в возрасте **12–14 лет**.\n\n* **Особенность дисперсии у хоботных:** Самцы не образуют постоянных репродуктивных союзов с чужими стадами, а свободно перемещаются по территории всей микропопуляции.\n* **Вероятность встречи с родственниками:** Самцы продолжают использовать ареал своей натальной группы на протяжении десятилетий. При продолжительности жизни до 60+ лет и длительном репродуктивном окне самцы регулярно пересекаются как с материнскими линиями (матери, сестры), так и с отцовскими полусибсами (*paternal half-siblings*), рожденными в соседних семьях.\n* **Риск инбредной депрессии:** Прямое спаривание с близкими родственниками ($R > 0.25$) приводит к снижению фертильности и иммунорезистентности потомства.\n\n```\n Дисперсия самца из натальной семьи (~14 лет) ──► Свободное перемещение по популяции\n                                                                   │\n                                                                   ▼\n Высокая частота встреч с отцовскими сибсами ──► Потребность в распознавании кинов (Kin Recognition)\n```",
+                  "legacy_id": "step-7-34-1-1"
+                },
+                {
+                  "heading": "2. Генетический анализ Archie et al. (2007) и градиент поведенческого барьера",
+                  "body": "### Молекулярный аудит 28-летних наблюдений в Амбосели\nЭлизабет Арчи и коллеги (*Archie et al., 2007*) провели генотипирование 545 слонов (по 11 микросателлитным локусам) и сопоставили его с 28 годами наблюдений за репродуктивным поведением.\n\n1. **Доказательство неслучайного выбора:** Самцы вступают в половые контакты и зачинают потомство с родственницами значительно реже, чем предсказывает случайное распределение. Доля зачатий от близких родственников ($R > 0.25$) составила всего **3.29–3.85%**.\n2. **Иерархический градиент поведенческого барьера:**\n   Чем ближе стадия взаимодействия к непосредственному оплодотворению, тем сильнее проявляется поведенческий заслон:\n\n| Стадия репродуктивного контакта | Частота взаимодействия с отцовскими родственниками | Уровень поведенческой блокировки |\n| :--- | :--- | :--- |\n| **Преследование (Following)** | **24.05%** самцов преследуют родственниц | Низкая (первичная ольфакторная проба) |\n| **Охрана эструсной самки (Guarding)** | **22.22%** самцов охватывают охраной | Средняя (оценка статуса) |\n| **Копуляция (Copulation)** | **11.36%** от всех спариваний | Высокая (репродуктивный барьер) |\n| **Зачатие (Siring Offspring)** | **3.85%** рожденных телят | Строгий генетический фильтр |",
+                  "legacy_id": "step-7-34-1-2"
+                },
+                {
+                  "heading": "3. Балансирующая селекция MHC (DQA) и фенотипическое соответствие (Phenotype Matching)",
+                  "body": "### Ольфакторный фенотип и локус MHC DQA (Archie et al., 2009)\nПоскольку отцовские полусибсы вырастают в разных семейных группах и не имеют социальных маркеров знакомства, их распознавание базируется на **фенотипическом соответствии (*phenotype matching*)** через сигналы Главного комплекса гистосовместимости (**MHC**).\n\n* **Молекулярная эволюция MHC DQA:** У слонов охарактеризован полиморфный экспрессируемый локус DQA класса II MHC. Экзон 2 (кодирующий антиген-связывающий домен) находится под мощным воздействием балансирующей селекции со значением **d_N / d_S = 3.18**.\n* **Трансвидовой аллелизм:** Специфические аллели MHC сохраняются в родах *Loxodonta* и *Elephas* более **6 миллионов лет**, формируя уникальный химический маркер мочи и секретов temporal gland.\n* **Фенотипический фильтр:** Посредством флемена (*Flehmen response*) и вомероназального органа (VNO) самец сопоставляет профиль MHC самки с собственным генотипом и отказывается от копуляции при высоком совпадении аллелей.\n\n[CLINICAL GUIDANCE]\n**Генетический протокол популяционного менеджмента:**\nИзоляция фрагментированных популяций в огороженных резерватах приводит к вынужденным инбредным спариваниям, когда у животных отсутствует выбор неродственных партнеров. Для предотвращения потери аллелей MHC обязательна организация искусственного генетического обмена (транслокация особей каждые 5–10 лет).",
+                  "legacy_id": "step-7-34-1-3"
+                }
+              ],
+              "source_ids": [
+                "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice"
+              ],
+              "exercise_ids": [
+                "ex:step-7-34-1-4",
+                "ex:step-7-34-1-6"
+              ]
+            },
+            {
+              "id": "lsn:ethogram/inbreeding-avoidance-and-mate-choice-terms",
+              "title": "Термины",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "track-7-genomics/lesson-7-34-1"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice"
+              ],
+              "exercise_ids": [],
+              "term_ids": [
+                "tm:step-7-34-1-5#0",
+                "tm:step-7-34-1-5#1",
+                "tm:step-7-34-1-5#2",
+                "tm:step-7-34-1-5#3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:ethogram/musth-ethology-and-endocrinology",
+          "title": "Феноменология и этология муста у самцов",
+          "library_book_id": "ethogram/musth-ethology-and-endocrinology",
+          "lessons": [
+            {
+              "id": "lsn:ethogram/musth-ethology-and-endocrinology-1",
+              "title": "1. Нейроэндокринный шторм и динамика тестостерона",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "track-3-veterinary/lesson-3-11-1"
+              },
+              "legacy_lesson_ids": [
+                "lesson-3-11-1"
+              ],
+              "intro_cards": [
+                {
+                  "heading": "1. Нейроэндокринный шторм и динамика тестостерона",
+                  "body": "### Муст: уникальное нейроэндокринное состояние\nМуст (musth) — это периодическое нейроэндокринное и этологическое состояние взрослых самцов азиатских (Elephas maximus) и африканских (Loxodonta africana) слонов. Оно сопровождается экстремальной гиперандрогенемией, гипервигитильностью, резким взлётом сексуально-поисковой и межсамцовой агрессии, а также временным переподчинением базовой социальной иерархии.\n\n**Стероидогенез и уровень тестостерона:**\nВ фазе полного муста концентрация системного тестостерона в плазме крови и мочи возрастает в 20–60 раз по сравнению с интер-мустным периодом.\n\n* Базовый уровень (Inter-musth / Non-musth): <1.0–10.0 нг/мл\n* Пиковый уровень (Full Musth): Поднимается до 30–150 нг/мл, а в отдельных гиперактивных случаях превышает 250–390 нг/мл (или нг/мг креатинина)\n\n**Надпочечниковая ось и сопряжение с кортизолом:**\nДолгосрочные мониторинговые исследования (Animals 2022) доказали, что уровень системного глюкокортикоида (кортизола) положительно коррелирует с уровнем тестостерона во время муста. Муст представляет собой состояние интенсивного физиологического и метаболического стресса: животное тратит огромное количество энергии на патрулирование территории и поиски эстральных самок, сокращая время на кормление и отдых, что ведёт к постепенному истощению жировых депо и падению кондиции тела.\n\n**Возрастной таймлайн муста:**\n* В естественных диких популяциях первый лёгкий муст фиксируется в возрасте 17–28 лет (в среднем 28–30 лет) и длится от нескольких дней до 1–2 недель.\n* У зрелых доминантных быков в возрасте 35–50 лет продолжительность полного муста составляет 2–4 месяца ежегодно.\n\n[CLINICAL GUIDANCE]\n**Критическое правило безопасности:**\nМустующий бык представляет экстремальную опасность для персонала. Уровень тестостерона 30–150 нг/мл сопровождается непредсказуемой агрессией. Все манипуляции должны проводиться через барьер Protected Contact (PC).",
+                  "legacy_id": "step-3-11-1-1"
+                },
+                {
+                  "heading": "2. Физикальная семиотика муста и шкала TGS",
+                  "body": "### Диагностика и оценка фаз муста (Шкала Пула)\nДиагностика и оценка фаз муста основываются на комплексе визуальных, химических и поведенческих маркеров, систематизированных Джойс Пул (Joyce Poole):\n\n**А. Секреция височных желез (Temporal Gland Secretion, TGS):**\nПарные подкожные височные железы, расположенные посередине между глазом и ухом, при мусте резко гипертрофируются и начинают выделять темпорин — вязкий, дегтеобразный, тёмно-коричневый секрет со специфическим резким запахом.\n\n* Различие секретов: В отличие от жидкой водянистой секреции при испуге или социальном возбуждении, мустующий темпорин содержит запредельные концентрации тестостерона и феромона фронталина (2-этил-1,6-диоксаспиро[4.4]нонан).\n\n**Оценка по шкале TGS (0–4):**\n* 0 — Секреция отсутствует, ямка железы запавшая\n* 1 — Слабая припухлость, область железы заподлицо с черепом\n* 2 — Явная припухлость и следы секрета ниже отверстия\n* 3 — Выраженный постоянный поток темпорина по щеке до нижней челюсти\n* 4 — Экстремальная припухлость за глазом и обильное стекание заскорузлого секрета\n\n**Б. Синдром непрерывного подтекания мочи (Urine Dribbling, UD):**\nМустующий бык теряет способность к произвольному контролю сфинктера мочевого пузыря. Моча выделяется непрерывно, капля за каплёй или частыми пульсирующими струями (до нескольких литров в час), без полноценного вытягивания пениса из препуциального мешка.\n\n**В. Синдром «Зелёного пениса» (Green Penis / GP):**\nПостоянный контакт кожи препуция и внутренних поверхностей задних ног с высококонцентрированной мочой приводит к высыханию мочекислых солей и хромогенной бактериальной колонизации. Внутренняя поверхность бёдер приобретает блестяще-чёрный влажный вид, а дистальная часть препуция и пениса окрашивается в интенсивный тёмно-зелёный цвет (Green Penis / GP).\n\n**Г. Специфические вокальные и позовые паттерны:**\n* Musth Walk: Выпрямленная, напряжённая походка с высоко поднятой головой, развёрнутыми ушами и характерным покачиванием головы\n* Musth Rumble: Низкочастотный инфразвуковой рокот (14–20 Гц) со специфической амплитудной модуляцией, транслирующий статус доминанта на расстояние до 5–10 км\n* Trunk-to-Head: Характерный жест, при котором бык поднимает хобот и с силой растирает область своей височной железы с открытым ртом",
+                  "legacy_id": "step-3-11-1-2"
+                },
+                {
+                  "heading": "3. Социальная супрессия и девиантный муст",
+                  "body": "### Феномен девиантного муста у сирот\nВ естественных ненарушенных популяциях действует строгий механизм социального подавления (Social Suppression):\n\n**Ингибирование молодняка зрелыми быками:**\nПрисутствие в популяции старших доминантных быков в возрасте 35–50 лет химически и психологически подавляет вступление молодых самцов (15–25 лет) в муст. Если молодой самец пытается войти в муст, крупный мустующий бык преследует его, что приводит к мгновенному прекращению подтекания мочи, высыханию височных желез и падению уровня тестостерона.\n\n⚠️ **Девиация при браконьерстве и отстрелах (Slotow et al., 2000):**\nВ национальном парке Пиланесберг (ЮАР), сформированном из молодых осиротевших слонят после отстрела взрослых семейных групп (culling), отсутствовали старшие быки.\n\n* Результат: Молодые 15–18-летние самцы входили в неуправляемый, гиперагрессивный муст длительностью до нескольких месяцев. Не имея опыта и социальных сдержек, они начали совершать смертельные нападения на белых носорогов (Ceratotherium simum), убив более 100 особей.\n\n* Решение: Завоз в парк 6 взрослых доминантных быков старше 40 лет полностью купировал патологический муст у молодых самцев за несколько недель и прекратил гибель носорогов.\n\n[CLINICAL GUIDANCE]\n**Важность социальной структуры:**\nОтсутствие старших доминантных самцов в популяции приводит к девиантному поведению молодняка. Восстановление социальной иерархии — ключевой метод коррекции гиперагрессии.",
+                  "legacy_id": "step-3-11-1-3"
+                }
+              ],
+              "source_ids": [
+                "src:elephantology/ethogram/musth-ethology-and-endocrinology"
+              ],
+              "exercise_ids": [
+                "ex:step-3-11-1-4",
+                "ex:step-3-11-1-6"
+              ]
+            },
+            {
+              "id": "lsn:ethogram/musth-ethology-and-endocrinology-terms",
+              "title": "Термины",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "track-3-veterinary/lesson-3-11-1"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/musth-ethology-and-endocrinology"
+              ],
+              "exercise_ids": [],
+              "term_ids": [
+                "tm:step-3-11-1-5#0",
+                "tm:step-3-11-1-5#1",
+                "tm:step-3-11-1-5#2",
+                "tm:step-3-11-1-5#3",
+                "tm:step-3-11-1-5#4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:ethogram/seismic-and-infrasonic-communication",
+          "title": "Биофизика инфразвуковой и сейсмической",
+          "library_book_id": "ethogram/seismic-and-infrasonic-communication",
+          "lessons": [
+            {
+              "id": "lsn:ethogram/seismic-and-infrasonic-communication-1",
+              "title": "Сейсмическая триангуляция",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "track-2-ethology/lesson-2-1-1"
+              },
+              "legacy_lesson_ids": [
+                "lesson-2-1-1"
+              ],
+              "intro_cards": [
+                {
+                  "heading": "Сейсмическая триангуляция",
+                  "body": "### Механика инфразвуковой связи\nСлоны генерируют низкочастотные инфразвуковые рокоты (*rumbles*) на частотах **14–24 Гц** с амплитудой до 117 дБ.\n\n* **Волны Рэлея:** Звуковой сигнал передается в почву в виде сейсмических колебаний, распространяющихся со скоростью 248–264 м/с на расстояние до 10–30 км.\n* **Рецепция:** Сейсмические волны регистрируются инкапсулированными тельцами Пачини в жировой подушке стоп и на кончике хобота.\n* **Поза замирания (*Freezing*):** Слон мгновенно прекращает движение, приподнимает одну стопу и вычисляет азимут на источник сигнала по разности времени прихода волны между остальными тремя стопами.",
+                  "legacy_id": "step-2-1-1-1"
+                }
+              ],
+              "source_ids": [
+                "src:elephantology/ethogram/seismic-and-infrasonic-communication"
+              ],
+              "exercise_ids": [
+                "ex:step-2-1-1-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unit:ethogram/trauma-and-social-learning-breakdown",
+          "title": "Психосоциальная травма, срыв социального",
+          "library_book_id": "ethogram/trauma-and-social-learning-breakdown",
+          "lessons": [
+            {
+              "id": "lsn:ethogram/trauma-and-social-learning-breakdown-1",
+              "title": "Вопросы 1–4",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/trauma-and-social-learning-breakdown"
+              ],
+              "exercise_ids": [
+                "ex:trauma-learn-01",
+                "ex:trauma-learn-02",
+                "ex:trauma-learn-03",
+                "ex:trauma-learn-04"
+              ]
+            },
+            {
+              "id": "lsn:ethogram/trauma-and-social-learning-breakdown-2",
+              "title": "Вопросы 5–8",
+              "review": {
+                "status": "draft"
+              },
+              "origin": {
+                "kind": "legacy-course",
+                "ref": "src/bank/topics"
+              },
+              "source_ids": [
+                "src:elephantology/ethogram/trauma-and-social-learning-breakdown"
+              ],
+              "exercise_ids": [
+                "ex:trauma-learn-05",
+                "ex:trauma-learn-06",
+                "ex:trauma-learn-07",
+                "ex:trauma-learn-08"
+              ]
+            }
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft"
+      }
+    }
+  ]
+}
