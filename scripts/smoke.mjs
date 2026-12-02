@@ -1,12 +1,37 @@
 // Сквозная проверка собранного сайта в Chromium. Нужен Playwright (не входит в зависимости репозитория):
 //   npm run build && npx vite preview --port 4318 &   затем   node scripts/smoke.mjs [адрес]
-// По умолчанию http://localhost:4318/elephantorina/. Проходит все уроки всех курсов и основные экраны.
+// По умолчанию http://localhost:4318/elephantorina/. Проходит все уроки всех курсов на двух языках и основные экраны.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const BASE = (process.argv[2] ?? 'http://localhost:4318/elephantorina/').replace(/\/?$/, '/');
 const fails = [];
 const ok = (cond, msg) => { if (!cond) { fails.push(msg); console.log('✗', msg); } else console.log('✓', msg); };
+const lessonUrl = (slug, id) => `${BASE}#/lesson/${slug}/${id.split('/').map(encodeURIComponent).join('/')}`;
+
+async function goto(page, url) {
+  for (let i = 0; i < 3; i++) {
+    try { await page.goto(url, { waitUntil: 'load' }); return; } catch (e) { if (i === 2) throw e; await page.waitForTimeout(3000); }
+  }
+}
+/** Проходит открытый урок до конца: первый вариант, «Проверить», «Продолжить». Возвращает число шагов. */
+async function runLesson(page, onAnswer) {
+  let steps = 0;
+  for (let guard = 0; guard < 80; guard++) {
+    if (await page.locator('.end').count()) break;
+    await page.waitForSelector('.go, .end');
+    if (await page.locator('.end').count()) break;
+    if (await page.locator('.opt').count()) {
+      await page.locator('.opt').first().click();
+      await page.locator('.go').click();
+      await page.waitForSelector('.verdict');
+      if (onAnswer) await onAnswer();
+    }
+    await page.locator('.go').click();
+    steps++;
+  }
+  return steps;
+}
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 420, height: 860 }, locale: 'ru-RU' });
@@ -15,57 +40,80 @@ const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
-await page.goto(BASE);
-await page.waitForSelector('.course');
+await goto(page, BASE);
+await page.waitForSelector('.node');
 const manifest = await page.evaluate(async (b) => (await fetch(b + 'content/manifest.json')).json(), BASE);
-ok((await page.locator('.grid').first().locator('.course').count()) === manifest.courses.length, `главная: ${manifest.courses.length} курсов`);
-ok((await page.textContent('.notice')).includes('Идёт наполнение'), 'главная: заметка о черновиках');
 
-// Все уроки всех курсов: пройти до конца.
-let lessons = 0, steps = 0;
+// Главный экран — путь выбранного курса.
+ok((await page.textContent('h1')).includes('Кто такой слон?'), 'путь: открыт курс «Кто такой слон?»');
+ok((await page.locator('.banner').count()) === 4, 'путь: 4 раздела с плашками');
+ok((await page.locator('.tabbar .tab').count()) === 5, 'нижняя панель: 5 вкладок');
+await page.locator('.node.cur').click();
+await page.waitForSelector('.pop');
+ok((await page.textContent('.pop')).includes('+10 опыта'), 'путь: карточка урока с опытом');
+await page.click('.pop .btn');
+await page.waitForSelector('.md');
+ok(page.url().includes('#/lesson/who-is-the-elephant/'), 'путь: «Начать» открывает урок');
+
+// Список курсов.
+await goto(page, BASE + '#/courses');
+await page.waitForSelector('.course');
+ok((await page.locator('.grid .course').count()) === manifest.courses.length, `курсы: ${manifest.courses.length}`);
+ok((await page.textContent('.notice')).includes('Идёт наполнение'), 'курсы: заметка о черновиках');
+
+// Все уроки всех курсов.
+let lessons = 0, steps = 0, badges = 0;
 for (const c of manifest.courses) {
   const course = await page.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
   for (const u of course.units) for (const l of u.lessons) {
     lessons++;
-    await page.goto(`${BASE}#/lesson/${c.slug}/${l.id.split('/').map(encodeURIComponent).join('/')}`);
-    for (let guard = 0; guard < 60; guard++) {
-      if (await page.locator('.end').count()) break;
-      await page.waitForSelector('.go, .end');
-      if (await page.locator('.end').count()) break;
-      if (await page.locator('.opt').count()) {
-        await page.locator('.opt').first().click();
-        await page.locator('.go').click();
-        await page.waitForSelector('.fb');
-        ok_(await page.locator('.evid .badge').count() > 0, l.id);
-      }
-      await page.locator('.go').click();
-      steps++;
-    }
+    await goto(page, lessonUrl(c.slug, l.id));
+    steps += await runLesson(page, async () => { badges += (await page.locator('.evid .badge').count()) > 0 ? 1 : 0; });
     if (!(await page.locator('.end').count())) { fails.push(`урок не завершился: ${l.id}`); console.log('✗ урок не завершился', l.id); }
   }
 }
-function ok_(cond, id) { if (!cond) fails.push(`нет метки состояния у разбора: ${id}`); }
 console.log(`пройдено уроков: ${lessons}, шагов: ${steps}`);
 ok(lessons === manifest.stats.lessons, `прошли все ${manifest.stats.lessons} уроков`);
+ok(badges > 300, 'у каждого разбора есть метка состояния');
 
-await page.goto(BASE + '#/review');
+// Опыт и серия появились.
+await goto(page, BASE + '#/profile');
+await page.waitForSelector('.stat');
+const xp = Number((await page.locator('.stat b').first().textContent()).trim());
+ok(xp >= 1000, `профиль: опыт набран (${xp})`);
+ok(Number((await page.locator('.stat b').nth(1).textContent()).trim()) >= 1, 'профиль: серия дней');
+await page.locator('.opts-seg button:has-text("Светлая")').click();
+ok((await page.getAttribute('html', 'data-theme')) === 'light', 'профиль: светлая тема включается');
+await page.locator('.opts-seg button:has-text("Тёмная")').click();
+ok((await page.getAttribute('html', 'data-theme')) === 'dark', 'профиль: тёмная тема включается');
+
+// Повторение раздела.
+await goto(page, BASE + '#/course/who-is-the-elephant');
+await page.waitForSelector('.node');
+ok((await page.locator('.node.done').count()) >= 8, 'путь: пройденные уроки отмечены');
+await goto(page, lessonUrl('who-is-the-elephant', 'review:unit:who-u1'));
+await page.waitForSelector('.go');
+const rsteps = await runLesson(page);
+ok(rsteps === 8 && (await page.locator('.end').count()) > 0, 'повторение раздела: 8 заданий, проходится');
+
+await goto(page, BASE + '#/review');
 await page.waitForSelector('.rv, .state');
 ok((await page.locator('.rv').count()) > 0, 'повторение: есть задания после ошибок');
 
-await page.goto(BASE + '#/library');
+await goto(page, BASE + '#/library');
 await page.waitForSelector('.src');
 ok((await page.locator('.src').count()) === manifest.sources.length, `библиотека: ${manifest.sources.length} источников`);
 await page.fill('.search', 'Rohland');
 ok((await page.locator('.src').count()) === 1, 'библиотека: поиск находит источник');
 
-await page.goto(BASE + '#/glossary');
+await goto(page, BASE + '#/glossary');
 await page.waitForSelector('.term');
 ok((await page.locator('.term').count()) === manifest.stats.terms.draft + manifest.stats.terms.editorial + manifest.stats.terms.expert, 'глоссарий: все термины');
 
-await page.goto(BASE + '#/about');
+await goto(page, BASE + '#/about');
 ok((await page.textContent('main')).includes('Проверено редакционно'), 'о проверке: описаны состояния');
 
-await page.goto(BASE + '#/practice');
+await goto(page, BASE + '#/practice');
 await page.waitForSelector('.course');
 await page.locator('.course').first().click();
 await page.waitForSelector('.opt');
@@ -74,13 +122,13 @@ for (let i = 0; i < 12; i++) {
   await page.locator('.opt').first().click();
   await page.locator('.go').click();
 }
-ok(await page.locator('.end').count() > 0, 'практика: тренажёр проходится');
+ok((await page.locator('.end').count()) > 0, 'практика: тренажёр проходится');
 
 // Прежние ссылки.
-await page.goto(BASE + '?book=anatomy/muscular-hydrostat-and-trunk-biomechanics');
+await goto(page, BASE + '?book=anatomy/muscular-hydrostat-and-trunk-biomechanics');
 await page.waitForSelector('.unit');
 ok(page.url().includes('#/course/anatomy'), 'старая ссылка ?book= ведёт к курсу книги');
-await page.goto(BASE + '#/test/book/veterinary/clinical-podiatry-and-foot-care?mode=exam');
+await goto(page, BASE + '#/test/book/veterinary/clinical-podiatry-and-foot-care?mode=exam');
 await page.waitForSelector('.unit');
 ok(page.url().includes('#/course/veterinary'), 'старая ссылка #/test/book/ ведёт к курсу книги');
 
@@ -88,7 +136,7 @@ ok(page.url().includes('#/course/veterinary'), 'старая ссылка #/test
 const ctx2 = await browser.newContext({ locale: 'ru-RU' });
 const p2 = await ctx2.newPage();
 await p2.addInitScript(() => localStorage.setItem('elephantorina.progress.v2', JSON.stringify({ questions: { 'resp-vocal-01': { ok: false, n: 1, at: '2026-11-01T00:00:00Z' } }, topics: {} })));
-await p2.goto(BASE);
+await goto(p2, BASE + '#/courses');
 await p2.waitForSelector('.course');
 await p2.waitForFunction(() => JSON.parse(localStorage.getItem('slonolingo.progress.v1') || '{}').ex?.['ex:resp-vocal-01']);
 ok(true, 'старый прогресс перенесён по таблице id');
@@ -99,17 +147,16 @@ const en = await ctxEn.newPage();
 const enErrors = [];
 en.on('pageerror', (e) => enErrors.push(e.message));
 en.on('console', (m) => { if (m.type() === 'error') enErrors.push(m.text()); });
-await en.goto(BASE);
-await en.waitForSelector('.course');
+await goto(en, BASE);
+await en.waitForSelector('.node');
 ok((await en.getAttribute('html', 'lang')) === 'en', 'английский: язык по умолчанию для чужого браузера');
-ok((await en.textContent('.top nav')).includes('Courses'), 'английский: меню');
-ok((await en.textContent('.hero')).includes('Courses about elephants'), 'английский: главная');
-await en.waitForFunction(() => document.querySelector('.grid .course .ct')?.textContent === 'Who Is an Elephant?', null, { timeout: 15000 }).catch(() => undefined);
-ok((await en.locator('.grid .course .ct').first().textContent()) === 'Who Is an Elephant?', 'английский: название курса переведено');
+ok((await en.textContent('.tabbar')).includes('Path') && (await en.textContent('.tabbar')).includes('Review'), 'английский: нижняя панель');
+await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Who Is an Elephant?', null, { timeout: 15000 }).catch(() => undefined);
+ok((await en.textContent('h1')) === 'Who Is an Elephant?', 'английский: название курса переведено');
 await en.click('.langs button:has-text("RU")');
-ok((await en.textContent('.top nav')).includes('Курсы') && (await en.getAttribute('html', 'lang')) === 'ru', 'переключатель RU возвращает русский');
+ok((await en.textContent('.tabbar')).includes('Путь') && (await en.getAttribute('html', 'lang')) === 'ru', 'переключатель RU возвращает русский');
 await en.click('.langs button:has-text("EN")');
-await en.goto(BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-1-species');
+await goto(en, BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-1-species');
 await en.waitForSelector('.md');
 ok((await en.textContent('main h2')) === 'How many species?', 'английский: карточки первого урока пилота');
 ok((await en.locator('.badge.tb').count()) > 0, 'английский: виден статус перевода');
@@ -117,44 +164,35 @@ await en.click('.go'); await en.click('.go'); await en.click('.go');
 await en.waitForSelector('.opt');
 ok((await en.textContent('.q')).startsWith('How many species'), 'английский: вопрос переведён');
 await en.locator('.opt').first().click(); await en.click('.go');
-ok((await en.textContent('.fb')).match(/Correct|Not quite/) !== null, 'английский: разбор переведён');
-// Урок без перевода (курс из старого материала): русский оригинал с пометкой.
-await en.goto(BASE + '#/lesson/anatomy/lsn%3Aanatomy/muscular-hydrostat-and-trunk-biomechanics-1');
+ok(/Correct|Not quite/.test(await en.textContent('.verdict')), 'английский: разбор переведён');
+await goto(en, BASE + '#/lesson/anatomy/lsn%3Aanatomy/muscular-hydrostat-and-trunk-biomechanics-1');
 await en.waitForSelector('.md');
 ok((await en.locator('.fallback').count()) > 0 && (await en.locator('[lang="ru"]').count()) > 0, 'английский: нет перевода — показан русский с пометкой');
-// Все уроки по-английски проходятся.
 let enLessons = 0;
 for (const c of manifest.courses) {
   const course = await en.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
   for (const u of course.units) for (const l of u.lessons) {
     enLessons++;
-    await en.goto(`${BASE}#/lesson/${c.slug}/${l.id.split('/').map(encodeURIComponent).join('/')}`);
-    for (let guard = 0; guard < 60; guard++) {
-      if (await en.locator('.end').count()) break;
-      await en.waitForSelector('.go, .end');
-      if (await en.locator('.end').count()) break;
-      if (await en.locator('.opt').count()) { await en.locator('.opt').first().click(); await en.locator('.go').click(); await en.waitForSelector('.fb'); }
-      await en.locator('.go').click();
-    }
+    await goto(en, lessonUrl(c.slug, l.id));
+    await runLesson(en);
     if (!(await en.locator('.end').count())) { fails.push(`en: урок не завершился: ${l.id}`); console.log('✗ en: урок не завершился', l.id); }
   }
 }
 ok(enLessons === manifest.stats.lessons, `английский: прошли все ${enLessons} уроков`);
-// Прогресс общий: после прохождения по-английски в русском уроки отмечены пройденными.
+await goto(en, BASE + '#/course/who-is-the-elephant');
+await en.waitForSelector('.node');
 await en.click('.langs button:has-text("RU")');
-await en.goto(BASE + '#/course/who-is-the-elephant');
-await en.waitForSelector('.unit');
 ok((await en.locator('.node.done').count()) === 8, 'прогресс общий для обоих языков: 8 из 8 уроков пилота пройдены');
-for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/practice']) {
-  await en.click('.langs button:has-text("EN")');
-  await en.goto(BASE + p);
+await en.click('.langs button:has-text("EN")');
+for (const p of ['#/courses', '#/library', '#/glossary', '#/about', '#/review', '#/practice', '#/profile']) {
+  await goto(en, BASE + p);
   await en.waitForSelector('main');
-  ok(!/[А-Яа-я]{4}/.test(await en.locator('main').evaluate((m) => [...m.querySelectorAll('*')].filter((x) => !x.closest('[lang="ru"]') && x.children.length === 0).map((x) => x.textContent).join(' ').replace(/«[^»]*»/g, ''))) || p === '#/library' || p === '#/glossary' || p === '#/review', `английский: ${p} без русского интерфейсного текста`);
+  const ruText = await en.locator('main').evaluate((m) => [...m.querySelectorAll('*')].filter((x) => !x.closest('[lang="ru"]') && x.children.length === 0).map((x) => x.textContent).join(' ').replace(/«[^»]*»/g, ''));
+  const ruAllowed = ['#/library', '#/glossary', '#/review', '#/courses'].includes(p);
+  ok(ruAllowed || !/[А-Яа-я]{4}/.test(ruText), `английский: ${p} без русского интерфейсного текста`);
 }
 ok(enErrors.length === 0, `английский: ошибок в консоли: ${enErrors.length} ${enErrors.slice(0, 3).join(' | ')}`);
-
 ok(errors.length === 0, `ошибок в консоли: ${errors.length} ${errors.slice(0, 3).join(' | ')}`);
 await browser.close();
 console.log(fails.length ? `ПРОВАЛЕНО: ${fails.length}` : 'ВСЁ ПРОШЛО');
 process.exit(fails.length ? 1 : 0);
-

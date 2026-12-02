@@ -22,6 +22,12 @@ export interface Progress {
   lessons: Record<string, LessonRecord>;
   ex: Record<string, ExRecord>;
   last?: { lesson: string; course: string };
+  /** Курс, который сейчас на экране «Путь». */
+  course?: string;
+  /** Опыт: +10 за первое прохождение урока. */
+  xp?: number;
+  /** Дни, в которые была работа (ГГГГ-ММ-ДД по местному времени): из них считается серия. */
+  days?: string[];
   /** Прежний прогресс старого приложения уже перенесён. */
   migrated?: boolean;
 }
@@ -43,15 +49,34 @@ export function parseProgress(raw: string | null): Progress {
 export const INTERVAL_DAYS = [0, 1, 3, 7, 21];
 const DAY = 86_400_000;
 
+export const dayKey = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const withDay = (days: string[] | undefined, now: Date): string[] => {
+  const k = dayKey(now);
+  const list = days ?? [];
+  return list.includes(k) ? list : [...list, k].slice(-400);
+};
+
+/** Серия: сколько дней подряд была работа; серия не обрывается, пока не пропущен целый вчерашний день. */
+export function streak(p: Progress, now = new Date()): number {
+  const days = new Set(p.days ?? []);
+  const d = new Date(now);
+  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+export const LESSON_XP = 10;
+
 export function recordAnswer(p: Progress, exId: string, course: string, ok: boolean, now = new Date()): Progress {
   const prev = p.ex[exId];
   const box = ok ? Math.min((prev?.box ?? 0) + 1, 4) : 0;
-  return { ...p, ex: { ...p.ex, [exId]: { c: course, n: (prev?.n ?? 0) + 1, ok: (prev?.ok ?? 0) + (ok ? 1 : 0), last: ok, box, at: now.toISOString() } } };
+  return { ...p, days: withDay(p.days, now), ex: { ...p.ex, [exId]: { c: course, n: (prev?.n ?? 0) + 1, ok: (prev?.ok ?? 0) + (ok ? 1 : 0), last: ok, box, at: now.toISOString() } } };
 }
 
 export function completeLesson(p: Progress, lessonId: string, course: string, percent: number, now = new Date()): Progress {
   const prev = p.lessons[lessonId];
-  return { ...p, last: { lesson: lessonId, course }, lessons: { ...p.lessons, [lessonId]: { done: true, best: Math.max(prev?.best ?? 0, percent), n: (prev?.n ?? 0) + 1, at: now.toISOString() } } };
+  return { ...p, days: withDay(p.days, now), xp: (p.xp ?? 0) + (prev?.done ? 0 : LESSON_XP), last: { lesson: lessonId, course }, lessons: { ...p.lessons, [lessonId]: { done: true, best: Math.max(prev?.best ?? 0, percent), n: (prev?.n ?? 0) + 1, at: now.toISOString() } } };
 }
 
 export function visitLesson(p: Progress, lessonId: string, course: string): Progress {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { completeLesson, dueForReview, emptyProgress, migrateLegacy, mistakeCount, parseProgress, recordAnswer } from './store';
+import { LESSON_XP, completeLesson, dayKey, streak, dueForReview, emptyProgress, migrateLegacy, mistakeCount, parseProgress, recordAnswer } from './store';
 import { legacySearchToHash, optionOrder, parseHash, plural, termQuestions } from './logic';
 import type { Term } from '../content-model/types';
 
@@ -85,4 +85,17 @@ test('склонение', () => {
   assert.equal(plural(3, 'урок', 'урока', 'уроков'), 'урока');
   assert.equal(plural(11, 'урок', 'урока', 'уроков'), 'уроков');
   assert.equal(plural(22, 'урок', 'урока', 'уроков'), 'урока');
+});
+
+test('опыт даётся за первое прохождение урока; серия считает дни подряд и не рвётся до конца следующего дня', () => {
+  let p = completeLesson(emptyProgress(), 'lsn:a', 'c', 100, T0);
+  assert.equal(p.xp, LESSON_XP);
+  p = completeLesson(p, 'lsn:a', 'c', 50, day(1));
+  assert.equal(p.xp, LESSON_XP, 'повторное прохождение опыта не добавляет');
+  p = recordAnswer(p, 'ex:a', 'c', true, day(2));
+  assert.equal(streak(p, day(2)), 3);
+  assert.equal(streak(p, day(3)), 3, 'вчера работали: серия жива');
+  assert.equal(streak(p, day(4)), 0, 'пропущен целый день: серия сброшена');
+  assert.equal(streak(emptyProgress(), T0), 0);
+  assert.equal(dayKey(new Date(2026, 0, 5)), '2026-01-05');
 });

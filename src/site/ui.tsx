@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { ShownStatus, SiteSource, StatusCounts } from '../content-model/siteData';
 import { href } from './logic';
-import { useT } from './i18n';
+import { LANGS, setLang, useT, type Lang } from './i18n';
 
 export function StatusBadge({ status, small }: { status: ShownStatus; small?: boolean }) {
   const { t } = useT();
@@ -64,3 +64,24 @@ export const sourceShort = (s: SiteSource | undefined, fallback = ''): string =>
 export function SourceLink({ source, id }: { source?: SiteSource; id: string }) {
   return <a href={href.library(id)} className="srclink">{sourceShort(source, id.replace(/^src:/, ''))}</a>;
 }
+
+/** Переключатель «Источники | Глоссарий» на страницах библиотеки. */
+export function LibTabs({ active }: { active: 'sources' | 'glossary' }) {
+  const { t } = useT();
+  return (
+    <div className="seg" role="tablist">
+      <a role="tab" aria-selected={active === 'sources'} className={active === 'sources' ? 'on' : ''} href={href.library()}>{t('lib.tabSources')}</a>
+      <a role="tab" aria-selected={active === 'glossary'} className={active === 'glossary' ? 'on' : ''} href={href.glossary}>{t('lib.tabGlossary')}</a>
+    </div>
+  );
+}
+
+export function LangSwitch() {
+  const { lang, t } = useT();
+  return (
+    <div className="langs" role="group" aria-label={t('lang.aria')}>
+      {LANGS.map((l: Lang) => <button key={l} className={l === lang ? 'on' : ''} aria-pressed={l === lang} lang={l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
+    </div>
+  );
+}
+

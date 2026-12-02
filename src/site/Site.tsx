@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { About, CoursePage, Glossary, Home, Library, Review } from './Pages';
+import { About, CoursesPage, Glossary, Library, PathPage, Profile, Review, useLegacyMigration } from './Pages';
 import { LessonPage } from './LessonPage';
-import { LANGS, setLang, useT, type Lang } from './i18n';
-import { legacySearchToHash } from './logic';
-import { useRoute } from './state';
-import { Loading } from './ui';
+import { IconBolt, IconFlame, IconLibrary, IconMistake, IconPath, IconPractice, IconProfile, IconReview } from './icons';
+import { useT, type Key } from './i18n';
+import { href, legacySearchToHash } from './logic';
+import { useProgress, useRoute } from './state';
+import { mistakeCount, streak } from './store';
+import { LangSwitch, Loading } from './ui';
 import { loadManifest, useAsync } from './data';
 
 const Practice = lazy(() => import('./Practice').then((m) => ({ default: m.Practice })));
@@ -19,20 +21,34 @@ function BookRedirect({ id }: { id: string }) {
   return <main className="page"><Loading what="book" /></main>;
 }
 
-const LANG_NAME: Record<Lang, string> = { ru: 'RU', en: 'EN' };
-
-function LangSwitch() {
-  const { lang, t } = useT();
+function StatsBar() {
+  const { t } = useT();
+  const p = useProgress();
+  const n = streak(p);
+  const m = mistakeCount(p);
   return (
-    <div className="langs" role="group" aria-label={t('lang.aria')}>
-      {LANGS.map((l) => <button key={l} className={l === lang ? 'on' : ''} aria-pressed={l === lang} lang={l} onClick={() => setLang(l)}>{LANG_NAME[l]}</button>)}
+    <div className="statsbar">
+      <LangSwitch />
+      <span className="sp" />
+      <span className={`chip fire${n ? '' : ' mut'}`} title={t('stats.streak', { n })}><IconFlame size={20} />{n}</span>
+      <span className="chip xp" title={t('stats.xp', { n: p.xp ?? 0 })}><IconBolt size={18} />{p.xp ?? 0}</span>
+      <a className="chip err" href={href.review} title={t('stats.mistakes', { n: m })}><IconMistake size={18} />{m}</a>
     </div>
   );
 }
 
+const TABS = [
+  { to: '#/', key: 'tab.path', pages: ['home', 'course', 'courses'], icon: <IconPath /> },
+  { to: '#/review', key: 'tab.review', pages: ['review'], icon: <IconReview /> },
+  { to: '#/library', key: 'tab.library', pages: ['library', 'glossary'], icon: <IconLibrary /> },
+  { to: '#/practice', key: 'tab.practice', pages: ['practice'], icon: <IconPractice /> },
+  { to: '#/profile', key: 'tab.profile', pages: ['profile', 'about'], icon: <IconProfile /> },
+] as const;
+
 export function Site() {
   const route = useRoute();
   const { t } = useT();
+  useLegacyMigration();
   useEffect(() => {
     const h = legacySearchToHash(window.location.search);
     if (h) {
@@ -43,25 +59,29 @@ export function Site() {
   useEffect(() => { window.scrollTo(0, 0); }, [route.page, route.page === 'lesson' ? route.id : '']);
   let page;
   switch (route.page) {
-    case 'course': page = <CoursePage slug={route.slug} unit={route.unit} />; break;
+    case 'course': page = <PathPage slug={route.slug} unit={route.unit} />; break;
+    case 'courses': page = <CoursesPage />; break;
     case 'lesson': page = <LessonPage courseSlug={route.course} lessonId={route.id} />; break;
     case 'library': page = <Library source={route.source} />; break;
     case 'glossary': page = <Glossary />; break;
     case 'review': page = <Review />; break;
     case 'practice': page = <Suspense fallback={<Loading />}><Practice id={route.id} /></Suspense>; break;
+    case 'profile': page = <Profile />; break;
     case 'about': page = <About />; break;
     case 'book': page = <BookRedirect id={route.id} />; break;
-    default: page = <Home />;
+    default: page = <PathPage />;
   }
-  const nav = [['#/', 'nav.courses', 'home'], ['#/review', 'nav.review', 'review'], ['#/library', 'nav.library', 'library'], ['#/glossary', 'nav.glossary', 'glossary'], ['#/practice', 'nav.practice', 'practice'], ['#/about', 'nav.about', 'about']] as const;
+  if (route.page === 'lesson') return <div className="lessonview">{page}</div>;
   return (
-    <>
-      <header className="top">
-        <a className="logo" href="#/">🐘 {t('brand')}</a>
-        {route.page !== 'lesson' && <nav aria-label={t('nav.aria')}>{nav.map(([h, k, p]) => <a key={p} href={h} className={route.page === p || (p === 'home' && route.page === 'course') ? 'on' : ''}>{t(k)}</a>)}</nav>}
-        <LangSwitch />
-      </header>
-      {page}
-    </>
+    <div className="shell">
+      <nav className="tabbar" aria-label={t('nav.aria')}>
+        <a className="brand-side" href="#/">🐘 {t('brand')}</a>
+        {TABS.map((x) => <a key={x.to} href={x.to} className={`tab${(x.pages as readonly string[]).includes(route.page) ? ' on' : ''}`} aria-current={(x.pages as readonly string[]).includes(route.page) ? 'page' : undefined}>{x.icon}<span>{t(x.key as Key)}</span></a>)}
+      </nav>
+      <div className="main">
+        <StatsBar />
+        <div className="content">{page}</div>
+      </div>
+    </div>
   );
 }
