@@ -105,3 +105,27 @@ test('научные названия и числа не искажены пер
   const cards = (en.find((e) => e.id === 'lsn:who-1-species')!.text as Extract<TranslationEntry['text'], { kind: 'lesson' }>).cards!;
   assert.ok(cards[2].body.includes('2.6–5.6'));
 });
+
+test('числа в вариантах стоят на тех же местах, что в оригинале (ловит перестановку вариантов)', () => {
+  const nums = (s: string) => (s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((x) => x.replace(',', '.')).join('|');
+  const byId = new Map(allExercises(real).map((e) => [e.id, e]));
+  let checked = 0;
+  for (const e of en.filter((x) => x.text.kind === 'choice')) {
+    const o = byId.get(e.id) as SingleChoice;
+    const t = e.text as Extract<TranslationEntry['text'], { kind: 'choice' }>;
+    o.options.forEach((opt, i) => {
+      assert.equal(nums(t.options[i]), nums(opt), `${e.id}: числа в варианте ${i + 1} не совпадают с оригиналом`);
+      checked++;
+    });
+    assert.equal(nums(t.explanation), nums(o.explanation), `${e.id}: числа в объяснении`);
+  }
+  assert.ok(checked >= 100);
+});
+
+test('у каждого языка своё покрытие: в английском переведён весь пилот, термины тоже', () => {
+  const d = buildLangData(real).en!;
+  assert.equal(d.manifest.coverage.exercises.translated, 48);
+  assert.equal(d.manifest.coverage.lessons.translated, 8);
+  assert.equal(d.manifest.coverage.courses.translated, 1);
+  assert.deepEqual(d.manifest.overlays, ['who-is-the-elephant']);
+});

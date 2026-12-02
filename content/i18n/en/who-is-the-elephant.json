@@ -90,54 +90,6 @@
       "src_hash": "8ea495974d12"
     },
     {
-      "id": "lsn:who-5-diet",
-      "review": {
-        "status": "draft",
-        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
-      },
-      "text": {
-        "kind": "lesson",
-        "title": "A giant on a plant diet"
-      },
-      "src_hash": "1aa4eb982d58"
-    },
-    {
-      "id": "lsn:who-6-family",
-      "review": {
-        "status": "draft",
-        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
-      },
-      "text": {
-        "kind": "lesson",
-        "title": "Family and the matriarch"
-      },
-      "src_hash": "2c3de198eb11"
-    },
-    {
-      "id": "lsn:who-7-life",
-      "review": {
-        "status": "draft",
-        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
-      },
-      "text": {
-        "kind": "lesson",
-        "title": "A long life and rare births"
-      },
-      "src_hash": "e9f1671cd1c6"
-    },
-    {
-      "id": "lsn:who-8-redlist",
-      "review": {
-        "status": "draft",
-        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
-      },
-      "text": {
-        "kind": "lesson",
-        "title": "The Red List: three species, three assessments"
-      },
-      "src_hash": "4c8a42381691"
-    },
-    {
       "id": "ex:who-1-species-01",
       "review": {
         "status": "draft",
@@ -965,6 +917,718 @@
         ]
       },
       "src_hash": "f6dafa6eb788"
+    },
+    {
+      "id": "lsn:who-5-diet",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A giant on a plant diet",
+        "cards": [
+          {
+            "heading": "Megaherbivore",
+            "body": "The Asian elephant is one of the few surviving megaherbivores: plant-eating animals whose adults weigh more than 1000 kg."
+          },
+          {
+            "heading": "Hindgut",
+            "body": "Elephants ferment their food in the hindgut and digest it comparatively poorly, so they eat a lot: up to 14–19 hours a day and up to 150 kg of fresh weight."
+          },
+          {
+            "heading": "A varied diet",
+            "body": "Elephants eat many different plants; the share of browse and grass changes with the season and the place. In one area of southern India the share of browse fell from 70% in the dry season to 45% in the wet season."
+          }
+        ]
+      },
+      "src_hash": "1aa4eb982d58"
+    },
+    {
+      "id": "ex:who-5-diet-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does an elephant need so much food?",
+        "options": [
+          "It digests food in four stomach chambers, as ruminants do",
+          "It cannot chew and therefore swallows food whole, without chewing",
+          "It ferments food in the hindgut and digests it comparatively poorly",
+          "It spends almost all its energy on keeping its body warm in cold weather"
+        ],
+        "explanation": "Elephants are “hindgut fermenters” with relatively low digestive efficiency, so they need large amounts of food.",
+        "option_notes": [
+          "Elephants ferment in the hindgut, not in stomach chambers.",
+          "Elephants chew.",
+          null,
+          "Elephants live in a warm climate and need to cool down."
+        ]
+      },
+      "src_hash": "a5be9e9747ff"
+    },
+    {
+      "id": "ex:who-5-diet-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much time a day can an elephant spend feeding?",
+        "options": [
+          "Up to 2–3 hours",
+          "Up to 14–19 hours",
+          "Up to 6–8 hours",
+          "Up to 22–23 hours"
+        ],
+        "explanation": "The IUCN states that elephants may feed for 14–19 hours a day.",
+        "option_notes": [
+          "That is too little.",
+          null,
+          "That is also too little.",
+          "Not that much: an elephant needs rest too."
+        ]
+      },
+      "src_hash": "0ad0b39777e9"
+    },
+    {
+      "id": "ex:who-5-diet-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much food (fresh weight) can an elephant eat in a day?",
+        "options": [
+          "Up to 15 kg",
+          "Up to 40 kg",
+          "Up to 150 kg",
+          "Up to 600 kg"
+        ],
+        "explanation": "The IUCN assessment says that during 14–19 hours of feeding an elephant may consume up to 150 kg of fresh weight.",
+        "option_notes": [
+          "That is too little.",
+          "That is also noticeably too little.",
+          null,
+          "That is more than the assessment states."
+        ]
+      },
+      "src_hash": "c059a49cc643"
+    },
+    {
+      "id": "ex:who-5-diet-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does the diet of Asian elephants consist of?",
+        "options": [
+          "Of many different plants: the share of browse and grass depends on the season and the place",
+          "Of one or two plant species at any time of year",
+          "Entirely of tree bark, which they strip off with their tusks and chew all year round",
+          "Of fruit and leaves of tall trees that the trunk can reach"
+        ],
+        "explanation": "Elephants are generalists: in one area of southern India browse made up 70% of the diet in the dry season and 45% in the wet season; in another area grass made up 84% of the annual diet.",
+        "option_notes": [
+          null,
+          "Elephants eat many plant species.",
+          "Bark is only part of the diet.",
+          "Elephants eat both grass and browse."
+        ]
+      },
+      "src_hash": "1f6670d169de"
+    },
+    {
+      "id": "ex:who-5-diet-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which plants do elephants prefer, according to the IUCN assessment?",
+        "options": [
+          "Monocots, for example grasses",
+          "Conifers, for example spruce and pine",
+          "Dicot herbs with bright flowers",
+          "Algae and mosses on river banks"
+        ],
+        "explanation": "Elephants apparently prefer monocot plants (grasses and relatives); in Bornean elephants a fondness for grasses is especially noticeable.",
+        "option_notes": [
+          null,
+          "Conifers are not named in this list.",
+          "The preferences are different.",
+          "Algae and mosses are not a main food."
+        ]
+      },
+      "src_hash": "b6b129b1bfbd"
+    },
+    {
+      "id": "ex:who-5-diet-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "An inaccurate reference",
+        "situation": "A reference says: “The elephant is a herbivore: it eats 30 kg of hay a day, and its diet is the same in summer and winter.” What is inaccurate here?",
+        "options": [
+          {
+            "text": "Elephants eat much more, and the shares of browse and grass change with the season",
+            "feedback": "Correct. Up to 150 kg of fresh weight a day, and the diet depends on the season and the place."
+          },
+          {
+            "text": "Elephants eat less, about 10 kg, but the diet is the same all year round",
+            "feedback": "Elephants eat considerably more."
+          },
+          {
+            "text": "Elephants do not eat grass: their diet consists entirely of branches and bark",
+            "feedback": "Grass is an important part of the diet."
+          }
+        ]
+      },
+      "src_hash": "09269ff33243"
+    },
+    {
+      "id": "lsn:who-6-family",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Family and the matriarch",
+        "cards": [
+          {
+            "heading": "Family groups",
+            "body": "Among Asian elephants society is built around females: adult females with their young form related groups. Adult males mostly keep to themselves."
+          },
+          {
+            "heading": "Splitting and merging",
+            "body": "The main groups of elephants temporarily split up and come together again within hours or days. According to data from Kenya, when a group of African savanna elephants splits, the females stay with their closest maternal relatives."
+          },
+          {
+            "heading": "The older female knows more",
+            "body": "Playback experiments showed that the oldest female’s ability to tell companions apart affects the knowledge of the whole group. Such groups may breed more successfully."
+          }
+        ]
+      },
+      "src_hash": "2c3de198eb11"
+    },
+    {
+      "id": "ex:who-6-family-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is Asian elephant society organised, according to the IUCN?",
+        "options": [
+          "Groups of related females with young; adult males are mostly solitary",
+          "Mixed groups of males and females; old males become the leaders",
+          "Solitary females who gather only to mate; males raise the calves",
+          "Large herds; the strongest adult male is considered the leader"
+        ],
+        "explanation": "The IUCN describes matrilineal communities: adult females with their young; adult males are mostly solitary.",
+        "option_notes": [
+          null,
+          "Groups of females are described.",
+          "Females live in related groups.",
+          "Groups are built around females."
+        ]
+      },
+      "src_hash": "4013fd16dd9e"
+    },
+    {
+      "id": "ex:who-6-family-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does “fission–fusion” of groups mean in elephants?",
+        "options": [
+          "Once a year the whole group changes its membership entirely and stays so until the next year",
+          "Males and females move every day from one family group to another",
+          "A group splits permanently into two parts at the moment a calf is born",
+          "Groups temporarily split up and then come together again within hours or days"
+        ],
+        "explanation": "Elephant societies are called “fission–fusion”: the main groups may split up or merge with others temporarily, within hours or days.",
+        "option_notes": [
+          "Changes happen much more often.",
+          "Males do not live in groups of females.",
+          "The birth of a calf does not split a group.",
+          null
+        ]
+      },
+      "src_hash": "432e8599e05e"
+    },
+    {
+      "id": "ex:who-6-family-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "With whom do adult female African savanna elephants stay when a group temporarily splits?",
+        "options": [
+          "With young males that grew up in the same group",
+          "With any neighbours who happen to be near that day",
+          "With the female who stands nearest to the water that day",
+          "With their closest relatives on the maternal side"
+        ],
+        "explanation": "Genetic relatedness predicts how a group splits: adult females stay with first-degree relatives on the maternal side.",
+        "option_notes": [
+          "Males do not take part in such groups.",
+          "The choice is determined by kinship.",
+          "Position near water plays no role.",
+          null
+        ]
+      },
+      "src_hash": "c00ee6c9a815"
+    },
+    {
+      "id": "ex:who-6-family-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which groups are more likely to merge, according to the study in Kenya?",
+        "options": [
+          "Those whose lead females are the same age",
+          "Those whose oldest females are related",
+          "Those with the same number of calves",
+          "Those that feed on the same slope"
+        ],
+        "explanation": "Groups merged more often when their oldest females were relatives. Ties between groups persist for decades, even after the original relatives have died.",
+        "option_notes": [
+          "The ages of females in different groups are not necessarily the same.",
+          null,
+          "The number of calves does not matter.",
+          "The feeding place does not determine merging."
+        ]
+      },
+      "src_hash": "5fb4e9d50e10"
+    },
+    {
+      "id": "ex:who-6-family-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the playback experiments with African elephants (2001) show?",
+        "options": [
+          "The group’s knowledge did not depend on the age of any of the females",
+          "The ability of the oldest female to tell companions apart affects the knowledge of the whole group",
+          "The group with the youngest lead female told companions apart best",
+          "Only adult males can tell companions apart by voice, not females"
+        ],
+        "explanation": "The oldest individual’s ability for social discrimination affects the knowledge of the whole group; such groups may breed more successfully.",
+        "option_notes": [
+          "The authors found an influence of the oldest individual.",
+          null,
+          "Quite the opposite: it was the oldest individual that mattered.",
+          "There are no males in groups of females, and it was females who discriminated."
+        ]
+      },
+      "src_hash": "20ad94a670b2"
+    },
+    {
+      "id": "ex:who-6-family-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "The consequences of hunting",
+        "situation": "Hunters more often take the largest and oldest females. What consequences for groups do the authors of the 2001 study suggest?",
+        "options": [
+          {
+            "text": "The group loses a bearer of social knowledge, and this may weaken the population",
+            "feedback": "Correct: the authors warn of serious consequences of losing older individuals."
+          },
+          {
+            "text": "The group becomes stronger because there is room for younger females",
+            "feedback": "The authors say the opposite."
+          },
+          {
+            "text": "Nothing changes: elephants receive social knowledge through genes at birth",
+            "feedback": "Social knowledge accumulates with experience."
+          }
+        ]
+      },
+      "src_hash": "2eb0138d7a0d"
+    },
+    {
+      "id": "lsn:who-7-life",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A long life and rare births",
+        "cards": [
+          {
+            "heading": "A long life",
+            "body": "Asian elephants live 60–70 years. Males mature at 10–15 years; females can give birth as early as 11, but in the wild most do so at 13–16."
+          },
+          {
+            "heading": "Rare births",
+            "body": "Because of the long pregnancy and birth, at least four to five years pass between the arrivals of calves, and six or more at high density."
+          },
+          {
+            "heading": "Grandmothers help",
+            "body": "Among semi-captive working elephants in Myanmar, grandcalves of young mothers died 8 times less often if the grandmother lived nearby."
+          }
+        ]
+      },
+      "src_hash": "e9f1671cd1c6"
+    },
+    {
+      "id": "ex:who-7-life-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many years does an Asian elephant live?",
+        "options": [
+          "15–20 years",
+          "60–70 years",
+          "30–35 years",
+          "100–120 years"
+        ],
+        "explanation": "The lifespan of Asian elephants is estimated at 60–70 years.",
+        "option_notes": [
+          "That is too little.",
+          null,
+          "That is also too little.",
+          "That is too much."
+        ]
+      },
+      "src_hash": "f8783fe7985a"
+    },
+    {
+      "id": "ex:who-7-life-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what age do most females in the wild first give birth?",
+        "options": [
+          "At 4–6 years",
+          "At 20–25 years",
+          "At 13–16 years",
+          "At 30–35 years"
+        ],
+        "explanation": "Females are able to give birth from the age of 11, but most in the wild do so at 13–16.",
+        "option_notes": [
+          "A female is far too young.",
+          "Females give birth earlier.",
+          null,
+          "That is too late."
+        ]
+      },
+      "src_hash": "5ae2ed07f5af"
+    },
+    {
+      "id": "ex:who-7-life-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the minimum interval between births in elephants?",
+        "options": [
+          "About six to seven months",
+          "About four to five years",
+          "About one to two years",
+          "About eight to ten years"
+        ],
+        "explanation": "Because of the long pregnancy and birth, the minimum interval is about 4–5 years; at high density it lengthens to six years or more.",
+        "option_notes": [
+          "Too fast: pregnancy lasts much longer.",
+          null,
+          "That is shorter than the minimum interval.",
+          "That is too long for a minimum interval."
+        ]
+      },
+      "src_hash": "0fd86ff87fdf"
+    },
+    {
+      "id": "ex:who-7-life-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was found in Myanmar for the grandcalves of young mothers?",
+        "options": [
+          "The risk of death did not depend on where the grandmother lived",
+          "The risk of death was 8 times higher if the grandmother lived nearby",
+          "The calf’s risk of death was 8 times lower if the grandmother lived nearby",
+          "The risk was halved, but this effect was found in grandcalves of older mothers"
+        ],
+        "explanation": "For grandcalves of mothers younger than 20 years, the risk of death was 8 times lower if the grandmother lived nearby.",
+        "option_notes": [
+          "A dependence was found.",
+          "The effect was in the opposite direction.",
+          null,
+          "The finding concerned young mothers."
+        ]
+      },
+      "src_hash": "cd0796f03bc7"
+    },
+    {
+      "id": "ex:who-7-life-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did a grandmother living nearby affect the intervals between her daughter’s births?",
+        "options": [
+          "It lengthened them by about a year",
+          "It had no effect on them",
+          "It shortened them to a few weeks",
+          "It shortened them by about a year"
+        ],
+        "explanation": "With resident grandmothers, daughters gave birth at intervals about a year shorter.",
+        "option_notes": [
+          "The effect was in the opposite direction.",
+          "An effect was found.",
+          "That is far too strong a shortening.",
+          null
+        ]
+      },
+      "src_hash": "f01cefb0989a"
+    },
+    {
+      "id": "ex:who-7-life-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Why a population does not grow",
+        "situation": "There are few females in a forest, and young animals die more often than usual. Why might numbers fail to recover for a long time?",
+        "options": [
+          {
+            "text": "Births are rare, once every 4–5 years, and when young die the population gradually declines",
+            "feedback": "Correct: this is how the IUCN describes it."
+          },
+          {
+            "text": "Elephants breed so fast that the herd will recover its numbers within a couple of years",
+            "feedback": "Elephants give birth rarely; recovery is slow."
+          },
+          {
+            "text": "Grandmothers in the group hinder their daughters’ breeding, so the group does not grow quickly",
+            "feedback": "Quite the opposite: a grandmother nearby shortened the intervals between births."
+          }
+        ]
+      },
+      "src_hash": "d51b13234b0e"
+    },
+    {
+      "id": "lsn:who-8-redlist",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Red List: three species, three assessments",
+        "cards": [
+          {
+            "heading": "Three assessments",
+            "body": "Since 2021 the forest elephant is Critically Endangered and the savanna elephant is Endangered. The Asian elephant is Endangered; its Sumatran subspecies is Critically Endangered."
+          },
+          {
+            "heading": "How far numbers have fallen",
+            "body": "The number of forest elephants fell by more than 86% in 31 years, and of savanna elephants by at least 60% in 50 years. Poaching peaked in 2011."
+          },
+          {
+            "heading": "Not only tusks",
+            "body": "For Asian elephants the threats are the loss and fragmentation of habitat, conflict with people and poaching: they are killed not only for tusks but also for skin and meat."
+          }
+        ]
+      },
+      "src_hash": "4c8a42381691"
+    },
+    {
+      "id": "ex:who-8-redlist-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What status did the African forest elephant receive in 2021?",
+        "options": [
+          "Critically Endangered",
+          "Vulnerable (at risk)",
+          "Least Concern",
+          "Endangered"
+        ],
+        "explanation": "The forest elephant was assessed as Critically Endangered: over several decades its numbers fell because of killing for ivory and loss of habitat.",
+        "option_notes": [
+          null,
+          "That is the wording of the Vulnerable status that the single species had until 2021.",
+          "It is assessed more strictly.",
+          "That is the status of the savanna elephant."
+        ]
+      },
+      "src_hash": "127e9144a5a1"
+    },
+    {
+      "id": "ex:who-8-redlist-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What status did the African savanna elephant receive in 2021?",
+        "options": [
+          "Endangered",
+          "Critically Endangered",
+          "Extinct in the Wild",
+          "Relatively safe"
+        ],
+        "explanation": "The savanna elephant was assessed as Endangered; the assessment dates from 2020 and was published in 2021.",
+        "option_notes": [
+          null,
+          "That is the status of the forest elephant.",
+          "There is no such category for this species: elephants live in the wild.",
+          "That kind of category applies to species at low risk, while the savanna elephant is threatened."
+        ]
+      },
+      "src_hash": "479b6438c257"
+    },
+    {
+      "id": "ex:who-8-redlist-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "By how much did forest elephant numbers fall, according to the IUCN?",
+        "options": [
+          "By more than 86% in 31 years",
+          "By less than 10% in 31 years",
+          "By less than 30% in 50 years",
+          "By at least 60% in 50 years"
+        ],
+        "explanation": "There are more than 86% fewer forest elephants over 31 years; savanna elephants have declined by at least 60% in 50 years.",
+        "option_notes": [
+          null,
+          "The fall is considerably larger.",
+          "That is too little.",
+          "That is how the decline of savanna elephants was assessed; for forest elephants it is larger."
+        ]
+      },
+      "src_hash": "b5617209c3ab"
+    },
+    {
+      "id": "ex:who-8-redlist-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long has the Asian elephant had the status “Endangered”?",
+        "options": [
+          "Since 2021, together with the assessment of African elephants",
+          "Since 2008; before that it was “Vulnerable”",
+          "The status changed at every assessment since 1986: sometimes Vulnerable, sometimes Endangered",
+          "At least since 1986, and the assessment has hardly changed"
+        ],
+        "explanation": "The Asian elephant was assessed as Endangered as early as 1986, and again in 1988, 1990, 1994, 1996, 2008 and 2019 (published in 2020).",
+        "option_notes": [
+          "Assessments of “Endangered” go back much further.",
+          "That category existed earlier; in 2008 the assessment stayed the same.",
+          "In all assessments since 1986 the category was the same.",
+          null
+        ]
+      },
+      "src_hash": "cb218c594c17"
+    },
+    {
+      "id": "ex:who-8-redlist-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does the IUCN name as the main challenges to conserving Asian elephants?",
+        "options": [
+          "First of all attacks by lions and tigers on calves and young elephants in forests and savannas",
+          "First of all a lack of drinking water in all the places where elephants live",
+          "First of all the loss and fragmentation of habitat, conflict with people and poaching",
+          "First of all competition with other large hoofed animals for grass and water"
+        ],
+        "explanation": "The IUCN assessment names the loss and fragmentation of habitat, conflict between elephants and people, and also poaching and illegal trade.",
+        "option_notes": [
+          "Predators are not named in the list.",
+          "Water is an important factor but not the main one in the list.",
+          null,
+          "Competition with hoofed animals is not named in the list."
+        ]
+      },
+      "src_hash": "f577c59a3ef2"
+    },
+    {
+      "id": "ex:who-8-redlist-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "An out-of-date conservation reference",
+        "situation": "A summary says: “Poaching does not threaten Asian elephants: the females have no tusks.” What needs correcting?",
+        "options": [
+          {
+            "text": "Poaching threatens Asian elephants too: they are killed not only for tusks",
+            "feedback": "Correct: the IUCN names poaching as a threat to some populations."
+          },
+          {
+            "text": "Asian elephants are killed mainly for the tusks of males, and the threat remains small",
+            "feedback": "They are killed for other products as well."
+          },
+          {
+            "text": "Poaching is dangerous only in Africa; in Asia elephants are rarely killed",
+            "feedback": "It exists in Asia too."
+          }
+        ]
+      },
+      "src_hash": "dec726e903b2"
     }
   ]
 }
