@@ -81,8 +81,10 @@ test('английский перевод пилота: без ошибок, с�
   const d = buildLangData(real).en!;
   assert.equal(d.manifest.stale.length, 0, 'перевод устарел');
   assert.ok(en.length >= 30);
+  const exEntries = en.filter((e) => e.id.startsWith('ex:'));
+  assert.ok(exEntries.every((e) => e.id.startsWith('ex:who-')), 'переведены только упражнения пилота');
   assert.ok(en.every((e) => e.review.status === 'draft'), 'перевод не должен быть объявлен проверенным');
-  assert.equal(d.manifest.coverage.exercises.translated, 6);
+  assert.equal(d.manifest.coverage.exercises.translated, exEntries.length);
   assert.equal(d.manifest.coverage.terms.translated, 11);
   assert.equal(d.manifest.coverage.exercises.editorial + d.manifest.coverage.exercises.expert, 0);
 });
