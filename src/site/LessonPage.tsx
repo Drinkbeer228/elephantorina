@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Exercise, IntroCard, Term } from '../content-model/types';
 import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
@@ -105,6 +105,26 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   const [flip, setFlip] = useState(false);
   const [results, setResults] = useState<{ ok: boolean }[]>([]);
   const [finished, setFinished] = useState(false);
+  // Выход из урока — только с подтверждением (✕, ссылки внутри урока, кнопка «назад» браузера, закрытие страницы).
+  const [leaveTo, setLeaveTo] = useState<string | null>(null);
+  const exitTo = href.course(course.slug, unitId);
+  useEffect(() => {
+    if (finished) return;
+    history.pushState({ lessonGuard: true }, '');
+    const onPop = () => { history.pushState({ lessonGuard: true }, ''); setLeaveTo((cur) => cur ?? exitTo); };
+    const onUnload = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="#/"]') as HTMLAnchorElement | null;
+      if (!a || a.closest('.leavebox')) return;
+      e.preventDefault();
+      setLeaveTo(a.getAttribute('href'));
+    };
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('beforeunload', onUnload);
+    document.addEventListener('click', onClick, true);
+    return () => { window.removeEventListener('popstate', onPop); window.removeEventListener('beforeunload', onUnload); document.removeEventListener('click', onClick, true); };
+  }, [finished, exitTo]);
+  const leave = (to: string) => { setLeaveTo(null); location.hash = to.replace(/^#/, ''); };
   const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
   const unit = course.units.find((u) => u.id === unitId)!;
   const unitTitle = locUnitTitle(unit, ov);
@@ -151,7 +171,17 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
     );
   }
 
-  const bar = <div className="lbar"><a className="x" href={href.course(course.slug, unitId)} aria-label={t('lesson.close')}>✕</a><div className="prog"><i style={{ width: `${(idx / steps.length) * 100}%` }} /></div><span className="mut small">{idx + 1}/{steps.length}</span></div>;
+  const bar = <div className="lbar"><button className="x" type="button" onClick={() => setLeaveTo(exitTo)} aria-label={t('lesson.close')}>✕</button><div className="prog"><i style={{ width: `${(idx / steps.length) * 100}%` }} /></div><span className="mut small">{idx + 1}/{steps.length}</span></div>;
+  const leaveBox = leaveTo && (
+    <div className="leavebox" role="dialog" aria-modal="true" aria-labelledby="leave-t">
+      <div className="in">
+        <h3 id="leave-t">{t('lesson.leaveTitle')}</h3>
+        <p className="mut">{t('lesson.leaveText')}</p>
+        <button className="go" autoFocus onClick={() => setLeaveTo(null)}>{t('lesson.leaveStay')}</button>
+        <button className="btn alt" onClick={() => leave(leaveTo)}>{t('lesson.leaveGo')}</button>
+      </div>
+    </div>
+  );
   const head = <div className="mut small crumbs">{cm.text.title} · {unitTitle.text} · {loc.text.title}</div>;
   const fallbackNote = (translated: boolean) => (ruShown && !translated ? <p className="mut small fallback">{t('fallback.note')}</p> : null);
   const nextBar = (label: string, onClick: () => void) => <div className="checkbar"><div className="in"><button className="go" onClick={onClick}>{label}</button></div></div>;
@@ -159,7 +189,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   if (step.t === 'card') {
     const cardTranslated = loc.cardsTranslated;
     return (
-      <main className="lessonpad">{bar}
+      <main className="lessonpad">{bar}{leaveBox}
         <div className="lesson">{head}
           <div className="kind">{t('lesson.material')}</div>
           {fallbackNote(cardTranslated)}
@@ -176,7 +206,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   }
   if (step.t === 'flash') {
     return (
-      <main className="lessonpad">{bar}
+      <main className="lessonpad">{bar}{leaveBox}
         <div className="lesson">{head}
           <div className="kind">{t('lesson.flash')}</div>
           {fallbackNote(step.translated)}
@@ -202,7 +232,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   const attempts = getProgress().ex[it.key]?.n ?? 0;
   const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : t('lesson.kind.choice');
   return (
-    <main className="lessonpad">{bar}
+    <main className="lessonpad">{bar}{leaveBox}
       <div className="lesson">{head}
         <div className="kind row tight">{kindLabel} · <StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
         {fallbackNote(it.translated)}
