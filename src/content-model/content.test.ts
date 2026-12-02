@@ -23,9 +23,9 @@ test('перенесено всё: 284 ручных вопроса и случа
   const tm = allTerms(set);
   const unassigned = set.banks.find((b) => b.path === 'bank/_unassigned.json')!.file.exercises;
   assert.equal(unassigned.length, 16);
-  assert.equal(ex.length - unassigned.length, 284);
-  assert.equal(tm.length, 198);
-  assert.equal(set.sources.length, 63);
+  assert.equal(ex.filter((x) => !x.id.startsWith('ex:who-')).length - unassigned.length, 284);
+  assert.equal(tm.filter((x) => !x.id.startsWith('tm:who-')).length, 198);
+  assert.equal(set.sources.filter((x) => x.id.startsWith('src:elephantology/')).length, 63);
 });
 
 test('каждый вопрос старых тем (src/bank/topics) найден по прежнему id', () => {
@@ -53,17 +53,18 @@ test('прежние id вопросов на термины (`term:<id>`) ве�
   }
 });
 
-test('после переноса всё — черновики, публикуемая сборка пуста', () => {
-  const items = [...allExercises(set), ...allTerms(set)];
-  assert.ok(items.every((x) => !isVerified(x)));
+test('перенесённое из старого банка — только черновики и в публикацию не попадает', () => {
+  const old = [...allExercises(set), ...allTerms(set)].filter((x) => !x.id.startsWith('ex:who-') && !x.id.startsWith('tm:who-'));
+  assert.equal(old.length, 300 + 198);
+  assert.ok(old.every((x) => !isVerified(x)));
   const b = buildBundle(set);
-  assert.equal(b.exercises.length + b.terms.length + b.courses.length + b.sources.length, 0);
+  assert.ok([...b.exercises, ...b.terms].every((x) => x.id.includes(':who-')));
   assert.deepEqual(b.id_map, {});
 });
 
 test('у каждого перенесённого задания с книгой есть ссылка на источник-статью (не проверенная)', () => {
   for (const { path, file } of set.banks) {
-    if (path === 'bank/_unassigned.json') continue;
+    if (path === 'bank/_unassigned.json' || path.startsWith('bank/pilot/')) continue;
     for (const x of [...file.exercises, ...file.terms]) {
       assert.equal(x.source_refs.length, 1, x.id);
       assert.equal(x.source_refs[0].verified, false);

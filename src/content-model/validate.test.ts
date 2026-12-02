@@ -5,11 +5,11 @@ import { checkCase, checkChoice, lengthCue } from './quality';
 import { validateContent } from './validate';
 import { SCHEMA_VERSION, type ContentSet, type Exercise, type SingleChoice, type Source } from './types';
 
-const SRC: Source = { id: 'src:t/a', kind: 'article', title: 'A', rights: 'unknown', bibliography_status: 'unverified' };
+const SRC: Source = { id: 'src:t/a', kind: 'article', title: 'A', rights: 'open', bibliography_status: 'verified', doi: '10.1/x', citation: 'A. 2026.', checked_via: 'Crossref', checked_at: '2026-12-02' };
 const choice = (over: Partial<SingleChoice> = {}): SingleChoice => ({
   id: 'ex:q1', legacy_ids: ['q1'], type: 'single_choice', prompt: 'Вопрос?',
   options: ['Первый вариант ответа', 'Второй вариант ответа', 'Третий вариант ответа'], correct_index: 1, explanation: 'Потому что.',
-  source_refs: [{ source_id: 'src:t/a', verified: true }], review: { status: 'verified', reviewer: 'проверяющий', reviewed_at: '2026-12-02' },
+  source_refs: [{ source_id: 'src:t/a', verified: true, basis: 'full_text', evidence_note: 'раздел 2' }], review: { status: 'verified', reviewer: 'проверяющий', reviewed_at: '2026-12-02' },
   origin: { kind: 'topic-file', ref: 'x' }, ...over,
 });
 const set = (exercises: Exercise[], extra: Partial<ContentSet> = {}): ContentSet => ({
@@ -103,4 +103,28 @@ test('таблица соответствий: пропавший или бит�
 
 test('ссылка на несуществующий источник — ошибка', () => {
   assert.ok(codes(set([choice({ source_refs: [{ source_id: 'src:нет', verified: true }] })]), 'error').includes('source_missing'));
+});
+
+test('сверенная ссылка требует пометки «на чём сверено», источник — проверенных выходных данных', () => {
+  const noNote = choice({ source_refs: [{ source_id: 'src:t/a', verified: true }] });
+  assert.ok(codes(set([noNote]), 'error').includes('verified_no_evidence'));
+  const s = set([choice()]);
+  s.sources = [{ ...SRC, bibliography_status: 'unverified' }];
+  assert.ok(codes(s, 'error').includes('verified_source_unverified'));
+  const s2 = set([choice()]);
+  s2.sources = [{ ...SRC, checked_at: undefined }];
+  assert.ok(codes(s2, 'error').includes('source_verified_no_check'));
+});
+
+test('набор проверенных заданий: правильный ответ не должен жить на одной позиции', () => {
+  const many = Array.from({ length: 24 }, (_, i) => choice({ id: `ex:p${i}`, legacy_ids: [`p${i}`], correct_index: i < 12 ? 0 : i % 3 }));
+  assert.ok(codes(set(many), 'error').includes('set_position_bias'));
+});
+
+test('вводные карточки требуют источников; источник урока должен быть в курсе', () => {
+  const ex = choice();
+  const mk = (lesson: object, sources = [{ source_id: 'src:t/a', role: 'required' as const }]) => ({ id: 'crs:a', title: 'A', level: 'beginner' as const, sources, units: [{ id: 'unit:1', title: 'U', lessons: [{ id: 'lsn:1', title: 'L', exercise_ids: [ex.id], ...lesson }] }], review: { status: 'draft' as const } });
+  assert.ok(codes(set([ex], { courses: [mk({ intro_cards: [{ heading: 'h', body: 'b' }] })] }), 'error').includes('lesson_cards_no_source'));
+  const verified = { ...mk({ source_ids: ['src:t/a'] }, []), review: { status: 'verified' as const, reviewer: 'я', reviewed_at: '2026-12-02' } };
+  assert.ok(codes(set([ex], { courses: [verified] }), 'error').includes('lesson_source_not_in_course'));
 });

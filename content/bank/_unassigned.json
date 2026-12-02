@@ -174,7 +174,8 @@
       ],
       "source_refs": [],
       "review": {
-        "status": "draft"
+        "status": "draft",
+        "notes": "Заменено новыми заданиями пилота: ex:who-5-diet-02, ex:who-5-diet-03."
       },
       "origin": {
         "kind": "legacy-quiz",
@@ -222,7 +223,8 @@
       ],
       "source_refs": [],
       "review": {
-        "status": "draft"
+        "status": "draft",
+        "notes": "Заменено новыми заданиями пилота: ex:who-8-redlist-05."
       },
       "origin": {
         "kind": "legacy-quiz",
@@ -270,7 +272,8 @@
       ],
       "source_refs": [],
       "review": {
-        "status": "draft"
+        "status": "draft",
+        "notes": "Заменено новыми заданиями пилота: ex:who-1-species-01."
       },
       "origin": {
         "kind": "legacy-course",

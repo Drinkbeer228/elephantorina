@@ -567,6 +567,193 @@
       "library_book_id": "genomics/mhc-immunogenomics-and-eehv-resistance",
       "bibliography_status": "unverified",
       "discipline": "genomics"
+    },
+    {
+      "id": "src:rohland-2010",
+      "kind": "paper",
+      "title": "Genomic DNA sequences from mastodon and woolly mammoth reveal deep speciation of forest and savanna elephants",
+      "authors": [
+        "Rohland N.",
+        "Reich D.",
+        "Mallick S.",
+        "Meyer M.",
+        "Green R.",
+        "Georgiadis N.",
+        "Roca A.",
+        "Hofreiter M."
+      ],
+      "year": 2010,
+      "doi": "10.1371/journal.pbio.1000564",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Rohland N. et al. (2010). Genomic DNA sequences from mastodon and woolly mammoth reveal deep speciation of forest and savanna elephants. PLoS Biology, 8(12), e1000564. https://doi.org/10.1371/journal.pbio.1000564",
+      "checked_via": "Crossref и Europe PMC (PMC3006346): выходные данные и полный текст (открытый доступ)",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:palkopoulou-2018",
+      "kind": "paper",
+      "title": "A comprehensive genomic history of extinct and living elephants",
+      "authors": [
+        "Palkopoulou E.",
+        "Lipson M.",
+        "Mallick S.",
+        "et al."
+      ],
+      "year": 2018,
+      "doi": "10.1073/pnas.1720554115",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Palkopoulou E. et al. (2018). A comprehensive genomic history of extinct and living elephants. Proceedings of the National Academy of Sciences, 115(11), E2566–E2574. https://doi.org/10.1073/pnas.1720554115",
+      "checked_via": "Crossref и Europe PMC (PMC5856550): выходные данные и аннотация",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:dagenais-2021",
+      "kind": "paper",
+      "title": "Elephants evolved strategies reducing the biomechanical complexity of their trunk",
+      "authors": [
+        "Dagenais P.",
+        "Hensman S.",
+        "Haechler V.",
+        "Milinkovitch M. C."
+      ],
+      "year": 2021,
+      "doi": "10.1016/j.cub.2021.08.029",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Dagenais P., Hensman S., Haechler V., Milinkovitch M. C. (2021). Elephants evolved strategies reducing the biomechanical complexity of their trunk. Current Biology, 31(21), 4727–4737.e4. https://doi.org/10.1016/j.cub.2021.08.029",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:schulz-2021",
+      "kind": "paper",
+      "title": "Suction feeding by elephants",
+      "authors": [
+        "Schulz A. K.",
+        "Ning Wu J.",
+        "Ha S. Y. S.",
+        "Kim G.",
+        "et al."
+      ],
+      "year": 2021,
+      "doi": "10.1098/rsif.2021.0215",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Schulz A. K. et al. (2021). Suction feeding by elephants. Journal of the Royal Society Interface, 18(179), 20210215. https://doi.org/10.1098/rsif.2021.0215",
+      "checked_via": "Crossref и Europe PMC (PMC8169210): выходные данные и аннотация",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:archie-2006",
+      "kind": "paper",
+      "title": "The ties that bind: genetic relatedness predicts the fission and fusion of social groups in wild African elephants",
+      "authors": [
+        "Archie E. A.",
+        "Moss C. J.",
+        "Alberts S. C."
+      ],
+      "year": 2006,
+      "doi": "10.1098/rspb.2005.3361",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Archie E. A., Moss C. J., Alberts S. C. (2006). The ties that bind: genetic relatedness predicts the fission and fusion of social groups in wild African elephants. Proceedings of the Royal Society B, 273(1586), 513–522. https://doi.org/10.1098/rspb.2005.3361",
+      "checked_via": "Crossref и Europe PMC (PMC1560064): выходные данные и аннотация",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:mccomb-2001",
+      "kind": "paper",
+      "title": "Matriarchs as repositories of social knowledge in African elephants",
+      "authors": [
+        "McComb K.",
+        "Moss C.",
+        "Durant S. M.",
+        "Baker L.",
+        "Sayialel S."
+      ],
+      "year": 2001,
+      "doi": "10.1126/science.1057895",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "McComb K. et al. (2001). Matriarchs as repositories of social knowledge in African elephants. Science, 292(5516), 491–494. https://doi.org/10.1126/science.1057895",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:lahdenpera-2016",
+      "kind": "paper",
+      "title": "Nearby grandmother enhances calf survival and reproduction in Asian elephants",
+      "authors": [
+        "Lahdenperä M.",
+        "Mar K. U.",
+        "Lummaa V."
+      ],
+      "year": 2016,
+      "doi": "10.1038/srep27213",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Lahdenperä M., Mar K. U., Lummaa V. (2016). Nearby grandmother enhances calf survival and reproduction in Asian elephants. Scientific Reports, 6, 27213. https://doi.org/10.1038/srep27213",
+      "checked_via": "Crossref и Europe PMC (PMC4901297): выходные данные и полный текст (открытый доступ)",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:iucn-elephas-maximus-2020",
+      "kind": "report",
+      "title": "Elephas maximus (Asian Elephant): оценка для Красного списка МСОП",
+      "authors": [
+        "Williams C.",
+        "Tiwari S. K.",
+        "Goswami V. R.",
+        "de Silva S.",
+        "Kumar A.",
+        "Baskaran N.",
+        "Yoganand K.",
+        "Menon V."
+      ],
+      "year": 2020,
+      "doi": "10.2305/IUCN.UK.2020-3.RLTS.T7140A45818198.en",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Williams C. et al. (2020). Elephas maximus. The IUCN Red List of Threatened Species 2020: e.T7140A45818198. https://doi.org/10.2305/IUCN.UK.2020-3.RLTS.T7140A45818198.en",
+      "checked_via": "Полный текст оценки (PDF, 31 с.) прочитан целиком; номер и авторы сверены с титульной страницей",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:iucn-loxodonta-africana-2021",
+      "kind": "report",
+      "title": "Loxodonta africana (African Savanna Elephant): оценка для Красного списка МСОП",
+      "authors": [
+        "Gobush K. S.",
+        "Edwards C. T. T.",
+        "Balfour D.",
+        "Wittemyer G.",
+        "Maisels F.",
+        "Taylor R. D."
+      ],
+      "year": 2021,
+      "doi": "10.2305/IUCN.UK.2021-1.RLTS.T181008073A181022663.en",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Gobush K. S. et al. (2021). Loxodonta africana. The IUCN Red List of Threatened Species 2021: e.T181008073A181022663. https://doi.org/10.2305/IUCN.UK.2021-1.RLTS.T181008073A181022663.en",
+      "checked_via": "Прочитан японский перевод полной оценки (Министерство окружающей среды Японии); номер и авторы сверены с титульной страницей перевода",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:iucn-press-2021-03-25",
+      "kind": "report",
+      "title": "African elephant species now Endangered and Critically Endangered (пресс-релиз МСОП, 25 марта 2021)",
+      "authors": [
+        "IUCN"
+      ],
+      "year": 2021,
+      "url": "https://iucn.org/news/species/202103/african-elephant-species-now-endangered-and-critically-endangered-iucn-red-list",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "IUCN (2021, 25 марта). African elephant species now Endangered and Critically Endangered — IUCN Red List. Пресс-релиз. https://iucn.org/news/species/202103/african-elephant-species-now-endangered-and-critically-endangered-iucn-red-list",
+      "checked_via": "Страница пресс-релиза открыта и прочитана; дата и текст сверены",
+      "checked_at": "2026-12-02"
     }
   ]
 }

@@ -2,7 +2,7 @@
  * Проверка набора содержимого: форма данных, уникальность id, ссылки, правила статусов, таблица соответствий.
  * Не читает диск: набор приходит готовым (`ContentSet`), чтобы проверка работала и в тестах, и в сборке.
  */
-import { checkExercise, checkLongestShare, type Issue } from './quality';
+import { checkExercise, checkLongestShare, checkPositionBalance, type Issue } from './quality';
 import { SCHEMA_VERSION, type BankFile, type ContentSet, type Exercise, type Term } from './types';
 
 export interface Finding extends Issue {
@@ -14,16 +14,16 @@ const ID_RE = /^(src|ex|tm|crs|unit|lsn):[A-Za-z0-9._:/#-]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const KEYS = {
-  source: ['id', 'kind', 'title', 'authors', 'year', 'doi', 'isbn', 'url', 'rights', 'library_book_id', 'bibliography_status', 'discipline'],
-  base: ['id', 'legacy_ids', 'source_refs', 'concept_ids', 'review', 'origin'],
+  source: ['id', 'kind', 'title', 'authors', 'year', 'doi', 'isbn', 'url', 'rights', 'library_book_id', 'bibliography_status', 'discipline', 'citation', 'checked_via', 'checked_at'],
+  base: ['id', 'legacy_ids', 'source_refs', 'concept_ids', 'replaces', 'review', 'origin'],
   choice: ['type', 'prompt', 'options', 'correct_index', 'explanation', 'option_notes'],
   case: ['type', 'title', 'subject', 'situation', 'options'],
   term: ['term', 'definition'],
-  ref: ['source_id', 'section', 'anchor', 'citation_text', 'verified'],
+  ref: ['source_id', 'section', 'anchor', 'citation_text', 'basis', 'evidence_note', 'verified'],
   review: ['status', 'reviewer', 'reviewed_at', 'notes'],
   course: ['id', 'title', 'subtitle', 'level', 'sources', 'units', 'review'],
   unit: ['id', 'title', 'lessons'],
-  lesson: ['id', 'title', 'intro_cards', 'exercise_ids', 'term_ids'],
+  lesson: ['id', 'title', 'intro_cards', 'source_ids', 'exercise_ids', 'term_ids'],
   bank: ['schema', 'source_id', 'exercises', 'terms'],
 };
 
@@ -49,6 +49,7 @@ export function isVerified(item: { review: { status: string } }): boolean {
 export function validateContent(set: ContentSet): Finding[] {
   const out: Finding[] = [];
   const sourceIds = new Set<string>();
+  const sourceById = new Map(set.sources.map((x) => [x.id, x]));
   const ids = new Map<string, string>();
   const claim = (id: string, where: string) => {
     if (!ID_RE.test(id)) out.push(f('error', 'id_format', where, `id «${id}» не подходит под схему`));
@@ -63,6 +64,11 @@ export function validateContent(set: ContentSet): Finding[] {
     unknownKeys(s, KEYS.source, `source ${s.id}`, out);
     if (!s.title?.trim()) out.push(f('error', 'source_title', s.id, 'у источника нет названия'));
     if (!s.id.startsWith('src:')) out.push(f('error', 'id_prefix', s.id, 'id источника должен начинаться с «src:»'));
+    if (s.bibliography_status === 'verified') {
+      if (!s.doi && !s.isbn && !s.url) out.push(f('error', 'source_verified_no_locator', s.id, 'проверенный источник без DOI, ISBN или адреса'));
+      if (!s.checked_via || !s.checked_at || !DATE_RE.test(s.checked_at)) out.push(f('error', 'source_verified_no_check', s.id, 'не указано, чем и когда проверены выходные данные'));
+      if (!s.citation) out.push(f('error', 'source_verified_no_citation', s.id, 'нет записи для списка литературы'));
+    }
   }
 
   const legacySeen = new Map<string, string>();
@@ -91,7 +97,12 @@ export function validateContent(set: ContentSet): Finding[] {
     if (isVerified(item)) {
       if (!item.review.reviewer?.trim()) out.push(f('error', 'verified_no_reviewer', where, 'verified без указания, кто проверил'));
       if (!item.review.reviewed_at || !DATE_RE.test(item.review.reviewed_at)) out.push(f('error', 'verified_no_date', where, 'verified без даты проверки (ГГГГ-ММ-ДД)'));
-      if (!(item.source_refs ?? []).some((r) => r.verified)) out.push(f('error', 'verified_no_source', where, 'verified без сверенной ссылки на источник (verified: true)'));
+      const checked = (item.source_refs ?? []).filter((r) => r.verified);
+      if (checked.length === 0) out.push(f('error', 'verified_no_source', where, 'verified без сверенной ссылки на источник (verified: true)'));
+      for (const r of checked) {
+        if (!r.evidence_note?.trim() || !r.basis) out.push(f('error', 'verified_no_evidence', where, 'сверенная ссылка без пометки «на чём сверено» и «что подтверждено»'));
+        if (sourceById.get(r.source_id)?.bibliography_status !== 'verified') out.push(f('error', 'verified_source_unverified', where, `источник «${r.source_id}» сам не проверен`));
+      }
     }
   };
 
@@ -118,7 +129,7 @@ export function validateContent(set: ContentSet): Finding[] {
   }
 
   // Набор проверенных заданий в целом: нет ли подсказки длиной.
-  for (const i of checkLongestShare(allExercises(set).filter(isVerified))) out.push(f(i.severity, i.code, 'verified set', i.message));
+  for (const i of [...checkLongestShare(allExercises(set).filter(isVerified)), ...checkPositionBalance(allExercises(set).filter(isVerified))]) out.push(f(i.severity, i.code, 'verified set', i.message));
 
   // Курсы: ссылки на упражнения/термины/источники, проверенный курс — только из проверенных заданий.
   const exById = new Map(allExercises(set).map((e) => [e.id, e]));
@@ -135,6 +146,11 @@ export function validateContent(set: ContentSet): Finding[] {
         const lw = `${cw}/${l.id}`;
         claim(l.id, lw);
         unknownKeys(l, KEYS.lesson, lw, out);
+        if ((l.intro_cards?.length ?? 0) > 0 && !(l.source_ids?.length)) out.push(f('error', 'lesson_cards_no_source', lw, 'у вводных карточек не указаны источники'));
+        for (const sid of l.source_ids ?? []) {
+          if (!sourceIds.has(sid)) out.push(f('error', 'source_missing', lw, `источника «${sid}» нет`));
+          else if (c.review.status === 'verified' && !c.sources.some((x) => x.source_id === sid)) out.push(f('error', 'lesson_source_not_in_course', lw, `источника «${sid}» нет в списке источников курса`));
+        }
         for (const id of l.exercise_ids) {
           const e = exById.get(id);
           if (!e) out.push(f('error', 'exercise_missing', lw, `упражнения «${id}» нет`));
@@ -146,6 +162,17 @@ export function validateContent(set: ContentSet): Finding[] {
           else if (c.review.status === 'verified' && !isVerified(t)) out.push(f('error', 'verified_course_draft_item', lw, `проверенный курс содержит черновик «${id}»`));
         }
       }
+    }
+  }
+
+  // Замены: заменяемое задание существует и не является проверенным (проверенное заменять нельзя).
+  const exAll = new Map(allExercises(set).map((e) => [e.id, e]));
+  for (const e of [...exAll.values(), ...allTerms(set)]) {
+    for (const r of e.replaces ?? []) {
+      const old = exAll.get(r) ?? tmById.get(r);
+      if (!old) out.push(f('error', 'replaces_missing', e.id, `заменяемого «${r}» нет`));
+      else if (isVerified(old)) out.push(f('error', 'replaces_verified', e.id, `«${r}» уже проверено; заменять его нельзя`));
+      else if (!isVerified(e) && !isVerified(old)) out.push(f('warning', 'replaces_by_draft', e.id, `«${r}» заменяется черновиком`));
     }
   }
 

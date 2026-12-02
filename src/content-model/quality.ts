@@ -116,3 +116,23 @@ export function checkLongestShare(exercises: Exercise[]): Issue[] {
   }
   return [];
 }
+
+/** Положение правильного ответа: ни одна позиция не должна встречаться слишком часто (по заданиям с выбором). */
+export const POSITION_SHARE_MAX = 0.4;
+export const POSITION_MIN_SAMPLE = 20;
+
+export function checkPositionBalance(exercises: Exercise[]): Issue[] {
+  const counts = new Map<number, number>();
+  let n = 0;
+  for (const e of exercises) {
+    if (e.type !== 'single_choice') continue;
+    n++;
+    counts.set(e.correct_index, (counts.get(e.correct_index) ?? 0) + 1);
+  }
+  if (n < POSITION_MIN_SAMPLE) return [];
+  const out: Issue[] = [];
+  for (const [pos, c] of counts) {
+    if (c / n > POSITION_SHARE_MAX) out.push(issue('error', 'set_position_bias', `правильный ответ на позиции ${pos + 1} в ${((c / n) * 100).toFixed(0)}% заданий (допустимо до ${POSITION_SHARE_MAX * 100}%)`));
+  }
+  return out;
+}

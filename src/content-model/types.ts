@@ -34,10 +34,14 @@ export interface SourceRef {
   anchor?: string;
   /** Литература, на которую ссылается разбор («Источники: …»). Не проверена, пока `verified: false`. */
   citation_text?: string;
+  /** На чём сверено: полный текст, аннотация, текст оценки или пресс-релиз. */
+  basis?: 'full_text' | 'abstract' | 'assessment' | 'press_release';
+  /** Что именно подтверждено и где (своими словами). Обязательно для `verified: true`. */
+  evidence_note?: string;
   verified: boolean;
 }
 
-export type SourceKind = 'article' | 'book' | 'guideline' | 'paper' | 'video' | 'own_notes';
+export type SourceKind = 'article' | 'book' | 'guideline' | 'paper' | 'report' | 'video' | 'own_notes';
 export type Rights = 'unknown' | 'open' | 'link_only' | 'own_notes_only';
 
 export interface Source {
@@ -55,6 +59,11 @@ export interface Source {
   library_book_id?: string;
   /** Проверены ли выходные данные источника (автор, год, DOI). */
   bibliography_status: 'unverified' | 'verified';
+  /** Готовая запись для списка литературы. */
+  citation?: string;
+  /** Чем и когда проверены выходные данные (для `verified`). */
+  checked_via?: string;
+  checked_at?: string; // YYYY-MM-DD
   discipline?: string;
 }
 
@@ -64,6 +73,8 @@ interface Base {
   legacy_ids: string[];
   source_refs: SourceRef[];
   concept_ids?: string[];
+  /** Черновики старого банка, которые это задание заменяет (оно написано заново по источникам). */
+  replaces?: string[];
   review: Review;
   origin: Origin;
 }
@@ -104,6 +115,8 @@ export interface Lesson {
   id: string; // lsn:…
   title: string;
   intro_cards?: { heading: string; body: string }[];
+  /** Источники вводных карточек (обязательны, если карточки есть). */
+  source_ids?: string[];
   exercise_ids: string[];
   term_ids?: string[];
 }
