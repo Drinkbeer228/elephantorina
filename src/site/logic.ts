@@ -16,7 +16,7 @@ export function optionOrder(id: string, n: number, attempt: number): number[] {
 export interface Choice { id: string; prompt: string; options: string[]; answer: number; explanation: string; notes: (string | null)[]; termId?: string }
 
 /** Вопросы «Что означает …?» из терминов: верное определение и три чужих того же курса (или того же урока). */
-export function termQuestions(terms: Term[], pool: Term[]): Choice[] {
+export function termQuestions(terms: Term[], pool: Term[], prompt: (term: string) => string = (t) => `Что означает «${t}»?`): Choice[] {
   const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const out: Choice[] = [];
   for (const t of terms) {
@@ -26,7 +26,7 @@ export function termQuestions(terms: Term[], pool: Term[]): Choice[] {
     const at = hash(t.id) % (dist.length + 1);
     const options = [...dist];
     options.splice(at, 0, t.definition);
-    out.push({ id: `term:${t.id}`, prompt: `Что означает «${t.term}»?`, options, answer: at, explanation: '', notes: options.map(() => null), termId: t.id });
+    out.push({ id: `term:${t.id}`, prompt: prompt(t.term), options, answer: at, explanation: '', notes: options.map(() => null), termId: t.id });
   }
   return out;
 }

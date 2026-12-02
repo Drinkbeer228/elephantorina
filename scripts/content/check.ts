@@ -5,6 +5,8 @@
  */
 import { allExercises, allTerms, isVerified, summarize, validateContent } from '../../src/content-model/validate';
 import { longestShare } from '../../src/content-model/quality';
+import { validateTranslations } from '../../src/content-model/i18n';
+import { buildLangData } from '../../src/content-model/siteData';
 import { loadContent } from './lib';
 
 const set = loadContent();
@@ -20,7 +22,13 @@ console.log(`источников ${set.sources.length}; упражнений ${
 console.log(`проверено (verified) ${ex.length + tm.length - draft}, черновиков ${draft}, без источника ${noSrc}`);
 console.log(`правильный вариант строго самый длинный: ${(ls.share * 100).toFixed(0)}% из ${ls.n}`);
 console.log(`ошибок ${errors.length}, предупреждений ${warnings.length}`);
+const tf = validateTranslations(set, (set.translations ?? []).map((t) => t.file));
+for (const [lang, d] of Object.entries(buildLangData(set))) {
+  const c = d!.manifest.coverage;
+  console.log(`перевод ${lang}: упражнений ${c.exercises.translated}/${c.exercises.total} (сверено ${c.exercises.editorial}, экспертом ${c.exercises.expert}); терминов ${c.terms.translated}/${c.terms.total}; уроков ${c.lessons.translated}/${c.lessons.total}; устаревших ${d!.manifest.stale.length}`);
+}
+for (const x of tf) console.log(`${x.severity === 'error' ? 'ОШИБКА' : 'предупреждение'} перевод ${x.where}: ${x.message}`);
 if (process.argv.includes('--json')) console.log(JSON.stringify(summarize(findings), null, 2));
 else for (const [k, v] of Object.entries(summarize(findings)).sort()) console.log(`  ${k}: ${v}`);
 for (const e of errors.slice(0, 20)) console.log(`ОШИБКА ${e.where}: ${e.message}`);
-process.exit(errors.length || (process.argv.includes('--strict') && warnings.length) ? 1 : 0);
+process.exit(errors.length || tf.some((x) => x.severity === 'error') || (process.argv.includes('--strict') && warnings.length) ? 1 : 0);

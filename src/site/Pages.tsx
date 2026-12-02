@@ -1,54 +1,66 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { GlossaryEntry, Manifest, ManifestCourse, SiteCourse, SiteSource } from '../content-model/siteData';
-import { loadCourse, loadGlossary, loadIdMap, loadManifest, useAsync } from './data';
-import { href, plural } from './logic';
+import type { GlossaryEntry, ManifestCourse, SiteCourse, SiteSource } from '../content-model/siteData';
+import { loadCourse, loadGlossary, loadIdMap, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
+import { useT, type Key } from './i18n';
+import { href } from './logic';
+import { locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
 import { getProgress, updateProgress, useProgress } from './state';
 import { LEGACY_PROGRESS_KEY, dueForReview, migrateLegacy, mistakeCount, type Progress as P } from './store';
-import { CountsBar, ErrorBox, Loading, Page, Progress, SourceLink, StatusBadge, STATUS_HINT, STATUS_LABEL, sourceShort } from './ui';
+import { CountsBar, ErrorBox, Loading, Page, Progress, SourceLink, StatusBadge, TransBadge } from './ui';
 
 const lessonsOf = (c: SiteCourse) => c.units.flatMap((u) => u.lessons);
 const doneIn = (m: ManifestCourse, p: P) => m.lesson_ids.filter((id) => p.lessons[id]?.done).length;
 
 export function Home() {
+  const { t, tp, lang } = useT();
   const man = useAsync(loadManifest, []);
+  const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const p = useProgress();
   useLegacyMigration();
   if (man.state === 'loading') return <Page><Loading /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
   const m = man.value;
   const ex = m.stats.exercises;
+  const lmv = lm.state === 'ready' ? lm.value : null;
   const lastCourse = p.last ? m.courses.find((c) => c.slug === p.last!.course) : undefined;
+  const total = ex.draft + ex.editorial + ex.expert;
+  const cnt = (c: ManifestCourse) => c.exercises.draft + c.exercises.editorial + c.exercises.expert;
   return (
     <Page wide>
       <section className="hero">
-        <h1>Слонолинго</h1>
-        <p>Учебный курс о слонах: короткие уроки, вопросы, разборы случаев, карточки терминов и библиотека источников. Работает без регистрации; прогресс хранится на этом устройстве.</p>
+        <h1>{t('brand')}</h1>
+        <p>{t('home.lead')}</p>
         <div className="row">
-          {p.last && lastCourse ? <a className="btn" href={href.lesson(p.last.course, p.last.lesson)}>Продолжить</a> : <a className="btn" href={href.course('who-is-the-elephant')}>Начать с курса «Кто такой слон?»</a>}
-          <a className="btn alt" href={href.review}>Повторение{mistakeCount(p) ? ` (ошибок: ${mistakeCount(p)})` : ''}</a>
+          {p.last && lastCourse ? <a className="btn" href={href.lesson(p.last.course, p.last.lesson)}>{t('home.continue')}</a> : <a className="btn" href={href.course('who-is-the-elephant')}>{t('home.startPilot')}</a>}
+          <a className="btn alt" href={href.review}>{mistakeCount(p) ? t('home.reviewN', { n: mistakeCount(p) }) : t('home.review')}</a>
         </div>
       </section>
       <section className="notice">
-        <b>Идёт наполнение.</b> Из {ex.draft + ex.editorial + ex.expert} упражнений проверено по источникам <b>{ex.editorial + ex.expert}</b>, остальные <b>{ex.draft}</b> — перенесённые черновики старого материала. У каждого задания видно его состояние. <a href={href.about}>Что значат состояния</a>
+        <b>{t('home.notice.lead')}</b> {t('home.notice.body', { total, checked: ex.editorial + ex.expert, draft: ex.draft })} <a href={href.about}>{t('home.notice.link')}</a>
       </section>
-      <h2>Курсы</h2>
+      <h2>{t('home.courses')}</h2>
       <div className="grid">
-        {m.courses.map((c) => (
-          <a key={c.id} className="course" href={href.course(c.slug)}>
-            <div className="ct">{c.title}</div>
-            {c.subtitle && <div className="mut small clamp">{c.subtitle}</div>}
-            <div className="small">{c.units} {plural(c.units, 'раздел', 'раздела', 'разделов')} · {c.lessons} {plural(c.lessons, 'урок', 'урока', 'уроков')} · {c.exercises.draft + c.exercises.editorial + c.exercises.expert} упражнений</div>
-            <CountsBar c={c.exercises} />
-            <div className="small mut">{c.exercises.editorial + c.exercises.expert > 0 ? `Проверено: ${c.exercises.editorial + c.exercises.expert} из ${c.exercises.draft + c.exercises.editorial + c.exercises.expert}` : 'Все задания — черновики'}</div>
-            <Progress value={doneIn(c, p)} max={c.lessons} />
-          </a>
-        ))}
+        {m.courses.map((c) => {
+          const loc = locCourseMeta(c, lmv);
+          const ruText = lang !== 'ru' && !loc.translated;
+          return (
+            <a key={c.id} className="course" href={href.course(c.slug)}>
+              <div className="ct" {...(ruText ? { lang: 'ru' } : {})}>{loc.text.title}</div>
+              {loc.text.subtitle && <div className="mut small clamp" {...(ruText ? { lang: 'ru' } : {})}>{loc.text.subtitle}</div>}
+              <div className="small">{t('home.counts', { units: c.units, unitsW: tp('unit', c.units), lessons: c.lessons, lessonsW: tp('lesson', c.lessons), ex: cnt(c), exW: tp('exercise', cnt(c)) })}</div>
+              <CountsBar c={c.exercises} />
+              <div className="small mut">{c.exercises.editorial + c.exercises.expert > 0 ? t('home.checked', { n: c.exercises.editorial + c.exercises.expert, total: cnt(c) }) : t('home.allDraft')}</div>
+              {loc.translated && loc.tstatus && <div><TransBadge status={loc.tstatus} small /></div>}
+              <Progress value={doneIn(c, p)} max={c.lessons} />
+            </a>
+          );
+        })}
       </div>
-      <h2>Ещё</h2>
+      <h2>{t('home.more')}</h2>
       <div className="grid small-grid">
-        <a className="course" href={href.library()}><div className="ct">Библиотека источников</div><div className="small mut">{m.stats.sources} источников с библиографией и связями с уроками</div></a>
-        <a className="course" href={href.glossary}><div className="ct">Глоссарий</div><div className="small mut">{m.stats.terms.draft + m.stats.terms.editorial + m.stats.terms.expert} терминов</div></a>
-        <a className="course" href={href.practice()}><div className="ct">Практические ситуации</div><div className="small mut">Три тренажёра по полевым ситуациям</div></a>
+        <a className="course" href={href.library()}><div className="ct">{t('home.library.title')}</div><div className="small mut">{t('home.library.text', { n: m.stats.sources })}</div></a>
+        <a className="course" href={href.glossary}><div className="ct">{t('home.glossary.title')}</div><div className="small mut">{t('home.glossary.text', { n: m.stats.terms.draft + m.stats.terms.editorial + m.stats.terms.expert })}</div></a>
+        <a className="course" href={href.practice()}><div className="ct">{t('home.practice.title')}</div><div className="small mut">{t('home.practice.text')}</div></a>
       </div>
     </Page>
   );
@@ -67,45 +79,61 @@ function useLegacyMigration() {
 }
 
 export function CoursePage({ slug, unit }: { slug: string; unit?: string }) {
+  const { t, tp, lang } = useT();
   const c = useAsync(() => loadCourse(slug), [slug]);
   const man = useAsync(loadManifest, []);
+  const lm = useAsync(() => loadLangManifest(lang), [lang]);
+  const ovr = useAsync(() => loadLangCourse(lang, slug), [lang, slug]);
   const p = useProgress();
   useEffect(() => {
     if (c.state === 'ready' && unit) document.getElementById(unit)?.scrollIntoView({ block: 'start' });
   }, [c.state, unit]);
   if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
-  if (c.state === 'error') return <Page back={{ to: href.home, label: 'Все курсы' }}><ErrorBox message={c.message} /></Page>;
+  if (c.state === 'error') return <Page back={{ to: href.home, label: t('back.courses') }}><ErrorBox message={c.message} /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
   const course = c.value;
+  const ov = ovr.state === 'ready' ? ovr.value : null;
+  const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
   const sources = new Map(man.value.sources.map((s) => [s.id, s]));
   const all = lessonsOf(course);
   const done = all.filter((l) => p.lessons[l.id]?.done).length;
   const nextLesson = all.find((l) => !p.lessons[l.id]?.done);
+  const ruTitle = lang !== 'ru' && !cm.translated;
   return (
-    <Page back={{ to: href.home, label: 'Все курсы' }} wide>
-      <div className="mut small">Курс</div>
-      <h1>{course.title}</h1>
-      {course.subtitle && <p className="mut">{course.subtitle}</p>}
-      <div className="row"><StatusBadge status={course.status} /><span className="small mut">Пройдено уроков: {done} из {all.length}</span></div>
+    <Page back={{ to: href.home, label: t('back.courses') }} wide>
+      <div className="mut small">{t('course.label')}</div>
+      <h1 {...(ruTitle ? { lang: 'ru' } : {})}>{cm.text.title}</h1>
+      {cm.text.subtitle && <p className="mut" {...(ruTitle ? { lang: 'ru' } : {})}>{cm.text.subtitle}</p>}
+      <div className="row"><StatusBadge status={course.status} />{cm.translated && cm.tstatus && <TransBadge status={cm.tstatus} />}<span className="small mut">{t('course.progress', { done, total: all.length })}</span></div>
+      {lang !== 'ru' && !ov && <p className="mut small fallback">{t('fallback.note')}</p>}
       <Progress value={done} max={all.length} />
-      {course.status === 'draft' && <div className="notice">Этот курс собран из старого материала. Задания и тексты пока <b>не проверены</b> по источникам; у каждого задания это отмечено. Правильный ответ в таких заданиях бывает самым длинным или самым подробным: это недостаток черновиков, который мы исправляем при проверке.</div>}
-      {course.status !== 'draft' && <div className="notice good">{STATUS_HINT[course.status]}</div>}
-      {nextLesson && <div className="row"><a className="btn" href={href.lesson(course.slug, nextLesson.id)}>{done ? 'Продолжить' : 'Начать курс'}</a></div>}
+      {course.status === 'draft' && <div className="notice">{t('course.draftNotice')}</div>}
+      {course.status !== 'draft' && <div className="notice good">{t(`status.hint.${course.status}` as const)}</div>}
+      {nextLesson && <div className="row"><a className="btn" href={href.lesson(course.slug, nextLesson.id)}>{done ? t('course.continue') : t('course.start')}</a></div>}
       {course.units.map((u) => {
         const src = u.library_book_id ? sources.get(`src:elephantology/${u.library_book_id}`) : undefined;
+        const ut = locUnitTitle(u, ov);
+        const ruUnit = lang !== 'ru' && !ut.translated;
         return (
           <section key={u.id} id={u.id} className="unit">
-            <div className="uh"><h2>{u.title}</h2>{src && <a className="small" href={href.library(src.id)}>Источник и библиография</a>}</div>
+            <div className="uh"><h2 {...(ruUnit ? { lang: 'ru' } : {})}>{ut.text}</h2>{src && <a className="small" href={href.library(src.id)}>{t('course.sourceLink')}</a>}</div>
             <div className="path">
               {u.lessons.map((l, i) => {
                 const rec = p.lessons[l.id];
                 const off = [0, 34, 0, -34][i % 4];
+                const ll = locLesson(l, ov);
+                const ruL = lang !== 'ru' && !ll.translated;
+                const parts = [
+                  l.cards.length ? `${l.cards.length} ${tp('card', l.cards.length)}` : '',
+                  l.exercises.length ? `${l.exercises.length} ${tp('task', l.exercises.length)}` : '',
+                  l.terms.length ? `${l.terms.length} ${tp('term', l.terms.length)}` : '',
+                ].filter(Boolean);
                 return (
                   <a key={l.id} className={`node${rec?.done ? ' done' : ''}`} style={{ marginLeft: off }} href={href.lesson(course.slug, l.id)}>
                     <span className="circ" aria-hidden>{rec?.done ? '✓' : (l.terms.length ? '🗂' : l.cards.length && !l.exercises.length ? '📖' : i + 1)}</span>
-                    <span className="nt"><b>{l.title}</b>
-                      <span className="small mut">{l.cards.length ? `${l.cards.length} ${plural(l.cards.length, 'карточка', 'карточки', 'карточек')}` : ''}{l.cards.length && (l.exercises.length || l.terms.length) ? ' · ' : ''}{l.exercises.length ? `${l.exercises.length} ${plural(l.exercises.length, 'задание', 'задания', 'заданий')}` : ''}{l.terms.length ? `${l.terms.length} ${plural(l.terms.length, 'термин', 'термина', 'терминов')}` : ''}{rec?.done ? ` · лучший результат ${rec.best}%` : ''}</span>
-                      <StatusBadge status={l.status} small /></span>
+                    <span className="nt"><b {...(ruL ? { lang: 'ru' } : {})}>{ll.text.title}</b>
+                      <span className="small mut">{parts.join(' · ')}{rec?.done ? ` · ${t('node.best', { n: rec.best })}` : ''}</span>
+                      <span className="row tight"><StatusBadge status={l.status} small />{ll.translated && ll.tstatus && <TransBadge status={ll.tstatus} small />}</span></span>
                   </a>
                 );
               })}
@@ -118,6 +146,7 @@ export function CoursePage({ slug, unit }: { slug: string; unit?: string }) {
 }
 
 export function Library({ source }: { source?: string }) {
+  const { t } = useT();
   const man = useAsync(loadManifest, []);
   const [q, setQ] = useState('');
   useEffect(() => {
@@ -130,104 +159,128 @@ export function Library({ source }: { source?: string }) {
   const match = (s: SiteSource) => !ql || `${s.title} ${(s.authors ?? []).join(' ')} ${s.year ?? ''} ${s.library_book_id ?? ''}`.toLowerCase().includes(ql);
   const checked = m.sources.filter((s) => s.bibliography_status === 'verified' && match(s));
   const articles = m.sources.filter((s) => s.bibliography_status !== 'verified' && match(s));
-  const courseTitle = new Map(m.courses.map((c) => [c.id, c]));
+  const courseOf = new Map(m.courses.map((c) => [c.id, c]));
   const card = (s: SiteSource) => (
     <article key={s.id} id={s.id} className={`src${source === s.id ? ' hl' : ''}`}>
-      <div className="row tight"><span className="tag">{({ article: 'статья', paper: 'научная статья', report: 'отчёт', book: 'книга', guideline: 'руководство', video: 'видео', own_notes: 'конспект' } as Record<string, string>)[s.kind] ?? s.kind}</span>
-        <span className={`tag ${s.bibliography_status === 'verified' ? 'tg' : 'tw'}`}>{s.bibliography_status === 'verified' ? 'выходные данные проверены' : 'выходные данные не проверены'}</span>
-        <span className="tag">{({ unknown: 'права не уточнены', open: 'открытый', link_only: 'только ссылка', own_notes_only: 'только свои конспекты' } as Record<string, string>)[s.rights]}</span></div>
-      <h3>{s.citation ?? s.title}</h3>
-      {s.library_book_id && <div className="small mut">Статья энциклопедии «Слонология», {s.library_book_id}</div>}
-      <div className="small row tight">{s.doi && <a href={`https://doi.org/${s.doi}`} target="_blank" rel="noreferrer">DOI</a>}{s.url && <a href={s.url} target="_blank" rel="noreferrer">Читать источник</a>}</div>
-      {s.checked_via && <div className="small mut">Проверка выходных данных: {s.checked_via} ({s.checked_at})</div>}
+      <div className="row tight"><span className="tag">{t(`lib.kind.${s.kind}` as Key)}</span>
+        <span className={`tag ${s.bibliography_status === 'verified' ? 'tg' : 'tw'}`}>{s.bibliography_status === 'verified' ? t('lib.bib.verified') : t('lib.bib.unverified')}</span>
+        <span className="tag">{t(`lib.rights.${s.rights}` as Key)}</span></div>
+      <h3 lang={s.library_book_id ? 'ru' : undefined}>{s.citation ?? s.title}</h3>
+      {s.library_book_id && <div className="small mut">{t('lib.articleOf', { id: s.library_book_id })}</div>}
+      <div className="small row tight">{s.doi && <a href={`https://doi.org/${s.doi}`} target="_blank" rel="noreferrer">DOI</a>}{s.url && <a href={s.url} target="_blank" rel="noreferrer">{t('lib.read')}</a>}</div>
+      {s.checked_via && <div className="small mut" lang="ru">{t('lib.checkedVia', { via: s.checked_via, date: s.checked_at ?? '—' })}</div>}
       {s.used_in.length > 0 ? (
-        <details><summary className="small">Используется в уроках ({s.used_in.length})</summary>
-          <ul className="small">{s.used_in.slice(0, 40).map((u) => <li key={u.lesson}><a href={href.lesson(courseTitle.get(u.course)?.slug ?? '', u.lesson)}>{courseTitle.get(u.course)?.title}: {u.lessonTitle}</a></li>)}</ul></details>
-      ) : <div className="small mut">Пока ни в одном уроке не используется.</div>}
+        <details><summary className="small">{t('lib.usedIn', { n: s.used_in.length })}</summary>
+          <ul className="small">{s.used_in.slice(0, 40).map((u) => <li key={u.lesson}><a href={href.lesson(courseOf.get(u.course)?.slug ?? '', u.lesson)}>{courseOf.get(u.course)?.title}: {u.lessonTitle}</a></li>)}</ul></details>
+      ) : <div className="small mut">{t('lib.unused')}</div>}
     </article>
   );
   return (
-    <Page title="Библиотека источников" back={{ to: href.home, label: 'На главную' }} wide>
-      <p className="mut">Источник, курс и урок — разные вещи: один источник питает несколько курсов, а курс собирается из нескольких источников. Здесь выходные данные и связи с уроками; полные тексты защищённых книг не копируются.</p>
-      <input className="search" type="search" placeholder="Поиск по названию, автору, году" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Поиск по источникам" />
-      <h2>Научные источники курсов ({checked.length})</h2>
+    <Page title={t('lib.title')} back={{ to: href.home, label: t('back.home') }} wide>
+      <p className="mut">{t('lib.intro')}</p>
+      <input className="search" type="search" placeholder={t('lib.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('lib.search')} />
+      <h2>{t('lib.checked', { n: checked.length })}</h2>
       {checked.map(card)}
-      <h2>Статьи энциклопедии «Слонология» ({articles.length})</h2>
-      <p className="small mut">Из них собраны перенесённые курсы. Литература этих статей не проверена, поэтому утверждения старого материала остаются черновиками.</p>
+      <h2>{t('lib.articles', { n: articles.length })}</h2>
+      <p className="small mut">{t('lib.articlesNote')}</p>
       {articles.map(card)}
     </Page>
   );
 }
 
 export function Glossary() {
+  const { t, lang } = useT();
   const g = useAsync(loadGlossary, []);
+  const go = useAsync(() => loadLangGlossary(lang), [lang]);
   const man = useAsync(loadManifest, []);
   const [q, setQ] = useState('');
-  const list = useMemo(() => (g.state === 'ready' ? g.value.filter((e: GlossaryEntry) => !q.trim() || `${e.term} ${e.definition}`.toLowerCase().includes(q.trim().toLowerCase())) : []), [g, q]);
+  const view = useMemo(() => {
+    if (g.state !== 'ready') return [];
+    const ov = go.state === 'ready' ? go.value : null;
+    return g.value.map((e: GlossaryEntry) => {
+      const it = ov?.[e.id];
+      return { e, term: it?.text.term ?? e.term, definition: it?.text.definition ?? e.definition, tr: !!it, tstatus: it?.status };
+    }).sort((a, b) => a.term.localeCompare(b.term, lang)).filter((x) => !q.trim() || `${x.term} ${x.definition}`.toLowerCase().includes(q.trim().toLowerCase()));
+  }, [g, go, q, lang]);
   if (g.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
   if (g.state === 'error') return <Page><ErrorBox message={g.message} /></Page>;
   const sources = new Map((man.state === 'ready' ? man.value.sources : []).map((s) => [s.id, s]));
   return (
-    <Page title="Глоссарий" back={{ to: href.home, label: 'На главную' }}>
-      <input className="search" type="search" placeholder="Поиск по терминам" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Поиск по терминам" />
-      <p className="small mut">Терминов: {list.length}</p>
-      {list.map((e) => (
-        <div key={e.id} className="term"><div className="row tight"><b>{e.term}</b> <StatusBadge status={e.status} small /></div><div>{e.definition}</div>
-          <div className="small mut">{e.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div></div>
+    <Page title={t('glossary.title')} back={{ to: href.home, label: t('back.home') }}>
+      <input className="search" type="search" placeholder={t('glossary.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('glossary.search')} />
+      <p className="small mut">{t('glossary.count', { n: view.length })}</p>
+      {view.map(({ e, term, definition, tr, tstatus }) => (
+        <div key={e.id} className="term" {...(lang !== 'ru' && !tr ? { lang: 'ru' } : {})}><div className="row tight"><b>{term}</b> <StatusBadge status={e.status} small />{tr && tstatus && <TransBadge status={tstatus} small />}</div><div>{definition}</div>
+          <div className="small mut" lang={undefined}>{e.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div></div>
       ))}
     </Page>
   );
 }
 
 export function About() {
+  const { t } = useT();
   const man = useAsync(loadManifest, []);
+  const lm = useAsync(() => loadLangManifest('en'), []);
   if (man.state === 'loading') return <Page><Loading /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
   const s = man.value.stats;
   const total = s.exercises.draft + s.exercises.editorial + s.exercises.expert;
+  const cv = lm.state === 'ready' && lm.value ? lm.value.coverage : null;
   return (
-    <Page title="О проверке материала" back={{ to: href.home, label: 'На главную' }}>
-      <p>Слонолинго собран из материала старого приложения Elephantorina и новых курсов. Чтобы никто не принял непроверенное за установленный факт, у каждого задания, карточки и термина показано его состояние.</p>
-      <div className="def"><StatusBadge status="draft" /><p>{STATUS_HINT.draft} В таком задании правильный ответ может быть самым длинным или самым подробным, а ссылки на литературу в разборе — не подтверждёнными.</p></div>
-      <div className="def"><StatusBadge status="editorial" /><p>{STATUS_HINT.editorial} Для каждого утверждения указан источник, основа сверки (полный текст, аннотация, текст оценки, пресс-релиз) и что именно подтверждено.</p></div>
-      <div className="def"><StatusBadge status="expert" /><p>{STATUS_HINT.expert} Пока такого материала нет: состояние присваивается только после рецензии специалиста.</p></div>
-      <h2>Что сейчас на сайте</h2>
+    <Page title={t('about.title')} back={{ to: href.home, label: t('back.home') }}>
+      <p>{t('about.intro')}</p>
+      <div className="def"><StatusBadge status="draft" /><p>{t('status.hint.draft')} {t('about.draft')}</p></div>
+      <div className="def"><StatusBadge status="editorial" /><p>{t('status.hint.editorial')} {t('about.editorial')}</p></div>
+      <div className="def"><StatusBadge status="expert" /><p>{t('status.hint.expert')} {t('about.expert')}</p></div>
+      <h2>{t('about.now')}</h2>
       <table className="tbl"><tbody>
-        <tr><td>Курсов</td><td>{s.courses}</td></tr><tr><td>Разделов</td><td>{s.units}</td></tr><tr><td>Уроков</td><td>{s.lessons}</td></tr>
-        <tr><td>Упражнений</td><td>{total}: {STATUS_LABEL.editorial.toLowerCase()} — {s.exercises.editorial}, {STATUS_LABEL.expert.toLowerCase()} — {s.exercises.expert}, {STATUS_LABEL.draft.toLowerCase()} — {s.exercises.draft}</td></tr>
-        <tr><td>Терминов</td><td>{s.terms.draft + s.terms.editorial + s.terms.expert}</td></tr><tr><td>Карточек теории</td><td>{s.cards}</td></tr><tr><td>Источников</td><td>{s.sources}</td></tr>
+        <tr><td>{t('about.row.courses')}</td><td>{s.courses}</td></tr><tr><td>{t('about.row.units')}</td><td>{s.units}</td></tr><tr><td>{t('about.row.lessons')}</td><td>{s.lessons}</td></tr>
+        <tr><td>{t('about.row.exercises')}</td><td>{t('about.row.exercisesValue', { total, editorial: s.exercises.editorial, expert: s.exercises.expert, draft: s.exercises.draft })}</td></tr>
+        <tr><td>{t('about.row.terms')}</td><td>{s.terms.draft + s.terms.editorial + s.terms.expert}</td></tr><tr><td>{t('about.row.cards')}</td><td>{s.cards}</td></tr><tr><td>{t('about.row.sources')}</td><td>{s.sources}</td></tr>
       </tbody></table>
-      <h2>Как устроено</h2>
-      <p>Курс собран по дисциплине энциклопедии «Слонология», раздел — по статье, урок — это несколько заданий с материалом из старого курса. Вопросы без привязки к книге вынесены в курс «Материал без книги». Курс «Кто такой слон?» написан заново и проверен по источникам.</p>
-      <p>Результаты хранятся только в этом браузере. Результаты старого приложения переносятся автоматически, если они были на этом устройстве.</p>
-      <p className="small mut">Старые ссылки вида <code>?book=…</code> и <code>#/book/…</code> ведут к разделу нужной книги.</p>
+      <h2>{t('about.how')}</h2>
+      <p>{t('about.how.text')}</p>
+      <p>{t('about.storage')}</p>
+      <p className="small mut">{t('about.legacy')}</p>
+      <h2>{t('about.lang.title')}</h2>
+      <p>{t('about.lang.text')}</p>
+      {cv && <p className="small">{t('about.lang.coverage', { done: cv.exercises.translated, total: cv.exercises.total, editorial: cv.exercises.editorial, expert: cv.exercises.expert, tdone: cv.terms.translated, ttotal: cv.terms.total, ldone: cv.lessons.translated, ltotal: cv.lessons.total })}</p>}
     </Page>
   );
 }
 
 export function Review() {
+  const { t, tp, lang } = useT();
   const p = useProgress();
   const due = dueForReview(p);
   const slugs = [...new Set(due.map((id) => p.ex[id].c).filter(Boolean))];
-  const courses = useAsync(async () => Promise.all(slugs.map((s) => loadCourse(s))), [slugs.join('|')]);
+  const courses = useAsync(async () => Promise.all(slugs.map(async (s) => ({ c: await loadCourse(s), ov: await loadLangCourse(lang, s) }))), [slugs.join('|'), lang]);
   if (courses.state === 'loading') return <Page><Loading /></Page>;
   if (courses.state === 'error') return <Page><ErrorBox message={courses.message} /></Page>;
-  const lessonOf = new Map<string, { course: string; lesson: string; title: string }>();
-  const exTitle = new Map<string, string>();
-  for (const c of courses.value) for (const l of lessonsOf(c)) for (const e of l.exercises) { lessonOf.set(e.id, { course: c.slug, lesson: l.id, title: l.title }); exTitle.set(e.id, e.type === 'single_choice' ? e.prompt : e.title); }
-  const known = due.filter((id) => lessonOf.has(id));
+  const info = new Map<string, { course: string; lesson: string; lessonTitle: string; title: string; ru: boolean }>();
+  for (const { c, ov } of courses.value) for (const l of lessonsOf(c)) {
+    const ll = locLesson(l, ov);
+    for (const e of l.exercises) {
+      const le = locExercise(e, ov);
+      info.set(e.id, { course: c.slug, lesson: l.id, lessonTitle: ll.text.title, title: le.text.kind === 'choice' ? le.text.prompt : le.text.title, ru: lang !== 'ru' && !le.translated });
+    }
+  }
+  const known = due.filter((id) => info.has(id));
   return (
-    <Page title="Повторение" back={{ to: href.home, label: 'На главную' }}>
-      <p className="mut">Сюда попадают задания, в которых вы ошиблись, и верные ответы, которые пора освежить (через 1, 3, 7 и 21 день).</p>
-      <p><b>{known.length}</b> {plural(known.length, 'задание ждёт', 'задания ждут', 'заданий ждут')} повторения. Всего ошибок сейчас: {mistakeCount(p)}.</p>
-      {known.length === 0 && <div className="state">Пока повторять нечего. Пройдите урок, и здесь появятся задания.</div>}
-      {known.slice(0, 30).map((id) => (
-        <a key={id} className="rv" href={href.lesson(lessonOf.get(id)!.course, lessonOf.get(id)!.lesson)}>
-          <span className={`dot ${p.ex[id].last ? 'w' : 'e'}`} aria-label={p.ex[id].last ? 'пора освежить' : 'ошибка'} />
-          <span><b>{exTitle.get(id)}</b><span className="small mut"> — {lessonOf.get(id)!.title}</span></span>
-        </a>
-      ))}
-      <p className="small mut">Откройте урок, чтобы пройти задание ещё раз. Порядок вариантов при этом меняется.</p>
+    <Page title={t('review.title')} back={{ to: href.home, label: t('back.home') }}>
+      <p className="mut">{t('review.intro')}</p>
+      <p><b>{known.length}</b> {tp('pending', known.length)}. {t('review.total', { n: mistakeCount(p) })}</p>
+      {known.length === 0 && <div className="state">{t('review.empty')}</div>}
+      {known.slice(0, 30).map((id) => {
+        const i = info.get(id)!;
+        return (
+          <a key={id} className="rv" href={href.lesson(i.course, i.lesson)}>
+            <span className={`dot ${p.ex[id].last ? 'w' : 'e'}`} aria-label={p.ex[id].last ? t('review.refresh') : t('review.mistake')} />
+            <span><b {...(i.ru ? { lang: 'ru' } : {})}>{i.title}</b><span className="small mut"> — {i.lessonTitle}</span></span>
+          </a>
+        );
+      })}
+      <p className="small mut">{t('review.hint')}</p>
     </Page>
   );
 }

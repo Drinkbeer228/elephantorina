@@ -1,22 +1,24 @@
 import type { ReactNode } from 'react';
 import type { ShownStatus, SiteSource, StatusCounts } from '../content-model/siteData';
 import { href } from './logic';
-
-export const STATUS_LABEL: Record<ShownStatus, string> = { draft: 'Не проверено', editorial: 'Проверено редакционно', expert: 'Проверено экспертом' };
-export const STATUS_HINT: Record<ShownStatus, string> = {
-  draft: 'Черновик: перенесено из старого материала, утверждения не сверены с источниками.',
-  editorial: 'Редакционная сверка: утверждения сопоставлены с указанными источниками. Это не независимая экспертная рецензия.',
-  expert: 'Независимая экспертная рецензия специалиста по теме.',
-};
+import { useT } from './i18n';
 
 export function StatusBadge({ status, small }: { status: ShownStatus; small?: boolean }) {
-  return <span className={`badge b-${status}${small ? ' sm' : ''}`} title={STATUS_HINT[status]}>{STATUS_LABEL[status]}</span>;
+  const { t } = useT();
+  return <span className={`badge b-${status}${small ? ' sm' : ''}`} title={t(`status.hint.${status}` as const)}>{t(`status.${status}` as const)}</span>;
+}
+
+/** Состояние перевода: показывается рядом с состоянием содержимого, когда читается перевод. */
+export function TransBadge({ status, small }: { status: ShownStatus; small?: boolean }) {
+  const { t } = useT();
+  return <span className={`badge tb t-${status}${small ? ' sm' : ''}`} title={t(`tr.hint.${status}` as const)}>{t(`tr.${status}` as const)}</span>;
 }
 
 export function CountsBar({ c }: { c: StatusCounts }) {
+  const { t } = useT();
   const total = c.draft + c.editorial + c.expert || 1;
   return (
-    <div className="counts" role="img" aria-label={`Проверено редакционно: ${c.editorial}; экспертно: ${c.expert}; не проверено: ${c.draft}`}>
+    <div className="counts" role="img" aria-label={t('counts.aria', c as unknown as Record<string, number>)}>
       <i className="s-expert" style={{ width: `${(c.expert / total) * 100}%` }} />
       <i className="s-editorial" style={{ width: `${(c.editorial / total) * 100}%` }} />
       <i className="s-draft" style={{ width: `${(c.draft / total) * 100}%` }} />
@@ -28,19 +30,28 @@ export function Progress({ value, max }: { value: number; max: number }) {
   return <div className="prog" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}><i style={{ width: `${max ? (value / max) * 100 : 0}%` }} /></div>;
 }
 
-export function Loading({ what = 'Загружаем' }: { what?: string }) { return <div className="state">{what}…</div>; }
+export function Loading({ what }: { what?: 'lesson' | 'book' }) {
+  const { t } = useT();
+  return <div className="state">{what === 'lesson' ? t('state.loadingLesson') : what === 'book' ? t('state.loadingBook') : t('state.loading')}</div>;
+}
 export function ErrorBox({ message }: { message: string }) {
-  return <div className="state err">Не удалось загрузить данные ({message}). Проверьте соединение и обновите страницу.</div>;
+  const { t } = useT();
+  return <div className="state err">{t('state.error', { message })}</div>;
 }
 
-export function Page({ title, back, children, wide }: { title?: string; back?: { to: string; label: string }; children: ReactNode; wide?: boolean }) {
+export function Page({ title, back, children, wide, lang }: { title?: string; back?: { to: string; label: string }; children: ReactNode; wide?: boolean; lang?: string }) {
   return (
-    <main className={`page${wide ? ' wide' : ''}`}>
+    <main className={`page${wide ? ' wide' : ''}`} {...(lang ? { lang } : {})}>
       {back && <a className="back" href={back.to}>← {back.label}</a>}
       {title && <h1>{title}</h1>}
       {children}
     </main>
   );
+}
+
+/** Русский оригинал внутри английского интерфейса помечается языком (для чтения с экрана и переносов). */
+export function Ru({ children, show }: { children: ReactNode; show: boolean }) {
+  return show ? <span lang="ru">{children}</span> : <>{children}</>;
 }
 
 export const sourceShort = (s: SiteSource | undefined, fallback = ''): string => {

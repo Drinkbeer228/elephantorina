@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { About, CoursePage, Glossary, Home, Library, Review } from './Pages';
 import { LessonPage } from './LessonPage';
+import { LANGS, setLang, useT, type Lang } from './i18n';
 import { legacySearchToHash } from './logic';
 import { useRoute } from './state';
 import { Loading } from './ui';
-import { loadManifest } from './data';
-import { useAsync } from './data';
+import { loadManifest, useAsync } from './data';
 
 const Practice = lazy(() => import('./Practice').then((m) => ({ default: m.Practice })));
 
@@ -16,11 +16,23 @@ function BookRedirect({ id }: { id: string }) {
     const hit = man.value.legacyBooks[id];
     window.location.replace(hit ? `#/course/${hit.course}?unit=${encodeURIComponent(hit.unit)}` : '#/');
   }, [man, id]);
-  return <main className="page"><Loading what="Открываем раздел книги" /></main>;
+  return <main className="page"><Loading what="book" /></main>;
+}
+
+const LANG_NAME: Record<Lang, string> = { ru: 'RU', en: 'EN' };
+
+function LangSwitch() {
+  const { lang, t } = useT();
+  return (
+    <div className="langs" role="group" aria-label={t('lang.aria')}>
+      {LANGS.map((l) => <button key={l} className={l === lang ? 'on' : ''} aria-pressed={l === lang} lang={l} onClick={() => setLang(l)}>{LANG_NAME[l]}</button>)}
+    </div>
+  );
 }
 
 export function Site() {
   const route = useRoute();
+  const { t } = useT();
   useEffect(() => {
     const h = legacySearchToHash(window.location.search);
     if (h) {
@@ -41,16 +53,14 @@ export function Site() {
     case 'book': page = <BookRedirect id={route.id} />; break;
     default: page = <Home />;
   }
-  const nav = [['#/', 'Курсы', 'home'], ['#/review', 'Повторение', 'review'], ['#/library', 'Библиотека', 'library'], ['#/glossary', 'Глоссарий', 'glossary'], ['#/practice', 'Практика', 'practice'], ['#/about', 'О проверке', 'about']] as const;
-  const inLesson = route.page === 'lesson';
+  const nav = [['#/', 'nav.courses', 'home'], ['#/review', 'nav.review', 'review'], ['#/library', 'nav.library', 'library'], ['#/glossary', 'nav.glossary', 'glossary'], ['#/practice', 'nav.practice', 'practice'], ['#/about', 'nav.about', 'about']] as const;
   return (
     <>
-      {!inLesson && (
-        <header className="top">
-          <a className="logo" href="#/">🐘 Слонолинго</a>
-          <nav aria-label="Разделы сайта">{nav.map(([h, l, k]) => <a key={k} href={h} className={route.page === k || (k === 'home' && (route.page === 'course')) ? 'on' : ''}>{l}</a>)}</nav>
-        </header>
-      )}
+      <header className="top">
+        <a className="logo" href="#/">🐘 {t('brand')}</a>
+        {route.page !== 'lesson' && <nav aria-label={t('nav.aria')}>{nav.map(([h, k, p]) => <a key={p} href={h} className={route.page === p || (p === 'home' && route.page === 'course') ? 'on' : ''}>{t(k)}</a>)}</nav>}
+        <LangSwitch />
+      </header>
       {page}
     </>
   );

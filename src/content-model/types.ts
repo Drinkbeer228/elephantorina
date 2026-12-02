@@ -204,6 +204,8 @@ export interface IdMapFile {
 
 /** Всё содержимое, прочитанное с диска. */
 export interface ContentSet {
+  /** Переводы: файлы `content/i18n/<язык>/*.json`; путь — для сообщений об ошибках. */
+  translations?: { path: string; file: import('./i18n').TranslationFile }[];
   sources: Source[];
   banks: { path: string; file: BankFile }[];
   courses: Course[];

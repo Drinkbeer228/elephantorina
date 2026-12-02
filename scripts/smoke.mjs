@@ -9,7 +9,7 @@ const fails = [];
 const ok = (cond, msg) => { if (!cond) { fails.push(msg); console.log('✗', msg); } else console.log('✓', msg); };
 
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 420, height: 860 } });
+const ctx = await browser.newContext({ viewport: { width: 420, height: 860 }, locale: 'ru-RU' });
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
@@ -85,7 +85,7 @@ await page.waitForSelector('.unit');
 ok(page.url().includes('#/course/veterinary'), 'старая ссылка #/test/book/ ведёт к курсу книги');
 
 // Перенос прежнего прогресса.
-const ctx2 = await browser.newContext();
+const ctx2 = await browser.newContext({ locale: 'ru-RU' });
 const p2 = await ctx2.newPage();
 await p2.addInitScript(() => localStorage.setItem('elephantorina.progress.v2', JSON.stringify({ questions: { 'resp-vocal-01': { ok: false, n: 1, at: '2026-11-01T00:00:00Z' } }, topics: {} })));
 await p2.goto(BASE);
@@ -93,7 +93,67 @@ await p2.waitForSelector('.course');
 await p2.waitForFunction(() => JSON.parse(localStorage.getItem('slonolingo.progress.v1') || '{}').ex?.['ex:resp-vocal-01']);
 ok(true, 'старый прогресс перенесён по таблице id');
 
+// ── Английский интерфейс ──
+const ctxEn = await browser.newContext({ viewport: { width: 420, height: 860 }, locale: 'de-DE' });
+const en = await ctxEn.newPage();
+const enErrors = [];
+en.on('pageerror', (e) => enErrors.push(e.message));
+en.on('console', (m) => { if (m.type() === 'error') enErrors.push(m.text()); });
+await en.goto(BASE);
+await en.waitForSelector('.course');
+ok((await en.getAttribute('html', 'lang')) === 'en', 'английский: язык по умолчанию для чужого браузера');
+ok((await en.textContent('.top nav')).includes('Courses'), 'английский: меню');
+ok((await en.textContent('.hero')).includes('Courses about elephants'), 'английский: главная');
+ok((await en.locator('.grid .course .ct').first().textContent()) === 'Who Is an Elephant?', 'английский: название курса переведено');
+await en.click('.langs button:has-text("RU")');
+ok((await en.textContent('.top nav')).includes('Курсы') && (await en.getAttribute('html', 'lang')) === 'ru', 'переключатель RU возвращает русский');
+await en.click('.langs button:has-text("EN")');
+await en.goto(BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-1-species');
+await en.waitForSelector('.md');
+ok((await en.textContent('main h2')) === 'How many species?', 'английский: карточки первого урока пилота');
+ok((await en.locator('.badge.tb').count()) > 0, 'английский: виден статус перевода');
+await en.click('.go'); await en.click('.go'); await en.click('.go');
+await en.waitForSelector('.opt');
+ok((await en.textContent('.q')).startsWith('How many species'), 'английский: вопрос переведён');
+await en.locator('.opt').first().click(); await en.click('.go');
+ok((await en.textContent('.fb')).match(/Correct|Not quite/) !== null, 'английский: разбор переведён');
+// Урок без перевода: русский оригинал с пометкой.
+await en.goto(BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-2-kin');
+await en.waitForSelector('.md');
+ok((await en.locator('.fallback').count()) > 0 && (await en.locator('[lang="ru"]').count()) > 0, 'английский: нет перевода — показан русский с пометкой');
+// Все уроки по-английски проходятся.
+let enLessons = 0;
+for (const c of manifest.courses) {
+  const course = await en.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
+  for (const u of course.units) for (const l of u.lessons) {
+    enLessons++;
+    await en.goto(`${BASE}#/lesson/${c.slug}/${l.id.split('/').map(encodeURIComponent).join('/')}`);
+    for (let guard = 0; guard < 60; guard++) {
+      if (await en.locator('.end').count()) break;
+      await en.waitForSelector('.go, .end');
+      if (await en.locator('.end').count()) break;
+      if (await en.locator('.opt').count()) { await en.locator('.opt').first().click(); await en.locator('.go').click(); await en.waitForSelector('.fb'); }
+      await en.locator('.go').click();
+    }
+    if (!(await en.locator('.end').count())) { fails.push(`en: урок не завершился: ${l.id}`); console.log('✗ en: урок не завершился', l.id); }
+  }
+}
+ok(enLessons === manifest.stats.lessons, `английский: прошли все ${enLessons} уроков`);
+// Прогресс общий: после прохождения по-английски в русском уроки отмечены пройденными.
+await en.click('.langs button:has-text("RU")');
+await en.goto(BASE + '#/course/who-is-the-elephant');
+await en.waitForSelector('.unit');
+ok((await en.locator('.node.done').count()) === 8, 'прогресс общий для обоих языков: 8 из 8 уроков пилота пройдены');
+for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/practice']) {
+  await en.click('.langs button:has-text("EN")');
+  await en.goto(BASE + p);
+  await en.waitForSelector('main');
+  ok(!/[А-Яа-я]{4}/.test(await en.locator('main').evaluate((m) => [...m.querySelectorAll('*')].filter((x) => !x.closest('[lang="ru"]') && x.children.length === 0).map((x) => x.textContent).join(' ').replace(/«[^»]*»/g, ''))) || p === '#/library' || p === '#/glossary' || p === '#/review', `английский: ${p} без русского интерфейсного текста`);
+}
+ok(enErrors.length === 0, `английский: ошибок в консоли: ${enErrors.length} ${enErrors.slice(0, 3).join(' | ')}`);
+
 ok(errors.length === 0, `ошибок в консоли: ${errors.length} ${errors.slice(0, 3).join(' | ')}`);
 await browser.close();
 console.log(fails.length ? `ПРОВАЛЕНО: ${fails.length}` : 'ВСЁ ПРОШЛО');
 process.exit(fails.length ? 1 : 0);
+

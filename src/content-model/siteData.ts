@@ -3,14 +3,13 @@
  * Чистая функция. В сайт идёт весь перенесённый материал вместе с состоянием проверки каждого элемента.
  */
 import { allExercises, allTerms } from './validate';
+import { shownStatus, type ShownStatus } from './status';
+import { TRANSLATION_LANGS, effectiveReviews, hashText, sourceText, translatables, type Lang, type TextOf } from './i18n';
 import type { ContentSet, Course, Exercise, IntroCard, Lesson, Review, Source, Term } from './types';
 
 export const SITE_SCHEMA = 'slonolingo.site/1';
 
-/** Состояние проверки в том виде, как его показывает сайт. */
-export type ShownStatus = 'draft' | 'editorial' | 'expert';
-
-export const shownStatus = (r: Review | undefined): ShownStatus => (!r || r.status !== 'verified' ? 'draft' : r.level === 'expert' ? 'expert' : 'editorial');
+export { shownStatus, type ShownStatus };
 
 export interface SiteLesson {
   id: string;
@@ -107,4 +106,92 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
     legacyBooks,
   };
   return { manifest, courses, glossary, idMap };
+}
+
+
+// ───────── Переводы: наложения на оригинал ─────────
+
+export interface TItem<T> { status: ShownStatus; text: T }
+type Of<K extends TextOf['kind']> = Omit<Extract<TextOf, { kind: K }>, 'kind'>;
+export interface CourseOverlay {
+  lang: Lang;
+  course?: TItem<Of<'course'>>;
+  units: Record<string, TItem<Of<'unit'>>>;
+  lessons: Record<string, TItem<Of<'lesson'>>>;
+  exercises: Record<string, TItem<Of<'choice'> | Of<'case'>>>;
+  terms: Record<string, TItem<Of<'term'>>>;
+}
+export interface Coverage { total: number; translated: number; editorial: number; expert: number }
+export interface LangManifest {
+  lang: Lang;
+  /** Названия курсов на языке (если переведены). */
+  courses: Record<string, TItem<Of<'course'>>>;
+  coverage: { exercises: Coverage; terms: Coverage; lessons: Coverage; courses: Coverage };
+  /** Курсы (slug), для которых есть файл наложения. */
+  overlays: string[];
+  stale: string[];
+}
+export interface LangData { manifest: LangManifest; courses: Record<string, CourseOverlay>; glossary: Record<string, TItem<Of<'term'>>> }
+
+const cov = (): Coverage => ({ total: 0, translated: 0, editorial: 0, expert: 0 });
+const strip = <K extends TextOf['kind']>(t: Extract<TextOf, { kind: K }>): Of<K> => { const { kind: _k, ...rest } = t; return rest as Of<K>; };
+
+/** Наложения переводов на оригинал по языкам. Устаревшие переводы (оригинал изменился) в наложение не попадают. */
+export function buildLangData(set: ContentSet): Partial<Record<Lang, LangData>> {
+  const out: Partial<Record<Lang, LangData>> = {};
+  const src = translatables(set);
+  const reviews = effectiveReviews(set);
+  void reviews;
+  const courseOfEntity = new Map<string, string>();
+  for (const c of set.courses) {
+    courseOfEntity.set(c.id, slugOf(c.id));
+    for (const u of c.units) { courseOfEntity.set(u.id, slugOf(c.id)); for (const l of u.lessons) { courseOfEntity.set(l.id, slugOf(c.id)); for (const id of l.exercise_ids) courseOfEntity.set(id, slugOf(c.id)); } }
+  }
+  for (const lang of TRANSLATION_LANGS) {
+    const entries = (set.translations ?? []).filter((t) => t.file.lang === lang).flatMap((t) => t.file.entries);
+    const data: LangData = { manifest: { lang, courses: {}, coverage: { exercises: cov(), terms: cov(), lessons: cov(), courses: cov() }, overlays: [], stale: [] }, courses: {}, glossary: {} };
+    const byId = new Map(entries.map((e) => [e.id, e]));
+    const bump = (c: Coverage, st: ShownStatus | null) => { c.total++; if (st) { c.translated++; if (st === 'editorial') c.editorial++; if (st === 'expert') c.expert++; } };
+    const fresh = (id: string) => {
+      const e = byId.get(id);
+      const o = src.get(id);
+      if (!e || !o) return null;
+      if (hashText(sourceText(o)) !== e.src_hash) { data.manifest.stale.push(id); return null; }
+      return e;
+    };
+    const overlayFor = (slug: string): CourseOverlay => (data.courses[slug] ??= { lang, units: {}, lessons: {}, exercises: {}, terms: {} });
+    for (const c of set.courses) {
+      const slug = slugOf(c.id);
+      const ce = fresh(c.id);
+      bump(data.manifest.coverage.courses, ce ? shownStatus(ce.review) : null);
+      if (ce && ce.text.kind === 'course') { const item = { status: shownStatus(ce.review), text: strip(ce.text) }; data.manifest.courses[c.id] = item; overlayFor(slug).course = item; }
+      for (const u of c.units) {
+        const ue = fresh(u.id);
+        if (ue && ue.text.kind === 'unit') overlayFor(slug).units[u.id] = { status: shownStatus(ue.review), text: strip(ue.text) };
+        for (const l of u.lessons) {
+          const le = fresh(l.id);
+          bump(data.manifest.coverage.lessons, le ? shownStatus(le.review) : null);
+          if (le && le.text.kind === 'lesson') overlayFor(slug).lessons[l.id] = { status: shownStatus(le.review), text: strip(le.text) };
+        }
+      }
+    }
+    for (const b of set.banks) {
+      for (const e of b.file.exercises) {
+        const te = fresh(e.id);
+        bump(data.manifest.coverage.exercises, te ? shownStatus(te.review) : null);
+        const slug = courseOfEntity.get(e.id);
+        if (te && slug && (te.text.kind === 'choice' || te.text.kind === 'case')) overlayFor(slug).exercises[e.id] = { status: shownStatus(te.review), text: strip(te.text) as Of<'choice'> | Of<'case'> };
+      }
+      for (const t of b.file.terms) {
+        const te = fresh(t.id);
+        bump(data.manifest.coverage.terms, te ? shownStatus(te.review) : null);
+        if (te && te.text.kind === 'term') data.glossary[t.id] = { status: shownStatus(te.review), text: strip(te.text) };
+      }
+    }
+    // Термины уроков тоже нужны в наложении курса: берём из глоссария по id урока.
+    for (const c of set.courses) for (const u of c.units) for (const l of u.lessons) for (const id of l.term_ids ?? []) if (data.glossary[id]) overlayFor(slugOf(c.id)).terms[id] = data.glossary[id];
+    data.manifest.overlays = Object.keys(data.courses).sort();
+    out[lang] = data;
+  }
+  return out;
 }

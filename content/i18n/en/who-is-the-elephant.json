@@ -1,0 +1,472 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "crs:who-is-the-elephant",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Who Is an Elephant?",
+        "subtitle": "Species, body, life and conservation: an introduction"
+      },
+      "src_hash": "cfd6c574a7cc"
+    },
+    {
+      "id": "unit:who-u1",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Species and kinship"
+      },
+      "src_hash": "697371e12e2f"
+    },
+    {
+      "id": "unit:who-u2",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Trunk and feeding"
+      },
+      "src_hash": "347b96fc0e16"
+    },
+    {
+      "id": "unit:who-u3",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Family and life"
+      },
+      "src_hash": "f1cf80a503ec"
+    },
+    {
+      "id": "unit:who-u4",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Conservation"
+      },
+      "src_hash": "7f0e79355c60"
+    },
+    {
+      "id": "lsn:who-1-species",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Three species, not one elephant",
+        "cards": [
+          {
+            "heading": "How many species?",
+            "body": "Three species of elephant live today: the Asian elephant, the African savanna elephant and the African forest elephant. African elephants were long treated as one species. The IUCN Red List assessed the two African species separately only in March 2021."
+          },
+          {
+            "heading": "Why two African species?",
+            "body": "A 2010 comparison of nuclear DNA showed that forest and savanna elephants differ about as much as Asian elephants and mammoths do. This is the main argument for treating them as separate species."
+          },
+          {
+            "heading": "Not a single number",
+            "body": "The time when the ancestors of forest and savanna elephants diverged is estimated as a range, 2.6–5.6 million years ago. The limits depend on how the first split between African and Eurasian elephants is dated from fossils."
+          }
+        ]
+      },
+      "src_hash": "8ea495974d12"
+    },
+    {
+      "id": "lsn:who-2-kin",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Kin and ancestors"
+      },
+      "src_hash": "107d0dd8c11a"
+    },
+    {
+      "id": "lsn:who-3-trunk",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The trunk: an organ without bones"
+      },
+      "src_hash": "0e3d116675bc"
+    },
+    {
+      "id": "lsn:who-4-suction",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The trunk as a suction device"
+      },
+      "src_hash": "3316e13b9573"
+    },
+    {
+      "id": "lsn:who-5-diet",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A giant on a plant diet"
+      },
+      "src_hash": "1aa4eb982d58"
+    },
+    {
+      "id": "lsn:who-6-family",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Family and the matriarch"
+      },
+      "src_hash": "2c3de198eb11"
+    },
+    {
+      "id": "lsn:who-7-life",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A long life and rare births"
+      },
+      "src_hash": "e9f1671cd1c6"
+    },
+    {
+      "id": "lsn:who-8-redlist",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Red List: three species, three assessments"
+      },
+      "src_hash": "4c8a42381691"
+    },
+    {
+      "id": "ex:who-1-species-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many species of elephant live on Earth today?",
+        "options": [
+          "Two: Asian and African",
+          "Four: two species each in Asia and Africa",
+          "One species with several subspecies",
+          "Three: Asian and two African"
+        ],
+        "explanation": "The Asian elephant, the African savanna elephant and the African forest elephant. The IUCN assessed the two African species separately in 2021, relying on new genetic data.",
+        "option_notes": [
+          "This is how it used to be counted, until African elephants were split into two species.",
+          "There are not two species in Asia: the Asian elephant is a single species.",
+          "Genetics showed deep differences between the species.",
+          null
+        ]
+      },
+      "src_hash": "e390c982fec1"
+    },
+    {
+      "id": "ex:who-1-species-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was the difference between forest and savanna elephants compared with in the 2010 study?",
+        "options": [
+          "With the difference between two subspecies of the Asian elephant",
+          "With the difference between Asian elephants and mammoths",
+          "With the difference between African elephants and mastodons",
+          "With the difference between males and females of savanna elephants"
+        ],
+        "explanation": "Nuclear DNA showed that forest and savanna elephants diverged about as long ago as (or earlier than) Asian elephants and mammoths.",
+        "option_notes": [
+          "There were no Asian elephant subspecies in this comparison.",
+          null,
+          "The mastodon was an outgroup, not a measure of difference.",
+          "The sex of the animals was not part of such a comparison."
+        ]
+      },
+      "src_hash": "8bda65ca57a2"
+    },
+    {
+      "id": "ex:who-1-species-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is known about when the ancestors of forest and savanna elephants diverged?",
+        "options": [
+          "The estimate is a single number: exactly 2.6 million years ago",
+          "They diverged less than half a million years ago",
+          "The estimate is a range, about 2.6–5.6 million years ago",
+          "The time of divergence could not be determined"
+        ],
+        "explanation": "The 2010 study gives a range of 2.6–5.6 million years. It depends on the date assumed from fossils for the split between African and Eurasian elephants. Mitochondrial DNA sometimes looks “younger”, but nuclear DNA shows a deep split.",
+        "option_notes": [
+          "2.6 is the lower bound of a range, not the only value.",
+          "That is what some mitochondrial DNA data look like, but nuclear DNA shows a much older split.",
+          null,
+          "The authors gave an estimate with limits."
+        ]
+      },
+      "src_hash": "1356e96704b6"
+    },
+    {
+      "id": "ex:who-1-species-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the IUCN Red List assess African elephants before March 2021?",
+        "options": [
+          "As two species, both Vulnerable",
+          "As one species, Vulnerable",
+          "As one species, Critically Endangered",
+          "As two species: savanna Vulnerable, forest Endangered"
+        ],
+        "explanation": "Before the update of 25 March 2021, African elephants were treated as one species with the status Vulnerable. After the separate assessment, the forest elephant became Critically Endangered and the savanna elephant Endangered.",
+        "option_notes": [
+          "The two species were assessed separately for the first time only in 2021.",
+          null,
+          "The forest elephant received that status in 2021; the combined assessment was milder.",
+          "There were no separate assessments before 2021."
+        ]
+      },
+      "src_hash": "73cff2776101"
+    },
+    {
+      "id": "ex:who-1-species-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What conclusion about forest and savanna elephants did the authors of the 2018 genome comparison draw?",
+        "options": [
+          "Their ancestors were almost completely isolated for about half a million years, which supports protecting them separately",
+          "Their ancestors never interbred, so there were no hybrids in the history of elephants",
+          "They interbreed so often that they cannot be considered different species",
+          "Their genomes hardly differ; the differences are only in appearance and size"
+        ],
+        "explanation": "The authors found almost complete isolation of the ancestors of forest and savanna elephants for about 500 thousand years and consider this a compelling argument for conserving them as separate species.",
+        "option_notes": [
+          null,
+          "Interbreeding did occur in the history of elephants; it is described for other lineages.",
+          "Quite the opposite: the authors write about almost complete isolation of the ancestors.",
+          "The differences are visible at the level of the genomes too."
+        ]
+      },
+      "src_hash": "316383073c7e"
+    },
+    {
+      "id": "ex:who-1-species-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "An out-of-date reference",
+        "situation": "A 2015 textbook says: “The African elephant is one species, status Vulnerable.” You are writing a note for beginners. What do you do?",
+        "options": [
+          {
+            "text": "I note that the information is out of date: since 2021 African elephants are assessed as two species",
+            "feedback": "Correct. In 2021 the IUCN split the assessment: the forest elephant is Critically Endangered, the savanna elephant Endangered."
+          },
+          {
+            "text": "I leave it as it is: after the textbook came out, the assessment of this species was not reviewed or changed",
+            "feedback": "The status did change: the IUCN revised the assessment after new genetic data."
+          },
+          {
+            "text": "I write “three species of elephant in Africa”: savanna, forest and desert",
+            "feedback": "There are two African species; the third elephant species is the Asian elephant."
+          }
+        ]
+      },
+      "src_hash": "c9edf59e8757"
+    },
+    {
+      "id": "tm:who-muscular-hydrostat",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Muscular hydrostat",
+        "definition": "An organ made of muscle without bones or joints: it moves by redistributing volume, like an elephant’s trunk."
+      },
+      "src_hash": "f9bcc3767387"
+    },
+    {
+      "id": "tm:who-pseudo-joint",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Pseudo-joint",
+        "definition": "A part of a soft organ that bends and acts like a hinge although there is no real joint there."
+      },
+      "src_hash": "d7a773e7ccbc"
+    },
+    {
+      "id": "tm:who-suction",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Suction feeding",
+        "definition": "A way of picking up food with a stream of air: the elephant draws small food items into the trunk."
+      },
+      "src_hash": "715be2cd960b"
+    },
+    {
+      "id": "tm:who-outgroup",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Outgroup",
+        "definition": "A related lineage taken for comparison to determine which differences are older."
+      },
+      "src_hash": "96f306dcd326"
+    },
+    {
+      "id": "tm:who-hybridization",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Hybridization",
+        "definition": "Interbreeding between different species or lineages."
+      },
+      "src_hash": "a64a4e3f01f3"
+    },
+    {
+      "id": "tm:who-fission-fusion",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Fission–fusion",
+        "definition": "A social system in which the main groups temporarily split up and then come together again."
+      },
+      "src_hash": "19135e4946e0"
+    },
+    {
+      "id": "tm:who-matrilineal",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Matrilineal",
+        "definition": "Organised along the maternal line: the group consists of related females and their young."
+      },
+      "src_hash": "71ecc0c9645b"
+    },
+    {
+      "id": "tm:who-megaherbivore",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Megaherbivore",
+        "definition": "A plant-eating animal whose adults weigh more than 1000 kg."
+      },
+      "src_hash": "3064fa7cfdbe"
+    },
+    {
+      "id": "tm:who-hindgut",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Hindgut fermentation",
+        "definition": "A way of digesting in which plant food is processed in the large intestine."
+      },
+      "src_hash": "5e1022830a4c"
+    },
+    {
+      "id": "tm:who-inter-birth-interval",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Inter-birth interval",
+        "definition": "The time between the births of two calves of the same female."
+      },
+      "src_hash": "3b93d4fb3d17"
+    },
+    {
+      "id": "tm:who-red-list",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "IUCN Red List",
+        "definition": "An international list of species assessed by their risk of extinction."
+      },
+      "src_hash": "272e367291e7"
+    }
+  ]
+}
