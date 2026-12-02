@@ -1,73 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { GlossaryEntry, ManifestCourse, SiteCourse, SiteSource } from '../content-model/siteData';
+import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/siteData';
 import { loadCourse, loadGlossary, loadIdMap, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
 import { useT, type Key } from './i18n';
 import { href } from './logic';
-import { locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
+import { locExercise, locLesson } from './localize';
 import { getProgress, updateProgress, useProgress } from './state';
-import { LEGACY_PROGRESS_KEY, dueForReview, migrateLegacy, mistakeCount, type Progress as P } from './store';
-import { CountsBar, ErrorBox, Loading, Page, Progress, SourceLink, StatusBadge, TransBadge } from './ui';
+import { LEGACY_PROGRESS_KEY, dueForReview, migrateLegacy, mistakeCount } from './store';
+import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
+export { CoursesPage, PathPage, Profile } from './Path';
 
 const lessonsOf = (c: SiteCourse) => c.units.flatMap((u) => u.lessons);
-const doneIn = (m: ManifestCourse, p: P) => m.lesson_ids.filter((id) => p.lessons[id]?.done).length;
-
-export function Home() {
-  const { t, tp, lang } = useT();
-  const man = useAsync(loadManifest, []);
-  const lm = useAsync(() => loadLangManifest(lang), [lang]);
-  const p = useProgress();
-  useLegacyMigration();
-  if (man.state === 'loading') return <Page><Loading /></Page>;
-  if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
-  const m = man.value;
-  const ex = m.stats.exercises;
-  const lmv = lm.state === 'ready' ? lm.value : null;
-  const lastCourse = p.last ? m.courses.find((c) => c.slug === p.last!.course) : undefined;
-  const total = ex.draft + ex.editorial + ex.expert;
-  const cnt = (c: ManifestCourse) => c.exercises.draft + c.exercises.editorial + c.exercises.expert;
-  return (
-    <Page wide>
-      <section className="hero">
-        <h1>{t('brand')}</h1>
-        <p>{t('home.lead')}</p>
-        <div className="row">
-          {p.last && lastCourse ? <a className="btn" href={href.lesson(p.last.course, p.last.lesson)}>{t('home.continue')}</a> : <a className="btn" href={href.course('who-is-the-elephant')}>{t('home.startPilot')}</a>}
-          <a className="btn alt" href={href.review}>{mistakeCount(p) ? t('home.reviewN', { n: mistakeCount(p) }) : t('home.review')}</a>
-        </div>
-      </section>
-      <section className="notice">
-        <b>{t('home.notice.lead')}</b> {t('home.notice.body', { total, checked: ex.editorial + ex.expert, draft: ex.draft })} <a href={href.about}>{t('home.notice.link')}</a>
-      </section>
-      <h2>{t('home.courses')}</h2>
-      <div className="grid">
-        {m.courses.map((c) => {
-          const loc = locCourseMeta(c, lmv);
-          const ruText = lang !== 'ru' && !loc.translated;
-          return (
-            <a key={c.id} className="course" href={href.course(c.slug)}>
-              <div className="ct" {...(ruText ? { lang: 'ru' } : {})}>{loc.text.title}</div>
-              {loc.text.subtitle && <div className="mut small clamp" {...(ruText ? { lang: 'ru' } : {})}>{loc.text.subtitle}</div>}
-              <div className="small">{t('home.counts', { units: c.units, unitsW: tp('unit', c.units), lessons: c.lessons, lessonsW: tp('lesson', c.lessons), ex: cnt(c), exW: tp('exercise', cnt(c)) })}</div>
-              <CountsBar c={c.exercises} />
-              <div className="small mut">{c.exercises.editorial + c.exercises.expert > 0 ? t('home.checked', { n: c.exercises.editorial + c.exercises.expert, total: cnt(c) }) : t('home.allDraft')}</div>
-              {loc.translated && loc.tstatus && <div><TransBadge status={loc.tstatus} small /></div>}
-              <Progress value={doneIn(c, p)} max={c.lessons} />
-            </a>
-          );
-        })}
-      </div>
-      <h2>{t('home.more')}</h2>
-      <div className="grid small-grid">
-        <a className="course" href={href.library()}><div className="ct">{t('home.library.title')}</div><div className="small mut">{t('home.library.text', { n: m.stats.sources })}</div></a>
-        <a className="course" href={href.glossary}><div className="ct">{t('home.glossary.title')}</div><div className="small mut">{t('home.glossary.text', { n: m.stats.terms.draft + m.stats.terms.editorial + m.stats.terms.expert })}</div></a>
-        <a className="course" href={href.practice()}><div className="ct">{t('home.practice.title')}</div><div className="small mut">{t('home.practice.text')}</div></a>
-      </div>
-    </Page>
-  );
-}
 
 /** Один раз переносит результаты старого приложения, если они есть в этом браузере. */
-function useLegacyMigration() {
+export function useLegacyMigration() {
   useEffect(() => {
     const p = getProgress();
     if (p.migrated) return;
@@ -76,73 +21,6 @@ function useLegacyMigration() {
     if (!raw) { updateProgress((x) => ({ ...x, migrated: true })); return; }
     loadIdMap().then((m) => updateProgress((x) => migrateLegacy(x, raw, m.map, m.course).progress)).catch(() => undefined);
   }, []);
-}
-
-export function CoursePage({ slug, unit }: { slug: string; unit?: string }) {
-  const { t, tp, lang } = useT();
-  const c = useAsync(() => loadCourse(slug), [slug]);
-  const man = useAsync(loadManifest, []);
-  const lm = useAsync(() => loadLangManifest(lang), [lang]);
-  const ovr = useAsync(() => loadLangCourse(lang, slug), [lang, slug]);
-  const p = useProgress();
-  useEffect(() => {
-    if (c.state === 'ready' && unit) document.getElementById(unit)?.scrollIntoView({ block: 'start' });
-  }, [c.state, unit]);
-  if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
-  if (c.state === 'error') return <Page back={{ to: href.home, label: t('back.courses') }}><ErrorBox message={c.message} /></Page>;
-  if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
-  const course = c.value;
-  const ov = ovr.state === 'ready' ? ovr.value : null;
-  const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
-  const sources = new Map(man.value.sources.map((s) => [s.id, s]));
-  const all = lessonsOf(course);
-  const done = all.filter((l) => p.lessons[l.id]?.done).length;
-  const nextLesson = all.find((l) => !p.lessons[l.id]?.done);
-  const ruTitle = lang !== 'ru' && !cm.translated;
-  return (
-    <Page back={{ to: href.home, label: t('back.courses') }} wide>
-      <div className="mut small">{t('course.label')}</div>
-      <h1 {...(ruTitle ? { lang: 'ru' } : {})}>{cm.text.title}</h1>
-      {cm.text.subtitle && <p className="mut" {...(ruTitle ? { lang: 'ru' } : {})}>{cm.text.subtitle}</p>}
-      <div className="row"><StatusBadge status={course.status} />{cm.translated && cm.tstatus && <TransBadge status={cm.tstatus} />}<span className="small mut">{t('course.progress', { done, total: all.length })}</span></div>
-      {lang !== 'ru' && !ov && <p className="mut small fallback">{t('fallback.note')}</p>}
-      <Progress value={done} max={all.length} />
-      {course.status === 'draft' && <div className="notice">{t('course.draftNotice')}</div>}
-      {course.status !== 'draft' && <div className="notice good">{t(`status.hint.${course.status}` as const)}</div>}
-      {nextLesson && <div className="row"><a className="btn" href={href.lesson(course.slug, nextLesson.id)}>{done ? t('course.continue') : t('course.start')}</a></div>}
-      {course.units.map((u) => {
-        const src = u.library_book_id ? sources.get(`src:elephantology/${u.library_book_id}`) : undefined;
-        const ut = locUnitTitle(u, ov);
-        const ruUnit = lang !== 'ru' && !ut.translated;
-        return (
-          <section key={u.id} id={u.id} className="unit">
-            <div className="uh"><h2 {...(ruUnit ? { lang: 'ru' } : {})}>{ut.text}</h2>{src && <a className="small" href={href.library(src.id)}>{t('course.sourceLink')}</a>}</div>
-            <div className="path">
-              {u.lessons.map((l, i) => {
-                const rec = p.lessons[l.id];
-                const off = [0, 34, 0, -34][i % 4];
-                const ll = locLesson(l, ov);
-                const ruL = lang !== 'ru' && !ll.translated;
-                const parts = [
-                  l.cards.length ? `${l.cards.length} ${tp('card', l.cards.length)}` : '',
-                  l.exercises.length ? `${l.exercises.length} ${tp('task', l.exercises.length)}` : '',
-                  l.terms.length ? `${l.terms.length} ${tp('term', l.terms.length)}` : '',
-                ].filter(Boolean);
-                return (
-                  <a key={l.id} className={`node${rec?.done ? ' done' : ''}`} style={{ marginLeft: off }} href={href.lesson(course.slug, l.id)}>
-                    <span className="circ" aria-hidden>{rec?.done ? '✓' : (l.terms.length ? '🗂' : l.cards.length && !l.exercises.length ? '📖' : i + 1)}</span>
-                    <span className="nt"><b {...(ruL ? { lang: 'ru' } : {})}>{ll.text.title}</b>
-                      <span className="small mut">{parts.join(' · ')}{rec?.done ? ` · ${t('node.best', { n: rec.best })}` : ''}</span>
-                      <span className="row tight"><StatusBadge status={l.status} small />{ll.translated && ll.tstatus && <TransBadge status={ll.tstatus} small />}</span></span>
-                  </a>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
-    </Page>
-  );
 }
 
 export function Library({ source }: { source?: string }) {
@@ -176,7 +54,8 @@ export function Library({ source }: { source?: string }) {
     </article>
   );
   return (
-    <Page title={t('lib.title')} back={{ to: href.home, label: t('back.home') }} wide>
+    <Page title={t('lib.title')}>
+      <LibTabs active="sources" />
       <p className="mut">{t('lib.intro')}</p>
       <input className="search" type="search" placeholder={t('lib.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('lib.search')} />
       <h2>{t('lib.checked', { n: checked.length })}</h2>
@@ -206,7 +85,8 @@ export function Glossary() {
   if (g.state === 'error') return <Page><ErrorBox message={g.message} /></Page>;
   const sources = new Map((man.state === 'ready' ? man.value.sources : []).map((s) => [s.id, s]));
   return (
-    <Page title={t('glossary.title')} back={{ to: href.home, label: t('back.home') }}>
+    <Page title={t('glossary.title')}>
+      <LibTabs active="glossary" />
       <input className="search" type="search" placeholder={t('glossary.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('glossary.search')} />
       <p className="small mut">{t('glossary.count', { n: view.length })}</p>
       {view.map(({ e, term, definition, tr, tstatus }) => (
@@ -227,7 +107,7 @@ export function About() {
   const total = s.exercises.draft + s.exercises.editorial + s.exercises.expert;
   const cv = lm.state === 'ready' && lm.value ? lm.value.coverage : null;
   return (
-    <Page title={t('about.title')} back={{ to: href.home, label: t('back.home') }}>
+    <Page title={t('about.title')} back={{ to: href.profile, label: t('tab.profile') }}>
       <p>{t('about.intro')}</p>
       <div className="def"><StatusBadge status="draft" /><p>{t('status.hint.draft')} {t('about.draft')}</p></div>
       <div className="def"><StatusBadge status="editorial" /><p>{t('status.hint.editorial')} {t('about.editorial')}</p></div>
@@ -267,7 +147,7 @@ export function Review() {
   }
   const known = due.filter((id) => info.has(id));
   return (
-    <Page title={t('review.title')} back={{ to: href.home, label: t('back.home') }}>
+    <Page title={t('review.title')}>
       <p className="mut">{t('review.intro')}</p>
       <p><b>{known.length}</b> {tp('pending', known.length)}. {t('review.total', { n: mistakeCount(p) })}</p>
       {known.length === 0 && <div className="state">{t('review.empty')}</div>}

@@ -38,6 +38,8 @@ export function toChoice(e: Exercise): Choice | null {
 
 export type Route =
   | { page: 'home' }
+  | { page: 'courses' }
+  | { page: 'profile' }
   | { page: 'course'; slug: string; unit?: string }
   | { page: 'lesson'; id: string; course: string }
   | { page: 'library'; source?: string }
@@ -56,6 +58,8 @@ export function parseHash(hash: string): Route {
   const seg = path.split('/').filter(Boolean).map((s) => { try { return decodeURIComponent(s); } catch { return s; } });
   const rest = (from: number) => seg.slice(from).join('/');
   switch (seg[0]) {
+    case 'courses': return { page: 'courses' };
+    case 'profile': return { page: 'profile' };
     case 'course': return seg[1] ? { page: 'course', slug: seg[1], ...(q.get('unit') ? { unit: q.get('unit')! } : {}) } : { page: 'home' };
     case 'lesson': return seg[1] && seg[2] ? { page: 'lesson', course: seg[1], id: seg.slice(2).join('/') } : { page: 'home' };
     case 'library': return { page: 'library', ...(q.get('s') ? { source: q.get('s')! } : {}) };
@@ -73,6 +77,8 @@ export function parseHash(hash: string): Route {
 export const enc = (s: string) => s.split('/').map(encodeURIComponent).join('/');
 export const href = {
   home: '#/',
+  courses: '#/courses',
+  profile: '#/profile',
   course: (slug: string, unit?: string) => `#/course/${slug}${unit ? `?unit=${encodeURIComponent(unit)}` : ''}`,
   lesson: (course: string, id: string) => `#/lesson/${course}/${enc(id)}`,
   library: (source?: string) => `#/library${source ? `?s=${encodeURIComponent(source)}` : ''}`,

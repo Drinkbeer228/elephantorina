@@ -4,12 +4,15 @@ import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadManifest, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
-import { href, optionOrder, termQuestions } from './logic';
+import { hash, href, optionOrder, termQuestions } from './logic';
 import { locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
 import { Markup } from './md';
 import { getProgress, updateProgress } from './state';
 import { completeLesson, recordAnswer, visitLesson } from './store';
 import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
+import { Mascot } from './icons';
+import { REVIEW_PREFIX } from './Path';
+import { dayKey } from './store';
 import { loadLangManifest } from './data';
 
 interface Opt { text: string; correct: boolean; note?: string | null }
@@ -58,6 +61,16 @@ function buildSteps(lesson: SiteLesson, course: SiteCourse, ov: CourseOverlay | 
   return steps;
 }
 
+const REVIEW_SIZE = 8;
+
+/** Урок «Повторение раздела»: до 8 заданий раздела; набор меняется каждый день. */
+function reviewLesson(unit: SiteCourse['units'][number], day: string): SiteLesson {
+  const all = unit.lessons.flatMap((l) => l.exercises);
+  const picked = [...all].sort((a, b) => hash(`${a.id}${day}`) - hash(`${b.id}${day}`)).slice(0, REVIEW_SIZE);
+  const status = picked.length && picked.every((e) => shownStatus(e.review) !== 'draft') ? 'editorial' : 'draft';
+  return { id: `${REVIEW_PREFIX}${unit.id}`, title: '', status, review: { status: 'draft' }, cards: [], source_ids: [], legacy_lesson_ids: [], exercises: picked, terms: [] };
+}
+
 export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lessonId: string }) {
   const { lang } = useT();
   const course = useAsync(() => loadCourse(courseSlug), [courseSlug]);
@@ -66,10 +79,11 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
   if (course.state === 'loading' || manifest.state === 'loading' || overlay.state === 'loading') return <Page><Loading what="lesson" /></Page>;
   if (course.state === 'error') return <Page><ErrorBox message={course.message} /></Page>;
   if (manifest.state === 'error') return <Page><ErrorBox message={manifest.message} /></Page>;
-  const unit = course.value.units.find((u) => u.lessons.some((l) => l.id === lessonId));
-  const lesson = unit?.lessons.find((l) => l.id === lessonId);
+  const isReview = lessonId.startsWith(REVIEW_PREFIX);
+  const unit = isReview ? course.value.units.find((u) => `${REVIEW_PREFIX}${u.id}` === lessonId) : course.value.units.find((u) => u.lessons.some((l) => l.id === lessonId));
+  const lesson = isReview && unit ? reviewLesson(unit, dayKey(new Date())) : unit?.lessons.find((l) => l.id === lessonId);
   if (!unit || !lesson) return <NotFound slug={courseSlug} />;
-  return <Runner key={`${lesson.id}:${lang}`} course={course.value} lesson={lesson} unitId={unit.id} manifest={manifest.value} ov={overlay.state === 'ready' ? overlay.value : null} lang={lang} />;
+  return <Runner key={`${lesson.id}:${lang}`} course={course.value} lesson={lesson} unitId={unit.id} manifest={manifest.value} ov={overlay.state === 'ready' ? overlay.value : null} lang={lang} review={isReview} />;
 }
 
 function NotFound({ slug }: { slug: string }) {
@@ -77,7 +91,7 @@ function NotFound({ slug }: { slug: string }) {
   return <Page back={{ to: href.course(slug), label: t('lesson.openCourse') }}><div className="state err">{t('lesson.notFound')}</div></Page>;
 }
 
-function Runner({ course, lesson, unitId, manifest, ov, lang }: { course: SiteCourse; lesson: SiteLesson; unitId: string; manifest: Manifest; ov: CourseOverlay | null; lang: Lang }) {
+function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course: SiteCourse; lesson: SiteLesson; unitId: string; manifest: Manifest; ov: CourseOverlay | null; lang: Lang; review: boolean }) {
   const { t, tp } = useT();
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const steps = useMemo(() => {
@@ -94,7 +108,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang }: { course: SiteCo
   const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
   const unit = course.units.find((u) => u.id === unitId)!;
   const unitTitle = locUnitTitle(unit, ov);
-  const loc = locLesson(lesson, ov);
+  const loc = review ? { text: { title: t('path.reviewTitle'), cards: [] as IntroCard[] }, translated: true, tstatus: undefined, cardsTranslated: true } : locLesson(lesson, ov);
   const back = { to: href.course(course.slug, unitId), label: cm.text.title };
   const sources = new Map(manifest.sources.map((s) => [s.id, s]));
   const ruShown = lang !== 'ru';
@@ -116,57 +130,64 @@ function Runner({ course, lesson, unitId, manifest, ov, lang }: { course: SiteCo
     const ok = results.filter((r) => r.ok).length;
     const wrong = results.length - ok;
     const flat = course.units.flatMap((u) => u.lessons);
-    const nextLesson = flat[flat.findIndex((l) => l.id === lesson.id) + 1];
+    const nextLesson = review ? undefined : flat[flat.findIndex((l) => l.id === lesson.id) + 1];
     return (
-      <Page back={back}>
+      <main className="page lessonpad">
         <div className="end">
-          <div className="big" aria-hidden>🐘</div>
+          <Mascot mood={wrong ? 'think' : 'cheer'} size={150} />
           <h1>{t('end.title')}</h1>
           {results.length > 0 ? <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p> : <p>{t('end.read')}</p>}
-          <StatusBadge status={lesson.status} />
-          <p className="mut small">{t(`status.hint.${lesson.status}` as const)}</p>
-          <div className="row">
-            {nextLesson && <a className="btn" href={href.lesson(course.slug, nextLesson.id)}>{t('end.next')}</a>}
-            {wrong > 0 && <a className="btn alt" href={href.review}>{t('end.repeat')}</a>}
-            <a className="btn alt" href={href.course(course.slug)}>{t('lesson.openCourse')}</a>
-          </div>
+          {!review && <StatusBadge status={lesson.status} />}
+          {!review && <p className="mut small">{t(`status.hint.${lesson.status}` as const)}</p>}
         </div>
-      </Page>
+        <div className="checkbar ok"><div className="in">
+          <div className="row" style={{ justifyContent: 'center' }}>
+            {wrong > 0 && <a className="btn alt" href={href.review}>{t('end.repeat')}</a>}
+            <a className="btn alt" href={href.course(course.slug, unitId)}>{t('lesson.openCourse')}</a>
+          </div>
+          <a className="go" style={{ textAlign: 'center' }} href={nextLesson ? href.lesson(course.slug, nextLesson.id) : href.course(course.slug)}>{nextLesson ? t('end.next') : t('lesson.continue')}</a>
+        </div></div>
+      </main>
     );
   }
 
-  const bar = <div className="bar"><a className="x" href={href.course(course.slug)} aria-label={t('lesson.close')}>✕</a><div className="prog"><i style={{ width: `${(idx / steps.length) * 100}%` }} /></div><span className="mut small">{idx + 1}/{steps.length}</span></div>;
+  const bar = <div className="lbar"><a className="x" href={href.course(course.slug, unitId)} aria-label={t('lesson.close')}>✕</a><div className="prog"><i style={{ width: `${(idx / steps.length) * 100}%` }} /></div><span className="mut small">{idx + 1}/{steps.length}</span></div>;
   const head = <div className="mut small crumbs">{cm.text.title} · {unitTitle.text} · {loc.text.title}</div>;
   const fallbackNote = (translated: boolean) => (ruShown && !translated ? <p className="mut small fallback">{t('fallback.note')}</p> : null);
+  const nextBar = (label: string, onClick: () => void) => <div className="checkbar"><div className="in"><button className="go" onClick={onClick}>{label}</button></div></div>;
 
   if (step.t === 'card') {
     const cardTranslated = loc.cardsTranslated;
     return (
-      <Page>{bar}{head}
-        <div className="kind">{t('lesson.material')}</div>
-        {fallbackNote(cardTranslated)}
-        <div {...(ruShown && !cardTranslated ? { lang: 'ru' } : {})}>
-          <h2>{step.card.heading}</h2>
-          <Markup text={step.card.body} />
+      <main className="lessonpad">{bar}
+        <div className="lesson">{head}
+          <div className="kind">{t('lesson.material')}</div>
+          {fallbackNote(cardTranslated)}
+          <div {...(ruShown && !cardTranslated ? { lang: 'ru' } : {})}>
+            <h2>{step.card.heading}</h2>
+            <Markup text={step.card.body} />
+          </div>
+          <div className="cardfoot"><div className="row tight"><StatusBadge status={lesson.status} small />{cardTranslated && loc.tstatus && <TransBadge status={loc.tstatus} small />} <span className="mut small">{lesson.status === 'draft' ? t('lesson.cardDraft') : t('lesson.cardChecked')}</span></div>
+            {lesson.source_ids.length > 0 && <div className="small">{t('lesson.sources')} {lesson.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div>}</div>
         </div>
-        <div className="cardfoot"><div className="row tight"><StatusBadge status={lesson.status} small />{cardTranslated && loc.tstatus && <TransBadge status={loc.tstatus} small />} <span className="mut small">{lesson.status === 'draft' ? t('lesson.cardDraft') : t('lesson.cardChecked')}</span></div>
-          {lesson.source_ids.length > 0 && <div className="small">{t('lesson.sources')} {lesson.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div>}</div>
-        <div className="foot"><div className="in"><button className="go" onClick={next}>{t('lesson.next')}</button></div></div>
-      </Page>
+        {nextBar(t('lesson.next'), next)}
+      </main>
     );
   }
   if (step.t === 'flash') {
     return (
-      <Page>{bar}{head}
-        <div className="kind">{t('lesson.flash')}</div>
-        {fallbackNote(step.translated)}
-        <button className={`flash${flip ? ' flip' : ''}`} onClick={() => setFlip(!flip)} aria-label={t('lesson.flashAria')} {...(ruShown && !step.translated ? { lang: 'ru' } : {})}>
-          <span className="fa">{step.text.term}</span><span className="fb">{step.text.definition}</span>
-        </button>
-        <p className="mut small center">{t('lesson.flashHint')}</p>
-        <div className="cardfoot"><div className="row tight"><StatusBadge status={shownStatus(step.term.review)} small />{step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}</div></div>
-        <div className="foot"><div className="in"><button className="go" onClick={next}>{t('lesson.next')}</button></div></div>
-      </Page>
+      <main className="lessonpad">{bar}
+        <div className="lesson">{head}
+          <div className="kind">{t('lesson.flash')}</div>
+          {fallbackNote(step.translated)}
+          <button className={`flash${flip ? ' flip' : ''}`} onClick={() => setFlip(!flip)} aria-label={t('lesson.flashAria')} {...(ruShown && !step.translated ? { lang: 'ru' } : {})}>
+            <span className="fa">{step.text.term}</span><span className="fb">{step.text.definition}</span>
+          </button>
+          <p className="mut small center">{t('lesson.flashHint')}</p>
+          <div className="cardfoot"><div className="row tight"><StatusBadge status={shownStatus(step.term.review)} small />{step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}</div></div>
+        </div>
+        {nextBar(t('lesson.next'), next)}
+      </main>
     );
   }
   const it = step.item;
@@ -181,35 +202,40 @@ function Runner({ course, lesson, unitId, manifest, ov, lang }: { course: SiteCo
   const attempts = getProgress().ex[it.key]?.n ?? 0;
   const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : t('lesson.kind.choice');
   return (
-    <Page>{bar}{head}
-      <div className="kind row tight">{kindLabel} · <StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
-      {fallbackNote(it.translated)}
-      <div {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
-        {it.kind === 'case' && <h2>{it.title}</h2>}
-        <div className="q">{it.prompt}</div>
-        <div role="radiogroup" aria-label={t('lesson.options')}>
-          {it.opts.map((o, i) => {
-            const cls = checked ? (o.correct ? 'ok' : pick === i ? 'bad' : '') : pick === i ? 'sel' : '';
-            return (
-              <button key={i} role="radio" aria-checked={pick === i} className={`opt ${cls}`} disabled={checked} onClick={() => setPick(i)}>
-                <span>{o.text}</span>
-                {checked && (pick === i || o.correct) && o.note && <span className="onote">{o.note}</span>}
-              </button>
-            );
-          })}
-        </div>
-        {checked && (
-          <div className={`fb ${correct ? 'ok' : 'bad'}`} aria-live="polite">
-            <b>{correct ? t('lesson.correct') : t('lesson.wrong')}</b> {it.explanation}
+    <main className="lessonpad">{bar}
+      <div className="lesson">{head}
+        <div className="kind row tight">{kindLabel} · <StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
+        {fallbackNote(it.translated)}
+        <div {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
+          {it.kind === 'case' && <h2>{it.title}</h2>}
+          <div className="q">{it.prompt}</div>
+          <div role="radiogroup" aria-label={t('lesson.options')}>
+            {it.opts.map((o, i) => {
+              const cls = checked ? (o.correct ? 'ok' : pick === i ? 'bad' : '') : pick === i ? 'sel' : '';
+              return (
+                <button key={i} role="radio" aria-checked={pick === i} className={`opt ${cls}`} disabled={checked} onClick={() => setPick(i)}>
+                  <span>{o.text}</span>
+                  {checked && (pick === i || o.correct) && o.note && <span className="onote">{o.note}</span>}
+                </button>
+              );
+            })}
           </div>
-        )}
+        </div>
+        {attempts > 1 && !checked && <p className="mut small">{t('lesson.seen', { n: attempts, times: tp('times', attempts) })}</p>}
       </div>
-      {checked && <Evidence item={it} sources={sources} />}
-      {attempts > 1 && !checked && <p className="mut small">{t('lesson.seen', { n: attempts, times: tp('times', attempts) })}</p>}
-      <div className="foot"><div className="in">
-        {!checked ? <button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button> : <button className={`go${correct ? '' : ' bad'}`} onClick={next}>{idx + 1 >= steps.length ? t('lesson.finish') : t('lesson.next')}</button>}
-      </div></div>
-    </Page>
+      {!checked ? (
+        <div className="checkbar"><div className="in"><button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button></div></div>
+      ) : (
+        <div className={`checkbar ${correct ? 'ok' : 'bad'}`} aria-live="polite"><div className="in">
+          <div className="verdict">{correct ? t('lesson.correct') : t('lesson.wrong')}</div>
+          <div className="sheet-text" {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
+            {it.explanation && <p style={{ margin: '0 0 6px' }}>{it.explanation}</p>}
+            <details className="evid"><summary>{t('lesson.evidence')}</summary><Evidence item={it} sources={sources} /></details>
+          </div>
+          <button className={`go${correct ? '' : ' bad'}`} onClick={next}>{idx + 1 >= steps.length ? t('lesson.finish') : t('lesson.continue')}</button>
+        </div></div>
+      )}
+    </main>
   );
 }
 
@@ -217,7 +243,7 @@ function Evidence({ item, sources }: { item: Item; sources: Map<string, Manifest
   const { t, lang } = useT();
   const refs = item.ex?.source_refs ?? [];
   return (
-    <div className="evid">
+    <div>
       <div className="row tight"><StatusBadge status={item.status} small /> <span className="mut small">{t(`status.hint.${item.status}` as const)}</span></div>
       {item.tstatus && item.translated && <div className="row tight"><TransBadge status={item.tstatus} small /> <span className="mut small">{t(`tr.hint.${item.tstatus}` as const)}</span></div>}
       {item.status === 'draft' ? (
