@@ -148,3 +148,5 @@ h1{font-size:26px;margin:.2em 0 .3em}h2{font-size:20px;margin:1.2em 0 .4em}h3{fo
 .leavebox{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 .leavebox .in{background:var(--surface);border-radius:20px;padding:22px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:12px}
 .leavebox h3{margin:0}.leavebox p{margin:0}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.topic{font:inherit;font-weight:800;font-size:14px;padding:7px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}.topic.on{background:var(--green);border-color:var(--green);color:var(--on-chip)}
+.nodebox{left:0}

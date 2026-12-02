@@ -116,7 +116,11 @@ export const en: Record<Key, Msg> = {
   'basis.press_release': 'press release',
 
   'lib.title': 'Library of sources',
-  'lib.intro': 'A source, a course and a lesson are different things: one source feeds several courses, and a course is built from several sources. Here you will find bibliographic data and links to lessons; full texts of copyrighted books are not copied.',
+  'lib.intro': 'Pick a topic to see the sources of that course. The title is a link to the source; each one lists the lessons that use it.',
+  'lib.topics': 'Topics',
+  'lib.all': 'All topics',
+  'lib.loose': 'Not in a course',
+  'lib.shown': 'Shown: {n}',
   'lib.search': 'Search by title, author, year',
   'lib.checked': 'Scientific sources of the courses ({n})',
   'lib.articles': 'Articles of the “Elephantology” encyclopedia ({n})',
