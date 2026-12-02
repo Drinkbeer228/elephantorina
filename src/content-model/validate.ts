@@ -20,7 +20,7 @@ const KEYS = {
   case: ['type', 'title', 'subject', 'situation', 'options'],
   term: ['term', 'definition'],
   ref: ['source_id', 'section', 'anchor', 'citation_text', 'basis', 'evidence_note', 'verified'],
-  review: ['status', 'reviewer', 'reviewed_at', 'notes'],
+  review: ['status', 'level', 'reviewer', 'reviewed_at', 'notes'],
   course: ['id', 'title', 'subtitle', 'level', 'sources', 'units', 'review'],
   unit: ['id', 'title', 'lessons'],
   lesson: ['id', 'title', 'intro_cards', 'source_ids', 'exercise_ids', 'term_ids'],
@@ -95,6 +95,8 @@ export function validateContent(set: ContentSet): Finding[] {
       out.push(f('warning', 'source_not_file_source', where, 'в ссылках нет источника файла'));
     }
     if (isVerified(item)) {
+      if (item.review.level !== 'editorial' && item.review.level !== 'expert') out.push(f('error', 'verified_no_level', where, 'verified без уровня проверки (editorial или expert)'));
+      if (item.review.level === 'expert' && !item.review.notes?.trim()) out.push(f('error', 'expert_no_notes', where, 'экспертная проверка без заметок рецензента'));
       if (!item.review.reviewer?.trim()) out.push(f('error', 'verified_no_reviewer', where, 'verified без указания, кто проверил'));
       if (!item.review.reviewed_at || !DATE_RE.test(item.review.reviewed_at)) out.push(f('error', 'verified_no_date', where, 'verified без даты проверки (ГГГГ-ММ-ДД)'));
       const checked = (item.source_refs ?? []).filter((r) => r.verified);

@@ -9,7 +9,7 @@ const SRC: Source = { id: 'src:t/a', kind: 'article', title: 'A', rights: 'open'
 const choice = (over: Partial<SingleChoice> = {}): SingleChoice => ({
   id: 'ex:q1', legacy_ids: ['q1'], type: 'single_choice', prompt: 'Вопрос?',
   options: ['Первый вариант ответа', 'Второй вариант ответа', 'Третий вариант ответа'], correct_index: 1, explanation: 'Потому что.',
-  source_refs: [{ source_id: 'src:t/a', verified: true, basis: 'full_text', evidence_note: 'раздел 2' }], review: { status: 'verified', reviewer: 'проверяющий', reviewed_at: '2026-12-02' },
+  source_refs: [{ source_id: 'src:t/a', verified: true, basis: 'full_text', evidence_note: 'раздел 2' }], review: { status: 'verified', level: 'editorial', reviewer: 'проверяющий', reviewed_at: '2026-12-02' },
   origin: { kind: 'topic-file', ref: 'x' }, ...over,
 });
 const set = (exercises: Exercise[], extra: Partial<ContentSet> = {}): ContentSet => ({
@@ -87,7 +87,7 @@ test('в содержимом нельзя хранить условия дос�
 
 test('проверенный курс не может содержать черновик; такой курс не публикуется', () => {
   const draft = choice({ review: { status: 'draft' } });
-  const course = { id: 'crs:a', title: 'A', level: 'beginner' as const, sources: [{ source_id: 'src:t/a', role: 'required' as const }], units: [{ id: 'unit:1', title: 'U', lessons: [{ id: 'lsn:1', title: 'L', exercise_ids: [draft.id] }] }], review: { status: 'verified' as const, reviewer: 'я', reviewed_at: '2026-12-02' } };
+  const course = { id: 'crs:a', title: 'A', level: 'beginner' as const, sources: [{ source_id: 'src:t/a', role: 'required' as const }], units: [{ id: 'unit:1', title: 'U', lessons: [{ id: 'lsn:1', title: 'L', exercise_ids: [draft.id] }] }], review: { status: 'verified' as const, level: 'editorial' as const, reviewer: 'я', reviewed_at: '2026-12-02' } };
   assert.ok(codes(set([draft], { courses: [course] }), 'error').includes('verified_course_draft_item'));
   assert.throws(() => buildBundle(set([draft], { courses: [course] })));
 });
@@ -125,6 +125,15 @@ test('вводные карточки требуют источников; ис�
   const ex = choice();
   const mk = (lesson: object, sources = [{ source_id: 'src:t/a', role: 'required' as const }]) => ({ id: 'crs:a', title: 'A', level: 'beginner' as const, sources, units: [{ id: 'unit:1', title: 'U', lessons: [{ id: 'lsn:1', title: 'L', exercise_ids: [ex.id], ...lesson }] }], review: { status: 'draft' as const } });
   assert.ok(codes(set([ex], { courses: [mk({ intro_cards: [{ heading: 'h', body: 'b' }] })] }), 'error').includes('lesson_cards_no_source'));
-  const verified = { ...mk({ source_ids: ['src:t/a'] }, []), review: { status: 'verified' as const, reviewer: 'я', reviewed_at: '2026-12-02' } };
+  const verified = { ...mk({ source_ids: ['src:t/a'] }, []), review: { status: 'verified' as const, level: 'editorial' as const, reviewer: 'я', reviewed_at: '2026-12-02' } };
   assert.ok(codes(set([ex], { courses: [verified] }), 'error').includes('lesson_source_not_in_course'));
+});
+
+test('verified требует уровня проверки; экспертная проверка — заметок рецензента', () => {
+  const noLevel = choice({ review: { status: 'verified', reviewer: 'я', reviewed_at: '2026-12-02' } });
+  assert.ok(codes(set([noLevel]), 'error').includes('verified_no_level'));
+  const expert = choice({ review: { status: 'verified', level: 'expert', reviewer: 'я', reviewed_at: '2026-12-02' } });
+  assert.ok(codes(set([expert]), 'error').includes('expert_no_notes'));
+  const ok = choice({ review: { status: 'verified', level: 'expert', reviewer: 'Имя, должность', reviewed_at: '2026-12-02', notes: 'Замечания учтены.' } });
+  assert.deepEqual(validateContent(set([ok])), []);
 });

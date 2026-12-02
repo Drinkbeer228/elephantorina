@@ -11,8 +11,17 @@ export const SCHEMA_VERSION = 'slonolingo.content/1';
 /** Состояние проверки. В публикуемую сборку попадает только `verified`. */
 export type ReviewStatus = 'draft' | 'verified';
 
+/**
+ * Уровень проверки (обязателен для `verified`):
+ *  - `editorial` — редакционная сверка: разработчик сопоставил утверждения с указанными источниками.
+ *    Это не независимая рецензия и не гарантия научной точности.
+ *  - `expert` — независимая экспертная рецензия специалиста по теме (имя и заметки обязательны).
+ */
+export type ReviewLevel = 'editorial' | 'expert';
+
 export interface Review {
   status: ReviewStatus;
+  level?: ReviewLevel;
   /** Кто и когда проверил утверждения по источникам (обязательно для `verified`). */
   reviewer?: string;
   reviewed_at?: string; // YYYY-MM-DD

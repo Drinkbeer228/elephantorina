@@ -21,8 +21,8 @@ const pilotTerms = [...tmById.values()].filter((t) => t.id.startsWith('tm:who-')
 const texts = (e: Exercise) => (e.type === 'single_choice' ? e.options : e.options.map((o) => o.text));
 const correctIdx = (e: Exercise) => (e.type === 'single_choice' ? [e.correct_index] : e.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0));
 const asVerified = (s: ContentSet): ContentSet => {
-  const v = <T extends Exercise | Term>(x: T): T => (x.id.startsWith('ex:who-') || x.id.startsWith('tm:who-') ? { ...x, review: { status: 'verified', reviewer: 'проверка', reviewed_at: '2026-12-02' } } : x);
-  return { ...s, courses: s.courses.map((c) => (c.id === COURSE_ID ? { ...c, review: { status: 'verified', reviewer: 'проверка', reviewed_at: '2026-12-02' } } : c)), banks: s.banks.map((b) => ({ ...b, file: { ...b.file, exercises: b.file.exercises.map(v), terms: b.file.terms.map(v) } })) };
+  const v = <T extends Exercise | Term>(x: T): T => (x.id.startsWith('ex:who-') || x.id.startsWith('tm:who-') ? { ...x, review: { status: 'verified', level: 'editorial', reviewer: 'проверка', reviewed_at: '2026-12-02' } } : x);
+  return { ...s, courses: s.courses.map((c) => (c.id === COURSE_ID ? { ...c, review: { status: 'verified', level: 'editorial', reviewer: 'проверка', reviewed_at: '2026-12-02' } } : c)), banks: s.banks.map((b) => ({ ...b, file: { ...b.file, exercises: b.file.exercises.map(v), terms: b.file.terms.map(v) } })) };
 };
 
 test('состав курса: 4 раздела, 8 уроков, по 6 упражнений в уроке, термины', () => {
@@ -126,4 +126,23 @@ test('старые черновики, которые заменены, оста
     assert.ok(old && !isVerified(old), r);
     assert.match(old.review.notes ?? '', /Заменено/, r);
   }
+});
+
+test('пилот проверен на редакционном уровне, не экспертном', () => {
+  for (const x of [...pilotEx, ...pilotTerms, course]) {
+    assert.equal(x.review.level, 'editorial');
+    assert.match(x.review.notes ?? '', /не независимая|нет независимой|ещё впереди/i);
+  }
+});
+
+test('страница просмотра актуальна и содержит весь курс', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { renderReviewPage } = await import('./reviewPage');
+  const { CONTENT } = await import('../../scripts/content/lib');
+  const html = renderReviewPage(set, COURSE_ID);
+  assert.equal(readFileSync(`${CONTENT}/pilot/review.html`, 'utf8'), html, 'запустите npm run content:review-page');
+  for (const e of pilotEx) assert.ok(html.includes(`id="${e.id}"`), e.id);
+  for (const l of lessons) assert.ok(html.includes(`id="${l.id}"`), l.id);
+  for (const t of pilotTerms) assert.ok(html.includes(`id="${t.id}"`), t.id);
+  assert.match(html, /не независимая экспертная рецензия/);
 });
