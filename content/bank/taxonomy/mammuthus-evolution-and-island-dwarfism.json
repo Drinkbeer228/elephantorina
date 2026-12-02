@@ -1,0 +1,195 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/taxonomy/mammuthus-evolution-and-island-dwarfism",
+  "exercises": [
+    {
+      "id": "ex:step-4-2-1-2",
+      "legacy_ids": [
+        "step-4-2-1-2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/mammuthus-evolution-and-island-dwarfism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-2-1"
+      },
+      "type": "single_choice",
+      "prompt": "До каких размеров уменьшился карликовый сицилийский слон (Palaeoloxodon falconeri) под действием островной изоляции?",
+      "options": [
+        "Около 300 см в плечах и 3000 кг массы",
+        "Около 100 см в плечах и 150–300 кг массы",
+        "Около 50 см в плечах и 20 кг массы",
+        "Размеры не изменились"
+      ],
+      "correct_index": 1,
+      "explanation": "Palaeoloxodon falconeri представляет собой экстремальный пример островной карликовости: взрослые особи достигали всего 100 см в плечах и веса 150–300 кг."
+    },
+    {
+      "id": "ex:step-8-42-1-4",
+      "legacy_ids": [
+        "step-8-42-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/mammuthus-evolution-and-island-dwarfism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-42-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какая главная причина, согласно полногеномным исследованиям ДНК (Rogers & Suka, 2017; Fry et al., 2020), вызвала окончательный геномный крах (Genomic Meltdown) и вымирание последней реликтовой популяции мамонтов на острове Врангеля 4000 лет назад?",
+      "options": [
+        "Накопление вредных мутаций, потерь функций обонятельных рецепторов и генов фертильности (HYLS1) из-за критического длительного инбридинга в замкнутой популяции",
+        "Мгновенное замерзание острова из-за падения крупного метеорита",
+        "Полное выедание всех видов растительности и падение острова под воду",
+        "Массовый отстрел европейскими колонизаторами с использованием огнестрельного оружия"
+      ],
+      "correct_index": 0,
+      "explanation": "Длительная изоляция 300 особей на острове Врангеля привела к быстрой фиксации вредных мутаций (Genomic Meltdown), разрушивших иммунную и репродуктивную системы видa.",
+      "option_notes": [
+        null,
+        "Неверно! Никаких следов падения метеорита 4000 лет назад на острове Врангеля не зафиксировано.",
+        "Неверно! Растительный покров острова сохранялся, а остров сохранил свои географические границы.",
+        "Неверно! 4000 лет назад огнестрельного оружия не существовало, а первые люди появились на острове уже после исчезновения мамонтов."
+      ]
+    },
+    {
+      "id": "ex:step-8-42-1-6",
+      "legacy_ids": [
+        "step-8-42-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/mammuthus-evolution-and-island-dwarfism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-42-1"
+      },
+      "type": "case_decision",
+      "title": "Палеонтологический симулятор: Анализ ископаемого зуба из мерзлоты Якутии",
+      "subject": {
+        "name": "Коренной зуб M3 из вечной мерзлоты реки Колыма",
+        "age": 2026,
+        "role": "Видовая идентификация и биостратиграфический анализ"
+      },
+      "situation": "В мерзлотном обрыве найден зуб хоботного. Коронка имеет высоту 22 см, содержит 28 узких эмалевых пластин, плотно прижатых друг к другу и залитых цементом. Поверхность эмали тонкая (менее 1.5 мм). Палеонтолог-любитель заявляет, что это зуб древнего африканского Eritherium. Каково правильное научное заключение?",
+      "options": [
+        {
+          "text": "Согласиться: тонкая эмаль характерна для самых древних палеоценовых хоботных",
+          "correct": false,
+          "feedback": "Ошибка! Базальный Eritherium имел крошечные бунодонтные зубы без эмалевых пластин цемента."
+        },
+        {
+          "text": "Опровергнуть! Сочетание высоты коронки, 28 ламелл и тонкой эмали — классический диагноз высокоспециализированного шерстистого мамонта (Mammuthus primigenius)",
+          "correct": true,
+          "feedback": "Научно верно! 28 эмалевых пластин с тонким слоем эмали — вершина эволюции гипергипсодонтии Mammuthus primigenius."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-8-42-1-5#0",
+      "legacy_ids": [
+        "step-8-42-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/mammuthus-evolution-and-island-dwarfism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-42-1"
+      },
+      "term": "Mammuthus primigenius",
+      "definition": "Шерстистый мамонт — плейстоценовый вид, адаптированный к холоду тундростепи тонкопластинчатыми молярами и шерстью."
+    },
+    {
+      "id": "tm:step-8-42-1-5#1",
+      "legacy_ids": [
+        "step-8-42-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/mammuthus-evolution-and-island-dwarfism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-42-1"
+      },
+      "term": "Genomic Meltdown",
+      "definition": "Процесс накопления вредных мутаций и фиксации дефектов ДНК в изолированных инбредных популяция."
+    },
+    {
+      "id": "tm:step-8-42-1-5#2",
+      "legacy_ids": [
+        "step-8-42-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/mammuthus-evolution-and-island-dwarfism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-42-1"
+      },
+      "term": "Анакротический гемоглобин",
+      "definition": "Мутантная форма гемоглобина мамонта, эффективно отдающая кислород в холодные ткани конечностей."
+    },
+    {
+      "id": "tm:step-8-42-1-5#3",
+      "legacy_ids": [
+        "step-8-42-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/mammuthus-evolution-and-island-dwarfism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-42-1"
+      },
+      "term": "M. primigenius vrangeliensis",
+      "definition": "Реликтовая изолированная карликовая форма мамонта с острова Врангеля, вымершая около 3750 лет назад."
+    }
+  ]
+}

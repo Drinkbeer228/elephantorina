@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+  "exercises": [
+    {
+      "id": "ex:step-5-26-1-4",
+      "legacy_ids": [
+        "step-5-26-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое поведение азиатского слона Кандулы в исследованиях Престона Фёрдера (Foerder et al., 2011) доказало наличие у хоботных спонтанного инсайта (Insight Problem Solving), а не случайного научения методом проб и ошибок?",
+      "options": [
+        "После паузы и ментального зрительного анализа он целенаправленно подкатил пластиковый куб из угла вольера точно под подвешенные бананы и встал на него",
+        "Он непрерывно брызгал водой из хобота на купол, пока бананы не упали сами",
+        "Он случайным образом бегал по вольеру и случайно споткнулся о куб",
+        "Он начал разрушать стены вольера, пока киперы не опустили фрукты"
+      ],
+      "correct_index": 0,
+      "explanation": "Кандула продемонстрировал ментальное планирование: после паузы он транспортировал куб из удаленной зоны точно под приманку и использовал его как step tool.",
+      "option_notes": [
+        null,
+        "Неверно! Брызганье водой не использовалось в парадигме исследования инсайтного мышления.",
+        "Неверно! Действие было целеустремленным и беспрепятственным, без хаотичных метаний и случайных спотыканий.",
+        "Неверно! Разрушение стен не имело места; решение было конструктивным и спонтанным."
+      ]
+    },
+    {
+      "id": "ex:step-5-26-1-6",
+      "legacy_ids": [
+        "step-5-26-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "type": "case_decision",
+      "title": "Этологический симулятор: Проектирование кооперативного обогащения среды",
+      "subject": {
+        "name": "Пара азиатских слонов (Самка 24 года, Самец 19 лет)",
+        "age": 24,
+        "role": "Разработка когнитивного тренажера для снижения стереотипий"
+      },
+      "situation": "Для группы слонов разрабатывается новый игровой вольер. Инженер предлагает установить автоматическую кормушку, выдающую бананы по кнопке таймера каждые 2 часа. Этолог предлагает установку с двойным канатом (Loose-String), где кормушка открывается только при одновременном натяжении двух канатов с противоположных сторон вольера. Какое решение предпочтительнее?",
+      "options": [
+        {
+          "text": "Установить таймерную кормушку, чтобы слоны не тратили силы на кооперацию",
+          "correct": false,
+          "feedback": "Ошибка! Таймерная выгрузка корма пассивна и быстро приводит к апатии и угасанию когнитивных функций ЦНС."
+        },
+        {
+          "text": "Установить систему с двойным канатом Loose-String! Это активирует кооперативную коммуникацию, планирование и естественные навыки решения социальных задач",
+          "correct": true,
+          "feedback": "Научно верно! Парный кооперативный тренажер стимулирует коммуникацию, подкрепляет аффилиативные связи и развивает просоциальное поведение."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-5-26-1-5#0",
+      "legacy_ids": [
+        "step-5-26-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "term": "Loose-String Task",
+      "definition": "Экспериментальный тест кооперации: требование синхронного натяжения двух концов каната двумя особями для выдвижения платформы."
+    },
+    {
+      "id": "tm:step-5-26-1-5#1",
+      "legacy_ids": [
+        "step-5-26-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "term": "Insight Problem Solving",
+      "definition": "Спонтанное решение задачи («Аха-момент») путем ментального планирования без предварительных хаотических проб и ошибок."
+    },
+    {
+      "id": "tm:step-5-26-1-5#2",
+      "legacy_ids": [
+        "step-5-26-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "term": "Step Tool Concept",
+      "definition": "Использование и транспортировка сторонних предметов (кубов, шин, брусков) в качестве опоры для достижения высокой цели."
+    },
+    {
+      "id": "tm:step-5-26-1-5#3",
+      "legacy_ids": [
+        "step-5-26-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "term": "Fly-Swat Modification",
+      "definition": "Осмысленное обрывание боковых веток и листьев для создания легкого и эффективного опахала от мух."
+    }
+  ]
+}

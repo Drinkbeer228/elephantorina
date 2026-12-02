@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node scripts/run-tests.mjs",
     "coverage": "tsx scripts/coverage.ts",
-    "sync:catalog": "node scripts/sync-catalog.mjs"
+    "sync:catalog": "node scripts/sync-catalog.mjs",
+    "content:migrate": "tsx scripts/content/migrate.ts",
+    "content:check": "tsx scripts/content/check.ts"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.2.9",

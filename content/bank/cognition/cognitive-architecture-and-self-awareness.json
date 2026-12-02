@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+  "exercises": [
+    {
+      "id": "ex:step-5-25-1-4",
+      "legacy_ids": [
+        "step-5-25-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое конкретное поведение слона в зеркальном тесте (Plotnik et al., 2006) служит доказательством наличия у него явного самосознания и схемы собственного тела?",
+      "options": [
+        "Многократное прикосновение кончиком хобота к визуальной метке на собственном лбу при взгляде в зеркало",
+        "Агрессивное нападение на зеркало с изданием инфразвукового рокота",
+        "Попытка обойти зеркало сзади, чтобы найти за ним другого слона",
+        "Игнорирование зеркала и уход в противоположный угол вольера"
+      ],
+      "correct_index": 0,
+      "explanation": "Самонаправленное прикосновение хоботом к метке на собственном лбу с использованием визуальной обратной связи из зеркала доказывает, что слон осознает отражение как самого себя.",
+      "option_notes": [
+        null,
+        "Неверно! Агрессивный отклик — это первая фаза социального восприятия отражения как чужой особи.",
+        "Неверно! Заглядывание за зеркало отражает лишь исследование физического объекта (фаза 2).",
+        "Неверно! Игнорирование не является показателем прохождения зеркального теста."
+      ]
+    },
+    {
+      "id": "ex:step-5-25-1-6",
+      "legacy_ids": [
+        "step-5-25-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "type": "case_decision",
+      "title": "Депривационный депрессивный синдром в неволе",
+      "subject": {
+        "name": "Азиатская слониха (18 лет)",
+        "age": 18,
+        "role": "Одиночное содержание в тесном вольере с депрессивными стереотипиями"
+      },
+      "situation": "Слониха содержится одна в бетонном боксе без предметов обогащения среды. Отмечается монотонное покачивание головой (12 часов в сутки), отказ от взаимодействия с киперами, индифферентность к корму. Мозговая МРТ указывает на снижение активности в передней поясной коре (ACC). Каков верный научный протокол реабилитации?",
+      "options": [
+        {
+          "text": "Увеличить порцию седативных препаратов и зафиксировать слониху на цепь, чтобы прекратить покачивания",
+          "correct": false,
+          "feedback": "Катастрофическая ошибка! Фиксация на цепь и седатики усугубят когнитивную депривацию и вызовут полный распад психики."
+        },
+        {
+          "text": "Внедрить систему динамического обогащения среды (фуражные головоломки, скрытые кормушки), ввести ежедневный PRT-тренинг и объединить слониху с социализированной группой",
+          "correct": true,
+          "feedback": "Клинически верно! Активация VENs-нейронов ACC через сложные когнитивные задачи и социальное общение ликвидирует депрессивную стереотипию."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-5-25-1-5#0",
+      "legacy_ids": [
+        "step-5-25-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "term": "MSR (Mirror Self-Recognition)",
+      "definition": "Зеркальный тест самопознания: способность идентифицировать метку на собственном теле с помощью зеркала."
+    },
+    {
+      "id": "tm:step-5-25-1-5#1",
+      "legacy_ids": [
+        "step-5-25-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "term": "Нейроны фон Экономо (VENs)",
+      "definition": "Гигантские веретенообразные нейроны V слоя ACC и FI коры, обеспечивающие сверхбыструю социальную и эмпатическую обработку."
+    },
+    {
+      "id": "tm:step-5-25-1-5#2",
+      "legacy_ids": [
+        "step-5-25-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "term": "Индекс EQ",
+      "definition": "Коэффициент энцефализации (1.3–2.3 у слонов), отражающий соотношение фактической массы мозга к ожидаемой от массы тела."
+    },
+    {
+      "id": "tm:step-5-25-1-5#3",
+      "legacy_ids": [
+        "step-5-25-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "term": "Self-schema",
+      "definition": "Ментальная модель собственного тела в ЦНС, позволяющая отделять себя от внешней среды и сородичей."
+    }
+  ]
+}

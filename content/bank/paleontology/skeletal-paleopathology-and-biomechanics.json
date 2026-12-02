@@ -1,0 +1,258 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+  "exercises": [
+    {
+      "id": "ex:step-4-4-1-2",
+      "legacy_ids": [
+        "step-4-4-1-2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-4-1"
+      },
+      "type": "single_choice",
+      "prompt": "У какого процента скелетов особей старше 45 лет регистрируется деформирующий остеоартроз суставов автоподия?",
+      "options": [
+        "10–20%",
+        "25–35%",
+        "40–50%",
+        "60–70%"
+      ],
+      "correct_index": 2,
+      "explanation": "Износ суставного хряща фаланг и костей предплюсны/запястья с образованием костных остеофитов регистрируется у 40–50% скелетов особей старше 45 лет, что указывает на прижизненные хронические ортопедические боли."
+    },
+    {
+      "id": "ex:step-8-44-1-4",
+      "legacy_ids": [
+        "step-8-44-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-44-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое патологическое образование выявляется в пульпарной полости бивня хоботного при проникающем сколе верхушки и инвазии бактериальной инфекции (Tusk Pulpitis)?",
+      "options": [
+        "Формирование вторичного хаотичного остеодентина (остеодентомы), блокирующего пульпарный канал для изоляции инфекции",
+        "Превращение бивня в мягкий хрящ за 24 часа",
+        "Полное растворение верхней челюсти без костного ответа",
+        "Окрашивание всего скелета в яркий синий цвет"
+      ],
+      "correct_index": 0,
+      "explanation": "В ответ на инфекцию пульпы одонтобласты и мезенхимальные клетки откладывают защитный барьер из хаотичного вторичного дентина (остеодентому), пытающийся изолировать очаг воспаления.",
+      "option_notes": [
+        null,
+        "Неверно! Дентин бивня не превращается в хрящ.",
+        "Неверно! Кость челюсти реагирует периоститом и склерозированием, а не растворением.",
+        "Неверно! Инфекция пульпы не меняет пигментацию всего скелета."
+      ]
+    },
+    {
+      "id": "ex:step-8-44-1-6",
+      "legacy_ids": [
+        "step-8-44-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-44-1"
+      },
+      "type": "case_decision",
+      "title": "Палеонтологический симулятор: Диагностика травмы черепа шерстистого мамонта",
+      "subject": {
+        "name": "Ископаемый череп взрослого самца Mammuthus primigenius",
+        "age": 2026,
+        "role": "Палеопатологический аудит черепных травм"
+      },
+      "situation": "При осмотре черепа мамонта в лобной кости обнаружено округлое вдавление диаметром 6 см с массивным валом сглаженной округлой костной мозоли по краям. Врач-лаборант заявляет, что это дыра от выстрела пули современного охотника. Каково правильное научное заключение?",
+      "options": [
+        {
+          "text": "Согласиться с лаборантом: ровные края вдавления свидетельствуют о современном огнестрельном ранении",
+          "correct": false,
+          "feedback": "Ошибка! Пулевое ранение свежей кости оставляет острые сколы без следов прижизненной регенерации и костной мозоли."
+        },
+        {
+          "text": "Опровергнуть! Наличие зажившей костной мозоли (callus) доказывает прижизненный характер травмы — это результат удара бивнем соперника в турнирном бою муста",
+          "correct": true,
+          "feedback": "Научно верно! Прижизненная костная мозоль указывает на зажившую травму от турнирного поединка с другим самцом."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-4-4-1-3#0",
+      "legacy_ids": [
+        "step-4-4-1-3#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-4-1"
+      },
+      "term": "Спондилоартроз",
+      "definition": "Массивная оссификация вентральной продольной связки позвоночника с формированием синдесмофитов между позвонками у пожилых особей."
+    },
+    {
+      "id": "tm:step-4-4-1-3#1",
+      "legacy_ids": [
+        "step-4-4-1-3#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-4-1"
+      },
+      "term": "Остеоартроз автоподия",
+      "definition": "Износ суставного хряща фаланг и костей предплюсны/запястья с образованием остеофитов. Регистрируется у 40–50% особей старше 45 лет."
+    },
+    {
+      "id": "tm:step-4-4-1-3#2",
+      "legacy_ids": [
+        "step-4-4-1-3#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-4-1"
+      },
+      "term": "Патология M3",
+      "definition": "Неравномерный износ ламелл VI набора зубов, формирующий остроконечные эмалевые ступени, травмирующие язык и щеки, вызывающие септический стоматит."
+    },
+    {
+      "id": "tm:step-8-44-1-5#0",
+      "legacy_ids": [
+        "step-8-44-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-44-1"
+      },
+      "term": "Spondylosis deformans",
+      "definition": "Деформирующий спондилез — окостенение межпозвонковых связок с образованием сращений под массой тела."
+    },
+    {
+      "id": "tm:step-8-44-1-5#1",
+      "legacy_ids": [
+        "step-8-44-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-44-1"
+      },
+      "term": "Tusk Pulpitis",
+      "definition": "Воспаление пульпы бивня при отламывании верхушки, приводящее к образованию патологических остеодентом."
+    },
+    {
+      "id": "tm:step-8-44-1-5#2",
+      "legacy_ids": [
+        "step-8-44-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-44-1"
+      },
+      "term": "Линии Харриса (Harris Lines)",
+      "definition": "Рентгеноконтрастные поперечные линии остановки роста костей, указывающие на перенесенный в детстве голод."
+    },
+    {
+      "id": "tm:step-8-44-1-5#3",
+      "legacy_ids": [
+        "step-8-44-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-44-1"
+      },
+      "term": "Combat Traumatology",
+      "definition": "Специфические повреждения скелета (переломы ребер, лобных костей), полученные самцами в поединках муста."
+    }
+  ]
+}

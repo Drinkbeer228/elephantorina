@@ -1,0 +1,173 @@
+/**
+ * Общая схема учебного содержимого Слонолинго: `slonolingo.content/1`.
+ *
+ * Сущности: Источник → (много-ко-многим) → Курс → Раздел → Урок → Упражнение; Термин — отдельная карточка.
+ * Содержимое ничего не знает про доступ: ни про допуски игры, ни про открытие книг. Это решает платформа
+ * (см. `docs/content-model.md`). Поэтому лишних полей в данных быть не должно: проверка отвергает неизвестные ключи.
+ */
+
+export const SCHEMA_VERSION = 'slonolingo.content/1';
+
+/** Состояние проверки. В публикуемую сборку попадает только `verified`. */
+export type ReviewStatus = 'draft' | 'verified';
+
+export interface Review {
+  status: ReviewStatus;
+  /** Кто и когда проверил утверждения по источникам (обязательно для `verified`). */
+  reviewer?: string;
+  reviewed_at?: string; // YYYY-MM-DD
+  notes?: string;
+}
+
+/** Откуда пошёл материал (для переноса и отчётов). */
+export interface Origin {
+  kind: 'topic-file' | 'legacy-course' | 'legacy-quiz';
+  ref: string;
+}
+
+/** Ссылка на источник. `verified` — человек сверил именно это утверждение с этим источником. */
+export interface SourceRef {
+  source_id: string;
+  /** Глава или раздел источника. */
+  section?: string;
+  /** Якорь главы (`h` из каталога библиотеки). */
+  anchor?: string;
+  /** Литература, на которую ссылается разбор («Источники: …»). Не проверена, пока `verified: false`. */
+  citation_text?: string;
+  verified: boolean;
+}
+
+export type SourceKind = 'article' | 'book' | 'guideline' | 'paper' | 'video' | 'own_notes';
+export type Rights = 'unknown' | 'open' | 'link_only' | 'own_notes_only';
+
+export interface Source {
+  id: string; // src:…
+  kind: SourceKind;
+  title: string;
+  authors?: string[];
+  year?: number;
+  doi?: string;
+  isbn?: string;
+  url?: string;
+  /** Что можно использовать: свободный текст, только ссылку или только собственные конспекты. */
+  rights: Rights;
+  /** Для статей библиотеки — id книги каталога (`anatomy/…`). */
+  library_book_id?: string;
+  /** Проверены ли выходные данные источника (автор, год, DOI). */
+  bibliography_status: 'unverified' | 'verified';
+  discipline?: string;
+}
+
+interface Base {
+  id: string;
+  /** Прежние id: по ним хранился прогресс. Полная таблица — `content/id-map.json`. */
+  legacy_ids: string[];
+  source_refs: SourceRef[];
+  concept_ids?: string[];
+  review: Review;
+  origin: Origin;
+}
+
+export interface SingleChoice extends Base {
+  type: 'single_choice';
+  prompt: string;
+  options: string[];
+  correct_index: number;
+  explanation: string;
+  /** Разбор каждого варианта (той же длины, что `options`). */
+  option_notes?: (string | null)[];
+}
+
+export interface CaseOption {
+  text: string;
+  correct: boolean;
+  feedback: string;
+}
+
+export interface CaseDecision extends Base {
+  type: 'case_decision';
+  title: string;
+  subject?: { name: string; age?: number; role?: string };
+  situation: string;
+  options: CaseOption[];
+}
+
+export type Exercise = SingleChoice | CaseDecision;
+export type ExerciseType = Exercise['type'];
+
+export interface Term extends Base {
+  term: string;
+  definition: string;
+}
+
+export interface Lesson {
+  id: string; // lsn:…
+  title: string;
+  intro_cards?: { heading: string; body: string }[];
+  exercise_ids: string[];
+  term_ids?: string[];
+}
+
+export interface Unit {
+  id: string; // unit:…
+  title: string;
+  lessons: Lesson[];
+}
+
+export interface CourseSourceLink {
+  source_id: string;
+  /** Основной источник курса или дополнительный. Правило открытия курса — не здесь. */
+  role: 'required' | 'supporting';
+}
+
+export interface Course {
+  id: string; // crs:…
+  title: string;
+  subtitle?: string;
+  level: 'beginner' | 'intermediate' | 'advanced' | 'clinical';
+  sources: CourseSourceLink[];
+  units: Unit[];
+  review: Review;
+}
+
+/** Один файл банка: упражнения и термины одной статьи (или «без книги»). */
+export interface BankFile {
+  schema: typeof SCHEMA_VERSION;
+  /** id источника-статьи; у файла «без книги» его нет. */
+  source_id?: string;
+  exercises: Exercise[];
+  terms: Term[];
+}
+
+export interface SourcesFile {
+  schema: typeof SCHEMA_VERSION;
+  sources: Source[];
+}
+
+export interface CoursesFile {
+  schema: typeof SCHEMA_VERSION;
+  courses: Course[];
+}
+
+export type IdMapKind = 'question' | 'term' | 'term_question';
+
+export interface IdMapEntry {
+  legacy_id: string;
+  new_id: string;
+  kind: IdMapKind;
+  /** id книги каталога, если известна. */
+  book?: string;
+}
+
+export interface IdMapFile {
+  schema: typeof SCHEMA_VERSION;
+  entries: IdMapEntry[];
+}
+
+/** Всё содержимое, прочитанное с диска. */
+export interface ContentSet {
+  sources: Source[];
+  banks: { path: string; file: BankFile }[];
+  courses: Course[];
+  idMap: IdMapEntry[];
+}

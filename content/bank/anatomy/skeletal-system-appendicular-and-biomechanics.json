@@ -1,0 +1,141 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/anatomy/skeletal-system-appendicular-and-biomechanics",
+  "exercises": [
+    {
+      "id": "ex:step-2-1-2",
+      "legacy_ids": [
+        "step-2-1-2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-appendicular-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-1-anatomy/lesson-2-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какова минимальная безопасная толщина роговой подошвы, которая должна оставаться при расчистке стопы слона?",
+      "options": [
+        "Не менее 5 мм",
+        "Не менее 10 мм",
+        "Не менее 15–22 мм",
+        "Не менее 35 мм"
+      ],
+      "correct_index": 2,
+      "explanation": "Истончение подошвы менее 15–22 мм открывает прямой путь патогенным бактериям (Fusobacterium necrophorum) к жировой подушке и фалангам кости, вызывая септический остеомиелит.",
+      "option_notes": [
+        "Неверно! 5 мм — это критически мало. Такая толщина не обеспечивает механическую защиту сосочкового слоя дермы.",
+        "Неверно! 10 мм всё ещё недостаточно для защиты от бактериальной пенетрации к жировой подушке.",
+        null,
+        "Неверно! 35 мм — избыточная толщина, которая затруднит нормальную биомеханику стопы и амортизацию."
+      ]
+    },
+    {
+      "id": "ex:step-3-5-1-3",
+      "legacy_ids": [
+        "step-3-5-1-3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-appendicular-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-5-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой минимальный суточный пробег необходим взрослому слону для поддержания нормальной работы венозной помпы?",
+      "options": [
+        "2–3 км",
+        "4–5 км",
+        "6–8 км",
+        "10–12 км"
+      ],
+      "correct_index": 2,
+      "explanation": "Для поддержания нормальной циркуляции крови и лимфодренажа взрослый слон должен проходить не менее 6–8 км в сутки. Содержание на ограниченных площадях (менее 4 км движения в день) приводит к выключению венозной помпы и развитию тяжелых асептических пододерматитов.",
+      "option_notes": [
+        "Неверно! 2–3 км — критически недостаточно. При таком пробеге венозная помпа выключается, что приводит к застою лимфы и отеку подошвенных тканей.",
+        "Неверно! 4–5 км — это пороговое значение, ниже которого начинается выключение венозной помпы. Для нормальной работы нужно 6–8 км.",
+        null,
+        "Неверно! 10–12 км — избыточный пробег для поддержания базовой функции венозной помпы. Достаточно 6–8 км."
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-5-1-4#0",
+      "legacy_ids": [
+        "step-3-5-1-4#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-appendicular-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-5-1"
+      },
+      "term": "Дигитальная подушка",
+      "definition": "Клиновидный массив из упругих жировых долек в трёхмерном каркасе коллагеновых и эластических волокон между фалангами и роговым чехлом подошвы."
+    },
+    {
+      "id": "tm:step-3-5-1-4#1",
+      "legacy_ids": [
+        "step-3-5-1-4#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-appendicular-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-5-1"
+      },
+      "term": "Plexus venosus plantaris",
+      "definition": "Глубокое венозное сплетение подошвы, сжимаемое дигитальной подушкой при наступании для выталкивания крови к сердцу."
+    },
+    {
+      "id": "tm:step-3-5-1-4#2",
+      "legacy_ids": [
+        "step-3-5-1-4#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-appendicular-and-biomechanics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-5-1"
+      },
+      "term": "Digitigrady",
+      "definition": "Препустепная пальцевидость — положение фаланг под наклоном 45–60° без прямого контакта с землёй."
+    }
+  ]
+}

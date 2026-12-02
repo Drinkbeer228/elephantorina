@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/taxonomy/proboscidea-early-evolution-and-stem-groups",
+  "exercises": [
+    {
+      "id": "ex:step-8-37-1-4",
+      "legacy_ids": [
+        "step-8-37-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-early-evolution-and-stem-groups",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-37-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой древнейший представитель хоботных, описанный Эммануэлем Жебраном в 2009 году из отложений возрастом ~60 млн лет (Марокко), доказал существование отряда Proboscidea в раннем палеоцене?",
+      "options": [
+        "Eritherium azouzorum",
+        "Mammut americanum",
+        "Deinotherium giganteum",
+        "Moeritherium trigodon"
+      ],
+      "correct_index": 0,
+      "explanation": "Eritherium azouzorum (4–5 кг, палеоцен Марокко) является древнейшим признанным стем-хоботным, открытым Э. Жебраном в 2009 году.",
+      "option_notes": [
+        null,
+        "Неверно! Американский мастодонт (Mammut americanum) жил в плейстоцене (плейстоцен-голоцен).",
+        "Неверно! Дейнотерий (Deinotherium) появился значительно позже, в миоцене.",
+        "Неверно! Меритерий (Moeritherium) жил в эоцене (~37 млн лет назад)."
+      ]
+    },
+    {
+      "id": "ex:step-8-37-1-6",
+      "legacy_ids": [
+        "step-8-37-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-early-evolution-and-stem-groups",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-37-1"
+      },
+      "type": "case_decision",
+      "title": "Палеонтологический симулятор: Атрибуция ископаемого черепа из эоцена Файюма",
+      "subject": {
+        "name": "Ископаемый череп из нижнеэоценовых сланцев Файюма",
+        "age": 2026,
+        "role": "Экспертиза и анатомическая идентификация образца"
+      },
+      "situation": "На раскопках найден череп массой около 15 кг. У черепа отсутствует носовая вырезка для хобота, но вторые верхние резцы (I₂) гипертрофированы и направлены вниз-вперед, а моляры имеют два четких поперечных гребня (билофодонтия). Исследователь заявляет, что это древнейший шерстистый мамонт. Какова верная научная атрибуция?",
+      "options": [
+        {
+          "text": "Согласиться: гипертрофированные резцы доказывают принадлежность к мамонтам рода Mammuthus",
+          "correct": false,
+          "feedback": "Ошибка! Мамонты появились лишь в плиоцене (ок. 5 млн лет назад) и имели гигантские спиральные бивни и многопластинчатые моляры."
+        },
+        {
+          "text": "Опровергнуть! Сочетание булофодонтии, отсутствия носового смещения для хобота и умеренных I₂ указывает на полуводного базального хоботного рода Moeritherium",
+          "correct": true,
+          "feedback": "Научно верно! Наличие булофодонтии и зачатков I₂ без хоботного смещения — классический диагноз Moeritheriidae."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-8-37-1-5#0",
+      "legacy_ids": [
+        "step-8-37-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-early-evolution-and-stem-groups",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-37-1"
+      },
+      "term": "Eritherium azouzorum",
+      "definition": "Древнейший известный представитель Proboscidea (палеоцен, ~60 млн лет, Марокко, масса 4–5 кг)."
+    },
+    {
+      "id": "tm:step-8-37-1-5#1",
+      "legacy_ids": [
+        "step-8-37-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-early-evolution-and-stem-groups",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-37-1"
+      },
+      "term": "Moeritherium",
+      "definition": "Полуводное эоценовое хоботное (200–300 кг) с начальными бивнеподобными резцами I₂."
+    },
+    {
+      "id": "tm:step-8-37-1-5#2",
+      "legacy_ids": [
+        "step-8-37-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-early-evolution-and-stem-groups",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-37-1"
+      },
+      "term": "Билофодонтия",
+      "definition": "Строение моляров с двумя поперечными эмалевыми гребнями для эффективного перетирания растений."
+    },
+    {
+      "id": "tm:step-8-37-1-5#3",
+      "legacy_ids": [
+        "step-8-37-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/proboscidea-early-evolution-and-stem-groups",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-37-1"
+      },
+      "term": "Afrotheria / Paenungulata",
+      "definition": "Макроклада млекопитающих африканского происхождения, объединяющая хоботных, сирен и даманов."
+    }
+  ]
+}

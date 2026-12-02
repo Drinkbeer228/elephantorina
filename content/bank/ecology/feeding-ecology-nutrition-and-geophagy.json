@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/ecology/feeding-ecology-nutrition-and-geophagy",
+  "exercises": [
+    {
+      "id": "ex:step-6-29-1-4",
+      "legacy_ids": [
+        "step-6-29-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/feeding-ecology-nutrition-and-geophagy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-29-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какая главная физиологическая функция поедания глины и почвенных минералов (геофагии) наблюдается у слонов при питании корой и ветками деревьев с высоким содержанием танинов?",
+      "options": [
+        "Адсорбция токсичных вторичных метаболитов (танинов и алкалоидов) глинистыми минералами и восполнение дефицита натрия (Na⁺)",
+        "Увеличение массы тела за счет отложения тяжелых металлов",
+        "Полная замена питьевой воды в сухой сезон",
+        "Механическое истирание моляров VI генерации"
+      ],
+      "correct_index": 0,
+      "explanation": "Минералы глины (каолинит, монтмориллонит) связывают растительные токсины и танины в кишечнике, а также поставляют натрий, восполняя дефицит Na⁺ в растительном рационе.",
+      "option_notes": [
+        null,
+        "Неверно! Поедание глины не имеет целью отложение тяжелых металлов.",
+        "Неверно! Глина не заменяет воду, а лишь буферизует кислотность и поставляет минералы.",
+        "Неверно! Истирание моляров происходит за счет фитолитов злаков и песка, но цель геофагии — биохимическая нейтрализация токсинов."
+      ]
+    },
+    {
+      "id": "ex:step-6-29-1-6",
+      "legacy_ids": [
+        "step-6-29-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/feeding-ecology-nutrition-and-geophagy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-29-1"
+      },
+      "type": "case_decision",
+      "title": "Коррекция рациона и профилактика ацидоза слепой кишки",
+      "subject": {
+        "name": "Самец азиатского слона (14 лет, масса 3.2 тонны)",
+        "age": 14,
+        "role": "Острый дисбиоз и жидкий стул на фоне преобладания фруктов в рационе"
+      },
+      "situation": "В зоопарке 14-летнему слону в качестве поощрения давали до 40 кг яблок и бананов в день. У животного развился метеоризм, кислый запах кала, снижение аппетита и мягкая хромота (признаки начального ламинита). Ассистент предлагает добавить в рацион еще больше сладких фруктов для улучшения аппетита. Каково верное действие?",
+      "options": [
+        {
+          "text": "Увеличить порцию бананов и дать слабительный отвар",
+          "correct": false,
+          "feedback": "Ошибка! Увеличение сахаров усиливает ацидоз слепой кишки, повреждает микробиом и провоцирует отслоение копытцевого рога."
+        },
+        {
+          "text": "Резко сократить сочные фрукты до 5%, основу рациона составить из тимофеечного сена и веточного корма, ввести солевые лизунцы и буферные добавки",
+          "correct": true,
+          "feedback": "Клинически верно! Высоковолокнистый рацион восстановит pH слепой кишки, нормализует симбиотический микробиом и остановит ламинит."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-6-29-1-5#0",
+      "legacy_ids": [
+        "step-6-29-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/feeding-ecology-nutrition-and-geophagy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-29-1"
+      },
+      "term": "Hindgut Fermenter",
+      "definition": "Организм с ферментацией клетчатки в толстом кишечнике и слепой кишке при быстром транзите биомассы."
+    },
+    {
+      "id": "tm:step-6-29-1-5#1",
+      "legacy_ids": [
+        "step-6-29-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/feeding-ecology-nutrition-and-geophagy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-29-1"
+      },
+      "term": "Geophagy (Геофагия)",
+      "definition": "Целенаправленное поедание глины и минералов для нейтрализации танинов и устранения натриевого дефицита."
+    },
+    {
+      "id": "tm:step-6-29-1-5#2",
+      "legacy_ids": [
+        "step-6-29-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/feeding-ecology-nutrition-and-geophagy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-29-1"
+      },
+      "term": "Browse vs Graze",
+      "definition": "Градиент питания от поедания веток/коры/плодов (Browse) до усвоения луговых злаков (Graze)."
+    },
+    {
+      "id": "tm:step-6-29-1-5#3",
+      "legacy_ids": [
+        "step-6-29-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/feeding-ecology-nutrition-and-geophagy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-29-1"
+      },
+      "term": "Вторичные метаболиты",
+      "definition": "Растительные защитные соединения (танины, алкалоиды), нейтрализуемые связыванием со смектитовой глиной."
+    }
+  ]
+}

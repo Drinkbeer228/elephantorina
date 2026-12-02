@@ -1,0 +1,169 @@
+/**
+ * Проверка набора содержимого: форма данных, уникальность id, ссылки, правила статусов, таблица соответствий.
+ * Не читает диск: набор приходит готовым (`ContentSet`), чтобы проверка работала и в тестах, и в сборке.
+ */
+import { checkExercise, checkLongestShare, type Issue } from './quality';
+import { SCHEMA_VERSION, type BankFile, type ContentSet, type Exercise, type Term } from './types';
+
+export interface Finding extends Issue {
+  /** id или путь, к чему относится замечание. */
+  where: string;
+}
+
+const ID_RE = /^(src|ex|tm|crs|unit|lsn):[A-Za-z0-9._:/#-]+$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+const KEYS = {
+  source: ['id', 'kind', 'title', 'authors', 'year', 'doi', 'isbn', 'url', 'rights', 'library_book_id', 'bibliography_status', 'discipline'],
+  base: ['id', 'legacy_ids', 'source_refs', 'concept_ids', 'review', 'origin'],
+  choice: ['type', 'prompt', 'options', 'correct_index', 'explanation', 'option_notes'],
+  case: ['type', 'title', 'subject', 'situation', 'options'],
+  term: ['term', 'definition'],
+  ref: ['source_id', 'section', 'anchor', 'citation_text', 'verified'],
+  review: ['status', 'reviewer', 'reviewed_at', 'notes'],
+  course: ['id', 'title', 'subtitle', 'level', 'sources', 'units', 'review'],
+  unit: ['id', 'title', 'lessons'],
+  lesson: ['id', 'title', 'intro_cards', 'exercise_ids', 'term_ids'],
+  bank: ['schema', 'source_id', 'exercises', 'terms'],
+};
+
+const f = (severity: Finding['severity'], code: string, where: string, message: string): Finding => ({ severity, code, where, message });
+
+function unknownKeys(obj: object, allowed: string[], where: string, out: Finding[]): void {
+  for (const k of Object.keys(obj)) {
+    if (!allowed.includes(k)) out.push(f('error', 'unknown_key', where, `лишнее поле «${k}» (доступы и условия открытия в содержимом не хранятся)`));
+  }
+}
+
+export function allExercises(set: ContentSet): Exercise[] {
+  return set.banks.flatMap((b) => b.file.exercises);
+}
+export function allTerms(set: ContentSet): Term[] {
+  return set.banks.flatMap((b) => b.file.terms);
+}
+
+export function isVerified(item: { review: { status: string } }): boolean {
+  return item.review.status === 'verified';
+}
+
+export function validateContent(set: ContentSet): Finding[] {
+  const out: Finding[] = [];
+  const sourceIds = new Set<string>();
+  const ids = new Map<string, string>();
+  const claim = (id: string, where: string) => {
+    if (!ID_RE.test(id)) out.push(f('error', 'id_format', where, `id «${id}» не подходит под схему`));
+    const prev = ids.get(id);
+    if (prev) out.push(f('error', 'id_duplicate', where, `id «${id}» уже занят (${prev})`));
+    ids.set(id, where);
+  };
+
+  for (const s of set.sources) {
+    claim(s.id, `source ${s.id}`);
+    sourceIds.add(s.id);
+    unknownKeys(s, KEYS.source, `source ${s.id}`, out);
+    if (!s.title?.trim()) out.push(f('error', 'source_title', s.id, 'у источника нет названия'));
+    if (!s.id.startsWith('src:')) out.push(f('error', 'id_prefix', s.id, 'id источника должен начинаться с «src:»'));
+  }
+
+  const legacySeen = new Map<string, string>();
+  const checkBase = (item: Exercise | Term, prefix: string, where: string, fileSource?: string) => {
+    claim(item.id, where);
+    if (!item.id.startsWith(prefix)) out.push(f('error', 'id_prefix', where, `id должен начинаться с «${prefix}»`));
+    unknownKeys(item, [...KEYS.base, ...('type' in item ? (item.type === 'single_choice' ? KEYS.choice : KEYS.case) : KEYS.term)], where, out);
+    if (!Array.isArray(item.legacy_ids)) out.push(f('error', 'legacy_ids', where, 'нет списка прежних id'));
+    for (const l of item.legacy_ids ?? []) {
+      const p = legacySeen.get(l);
+      if (p) out.push(f('error', 'legacy_duplicate', where, `прежний id «${l}» уже у ${p}`));
+      legacySeen.set(l, item.id);
+    }
+    unknownKeys(item.review ?? {}, KEYS.review, where, out);
+    if (!item.review || (item.review.status !== 'draft' && item.review.status !== 'verified')) {
+      out.push(f('error', 'review_status', where, 'статус проверки — draft или verified'));
+      return;
+    }
+    for (const r of item.source_refs ?? []) {
+      unknownKeys(r, KEYS.ref, where, out);
+      if (!sourceIds.has(r.source_id)) out.push(f('error', 'source_missing', where, `источника «${r.source_id}» нет в sources.json`));
+    }
+    if (fileSource && !(item.source_refs ?? []).some((r) => r.source_id === fileSource)) {
+      out.push(f('warning', 'source_not_file_source', where, 'в ссылках нет источника файла'));
+    }
+    if (isVerified(item)) {
+      if (!item.review.reviewer?.trim()) out.push(f('error', 'verified_no_reviewer', where, 'verified без указания, кто проверил'));
+      if (!item.review.reviewed_at || !DATE_RE.test(item.review.reviewed_at)) out.push(f('error', 'verified_no_date', where, 'verified без даты проверки (ГГГГ-ММ-ДД)'));
+      if (!(item.source_refs ?? []).some((r) => r.verified)) out.push(f('error', 'verified_no_source', where, 'verified без сверенной ссылки на источник (verified: true)'));
+    }
+  };
+
+  for (const { path, file } of set.banks) {
+    const w = `bank ${path}`;
+    unknownKeys(file as BankFile, KEYS.bank, w, out);
+    if (file.schema !== SCHEMA_VERSION) out.push(f('error', 'schema_version', w, `схема «${file.schema}», ожидалась «${SCHEMA_VERSION}»`));
+    if (file.source_id && !sourceIds.has(file.source_id)) out.push(f('error', 'source_missing', w, `источника «${file.source_id}» нет`));
+    for (const e of file.exercises) {
+      const ew = `${path}#${e.id}`;
+      checkBase(e, 'ex:', ew, file.source_id);
+      const issues = checkExercise(e);
+      for (const i of issues) {
+        // Для черновика ошибки качества — отчёт (предупреждение); для verified — ошибка.
+        const sev = i.severity === 'error' && !isVerified(e) ? 'warning' : i.severity;
+        out.push(f(sev, i.code, ew, i.message));
+      }
+    }
+    for (const t of file.terms) {
+      const tw = `${path}#${t.id}`;
+      checkBase(t, 'tm:', tw, file.source_id);
+      if (!t.term?.trim() || !t.definition?.trim()) out.push(f(isVerified(t) ? 'error' : 'warning', 'term_empty', tw, 'пустой термин или определение'));
+    }
+  }
+
+  // Набор проверенных заданий в целом: нет ли подсказки длиной.
+  for (const i of checkLongestShare(allExercises(set).filter(isVerified))) out.push(f(i.severity, i.code, 'verified set', i.message));
+
+  // Курсы: ссылки на упражнения/термины/источники, проверенный курс — только из проверенных заданий.
+  const exById = new Map(allExercises(set).map((e) => [e.id, e]));
+  const tmById = new Map(allTerms(set).map((t) => [t.id, t]));
+  for (const c of set.courses) {
+    const cw = `course ${c.id}`;
+    claim(c.id, cw);
+    unknownKeys(c, KEYS.course, cw, out);
+    for (const s of c.sources) if (!sourceIds.has(s.source_id)) out.push(f('error', 'source_missing', cw, `источника «${s.source_id}» нет`));
+    for (const u of c.units) {
+      claim(u.id, `${cw}/${u.id}`);
+      unknownKeys(u, KEYS.unit, `${cw}/${u.id}`, out);
+      for (const l of u.lessons) {
+        const lw = `${cw}/${l.id}`;
+        claim(l.id, lw);
+        unknownKeys(l, KEYS.lesson, lw, out);
+        for (const id of l.exercise_ids) {
+          const e = exById.get(id);
+          if (!e) out.push(f('error', 'exercise_missing', lw, `упражнения «${id}» нет`));
+          else if (c.review.status === 'verified' && !isVerified(e)) out.push(f('error', 'verified_course_draft_item', lw, `проверенный курс содержит черновик «${id}»`));
+        }
+        for (const id of l.term_ids ?? []) {
+          const t = tmById.get(id);
+          if (!t) out.push(f('error', 'term_missing', lw, `термина «${id}» нет`));
+          else if (c.review.status === 'verified' && !isVerified(t)) out.push(f('error', 'verified_course_draft_item', lw, `проверенный курс содержит черновик «${id}»`));
+        }
+      }
+    }
+  }
+
+  // Таблица соответствий старых id.
+  const mapLegacy = new Map<string, string>();
+  for (const m of set.idMap) {
+    if (mapLegacy.has(m.legacy_id)) out.push(f('error', 'idmap_duplicate', 'id-map', `прежний id «${m.legacy_id}» встречается дважды`));
+    mapLegacy.set(m.legacy_id, m.new_id);
+    if (m.kind !== 'term_question' && !ids.has(m.new_id)) out.push(f('error', 'idmap_dangling', 'id-map', `«${m.legacy_id}» → «${m.new_id}»: нового id нет в содержимом`));
+  }
+  for (const [legacy, id] of legacySeen) {
+    if (mapLegacy.get(legacy) !== id) out.push(f('error', 'idmap_missing', 'id-map', `прежнего id «${legacy}» (→ ${id}) нет в таблице или он ведёт не туда`));
+  }
+  return out;
+}
+
+export function summarize(findings: Finding[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const x of findings) out[`${x.severity}:${x.code}`] = (out[`${x.severity}:${x.code}`] ?? 0) + 1;
+  return out;
+}

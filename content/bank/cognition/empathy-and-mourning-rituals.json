@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/cognition/empathy-and-mourning-rituals",
+  "exercises": [
+    {
+      "id": "ex:step-5-27-1-4",
+      "legacy_ids": [
+        "step-5-27-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/empathy-and-mourning-rituals",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-27-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой ключевой вывод сделали исследовательницы Карен МакКомб и Синтия Мосс (McComb et al., 2006) при исследовании реакции африканских слонов на черепа разных видов животных?",
+      "options": [
+        "Слоны проявляют статистически значимый избирательный интерес и продолжительную тактильную пальпацию к черепам и бивням именно своего вида (Loxodonta africana)",
+        "Слоны одинаково проявляли агрессию к черепам слонов, носорогов и буйволов",
+        "Слоны пугались сухих костей и убегали из зоны эксперимента",
+        "Слоны интересовались исключительно черепами хищников (львов и гиен)"
+      ],
+      "correct_index": 0,
+      "explanation": "Эксперимент McComb et al. (2006) доказал, что слоны избирательно обследуют черепа и слоновую кость собственного вида, игнорируя черепа других крупных млекопитающих.",
+      "option_notes": [
+        null,
+        "Неверно! Слоны демонстрировали не агрессию, а тихое, внимательное обследование костей своего вида.",
+        "Неверно! Слоны не убегали, а целенаправленно подходили к останкам для ольфакторного и тактильного контакта.",
+        "Неверно! Черепа носорогов и буйволов вызывали минимальный интерес по сравнению с останками слонов."
+      ]
+    },
+    {
+      "id": "ex:step-5-27-1-6",
+      "legacy_ids": [
+        "step-5-27-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/empathy-and-mourning-rituals",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-27-1"
+      },
+      "type": "case_decision",
+      "title": "Реабилитация слоненка-сироты с острым синдромом ПТСР",
+      "subject": {
+        "name": "Африканский слоненок (1.5 года, сирота)",
+        "age": 1.5,
+        "role": "Острый психоэмоциональный шок после гибели матери"
+      },
+      "situation": "В приют доставлен 1.5-годовалый слоненок, чья мать погибла от браконьеров. Детеныш отказывается от молочной смеси, забивается в угол, издает тоскливые сигналы разделения (*lost rumbles*) и совершает монотонные стереотипные покачивания. Ассистент предлагает поместить слоненка в одиночную изолированную клетку и вводить питательный раствор через зонд. Каков верный научный протокол?",
+      "options": [
+        {
+          "text": "Запереть слоненка одного в темном боксе и кормить исключительно через зонд",
+          "correct": false,
+          "feedback": "Ошибка! Одиночная изоляция заблокирует социальные потребности, усугубит ПТСР и приведет к гибели слоненка от прободения язвы ЖКТ или истощения."
+        },
+        {
+          "text": "Закрепить за слоненком индивидуального кипера-воспитателя для круглосуточного тактильного контакта, подселить его к старшим социализированным сиротам и вводить смесь из бутылочки с манекеном вымени",
+          "correct": true,
+          "feedback": "Научно верно! Имитация алломатеринской заботы, постоянный тактильный контакт и поддержка сверстников компенсируют разрыв привязанности и спасут жизнь."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-5-27-1-5#0",
+      "legacy_ids": [
+        "step-5-27-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/empathy-and-mourning-rituals",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-27-1"
+      },
+      "term": "Mourning Guard",
+      "definition": "Траурное бдение: многодневное (3–7 дней) нахождение семьи около тела погибшего сородича с защитой от падальщиков."
+    },
+    {
+      "id": "tm:step-5-27-1-5#1",
+      "legacy_ids": [
+        "step-5-27-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/empathy-and-mourning-rituals",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-27-1"
+      },
+      "term": "Consolation (Утешение)",
+      "definition": "Адресованный тактильный контакт trunk-to-mouth и сочувственный рокот в адрес стрессированного сородича."
+    },
+    {
+      "id": "tm:step-5-27-1-5#2",
+      "legacy_ids": [
+        "step-5-27-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/empathy-and-mourning-rituals",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-27-1"
+      },
+      "term": "Assisting Mobility",
+      "definition": "Целенаправленная поддержка ослабленного или травмированного слона с помощью бивней, хобота и упора телом."
+    },
+    {
+      "id": "tm:step-5-27-1-5#3",
+      "legacy_ids": [
+        "step-5-27-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/empathy-and-mourning-rituals",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-27-1"
+      },
+      "term": "Allomothering",
+      "definition": "Система совместного ухода за молодняком молодыми самками, повышающая выживаемость калфов и передающая опыт."
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+  "exercises": [
+    {
+      "id": "ex:step-4-5-1-4",
+      "legacy_ids": [
+        "step-4-5-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-5-1"
+      },
+      "type": "single_choice",
+      "prompt": "С какой точностью метод Вассера локализует место отстрела слона?",
+      "options": [
+        "До 10 км²",
+        "До 100 км²",
+        "До 300 км²",
+        "До 1000 км²"
+      ],
+      "correct_index": 2,
+      "explanation": "Метод байесовского пространственного ДНК-картирования, разработанный профессором Сэмюэлем Вассером, локализует место отстрела животного с точностью до 300 км² на основе генотипирования по 16 микросателлитным локусам."
+    },
+    {
+      "id": "ex:step-4-5-1-6",
+      "legacy_ids": [
+        "step-4-5-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-5-1"
+      },
+      "type": "case_decision",
+      "title": "Клинико-криминалистический сценарий",
+      "subject": {
+        "name": "Конфискованная партия бивней",
+        "age": 2026,
+        "role": "Таможенный контроль, 2.5 тонны"
+      },
+      "situation": "На таможне изъята партия слоновой кости весом 2.5 тонны. Контрабандисты утверждают, что это «легальный антиквариат до 1989 года». У вас есть доступ к лаборатории CITES. Ваши действия?",
+      "options": [
+        {
+          "text": "Принять заявление контрабандистов и выпустить груз как антиквариат",
+          "correct": false,
+          "feedback": "НЕВЕРНО! 85% нелегальной слоновой кости маскируется под «антиквариат». Необходимо провести радиоуглеродное датирование ¹⁴C и ДНК-генотипирование для установления происхождения и времени смерти животных."
+        },
+        {
+          "text": "Провести радиоуглеродное датирование ¹⁴C припульпарного дентина и ДНК-генотипирование по 16 микросателлитным локусам для определения происхождения",
+          "correct": true,
+          "feedback": "ВЕРНО! Радиоуглеродное датирование ¹⁴C определит точный год смерти слона с погрешностью 11–15 месяцев, опровергая заявление об «антиквариате». ДНК-генотипирование по методу Вассера локализует место отстрела с точностью до 300 км² и выявит парные партии."
+        }
+      ]
+    },
+    {
+      "id": "ex:step-7-36-1-4",
+      "legacy_ids": [
+        "step-7-36-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-36-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое фундаментальное биологическое свойство популяционной структуры слонов позволило Сэмюэлю Вассеру (Wasser et al., 2004, 2015) разработать алгоритм пространственной локализации контрабандной кости с точностью до 300 км?",
+      "options": [
+        "Непрерывное географическое изменение частот микросателлитных аллелей по принципу \"изоляции расстоянием\" (Isolation-by-Distance) из-за филопатрии самок",
+        "Полное отсутствие мутаций в митохондриальной ДНК на протяжении 10 миллионов лет",
+        "Способность бивней менять цвет в зависимости от химического состава почвы",
+        "Случайный паномиксис и перемешивание всех африканских популяций каждую весну"
+      ],
+      "correct_index": 0,
+      "explanation": "Выраженное пространственное структурирование генофонда (Isolation-by-Distance) создает географические градиенты частот аллелей, по которым алгоритм SCAT рассчитывает координаты отстрела.",
+      "option_notes": [
+        null,
+        "Неверно! мтДНК слонов эволюционирует с нормальной скоростью, но одного мтДНК недостаточно для локализации с точностью 300 км.",
+        "Неверно! Цвет кости зависит от внешней грязи и хранения, но не определяет ДНК-профиль.",
+        "Неверно! Популяции слонов структурированы и не перемешиваются паномиктически по всему континенту."
+      ]
+    },
+    {
+      "id": "ex:step-7-36-1-6",
+      "legacy_ids": [
+        "step-7-36-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-36-1"
+      },
+      "type": "case_decision",
+      "title": "Судебно-генетический симулятор: Расследование морского изъятия слоновой кости",
+      "subject": {
+        "name": "Конфискованная партия слоновой кости (4.2 тонны)",
+        "age": 2026,
+        "role": "Судебно-ветеринарная экспертиза Интерпола и CITES в порту"
+      },
+      "situation": "Таможня Сингапура перехватила контейнер с 4.2 тоннами бивней. Департамент полиции предлагает просто сжечь кость без проведения ДНК-анализа, чтобы экономить бюджет. Ветеринарный генетик настаивает на отборе проб дентина с помощью сверления основания пульпарной полости каждого бивня. Каково правильное решение?",
+      "options": [
+        {
+          "text": "Поддержать полицию и сжечь всю партию без отбора проб, так как преступников все равно не найти",
+          "correct": false,
+          "feedback": "Ошибка! Уничтожение кости без генетического анализа укроет организаторов синдиката и лишит следствие улик о браконьерском очаге."
+        },
+        {
+          "text": "Провести сверление дентина, прогенотипировать образцы по 16 STR-локусам и сопоставить с базой SCAT и реестром парных бивней CITES",
+          "correct": true,
+          "feedback": "Научно верно! ДНК-анализ определит точный национальный парк отстрела и свяжет этот контейнер с предыдущими изъятиями для ареста верхушки картеля."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-4-5-1-5#0",
+      "legacy_ids": [
+        "step-4-5-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-5-1"
+      },
+      "term": "DNA Map (Вассер)",
+      "definition": "Референсная база данных из 653 образцов навоза и тканей из 28 африканских стран по 16 микросателлитным локусам для пространственного картирования."
+    },
+    {
+      "id": "tm:step-4-5-1-5#1",
+      "legacy_ids": [
+        "step-4-5-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-5-1"
+      },
+      "term": "Сиротские бивни",
+      "definition": "Феномен: 60–70% бивней в конфискованных партиях не имеют физической пары. Вторые бивни отправляются из разных портов с интервалом 3–6 месяцев."
+    },
+    {
+      "id": "tm:step-4-5-1-5#2",
+      "legacy_ids": [
+        "step-4-5-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-5-1"
+      },
+      "term": "¹⁴C датирование",
+      "definition": "Радиоуглеродное датирование по кривой «бомбового углерода» определяет точный год смерти слона с погрешностью 11–15 месяцев."
+    },
+    {
+      "id": "tm:step-4-5-1-5#3",
+      "legacy_ids": [
+        "step-4-5-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-5-1"
+      },
+      "term": "Протокол забора дентина",
+      "definition": "Низкие обороты (150–200 об/мин) + охлаждение 0.9% NaCl. Образец 1.5–3.0 г в силикагеле при +4 °C...-20 °C. Запрет нагрева выше +120 °C."
+    },
+    {
+      "id": "tm:step-7-36-1-5#0",
+      "legacy_ids": [
+        "step-7-36-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-36-1"
+      },
+      "term": "Алгоритм SCAT",
+      "definition": "Spatial Smoothing and Assignment Tool — байесовская программа пространственного картирования происхождения ДНК с точностью до 300 км."
+    },
+    {
+      "id": "tm:step-7-36-1-5#1",
+      "legacy_ids": [
+        "step-7-36-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-36-1"
+      },
+      "term": "Matching Tusks (Парные бивни)",
+      "definition": "Генетически идентичные бивни одной особи, распределенные браконьерами по разным контрабандным контейнерам."
+    },
+    {
+      "id": "tm:step-7-36-1-5#2",
+      "legacy_ids": [
+        "step-7-36-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-36-1"
+      },
+      "term": "TRIDOM & Niassa",
+      "definition": "Два крупнейших континентальных браконьерских очага в Африке, выявленных по ДНК-картированию конфискаций."
+    },
+    {
+      "id": "tm:step-7-36-1-5#3",
+      "legacy_ids": [
+        "step-7-36-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-36-1"
+      },
+      "term": "Дентин пульпарной полости",
+      "definition": "Зона основания бивня с максимальным содержанием сохранившейся ДНК, используемая для судебно-генетического анализа."
+    }
+  ]
+}

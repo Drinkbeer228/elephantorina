@@ -1,0 +1,106 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildBundle } from './bundle';
+import { checkCase, checkChoice, lengthCue } from './quality';
+import { validateContent } from './validate';
+import { SCHEMA_VERSION, type ContentSet, type Exercise, type SingleChoice, type Source } from './types';
+
+const SRC: Source = { id: 'src:t/a', kind: 'article', title: 'A', rights: 'unknown', bibliography_status: 'unverified' };
+const choice = (over: Partial<SingleChoice> = {}): SingleChoice => ({
+  id: 'ex:q1', legacy_ids: ['q1'], type: 'single_choice', prompt: 'Вопрос?',
+  options: ['Первый вариант ответа', 'Второй вариант ответа', 'Третий вариант ответа'], correct_index: 1, explanation: 'Потому что.',
+  source_refs: [{ source_id: 'src:t/a', verified: true }], review: { status: 'verified', reviewer: 'проверяющий', reviewed_at: '2026-12-02' },
+  origin: { kind: 'topic-file', ref: 'x' }, ...over,
+});
+const set = (exercises: Exercise[], extra: Partial<ContentSet> = {}): ContentSet => ({
+  sources: [SRC], courses: [], idMap: exercises.flatMap((e) => e.legacy_ids.map((l) => ({ legacy_id: l, new_id: e.id, kind: 'question' as const }))),
+  banks: [{ path: 'bank/a.json', file: { schema: SCHEMA_VERSION, source_id: 'src:t/a', exercises, terms: [] } }], ...extra,
+});
+const codes = (s: ContentSet, sev?: 'error' | 'warning') => validateContent(s).filter((x) => !sev || x.severity === sev).map((x) => x.code);
+
+test('корректное проверенное задание проходит без замечаний', () => {
+  assert.deepEqual(validateContent(set([choice()])), []);
+});
+
+test('повторный id и повторный прежний id — ошибки', () => {
+  const a = choice();
+  const b = choice({ legacy_ids: ['q2'] });
+  assert.ok(codes(set([a, b]), 'error').includes('id_duplicate'));
+  const c = choice({ id: 'ex:q3', legacy_ids: ['q1'] });
+  assert.ok(codes(set([a, c]), 'error').includes('legacy_duplicate'));
+});
+
+test('verified требует проверяющего, дату и сверенную ссылку', () => {
+  const bad = choice({ review: { status: 'verified' }, source_refs: [{ source_id: 'src:t/a', verified: false }] });
+  const c = codes(set([bad]), 'error');
+  for (const k of ['verified_no_reviewer', 'verified_no_date', 'verified_no_source']) assert.ok(c.includes(k), k);
+});
+
+test('черновик без источника допустим, но не публикуется', () => {
+  const d = choice({ review: { status: 'draft' }, source_refs: [] });
+  assert.deepEqual(codes(set([d]), 'error'), []);
+  const b = buildBundle(set([d, choice({ id: 'ex:q9', legacy_ids: ['q9'] })]));
+  assert.deepEqual(b.exercises.map((e) => e.id), ['ex:q9']);
+});
+
+test('ошибки качества у черновика — предупреждения, у проверенного — ошибки', () => {
+  const longCorrect = ['Короткий', 'Тоже короткий', 'Правильный вариант, написанный намного длиннее остальных вариантов'];
+  const draft = choice({ review: { status: 'draft' }, options: longCorrect, correct_index: 2 });
+  assert.ok(codes(set([draft]), 'warning').includes('correct_much_longer'));
+  assert.ok(!codes(set([draft]), 'error').includes('correct_much_longer'));
+  const ver = choice({ options: longCorrect, correct_index: 2 });
+  assert.ok(codes(set([ver]), 'error').includes('correct_much_longer'));
+});
+
+test('подсказка длиной: порог и граничный случай', () => {
+  assert.equal(lengthCue('aaaa', ['aaaa', 'aa']).strictLongest, false);
+  assert.ok(lengthCue('a'.repeat(14), ['a'.repeat(10)]).ratio > 1.3);
+  const equal = checkChoice(choice({ options: ['aaaaaaaa', 'bbbbbbbb', 'cccccccc'] }));
+  assert.deepEqual(equal.filter((i) => i.code === 'correct_much_longer'), []);
+});
+
+test('число вариантов, дубли, индекс ответа', () => {
+  const two = checkChoice(choice({ options: ['да', 'нет'], correct_index: 0 })).map((i) => i.code);
+  assert.ok(two.includes('options_count'));
+  const dup = checkChoice(choice({ options: ['Один', 'один!', 'Три'] })).map((i) => i.code);
+  assert.ok(dup.includes('option_duplicate'));
+  assert.ok(checkChoice(choice({ correct_index: 7 })).some((i) => i.code === 'answer_out_of_range'));
+});
+
+test('случай: нужен верный вариант и разбор каждого', () => {
+  const c = checkCase({ ...choice(), type: 'case_decision', title: 't', situation: 's', options: [{ text: 'аа', correct: false, feedback: '' }, { text: 'бб', correct: false, feedback: 'x' }, { text: 'вв', correct: false, feedback: 'y' }] } as never);
+  const k = c.map((i) => i.code);
+  assert.ok(k.includes('case_no_correct') && k.includes('case_feedback_missing'));
+});
+
+test('набор проверенных заданий не должен подсказывать длиной', () => {
+  const many = Array.from({ length: 12 }, (_, i) => choice({ id: `ex:l${i}`, legacy_ids: [`l${i}`], options: ['коротко', 'тоже коротко', 'чуть длиннее остальных'], correct_index: 2 }));
+  assert.ok(codes(set(many), 'error').includes('set_longest_bias'));
+});
+
+test('в содержимом нельзя хранить условия доступа и допуски', () => {
+  const sneaky = { ...choice(), unlock: { book: 'anatomy/x' } } as unknown as Exercise;
+  assert.ok(codes(set([sneaky]), 'error').includes('unknown_key'));
+  const course = { id: 'crs:a', title: 'A', level: 'beginner' as const, sources: [{ source_id: 'src:t/a', role: 'required' as const }], units: [], review: { status: 'draft' as const }, requires_clearance: true } as never;
+  assert.ok(codes(set([choice()], { courses: [course] }), 'error').includes('unknown_key'));
+});
+
+test('проверенный курс не может содержать черновик; такой курс не публикуется', () => {
+  const draft = choice({ review: { status: 'draft' } });
+  const course = { id: 'crs:a', title: 'A', level: 'beginner' as const, sources: [{ source_id: 'src:t/a', role: 'required' as const }], units: [{ id: 'unit:1', title: 'U', lessons: [{ id: 'lsn:1', title: 'L', exercise_ids: [draft.id] }] }], review: { status: 'verified' as const, reviewer: 'я', reviewed_at: '2026-12-02' } };
+  assert.ok(codes(set([draft], { courses: [course] }), 'error').includes('verified_course_draft_item'));
+  assert.throws(() => buildBundle(set([draft], { courses: [course] })));
+});
+
+test('таблица соответствий: пропавший или битый прежний id — ошибка', () => {
+  const s = set([choice()]);
+  s.idMap = [];
+  assert.ok(codes(s, 'error').includes('idmap_missing'));
+  const s2 = set([choice()]);
+  s2.idMap.push({ legacy_id: 'zzz', new_id: 'ex:нет', kind: 'question' });
+  assert.ok(codes(s2, 'error').includes('idmap_dangling'));
+});
+
+test('ссылка на несуществующий источник — ошибка', () => {
+  assert.ok(codes(set([choice({ source_refs: [{ source_id: 'src:нет', verified: true }] })]), 'error').includes('source_missing'));
+});
