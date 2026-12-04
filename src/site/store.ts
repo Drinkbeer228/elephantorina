@@ -95,7 +95,11 @@ export function dueForReview(p: Progress, now = new Date()): string[] {
   return due.sort((a, b) => a[1] - b[1]).map(([id]) => id);
 }
 
-export const mistakeCount = (p: Progress): number => Object.values(p.ex).filter((r) => !r.last).length;
+/**
+ * Число ошибок. Без `shown` — вся история (записи хранятся, даже если задание сейчас скрыто из теста).
+ * С `shown` — только по заданиям, которые сейчас можно повторить: так счётчик совпадает со списком повторения.
+ */
+export const mistakeCount = (p: Progress, shown?: ReadonlySet<string>): number => Object.entries(p.ex).filter(([id, r]) => !r.last && (!shown || shown.has(id))).length;
 
 interface LegacyProgress { questions?: Record<string, { ok: boolean; n: number; at: string }> }
 

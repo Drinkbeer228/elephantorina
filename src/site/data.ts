@@ -30,6 +30,9 @@ export const loadCourse = async (slug: string): Promise<SiteCourse> => { await l
 export const loadGlossary = async (): Promise<GlossaryEntry[]> => { await loadManifest(); return load<GlossaryEntry[]>('content/glossary.json'); };
 export const loadIdMap = async (): Promise<SiteData['idMap']> => { await loadManifest(); return load<SiteData['idMap']>('content/id-map.json'); };
 
+/** id заданий, которые сейчас идут в тест. Нужны, чтобы счётчики и повторение не считали скрытые задания. */
+export const loadShown = async (): Promise<Set<string>> => new Set((await loadIdMap()).shown);
+
 /** Переводы: манифест языка и наложения курсов. Для русского — ничего (оригинал). Файлы запрашиваются, только если они есть. */
 export const loadLangManifest = async (lang: Lang): Promise<LangManifest | null> => {
   if (lang === 'ru') return null;

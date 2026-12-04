@@ -72,12 +72,14 @@ function reviewLesson(unit: SiteCourse['units'][number], day: string): SiteLesso
 
 export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lessonId: string }) {
   const { lang } = useT();
-  const course = useAsync(() => loadCourse(courseSlug), [courseSlug]);
+  // Курс, которого нет в каталоге (скрыт: нет доступных уроков), не грузим: файла нет, и вместо ошибки показываем «урок не найден».
+  const course = useAsync(async () => ((await loadManifest()).courses.some((c) => c.slug === courseSlug) ? loadCourse(courseSlug) : null), [courseSlug]);
   const manifest = useAsync(loadManifest, []);
   const overlay = useAsync(() => loadLangCourse(lang, courseSlug), [lang, courseSlug]);
   if (course.state === 'loading' || manifest.state === 'loading' || overlay.state === 'loading') return <Page><Loading what="lesson" /></Page>;
   if (course.state === 'error') return <Page><ErrorBox message={course.message} /></Page>;
   if (manifest.state === 'error') return <Page><ErrorBox message={manifest.message} /></Page>;
+  if (!course.value) return <NotFound slug={courseSlug} />;
   const isReview = lessonId.startsWith(REVIEW_PREFIX);
   const unit = isReview ? course.value.units.find((u) => `${REVIEW_PREFIX}${u.id}` === lessonId) : course.value.units.find((u) => u.lessons.some((l) => l.id === lessonId));
   const lesson = isReview && unit ? reviewLesson(unit, dayKey(new Date())) : unit?.lessons.find((l) => l.id === lessonId);

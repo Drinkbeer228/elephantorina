@@ -52,7 +52,7 @@ export interface SiteData {
   courses: Record<string, SiteCourse>;
   glossary: GlossaryEntry[];
   /** `map`: прежний id → новый; `course`: id упражнения → курс (slug). */
-  idMap: { map: Record<string, string>; course: Record<string, string> };
+  idMap: { map: Record<string, string>; course: Record<string, string>; /** id заданий, которые сейчас идут в тест (остальные скрыты, но их результаты хранятся). */ shown: string[] };
 }
 
 const zero = (): StatusCounts => ({ draft: 0, editorial: 0, expert: 0 });
@@ -73,7 +73,7 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
   const manifestCourses: ManifestCourse[] = [];
   let withheld = 0;
   for (const c of set.courses) {
-    const units: SiteUnit[] = c.units.map((u) => ({
+    let units: SiteUnit[] = c.units.map((u) => ({
       id: u.id, title: u.title, ...(u.library_book_id ? { library_book_id: u.library_book_id } : {}),
       // Урок без карточек, терминов и подтверждённых заданий проходить нечем — в сайт он не идёт.
       lessons: u.lessons.flatMap((l) => {
@@ -88,6 +88,9 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
         return [{ id: l.id, title: l.title, ...(l.auto_title ? { auto_title: l.auto_title } : {}), status: shownStatus(review), review, cards: l.intro_cards ?? [], source_ids: l.source_ids ?? [], legacy_lesson_ids: l.legacy_lesson_ids ?? [], exercises, terms }];
       }),
     }));
+    // Раздел без уроков и курс без разделов в каталог не идут (исходные материалы остаются в content/).
+    units = units.filter((u) => u.lessons.length > 0);
+    if (!units.length) continue;
     for (const u of units) if (u.library_book_id) legacyBooks[u.library_book_id] = { course: slugOf(c.id), unit: u.id };
     const sc: SiteCourse = { id: c.id, slug: slugOf(c.id), title: c.title, ...(c.subtitle ? { subtitle: c.subtitle } : {}), ...(c.discipline ? { discipline: c.discipline } : {}), level: c.level, status: shownStatus(c.review), review: c.review, sources: c.sources, units };
     courses[sc.slug] = sc;
@@ -104,8 +107,9 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
   const exTotal = zero(); const tmTotal = zero();
   for (const m of manifestCourses) for (const k of ['draft', 'editorial', 'expert'] as const) exTotal[k] += m.exercises[k];
   for (const g of glossary) tmTotal[g.status]++;
-  const idMap: SiteData['idMap'] = { map: {}, course: {} };
+  const idMap: SiteData['idMap'] = { map: {}, course: {}, shown: [] };
   for (const m of set.idMap) idMap.map[m.legacy_id] = m.new_id;
+  idMap.shown = Object.values(courses).flatMap((sc) => sc.units.flatMap((u) => u.lessons.flatMap((l) => l.exercises.map((e) => e.id)))).sort();
   // Все задания курса, в том числе не идущие в тест: прежние результаты переносятся один раз и не должны пропасть; в повторение попадут только показываемые.
   for (const c of set.courses) for (const u of c.units) for (const l of u.lessons) for (const id of l.exercise_ids) idMap.course[id] = slugOf(c.id);
   const manifest: Manifest = {

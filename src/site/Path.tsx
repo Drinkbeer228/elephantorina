@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/siteData';
-import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, useAsync } from './data';
+import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { IconBook, IconCards, IconCheck, IconList, IconStar, IconTrophy, Mascot } from './icons';
 import { useT } from './i18n';
 import { href } from './logic';
@@ -15,6 +15,7 @@ const MASCOT_POSES = ['hello', 'onward', 'explain', 'threeq'] as const;
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
 export const REVIEW_PREFIX = 'review:';
+const DEFAULT_COURSE = 'who-is-the-elephant';
 const REVIEW_MIN = 3;
 
 interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review'; lesson?: SiteLesson; done: boolean }
@@ -28,7 +29,9 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const { t, tp, lang } = useT();
   const p = useProgress();
   const man = useAsync(loadManifest, []);
-  const chosen = slug ?? p.course ?? p.last?.course ?? 'who-is-the-elephant';
+  const wanted = slug ?? p.course ?? p.last?.course ?? DEFAULT_COURSE;
+  // Скрытый курс (без доступных уроков) открывать нечем: вместо ошибки показываем курс по умолчанию.
+  const chosen = man.state === 'ready' && !man.value.courses.some((x) => x.slug === wanted) ? DEFAULT_COURSE : wanted;
   const c = useAsync(() => loadCourse(chosen), [chosen]);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const ovr = useAsync(() => loadLangCourse(lang, chosen), [lang, chosen]);
@@ -167,6 +170,7 @@ export function Profile() {
   const p = useProgress();
   const theme = useTheme();
   const man = useAsync(loadManifest, []);
+  const shown = useAsync(loadShown, []);
   const done = Object.values(p.lessons).filter((l) => l.done).length;
   const reset = () => {
     if (window.confirm(t('profile.resetConfirm'))) {
@@ -180,7 +184,7 @@ export function Profile() {
         <div className="stat"><b>{p.xp ?? 0}</b><span className="small mut">{t('profile.xp')}</span></div>
         <div className="stat"><b>{streak(p)}</b><span className="small mut">{t('profile.streak')}</span></div>
         <div className="stat"><b>{done}</b><span className="small mut">{t('profile.lessons')}</span></div>
-        <div className="stat"><b>{mistakeCount(p)}</b><span className="small mut">{t('profile.mistakes')}</span></div>
+        <div className="stat"><b>{shown.state === 'ready' ? mistakeCount(p, shown.value) : 0}</b><span className="small mut">{t('profile.mistakes')}</span></div>
       </div>
       <h2>{t('profile.settings')}</h2>
       <div className="setrow"><span>{t('profile.lang')}</span><LangSwitch /></div>

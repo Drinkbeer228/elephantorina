@@ -11,6 +11,8 @@ import { validateContent } from './validate';
 import { reviewPool } from '../site/logic';
 import { SCHEMA_VERSION, type ContentSet, type Exercise, type Lesson, type SingleChoice, type Source } from './types';
 import { loadContent } from '../../scripts/content/lib';
+import { readFileSync } from 'node:fs';
+import { emptyProgress, migrateLegacy, mistakeCount } from '../site/store';
 
 const SRC: Source = { id: 'src:t/a', kind: 'article', title: 'A', rights: 'open', bibliography_status: 'unverified' };
 const ex = (n: number, correct = 'Три вида', over: Partial<SingleChoice> = {}): SingleChoice => ({
@@ -102,7 +104,8 @@ test('настоящие данные: в сайт не попадает ни о
   const exById = new Map(real.banks.flatMap((b) => b.file.exercises).map((e) => [e.id, e]));
   let shown = 0;
   for (const c of real.courses) for (const u of c.units) for (const l of u.lessons) {
-    const site = data.courses[c.id.replace(/^crs:/, '')]!.units.find((x) => x.id === u.id)!.lessons.find((x) => x.id === l.id);
+    // скрытые курсы и разделы в сайте отсутствуют
+    const site = data.courses[c.id.replace(/^crs:/, '')]?.units.find((x) => x.id === u.id)?.lessons.find((x) => x.id === l.id);
     const taught = new Set(taughtExercises(l, exById).map((e) => e.id));
     for (const e of site?.exercises ?? []) { shown++; assert.ok(taught.has(e.id), `${l.id}: «${e.id}» показано без подтверждения`); }
   }
@@ -117,4 +120,91 @@ test('пилот: задания, ответов на которые нет в �
   assert.ok(!ids.includes('ex:who-1-species-05'), 'вывод 2018 года об изоляции — в карточках его нет');
   assert.ok(ids.includes('ex:who-1-species-01'));
   for (const l of site.units.flatMap((u) => u.lessons)) assert.ok(l.exercises.length >= 3, `${l.id}: после отбора в уроке осталось ${l.exercises.length} заданий`);
+});
+
+// ───────── Список разрешённых заданий (заморожен, не вычисляется из проверяемых данных) ─────────
+
+const ALLOW: string[] = (JSON.parse(readFileSync(new URL('./taught.allowlist.json', import.meta.url), 'utf8')) as { exercises: string[] }).exercises;
+const DOUBTFUL = ['ex:who-4-suction-06', 'ex:who-4-suction-04', 'ex:who-6-family-06', 'ex:who-5-diet-06', 'ex:step-9-49-1-4', 'ex:step-5-27-1-4'];
+const exOf = new Map(real.banks.flatMap((b) => b.file.exercises).map((e) => [e.id, e]));
+
+test('список разрешённых заданий: без повторов и отсортирован; сомнительные в нём не стоят', () => {
+  assert.equal(new Set(ALLOW).size, ALLOW.length);
+  assert.deepEqual(ALLOW, [...ALLOW].sort());
+  assert.equal(ALLOW.length, 51);
+  for (const id of DOUBTFUL) assert.ok(!ALLOW.includes(id), id);
+});
+
+test('подтверждённые в данных задания совпадают со списком: потеря и случайное добавление — ошибка', () => {
+  const got = real.courses.flatMap((c) => c.units.flatMap((u) => u.lessons.flatMap((l) => taughtExercises(l, exOf).map((e) => e.id))));
+  assert.deepEqual([...got].sort(), ALLOW, `потеряно: ${ALLOW.filter((x) => !got.includes(x))}; лишнее: ${got.filter((x) => !ALLOW.includes(x))}`);
+});
+
+test('в сайт идёт ровно разрешённый список, и таблица shown совпадает с ним', () => {
+  const data = buildSiteData(real, 'v');
+  const site = Object.values(data.courses).flatMap((c) => c.units.flatMap((u) => u.lessons.flatMap((l) => l.exercises.map((e) => e.id))));
+  assert.deepEqual([...site].sort(), ALLOW);
+  assert.deepEqual(data.idMap.shown, ALLOW);
+});
+
+test('шесть сомнительных заданий выведены из теста, но остались в данных', () => {
+  const data = buildSiteData(real, 'v');
+  const shown = new Set(data.idMap.shown);
+  const supported = new Set(real.courses.flatMap((c) => c.units.flatMap((u) => u.lessons.flatMap((l) => Object.keys(l.exercise_support ?? {})))));
+  const listed = new Set(real.courses.flatMap((c) => c.units.flatMap((u) => u.lessons.flatMap((l) => l.exercise_ids))));
+  for (const id of DOUBTFUL) {
+    assert.ok(!shown.has(id) && !supported.has(id), `${id} не должно идти в тест`);
+    assert.ok(exOf.has(id) && listed.has(id), `${id} должно остаться в банке и в уроке`);
+  }
+});
+
+// ───────── Пустые курсы и разделы ─────────
+
+test('сайт: курс без доступных уроков и раздел без уроков скрыты; исходные материалы целы', () => {
+  const es = [ex(1), ex(2), ex(3)];
+  const read: Lesson = { id: 'lsn:r', title: 'Чтение', intro_cards: [{ heading: 'Текст', body: CARD }], source_ids: ['src:t/a'], exercise_ids: [] };
+  const hiddenOnly: Lesson = { id: 'lsn:h', title: 'Без материала', exercise_ids: ['ex:t-2'] };
+  const s = set(read, es);
+  s.courses[0]!.units.push({ id: 'unit:empty', title: 'Пустой', library_book_id: 'a/empty', lessons: [hiddenOnly] });
+  s.courses.push({ id: 'crs:none', title: 'Пустой курс', level: 'beginner', sources: [], review: { status: 'draft' }, units: [{ id: 'unit:n', title: 'Н', library_book_id: 'a/none', lessons: [{ id: 'lsn:n', title: 'Н', exercise_ids: ['ex:t-3'] }] }] });
+  const data = buildSiteData(s, 'v');
+  assert.deepEqual(Object.keys(data.courses), ['t']);
+  assert.deepEqual(data.manifest.courses.map((c) => c.slug), ['t']);
+  assert.deepEqual(data.courses.t!.units.map((u) => u.id), ['unit:t']);
+  assert.deepEqual(data.manifest.legacyBooks, {});
+  // чтение без упражнений не блокируется
+  assert.deepEqual(data.courses.t!.units[0]!.lessons.map((l) => [l.id, l.exercises.length, l.cards.length]), [['lsn:r', 0, 1]]);
+  // скрытое остаётся в исходных данных, и результаты по нему переносятся
+  assert.equal(s.courses.length, 2);
+  assert.equal(data.idMap.course['ex:t-3'], 'none');
+  assert.deepEqual(data.idMap.shown, []);
+});
+
+test('настоящие данные: в каталоге нет курсов и разделов без уроков, genomics скрыт, чтение остаётся', () => {
+  const data = buildSiteData(real, 'v');
+  for (const c of data.manifest.courses) assert.ok(c.lessons > 0, c.slug);
+  for (const c of Object.values(data.courses)) for (const u of c.units) assert.ok(u.lessons.length > 0, `${c.slug}/${u.id}`);
+  assert.ok(!data.manifest.courses.some((c) => c.slug === 'genomics') && !data.courses.genomics);
+  const g = real.courses.find((c) => c.id === 'crs:genomics')!;
+  assert.equal(g.units.flatMap((u) => u.lessons.flatMap((l) => l.exercise_ids)).length, 16, 'исходные материалы genomics целы');
+  for (const slug of ['culture', 'ethogram']) {
+    const m = data.manifest.courses.find((c) => c.slug === slug)!;
+    assert.ok(m && m.lessons > 0 && m.exercises.draft + m.exercises.editorial + m.exercises.expert === 0, `${slug}: чтение есть, вопросов нет`);
+  }
+});
+
+// ───────── Старый прогресс ─────────
+
+test('прежний прогресс переносится для всех 300 заданий, в том числе скрытых; счётчик считает только доступные', () => {
+  const data = buildSiteData(real, 'v');
+  const legacy = { questions: Object.fromEntries(real.idMap.filter((m) => m.kind === 'question').map((m) => [m.legacy_id, { ok: false, n: 1, at: '2026-11-01T00:00:00Z' }])) };
+  assert.equal(Object.keys(legacy.questions).length, 300);
+  const r = migrateLegacy(emptyProgress(), JSON.stringify(legacy), data.idMap.map, data.idMap.course);
+  assert.equal(r.moved, 300);
+  assert.equal(r.skipped, 0);
+  assert.equal(mistakeCount(r.progress), 300, 'история хранится целиком');
+  const shown = new Set(data.idMap.shown);
+  const visible = mistakeCount(r.progress, shown);
+  assert.equal(visible, Object.keys(r.progress.ex).filter((id) => shown.has(id)).length);
+  assert.ok(visible < 300);
 });
