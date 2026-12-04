@@ -131,7 +131,7 @@ const exOf = new Map(real.banks.flatMap((b) => b.file.exercises).map((e) => [e.i
 test('список разрешённых заданий: без повторов и отсортирован; сомнительные в нём не стоят', () => {
   assert.equal(new Set(ALLOW).size, ALLOW.length);
   assert.deepEqual(ALLOW, [...ALLOW].sort());
-  assert.equal(ALLOW.length, 222); // 51 до курса «Анатомия»: −3 снятых (см. anatomy.test.ts), +24 подтверждённых; +25 в курсе «Этология», +12 в «Культуре», +26 в «Экологии» и «Охране», +30 в «Когнитивистике», +26 в «Таксономии» (ещё 2 были разрешены раньше и переписаны), +31 в «Ветеринарии»
+  assert.equal(ALLOW.length, 235); // 51 до курса «Анатомия»: −3 снятых (см. anatomy.test.ts), +24 подтверждённых; +25 в курсе «Этология», +12 в «Культуре», +26 в «Экологии» и «Охране», +30 в «Когнитивистике», +26 в «Таксономии» (ещё 2 были разрешены раньше и переписаны), +31 в «Ветеринарии», +13 в «Геномике»
   for (const id of DOUBTFUL) assert.ok(!ALLOW.includes(id), id);
 });
 
@@ -180,13 +180,14 @@ test('сайт: курс без доступных уроков и раздел 
   assert.deepEqual(data.idMap.shown, []);
 });
 
-test('настоящие данные: в каталоге нет курсов и разделов без уроков, genomics скрыт', () => {
+test('настоящие данные: в каталоге нет курсов и разделов без уроков', () => {
   const data = buildSiteData(real, 'v');
   for (const c of data.manifest.courses) assert.ok(c.lessons > 0, c.slug);
   for (const c of Object.values(data.courses)) for (const u of c.units) assert.ok(u.lessons.length > 0, `${c.slug}/${u.id}`);
-  assert.ok(!data.manifest.courses.some((c) => c.slug === 'genomics') && !data.courses.genomics);
   const g = real.courses.find((c) => c.id === 'crs:genomics')!;
-  assert.equal(g.units.flatMap((u) => u.lessons.flatMap((l) => l.exercise_ids)).length, 16, 'исходные материалы genomics целы');
+  assert.equal(g.units.flatMap((u) => u.lessons.flatMap((l) => l.exercise_ids)).length, 29, 'исходные материалы genomics целы');
+  const genC = data.manifest.courses.find((c) => c.slug === 'genomics')!;
+  assert.ok(genC && genC.exercises.draft === 13, 'genomics: 13 подтверждённых заданий');
   // «Анатомия», «Этология» и «Культура» — с подтверждёнными вопросами.
   const eth = data.manifest.courses.find((c) => c.slug === 'ethogram')!;
   assert.ok(eth && eth.lessons > 0 && eth.exercises.draft === 25, 'ethogram: 25 подтверждённых заданий');

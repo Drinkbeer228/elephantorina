@@ -948,6 +948,30 @@
         "title": "General quiz"
       },
       "src_hash": "4a16e9b00e63"
+    },
+    {
+      "id": "unit:genomics/cancer-resistance-and-tp53",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Cancer resistance and TP53"
+      },
+      "src_hash": "db4df12e5758"
+    },
+    {
+      "id": "unit:genomics/elephant-genome-sequencing",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Elephant genomes"
+      },
+      "src_hash": "92cede0e6e99"
     }
   ]
 }
