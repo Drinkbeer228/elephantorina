@@ -131,7 +131,7 @@ const exOf = new Map(real.banks.flatMap((b) => b.file.exercises).map((e) => [e.i
 test('список разрешённых заданий: без повторов и отсортирован; сомнительные в нём не стоят', () => {
   assert.equal(new Set(ALLOW).size, ALLOW.length);
   assert.deepEqual(ALLOW, [...ALLOW].sort());
-  assert.equal(ALLOW.length, 72); // 51 до курса «Анатомия»: −3 снятых (см. anatomy.test.ts), +24 подтверждённых
+  assert.equal(ALLOW.length, 97); // 51 до курса «Анатомия»: −3 снятых (см. anatomy.test.ts), +24 подтверждённых; +25 подтверждённых в курсе «Этология»
   for (const id of DOUBTFUL) assert.ok(!ALLOW.includes(id), id);
 });
 
@@ -187,10 +187,11 @@ test('настоящие данные: в каталоге нет курсов �
   assert.ok(!data.manifest.courses.some((c) => c.slug === 'genomics') && !data.courses.genomics);
   const g = real.courses.find((c) => c.id === 'crs:genomics')!;
   assert.equal(g.units.flatMap((u) => u.lessons.flatMap((l) => l.exercise_ids)).length, 16, 'исходные материалы genomics целы');
-  for (const slug of ['culture', 'ethogram']) {
-    const m = data.manifest.courses.find((c) => c.slug === slug)!;
-    assert.ok(m && m.lessons > 0 && m.exercises.draft + m.exercises.editorial + m.exercises.expert === 0, `${slug}: чтение есть, вопросов нет`);
-  }
+  // «Культура» остаётся курсом для чтения; «Этология» (как и «Анатомия») теперь с подтверждёнными вопросами.
+  const m = data.manifest.courses.find((c) => c.slug === 'culture')!;
+  assert.ok(m && m.lessons > 0 && m.exercises.draft + m.exercises.editorial + m.exercises.expert === 0, 'culture: чтение есть, вопросов нет');
+  const eth = data.manifest.courses.find((c) => c.slug === 'ethogram')!;
+  assert.ok(eth && eth.lessons > 0 && eth.exercises.draft === 25, 'ethogram: 25 подтверждённых заданий');
 });
 
 // ───────── Старый прогресс ─────────
