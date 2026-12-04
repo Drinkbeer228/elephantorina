@@ -972,6 +972,18 @@
         "title": "Elephant genomes"
       },
       "src_hash": "92cede0e6e99"
+    },
+    {
+      "id": "unit:paleontology/late-pleistocene-finds",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Late Pleistocene finds"
+      },
+      "src_hash": "8b869b4d0570"
     }
   ]
 }

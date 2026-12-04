@@ -69,7 +69,7 @@
 чтобы она не расходилась с `content/`.
 
 ## Курсы, написанные вручную
-Курс из `CURATED` в `scripts/content/distribute.ts` (сейчас `crs:anatomy`, `crs:ethogram`, `crs:culture`, `crs:ecology`, `crs:conservation`, `crs:cognition`, `crs:taxonomy`, `crs:veterinary` и `crs:genomics`) раскладка не трогает: его файл правят вручную.
+Курс из `CURATED` в `scripts/content/distribute.ts` (сейчас `crs:anatomy`, `crs:ethogram`, `crs:culture`, `crs:ecology`, `crs:conservation`, `crs:cognition`, `crs:taxonomy`, `crs:veterinary`, `crs:genomics` и `crs:paleontology`) раскладка не трогает: его файл правят вручную.
 Карточки пишутся по источникам урока, подтверждения `exercise_support` — по правилу из `src/content-model/taught.ts`. Старая теория
 остаётся в уроках `…-legacy` без заданий. Список разрешённых заданий (`taught.allowlist.json`) обновляют вместе с подтверждением
 и числом в `taught.test.ts`. Подробности и аудит заданий — [`anatomy-course.md`](anatomy-course.md); у «Этологии» и «Культуры» тот же порядок (4–8 уроков с карточками по источникам, 25 заданий в тесте; уроки — в `content/courses/ethogram.json`).
