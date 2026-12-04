@@ -15,6 +15,11 @@ import { SCHEMA_VERSION, type Course, type Exercise, type IntroCard, type Lesson
 import { CONTENT, ROOT, loadContent } from './lib';
 
 const set = loadContent();
+/**
+ * Курсы, написанные вручную (карточки по источникам, подтверждения, свой порядок уроков). Раскладка их не пересобирает:
+ * файл курса остаётся как есть. Без этого повторный запуск вернул бы курс к автоматической нарезке по 5 заданий.
+ */
+const CURATED = new Set(['anatomy']);
 const catalog = JSON.parse(readFileSync(join(ROOT, 'src/bank/books.json'), 'utf8')) as Catalog;
 const bankOf = new Map(set.banks.map((b) => [b.path, b.file]));
 const DRAFT = { status: 'draft' as const };
@@ -104,6 +109,14 @@ unitsU.push({ id: 'unit:general-quiz', title: 'Общая викторина', l
 courses.push({ id: 'crs:unassigned', title: 'Материал без книги', subtitle: 'Вопросы и теория старого курса, которым ещё не нашлась книга библиотеки. Источников у них нет.', level: 'beginner', sources: [], units: unitsU, review: { ...DRAFT } });
 
 mkdirSync(join(CONTENT, 'courses'), { recursive: true });
+// Вручную написанные курсы берём из прежнего файла целиком.
+for (const id of CURATED) {
+  const path = join(CONTENT, 'courses', `${id}.json`);
+  const kept = (JSON.parse(readFileSync(path, 'utf8')) as { courses: Course[] }).courses[0]!;
+  const at = courses.findIndex((c) => c.id === `crs:${id}`);
+  if (at < 0) throw new Error(`курс ${id} не найден в раскладке`);
+  courses[at] = kept;
+}
 // Подтверждения «этому учили в уроке» (taught.ts) ставит человек; раскладка их не теряет. Остаются только те, что и в новой раскладке верны.
 const prevSupport = new Map<string, NonNullable<Lesson['exercise_support']>>();
 for (const f of readdirSync(join(CONTENT, 'courses'))) {

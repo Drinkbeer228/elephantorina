@@ -131,7 +131,7 @@ const exOf = new Map(real.banks.flatMap((b) => b.file.exercises).map((e) => [e.i
 test('список разрешённых заданий: без повторов и отсортирован; сомнительные в нём не стоят', () => {
   assert.equal(new Set(ALLOW).size, ALLOW.length);
   assert.deepEqual(ALLOW, [...ALLOW].sort());
-  assert.equal(ALLOW.length, 51);
+  assert.equal(ALLOW.length, 72); // 51 до курса «Анатомия»: −3 снятых (см. anatomy.test.ts), +24 подтверждённых
   for (const id of DOUBTFUL) assert.ok(!ALLOW.includes(id), id);
 });
 

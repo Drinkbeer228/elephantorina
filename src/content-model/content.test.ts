@@ -23,7 +23,7 @@ test('перенесено всё: 284 ручных вопроса и случа
   const tm = allTerms(set);
   const unassigned = set.banks.find((b) => b.path === 'bank/_unassigned.json')!.file.exercises;
   assert.equal(unassigned.length, 16);
-  assert.equal(ex.filter((x) => !x.id.startsWith('ex:who-')).length - unassigned.length, 284);
+  assert.equal(ex.filter((x) => !x.id.startsWith('ex:who-') && !x.id.startsWith('ex:anat-')).length - unassigned.length, 284);
   assert.equal(tm.filter((x) => !x.id.startsWith('tm:who-')).length, 198);
   assert.equal(set.sources.filter((x) => x.id.startsWith('src:elephantology/')).length, 63);
 });
@@ -54,7 +54,7 @@ test('прежние id вопросов на термины (`term:<id>`) ве�
 });
 
 test('перенесённое из старого банка — только черновики и в публикацию не попадает', () => {
-  const old = [...allExercises(set), ...allTerms(set)].filter((x) => !x.id.startsWith('ex:who-') && !x.id.startsWith('tm:who-'));
+  const old = [...allExercises(set), ...allTerms(set)].filter((x) => !x.id.startsWith('ex:who-') && !x.id.startsWith('ex:anat-') && !x.id.startsWith('tm:who-'));
   assert.equal(old.length, 300 + 198);
   assert.ok(old.every((x) => !isVerified(x)));
   const b = buildBundle(set);
@@ -63,9 +63,12 @@ test('перенесённое из старого банка — только �
 });
 
 test('у каждого перенесённого задания с книгой есть ссылка на источник-статью (не проверенная)', () => {
+  // Задания, переписанные в курсе «Анатомия» под проверенные источники, ссылаются уже на статьи-источники (см. anatomy.test.ts).
+  const rewritten = new Set(set.courses.filter((c) => c.id === 'crs:anatomy').flatMap((c) => c.units.flatMap((u) => u.lessons.flatMap((l) => Object.keys(l.exercise_support ?? {})))));
   for (const { path, file } of set.banks) {
-    if (path === 'bank/_unassigned.json' || path.startsWith('bank/pilot/')) continue;
+    if (path === 'bank/_unassigned.json' || path.startsWith('bank/pilot/') || path === 'bank/anatomy/_curated.json') continue;
     for (const x of [...file.exercises, ...file.terms]) {
+      if (rewritten.has(x.id)) continue;
       assert.equal(x.source_refs.length, 1, x.id);
       assert.equal(x.source_refs[0].verified, false);
       assert.equal(x.source_refs[0].source_id, file.source_id);

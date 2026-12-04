@@ -754,6 +754,237 @@
       "citation": "IUCN (2021, 25 марта). African elephant species now Endangered and Critically Endangered — IUCN Red List. Пресс-релиз. https://iucn.org/news/species/202103/african-elephant-species-now-endangered-and-critically-endangered-iucn-red-list",
       "checked_via": "Страница пресс-релиза открыта и прочитана; дата и текст сверены",
       "checked_at": "2026-12-02"
+    },
+    {
+      "id": "src:schulz-2022",
+      "kind": "paper",
+      "title": "Skin wrinkles and folds enable asymmetric stretch in the elephant trunk",
+      "authors": [
+        "Schulz A. K.",
+        "Boyle M.",
+        "Boyle C.",
+        "et al."
+      ],
+      "year": 2022,
+      "doi": "10.1073/pnas.2122563119",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Schulz A. K. et al. (2022). Skin wrinkles and folds enable asymmetric stretch in the elephant trunk. Proceedings of the National Academy of Sciences, 119(31), e2122563119. https://doi.org/10.1073/pnas.2122563119",
+      "checked_via": "Crossref и Europe PMC (PMC9351381): выходные данные и аннотация",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:myhrvold-2012",
+      "kind": "paper",
+      "title": "What Is the Use of Elephant Hair?",
+      "authors": [
+        "Myhrvold C. L.",
+        "Stone H. A.",
+        "Bou-Zeid E."
+      ],
+      "year": 2012,
+      "doi": "10.1371/journal.pone.0047018",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Myhrvold C. L., Stone H. A., Bou-Zeid E. (2012). What Is the Use of Elephant Hair? PLoS ONE, 7(10), e47018. https://doi.org/10.1371/journal.pone.0047018",
+      "checked_via": "Crossref и Europe PMC (PMC3468452): выходные данные, аннотация и открытый полный текст",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:martins-2018",
+      "kind": "paper",
+      "title": "Locally-curved geometry generates bending cracks in the African elephant skin",
+      "authors": [
+        "Martins A. F.",
+        "Bennett N. C.",
+        "Clavel S.",
+        "et al."
+      ],
+      "year": 2018,
+      "doi": "10.1038/s41467-018-06257-3",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Martins A. F. et al. (2018). Locally-curved geometry generates bending cracks in the African elephant skin. Nature Communications, 9, 3865. https://doi.org/10.1038/s41467-018-06257-3",
+      "checked_via": "Crossref и Europe PMC (PMC6168576): выходные данные и аннотация",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:rasmussen-1984",
+      "kind": "paper",
+      "title": "Testosterone and Dihydrotestosterone Concentrations in Elephant Serum and Temporal Gland Secretions",
+      "authors": [
+        "Rasmussen L. E.",
+        "Buss I. O.",
+        "Hess D. L.",
+        "Schmidt M. J."
+      ],
+      "year": 1984,
+      "doi": "10.1095/biolreprod30.2.352",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Rasmussen L. E., Buss I. O., Hess D. L., Schmidt M. J. (1984). Testosterone and Dihydrotestosterone Concentrations in Elephant Serum and Temporal Gland Secretions. Biology of Reproduction, 30(2), 352–362. https://doi.org/10.1095/biolreprod30.2.352",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация (полный текст закрыт)",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:weissengruber-2006",
+      "kind": "paper",
+      "title": "The structure of the cushions in the feet of African elephants (Loxodonta africana)",
+      "authors": [
+        "Weissengruber G. E.",
+        "Egger G. F.",
+        "Hutchinson J. R.",
+        "et al."
+      ],
+      "year": 2006,
+      "doi": "10.1111/j.1469-7580.2006.00648.x",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Weissengruber G. E. et al. (2006). The structure of the cushions in the feet of African elephants (Loxodonta africana). Journal of Anatomy, 209(6), 781–792. https://doi.org/10.1111/j.1469-7580.2006.00648.x",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация (полный текст закрыт)",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:hutchinson-2011",
+      "kind": "paper",
+      "title": "From Flat Foot to Fat Foot: Structure, Ontogeny, Function, and Evolution of Elephant \"Sixth Toes\"",
+      "authors": [
+        "Hutchinson J. R.",
+        "Delmer C.",
+        "Miller C. E.",
+        "Hildebrandt T.",
+        "Pitsillides A. A.",
+        "Boyde A."
+      ],
+      "year": 2011,
+      "doi": "10.1126/science.1211437",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Hutchinson J. R. et al. (2011). From Flat Foot to Fat Foot: Structure, Ontogeny, Function, and Evolution of Elephant \"Sixth Toes\". Science, 334(6063), 1699–1703. https://doi.org/10.1126/science.1211437",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация (полный текст закрыт)",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:ren-2010",
+      "kind": "paper",
+      "title": "Integration of biomechanical compliance, leverage, and power in elephant limbs",
+      "authors": [
+        "Ren L.",
+        "Miller C. E.",
+        "Lair R.",
+        "Hutchinson J. R."
+      ],
+      "year": 2010,
+      "doi": "10.1073/pnas.0911396107",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Ren L., Miller C. E., Lair R., Hutchinson J. R. (2010). Integration of biomechanical compliance, leverage, and power in elephant limbs. Proceedings of the National Academy of Sciences, 107(15), 7078–7082. https://doi.org/10.1073/pnas.0911396107",
+      "checked_via": "Crossref и Europe PMC (PMC2872429): выходные данные и аннотация",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:weissengruber-2005",
+      "kind": "paper",
+      "title": "Structure and innervation of the tusk pulp in the African elephant (Loxodonta africana)",
+      "authors": [
+        "Weissengruber G. E.",
+        "Egerbacher M.",
+        "Forstenpointner G."
+      ],
+      "year": 2005,
+      "doi": "10.1111/j.1469-7580.2005.00401.x",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Weissengruber G. E., Egerbacher M., Forstenpointner G. (2005). Structure and innervation of the tusk pulp in the African elephant (Loxodonta africana). Journal of Anatomy, 206(4), 387–393. https://doi.org/10.1111/j.1469-7580.2005.00401.x",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация (полный текст закрыт)",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:west-2001",
+      "kind": "paper",
+      "title": "Snorkel breathing in the elephant explains the unique anatomy of its pleura",
+      "authors": [
+        "West J. B."
+      ],
+      "year": 2001,
+      "doi": "10.1016/S0034-5687(01)00203-1",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "West J. B. (2001). Snorkel breathing in the elephant explains the unique anatomy of its pleura. Respiration Physiology, 126(1), 1–8. https://doi.org/10.1016/S0034-5687(01)00203-1",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация (полный текст закрыт)",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:west-2003",
+      "kind": "paper",
+      "title": "Fetal lung development in the elephant reflects the adaptations required for snorkeling in adult life",
+      "authors": [
+        "West J. B.",
+        "Fu Z.",
+        "Gaeth A. P.",
+        "Short R. V."
+      ],
+      "year": 2003,
+      "doi": "10.1016/S1569-9048(03)00199-X",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "West J. B., Fu Z., Gaeth A. P., Short R. V. (2003). Fetal lung development in the elephant reflects the adaptations required for snorkeling in adult life. Respiratory Physiology & Neurobiology, 138(2–3), 325–333. https://doi.org/10.1016/S1569-9048(03)00199-X",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация (полный текст закрыт)",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:herbst-2012",
+      "kind": "paper",
+      "title": "How Low Can You Go? Physical Production Mechanism of Elephant Infrasonic Vocalizations",
+      "authors": [
+        "Herbst C. T.",
+        "Stoeger A. S.",
+        "Frey R.",
+        "Lohscheller J.",
+        "Titze I. R.",
+        "Gumpenberger M.",
+        "Fitch W. T."
+      ],
+      "year": 2012,
+      "doi": "10.1126/science.1219712",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Herbst C. T. et al. (2012). How Low Can You Go? Physical Production Mechanism of Elephant Infrasonic Vocalizations. Science, 337(6094), 595–599. https://doi.org/10.1126/science.1219712",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация (полный текст закрыт)",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:hodges-1998",
+      "kind": "paper",
+      "title": "Endocrinology of the ovarian cycle and pregnancy in the Asian (Elephas maximus) and African (Loxodonta africana) elephant",
+      "authors": [
+        "Hodges J. K."
+      ],
+      "year": 1998,
+      "doi": "10.1016/S0378-4320(98)00123-7",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Hodges J. K. (1998). Endocrinology of the ovarian cycle and pregnancy in the Asian (Elephas maximus) and African (Loxodonta africana) elephant. Animal Reproduction Science, 53(1–4), 3–18. https://doi.org/10.1016/S0378-4320(98)00123-7",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация (полный текст закрыт)",
+      "checked_at": "2026-12-04"
+    },
+    {
+      "id": "src:clauss-2003",
+      "kind": "paper",
+      "title": "Studies on feed digestibilities in captive Asian elephants (Elephas maximus)",
+      "authors": [
+        "Clauss M.",
+        "Loehlein W.",
+        "Kienzle E.",
+        "Wiesner H."
+      ],
+      "year": 2003,
+      "doi": "10.1046/j.1439-0396.2003.00429.x",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Clauss M., Loehlein W., Kienzle E., Wiesner H. (2003). Studies on feed digestibilities in captive Asian elephants (Elephas maximus). Journal of Animal Physiology and Animal Nutrition, 87(3–4), 160–173. https://doi.org/10.1046/j.1439-0396.2003.00429.x",
+      "checked_via": "Crossref и Europe PMC: выходные данные и аннотация (полный текст закрыт)",
+      "checked_at": "2026-12-04"
     }
   ]
 }
