@@ -21,6 +21,8 @@ const ls = longestShare(ex);
 console.log(`источников ${set.sources.length}; упражнений ${ex.length}; терминов ${tm.length}; курсов ${set.courses.length}; прежних id в таблице ${set.idMap.length}`);
 console.log(`проверено (verified) ${ex.length + tm.length - draft}, черновиков ${draft}, без источника ${noSrc}`);
 console.log(`правильный вариант строго самый длинный: ${(ls.share * 100).toFixed(0)}% из ${ls.n}`);
+const untaught = findings.filter((x) => x.code === 'exercise_not_taught');
+console.log(`в тест идёт заданий, подтверждённых карточками урока: ${set.courses.flatMap((c) => c.units.flatMap((u) => u.lessons)).reduce((a, l) => a + Object.keys(l.exercise_support ?? {}).length, 0)}; не идёт (нет подтверждения в карточках): ${untaught.length}`);
 console.log(`ошибок ${errors.length}, предупреждений ${warnings.length}`);
 const tf = validateTranslations(set, (set.translations ?? []).map((t) => t.file));
 for (const [lang, d] of Object.entries(buildLangData(set))) {

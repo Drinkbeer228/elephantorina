@@ -3,6 +3,7 @@
  * Не читает диск: набор приходит готовым (`ContentSet`), чтобы проверка работала и в тестах, и в сборке.
  */
 import { checkExercise, checkLongestShare, checkPositionBalance, type Issue } from './quality';
+import { checkSupport } from './taught';
 import { SCHEMA_VERSION, type BankFile, type ContentSet, type Exercise, type Term } from './types';
 
 export interface Finding extends Issue {
@@ -23,7 +24,7 @@ const KEYS = {
   review: ['status', 'level', 'reviewer', 'reviewed_at', 'notes'],
   course: ['id', 'title', 'subtitle', 'discipline', 'level', 'sources', 'units', 'review'],
   unit: ['id', 'title', 'library_book_id', 'lessons'],
-  lesson: ['id', 'title', 'auto_title', 'review', 'origin', 'legacy_lesson_ids', 'intro_cards', 'source_ids', 'exercise_ids', 'term_ids'],
+  lesson: ['id', 'title', 'auto_title', 'review', 'origin', 'legacy_lesson_ids', 'intro_cards', 'source_ids', 'exercise_ids', 'exercise_support', 'term_ids'],
   bank: ['schema', 'source_id', 'exercises', 'terms'],
 };
 
@@ -157,6 +158,11 @@ export function validateContent(set: ContentSet): Finding[] {
           const e = exById.get(id);
           if (!e) out.push(f('error', 'exercise_missing', lw, `упражнения «${id}» нет`));
           else if (c.review.status === 'verified' && !isVerified(e)) out.push(f('error', 'verified_course_draft_item', lw, `проверенный курс содержит черновик «${id}»`));
+        }
+        // Тест проверяет только то, чему учили в уроке (taught.ts): ошибочное подтверждение — ошибка, его отсутствие — отчёт.
+        for (const p of checkSupport(l, exById)) out.push(f('error', p.code, lw, p.message));
+        for (const id of l.exercise_ids) {
+          if (!l.exercise_support?.[id]) out.push(f('warning', 'exercise_not_taught', lw, `«${id}» в тест не идёт: в карточках урока нет подтверждения ответа`));
         }
         for (const id of l.term_ids ?? []) {
           const t = tmById.get(id);

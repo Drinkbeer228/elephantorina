@@ -4,7 +4,7 @@ import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadManifest, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
-import { hash, href, optionOrder, termQuestions } from './logic';
+import { href, optionOrder, reviewPool, termQuestions } from './logic';
 import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
 import { Markup } from './md';
 import { getProgress, updateProgress } from './state';
@@ -63,10 +63,9 @@ function buildSteps(lesson: SiteLesson, course: SiteCourse, ov: CourseOverlay | 
 
 const REVIEW_SIZE = 8;
 
-/** Урок «Повторение раздела»: до 8 заданий раздела; набор меняется каждый день. */
+/** Урок «Повторение раздела»: до 8 заданий из пройденных уроков раздела; набор меняется каждый день. */
 function reviewLesson(unit: SiteCourse['units'][number], day: string): SiteLesson {
-  const all = unit.lessons.flatMap((l) => l.exercises);
-  const picked = [...all].sort((a, b) => hash(`${a.id}${day}`) - hash(`${b.id}${day}`)).slice(0, REVIEW_SIZE);
+  const picked = reviewPool(unit, (id) => !!getProgress().lessons[id]?.done, day, REVIEW_SIZE);
   const status = picked.length && picked.every((e) => shownStatus(e.review) !== 'draft') ? 'editorial' : 'draft';
   return { id: `${REVIEW_PREFIX}${unit.id}`, title: '', status, review: { status: 'draft' }, cards: [], source_ids: [], legacy_lesson_ids: [], exercises: picked, terms: [] };
 }

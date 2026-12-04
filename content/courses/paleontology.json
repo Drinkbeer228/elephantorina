@@ -120,7 +120,15 @@
               "exercise_ids": [
                 "ex:step-8-43-1-4",
                 "ex:step-8-43-1-6"
-              ]
+              ],
+              "exercise_support": {
+                "ex:step-8-43-1-4": [
+                  {
+                    "card": 1,
+                    "quote": "Смена филогенетического древа:** Секвенирование ядерного генома показало, что *Palaeoloxodon antiquus* генетически наиболее близок **не к азиатскому слону, а к современному лесному африканскому слону (*Loxodonta cyclotis*)**."
+                  }
+                ]
+              }
             },
             {
               "id": "lsn:paleontology/paleogenomics-vs-paleoproteomics-systematics-terms",
@@ -196,7 +204,15 @@
                 "ex:step-4-4-1-2",
                 "ex:step-8-44-1-4",
                 "ex:step-8-44-1-6"
-              ]
+              ],
+              "exercise_support": {
+                "ex:step-8-44-1-4": [
+                  {
+                    "card": 2,
+                    "quote": "Воспаление пульпы вызывает тяжелый остеомиелит альвеолярного отростка верхней челюсти, свищи и образование вторичного хаотичного остеодентина («патологических жемчужин» или остеодентом), блокирующих канал."
+                  }
+                ]
+              }
             },
             {
               "id": "lsn:paleontology/skeletal-paleopathology-and-biomechanics-terms",

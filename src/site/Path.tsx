@@ -19,7 +19,8 @@ const REVIEW_MIN = 3;
 
 interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review'; lesson?: SiteLesson; done: boolean }
 
-const unitExercises = (u: SiteCourse['units'][number]) => u.lessons.reduce((a, l) => a + l.exercises.length, 0);
+/** Повторение раздела появляется, когда в пройденных уроках раздела набралось достаточно заданий. */
+const doneExercises = (u: SiteCourse['units'][number], p: P) => u.lessons.reduce((a, l) => a + (p.lessons[l.id]?.done ? l.exercises.length : 0), 0);
 const lessonIcon = (l: SiteLesson) => (l.exercises.length ? <IconStar /> : l.terms.length ? <IconCards /> : <IconBook />);
 
 /** Экран «Путь»: раздел курса за разделом, круглые узлы уроков, слонёнок, нажатие открывает карточку урока. */
@@ -45,7 +46,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   const nodes: NodeInfo[] = [];
   course.units.forEach((u, ui) => {
-    const hasReview = unitExercises(u) >= REVIEW_MIN;
+    const hasReview = doneExercises(u, p) >= REVIEW_MIN;
     const total = u.lessons.length + (hasReview ? 1 : 0);
     u.lessons.forEach((l, i) => nodes.push({ id: l.id, unitIndex: ui, indexInUnit: i, unitTotal: total, kind: 'lesson', lesson: l, done: !!p.lessons[l.id]?.done }));
     if (hasReview) nodes.push({ id: `${REVIEW_PREFIX}${u.id}`, unitIndex: ui, indexInUnit: u.lessons.length, unitTotal: total, kind: 'review', done: !!p.lessons[`${REVIEW_PREFIX}${u.id}`]?.done });
@@ -98,7 +99,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                         <h3 {...(ruNode ? { lang: 'ru' } : {})}>{title}</h3>
                         <div className="sub">{t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}</div>
                         <div className="row tight">
-                          {n.kind === 'review' ? <span className="sub">{t('path.reviewOf', { n: unitExercises(u) })}</span> : (
+                          {n.kind === 'review' ? <span className="sub">{t('path.reviewOf', { n: doneExercises(u, p) })}</span> : (
                             <>
                               <span className="sub">{[n.lesson!.cards.length ? `${n.lesson!.cards.length} ${tp('card', n.lesson!.cards.length)}` : '', n.lesson!.exercises.length ? `${n.lesson!.exercises.length} ${tp('task', n.lesson!.exercises.length)}` : '', n.lesson!.terms.length ? `${n.lesson!.terms.length} ${tp('term', n.lesson!.terms.length)}` : ''].filter(Boolean).join(' · ')}</span>
                               <StatusBadge status={n.lesson!.status} small />{ll!.translated && ll!.tstatus && <TransBadge status={ll!.tstatus} small />}

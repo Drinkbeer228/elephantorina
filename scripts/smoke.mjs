@@ -87,13 +87,14 @@ for (const c of manifest.courses) {
 }
 console.log(`пройдено уроков: ${lessons}, шагов: ${steps}`);
 ok(lessons === manifest.stats.lessons, `прошли все ${manifest.stats.lessons} уроков`);
-ok(badges > 300, 'у каждого разбора есть метка состояния');
+const shownEx = manifest.stats.exercises.draft + manifest.stats.exercises.editorial + manifest.stats.exercises.expert;
+ok(shownEx > 0 && badges >= shownEx, `у каждого разбора есть метка состояния (${badges} из ${shownEx} заданий)`);
 
 // Опыт и серия появились.
 await goto(page, BASE + '#/profile');
 await page.waitForSelector('.stat');
 const xp = Number((await page.locator('.stat b').first().textContent()).trim());
-ok(xp >= 1000, `профиль: опыт набран (${xp})`);
+ok(xp >= lessons * 10, `профиль: опыт набран (${xp} за ${lessons} уроков)`);
 ok(Number((await page.locator('.stat b').nth(1).textContent()).trim()) >= 1, 'профиль: серия дней');
 await page.locator('.opts-seg button:has-text("Светлая")').click();
 ok((await page.getAttribute('html', 'data-theme')) === 'light', 'профиль: светлая тема включается');

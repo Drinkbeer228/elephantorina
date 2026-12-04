@@ -152,7 +152,15 @@
               "exercise_ids": [
                 "ex:step-8-38-1-4",
                 "ex:step-8-38-1-6"
-              ]
+              ],
+              "exercise_support": {
+                "ex:step-8-38-1-4": [
+                  {
+                    "card": 0,
+                    "quote": "Тектонический контакт:** Около **19–18 миллионов лет назад** (ранний миоцен) в результате столкновения Афро-Аравийской литосферной плиты с Анатолийско-Евразийским континентальным блоком произошло закрытие океана Тетис в районе современного Ближнего Востока."
+                  }
+                ]
+              }
             },
             {
               "id": "lsn:taxonomy/gomphotheriidae-and-amebelodontidae-evolution-terms",
@@ -228,7 +236,15 @@
                 "ex:step-4-2-1-2",
                 "ex:step-8-42-1-4",
                 "ex:step-8-42-1-6"
-              ]
+              ],
+              "exercise_support": {
+                "ex:step-4-2-1-2": [
+                  {
+                    "card": 0,
+                    "quote": "Palaeoloxodon falconeri (Сицилия):** Предок *Palaeoloxodon antiquus* (массой до 13 тонн) на Сицилии уменьшился до **100 см в плечах** и массы **150–300 кг**."
+                  }
+                ]
+              }
             },
             {
               "id": "lsn:taxonomy/mammuthus-evolution-and-island-dwarfism-terms",
@@ -423,7 +439,15 @@
               "exercise_ids": [
                 "ex:step-8-37-1-4",
                 "ex:step-8-37-1-6"
-              ]
+              ],
+              "exercise_support": {
+                "ex:step-8-37-1-4": [
+                  {
+                    "card": 0,
+                    "quote": "в 2009 году Эммануэль Жебран (*Emmanuel Gheerbrant*) описал ископаемые останки **Eritherium azouzorum**"
+                  }
+                ]
+              }
             },
             {
               "id": "lsn:taxonomy/proboscidea-early-evolution-and-stem-groups-terms",
@@ -499,7 +523,15 @@
                 "ex:step-3-20-1-4",
                 "ex:step-3-20-1-6",
                 "ex:step-4-1-1-2"
-              ]
+              ],
+              "exercise_support": {
+                "ex:step-4-1-1-2": [
+                  {
+                    "card": 3,
+                    "quote": "Смещающийся зубной конвейер:** Появление полифиодонтии (горизонтальной смены 6 генераций моляров) позволило хоботным освоить жесткую злаковую растительность саванн и степей."
+                  }
+                ]
+              }
             },
             {
               "id": "lsn:taxonomy/proboscidea-evolution-and-phylogeny-terms",

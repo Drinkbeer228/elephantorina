@@ -13,6 +13,15 @@ export function optionOrder(id: string, n: number, attempt: number): number[] {
   return idx.map((i) => [i, hash(`${id}#${attempt}#${i}`)] as const).sort((a, b) => a[1] - b[1]).map(([i]) => i);
 }
 
+/**
+ * Задания для «Повторения раздела»: только из пройденных уроков, чтобы не спрашивать то, чего пользователь ещё не изучал.
+ * Набор меняется каждый день.
+ */
+export function reviewPool<E extends { id: string }>(unit: { lessons: { id: string; exercises: E[] }[] }, isDone: (lessonId: string) => boolean, day: string, size: number): E[] {
+  const all = unit.lessons.filter((l) => isDone(l.id)).flatMap((l) => l.exercises);
+  return [...all].sort((a, b) => hash(`${a.id}${day}`) - hash(`${b.id}${day}`)).slice(0, size);
+}
+
 export interface Choice { id: string; prompt: string; options: string[]; answer: number; explanation: string; notes: (string | null)[]; termId?: string }
 
 /** Вопросы «Что означает …?» из терминов: верное определение и три чужих того же курса (или того же урока). */

@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { COURSES_DATA } from '../../src/bank/legacy/coursesData';
 import { LESSON_LINKS } from '../../src/bank/lessonLinks';
 import type { Catalog } from '../../src/bank/build';
+import { checkSupport } from '../../src/content-model/taught';
 import { SCHEMA_VERSION, type Course, type Exercise, type IntroCard, type Lesson, type Term, type Unit } from '../../src/content-model/types';
 import { CONTENT, ROOT, loadContent } from './lib';
 
@@ -103,6 +104,19 @@ unitsU.push({ id: 'unit:general-quiz', title: 'Общая викторина', l
 courses.push({ id: 'crs:unassigned', title: 'Материал без книги', subtitle: 'Вопросы и теория старого курса, которым ещё не нашлась книга библиотеки. Источников у них нет.', level: 'beginner', sources: [], units: unitsU, review: { ...DRAFT } });
 
 mkdirSync(join(CONTENT, 'courses'), { recursive: true });
+// Подтверждения «этому учили в уроке» (taught.ts) ставит человек; раскладка их не теряет. Остаются только те, что и в новой раскладке верны.
+const prevSupport = new Map<string, NonNullable<Lesson['exercise_support']>>();
+for (const f of readdirSync(join(CONTENT, 'courses'))) {
+  const old = JSON.parse(readFileSync(join(CONTENT, 'courses', f), 'utf8')) as { courses: Course[] };
+  for (const l of old.courses.flatMap((c) => c.units.flatMap((u) => u.lessons))) if (l.exercise_support) prevSupport.set(l.id, l.exercise_support);
+}
+for (const l of courses.flatMap((c) => c.units.flatMap((u) => u.lessons))) {
+  const old = prevSupport.get(l.id);
+  if (!old) continue;
+  const bad = new Set(checkSupport({ ...l, exercise_support: old }, allEx).map((x) => x.exerciseId));
+  const kept = Object.fromEntries(Object.entries(old).filter(([id]) => !bad.has(id) && l.exercise_ids.includes(id)));
+  if (Object.keys(kept).length) l.exercise_support = kept;
+}
 for (const f of readdirSync(join(CONTENT, 'courses'))) rmSync(join(CONTENT, 'courses', f));
 for (const c of courses) writeFileSync(join(CONTENT, 'courses', `${c.id.replace('crs:', '')}.json`), JSON.stringify({ schema: SCHEMA_VERSION, courses: [c] }, null, 2) + '\n');
 const L = courses.flatMap((c) => c.units.flatMap((u) => u.lessons));
