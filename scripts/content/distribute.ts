@@ -19,7 +19,7 @@ const set = loadContent();
  * Курсы, написанные вручную (карточки по источникам, подтверждения, свой порядок уроков). Раскладка их не пересобирает:
  * файл курса остаётся как есть. Без этого повторный запуск вернул бы курс к автоматической нарезке по 5 заданий.
  */
-const CURATED = new Set(['anatomy', 'ethogram', 'culture']);
+const CURATED = new Set(['anatomy', 'ethogram', 'culture', 'ecology', 'conservation']);
 const catalog = JSON.parse(readFileSync(join(ROOT, 'src/bank/books.json'), 'utf8')) as Catalog;
 const bankOf = new Map(set.banks.map((b) => [b.path, b.file]));
 const DRAFT = { status: 'draft' as const };

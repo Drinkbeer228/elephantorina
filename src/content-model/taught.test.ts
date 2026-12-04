@@ -131,7 +131,7 @@ const exOf = new Map(real.banks.flatMap((b) => b.file.exercises).map((e) => [e.i
 test('список разрешённых заданий: без повторов и отсортирован; сомнительные в нём не стоят', () => {
   assert.equal(new Set(ALLOW).size, ALLOW.length);
   assert.deepEqual(ALLOW, [...ALLOW].sort());
-  assert.equal(ALLOW.length, 109); // 51 до курса «Анатомия»: −3 снятых (см. anatomy.test.ts), +24 подтверждённых; +25 в курсе «Этология», +12 в курсе «Культура»
+  assert.equal(ALLOW.length, 135); // 51 до курса «Анатомия»: −3 снятых (см. anatomy.test.ts), +24 подтверждённых; +25 в курсе «Этология», +12 в «Культуре», +26 в «Экологии» и «Охране»
   for (const id of DOUBTFUL) assert.ok(!ALLOW.includes(id), id);
 });
 
@@ -192,6 +192,10 @@ test('настоящие данные: в каталоге нет курсов �
   assert.ok(eth && eth.lessons > 0 && eth.exercises.draft === 25, 'ethogram: 25 подтверждённых заданий');
   const cul = data.manifest.courses.find((c) => c.slug === 'culture')!;
   assert.ok(cul && cul.lessons > 0 && cul.exercises.draft === 12, 'culture: 12 подтверждённых заданий');
+  const ecoC = data.manifest.courses.find((c) => c.slug === 'ecology')!;
+  assert.ok(ecoC && ecoC.exercises.draft === 8, 'ecology: 8 подтверждённых заданий');
+  const conC = data.manifest.courses.find((c) => c.slug === 'conservation')!;
+  assert.ok(conC && conC.exercises.draft === 21, 'conservation: 21 подтверждённое задание');
 });
 
 // ───────── Старый прогресс ─────────
