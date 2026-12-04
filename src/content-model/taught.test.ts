@@ -131,7 +131,7 @@ const exOf = new Map(real.banks.flatMap((b) => b.file.exercises).map((e) => [e.i
 test('список разрешённых заданий: без повторов и отсортирован; сомнительные в нём не стоят', () => {
   assert.equal(new Set(ALLOW).size, ALLOW.length);
   assert.deepEqual(ALLOW, [...ALLOW].sort());
-  assert.equal(ALLOW.length, 97); // 51 до курса «Анатомия»: −3 снятых (см. anatomy.test.ts), +24 подтверждённых; +25 подтверждённых в курсе «Этология»
+  assert.equal(ALLOW.length, 109); // 51 до курса «Анатомия»: −3 снятых (см. anatomy.test.ts), +24 подтверждённых; +25 в курсе «Этология», +12 в курсе «Культура»
   for (const id of DOUBTFUL) assert.ok(!ALLOW.includes(id), id);
 });
 
@@ -180,18 +180,18 @@ test('сайт: курс без доступных уроков и раздел 
   assert.deepEqual(data.idMap.shown, []);
 });
 
-test('настоящие данные: в каталоге нет курсов и разделов без уроков, genomics скрыт, чтение остаётся', () => {
+test('настоящие данные: в каталоге нет курсов и разделов без уроков, genomics скрыт', () => {
   const data = buildSiteData(real, 'v');
   for (const c of data.manifest.courses) assert.ok(c.lessons > 0, c.slug);
   for (const c of Object.values(data.courses)) for (const u of c.units) assert.ok(u.lessons.length > 0, `${c.slug}/${u.id}`);
   assert.ok(!data.manifest.courses.some((c) => c.slug === 'genomics') && !data.courses.genomics);
   const g = real.courses.find((c) => c.id === 'crs:genomics')!;
   assert.equal(g.units.flatMap((u) => u.lessons.flatMap((l) => l.exercise_ids)).length, 16, 'исходные материалы genomics целы');
-  // «Культура» остаётся курсом для чтения; «Этология» (как и «Анатомия») теперь с подтверждёнными вопросами.
-  const m = data.manifest.courses.find((c) => c.slug === 'culture')!;
-  assert.ok(m && m.lessons > 0 && m.exercises.draft + m.exercises.editorial + m.exercises.expert === 0, 'culture: чтение есть, вопросов нет');
+  // «Анатомия», «Этология» и «Культура» — с подтверждёнными вопросами.
   const eth = data.manifest.courses.find((c) => c.slug === 'ethogram')!;
   assert.ok(eth && eth.lessons > 0 && eth.exercises.draft === 25, 'ethogram: 25 подтверждённых заданий');
+  const cul = data.manifest.courses.find((c) => c.slug === 'culture')!;
+  assert.ok(cul && cul.lessons > 0 && cul.exercises.draft === 12, 'culture: 12 подтверждённых заданий');
 });
 
 // ───────── Старый прогресс ─────────
