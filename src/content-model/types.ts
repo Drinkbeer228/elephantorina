@@ -128,6 +128,13 @@ export interface IntroCard {
   legacy_id?: string;
 }
 
+/** Где в карточках урока сказано то, что нужно для правильного ответа. Цитата дословная (см. `taught.ts`). */
+export interface TaughtRef {
+  /** Номер карточки в `intro_cards`, с нуля. */
+  card: number;
+  quote: string;
+}
+
 export interface Lesson {
   id: string; // lsn:…
   title: string;
@@ -142,6 +149,11 @@ export interface Lesson {
   /** Источники вводных карточек (обязательны, если карточки есть). */
   source_ids?: string[];
   exercise_ids: string[];
+  /**
+   * Подтверждение «этому учили в уроке»: id задания → места в карточках. В тест на сайте идут только задания
+   * с подтверждением. Остальные остаются в `exercise_ids`, пока для них не появится карточка.
+   */
+  exercise_support?: Record<string, TaughtRef[]>;
   term_ids?: string[];
 }
 

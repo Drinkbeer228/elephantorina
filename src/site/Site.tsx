@@ -7,7 +7,7 @@ import { href, legacySearchToHash } from './logic';
 import { useProgress, useRoute } from './state';
 import { mistakeCount, streak } from './store';
 import { LangSwitch, Loading } from './ui';
-import { loadManifest, useAsync } from './data';
+import { loadManifest, loadShown, useAsync } from './data';
 
 const Practice = lazy(() => import('./Practice').then((m) => ({ default: m.Practice })));
 
@@ -25,7 +25,8 @@ function StatsBar() {
   const { t } = useT();
   const p = useProgress();
   const n = streak(p);
-  const m = mistakeCount(p);
+  const shown = useAsync(loadShown, []);
+  const m = shown.state === 'ready' ? mistakeCount(p, shown.value) : 0;
   return (
     <div className="statsbar">
       <LangSwitch />

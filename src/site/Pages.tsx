@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/siteData';
-import { loadCourse, loadGlossary, loadIdMap, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
+import { loadCourse, loadGlossary, loadIdMap, loadShown, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
 import { useT, type Key } from './i18n';
 import { href } from './logic';
 import { displayLessonTitle, locExercise } from './localize';
@@ -135,10 +135,13 @@ export function About() {
 export function Review() {
   const { t, tp, lang } = useT();
   const p = useProgress();
-  const due = dueForReview(p);
+  const shown = useAsync(loadShown, []);
+  // Повторяем только то, что сейчас идёт в тест; записи о скрытых заданиях хранятся, но в список и счётчик не входят.
+  const due = dueForReview(p).filter((id) => shown.state === 'ready' && shown.value.has(id));
   const slugs = [...new Set(due.map((id) => p.ex[id].c).filter(Boolean))];
   const courses = useAsync(async () => Promise.all(slugs.map(async (s) => ({ c: await loadCourse(s), ov: await loadLangCourse(lang, s) }))), [slugs.join('|'), lang]);
-  if (courses.state === 'loading') return <Page><Loading /></Page>;
+  if (shown.state === 'loading' || courses.state === 'loading') return <Page><Loading /></Page>;
+  if (shown.state === 'error') return <Page><ErrorBox message={shown.message} /></Page>;
   if (courses.state === 'error') return <Page><ErrorBox message={courses.message} /></Page>;
   const info = new Map<string, { course: string; lesson: string; lessonTitle: string; title: string; ru: boolean }>();
   for (const { c, ov } of courses.value) for (const u of c.units) for (const l of u.lessons) {
@@ -152,7 +155,7 @@ export function Review() {
   return (
     <Page title={t('review.title')}>
       <p className="mut">{t('review.intro')}</p>
-      <p><b>{known.length}</b> {tp('pending', known.length)}. {t('review.total', { n: mistakeCount(p) })}</p>
+      <p><b>{known.length}</b> {tp('pending', known.length)}. {t('review.total', { n: mistakeCount(p, shown.value) })}</p>
       {known.length === 0 && <div className="state">{t('review.empty')}</div>}
       {known.slice(0, 30).map((id) => {
         const i = info.get(id)!;

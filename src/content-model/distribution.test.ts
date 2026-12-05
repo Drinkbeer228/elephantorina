@@ -42,7 +42,7 @@ test('все 63 книги стали разделами своих курсов
   const units = set.courses.flatMap((c) => c.units).filter((u) => u.library_book_id);
   assert.equal(units.length, 63);
   for (const b of books) assert.ok(units.some((u) => u.library_book_id === b.library_book_id), b.id);
-  for (const c of set.courses.filter((x) => x.discipline)) for (const u of c.units) assert.equal(u.library_book_id!.split('/')[0], c.discipline);
+  for (const c of set.courses.filter((x) => x.discipline)) for (const u of c.units.filter((x) => x.library_book_id)) assert.equal(u.library_book_id!.split('/')[0], c.discipline);
 });
 
 test('все перенесённые курсы остаются черновиками, пилот — редакционно проверен', () => {

@@ -3,6 +3,7 @@
  * Чистая функция. В сайт идёт весь перенесённый материал вместе с состоянием проверки каждого элемента.
  */
 import { allExercises, allTerms } from './validate';
+import { taughtExercises } from './taught';
 import { shownStatus, type ShownStatus } from './status';
 import { TRANSLATION_LANGS, effectiveReviews, hashText, sourceText, translatables, type Lang, type TextOf } from './i18n';
 import type { ContentSet, Course, Exercise, IntroCard, Lesson, Review, Source, Term } from './types';
@@ -42,7 +43,7 @@ export interface Manifest {
   version: string;
   courses: ManifestCourse[];
   sources: SiteSource[];
-  stats: { courses: number; units: number; lessons: number; exercises: StatusCounts; terms: StatusCounts; cards: number; sources: number };
+  stats: { courses: number; units: number; lessons: number; exercises: StatusCounts; terms: StatusCounts; cards: number; sources: number; /** Заданий в данных, которые в тест не идут: в карточках урока нет подтверждения ответа. */ withheld: number };
   legacyBooks: Record<string, { course: string; unit: string }>;
 }
 export interface GlossaryEntry { id: string; term: string; definition: string; status: ShownStatus; source_ids: string[] }
@@ -51,7 +52,7 @@ export interface SiteData {
   courses: Record<string, SiteCourse>;
   glossary: GlossaryEntry[];
   /** `map`: прежний id → новый; `course`: id упражнения → курс (slug). */
-  idMap: { map: Record<string, string>; course: Record<string, string> };
+  idMap: { map: Record<string, string>; course: Record<string, string>; /** id заданий, которые сейчас идут в тест (остальные скрыты, но их результаты хранятся). */ shown: string[] };
 }
 
 const zero = (): StatusCounts => ({ draft: 0, editorial: 0, expert: 0 });
@@ -70,18 +71,26 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
   };
   const legacyBooks: Manifest['legacyBooks'] = {};
   const manifestCourses: ManifestCourse[] = [];
+  let withheld = 0;
   for (const c of set.courses) {
-    const units: SiteUnit[] = c.units.map((u) => ({
+    let units: SiteUnit[] = c.units.map((u) => ({
       id: u.id, title: u.title, ...(u.library_book_id ? { library_book_id: u.library_book_id } : {}),
-      lessons: u.lessons.map((l) => {
+      // Урок без карточек, терминов и подтверждённых заданий проходить нечем — в сайт он не идёт.
+      lessons: u.lessons.flatMap((l) => {
         const review = l.review ?? c.review;
-        const exercises = l.exercise_ids.map((id) => exById.get(id)!);
+        // Тест проверяет только то, чему учили в уроке: без подтверждения в карточках задание в урок не попадает.
+        const exercises = taughtExercises(l, exById);
+        withheld += l.exercise_ids.length - exercises.length;
         const terms = (l.term_ids ?? []).map((id) => tmById.get(id)!);
+        if (!exercises.length && !terms.length && !(l.intro_cards?.length)) return [];
         for (const sid of l.source_ids ?? []) use(sid, c, u.id, l);
         for (const e of [...exercises, ...terms]) for (const r of e.source_refs) use(r.source_id, c, u.id, l);
-        return { id: l.id, title: l.title, ...(l.auto_title ? { auto_title: l.auto_title } : {}), status: shownStatus(review), review, cards: l.intro_cards ?? [], source_ids: l.source_ids ?? [], legacy_lesson_ids: l.legacy_lesson_ids ?? [], exercises, terms };
+        return [{ id: l.id, title: l.title, ...(l.auto_title ? { auto_title: l.auto_title } : {}), status: shownStatus(review), review, cards: l.intro_cards ?? [], source_ids: l.source_ids ?? [], legacy_lesson_ids: l.legacy_lesson_ids ?? [], exercises, terms }];
       }),
     }));
+    // Раздел без уроков и курс без разделов в каталог не идут (исходные материалы остаются в content/).
+    units = units.filter((u) => u.lessons.length > 0);
+    if (!units.length) continue;
     for (const u of units) if (u.library_book_id) legacyBooks[u.library_book_id] = { course: slugOf(c.id), unit: u.id };
     const sc: SiteCourse = { id: c.id, slug: slugOf(c.id), title: c.title, ...(c.subtitle ? { subtitle: c.subtitle } : {}), ...(c.discipline ? { discipline: c.discipline } : {}), level: c.level, status: shownStatus(c.review), review: c.review, sources: c.sources, units };
     courses[sc.slug] = sc;
@@ -98,12 +107,14 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
   const exTotal = zero(); const tmTotal = zero();
   for (const m of manifestCourses) for (const k of ['draft', 'editorial', 'expert'] as const) exTotal[k] += m.exercises[k];
   for (const g of glossary) tmTotal[g.status]++;
-  const idMap: SiteData['idMap'] = { map: {}, course: {} };
+  const idMap: SiteData['idMap'] = { map: {}, course: {}, shown: [] };
   for (const m of set.idMap) idMap.map[m.legacy_id] = m.new_id;
-  for (const sc of Object.values(courses)) for (const u of sc.units) for (const l of u.lessons) for (const e of l.exercises) idMap.course[e.id] = sc.slug;
+  idMap.shown = Object.values(courses).flatMap((sc) => sc.units.flatMap((u) => u.lessons.flatMap((l) => l.exercises.map((e) => e.id)))).sort();
+  // Все задания курса, в том числе не идущие в тест: прежние результаты переносятся один раз и не должны пропасть; в повторение попадут только показываемые.
+  for (const c of set.courses) for (const u of c.units) for (const l of u.lessons) for (const id of l.exercise_ids) idMap.course[id] = slugOf(c.id);
   const manifest: Manifest = {
     schema: SITE_SCHEMA, version, courses: manifestCourses, sources,
-    stats: { courses: manifestCourses.length, units: manifestCourses.reduce((a, m) => a + m.units, 0), lessons: manifestCourses.reduce((a, m) => a + m.lessons, 0), exercises: exTotal, terms: tmTotal, cards: manifestCourses.reduce((a, m) => a + m.cards, 0), sources: sources.length },
+    stats: { courses: manifestCourses.length, units: manifestCourses.reduce((a, m) => a + m.units, 0), lessons: manifestCourses.reduce((a, m) => a + m.lessons, 0), exercises: exTotal, terms: tmTotal, cards: manifestCourses.reduce((a, m) => a + m.cards, 0), sources: sources.length, withheld },
     legacyBooks,
   };
   return { manifest, courses, glossary, idMap };

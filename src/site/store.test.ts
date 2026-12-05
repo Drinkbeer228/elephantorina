@@ -99,3 +99,15 @@ test('опыт даётся за первое прохождение урока;
   assert.equal(streak(emptyProgress(), T0), 0);
   assert.equal(dayKey(new Date(2026, 0, 5)), '2026-01-05');
 });
+
+test('счётчик ошибок: с набором доступных заданий считает только их, история остаётся целой', () => {
+  let p = recordAnswer(emptyProgress(), 'ex:shown', 'c', false, T0);
+  p = recordAnswer(p, 'ex:hidden', 'c', false, T0);
+  const shown = new Set(['ex:shown']);
+  assert.equal(mistakeCount(p), 2, 'вся история');
+  assert.equal(mistakeCount(p, shown), 1, 'только доступные');
+  assert.equal(mistakeCount(p, new Set()), 0);
+  assert.ok(p.ex['ex:hidden'], 'запись о скрытом задании не удалена');
+  // тот же набор, что видит список повторения
+  assert.deepEqual(dueForReview(p, T0).filter((id) => shown.has(id)), ['ex:shown']);
+});

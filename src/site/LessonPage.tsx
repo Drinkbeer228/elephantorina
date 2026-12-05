@@ -4,7 +4,7 @@ import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadManifest, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
-import { hash, href, optionOrder, termQuestions } from './logic';
+import { href, optionOrder, reviewPool, termQuestions } from './logic';
 import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
 import { Markup } from './md';
 import { getProgress, updateProgress } from './state';
@@ -63,22 +63,23 @@ function buildSteps(lesson: SiteLesson, course: SiteCourse, ov: CourseOverlay | 
 
 const REVIEW_SIZE = 8;
 
-/** Урок «Повторение раздела»: до 8 заданий раздела; набор меняется каждый день. */
+/** Урок «Повторение раздела»: до 8 заданий из пройденных уроков раздела; набор меняется каждый день. */
 function reviewLesson(unit: SiteCourse['units'][number], day: string): SiteLesson {
-  const all = unit.lessons.flatMap((l) => l.exercises);
-  const picked = [...all].sort((a, b) => hash(`${a.id}${day}`) - hash(`${b.id}${day}`)).slice(0, REVIEW_SIZE);
+  const picked = reviewPool(unit, (id) => !!getProgress().lessons[id]?.done, day, REVIEW_SIZE);
   const status = picked.length && picked.every((e) => shownStatus(e.review) !== 'draft') ? 'editorial' : 'draft';
   return { id: `${REVIEW_PREFIX}${unit.id}`, title: '', status, review: { status: 'draft' }, cards: [], source_ids: [], legacy_lesson_ids: [], exercises: picked, terms: [] };
 }
 
 export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lessonId: string }) {
   const { lang } = useT();
-  const course = useAsync(() => loadCourse(courseSlug), [courseSlug]);
+  // Курс, которого нет в каталоге (скрыт: нет доступных уроков), не грузим: файла нет, и вместо ошибки показываем «урок не найден».
+  const course = useAsync(async () => ((await loadManifest()).courses.some((c) => c.slug === courseSlug) ? loadCourse(courseSlug) : null), [courseSlug]);
   const manifest = useAsync(loadManifest, []);
   const overlay = useAsync(() => loadLangCourse(lang, courseSlug), [lang, courseSlug]);
   if (course.state === 'loading' || manifest.state === 'loading' || overlay.state === 'loading') return <Page><Loading what="lesson" /></Page>;
   if (course.state === 'error') return <Page><ErrorBox message={course.message} /></Page>;
   if (manifest.state === 'error') return <Page><ErrorBox message={manifest.message} /></Page>;
+  if (!course.value) return <NotFound slug={courseSlug} />;
   const isReview = lessonId.startsWith(REVIEW_PREFIX);
   const unit = isReview ? course.value.units.find((u) => `${REVIEW_PREFIX}${u.id}` === lessonId) : course.value.units.find((u) => u.lessons.some((l) => l.id === lessonId));
   const lesson = isReview && unit ? reviewLesson(unit, dayKey(new Date())) : unit?.lessons.find((l) => l.id === lessonId);

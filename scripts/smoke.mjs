@@ -87,13 +87,32 @@ for (const c of manifest.courses) {
 }
 console.log(`пройдено уроков: ${lessons}, шагов: ${steps}`);
 ok(lessons === manifest.stats.lessons, `прошли все ${manifest.stats.lessons} уроков`);
-ok(badges > 300, 'у каждого разбора есть метка состояния');
+// Жёсткая проверка против тихой потери и лишних заданий: набор упражнений во всех курсах = список разрешённых (файл заморожен в репозитории).
+{
+  const allow = JSON.parse((await import('node:fs')).readFileSync(new URL('../src/content-model/taught.allowlist.json', import.meta.url), 'utf8')).exercises;
+  const seenIds = [];
+  for (const c of manifest.courses) {
+    const course = await page.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
+    for (const u of course.units) { if (!u.lessons.length) fails.push(`пустой раздел в каталоге: ${c.slug}/${u.id}`); for (const l of u.lessons) for (const e of l.exercises) seenIds.push(e.id); }
+    if (!c.lessons) fails.push(`курс без уроков в каталоге: ${c.slug}`);
+  }
+  const lost = allow.filter((x) => !seenIds.includes(x)); const extra = seenIds.filter((x) => !allow.includes(x));
+  ok(!lost.length && !extra.length && seenIds.length === allow.length, `задания в тесте = список разрешённых (${seenIds.length} из ${allow.length}; потеряно ${lost.length}, лишних ${extra.length})`);
+  ok(manifest.courses.some((c) => c.slug === 'genomics'), 'курс genomics виден в каталоге (в нём есть подтверждённые задания)');
+  // Старая ссылка на урок скрытого курса: обычное «урок не найден», а не техническая ошибка загрузки.
+  await goto(page, BASE + '#/lesson/genomics/lsn:epi-1');
+  await page.waitForSelector('.state');
+  const hiddenText = (await page.locator('.state').first().textContent()) ?? '';
+  ok(hiddenText.includes('Такого урока нет') && !/JSON|Unexpected|<!doctype/i.test(hiddenText), `ссылка на урок скрытого курса: «${hiddenText.trim()}»`);
+}
+const shownEx = manifest.stats.exercises.draft + manifest.stats.exercises.editorial + manifest.stats.exercises.expert;
+ok(shownEx > 0 && badges >= shownEx, `у каждого разбора есть метка состояния (${badges} из ${shownEx} заданий)`);
 
 // Опыт и серия появились.
 await goto(page, BASE + '#/profile');
 await page.waitForSelector('.stat');
 const xp = Number((await page.locator('.stat b').first().textContent()).trim());
-ok(xp >= 1000, `профиль: опыт набран (${xp})`);
+ok(xp >= lessons * 10, `профиль: опыт набран (${xp} за ${lessons} уроков)`);
 ok(Number((await page.locator('.stat b').nth(1).textContent()).trim()) >= 1, 'профиль: серия дней');
 await page.locator('.opts-seg button:has-text("Светлая")').click();
 ok((await page.getAttribute('html', 'data-theme')) === 'light', 'профиль: светлая тема включается');
@@ -116,7 +135,7 @@ ok((await page.locator('.rv').count()) > 0, 'повторение: есть за
 await goto(page, BASE + '#/library');
 await page.waitForSelector('.src');
 ok((await page.locator('.src').count()) === manifest.sources.length, `библиотека: ${manifest.sources.length} источников`);
-await page.fill('.search', 'Rohland');
+await page.fill('.search', 'Low coverage sequencing');
 ok((await page.locator('.src').count()) === 1, 'библиотека: поиск находит источник');
 
 await goto(page, BASE + '#/glossary');
