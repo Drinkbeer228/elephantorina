@@ -98,7 +98,7 @@ ok(lessons === manifest.stats.lessons, `прошли все ${manifest.stats.les
   }
   const lost = allow.filter((x) => !seenIds.includes(x)); const extra = seenIds.filter((x) => !allow.includes(x));
   ok(!lost.length && !extra.length && seenIds.length === allow.length, `задания в тесте = список разрешённых (${seenIds.length} из ${allow.length}; потеряно ${lost.length}, лишних ${extra.length})`);
-  ok(!manifest.courses.some((c) => c.slug === 'genomics'), 'пустой курс genomics скрыт из каталога');
+  ok(manifest.courses.some((c) => c.slug === 'genomics'), 'курс genomics виден в каталоге (в нём есть подтверждённые задания)');
   // Старая ссылка на урок скрытого курса: обычное «урок не найден», а не техническая ошибка загрузки.
   await goto(page, BASE + '#/lesson/genomics/lsn:epi-1');
   await page.waitForSelector('.state');
@@ -135,7 +135,7 @@ ok((await page.locator('.rv').count()) > 0, 'повторение: есть за
 await goto(page, BASE + '#/library');
 await page.waitForSelector('.src');
 ok((await page.locator('.src').count()) === manifest.sources.length, `библиотека: ${manifest.sources.length} источников`);
-await page.fill('.search', 'Rohland');
+await page.fill('.search', 'Low coverage sequencing');
 ok((await page.locator('.src').count()) === 1, 'библиотека: поиск находит источник');
 
 await goto(page, BASE + '#/glossary');
