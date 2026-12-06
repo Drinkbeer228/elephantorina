@@ -126,7 +126,8 @@ ok((await page.locator('.node.done').count()) >= 8, 'путь: пройденн�
 await goto(page, lessonUrl('who-is-the-elephant', 'review:unit:who-u1'));
 await page.waitForSelector('.go');
 const rsteps = await runLesson(page);
-ok(rsteps === 8 && (await page.locator('.end').count()) > 0, 'повторение раздела: 8 заданий, проходится');
+// Смоук всегда выбирает первый вариант, поэтому ошибки возвращаются в конец (по одному разу): 8 заданий + до 8 повторов.
+ok(rsteps >= 8 && rsteps <= 16 && (await page.locator('.end').count()) > 0, 'повторение раздела: 8 заданий (+ повторы ошибок), проходится');
 
 await goto(page, BASE + '#/review');
 await page.waitForSelector('.rv, .state');

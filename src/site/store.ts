@@ -67,6 +67,9 @@ export function streak(p: Progress, now = new Date()): number {
 }
 
 export const LESSON_XP = 10;
+/** Надбавка за урок без единой ошибки с первого раза (только при первом прохождении). */
+export const PERFECT_BONUS = 5;
+export const lessonXp = (alreadyDone: boolean, perfect: boolean): number => (alreadyDone ? 0 : LESSON_XP + (perfect ? PERFECT_BONUS : 0));
 
 export function recordAnswer(p: Progress, exId: string, course: string, ok: boolean, now = new Date()): Progress {
   const prev = p.ex[exId];
@@ -74,9 +77,9 @@ export function recordAnswer(p: Progress, exId: string, course: string, ok: bool
   return { ...p, days: withDay(p.days, now), ex: { ...p.ex, [exId]: { c: course, n: (prev?.n ?? 0) + 1, ok: (prev?.ok ?? 0) + (ok ? 1 : 0), last: ok, box, at: now.toISOString() } } };
 }
 
-export function completeLesson(p: Progress, lessonId: string, course: string, percent: number, now = new Date()): Progress {
+export function completeLesson(p: Progress, lessonId: string, course: string, percent: number, now = new Date(), perfect = false): Progress {
   const prev = p.lessons[lessonId];
-  return { ...p, days: withDay(p.days, now), xp: (p.xp ?? 0) + (prev?.done ? 0 : LESSON_XP), last: { lesson: lessonId, course }, lessons: { ...p.lessons, [lessonId]: { done: true, best: Math.max(prev?.best ?? 0, percent), n: (prev?.n ?? 0) + 1, at: now.toISOString() } } };
+  return { ...p, days: withDay(p.days, now), xp: (p.xp ?? 0) + lessonXp(!!prev?.done, perfect), last: { lesson: lessonId, course }, lessons: { ...p.lessons, [lessonId]: { done: true, best: Math.max(prev?.best ?? 0, percent), n: (prev?.n ?? 0) + 1, at: now.toISOString() } } };
 }
 
 export function visitLesson(p: Progress, lessonId: string, course: string): Progress {
