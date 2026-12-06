@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { About, CoursesPage, Glossary, Library, PathPage, Profile, Review, useLegacyMigration } from './Pages';
 import { LessonPage } from './LessonPage';
 import { IconBolt, IconFlame, IconLibrary, IconMistake, IconPath, IconPractice, IconProfile, IconReview } from './icons';
@@ -25,13 +25,23 @@ function StatsBar() {
   const { t } = useT();
   const p = useProgress();
   const n = streak(p);
+  const prev = useRef(n);
+  const [bump, setBump] = useState(false);
+  useEffect(() => {
+    const grew = n > prev.current;
+    prev.current = n;
+    if (!grew) return;
+    setBump(true);
+    const id = window.setTimeout(() => setBump(false), 600);
+    return () => window.clearTimeout(id);
+  }, [n]);
   const shown = useAsync(loadShown, []);
   const m = shown.state === 'ready' ? mistakeCount(p, shown.value) : 0;
   return (
     <div className="statsbar">
       <LangSwitch />
       <span className="sp" />
-      <span className={`chip fire${n ? '' : ' mut'}`} title={t('stats.streak', { n })}><IconFlame size={20} />{n}</span>
+      <span className={`chip fire${n ? '' : ' mut'}${bump ? ' bump' : ''}`} title={t('stats.streak', { n })}><IconFlame size={20} />{n}</span>
       <span className="chip xp" title={t('stats.xp', { n: p.xp ?? 0 })}><IconBolt size={18} />{p.xp ?? 0}</span>
       <a className="chip err" href={href.review} title={t('stats.mistakes', { n: m })}><IconMistake size={18} />{m}</a>
     </div>
