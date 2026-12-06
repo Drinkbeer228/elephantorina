@@ -27,6 +27,16 @@ export function optionOrder(id: string, n: number, attempt: number): number[] {
   return idx.map((i) => [i, hash(`${id}#${attempt}#${i}`)] as const).sort((a, b) => a[1] - b[1]).map(([i]) => i);
 }
 
+/** Порядок шагов: перед каждым заданием — ещё не показанные карточки до нужной ему; остаток карточек — в конце. */
+export function interleave<C, E extends { id: string }>(cards: C[], exercises: E[], cardOf: Record<string, number>): ({ card: C } | { exercise: E })[] {
+  const out: ({ card: C } | { exercise: E })[] = [];
+  let shown = 0;
+  const upTo = (n: number) => { for (; shown <= n && shown < cards.length; shown++) out.push({ card: cards[shown]! }); };
+  for (const e of exercises) { upTo(cardOf[e.id] ?? cards.length - 1); out.push({ exercise: e }); }
+  upTo(cards.length - 1);
+  return out;
+}
+
 /**
  * Задания для «Повторения раздела»: только из пройденных уроков, чтобы не спрашивать то, чего пользователь ещё не изучал.
  * Набор меняется каждый день.
