@@ -26,9 +26,21 @@ export type Pose = 'front' | 'threeq' | 'side' | 'joy' | 'curious' | 'thinking' 
 /** `idle` — дыхание по кругу; `enter` — появление с пружинкой, затем дыхание; `cheer` — радостный подскок; `wobble` — покачивание; `none` — без движения. */
 export type MascotAnim = 'idle' | 'enter' | 'cheer' | 'wobble' | 'none';
 
+/** Позы, разрезанные на слои (`scripts/mascot/split-puppet.py`): ухо и хвост двигаются отдельно от тела. Слои — полноразмерные WebP той же сетки, что и поза. */
+const PUPPETS: Partial<Record<Pose, { w: number; h: number }>> = { joy: { w: 331, h: 380 } };
+
 /** Картинка лежит внутри обёртки: движется и отбрасывает контур обёртка, поэтому анимация не пересчитывает filter. */
 export function Mascot({ pose = 'hello', size = 120, anim = 'idle' }: { pose?: Pose; size?: number; anim?: MascotAnim }) {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  const puppet = PUPPETS[pose];
+  if (puppet) {
+    const layer = (name: string) => <img className={`puppet-layer puppet-${name}`} src={`${base}mascot/puppet/${pose}-${name}.webp`} alt="" decoding="async" draggable={false} />;
+    return (
+      <span className="mascot" data-anim={anim}>
+        <span className="puppet" style={{ height: size, width: (size * puppet.w) / puppet.h }}>{layer('base')}{layer('tail')}{layer('ear')}</span>
+      </span>
+    );
+  }
   return (
     <span className="mascot" data-anim={anim}>
       <img className="mascot-img" src={`${base}mascot/${pose}.webp`} alt="" width={size} height={size} style={{ height: size, width: 'auto', maxWidth: size * 1.4 }} decoding="async" draggable={false} />
