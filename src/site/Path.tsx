@@ -114,6 +114,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   return (
     <div onClick={() => setOpen(null)}>
       {lang !== 'ru' && !ov && <p className="mut small fallback center">{t('fallback.note')}</p>}
+      {/* Название курса для программ чтения с экрана: на экране его показывает плашка раздела. */}
+      <h1 className="sr-only" {...(ruTitle ? { lang: 'ru' } : {})}>{cm.text.title}</h1>
       <div className="banner" style={{ ['--unit' as string]: activeColor }}>
         <div className="bt">
           <a className="banner-back" href={href.courses} aria-label={t('path.bannerBackAria')} onClick={(e) => e.stopPropagation()}>
