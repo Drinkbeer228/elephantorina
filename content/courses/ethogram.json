@@ -580,8 +580,31 @@
               ],
               "exercise_ids": [
                 "ex:step-7-34-1-4",
-                "ex:step-7-34-1-6"
-              ]
+                "ex:step-7-34-1-6",
+                "ex:mini-inbr-01",
+                "ex:mini-inbr-02",
+                "ex:mini-inbr-03"
+              ],
+              "exercise_support": {
+                "ex:mini-inbr-01": [
+                  {
+                    "card": 0,
+                    "quote": "самцы совершают дисперсальный уход (natal dispersal) по достижении половой зрелости"
+                  }
+                ],
+                "ex:mini-inbr-02": [
+                  {
+                    "card": 1,
+                    "quote": "Самцы вступают в половые контакты и зачинают потомство с родственницами значительно реже, чем предсказывает случайное распределение"
+                  }
+                ],
+                "ex:mini-inbr-03": [
+                  {
+                    "card": 2,
+                    "quote": "их распознавание базируется на фенотипическом соответствии (phenotype matching) через сигналы Главного комплекса гистосовместимости"
+                  }
+                ]
+              }
             },
             {
               "id": "lsn:ethogram/inbreeding-avoidance-and-mate-choice-terms",
@@ -764,8 +787,24 @@
                 "src:elephantology/ethogram/seismic-and-infrasonic-communication"
               ],
               "exercise_ids": [
-                "ex:step-2-1-1-2"
-              ]
+                "ex:step-2-1-1-2",
+                "ex:mini-seis-01",
+                "ex:mini-seis-02"
+              ],
+              "exercise_support": {
+                "ex:mini-seis-01": [
+                  {
+                    "card": 0,
+                    "quote": "Сейсмические волны регистрируются инкапсулированными тельцами Пачини в жировой подушке стоп и на кончике хобота"
+                  }
+                ],
+                "ex:mini-seis-02": [
+                  {
+                    "card": 0,
+                    "quote": "Слон мгновенно прекращает движение, приподнимает одну стопу"
+                  }
+                ]
+              }
             }
           ]
         },

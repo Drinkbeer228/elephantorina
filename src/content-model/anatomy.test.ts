@@ -41,7 +41,7 @@ test('анатомия: у каждого допущенного задания 
     if (!ids.length) continue;
     assert.ok((l.intro_cards?.length ?? 0) >= 2, `${l.id}: мало карточек`);
     assert.ok((l.source_ids?.length ?? 0) >= 1, `${l.id}: нет источников`);
-    for (const id of ids) {
+    for (const id of ids.filter((x) => !x.startsWith('ex:mini-'))) { // «мини-версия» проверяется в mini.test.ts
       const e = exOf.get(id)!;
       assert.ok(l.exercise_support![id]!.every((r) => r.quote.length >= 20), id);
       assert.ok(e.review.reviewer && e.review.reviewed_at, `${id}: нет записи о сверке`);

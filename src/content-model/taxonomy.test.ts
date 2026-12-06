@@ -8,6 +8,7 @@ import { loadContent } from '../../scripts/content/lib';
 import { taughtExercises } from './taught';
 import { validateContent } from './validate';
 
+const MINI = 'ex:mini-';
 const real = loadContent();
 const course = real.courses.find((c) => c.id === 'crs:taxonomy')!;
 const lessons = course.units.flatMap((u) => u.lessons);
@@ -23,7 +24,7 @@ test('курс: все исходные задания на месте, с пр�
 });
 
 test('курс: подтверждённые задания — черновики со сверенными источниками; цитаты дословны', () => {
-  const shown = lessons.flatMap((l) => taughtExercises(l, exOf).map((e) => e.id));
+  const shown = lessons.flatMap((l) => taughtExercises(l, exOf).map((e) => e.id)).filter((id) => !id.startsWith(MINI)); // «мини-версия» проверяется в mini.test.ts
   assert.equal(shown.length, 30);
   for (const id of shown) {
     const e = exOf.get(id)!;
