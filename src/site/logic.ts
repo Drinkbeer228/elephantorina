@@ -1,6 +1,20 @@
 /** Чистая логика уроков: порядок вариантов, вопросы на термины, разбор адреса. */
 import type { Exercise, Term } from '../content-model/types';
 
+/**
+ * Какие уроки курса открыты. Уроки идут по порядку пути: открыты все пройденные и первый непройденный,
+ * остальные закрыты, пока не пройден предыдущий. Повторения разделов в порядок не входят и не блокируют путь.
+ */
+export function unlockedLessons(course: { units: { lessons: { id: string }[] }[] }, isDone: (lessonId: string) => boolean): { open: Set<string>; next: string | undefined } {
+  const open = new Set<string>();
+  let next: string | undefined;
+  for (const l of course.units.flatMap((u) => u.lessons)) {
+    if (isDone(l.id)) { open.add(l.id); continue; }
+    if (next === undefined) { next = l.id; open.add(l.id); }
+  }
+  return { open, next };
+}
+
 export function hash(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
-import { IconBook, IconCards, IconCheck, IconList, IconStar, IconTrophy, Mascot } from './icons';
+import { IconBook, IconCards, IconCheck, IconList, IconLock, IconStar, IconTrophy, Mascot } from './icons';
+import { LottieScene } from './LottieScene';
 import { useT } from './i18n';
-import { href } from './logic';
+import { href, unlockedLessons } from './logic';
 import { displayLessonTitle, locCourseMeta, locLesson, locUnitTitle } from './localize';
 import { getProgress, updateProgress, useProgress } from './state';
 import { LESSON_XP, mistakeCount, streak, type Progress as P } from './store';
@@ -18,7 +19,7 @@ export const REVIEW_PREFIX = 'review:';
 const DEFAULT_COURSE = 'who-is-the-elephant';
 const REVIEW_MIN = 3;
 
-interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review'; lesson?: SiteLesson; done: boolean }
+interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review'; lesson?: SiteLesson; done: boolean; locked: boolean }
 
 /** Повторение раздела появляется, когда в пройденных уроках раздела набралось достаточно заданий. */
 const doneExercises = (u: SiteCourse['units'][number], p: P) => u.lessons.reduce((a, l) => a + (p.lessons[l.id]?.done ? l.exercises.length : 0), 0);
@@ -47,14 +48,16 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
   const sources = new Map(man.value.sources.map((s) => [s.id, s]));
 
+  const { open: openLessons, next: nextLessonId } = unlockedLessons(course, (id) => !!p.lessons[id]?.done);
   const nodes: NodeInfo[] = [];
   course.units.forEach((u, ui) => {
     const hasReview = doneExercises(u, p) >= REVIEW_MIN;
     const total = u.lessons.length + (hasReview ? 1 : 0);
-    u.lessons.forEach((l, i) => nodes.push({ id: l.id, unitIndex: ui, indexInUnit: i, unitTotal: total, kind: 'lesson', lesson: l, done: !!p.lessons[l.id]?.done }));
-    if (hasReview) nodes.push({ id: `${REVIEW_PREFIX}${u.id}`, unitIndex: ui, indexInUnit: u.lessons.length, unitTotal: total, kind: 'review', done: !!p.lessons[`${REVIEW_PREFIX}${u.id}`]?.done });
+    u.lessons.forEach((l, i) => nodes.push({ id: l.id, unitIndex: ui, indexInUnit: i, unitTotal: total, kind: 'lesson', lesson: l, done: !!p.lessons[l.id]?.done, locked: !openLessons.has(l.id) }));
+    if (hasReview) nodes.push({ id: `${REVIEW_PREFIX}${u.id}`, unitIndex: ui, indexInUnit: u.lessons.length, unitTotal: total, kind: 'review', done: !!p.lessons[`${REVIEW_PREFIX}${u.id}`]?.done, locked: false });
   });
-  const current = nodes.find((n) => !n.done);
+  // Текущий узел — первый непройденный урок: повторение раздела необязательно и путь не держит.
+  const current = nodes.find((n) => n.kind === 'lesson' && !n.done);
   const done = nodes.filter((n) => n.done).length;
   const ruTitle = lang !== 'ru' && !cm.translated;
 
@@ -94,8 +97,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                     {i % 3 === 1 && <span className="mascot-slot" style={{ [off >= 0 ? 'right' : 'left']: 96 }} aria-hidden><Mascot pose={MASCOT_POSES[(ui + i) % MASCOT_POSES.length]} size={104} anim="none" /></span>}
                     {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
                     {isCur && <span className="ring"><i /></span>}
-                    <button className={`node ${n.done ? 'done' : isCur ? 'cur' : 'todo'}`} aria-label={title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
-                      {n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : lessonIcon(n.lesson!)}
+                    <button className={`node ${n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo'}`} aria-label={n.locked ? t('path.lockedAria', { title }) : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
+                      {n.done ? <IconCheck /> : n.locked ? <IconLock /> : n.kind === 'review' ? <IconTrophy /> : lessonIcon(n.lesson!)}
                     </button>
                     {isOpen && (
                       <div className="pop" id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
@@ -110,7 +113,12 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                           )}
                         </div>
                         {rec?.done && <div className="sub">{t('node.best', { n: rec.best })}</div>}
-                        <a className="btn" href={go}>{rec?.done ? t('path.again') : t('path.startXp', { n: LESSON_XP })}</a>
+                        {n.locked ? (
+                          <>
+                            <p className="sub">{t('path.locked')}</p>
+                            {nextLessonId && <a className="btn alt" href={href.lesson(course.slug, nextLessonId)}>{t('path.goCurrent')}</a>}
+                          </>
+                        ) : <a className="btn" href={go}>{rec?.done ? t('path.again') : t('path.startXp', { n: LESSON_XP })}</a>}
                       </div>
                     )}
                   </div>
@@ -180,6 +188,7 @@ export function Profile() {
   return (
     <Page title={t('profile.title')}>
       <div className="center"><Mascot pose="front" size={150} /></div>
+      <LottieScene src="anim/chart.json" size={200} />
       <div className="stat-grid">
         <div className="stat"><b>{p.xp ?? 0}</b><span className="small mut">{t('profile.xp')}</span></div>
         <div className="stat"><b>{streak(p)}</b><span className="small mut">{t('profile.streak')}</span></div>

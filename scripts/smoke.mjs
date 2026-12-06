@@ -197,7 +197,10 @@ await en.waitForSelector('.opt');
 ok((await en.textContent('.q')).startsWith('How many species'), 'английский: вопрос переведён');
 await en.locator('.opt').first().click(); await en.click('.go');
 ok(/Correct|Not quite/.test(await en.textContent('.verdict')), 'английский: разбор переведён');
-await goto(en, BASE + '#/lesson/anatomy/lsn%3Aanatomy/muscular-hydrostat-and-trunk-biomechanics-1');
+// Уроки идут по порядку: берём первый урок курса «Анатомия», он открыт сразу.
+const anatomyFile = manifest.courses.find((c) => c.slug === 'anatomy').file;
+const anatomyFirst = (await en.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, anatomyFile])).units[0].lessons[0].id;
+await goto(en, lessonUrl('anatomy', anatomyFirst));
 await en.waitForSelector('.md');
 ok((await en.locator('.fallback').count()) > 0 && (await en.locator('[lang="ru"]').count()) > 0, 'английский: нет перевода — показан русский с пометкой');
 let enLessons = 0;

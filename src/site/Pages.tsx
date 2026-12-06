@@ -66,6 +66,7 @@ export function Library({ source }: { source?: string }) {
       </div>
       <input className="search" type="search" placeholder={t('lib.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('lib.search')} />
       <p className="small mut">{t('lib.shown', { n: visible.length })}</p>
+      {visible.length === 0 && <div className="state"><LottieScene src="anim/thinking.json" size={220} />{t('lib.none')}</div>}
       {visible.map(card)}
     </Page>
   );
