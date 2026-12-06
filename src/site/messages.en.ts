@@ -340,6 +340,7 @@ export const en: Record<Key, Msg> = {
   'path.bannerBackAria': 'Switch course',
   'path.guidebook': 'Guidebook',
   'guide.back': 'Back',
+  'guide.locked': 'The guidebook opens when you reach this section.',
   'guide.title': 'Section {n} Guidebook',
   'guide.subtitle': 'Explore key terms and notes for this section',
   'guide.termsHeading': 'Key terms',

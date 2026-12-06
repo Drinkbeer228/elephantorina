@@ -537,3 +537,4 @@ h3{font-size:16px;margin:.8em 0 .3em}
   .module-counts{max-width:none}
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.banner-guide.locked{opacity:.55;cursor:not-allowed;font-family:inherit}.banner-guide.locked:hover{background:rgba(255,255,255,.08)}.banner-guide.locked:active{transform:none;border-bottom-width:4px}

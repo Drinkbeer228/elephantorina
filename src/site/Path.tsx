@@ -8,7 +8,7 @@ import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
 import { GOALS, goalOf } from './gamify';
 import { LottieScene } from './LottieScene';
 import { useT } from './i18n';
-import { href, unlockedLessons } from './logic';
+import { href, unlockedLessons, unitReached } from './logic';
 import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle } from './localize';
 import { Markup } from './md';
 import { setSoundEnabled, useSoundEnabled } from './sound';
@@ -124,10 +124,17 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           </a>
           <div className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{activeUt.text}</div>
         </div>
-        <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)} onClick={(e) => e.stopPropagation()}>
-          <IconGuidebook size={18} />
-          <span>{t('path.guidebook')}</span>
-        </a>
+        {activeUnit.lessons.some((l) => openLessons.has(l.id)) ? (
+          <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)} onClick={(e) => e.stopPropagation()}>
+            <IconGuidebook size={18} />
+            <span>{t('path.guidebook')}</span>
+          </a>
+        ) : (
+          <button type="button" className="banner-guide locked" disabled title={t('guide.locked')} aria-label={t('path.lockedAria', { title: t('path.guidebook') })}>
+            <IconLock size={18} />
+            <span>{t('path.guidebook')}</span>
+          </button>
+        )}
       </div>
       {course.units.map((u, ui) => {
         const mine = nodes.filter((n) => n.unitIndex === ui);
@@ -239,6 +246,7 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
   const c = useAsync(() => loadCourse(courseSlug), [courseSlug]);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const ovr = useAsync(() => loadLangCourse(lang, courseSlug), [lang, courseSlug]);
+  const p = useProgress();
   if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
   if (c.state === 'error') return <Page><ErrorBox message={c.message} /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
@@ -251,6 +259,13 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
     return (
       <Page back={{ to: href.course(course.slug), label: t('guide.back') }}>
         <div className="state err">{t('guide.notFound')}</div>
+      </Page>
+    );
+  }
+  if (!unitReached(course, unit.id, (id) => !!p.lessons[id]?.done)) {
+    return (
+      <Page back={{ to: href.course(course.slug), label: t('guide.back') }}>
+        <div className="state">{t('guide.locked')}</div>
       </Page>
     );
   }

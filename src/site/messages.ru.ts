@@ -340,6 +340,7 @@ export const ru = {
   'path.bannerBackAria': 'Выбрать другой курс',
   'path.guidebook': 'Справочник',
   'guide.back': 'Назад',
+  'guide.locked': 'Справочник откроется, когда вы дойдёте до этого раздела.',
   'guide.title': 'Справочник раздела {n}',
   'guide.subtitle': 'Ознакомьтесь с ключевыми терминами и теорией этого раздела',
   'guide.termsHeading': 'Ключевые термины',

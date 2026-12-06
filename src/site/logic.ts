@@ -15,6 +15,12 @@ export function unlockedLessons(course: { units: { lessons: { id: string }[] }[]
   return { open, next };
 }
 
+/** Дошёл ли ученик до раздела: открыт хотя бы один его урок. */
+export function unitReached(course: { units: { id: string; lessons: { id: string }[] }[] }, unitId: string, isDone: (lessonId: string) => boolean): boolean {
+  const { open } = unlockedLessons(course, isDone);
+  return !!course.units.find((u) => u.id === unitId)?.lessons.some((l) => open.has(l.id));
+}
+
 export function hash(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
