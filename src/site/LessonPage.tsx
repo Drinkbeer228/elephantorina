@@ -8,9 +8,10 @@ import { href, optionOrder, reviewPool, termQuestions, unlockedLessons } from '.
 import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
 import { Markup } from './md';
 import { getProgress, updateProgress, useProgress } from './state';
-import { completeLesson, recordAnswer, visitLesson } from './store';
+import { completeLesson, lessonXp, recordAnswer, visitLesson } from './store';
 import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Confetti, StarBurst } from './fx';
+import { IconBolt } from './icons';
 import { REVIEW_PREFIX } from './Path';
 import { dayKey } from './store';
 import { loadLangManifest } from './data';
@@ -22,7 +23,7 @@ interface Item {
 type Step =
   | { t: 'card'; card: IntroCard }
   | { t: 'flash'; term: Term; text: { term: string; definition: string }; tstatus?: ShownStatus; translated: boolean }
-  | { t: 'q'; item: Item };
+  | { t: 'q'; item: Item; retry?: boolean };
 
 function toItem(e: Exercise, attempt: number, ov: CourseOverlay | null): Item {
   const status = shownStatus(e.review);
@@ -121,6 +122,12 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   const [flip, setFlip] = useState(false);
   const [results, setResults] = useState<{ ok: boolean }[]>([]);
   const [finished, setFinished] = useState(false);
+  /** Ошибочные вопросы возвращаются в конец урока (по одному разу). */
+  const [extra, setExtra] = useState<Step[]>([]);
+  /** Верных ответов подряд: красит полосу и показывается над ней. */
+  const [run, setRun] = useState(0);
+  const [gain, setGain] = useState(0);
+  const all = useMemo(() => [...steps, ...extra], [steps, extra]);
   // Выход из урока — только с подтверждением (✕, ссылки внутри урока, кнопка «назад» браузера, закрытие страницы).
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
   const exitTo = href.course(course.slug, unitId);
@@ -151,16 +158,18 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
 
   const finish = (rs: { ok: boolean }[]) => {
     const pct = rs.length ? Math.round((rs.filter((r) => r.ok).length / rs.length) * 100) : 100;
-    updateProgress((p) => completeLesson(p, lesson.id, course.slug, pct));
+    const perfect = rs.length > 0 && rs.every((r) => r.ok);
+    setGain(lessonXp(!!getProgress().lessons[lesson.id]?.done, perfect));
+    updateProgress((p) => completeLesson(p, lesson.id, course.slug, pct, new Date(), perfect));
     setFinished(true);
   };
-  const step = steps[idx];
+  const step = all[idx];
   const next = () => {
     setPick(null); setChecked(false); setFlip(false);
-    if (idx + 1 >= steps.length) finish(results); else setIdx(idx + 1);
+    if (idx + 1 >= all.length) finish(results); else setIdx(idx + 1);
   };
 
-  if (!steps.length) return <Page back={back}><div className="state">{t('lesson.empty')}</div></Page>;
+  if (!all.length) return <Page back={back}><div className="state">{t('lesson.empty')}</div></Page>;
 
   if (finished) {
     const ok = results.filter((r) => r.ok).length;
@@ -171,7 +180,13 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
       <main className="page lessonpad">
         <div className="end">
           {!wrong && results.length > 0 && <Confetti />}
-          <h1>{t('end.title')}</h1>
+          <h1>{!wrong && results.length > 0 ? t('end.perfect') : t('end.title')}</h1>
+          {results.length > 0 && (
+            <div className="endstats">
+              <div className="es xp"><b>{t('end.xp')}</b><span><IconBolt size={20} />{gain}</span></div>
+              <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span>{Math.round((ok / results.length) * 100)}%</span></div>
+            </div>
+          )}
           {results.length > 0 ? <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p> : <p>{t('end.read')}</p>}
           {!review && <StatusBadge status={lesson.status} />}
           {!review && <p className="mut small">{t(`status.hint.${lesson.status}` as const)}</p>}
@@ -187,7 +202,15 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
     );
   }
 
-  const bar = <div className="lbar"><button className="x" type="button" onClick={() => setLeaveTo(exitTo)} aria-label={t('lesson.close')}>✕</button><div className="prog"><i style={{ width: `${(idx / steps.length) * 100}%` }} /></div><span className="mut small">{idx + 1}/{steps.length}</span></div>;
+  const answeredOk = step.t === 'q' && checked && pick !== null && step.item.opts[pick].correct;
+  const heat = run >= 6 ? 'hot' : run >= 3 ? 'warm' : '';
+  const bar = (
+    <div className="lbar">
+      <button className="x" type="button" onClick={() => setLeaveTo(exitTo)} aria-label={t('lesson.close')}>✕</button>
+      <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
+      <span className="mut small">{Math.min(idx + 1, all.length)}/{all.length}</span>
+    </div>
+  );
   const leaveBox = leaveTo && (
     <div className="leavebox" role="dialog" aria-modal="true" aria-labelledby="leave-t">
       <div className="in">
@@ -238,19 +261,25 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   }
   const it = step.item;
   const correct = pick !== null && it.opts[pick].correct;
-  const check = () => {
-    if (pick === null) return;
+  const answer = (ok: boolean) => {
     setChecked(true);
-    const ok = it.opts[pick].correct;
-    setResults((r) => [...r, { ok }]);
+    if (!step.retry) setResults((r) => [...r, { ok }]);
+    setRun((n) => (ok ? n + 1 : 0));
+    // Ошибка (или пропуск) возвращает вопрос в конец урока с другим порядком вариантов, но один раз.
+    if (!ok && !step.retry) {
+      const order = optionOrder(`${it.key}#retry`, it.opts.length, 0);
+      setExtra((e) => [...e, { t: 'q', retry: true, item: { ...it, opts: order.map((i) => it.opts[i]) } }]);
+    }
     updateProgress((p) => recordAnswer(p, it.exId ?? it.key, course.slug, ok));
   };
+  const check = () => { if (pick !== null) answer(it.opts[pick].correct); };
+  const skip = () => answer(false);
   const attempts = getProgress().ex[it.key]?.n ?? 0;
   const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : t('lesson.kind.choice');
   return (
     <main className="lessonpad">{bar}{leaveBox}
       <div className="lesson">{head}
-        <div className="kind row tight">{kindLabel} · <StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
+        <div className="kind row tight">{kindLabel}{step.retry ? ` · ${t('lesson.retryTag')}` : ''} · <StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
         {fallbackNote(it.translated)}
         <div {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
           {it.kind === 'case' && <h2>{it.title}</h2>}
@@ -270,15 +299,16 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
         {attempts > 1 && !checked && <p className="mut small">{t('lesson.seen', { n: attempts, times: tp('times', attempts) })}</p>}
       </div>
       {!checked ? (
-        <div className="checkbar"><div className="in"><button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button></div></div>
+        <div className="checkbar"><div className="in checkrow"><button className="btn alt skip" onClick={skip}>{t('lesson.skip')}</button><button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button></div></div>
       ) : (
         <div className={`checkbar ${correct ? 'ok' : 'bad'}`} aria-live="polite"><div className="in">
           <div className="verdict">{correct && <StarBurst />}{correct ? t('lesson.correct') : t('lesson.wrong')}</div>
+          {!correct && <p className="rightans" {...(ruShown && !it.translated ? { lang: 'ru' } : {})}><b>{t('lesson.rightAnswer')}</b> {it.opts.find((o) => o.correct)?.text}</p>}
           <div className="sheet-text" {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
             {it.explanation && <p style={{ margin: '0 0 6px' }}>{it.explanation}</p>}
             <details className="evid"><summary>{t('lesson.evidence')}</summary><Evidence item={it} sources={sources} /></details>
           </div>
-          <button className={`go${correct ? '' : ' bad'}`} onClick={next}>{idx + 1 >= steps.length ? t('lesson.finish') : t('lesson.continue')}</button>
+          <button className={`go${correct ? '' : ' bad'}`} onClick={next}>{idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}</button>
         </div></div>
       )}
     </main>

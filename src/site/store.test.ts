@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LESSON_XP, completeLesson, dayKey, streak, dueForReview, emptyProgress, migrateLegacy, mistakeCount, parseProgress, recordAnswer } from './store';
+import { LESSON_XP, PERFECT_BONUS, lessonXp, completeLesson, dayKey, streak, dueForReview, emptyProgress, migrateLegacy, mistakeCount, parseProgress, recordAnswer } from './store';
 import { legacySearchToHash, optionOrder, parseHash, plural, termQuestions } from './logic';
 import type { Term } from '../content-model/types';
 
@@ -110,4 +110,12 @@ test('счётчик ошибок: с набором доступных зада
   assert.ok(p.ex['ex:hidden'], 'запись о скрытом задании не удалена');
   // тот же набор, что видит список повторения
   assert.deepEqual(dueForReview(p, T0).filter((id) => shown.has(id)), ['ex:shown']);
+});
+
+test('опыт за урок: бонус за идеальное только при первом прохождении', () => {
+  assert.equal(lessonXp(false, false), LESSON_XP);
+  assert.equal(lessonXp(false, true), LESSON_XP + PERFECT_BONUS);
+  assert.equal(lessonXp(true, true), 0);
+  const p = completeLesson(emptyProgress(), 'lsn:p', 'c', 100, T0, true);
+  assert.equal(p.xp, LESSON_XP + PERFECT_BONUS);
 });
