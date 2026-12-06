@@ -21,6 +21,13 @@ function load<T>(path: string): Promise<T> {
   return p;
 }
 
+/** Текст статьи: отдельный файл, чтобы не скачивать всю библиотеку сразу. */
+export const loadArticle = async (id: string): Promise<string> => {
+  const m = await loadManifest();
+  const r = await fetch(`${base()}content/articles/${id}.md?v=${m.version}`);
+  if (!r.ok) throw new Error(`${id}: ${r.status}`);
+  return r.text();
+};
 export const loadManifest = async (): Promise<Manifest> => {
   const m = await load<Manifest>('content/manifest.json');
   version = m.version;
