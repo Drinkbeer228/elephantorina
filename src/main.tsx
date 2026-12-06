@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
+import '@fontsource-variable/source-serif-4';
 import './site/site.css';
 import { Site } from './site/Site';
 

@@ -1,10 +1,10 @@
-/** Тема оформления. По умолчанию тёмно-зелёная; светлая и «как в системе» включаются в профиле. Хранится в браузере, применяется атрибутом на <html>. */
+/** Тема оформления: по умолчанию светлая; тёмная и «как в системе» включаются в настройках или кнопкой в меню. */
 import { useSyncExternalStore } from 'react';
 
 export type Theme = 'auto' | 'dark' | 'light';
 export const THEME_KEY = 'slonolingo.theme';
-export const THEMES: Theme[] = ['dark', 'light', 'auto'];
-export const DEFAULT_THEME: Theme = 'dark';
+export const THEMES: Theme[] = ['light', 'dark', 'auto'];
+export const DEFAULT_THEME: Theme = 'light';
 
 export function readTheme(storage: Pick<Storage, 'getItem'> | undefined): Theme {
   try {

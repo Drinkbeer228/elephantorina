@@ -37,6 +37,8 @@ export interface Progress {
   /** День, в который выдана последняя заморозка за семидневный рубеж: не даёт выдать вторую в тот же день. */
   freezeAt?: string;
   frozen?: string[];
+  /** Полученные награды за задания дня по ключу дня ГГГГ-ММ-ДД. */
+  questClaimed?: Record<string, string[]>;
   /** Прежний прогресс старого приложения уже перенесён. */
   migrated?: boolean;
 }
@@ -98,10 +100,25 @@ export function streak(p: Progress, now = new Date()): number {
 }
 
 export const LESSON_XP = 10;
+export const REPEAT_XP = 5;
 export const MAX_FREEZES = 2;
 /** Надбавка за урок без единой ошибки с первого раза (только при первом прохождении). */
 export const PERFECT_BONUS = 5;
-export const lessonXp = (alreadyDone: boolean, perfect: boolean): number => (alreadyDone ? 0 : LESSON_XP + (perfect ? PERFECT_BONUS : 0));
+export const REPEAT_PERFECT_BONUS = 2;
+export const COMBO_BONUS = 3;
+export const QUEST_XP_REWARD = 5;
+export const ALL_QUESTS_BONUS_XP = 10;
+export const lessonXp = (alreadyDone: boolean, perfect: boolean, comboBonus = 0): number =>
+  (alreadyDone ? REPEAT_XP + (perfect ? REPEAT_PERFECT_BONUS : 0) : LESSON_XP + (perfect ? PERFECT_BONUS : 0)) + comboBonus;
+
+function applyStreakFreezeMilestone(p: Progress, now: Date): Progress {
+  const k = dayKey(now);
+  const reached = streak(p, now);
+  if (reached > 0 && reached % 7 === 0 && p.freezeAt !== k) {
+    return { ...p, freezes: Math.min(MAX_FREEZES, (p.freezes ?? 0) + 1), freezeAt: k };
+  }
+  return p;
+}
 
 export function recordAnswer(p: Progress, exId: string, course: string, ok: boolean, now = new Date()): Progress {
   const prev = p.ex[exId];
@@ -109,18 +126,77 @@ export function recordAnswer(p: Progress, exId: string, course: string, ok: bool
   return { ...p, ...touch(p, now), ex: { ...p.ex, [exId]: { c: course, n: (prev?.n ?? 0) + 1, ok: (prev?.ok ?? 0) + (ok ? 1 : 0), last: ok, box, at: now.toISOString() } } };
 }
 
-export function completeLesson(p: Progress, lessonId: string, course: string, percent: number, now = new Date(), perfect = false): Progress {
+export function completeLesson(p: Progress, lessonId: string, course: string, percent: number, now = new Date(), perfect = false, comboBonus = 0): Progress {
   const prev = p.lessons[lessonId];
-  const gain = lessonXp(!!prev?.done, perfect);
+  const gain = lessonXp(!!prev?.done, perfect, comboBonus);
   const t = touch(p, now);
   const k = dayKey(now);
-  let out: Progress = { ...p, ...t, xp: (p.xp ?? 0) + gain, xpByDay: { ...(p.xpByDay ?? {}), [k]: (p.xpByDay?.[k] ?? 0) + gain }, last: { lesson: lessonId, course }, lessons: { ...p.lessons, [lessonId]: { done: true, best: Math.max(prev?.best ?? 0, percent), n: (prev?.n ?? 0) + 1, at: now.toISOString() } } };
-  // Каждые 7 занятых дней серии дарят заморозку (в запасе не больше MAX_FREEZES), не чаще раза в день.
-  // Сегодняшний день уже отмечен ответами в уроке, поэтому «серия выросла» по сравнению с началом нельзя проверить здесь.
-  // Замороженные дни рубеж не засчитывают (streak их не считает) и серию не рвут.
-  const reached = streak(out, now);
-  if (reached > 0 && reached % 7 === 0 && out.freezeAt !== k) out = { ...out, freezes: Math.min(MAX_FREEZES, (out.freezes ?? 0) + 1), freezeAt: k };
-  return out;
+  const out: Progress = {
+    ...p, ...t,
+    xp: (p.xp ?? 0) + gain,
+    xpByDay: { ...(p.xpByDay ?? {}), [k]: (p.xpByDay?.[k] ?? 0) + gain },
+    last: { lesson: lessonId, course },
+    lessons: { ...p.lessons, [lessonId]: { done: true, best: Math.max(prev?.best ?? 0, percent), n: (prev?.n ?? 0) + 1, at: now.toISOString() } },
+  };
+  return applyStreakFreezeMilestone(out, now);
+}
+
+/** Завершает быструю тренировку ошибок/повторения: даёт честный XP и обновляет серию дня. */
+export function completeReviewSession(p: Progress, okCount: number, total: number, now = new Date(), comboBonus = 0): { progress: Progress; gained: number } {
+  const gained = total > 0 ? Math.max(REPEAT_XP, okCount * 2) + (okCount === total ? 3 : 0) + comboBonus : 0;
+  const t = touch(p, now);
+  const k = dayKey(now);
+  const out: Progress = applyStreakFreezeMilestone({
+    ...p, ...t,
+    xp: (p.xp ?? 0) + gained,
+    xpByDay: { ...(p.xpByDay ?? {}), [k]: (p.xpByDay?.[k] ?? 0) + gained },
+  }, now);
+  return { progress: out, gained };
+}
+
+/** Выдаёт награды за выполненные задания дня (не чаще одного раза на каждое задание за сутки). */
+export function claimQuestRewards(
+  p: Progress,
+  completedIds: readonly ('xp' | 'answers' | 'repeat')[],
+  now = new Date(),
+): { progress: Progress; xp: number; freezes: number; claimedIds: string[] } {
+  const k = dayKey(now);
+  const existing = new Set(p.questClaimed?.[k] ?? []);
+  const newlyClaimed: string[] = [];
+  let xp = 0;
+  let freezes = 0;
+  for (const id of completedIds) {
+    if (!existing.has(id)) {
+      existing.add(id);
+      newlyClaimed.push(id);
+      xp += QUEST_XP_REWARD;
+    }
+  }
+  const allThreeDone = completedIds.includes('xp') && completedIds.includes('answers') && completedIds.includes('repeat');
+  if (allThreeDone && !existing.has('all')) {
+    existing.add('all');
+    newlyClaimed.push('all');
+    if ((p.freezes ?? 0) < MAX_FREEZES) freezes += 1;
+    else xp += ALL_QUESTS_BONUS_XP;
+  }
+  if (!newlyClaimed.length) return { progress: p, xp: 0, freezes: 0, claimedIds: [] };
+  const prunedClaimed = Object.fromEntries(
+    Object.entries({ ...(p.questClaimed ?? {}), [k]: [...existing] })
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-14),
+  );
+  return {
+    progress: {
+      ...p,
+      xp: (p.xp ?? 0) + xp,
+      xpByDay: xp > 0 ? { ...(p.xpByDay ?? {}), [k]: (p.xpByDay?.[k] ?? 0) + xp } : p.xpByDay,
+      freezes: Math.min(MAX_FREEZES, (p.freezes ?? 0) + freezes),
+      questClaimed: prunedClaimed,
+    },
+    xp,
+    freezes,
+    claimedIds: newlyClaimed,
+  };
 }
 
 export function visitLesson(p: Progress, lessonId: string, course: string): Progress {

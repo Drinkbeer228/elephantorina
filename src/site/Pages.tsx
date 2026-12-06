@@ -9,7 +9,7 @@ import { getProgress, updateProgress, useProgress } from './state';
 import { LEGACY_PROGRESS_KEY, dueForReview, migrateLegacy, mistakeCount } from './store';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
 import { HubLinks } from './Gamify';
-export { CoursesPage, PathPage, Profile } from './Path';
+export { CoursesPage, GuidebookPage, PathPage, Profile } from './Path';
 
 const lessonsOf = (c: SiteCourse) => c.units.flatMap((u) => u.lessons);
 
@@ -68,7 +68,7 @@ export function Library({ source }: { source?: string }) {
       <input className="search" type="search" placeholder={t('lib.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('lib.search')} />
       <p className="small mut">{t('lib.shown', { n: visible.length })}</p>
       {visible.length === 0 && <div className="state"><LottieScene src="anim/thinking.json" size={220} />{t('lib.none')}</div>}
-      {visible.map(card)}
+      <div className="cards-grid">{visible.map(card)}</div>
     </Page>
   );
 }
@@ -95,10 +95,12 @@ export function Glossary() {
       <LibTabs active="glossary" />
       <input className="search" type="search" placeholder={t('glossary.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('glossary.search')} />
       <p className="small mut">{t('glossary.count', { n: view.length })}</p>
-      {view.map(({ e, term, definition, tr, tstatus }) => (
-        <div key={e.id} className="term" {...(lang !== 'ru' && !tr ? { lang: 'ru' } : {})}><div className="row tight"><b>{term}</b> <StatusBadge status={e.status} small />{tr && tstatus && <TransBadge status={tstatus} small />}</div><div>{definition}</div>
-          <div className="small mut" lang={undefined}>{e.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div></div>
-      ))}
+      <div className="cards-grid">
+        {view.map(({ e, term, definition, tr, tstatus }) => (
+          <div key={e.id} className="term" {...(lang !== 'ru' && !tr ? { lang: 'ru' } : {})}><div className="row tight"><b>{term}</b> <StatusBadge status={e.status} small />{tr && tstatus && <TransBadge status={tstatus} small />}</div><div>{definition}</div>
+            <div className="small mut" lang={undefined}>{e.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div></div>
+        ))}
+      </div>
     </Page>
   );
 }
@@ -155,11 +157,17 @@ export function Review() {
     }
   }
   const known = due.filter((id) => info.has(id));
+  const sessionCount = Math.min(known.length, 10);
   return (
     <Page title={t('review.title')}>
       <HubLinks />
       <p className="mut">{t('review.intro')}</p>
       <p><b>{known.length}</b> {tp('pending', known.length)}. {t('review.total', { n: mistakeCount(p, shown.value) })}</p>
+      {known.length > 0 && (
+        <div className="row">
+          <a className="go" style={{ textAlign: 'center' }} href={href.reviewSession}>{t('review.startBtn', { n: sessionCount })}</a>
+        </div>
+      )}
       {known.length === 0 && <div className="state"><LottieScene src="anim/lab.json" size={260} ratio={882 / 888} />{t('review.empty')}</div>}
       {known.slice(0, 30).map((id) => {
         const i = info.get(id)!;

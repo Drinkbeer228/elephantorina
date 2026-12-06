@@ -2,21 +2,20 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Exercise, IntroCard, Term } from '../content-model/types';
 import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
-import { loadCourse, loadLangCourse, loadManifest, useAsync } from './data';
+import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
-import { href, optionOrder, reviewPool, termQuestions, unlockedLessons, interleave } from './logic';
+import { hash, href, interleave, optionOrder, reviewPool, termPairRounds, termQuestions, unlockedLessons, type TermPair } from './logic';
 import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
 import { Markup } from './md';
+import { playBad, playFinish, playFlip, playOk, playTap } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
-import { completeLesson, lessonXp, recordAnswer, streak, visitLesson } from './store';
+import { COMBO_BONUS, claimQuestRewards, completeLesson, completeReviewSession, dayKey, dueForReview, lessonXp, recordAnswer, streak, visitLesson } from './store';
 import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Confetti, StarBurst } from './fx';
-import { IconBolt } from './icons';
-import { GoalBar, StreakCard } from './Gamify';
-import { goalOf, xpToday } from './gamify';
+import { IconBolt, IconCheck, IconCross, IconNotes, Mascot } from './icons';
+import { GoalBar, RankCard, StreakCard } from './Gamify';
+import { goalOf, quests, xpToday } from './gamify';
 import { REVIEW_PREFIX } from './Path';
-import { dayKey } from './store';
-import { loadLangManifest } from './data';
 
 interface Opt { text: string; correct: boolean; note?: string | null }
 interface Item {
@@ -24,7 +23,8 @@ interface Item {
 }
 type Step =
   | { t: 'card'; card: IntroCard }
-  | { t: 'flash'; term: Term; text: { term: string; definition: string }; tstatus?: ShownStatus; translated: boolean }
+  | { t: 'flash'; term: Term; text: { term: string; definition: string }; tstatus?: ShownStatus; translated: boolean; retry?: boolean }
+  | { t: 'pairs'; id: string; pairs: TermPair[]; status: ShownStatus; tstatus?: ShownStatus; translated: boolean }
   | { t: 'q'; item: Item; retry?: boolean };
 
 function toItem(e: Exercise, attempt: number, ov: CourseOverlay | null): Item {
@@ -57,6 +57,18 @@ function buildSteps(lesson: SiteLesson, course: SiteCourse, ov: CourseOverlay | 
     const translatedPool = pool.filter((p) => locTerm(p, ov).translated);
     const useTr = lang !== 'ru' && lterms.every((x) => x.loc.translated) && translatedPool.length >= 4;
     const view = (t: Term): Term => (useTr ? { ...t, ...locTerm(t, ov).text } : t);
+    const pairRounds = termPairRounds(lesson.terms.map(view), 4);
+    pairRounds.forEach((pairs, idx) => {
+      const firstTerm = lesson.terms[0]!;
+      steps.push({
+        t: 'pairs',
+        id: `pairs:${lesson.id}:${idx}`,
+        pairs,
+        status: shownStatus(lesson.review),
+        translated: useTr,
+        tstatus: useTr ? locTerm(firstTerm, ov).tstatus : undefined,
+      });
+    });
     const qs = termQuestions(lesson.terms.map(view), (useTr ? translatedPool : pool).map(view), termPrompt);
     for (const c of qs) {
       const order = optionOrder(c.id, c.options.length, attemptOf(c.id));
@@ -68,6 +80,7 @@ function buildSteps(lesson: SiteLesson, course: SiteCourse, ov: CourseOverlay | 
 }
 
 const REVIEW_SIZE = 8;
+const REVIEW_SESSION_SIZE = 10;
 
 /** Урок «Повторение раздела»: до 8 заданий из пройденных уроков раздела; набор меняется каждый день. */
 function reviewLesson(unit: SiteCourse['units'][number], day: string): SiteLesson {
@@ -113,6 +126,14 @@ function NotFound({ slug }: { slug: string }) {
   return <Page back={{ to: href.course(slug), label: t('lesson.openCourse') }}><div className="state err">{t('lesson.notFound')}</div></Page>;
 }
 
+interface FinishInfo {
+  streakUp: boolean;
+  goalHit: boolean;
+  comboBonus: number;
+  questXp: number;
+  questFreezes: number;
+}
+
 function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course: SiteCourse; lesson: SiteLesson; unitId: string; manifest: Manifest; ov: CourseOverlay | null; lang: Lang; review: boolean }) {
   const { t, tp } = useT();
   const progress = useProgress();
@@ -131,12 +152,18 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   const [finished, setFinished] = useState(false);
   /** Ошибочные вопросы возвращаются в конец урока (по одному разу). */
   const [extra, setExtra] = useState<Step[]>([]);
-  /** Верных ответов подряд: красит полосу и показывается над ней. */
+  /** Экран-перебивка перед работой над ошибками. */
+  const [inRetryIntro, setInRetryIntro] = useState(false);
+  const [retryIntroShown, setRetryIntroShown] = useState(false);
+  /** Шторка «Материал урока» во время прохождения вопросов. */
+  const [showTheory, setShowTheory] = useState(false);
+  /** Верных ответов подряд: красит полосу и даёт комбо-бонус. */
   const [run, setRun] = useState(0);
+  const [bestRun, setBestRun] = useState(0);
   const [gain, setGain] = useState(0);
   /** Серия и опыт дня на входе в урок: ответы в уроке уже отмечают сегодняшний день. */
   const [start] = useState(() => ({ streak: streak(getProgress()), xp: xpToday(getProgress()) }));
-  const [info, setInfo] = useState<{ streakUp: boolean; goalHit: boolean }>({ streakUp: false, goalHit: false });
+  const [info, setInfo] = useState<FinishInfo>({ streakUp: false, goalHit: false, comboBonus: 0, questXp: 0, questFreezes: 0 });
   const all = useMemo(() => [...steps, ...extra], [steps, extra]);
   // Выход из урока — только с подтверждением (✕, ссылки внутри урока, кнопка «назад» браузера, закрытие страницы).
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
@@ -166,44 +193,151 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   const sources = new Map(manifest.sources.map((s) => [s.id, s]));
   const ruShown = lang !== 'ru';
 
-  const finish = (rs: { ok: boolean }[]) => {
+  const finish = (rs: { ok: boolean }[], peakRun: number) => {
     const pct = rs.length ? Math.round((rs.filter((r) => r.ok).length / rs.length) * 100) : 100;
     const perfect = rs.length > 0 && rs.every((r) => r.ok);
-    setGain(lessonXp(!!getProgress().lessons[lesson.id]?.done, perfect));
-    updateProgress((p) => completeLesson(p, lesson.id, course.slug, pct, new Date(), perfect));
+    const comboBonus = peakRun >= 5 ? COMBO_BONUS : 0;
+    const now = new Date();
+    const alreadyDone = !!getProgress().lessons[lesson.id]?.done;
+    const lessonGain = lessonXp(alreadyDone, perfect, comboBonus);
+    setGain(lessonGain);
+    let claimedXp = 0;
+    let claimedFreezes = 0;
+    updateProgress((p) => {
+      const afterLesson = completeLesson(p, lesson.id, course.slug, pct, now, perfect, comboBonus);
+      const doneQuestIds = quests(afterLesson, now).filter((q) => q.done).map((q) => q.id);
+      const claimed = claimQuestRewards(afterLesson, doneQuestIds, now);
+      claimedXp = claimed.xp;
+      claimedFreezes = claimed.freezes;
+      return claimed.progress;
+    });
     const after = getProgress();
     const goal = goalOf(after);
-    setInfo({ streakUp: streak(after) > start.streak, goalHit: start.xp < goal && xpToday(after) >= goal });
+    setInfo({
+      streakUp: streak(after, now) > start.streak,
+      goalHit: start.xp < goal && xpToday(after, now) >= goal,
+      comboBonus,
+      questXp: claimedXp,
+      questFreezes: claimedFreezes,
+    });
+    playFinish(perfect);
     setFinished(true);
   };
+
   const step = all[idx];
   const next = () => {
-    setPick(null); setChecked(false); setFlip(false);
-    if (idx + 1 >= all.length) finish(results); else setIdx(idx + 1);
+    setPick(null);
+    setChecked(false);
+    setFlip(false);
+    if (inRetryIntro) {
+      setInRetryIntro(false);
+      setIdx((i) => i + 1);
+      return;
+    }
+    if (idx + 1 === steps.length && extra.length > 0 && !retryIntroShown) {
+      setRetryIntroShown(true);
+      setInRetryIntro(true);
+      return;
+    }
+    if (idx + 1 >= all.length) finish(results, bestRun);
+    else setIdx(idx + 1);
   };
+
+  const answerQuestion = (ok: boolean, curItem: Item, isRetry?: boolean) => {
+    setChecked(true);
+    if (ok) playOk(); else playBad();
+    if (!isRetry) setResults((r) => [...r, { ok }]);
+    const nextRun = ok ? run + 1 : 0;
+    setRun(nextRun);
+    if (nextRun > bestRun) setBestRun(nextRun);
+    // Ошибка (или пропуск) возвращает вопрос в конец урока с другим порядком вариантов, но один раз.
+    if (!ok && !isRetry) {
+      const order = optionOrder(`${curItem.key}#retry`, curItem.opts.length, 0);
+      setExtra((e) => [...e, { t: 'q', retry: true, item: { ...curItem, opts: order.map((i) => curItem.opts[i]) } }]);
+    }
+    updateProgress((p) => recordAnswer(p, curItem.exId ?? curItem.key, course.slug, ok));
+  };
+
+  // Горячие клавиши: 1-4 выбор, Enter проверка/дальше, Space переворот карточки, Escape закрытие окон.
+  useEffect(() => {
+    if (finished || !all.length) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'Escape') {
+        if (showTheory) { setShowTheory(false); return; }
+        if (leaveTo) { setLeaveTo(null); return; }
+        return;
+      }
+      if (leaveTo || (showTheory && window.innerWidth < 960)) return;
+      if (inRetryIntro) {
+        if (e.key === 'Enter') { e.preventDefault(); next(); }
+        return;
+      }
+      const cur = all[idx];
+      if (!cur) return;
+      if (cur.t === 'card') {
+        if (e.key === 'Enter') { e.preventDefault(); playTap(); next(); }
+      } else if (cur.t === 'flash') {
+        if (e.key === ' ') { e.preventDefault(); playFlip(); setFlip((f) => !f); }
+        else if (e.key === 'Enter') { e.preventDefault(); playTap(); next(); }
+      } else if (cur.t === 'q') {
+        if (!checked && ['1', '2', '3', '4'].includes(e.key)) {
+          const n = Number(e.key) - 1;
+          if (n < cur.item.opts.length) {
+            e.preventDefault();
+            playTap();
+            setPick(n);
+          }
+        } else if (e.key === 'Enter') {
+          if (!checked && pick !== null) {
+            e.preventDefault();
+            answerQuestion(cur.item.opts[pick].correct, cur.item, cur.retry);
+          } else if (checked) {
+            e.preventDefault();
+            next();
+          }
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished, all, idx, checked, pick, leaveTo, showTheory, inRetryIntro, run, bestRun, results, extra, retryIntroShown]);
 
   if (!all.length) return <Page back={back}><div className="state">{t('lesson.empty')}</div></Page>;
 
   if (finished) {
     const ok = results.filter((r) => r.ok).length;
     const wrong = results.length - ok;
+    const perfect = !wrong && results.length > 0;
     const flat = course.units.flatMap((u) => u.lessons);
     const nextLesson = review ? undefined : flat[flat.findIndex((l) => l.id === lesson.id) + 1];
+    const totalXpShown = gain + info.questXp;
     return (
       <main className="page lessonpad">
-        <div className="end">
-          {!wrong && results.length > 0 && <Confetti />}
-          <h1>{!wrong && results.length > 0 ? t('end.perfect') : t('end.title')}</h1>
+        <div className="end step-anim">
+          {perfect && <Confetti />}
+          <Mascot pose={perfect ? 'congrats' : 'joy'} size={118} anim={perfect ? 'cheer' : 'enter'} />
+          <h1>{perfect ? t('end.perfect') : t('end.title')}</h1>
           {results.length > 0 && (
             <div className="endstats">
-              <div className="es xp"><b>{t('end.xp')}</b><span><IconBolt size={20} />{gain}</span></div>
+              <div className="es xp"><b>{t('end.xp')}</b><span><IconBolt size={20} />+{totalXpShown}</span></div>
               <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span>{Math.round((ok / results.length) * 100)}%</span></div>
             </div>
           )}
+          <div className="endpills">
+            {bestRun >= 3 && <span className="endpill">{t('end.combo', { n: bestRun })}</span>}
+            {info.comboBonus > 0 && <span className="endpill good">{t('end.comboBonus', { n: info.comboBonus })}</span>}
+            {info.questXp > 0 && <span className="endpill good">{t('end.questReward', { n: info.questXp })}</span>}
+            {info.questFreezes > 0 && <span className="endpill ice">{t('end.questFreeze')}</span>}
+          </div>
           <div className="endcards">
             {info.streakUp && <StreakCard n={streak(progress)} p={progress} />}
-            {gain > 0 && <GoalBar p={progress} />}
+            {(totalXpShown > 0) && <GoalBar p={progress} />}
             {info.goalHit && <p className="goalhit">{t('goal.done')}</p>}
+            <RankCard xp={progress.xp ?? 0} />
           </div>
           {results.length > 0 ? <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p> : <p>{t('end.read')}</p>}
           {!review && <StatusBadge status={lesson.status} />}
@@ -211,7 +345,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
         </div>
         <div className="checkbar ok"><div className="in">
           <div className="row" style={{ justifyContent: 'center' }}>
-            {wrong > 0 && <a className="btn alt" href={href.review}>{t('end.repeat')}</a>}
+            {wrong > 0 && <a className="btn alt" href={href.reviewSession}>{t('end.repeat')}</a>}
             <a className="btn alt" href={href.course(course.slug, unitId)}>{t('lesson.openCourse')}</a>
           </div>
           <a className="go" style={{ textAlign: 'center' }} href={nextLesson ? href.lesson(course.slug, nextLesson.id) : href.course(course.slug)}>{nextLesson ? t('end.next') : t('lesson.continue')}</a>
@@ -220,13 +354,19 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
     );
   }
 
-  const answeredOk = step.t === 'q' && checked && pick !== null && step.item.opts[pick].correct;
+  const canPeek = !inRetryIntro && step.t !== 'card' && loc.text.cards.length > 0;
+  const answeredOk = !inRetryIntro && step.t === 'q' && checked && pick !== null && step.item.opts[pick].correct;
   const heat = run >= 6 ? 'hot' : run >= 3 ? 'warm' : '';
   const bar = (
     <div className="lbar">
       <button className="x" type="button" onClick={() => setLeaveTo(exitTo)} aria-label={t('lesson.close')}>✕</button>
       <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
-      <span className="mut small">{Math.min(idx + 1, all.length)}/{all.length}</span>
+      {canPeek && (
+        <button className={`peekbtn${showTheory ? ' on' : ''}`} type="button" aria-expanded={showTheory} onClick={() => { playTap(); setShowTheory((v) => !v); }} title={t('lesson.peekTitle')}>
+          <IconNotes size={16} /><span>{t('lesson.peekMaterial')}</span>
+        </button>
+      )}
+      <span className="mut small tabnum">{Math.min(idx + 1, all.length)}/{all.length}</span>
     </div>
   );
   const leaveBox = leaveTo && (
@@ -239,15 +379,52 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
       </div>
     </div>
   );
+  const theoryPane = showTheory && (
+    <>
+      <div className="notes-backdrop" onClick={() => setShowTheory(false)} aria-hidden="true" />
+      <aside className="notes-pane" aria-labelledby="peek-t">
+        <div className="notes-head">
+          <h3 id="peek-t">{t('lesson.peekTitle')}</h3>
+          <button className="notes-close" type="button" onClick={() => setShowTheory(false)} aria-label={t('lesson.peekClose')}>✕</button>
+        </div>
+        <div className="peekscroll" {...(ruShown && !loc.cardsTranslated ? { lang: 'ru' } : {})}>
+          {loc.text.cards.map((c, i) => (
+            <div key={i} className="peekcard">
+              <h4>{c.heading}</h4>
+              <Markup text={c.body} />
+            </div>
+          ))}
+        </div>
+        <button className="go notes-mobile-close" type="button" onClick={() => setShowTheory(false)}>{t('lesson.peekClose')}</button>
+      </aside>
+    </>
+  );
   const head = <div className="mut small crumbs">{cm.text.title} · {unitTitle.text} · {loc.text.title}</div>;
   const fallbackNote = (translated: boolean) => (ruShown && !translated ? <p className="mut small fallback">{t('fallback.note')}</p> : null);
-  const nextBar = (label: string, onClick: () => void) => <div className="checkbar"><div className="in"><button className="go" onClick={onClick}>{label}</button></div></div>;
+  const nextBar = (label: string, onClick: () => void) => <div className="checkbar"><div className="in nextbar"><button className="go" onClick={() => { playTap(); onClick(); }}>{label}</button></div></div>;
+
+  if (inRetryIntro) {
+    return (
+      <main className="lessonpad">{bar}{leaveBox}
+        <div className="lesson retry-intro step-anim" key="retry-intro">
+          {head}
+          <div className="end">
+            <Mascot pose="thinking" size={112} anim="enter" />
+            <h2>{t('lesson.retryBannerTitle')}</h2>
+            <p className="mut">{t('lesson.retryBannerText')}</p>
+            <p><b>{tp('lesson.retryBannerCount', extra.length)}</b></p>
+          </div>
+        </div>
+        {nextBar(t('lesson.continue'), next)}
+      </main>
+    );
+  }
 
   if (step.t === 'card') {
     const cardTranslated = loc.cardsTranslated;
     return (
       <main className="lessonpad">{bar}{leaveBox}
-        <div className="lesson">{head}
+        <div className="lesson step-anim" key={`card-${idx}`}>{head}
           <div className="kind">{t('lesson.material')}</div>
           {fallbackNote(cardTranslated)}
           <div {...(ruShown && !cardTranslated ? { lang: 'ru' } : {})}>
@@ -265,44 +442,509 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
       </main>
     );
   }
+
   if (step.t === 'flash') {
+    const againFlash = () => {
+      playTap();
+      if (!step.retry) setExtra((e) => [...e, { ...step, retry: true }]);
+      next();
+    };
     return (
-      <main className="lessonpad">{bar}{leaveBox}
-        <div className="lesson">{head}
-          <div className="kind">{t('lesson.flash')}</div>
-          {fallbackNote(step.translated)}
-          <button className={`flash${flip ? ' flip' : ''}`} onClick={() => setFlip(!flip)} aria-label={t('lesson.flashAria')} {...(ruShown && !step.translated ? { lang: 'ru' } : {})}>
-            <span className="fa">{step.text.term}</span><span className="fb">{step.text.definition}</span>
-          </button>
-          <p className="mut small center">{t('lesson.flashHint')}</p>
-          <div className="cardfoot"><div className="row tight"><StatusBadge status={shownStatus(step.term.review)} small />{step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}</div></div>
+      <main className={`lessonpad${showTheory ? ' with-notes' : ''}`}>{bar}{leaveBox}
+        <div className={`lesson-split${showTheory ? ' with-notes' : ''}`}>
+          <div className="lesson step-anim" key={`flash-${idx}`}>{head}
+            <div className="kind">{t('lesson.flash')}{step.retry ? ` · ${t('lesson.retryTag')}` : ''}</div>
+            {fallbackNote(step.translated)}
+            <button
+              className={`flash${flip ? ' flip' : ''}`}
+              type="button"
+              onClick={() => { playFlip(); setFlip(!flip); }}
+              aria-label={t('lesson.flashAria')}
+              aria-pressed={flip}
+              {...(ruShown && !step.translated ? { lang: 'ru' } : {})}
+            >
+              <span className="flash-inner">
+                <span className="flash-face fa">{step.text.term}</span>
+                <span className="flash-face fb">{step.text.definition}</span>
+              </span>
+            </button>
+            <p className="mut small center">{flip ? t('lesson.flashFlippedHint') : t('lesson.flashHint')}</p>
+            <div className="cardfoot"><div className="row tight"><StatusBadge status={shownStatus(step.term.review)} small />{step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}</div></div>
+          </div>
+          {theoryPane}
         </div>
-        {nextBar(t('lesson.next'), next)}
+        {flip ? (
+          <div className="checkbar"><div className="in checkrow">
+            <button className="btn alt skip" type="button" onClick={againFlash}>{t('lesson.flashAgain')}</button>
+            <button className="go" type="button" onClick={() => { playOk(); next(); }}>{t('lesson.flashKnow')}</button>
+          </div></div>
+        ) : nextBar(t('lesson.next'), next)}
       </main>
     );
   }
+
+  if (step.t === 'pairs') {
+    return (
+      <PairsStep
+        key={`pairs-${idx}-${step.id}`}
+        step={step}
+        bar={bar}
+        head={head}
+        leaveBox={leaveBox}
+        theoryBox={theoryPane}
+        withNotes={showTheory}
+        ruShown={ruShown}
+        onFinish={(hadMistake) => {
+          setResults((r) => [...r, { ok: !hadMistake }]);
+          if (!hadMistake) {
+            const nextRun = run + 1;
+            setRun(nextRun);
+            if (nextRun > bestRun) setBestRun(nextRun);
+          } else {
+            setRun(0);
+          }
+          next();
+        }}
+        onSkip={() => {
+          setResults((r) => [...r, { ok: false }]);
+          setRun(0);
+          next();
+        }}
+      />
+    );
+  }
+
   const it = step.item;
   const correct = pick !== null && it.opts[pick].correct;
-  const answer = (ok: boolean) => {
-    setChecked(true);
-    if (!step.retry) setResults((r) => [...r, { ok }]);
-    setRun((n) => (ok ? n + 1 : 0));
-    // Ошибка (или пропуск) возвращает вопрос в конец урока с другим порядком вариантов, но один раз.
-    if (!ok && !step.retry) {
-      const order = optionOrder(`${it.key}#retry`, it.opts.length, 0);
-      setExtra((e) => [...e, { t: 'q', retry: true, item: { ...it, opts: order.map((i) => it.opts[i]) } }]);
-    }
-    updateProgress((p) => recordAnswer(p, it.exId ?? it.key, course.slug, ok));
-  };
-  const check = () => { if (pick !== null) answer(it.opts[pick].correct); };
-  const skip = () => answer(false);
+  const check = () => { if (pick !== null) answerQuestion(it.opts[pick].correct, it, step.retry); };
+  const skip = () => answerQuestion(false, it, step.retry);
   const attempts = getProgress().ex[it.key]?.n ?? 0;
   const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : t('lesson.kind.choice');
+  const mascotMsg = correct
+    ? (run >= 3 ? t('lesson.mascotCombo', { n: run }) : (idx % 2 === 0 ? t('lesson.mascotGood1') : t('lesson.mascotGood2')))
+    : t('lesson.mascotOops');
   return (
-    <main className="lessonpad">{bar}{leaveBox}
-      <div className="lesson">{head}
-        <div className="kind row tight">{kindLabel}{step.retry ? ` · ${t('lesson.retryTag')}` : ''} · <StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
-        {fallbackNote(it.translated)}
+    <main className={`lessonpad${checked ? ' checked' : ''}${showTheory ? ' with-notes' : ''}`}>{bar}{leaveBox}
+      <div className={`lesson-split${showTheory ? ' with-notes' : ''}`}>
+        <div className="lesson step-anim" key={`q-${idx}-${it.key}`}>{head}
+          <div className="kind row tight">{kindLabel}{step.retry ? ` · ${t('lesson.retryTag')}` : ''} · <StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
+          {fallbackNote(it.translated)}
+          <div {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
+            {it.kind === 'case' && <h2>{it.title}</h2>}
+            <div className="q">{it.prompt}</div>
+            <div role="radiogroup" aria-label={t('lesson.options')}>
+              {it.opts.map((o, i) => {
+                const cls = checked ? (o.correct ? 'ok' : pick === i ? 'bad' : '') : pick === i ? 'sel' : '';
+                return (
+                  <button key={i} role="radio" aria-checked={pick === i} className={`opt ${cls}`} disabled={checked} onClick={() => { playTap(); setPick(i); }}>
+                    <span className="opt-row">
+                      <span className="opt-key" aria-hidden="true">{i + 1}</span>
+                      <span className="opt-txt">{o.text}</span>
+                    </span>
+                    {checked && (pick === i || o.correct) && o.note && <span className="onote">{o.note}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          {!checked && <p className="mut small kb-hint">{t('lesson.kbHint')}</p>}
+          {attempts > 1 && !checked && <p className="mut small">{t('lesson.seen', { n: attempts, times: tp('times', attempts) })}</p>}
+        </div>
+        {theoryPane}
+      </div>
+      {!checked ? (
+        <div className="checkbar"><div className="in checkrow"><button className="btn alt skip" onClick={skip}>{t('lesson.skip')}</button><button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button></div></div>
+      ) : (
+        <FeedbackBar
+          correct={correct}
+          item={it}
+          sources={sources}
+          mascotMsg={mascotMsg}
+          ruShown={ruShown}
+          buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
+          onNext={() => { playTap(); next(); }}
+        />
+      )}
+    </main>
+  );
+}
+
+function PairsStep({
+  step,
+  bar,
+  head,
+  leaveBox,
+  theoryBox,
+  withNotes,
+  ruShown,
+  onFinish,
+  onSkip,
+}: {
+  step: Extract<Step, { t: 'pairs' }>;
+  bar: React.ReactNode;
+  head: React.ReactNode;
+  leaveBox: React.ReactNode;
+  theoryBox: React.ReactNode;
+  withNotes: boolean;
+  ruShown: boolean;
+  onFinish: (hadMistake: boolean) => void;
+  onSkip: () => void;
+}) {
+  const { t } = useT();
+  const leftList = useMemo(() => [...step.pairs].sort((a, b) => hash(`${step.id}:L:${a.id}`) - hash(`${step.id}:L:${b.id}`)), [step]);
+  const rightList = useMemo(() => [...step.pairs].sort((a, b) => hash(`${step.id}:R:${a.id}`) - hash(`${step.id}:R:${b.id}`)), [step]);
+  const [selLeft, setSelLeft] = useState<string | null>(null);
+  const [selRight, setSelRight] = useState<string | null>(null);
+  const [matched, setMatched] = useState<string[]>([]);
+  const [badPair, setBadPair] = useState<{ l: string; r: string } | null>(null);
+  const [hadMistake, setHadMistake] = useState(false);
+
+  const matchedSet = useMemo(() => new Set(matched), [matched]);
+  const done = matched.length === step.pairs.length;
+
+  useEffect(() => {
+    if (!selLeft || !selRight) return;
+    if (selLeft === selRight) {
+      playOk();
+      setMatched((m) => (m.includes(selLeft) ? m : [...m, selLeft]));
+      setSelLeft(null);
+      setSelRight(null);
+    } else {
+      playBad();
+      setHadMistake(true);
+      setBadPair({ l: selLeft, r: selRight });
+      setSelLeft(null);
+      setSelRight(null);
+      const id = window.setTimeout(() => setBadPair(null), 480);
+      return () => window.clearTimeout(id);
+    }
+  }, [selLeft, selRight]);
+
+  useEffect(() => {
+    if (!done) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Enter') { e.preventDefault(); playTap(); onFinish(hadMistake); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [done, hadMistake, onFinish]);
+
+  return (
+    <main className={`lessonpad${withNotes ? ' with-notes' : ''}`}>{bar}{leaveBox}
+      <div className={`lesson-split${withNotes ? ' with-notes' : ''}`}>
+        <div className="lesson step-anim">{head}
+        <div className="kind row tight">{t('lesson.kind.pairs')} · <StatusBadge status={step.status} small />{step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}</div>
+        {ruShown && !step.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
+        <div className="q">{t('lesson.pairsPrompt')}</div>
+        <p className="mut small">{t('lesson.pairsProgress', { done: matched.length, total: step.pairs.length })}</p>
+        <div className="pairs-grid" {...(ruShown && !step.translated ? { lang: 'ru' } : {})}>
+          <div className="pairs-col">
+            {leftList.map((p) => {
+              const isMatched = matchedSet.has(p.id);
+              const isSel = selLeft === p.id;
+              const isBad = badPair?.l === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  disabled={isMatched}
+                  className={`pair-btn term-side${isMatched ? ' ok' : ''}${isSel ? ' sel' : ''}${isBad ? ' bad' : ''}`}
+                  onClick={() => { playTap(); setBadPair(null); setSelLeft(isSel ? null : p.id); }}
+                >
+                  {p.term}
+                </button>
+              );
+            })}
+          </div>
+          <div className="pairs-col">
+            {rightList.map((p) => {
+              const isMatched = matchedSet.has(p.id);
+              const isSel = selRight === p.id;
+              const isBad = badPair?.r === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  disabled={isMatched}
+                  className={`pair-btn def-side${isMatched ? ' ok' : ''}${isSel ? ' sel' : ''}${isBad ? ' bad' : ''}`}
+                  onClick={() => { playTap(); setBadPair(null); setSelRight(isSel ? null : p.id); }}
+                >
+                  {p.definition}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        {badPair && <p className="pairs-err small">{t('lesson.pairsMistake')}</p>}
+        </div>
+        {theoryBox}
+      </div>
+      {done ? (
+        <div className="checkbar ok"><div className="in checkbar-feedback">
+          <div className="verdict">
+            <span className="verdict-circle" aria-hidden="true"><StarBurst /><IconCheck size={32} /></span>
+            <div className="verdict-body"><div className="verdict-title">{t('lesson.pairsDone')}</div></div>
+          </div>
+          <button className="go checkbar-next" type="button" onClick={() => { playTap(); onFinish(hadMistake); }}>{t('lesson.continue')}</button>
+        </div></div>
+      ) : (
+        <div className="checkbar"><div className="in checkrow">
+          <button className="btn alt skip" type="button" onClick={() => { playTap(); onSkip(); }}>{t('lesson.skip')}</button>
+          <button className="go" type="button" disabled>{t('lesson.continue')}</button>
+        </div></div>
+      )}
+    </main>
+  );
+}
+
+/** Живая тренировка ошибок и интервальных повторений со всех пройденных уроков. */
+export function ReviewSession() {
+  const { t, lang } = useT();
+  const progress = useProgress();
+  const shown = useAsync(loadShown, []);
+  const manifest = useAsync(loadManifest, []);
+  const [sessionIds] = useState<string[]>(() => dueForReview(getProgress()).slice(0, REVIEW_SESSION_SIZE));
+  const slugs = useMemo(
+    () => [...new Set(sessionIds.map((id) => getProgress().ex[id]?.c).filter(Boolean) as string[])],
+    [sessionIds],
+  );
+  const loaded = useAsync(
+    async () => Promise.all(slugs.map(async (s) => ({ slug: s, c: await loadCourse(s), ov: await loadLangCourse(lang, s) }))),
+    [slugs.join('|'), lang],
+  );
+
+  if (shown.state === 'loading' || manifest.state === 'loading' || loaded.state === 'loading') {
+    return <Page><Loading what="lesson" /></Page>;
+  }
+  if (shown.state === 'error') return <Page><ErrorBox message={shown.message} /></Page>;
+  if (manifest.state === 'error') return <Page><ErrorBox message={manifest.message} /></Page>;
+  if (loaded.state === 'error') return <Page><ErrorBox message={loaded.message} /></Page>;
+
+  const byEx = new Map<string, { course: string; ex: Exercise; ov: CourseOverlay | null }>();
+  for (const { slug, c, ov } of loaded.value) {
+    for (const u of c.units) {
+      for (const l of u.lessons) {
+        for (const e of l.exercises) {
+          byEx.set(e.id, { course: slug, ex: e, ov });
+        }
+      }
+    }
+  }
+  const items = sessionIds
+    .filter((id) => shown.value.has(id) && byEx.has(id))
+    .map((id) => {
+      const hit = byEx.get(id)!;
+      return { courseSlug: hit.course, item: toItem(hit.ex, progress.ex[id]?.n ?? 0, hit.ov) };
+    });
+
+  if (!items.length) {
+    return (
+      <Page title={t('review.titleSession')} back={{ to: href.review, label: t('review.backList') }}>
+        <div className="state">{t('review.empty')}</div>
+        <div className="center"><a className="btn" href={href.home}>{t('back.home')}</a></div>
+      </Page>
+    );
+  }
+
+  return <ReviewRunner key={`${lang}:${sessionIds.join(',')}`} initialItems={items} manifest={manifest.value} lang={lang} />;
+}
+
+function ReviewRunner({
+  initialItems,
+  manifest,
+  lang,
+}: {
+  initialItems: { courseSlug: string; item: Item }[];
+  manifest: Manifest;
+  lang: Lang;
+}) {
+  const { t, tp } = useT();
+  const progress = useProgress();
+  const [idx, setIdx] = useState(0);
+  const [pick, setPick] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
+  const [results, setResults] = useState<{ ok: boolean }[]>([]);
+  const [extra, setExtra] = useState<{ courseSlug: string; item: Item; retry: true }[]>([]);
+  const [inRetryIntro, setInRetryIntro] = useState(false);
+  const [retryIntroShown, setRetryIntroShown] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [run, setRun] = useState(0);
+  const [bestRun, setBestRun] = useState(0);
+  const [gain, setGain] = useState(0);
+  const [start] = useState(() => ({ streak: streak(getProgress()), xp: xpToday(getProgress()) }));
+  const [info, setInfo] = useState<FinishInfo>({ streakUp: false, goalHit: false, comboBonus: 0, questXp: 0, questFreezes: 0 });
+  const all = useMemo(() => [...initialItems.map((x) => ({ ...x, retry: false })), ...extra], [initialItems, extra]);
+  const sources = useMemo(() => new Map(manifest.sources.map((s) => [s.id, s])), [manifest.sources]);
+  const ruShown = lang !== 'ru';
+
+  const finish = (rs: { ok: boolean }[], peakRun: number) => {
+    const okCount = rs.filter((r) => r.ok).length;
+    const comboBonus = peakRun >= 5 ? COMBO_BONUS : 0;
+    const now = new Date();
+    let gainedXp = 0;
+    let claimedXp = 0;
+    let claimedFreezes = 0;
+    updateProgress((p) => {
+      const res = completeReviewSession(p, okCount, rs.length, now, comboBonus);
+      gainedXp = res.gained;
+      const doneQuestIds = quests(res.progress, now).filter((q) => q.done).map((q) => q.id);
+      const claimed = claimQuestRewards(res.progress, doneQuestIds, now);
+      claimedXp = claimed.xp;
+      claimedFreezes = claimed.freezes;
+      return claimed.progress;
+    });
+    const after = getProgress();
+    const goal = goalOf(after);
+    setGain(gainedXp);
+    setInfo({
+      streakUp: streak(after, now) > start.streak,
+      goalHit: start.xp < goal && xpToday(after, now) >= goal,
+      comboBonus,
+      questXp: claimedXp,
+      questFreezes: claimedFreezes,
+    });
+    playFinish(okCount === rs.length && rs.length > 0);
+    setFinished(true);
+  };
+
+  const next = () => {
+    setPick(null);
+    setChecked(false);
+    if (inRetryIntro) {
+      setInRetryIntro(false);
+      setIdx((i) => i + 1);
+      return;
+    }
+    if (idx + 1 === initialItems.length && extra.length > 0 && !retryIntroShown) {
+      setRetryIntroShown(true);
+      setInRetryIntro(true);
+      return;
+    }
+    if (idx + 1 >= all.length) finish(results, bestRun);
+    else setIdx(idx + 1);
+  };
+
+  const entry = all[idx];
+  const answer = (ok: boolean) => {
+    if (!entry) return;
+    setChecked(true);
+    if (ok) playOk(); else playBad();
+    if (!entry.retry) setResults((r) => [...r, { ok }]);
+    const nextRun = ok ? run + 1 : 0;
+    setRun(nextRun);
+    if (nextRun > bestRun) setBestRun(nextRun);
+    if (!ok && !entry.retry) {
+      const order = optionOrder(`${entry.item.key}#retry`, entry.item.opts.length, 0);
+      setExtra((e) => [...e, { courseSlug: entry.courseSlug, retry: true, item: { ...entry.item, opts: order.map((i) => entry.item.opts[i]) } }]);
+    }
+    updateProgress((p) => recordAnswer(p, entry.item.exId ?? entry.item.key, entry.courseSlug, ok));
+  };
+
+  useEffect(() => {
+    if (finished || !all.length) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (inRetryIntro) {
+        if (e.key === 'Enter') { e.preventDefault(); next(); }
+        return;
+      }
+      if (!entry) return;
+      if (!checked && ['1', '2', '3', '4'].includes(e.key)) {
+        const n = Number(e.key) - 1;
+        if (n < entry.item.opts.length) { e.preventDefault(); playTap(); setPick(n); }
+      } else if (e.key === 'Enter') {
+        if (!checked && pick !== null) { e.preventDefault(); answer(entry.item.opts[pick].correct); }
+        else if (checked) { e.preventDefault(); next(); }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished, all, idx, checked, pick, inRetryIntro, run, bestRun, results, extra, retryIntroShown]);
+
+  if (finished) {
+    const ok = results.filter((r) => r.ok).length;
+    const wrong = results.length - ok;
+    const perfect = !wrong && results.length > 0;
+    const totalXpShown = gain + info.questXp;
+    const remainingDue = dueForReview(progress).length;
+    return (
+      <main className="page lessonpad">
+        <div className="end step-anim">
+          {perfect && <Confetti />}
+          <Mascot pose={perfect ? 'congrats' : 'joy'} size={118} anim={perfect ? 'cheer' : 'enter'} />
+          <h1>{perfect ? t('review.endPerfect') : t('review.endTitle')}</h1>
+          <div className="endstats">
+            <div className="es xp"><b>{t('end.xp')}</b><span><IconBolt size={20} />+{totalXpShown}</span></div>
+            <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span>{Math.round((ok / Math.max(1, results.length)) * 100)}%</span></div>
+          </div>
+          <div className="endpills">
+            {bestRun >= 3 && <span className="endpill">{t('end.combo', { n: bestRun })}</span>}
+            {info.comboBonus > 0 && <span className="endpill good">{t('end.comboBonus', { n: info.comboBonus })}</span>}
+            {info.questXp > 0 && <span className="endpill good">{t('end.questReward', { n: info.questXp })}</span>}
+            {info.questFreezes > 0 && <span className="endpill ice">{t('end.questFreeze')}</span>}
+          </div>
+          <div className="endcards">
+            {info.streakUp && <StreakCard n={streak(progress)} p={progress} />}
+            {totalXpShown > 0 && <GoalBar p={progress} />}
+            {info.goalHit && <p className="goalhit">{t('goal.done')}</p>}
+            <RankCard xp={progress.xp ?? 0} />
+          </div>
+          <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p>
+        </div>
+        <div className="checkbar ok"><div className="in">
+          <div className="row" style={{ justifyContent: 'center' }}>
+            <a className="btn alt" href={href.review}>{t('review.backList')}</a>
+          </div>
+          {remainingDue > 0 ? (
+            <button className="go" type="button" onClick={() => window.location.reload()}>{t('review.again')}</button>
+          ) : (
+            <a className="go" style={{ textAlign: 'center' }} href={href.home}>{t('back.home')}</a>
+          )}
+        </div></div>
+      </main>
+    );
+  }
+
+  const answeredOk = !inRetryIntro && checked && pick !== null && entry.item.opts[pick].correct;
+  const heat = run >= 6 ? 'hot' : run >= 3 ? 'warm' : '';
+  const bar = (
+    <div className="lbar">
+      <a className="x" href={href.review} aria-label={t('lesson.close')}>✕</a>
+      <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
+      <span className="mut small">{Math.min(idx + 1, all.length)}/{all.length}</span>
+    </div>
+  );
+
+  if (inRetryIntro) {
+    return (
+      <main className="lessonpad">{bar}
+        <div className="lesson retry-intro step-anim">
+          <div className="mut small crumbs">{t('review.titleSession')}</div>
+          <div className="end">
+            <Mascot pose="thinking" size={112} anim="enter" />
+            <h2>{t('lesson.retryBannerTitle')}</h2>
+            <p className="mut">{t('lesson.retryBannerText')}</p>
+            <p><b>{tp('lesson.retryBannerCount', extra.length)}</b></p>
+          </div>
+        </div>
+        <div className="checkbar"><div className="in nextbar"><button className="go" type="button" onClick={() => { playTap(); next(); }}>{t('lesson.continue')}</button></div></div>
+      </main>
+    );
+  }
+
+  const it = entry.item;
+  const correct = pick !== null && it.opts[pick].correct;
+  const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : t('lesson.kind.choice');
+  const mascotMsg = correct
+    ? (run >= 3 ? t('lesson.mascotCombo', { n: run }) : (idx % 2 === 0 ? t('lesson.mascotGood1') : t('lesson.mascotGood2')))
+    : t('lesson.mascotOops');
+  return (
+    <main className={`lessonpad${checked ? ' checked' : ''}`}>{bar}
+      <div className="lesson step-anim" key={`rv-${idx}-${it.key}`}>
+        <div className="mut small crumbs">{t('review.titleSession')}</div>
+        <div className="kind row tight">{kindLabel}{entry.retry ? ` · ${t('lesson.retryTag')}` : ''} · <StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
+        {ruShown && !it.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
         <div {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
           {it.kind === 'case' && <h2>{it.title}</h2>}
           <div className="q">{it.prompt}</div>
@@ -310,30 +952,84 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
             {it.opts.map((o, i) => {
               const cls = checked ? (o.correct ? 'ok' : pick === i ? 'bad' : '') : pick === i ? 'sel' : '';
               return (
-                <button key={i} role="radio" aria-checked={pick === i} className={`opt ${cls}`} disabled={checked} onClick={() => setPick(i)}>
-                  <span>{o.text}</span>
+                <button key={i} role="radio" aria-checked={pick === i} className={`opt ${cls}`} disabled={checked} onClick={() => { playTap(); setPick(i); }}>
+                  <span className="opt-row">
+                    <span className="opt-key" aria-hidden="true">{i + 1}</span>
+                    <span className="opt-txt">{o.text}</span>
+                  </span>
                   {checked && (pick === i || o.correct) && o.note && <span className="onote">{o.note}</span>}
                 </button>
               );
             })}
           </div>
         </div>
-        {attempts > 1 && !checked && <p className="mut small">{t('lesson.seen', { n: attempts, times: tp('times', attempts) })}</p>}
+        {!checked && <p className="mut small kb-hint">{t('lesson.kbHint')}</p>}
       </div>
       {!checked ? (
-        <div className="checkbar"><div className="in checkrow"><button className="btn alt skip" onClick={skip}>{t('lesson.skip')}</button><button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button></div></div>
-      ) : (
-        <div className={`checkbar ${correct ? 'ok' : 'bad'}`} aria-live="polite"><div className="in">
-          <div className="verdict">{correct && <StarBurst />}{correct ? t('lesson.correct') : t('lesson.wrong')}</div>
-          {!correct && <p className="rightans" {...(ruShown && !it.translated ? { lang: 'ru' } : {})}><b>{t('lesson.rightAnswer')}</b> {it.opts.find((o) => o.correct)?.text}</p>}
-          <div className="sheet-text" {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
-            {it.explanation && <p style={{ margin: '0 0 6px' }}>{it.explanation}</p>}
-            <details className="evid"><summary>{t('lesson.evidence')}</summary><Evidence item={it} sources={sources} /></details>
-          </div>
-          <button className={`go${correct ? '' : ' bad'}`} onClick={next}>{idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}</button>
+        <div className="checkbar"><div className="in checkrow">
+          <button className="btn alt skip" type="button" onClick={() => answer(false)}>{t('lesson.skip')}</button>
+          <button className="go" type="button" disabled={pick === null} onClick={() => { if (pick !== null) answer(it.opts[pick].correct); }}>{t('lesson.check')}</button>
         </div></div>
+      ) : (
+        <FeedbackBar
+          correct={correct}
+          item={it}
+          sources={sources}
+          mascotMsg={mascotMsg}
+          ruShown={ruShown}
+          buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
+          onNext={() => { playTap(); next(); }}
+        />
       )}
     </main>
+  );
+}
+
+function FeedbackBar({
+  correct,
+  item,
+  sources,
+  mascotMsg,
+  ruShown,
+  buttonLabel,
+  onNext,
+}: {
+  correct: boolean;
+  item: Item;
+  sources: Map<string, Manifest['sources'][number]>;
+  mascotMsg: string;
+  ruShown: boolean;
+  buttonLabel: string;
+  onNext: () => void;
+}) {
+  const { t } = useT();
+  const rightOption = !correct ? item.opts.find((o) => o.correct)?.text : undefined;
+  return (
+    <div className={`checkbar ${correct ? 'ok' : 'bad'}`} aria-live="polite">
+      <div className="in checkbar-feedback">
+        <div className="verdict">
+          <span className="verdict-circle" aria-hidden="true">
+            {correct ? <><StarBurst /><IconCheck size={32} /></> : <IconCross size={30} />}
+          </span>
+          <div className="verdict-body" {...(ruShown && !item.translated ? { lang: 'ru' } : {})}>
+            <div className="verdict-title">{correct ? t('lesson.correct') : t('lesson.rightAnswer')}</div>
+            {rightOption ? (
+              <p className="rightans">{rightOption}</p>
+            ) : (
+              <div className="verdict-say">{mascotMsg}</div>
+            )}
+            <details className="evid">
+              <summary>{item.explanation ? t('lesson.whyAndSources') : t('lesson.evidence')}</summary>
+              <div className="evid-body">
+                {item.explanation && <p style={{ margin: '0 0 6px' }}>{item.explanation}</p>}
+                <Evidence item={item} sources={sources} />
+              </div>
+            </details>
+          </div>
+        </div>
+        <button className={`go checkbar-next${correct ? '' : ' bad'}`} type="button" onClick={onNext}>{buttonLabel}</button>
+      </div>
+    </div>
   );
 }
 

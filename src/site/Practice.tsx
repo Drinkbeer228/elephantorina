@@ -1,10 +1,13 @@
 import { LottieScene } from './LottieScene';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { TRAINERS, TRAINER_PROGRESS_KEY, createTrainerSession, getCompletionVerdict, getTrainer, goToTrainerCase, loadTrainerRecords, selectTrainerOption, summarizeTrainer, type TrainerSession } from '../practice/trainers';
 import { TrainerDiagram } from '../ui/TrainerIllustrations';
+import { Confetti, StarBurst } from './fx';
 import { useT } from './i18n';
+import { IconBolt, Mascot } from './icons';
 import { href } from './logic';
-import { Page, StatusBadge } from './ui';
+import { playBad, playFinish, playOk, playTap } from './sound';
+import { Page, Progress, StatusBadge } from './ui';
 
 function saveScore(id: string, score: number): void {
   try {
@@ -25,13 +28,19 @@ export function Practice({ id }: { id?: string }) {
     const rec = loadTrainerRecords();
     return (
       <Page title={t('practice.title')} back={{ to: href.home, label: t('back.home') }}>
-        <p className="mut">{t('practice.intro')}</p>
-        <LottieScene src="anim/owl.json" size={170} />
-        <div className="grid small-grid">
+        <div className="practice-intro-row">
+          <p className="mut" style={{ flex: 1, margin: 0 }}>{t('practice.intro')}</p>
+          <LottieScene src="anim/owl.json" size={140} />
+        </div>
+        <div className="grid practice-grid">
           {TRAINERS.map((x) => (
             <a key={x.id} className="course" href={href.practice(x.id)} lang="ru">
-              <div className="ct">{x.title}</div><div className="small mut">{x.subtitle}</div>
-              <div className="small" lang={undefined}>{t('practice.cases', { n: x.cases.length, w: tp('cases', x.cases.length) })}{rec[x.id] ? ` · ${t('practice.best', { n: rec[x.id]!.score })}` : ''}</div><StatusBadge status="draft" small />
+              <div className="ct">{x.title}</div>
+              <div className="small mut">{x.subtitle}</div>
+              <div className="course-prog">
+                <div className="small" lang={undefined}>{t('practice.cases', { n: x.cases.length, w: tp('cases', x.cases.length) })}{rec[x.id] ? ` · ${t('practice.best', { n: rec[x.id]!.score })}` : ''}</div>
+                <div style={{ marginTop: 6 }}><StatusBadge status="draft" small /></div>
+              </div>
             </a>
           ))}
         </div>
@@ -49,33 +58,141 @@ function Runner({ trainerId }: { trainerId: string }) {
   const c = trainer.cases[s.index];
   const pick = s.picks[s.index];
   const back = { to: href.practice(), label: t('practice.back') };
+
+  const choose = (i: number) => {
+    if (pick !== null) return;
+    if (i === c.correctIndex) playOk(); else playBad();
+    setS(selectTrainerOption(s, i));
+  };
+
+  const advance = () => {
+    if (pick === null) return;
+    playTap();
+    if (s.index + 1 < trainer.cases.length) {
+      setS(goToTrainerCase(s, s.index + 1));
+    } else {
+      const sum = summarizeTrainer(s);
+      saveScore(trainer.id, sum.score);
+      playFinish(sum.correct === sum.total);
+      setDone(true);
+    }
+  };
+
+  useEffect(() => {
+    if (done) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (pick === null && ['1', '2', '3', '4'].includes(e.key)) {
+        const n = Number(e.key) - 1;
+        if (n < c.options.length) {
+          e.preventDefault();
+          choose(n);
+        }
+      } else if (pick !== null && e.key === 'Enter') {
+        e.preventDefault();
+        advance();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done, s.index, pick, trainer.id]);
+
   if (done) {
     const sum = summarizeTrainer(s);
+    const perfect = sum.correct === sum.total;
     return (
       <Page title={trainer.title} back={back} lang="ru">
-        <div className="end"><div className="big" aria-hidden>🐘</div><h2>{t('practice.result', { n: sum.score })}</h2><p>{t('practice.score', { ok: sum.correct, total: sum.total })}</p><p className="small mut">{getCompletionVerdict(sum.score, false)}</p></div>
-        {sum.mistakes.map((m) => <div key={m.caseId} className="term"><b>{m.title}</b><div className="small">{t('practice.chosen', { a: m.chosenLabel ?? '—', b: m.correctLabel })}</div><div className="small mut">{m.summaryNote}</div></div>)}
-        <div className="row"><button className="btn" onClick={() => { setS(createTrainerSession(trainer)); setDone(false); }}>{t('practice.again')}</button></div>
+        <div className="end step-anim">
+          {perfect && <Confetti />}
+          <Mascot pose={perfect ? 'congrats' : 'joy'} size={112} anim={perfect ? 'cheer' : 'enter'} />
+          <h2>{t('practice.result', { n: sum.score })}</h2>
+          <div className="endstats">
+            <div className={`es acc${perfect ? ' full' : ''}`}><b>{t('end.acc')}</b><span>{sum.score}%</span></div>
+            <div className="es xp"><b>{t('practice.eyebrow')}</b><span><IconBolt size={18} />{sum.correct}/{sum.total}</span></div>
+          </div>
+          <p>{t('practice.score', { ok: sum.correct, total: sum.total })}</p>
+          <p className="small mut">{getCompletionVerdict(sum.score, false)}</p>
+        </div>
+        {sum.mistakes.length > 0 && (
+          <div className="cards-grid">
+            {sum.mistakes.map((m) => (
+              <div key={m.caseId} className="term">
+                <b>{m.title}</b>
+                <div className="small">{t('practice.chosen', { a: m.chosenLabel ?? '—', b: m.correctLabel })}</div>
+                <div className="small mut">{m.summaryNote}</div>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="row" style={{ marginTop: 18 }}>
+          <button className="btn" type="button" onClick={() => { playTap(); setS(createTrainerSession(trainer)); setDone(false); }}>{t('practice.again')}</button>
+        </div>
       </Page>
     );
   }
+
+  const isOk = pick !== null && pick === c.correctIndex;
   return (
     <Page back={back} lang="ru">
-      <h1>{trainer.title}</h1>
-      <div className="mut small">{t('practice.eyebrow')} · {t('practice.meta', { i: s.index + 1, n: trainer.cases.length })} · <StatusBadge status="draft" small /></div>
-      <h2>{c.title}</h2>
-      <TrainerDiagram id={c.diagram} caption={c.diagramCaption} />
-      <p><b>{t('practice.cue')}.</b> {c.observationCue}</p>
-      <div className="q">{c.situation}</div>
-      <h3>{t('practice.protocol')}</h3>
-      {c.options.map((o, i) => {
-        const cls = pick === null ? '' : i === c.correctIndex ? 'ok' : pick === i ? 'bad' : '';
-        return <button key={o.id} className={`opt ${cls}`} disabled={pick !== null} onClick={() => setS(selectTrainerOption(s, i))}><span>{o.label}</span>{pick !== null && (pick === i || i === c.correctIndex) && <span className="onote">{o.feedback}</span>}</button>;
-      })}
-      {pick !== null && <div className={`fb ${pick === c.correctIndex ? 'ok' : 'bad'}`}><b>{pick === c.correctIndex ? t('practice.ok') : t('practice.bad')}</b><div>{t('practice.takeaway')}: {c.summaryNote}</div></div>}
-      <div className="foot"><div className="in">
-        {pick === null ? <button className="go" disabled>{t('practice.pick')}</button> : s.index + 1 < trainer.cases.length ? <button className="go" onClick={() => setS(goToTrainerCase(s, s.index + 1))}>{t('practice.next')}</button> : <button className="go" onClick={() => { saveScore(trainer.id, summarizeTrainer(s).score); setDone(true); }}>{t('practice.finish')}</button>}
-      </div></div>
+      <div className="practice-pad">
+        <div className="practice-head">
+          <h1>{trainer.title}</h1>
+          <div className="row tight" style={{ alignItems: 'center' }}>
+            <Progress value={s.index + (pick !== null ? 1 : 0)} max={trainer.cases.length} />
+            <span className="mut small tabnum">{s.index + 1}/{trainer.cases.length}</span>
+          </div>
+          <div className="mut small">{t('practice.eyebrow')} · {t('practice.meta', { i: s.index + 1, n: trainer.cases.length })} · <StatusBadge status="draft" small /></div>
+        </div>
+        <div className="practice-split step-anim" key={`${trainer.id}-${c.id}`}>
+          <div className="practice-case">
+            <h2 style={{ marginTop: 0 }}>{c.title}</h2>
+            <TrainerDiagram id={c.diagram} caption={c.diagramCaption} />
+            <p><b>{t('practice.cue')}.</b> {c.observationCue}</p>
+          </div>
+          <div className="practice-choices">
+            <div className="q" style={{ marginTop: 0 }}>{c.situation}</div>
+            <h3>{t('practice.protocol')}</h3>
+            <div role="radiogroup" aria-label={t('practice.protocol')}>
+              {c.options.map((o, i) => {
+                const cls = pick === null ? '' : i === c.correctIndex ? 'ok' : pick === i ? 'bad' : '';
+                return (
+                  <button key={o.id} role="radio" aria-checked={pick === i} className={`opt ${cls}`} disabled={pick !== null} onClick={() => choose(i)}>
+                    <span className="opt-row">
+                      <span className="opt-key" aria-hidden="true">{i + 1}</span>
+                      <span className="opt-txt">{o.label}</span>
+                    </span>
+                    {pick !== null && (pick === i || i === c.correctIndex) && <span className="onote">{o.feedback}</span>}
+                  </button>
+                );
+              })}
+            </div>
+            {pick === null && <p className="mut small kb-hint">{t('lesson.kbHint')}</p>}
+          </div>
+        </div>
+        <div className={`checkbar practice-check${pick !== null ? (isOk ? ' ok' : ' bad') : ''}`} aria-live="polite">
+          <div className="in">
+            {pick === null ? (
+              <button className="go" type="button" disabled>{t('practice.pick')}</button>
+            ) : (
+              <>
+                <div className="verdict">
+                  <Mascot pose={isOk ? 'explain' : 'sad'} size={48} anim={isOk ? 'cheer' : 'wobble'} />
+                  <div className="verdict-body">
+                    <div className="verdict-title">{isOk && <StarBurst />}{isOk ? t('practice.ok') : t('practice.bad')}</div>
+                    <div className="mut small verdict-say">{t('practice.takeaway')}: {c.summaryNote}</div>
+                  </div>
+                </div>
+                <button className={`go${isOk ? '' : ' bad'}`} type="button" onClick={advance}>
+                  {s.index + 1 < trainer.cases.length ? t('practice.next') : t('practice.finish')}
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
     </Page>
   );
 }

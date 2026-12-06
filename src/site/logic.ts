@@ -64,6 +64,25 @@ export function termQuestions(terms: Term[], pool: Term[], prompt: (term: string
   return out;
 }
 
+export interface TermPair { id: string; term: string; definition: string }
+
+/** Разбивает термины урока на раунды по 3–4 пары (для «Найди пары» на мобильном экране). */
+export function termPairRounds(terms: readonly TermPair[], maxPerRound = 4): TermPair[][] {
+  if (terms.length < 2) return [];
+  const rounds: TermPair[][] = [];
+  for (let i = 0; i < terms.length; i += maxPerRound) {
+    const chunk = terms.slice(i, i + maxPerRound);
+    if (chunk.length === 1 && rounds.length) {
+      const prev = rounds[rounds.length - 1]!;
+      rounds[rounds.length - 1] = prev.slice(0, -1);
+      rounds.push([...prev.slice(-1), chunk[0]!]);
+    } else {
+      rounds.push(chunk);
+    }
+  }
+  return rounds.filter((r) => r.length >= 2);
+}
+
 export function toChoice(e: Exercise): Choice | null {
   if (e.type !== 'single_choice') return null;
   return { id: e.id, prompt: e.prompt, options: e.options, answer: e.correct_index, explanation: e.explanation, notes: e.option_notes ?? e.options.map(() => null) };
@@ -74,10 +93,12 @@ export type Route =
   | { page: 'courses' }
   | { page: 'profile' }
   | { page: 'course'; slug: string; unit?: string }
+  | { page: 'guide'; course: string; unit: string }
   | { page: 'lesson'; id: string; course: string }
   | { page: 'library'; source?: string }
   | { page: 'glossary' }
   | { page: 'review' }
+  | { page: 'review-session' }
   | { page: 'quests' }
   | { page: 'league' }
   | { page: 'practice'; id?: string }
@@ -96,10 +117,11 @@ export function parseHash(hash: string): Route {
     case 'courses': return { page: 'courses' };
     case 'profile': return { page: 'profile' };
     case 'course': return seg[1] ? { page: 'course', slug: seg[1], ...(q.get('unit') ? { unit: q.get('unit')! } : {}) } : { page: 'home' };
+    case 'guide': return seg[1] && seg[2] ? { page: 'guide', course: seg[1], unit: seg.slice(2).join('/') } : { page: 'home' };
     case 'lesson': return seg[1] && seg[2] ? { page: 'lesson', course: seg[1], id: seg.slice(2).join('/') } : { page: 'home' };
     case 'library': return { page: 'library', ...(q.get('s') ? { source: q.get('s')! } : {}) };
     case 'glossary': return { page: 'glossary' };
-    case 'review': return { page: 'review' };
+    case 'review': return seg[1] === 'session' ? { page: 'review-session' } : { page: 'review' };
     case 'quests': return { page: 'quests' };
     case 'league': return { page: 'league' };
     case 'practice': case 'station': return { page: 'practice', ...(seg[1] ? { id: seg[1] } : {}) };
@@ -117,10 +139,12 @@ export const href = {
   courses: '#/courses',
   profile: '#/profile',
   course: (slug: string, unit?: string) => `#/course/${slug}${unit ? `?unit=${encodeURIComponent(unit)}` : ''}`,
+  guide: (course: string, unit: string) => `#/guide/${course}/${enc(unit)}`,
   lesson: (course: string, id: string) => `#/lesson/${course}/${enc(id)}`,
   library: (source?: string) => `#/library${source ? `?s=${encodeURIComponent(source)}` : ''}`,
   glossary: '#/glossary',
   review: '#/review',
+  reviewSession: '#/review/session',
   quests: '#/quests',
   league: '#/league',
   practice: (id?: string) => `#/practice${id ? `/${id}` : ''}`,

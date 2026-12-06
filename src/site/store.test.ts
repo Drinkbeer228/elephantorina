@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LESSON_XP, PERFECT_BONUS, lessonXp, completeLesson, dayKey, streak, dueForReview, emptyProgress, migrateLegacy, mistakeCount, parseProgress, recordAnswer, visitLesson } from './store';
-import { legacySearchToHash, optionOrder, parseHash, plural, termQuestions } from './logic';
+import {
+  ALL_QUESTS_BONUS_XP, COMBO_BONUS, LESSON_XP, PERFECT_BONUS, QUEST_XP_REWARD, REPEAT_PERFECT_BONUS, REPEAT_XP,
+  claimQuestRewards, completeLesson, completeReviewSession, dayKey, dueForReview, emptyProgress,
+  lessonXp, migrateLegacy, mistakeCount, parseProgress, recordAnswer, streak, visitLesson,
+} from './store';
+import { legacySearchToHash, optionOrder, parseHash, plural, termPairRounds, termQuestions } from './logic';
 import type { Term } from '../content-model/types';
 
 const T0 = new Date('2026-12-01T10:00:00Z');
@@ -69,6 +73,7 @@ test('вопросы на термины: определение верное, �
 test('адреса: новые, прежние (книга, тест по книге) и ссылки из библиотеки станции', () => {
   assert.deepEqual(parseHash('#/'), { page: 'home' });
   assert.deepEqual(parseHash('#/course/anatomy?unit=unit%3Aanatomy%2Fx'), { page: 'course', slug: 'anatomy', unit: 'unit:anatomy/x' });
+  assert.deepEqual(parseHash('#/guide/anatomy/unit%3Aanatomy%2Fx'), { page: 'guide', course: 'anatomy', unit: 'unit:anatomy/x' });
   assert.deepEqual(parseHash('#/lesson/anatomy/lsn%3Aanatomy/x-1'), { page: 'lesson', course: 'anatomy', id: 'lsn:anatomy/x-1' });
   assert.deepEqual(parseHash('#/test/book/anatomy/muscular-hydrostat-and-trunk-biomechanics?mode=exam'), { page: 'book', id: 'anatomy/muscular-hydrostat-and-trunk-biomechanics' });
   assert.deepEqual(parseHash('#/book/anatomy/x'), { page: 'book', id: 'anatomy/x' });
@@ -87,11 +92,11 @@ test('склонение', () => {
   assert.equal(plural(22, 'урок', 'урока', 'уроков'), 'урока');
 });
 
-test('опыт даётся за первое прохождение урока; серия считает дни подряд и не рвётся до конца следующего дня', () => {
+test('опыт даётся за первое и повторное прохождение; серия считает дни подряд и не рвётся до конца следующего дня', () => {
   let p = completeLesson(emptyProgress(), 'lsn:a', 'c', 100, T0);
   assert.equal(p.xp, LESSON_XP);
   p = completeLesson(p, 'lsn:a', 'c', 50, day(1));
-  assert.equal(p.xp, LESSON_XP, 'повторное прохождение опыта не добавляет');
+  assert.equal(p.xp, LESSON_XP + REPEAT_XP, 'повторное прохождение добавляет опыт повторения');
   p = recordAnswer(p, 'ex:a', 'c', true, day(2));
   assert.equal(streak(p, day(2)), 3);
   assert.equal(streak(p, day(3)), 3, 'вчера работали: серия жива');
@@ -112,12 +117,14 @@ test('счётчик ошибок: с набором доступных зада
   assert.deepEqual(dueForReview(p, T0).filter((id) => shown.has(id)), ['ex:shown']);
 });
 
-test('опыт за урок: бонус за идеальное только при первом прохождении', () => {
+test('опыт за урок: полный при первом прохождении, уменьшенный при повторе, плюс комбо-бонус', () => {
   assert.equal(lessonXp(false, false), LESSON_XP);
   assert.equal(lessonXp(false, true), LESSON_XP + PERFECT_BONUS);
-  assert.equal(lessonXp(true, true), 0);
-  const p = completeLesson(emptyProgress(), 'lsn:p', 'c', 100, T0, true);
-  assert.equal(p.xp, LESSON_XP + PERFECT_BONUS);
+  assert.equal(lessonXp(true, false), REPEAT_XP);
+  assert.equal(lessonXp(true, true), REPEAT_XP + REPEAT_PERFECT_BONUS);
+  assert.equal(lessonXp(false, true, COMBO_BONUS), LESSON_XP + PERFECT_BONUS + COMBO_BONUS);
+  const p = completeLesson(emptyProgress(), 'lsn:p', 'c', 100, T0, true, COMBO_BONUS);
+  assert.equal(p.xp, LESSON_XP + PERFECT_BONUS + COMBO_BONUS);
 });
 
 test('заморозка закрывает один пропущенный день и сохраняет серию', () => {
@@ -217,4 +224,31 @@ test('visitLesson идемпотентна: повтор для того же у
   const p = visitLesson(emptyProgress(), 'lsn:a', 'c');
   assert.equal(visitLesson(p, 'lsn:a', 'c'), p);
   assert.notEqual(visitLesson(p, 'lsn:b', 'c'), p);
+});
+
+test('тренировка повторения даёт XP и отмечает день, а награды за задания выдаются один раз в сутки', () => {
+  const res = completeReviewSession(emptyProgress(), 5, 5, T0, COMBO_BONUS);
+  assert.equal(res.gained, 10 + 3 + COMBO_BONUS);
+  assert.equal(res.progress.xp, res.gained);
+  assert.equal(streak(res.progress, T0), 1);
+
+  const q1 = claimQuestRewards(res.progress, ['xp', 'answers', 'repeat'], T0);
+  assert.equal(q1.xp, QUEST_XP_REWARD * 3);
+  assert.equal(q1.freezes, 1, 'за все 3 задания даётся заморозка, если запас не полон');
+  const q2 = claimQuestRewards(q1.progress, ['xp', 'answers', 'repeat'], T0);
+  assert.equal(q2.xp, 0, 'повторно в тот же день награда не выдаётся');
+  assert.equal(q2.freezes, 0);
+
+  const fullStock = { ...emptyProgress(), freezes: 2 };
+  const qFull = claimQuestRewards(fullStock, ['xp', 'answers', 'repeat'], T0);
+  assert.equal(qFull.freezes, 0);
+  assert.equal(qFull.xp, QUEST_XP_REWARD * 3 + ALL_QUESTS_BONUS_XP);
+});
+
+test('разбиение терминов на раунды пар и маршрут #/review/session', () => {
+  assert.deepEqual(parseHash('#/review/session'), { page: 'review-session' });
+  assert.equal(termPairRounds([{ id: '1', term: 'А', definition: '1' }]).length, 0);
+  const five = Array.from({ length: 5 }, (_, i) => ({ id: String(i), term: `T${i}`, definition: `D${i}` }));
+  const rounds = termPairRounds(five, 4);
+  assert.deepEqual(rounds.map((r) => r.length), [3, 2]);
 });

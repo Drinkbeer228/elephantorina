@@ -1,10 +1,11 @@
 import { useT } from './i18n';
 import { Page } from './ui';
-import { useProgress } from './state';
+import { updateProgress, useProgress } from './state';
 import { href } from './logic';
-import { IconBolt, IconCheck, IconFlame } from './icons';
-import { RANKS, goalOf, quests, rankOf, weekDays, weeklyXp, xpToday } from './gamify';
-import { MAX_FREEZES, type Progress } from './store';
+import { IconBolt, IconCheck, IconFlame, Mascot } from './icons';
+import { RANKS, allQuestsBonusClaimed, goalOf, quests, rankOf, weekDays, weeklyXp, xpToday } from './gamify';
+import { ALL_QUESTS_BONUS_XP, MAX_FREEZES, QUEST_XP_REWARD, claimQuestRewards, type Progress } from './store';
+import { playFinish } from './sound';
 
 /** Семь дней недели с понедельника: рабочие дни закрашены, заморозка — ледяная. */
 export function WeekRow({ p }: { p: Progress }) {
@@ -68,20 +69,53 @@ export function QuestsPage() {
   const { t } = useT();
   const p = useProgress();
   const list = quests(p);
+  const doneIds = list.filter((q) => q.done).map((q) => q.id);
+  const allDone = doneIds.length === list.length;
+  const allClaimed = allQuestsBonusClaimed(p);
+  const hasUnclaimed = list.some((q) => q.done && !q.claimed) || (allDone && !allClaimed);
+  const freezeBonus = (p.freezes ?? 0) < MAX_FREEZES;
+  const pendingXp = list.filter((q) => q.done && !q.claimed).length * QUEST_XP_REWARD + (allDone && !allClaimed && !freezeBonus ? ALL_QUESTS_BONUS_XP : 0);
+  const claim = () => {
+    if (!hasUnclaimed) return;
+    playFinish(allDone);
+    updateProgress((cur) => claimQuestRewards(cur, doneIds).progress);
+  };
   return (
     <Page title={t('quests.title')}>
-      <p className="mut">{t('quests.intro')}</p>
-      {list.map((q) => (
-        <div key={q.id} className={`questrow${q.done ? ' done' : ''}`}>
-          <span className="qi">{q.done ? <IconCheck size={22} /> : <IconBolt size={22} />}</span>
-          <div className="gb-main">
-            <b>{t(`quests.${q.id}` as 'quests.xp', { n: q.need })}</b>
-            <div className="gb-track"><i style={{ width: `${(q.have / q.need) * 100}%` }} /></div>
-            <span className="small mut">{q.have} / {q.need}</span>
-          </div>
+      <div className="split-grid">
+        <div>
+          {list.map((q) => (
+            <div key={q.id} className={`questrow${q.done ? ' done' : ''}`}>
+              <span className="qi">{q.done ? <IconCheck size={22} /> : <IconBolt size={22} />}</span>
+              <div className="gb-main">
+                <div className="gb-title"><b>{t(`quests.${q.id}` as 'quests.xp', { n: q.need })}</b><span className="small mut">{q.claimed ? t('quests.claimed') : t('quests.rewardXp', { n: QUEST_XP_REWARD })}</span></div>
+                <div className="gb-track"><i style={{ width: `${(q.have / q.need) * 100}%` }} /></div>
+                <span className="small mut">{q.have} / {q.need}</span>
+              </div>
+            </div>
+          ))}
         </div>
-      ))}
-      <p className="small mut">{t('quests.note')}</p>
+        <div className="split-side">
+          <div className="quest-hero">
+            <Mascot pose={allDone ? 'congrats' : 'hello'} size={84} anim={allDone ? 'cheer' : 'idle'} />
+            <p className="mut" style={{ flex: 1, margin: 0 }}>{t('quests.intro')}</p>
+          </div>
+          <div className={`questrow${allDone ? ' done' : ''}`}>
+            <span className="qi">{allClaimed ? <IconCheck size={22} /> : '❄'}</span>
+            <div className="gb-main">
+              <b>{t('quests.allBonus')}</b>
+              <div className="small mut">{allClaimed ? t('quests.claimed') : t('quests.allBonusDesc', { n: ALL_QUESTS_BONUS_XP })}</div>
+            </div>
+          </div>
+          {hasUnclaimed && (
+            <div className="row">
+              <button className="go" type="button" onClick={claim}>
+                {allDone && !allClaimed && freezeBonus && pendingXp === 0 ? t('quests.claimFreeze') : t('quests.claim', { n: pendingXp })}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
     </Page>
   );
 }
@@ -93,21 +127,25 @@ export function LeaguePage() {
   const r = rankOf(xp);
   return (
     <Page title={t('league.title')}>
-      <div className="ladder" role="list">
-        {RANKS.map((x, i) => (
-          <div key={x.key} role="listitem" className={`rung${i < r.index ? ' past' : ''}${i === r.index ? ' cur' : ''}${i > r.index ? ' lock' : ''}`}>
-            <i>{i + 1}</i>
-            <b>{t(x.key)}</b>
-            <span className="small mut">{t('league.from', { n: x.at })}</span>
+      <div className="split-grid">
+        <div className="ladder" role="list">
+          {RANKS.map((x, i) => (
+            <div key={x.key} role="listitem" className={`rung${i < r.index ? ' past' : ''}${i === r.index ? ' cur' : ''}${i > r.index ? ' lock' : ''}`}>
+              <i>{i + 1}</i>
+              <b>{t(x.key)}</b>
+              <span className="small mut">{t('league.from', { n: x.at })}</span>
+            </div>
+          ))}
+        </div>
+        <div className="split-side">
+          <RankCard xp={xp} />
+          <div className="stat-grid two">
+            <div className="stat"><b>{weeklyXp(p)}</b><span className="small mut">{t('league.week')}</span></div>
+            <div className="stat"><b>{xp}</b><span className="small mut">{t('profile.xp')}</span></div>
           </div>
-        ))}
+          <p className="mut">{t('league.soon')}</p>
+        </div>
       </div>
-      <RankCard xp={xp} />
-      <div className="stat-grid">
-        <div className="stat"><b>{weeklyXp(p)}</b><span className="small mut">{t('league.week')}</span></div>
-        <div className="stat"><b>{xp}</b><span className="small mut">{t('profile.xp')}</span></div>
-      </div>
-      <p className="mut">{t('league.soon')}</p>
     </Page>
   );
 }
