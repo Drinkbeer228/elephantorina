@@ -1,7 +1,8 @@
+import { ArticleBody } from './article';
 import { LottieScene } from './LottieScene';
 import { useEffect, useMemo, useState } from 'react';
 import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/siteData';
-import { loadCourse, loadGlossary, loadIdMap, loadShown, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
+import { loadArticle, loadCourse, loadGlossary, loadIdMap, loadShown, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
 import { useT, type Key } from './i18n';
 import { href } from './logic';
 import { displayLessonTitle, locExercise } from './localize';
@@ -48,7 +49,7 @@ export function Library({ source }: { source?: string }) {
     const title = s.citation ?? s.title;
     return (
       <article key={s.id} id={s.id} className={`src${source === s.id ? ' hl' : ''}`}>
-        <h3 lang={s.library_book_id ? 'ru' : undefined}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{title}</a> : title}</h3>
+        <h3 lang={s.library_book_id ? 'ru' : undefined}>{s.library_book_id ? <a href={href.book(s.library_book_id)}>{title}</a> : s.url ? <a href={s.url} target="_blank" rel="noreferrer">{title}</a> : title}</h3>
         {s.used_in.length > 0 && (
           <details><summary className="small">{t('lib.usedIn', { n: s.used_in.length })}</summary>
             <ul className="small">{s.used_in.slice(0, 40).map((u) => <li key={u.lesson}><a href={href.lesson(courseOf.get(u.course)?.slug ?? '', u.lesson)}>{courseOf.get(u.course)?.title}: {u.lessonTitle}</a></li>)}</ul></details>
@@ -69,6 +70,23 @@ export function Library({ source }: { source?: string }) {
       <p className="small mut">{t('lib.shown', { n: visible.length })}</p>
       {visible.length === 0 && <div className="state"><LottieScene src="anim/thinking.json" size={220} />{t('lib.none')}</div>}
       <div className="cards-grid">{visible.map(card)}</div>
+    </Page>
+  );
+}
+
+export function ArticlePage({ id }: { id: string }) {
+  const { t } = useT();
+  const man = useAsync(loadManifest, []);
+  const text = useAsync(() => loadArticle(id), [id]);
+  const back = { to: href.library(), label: t('lib.title') };
+  if (man.state === 'loading' || text.state === 'loading') return <Page back={back}><Loading /></Page>;
+  if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
+  if (text.state === 'error') return <Page back={back}><ErrorBox message={text.message} /></Page>;
+  const title = man.value.sources.find((s) => s.library_book_id === id)?.title ?? id;
+  return (
+    <Page title={title} back={back}>
+      <p><StatusBadge status="draft" /> <span className="mut small">{t('article.draft')}</span></p>
+      <ArticleBody key={id} source={text.value} notesTitle={t('article.notes')} />
     </Page>
   );
 }

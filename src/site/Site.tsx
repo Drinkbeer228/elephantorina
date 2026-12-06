@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { LeaguePage, QuestsPage, Rail } from './Gamify';
-import { About, CoursesPage, Glossary, GuidebookPage, Library, PathPage, Profile, Review, useLegacyMigration } from './Pages';
+import { About, CoursesPage, Glossary, ArticlePage, GuidebookPage, Library, PathPage, Profile, Review, useLegacyMigration } from './Pages';
 import { LessonPage, ReviewSession } from './LessonPage';
 import { IconBolt, IconCourses, IconFlame, IconLeague, IconLibrary, IconMistake, IconMoon, IconPath, IconPractice, IconProfile, IconQuests, IconReview, IconSoundOff, IconSoundOn, IconSun, LogoSlonovet } from './icons';
 import { useT, type Key } from './i18n';
@@ -99,7 +99,7 @@ const TABS = [
   { to: '#/practice', key: 'tab.practice', pages: ['practice'], icon: <IconPractice />, deskOnly: false },
   { to: href.league, key: 'nav.league', pages: ['league'], icon: <IconLeague />, deskOnly: true },
   { to: href.quests, key: 'nav.quests', pages: ['quests'], icon: <IconQuests />, deskOnly: true },
-  { to: '#/library', key: 'tab.library', pages: ['library', 'glossary'], icon: <IconLibrary />, deskOnly: false },
+  { to: '#/library', key: 'tab.library', pages: ['library', 'article', 'glossary'], icon: <IconLibrary />, deskOnly: false },
   { to: '#/profile', key: 'tab.profile', pages: ['profile', 'about'], icon: <IconProfile />, deskOnly: false },
 ] as const;
 
@@ -124,6 +124,7 @@ export function Site() {
     case 'courses': page = <CoursesPage />; break;
     case 'lesson': page = <LessonPage courseSlug={route.course} lessonId={route.id} />; break;
     case 'library': page = <Library source={route.source} />; break;
+    case 'article': page = <ArticlePage id={route.id} />; break;
     case 'glossary': page = <Glossary />; break;
     case 'review': page = <Review />; break;
     case 'review-session': page = <ReviewSession />; break;

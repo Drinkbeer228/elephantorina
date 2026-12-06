@@ -3,7 +3,7 @@
  * Запускается перед сборкой сайта (`npm run build`).
  */
 import { createHash } from 'node:crypto';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildLangData, buildSiteData } from '../../src/content-model/siteData';
 import { validateTranslations } from '../../src/content-model/i18n';
@@ -16,13 +16,17 @@ if (errors.length) throw new Error(`В содержимом ${errors.length} о�
 const terr = validateTranslations(set, (set.translations ?? []).map((t) => t.file)).filter((x) => x.severity === 'error');
 if (terr.length) throw new Error(`В переводах ${terr.length} ошибок, первая: ${terr[0].where}: ${terr[0].message}`);
 const raw = { ...buildSiteData(set, 'tmp'), i18n: buildLangData(set) };
-const version = createHash('sha1').update(JSON.stringify(raw)).digest('hex').slice(0, 10);
+const articles = join(ROOT, 'content', 'articles');
+const articleHash = createHash('sha1');
+for (const f of readdirSync(articles, { recursive: true, encoding: 'utf8' }).filter((x) => x.endsWith('.md')).sort()) articleHash.update(f).update(readFileSync(join(articles, f)));
+const version = createHash('sha1').update(articleHash.digest('hex')).update(JSON.stringify(raw)).digest('hex').slice(0, 10);
 const data = buildSiteData(set, version);
 const langs = buildLangData(set);
 const out = join(ROOT, 'public', 'content');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'courses'), { recursive: true });
 const w = (p: string, x: unknown) => writeFileSync(join(out, p), JSON.stringify(x));
+cpSync(articles, join(out, 'articles'), { recursive: true });
 w('manifest.json', data.manifest);
 w('glossary.json', data.glossary);
 w('id-map.json', data.idMap);

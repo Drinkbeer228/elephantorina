@@ -96,6 +96,7 @@ export type Route =
   | { page: 'guide'; course: string; unit: string }
   | { page: 'lesson'; id: string; course: string }
   | { page: 'library'; source?: string }
+  | { page: 'article'; id: string }
   | { page: 'glossary' }
   | { page: 'review' }
   | { page: 'review-session' }
@@ -119,7 +120,8 @@ export function parseHash(hash: string): Route {
     case 'course': return seg[1] ? { page: 'course', slug: seg[1], ...(q.get('unit') ? { unit: q.get('unit')! } : {}) } : { page: 'home' };
     case 'guide': return seg[1] && seg[2] ? { page: 'guide', course: seg[1], unit: seg.slice(2).join('/') } : { page: 'home' };
     case 'lesson': return seg[1] && seg[2] ? { page: 'lesson', course: seg[1], id: seg.slice(2).join('/') } : { page: 'home' };
-    case 'library': return { page: 'library', ...(q.get('s') ? { source: q.get('s')! } : {}) };
+    case 'library': if (seg[1] === 'book' && BOOK_ID.test(rest(2))) return { page: 'article', id: rest(2) };
+      return { page: 'library', ...(q.get('s') ? { source: q.get('s')! } : {}) };
     case 'glossary': return { page: 'glossary' };
     case 'review': return seg[1] === 'session' ? { page: 'review-session' } : { page: 'review' };
     case 'quests': return { page: 'quests' };
@@ -143,6 +145,7 @@ export const href = {
   lesson: (course: string, id: string) => `#/lesson/${course}/${enc(id)}`,
   library: (source?: string) => `#/library${source ? `?s=${encodeURIComponent(source)}` : ''}`,
   glossary: '#/glossary',
+  book: (id: string) => `#/library/book/${id}`,
   review: '#/review',
   reviewSession: '#/review/session',
   quests: '#/quests',

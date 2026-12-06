@@ -537,3 +537,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   .module-counts{max-width:none}
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Статья библиотеки */
+.article{overflow-wrap:anywhere}.article h2{margin:28px 0 10px;font-size:22px}.article h3{margin:20px 0 8px;font-size:18px}.article img{display:block;max-width:100%;height:auto;border-radius:12px;margin:12px 0}
+.article blockquote{margin:12px 0;padding:2px 14px;border-left:4px solid var(--line)}.article pre{overflow-x:auto;overflow-wrap:normal;font-size:12px}.article .tablewrap{overflow-x:auto;overflow-wrap:normal}.article hr{border:0;border-top:1.5px solid var(--line);margin:24px 0}
+.article .fnref{font-size:11px;opacity:.6;margin-left:3px}.fnotes{margin-top:28px;font-size:14px}.fnotes summary{cursor:pointer;font-weight:700;padding:10px 0}.fnotes ul{padding-left:0;list-style:none}.fnotes li{margin:8px 0}

@@ -59,7 +59,6 @@ export interface SiteData {
 
 const zero = (): StatusCounts => ({ draft: 0, editorial: 0, expert: 0 });
 export const slugOf = (courseId: string) => courseId.replace(/^crs:/, '');
-const ELEPHANTOLOGY = 'https://drinkbeer228.github.io/elephantology/';
 
 export function buildSiteData(set: ContentSet, version: string): SiteData {
   const exById = new Map(allExercises(set).map((e) => [e.id, e]));
@@ -105,7 +104,7 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
   // Курсы в порядке показа: пилот, затем дисциплины каталога, затем «без книги».
   const rank = (m: ManifestCourse) => (m.slug === 'who-is-the-elephant' ? 0 : m.slug === 'unassigned' ? 2 : 1);
   manifestCourses.sort((a, b) => rank(a) - rank(b));
-  const sources: SiteSource[] = set.sources.map((s) => ({ ...s, ...(s.library_book_id && !s.url ? { url: `${ELEPHANTOLOGY}?article=${s.library_book_id}` } : {}), used_in: usedIn.get(s.id) ?? [] }));
+  const sources: SiteSource[] = set.sources.map((s) => ({ ...s, ...(s.library_book_id && !s.url ? { url: `#/library/book/${s.library_book_id}` } : {}), used_in: usedIn.get(s.id) ?? [] }));
   const glossary: GlossaryEntry[] = allTerms(set).map((t) => ({ id: t.id, term: t.term, definition: t.definition, status: shownStatus(t.review), source_ids: t.source_refs.map((r) => r.source_id) })).sort((a, b) => a.term.localeCompare(b.term, 'ru'));
   const exTotal = zero(); const tmTotal = zero();
   for (const m of manifestCourses) for (const k of ['draft', 'editorial', 'expert'] as const) exTotal[k] += m.exercises[k];

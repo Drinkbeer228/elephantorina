@@ -156,6 +156,10 @@ ok((await page.locator('.src').count()) === manifest.sources.length, `библи
 await page.fill('.search', 'Low coverage sequencing');
 ok((await page.locator('.src').count()) === 1, 'библиотека: поиск находит источник');
 
+await goto(page, BASE + '#/library/book/taxonomy/deinotheriidae-evolution-and-functional-morphology');
+await page.waitForSelector('.article');
+ok((await page.locator('.article h2').count()) > 2 && (await page.locator('.article img').count()) === 1, 'статья библиотеки открывается внутри сайта');
+
 await goto(page, BASE + '#/glossary');
 await page.waitForSelector('.term');
 ok((await page.locator('.term').count()) === manifest.stats.terms.draft + manifest.stats.terms.editorial + manifest.stats.terms.expert, 'глоссарий: все термины');

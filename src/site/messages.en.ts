@@ -123,6 +123,8 @@ export const en: Record<Key, Msg> = {
   'basis.assessment': 'assessment text',
   'basis.press_release': 'press release',
 
+  'article.draft': 'This article has not been checked against sources. It is available in Russian only.',
+  'article.notes': 'Notes and sources',
   'lib.title': 'Library of sources',
   'lib.intro': 'Pick a topic to see the sources of that course. The title is a link to the source; each one lists the lessons that use it.',
   'lib.topics': 'Topics',
