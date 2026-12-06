@@ -115,10 +115,11 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   const progress = useProgress();
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const steps = useMemo(() => {
-    updateProgress((p) => visitLesson(p, lesson.id, course.slug));
     return buildSteps(lesson, course, ov, lang, (id) => getProgress().ex[id]?.n ?? 0, (term) => t('lesson.termQ', { term }), (def) => t('lesson.termExpl', { def }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id, lang, ov]);
+  // Отметка «последний урок» — побочный эффект: делаем её после отрисовки, а не в useMemo. Повтор для того же урока ничего не меняет.
+  useEffect(() => { updateProgress((p) => visitLesson(p, lesson.id, course.slug)); }, [lesson.id, course.slug]);
   const [idx, setIdx] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);

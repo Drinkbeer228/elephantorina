@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LESSON_XP, PERFECT_BONUS, lessonXp, completeLesson, dayKey, streak, dueForReview, emptyProgress, migrateLegacy, mistakeCount, parseProgress, recordAnswer } from './store';
+import { LESSON_XP, PERFECT_BONUS, lessonXp, completeLesson, dayKey, streak, dueForReview, emptyProgress, migrateLegacy, mistakeCount, parseProgress, recordAnswer, visitLesson } from './store';
 import { legacySearchToHash, optionOrder, parseHash, plural, termQuestions } from './logic';
 import type { Term } from '../content-model/types';
 
@@ -155,4 +155,66 @@ test('опыт за день копится для дневной цели', () 
   let p = completeLesson(emptyProgress(), 'lsn:a', 'c', 100, T0, true);
   p = completeLesson(p, 'lsn:b', 'c', 100, T0);
   assert.equal(p.xpByDay?.[dayKey(T0)], LESSON_XP + PERFECT_BONUS + LESSON_XP);
+});
+
+/** Реальный день занятий: сначала ответы на вопросы (они отмечают день), затем завершение урока. */
+const study = (p: ReturnType<typeof emptyProgress>, n: number, when: Date, lesson = `lsn:${n}`) => {
+  for (let i = 0; i < 3; i++) p = recordAnswer(p, `ex:${lesson}:${i}`, 'c', true, when);
+  return completeLesson(p, lesson, 'c', 100, when);
+};
+
+test('заморозка за 7-й день выдаётся при обычном уроке (ответы, затем завершение)', () => {
+  let p = emptyProgress();
+  for (let i = 0; i < 6; i++) p = study(p, i, day(i));
+  assert.equal(p.freezes ?? 0, 0, 'за 6 дней заморозки ещё нет');
+  p = study(p, 6, day(6));
+  assert.equal(streak(p, day(6)), 7);
+  assert.equal(p.freezes, 1);
+});
+
+test('вторая заморозка за тот же день не выдаётся', () => {
+  let p = emptyProgress();
+  for (let i = 0; i < 7; i++) p = study(p, i, day(i));
+  p = study(p, 100, day(6), 'lsn:again');
+  p = study(p, 101, day(6), 'lsn:third');
+  assert.equal(p.freezes, 1);
+});
+
+test('прогресс без поля freezeAt читается и работает', () => {
+  const old = parseProgress(JSON.stringify({ v: 1, lessons: {}, ex: {}, days: [dayKey(day(0))], freezes: 1 }));
+  assert.equal(old.freezeAt, undefined);
+  const p = study(old, 1, day(1));
+  assert.equal(p.freezes, 1);
+});
+
+test('в запасе не больше двух заморозок', () => {
+  let p = emptyProgress();
+  for (let i = 0; i < 21; i++) p = study(p, i, day(i));
+  assert.equal(streak(p, day(20)), 21);
+  assert.equal(p.freezes, 2);
+});
+
+test('после обрыва новая семидневная серия снова даёт заморозку', () => {
+  let p = emptyProgress();
+  for (let i = 0; i < 7; i++) p = study(p, i, day(i)); // заморозка 1
+  p = { ...p, freezes: 0 };
+  for (let i = 0; i < 7; i++) p = study(p, 200 + i, day(30 + i)); // пропуск 22 дней, новая серия
+  assert.equal(streak(p, day(36)), 7);
+  assert.equal(p.freezes, 1);
+});
+
+test('6 активных дней, 7-й закрыт заморозкой, возвращение на 8-й: серия 7 и новая заморозка', () => {
+  let p = { ...emptyProgress(), freezes: 1 };
+  for (let i = 0; i < 6; i++) p = study(p, i, day(i));
+  assert.equal(p.freezes, 1);
+  p = study(p, 7, day(7)); // день 6 пропущен
+  assert.deepEqual(p.frozen, [dayKey(day(6))]);
+  assert.equal(streak(p, day(7)), 7, 'замороженный день серию не рвёт, но и рубеж не засчитывает');
+  assert.equal(p.freezes, 1, 'потрачена одна заморозка, выдана новая за седьмой занятый день');
+});
+
+test('visitLesson идемпотентна: повтор для того же урока ничего не меняет', () => {
+  const p = visitLesson(emptyProgress(), 'lsn:a', 'c');
+  assert.equal(visitLesson(p, 'lsn:a', 'c'), p);
+  assert.notEqual(visitLesson(p, 'lsn:b', 'c'), p);
 });

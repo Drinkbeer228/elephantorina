@@ -34,6 +34,8 @@ export interface Progress {
   goal?: number;
   /** Заморозки серии: сколько в запасе и какие пропущенные дни ими закрыты. */
   freezes?: number;
+  /** День, в который выдана последняя заморозка за семидневный рубеж: не даёт выдать вторую в тот же день. */
+  freezeAt?: string;
   frozen?: string[];
   /** Прежний прогресс старого приложения уже перенесён. */
   migrated?: boolean;
@@ -112,11 +114,12 @@ export function completeLesson(p: Progress, lessonId: string, course: string, pe
   const gain = lessonXp(!!prev?.done, perfect);
   const t = touch(p, now);
   const k = dayKey(now);
-  const before = streak(p, now);
   let out: Progress = { ...p, ...t, xp: (p.xp ?? 0) + gain, xpByDay: { ...(p.xpByDay ?? {}), [k]: (p.xpByDay?.[k] ?? 0) + gain }, last: { lesson: lessonId, course }, lessons: { ...p.lessons, [lessonId]: { done: true, best: Math.max(prev?.best ?? 0, percent), n: (prev?.n ?? 0) + 1, at: now.toISOString() } } };
-  // Каждые 7 дней серии дарят заморозку (в запасе не больше MAX_FREEZES).
-  const after = streak(out, now);
-  if (after > before && after % 7 === 0) out = { ...out, freezes: Math.min(MAX_FREEZES, (out.freezes ?? 0) + 1) };
+  // Каждые 7 занятых дней серии дарят заморозку (в запасе не больше MAX_FREEZES), не чаще раза в день.
+  // Сегодняшний день уже отмечен ответами в уроке, поэтому «серия выросла» по сравнению с началом нельзя проверить здесь.
+  // Замороженные дни рубеж не засчитывают (streak их не считает) и серию не рвут.
+  const reached = streak(out, now);
+  if (reached > 0 && reached % 7 === 0 && out.freezeAt !== k) out = { ...out, freezes: Math.min(MAX_FREEZES, (out.freezes ?? 0) + 1), freezeAt: k };
   return out;
 }
 
