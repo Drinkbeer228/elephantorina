@@ -247,6 +247,11 @@ export function migrateLegacy(p: Progress, legacyRaw: string | null, map: Record
   return { progress: out, moved, skipped };
 }
 
+/** Статья открыта, когда пройдены все уроки её раздела. У статьи без раздела с уроками замка нет. */
+export function articleOpen(section: { lessons: string[] } | undefined, p: Progress): boolean {
+  return !section || section.lessons.every((id) => p.lessons[id]?.done);
+}
+
 export function loadProgress(storage: Pick<Storage, 'getItem'> | undefined = safe()): Progress {
   try {
     return parseProgress(storage?.getItem(PROGRESS_KEY) ?? null);

@@ -46,7 +46,8 @@ export interface Manifest {
   courses: ManifestCourse[];
   sources: SiteSource[];
   stats: { courses: number; units: number; lessons: number; exercises: StatusCounts; terms: StatusCounts; cards: number; sources: number; /** Заданий в данных, которые в тест не идут: в карточках урока нет подтверждения ответа. */ withheld: number };
-  legacyBooks: Record<string, { course: string; unit: string }>;
+  /** Раздел каждой статьи библиотеки: курс, раздел, его номер на пути и уроки (по ним открывается статья). */
+  legacyBooks: Record<string, { course: string; unit: string; n: number; lessons: string[] }>;
 }
 export interface GlossaryEntry { id: string; term: string; definition: string; status: ShownStatus; source_ids: string[] }
 export interface SiteData {
@@ -93,7 +94,7 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
     // Раздел без уроков и курс без разделов в каталог не идут (исходные материалы остаются в content/).
     units = units.filter((u) => u.lessons.length > 0);
     if (!units.length) continue;
-    for (const u of units) if (u.library_book_id) legacyBooks[u.library_book_id] = { course: slugOf(c.id), unit: u.id };
+    units.forEach((u, i) => { if (u.library_book_id) legacyBooks[u.library_book_id] = { course: slugOf(c.id), unit: u.id, n: i + 1, lessons: u.lessons.map((l) => l.id) }; });
     const sc: SiteCourse = { id: c.id, slug: slugOf(c.id), title: c.title, ...(c.subtitle ? { subtitle: c.subtitle } : {}), ...(c.discipline ? { discipline: c.discipline } : {}), level: c.level, status: shownStatus(c.review), review: c.review, sources: c.sources, units };
     courses[sc.slug] = sc;
     const ex = zero(); const tm = zero();

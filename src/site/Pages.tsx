@@ -5,9 +5,10 @@ import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/sit
 import { loadArticle, loadCourse, loadGlossary, loadIdMap, loadShown, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
 import { useT, type Key } from './i18n';
 import { href } from './logic';
-import { displayLessonTitle, locExercise } from './localize';
+import { IconLock } from './icons';
+import { displayLessonTitle, locCourseMeta, locExercise } from './localize';
 import { getProgress, updateProgress, useProgress } from './state';
-import { LEGACY_PROGRESS_KEY, dueForReview, migrateLegacy, mistakeCount } from './store';
+import { LEGACY_PROGRESS_KEY, articleOpen, dueForReview, migrateLegacy, mistakeCount } from './store';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
 import { HubLinks } from './Gamify';
 export { CoursesPage, GuidebookPage, PathPage, Profile } from './Path';
@@ -26,46 +27,91 @@ export function useLegacyMigration() {
   }, []);
 }
 
-const NO_TOPIC = '__none';
-export function Library({ source }: { source?: string }) {
-  const { t } = useT();
+/** Статьи библиотеки по курсам: курс раскрывается тут же, у закрытой статьи видно, что пройти. */
+export function Library({ source, all }: { source?: string; all?: boolean }) {
+  return source || all ? <AllSources source={source} /> : <Articles />;
+}
+
+function Articles() {
+  const { t, lang } = useT();
+  const p = useProgress();
   const man = useAsync(loadManifest, []);
-  const [q, setQ] = useState('');
-  const [topic, setTopic] = useState('');
-  useEffect(() => {
-    if (man.state === 'ready' && source) document.getElementById(source)?.scrollIntoView({ block: 'center' });
-  }, [man.state, source]);
+  const lm = useAsync(() => loadLangManifest(lang), [lang]);
   if (man.state === 'loading') return <Page><Loading /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
   const m = man.value;
+  const meta = (slug: string) => {
+    const c = m.courses.find((x) => x.slug === slug);
+    return c ? locCourseMeta(c, lm.state === 'ready' ? lm.value : null) : { text: { title: slug }, translated: false };
+  };
+  const articles = m.sources.flatMap((s) => {
+    const id = s.library_book_id;
+    if (!id) return [];
+    const sec = m.legacyBooks[id];
+    return [{ id, title: s.title, sec, course: sec?.course ?? id.split('/')[0]!, open: articleOpen(sec, p) }];
+  });
+  const groups = m.courses.map((c) => ({ slug: c.slug, list: articles.filter((a) => a.course === c.slug).sort((a, b) => (a.sec?.n ?? 0) - (b.sec?.n ?? 0)) })).filter((g) => g.list.length);
+  return (
+    <Page title={t('lib.title')}>
+      <LibTabs active="articles" />
+      <p className="mut">{t('lib.intro')}</p>
+      {groups.map((g) => {
+        const cm = meta(g.slug);
+        const ru = lang !== 'ru' && !cm.translated;
+        return (
+          <details key={g.slug} className="libgroup">
+            <summary><span {...(ru ? { lang: 'ru' } : {})}>{cm.text.title}</span><span className="mut small tabnum">{t('lib.openCount', { n: g.list.filter((a) => a.open).length, total: g.list.length })}</span></summary>
+            {g.list.map((a) => a.open ? (
+              <a key={a.id} className="libitem" href={href.book(a.id)}><span lang="ru">{a.title}</span><span aria-hidden="true">›</span></a>
+            ) : (
+              <details key={a.id} className="liblocked">
+                <summary className="libitem"><span lang="ru">{a.title}</span><IconLock size={18} /></summary>
+                <ArticleLock section={a.sec!} course={cm.text.title} />
+              </details>
+            ))}
+          </details>
+        );
+      })}
+      <p className="center"><a className="small" href={href.allSources}>{t('lib.allSources', { n: m.sources.length })}</a></p>
+    </Page>
+  );
+}
+
+function ArticleLock({ section, course }: { section: { course: string; unit: string; n: number }; course: string }) {
+  const { t } = useT();
+  return (
+    <div className="lockbox">
+      <p>{t('article.locked', { n: section.n, course })}</p>
+      <a className="btn" href={href.course(section.course, section.unit)}>{t('article.toSection')}</a>
+    </div>
+  );
+}
+
+/** Полный список источников. Сюда же ведут прежние адреса `#/library?s=…`. */
+function AllSources({ source }: { source?: string }) {
+  const { t } = useT();
+  const man = useAsync(loadManifest, []);
+  const [q, setQ] = useState('');
+  useEffect(() => {
+    if (man.state === 'ready' && source) document.getElementById(source)?.scrollIntoView({ block: 'center' });
+  }, [man.state, source]);
+  const back = { to: href.library(), label: t('lib.title') };
+  if (man.state === 'loading') return <Page back={back}><Loading /></Page>;
+  if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
   const ql = q.trim().toLowerCase();
   const match = (s: SiteSource) => !ql || `${s.title} ${(s.authors ?? []).join(' ')} ${s.year ?? ''} ${s.library_book_id ?? ''}`.toLowerCase().includes(ql);
-  const courseOf = new Map(m.courses.map((c) => [c.id, c]));
-  const bySource = (s: SiteSource) => new Set(s.used_in.map((u) => u.course));
-  const visible = m.sources.filter((s) => match(s) && (!topic || (topic === NO_TOPIC ? s.used_in.length === 0 : bySource(s).has(topic))));
-  const countFor = (cid: string) => m.sources.filter((s) => bySource(s).has(cid)).length;
-  const loose = m.sources.filter((s) => s.used_in.length === 0).length;
+  const visible = man.value.sources.filter(match);
   const card = (s: SiteSource) => {
     const title = s.citation ?? s.title;
+    const url = s.url ?? (s.doi ? `https://doi.org/${s.doi}` : undefined);
     return (
       <article key={s.id} id={s.id} className={`src${source === s.id ? ' hl' : ''}`}>
-        <h3 lang={s.library_book_id ? 'ru' : undefined}>{s.library_book_id ? <a href={href.book(s.library_book_id)}>{title}</a> : s.url ? <a href={s.url} target="_blank" rel="noreferrer">{title}</a> : title}</h3>
-        {s.used_in.length > 0 && (
-          <details><summary className="small">{t('lib.usedIn', { n: s.used_in.length })}</summary>
-            <ul className="small">{s.used_in.slice(0, 40).map((u) => <li key={u.lesson}><a href={href.lesson(courseOf.get(u.course)?.slug ?? '', u.lesson)}>{courseOf.get(u.course)?.title}: {u.lessonTitle}</a></li>)}</ul></details>
-        )}
+        <h3 lang={s.library_book_id ? 'ru' : undefined}>{s.library_book_id ? <a href={href.book(s.library_book_id)}>{title}</a> : url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}</h3>
       </article>
     );
   };
   return (
-    <Page title={t('lib.title')}>
-      <LibTabs active="sources" />
-      <p className="mut">{t('lib.intro')}</p>
-      <div className="topics" role="tablist" aria-label={t('lib.topics')}>
-        <button className={`topic${topic === '' ? ' on' : ''}`} onClick={() => setTopic('')}>{t('lib.all')} <span className="mut">{m.sources.length}</span></button>
-        {m.courses.map((c) => <button key={c.id} className={`topic${topic === c.id ? ' on' : ''}`} onClick={() => setTopic(c.id)}>{c.title} <span className="mut">{countFor(c.id)}</span></button>)}
-        {loose > 0 && <button className={`topic${topic === NO_TOPIC ? ' on' : ''}`} onClick={() => setTopic(NO_TOPIC)}>{t('lib.loose')} <span className="mut">{loose}</span></button>}
-      </div>
+    <Page title={t('lib.sourcesTitle')} back={back}>
       <input className="search" type="search" placeholder={t('lib.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('lib.search')} />
       <p className="small mut">{t('lib.shown', { n: visible.length })}</p>
       {visible.length === 0 && <div className="state"><LottieScene src="anim/thinking.json" size={220} />{t('lib.none')}</div>}
@@ -75,14 +121,25 @@ export function Library({ source }: { source?: string }) {
 }
 
 export function ArticlePage({ id }: { id: string }) {
-  const { t } = useT();
+  const { t, lang } = useT();
+  const p = useProgress();
   const man = useAsync(loadManifest, []);
+  const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const text = useAsync(() => loadArticle(id), [id]);
   const back = { to: href.library(), label: t('lib.title') };
   if (man.state === 'loading' || text.state === 'loading') return <Page back={back}><Loading /></Page>;
   if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
-  if (text.state === 'error') return <Page back={back}><ErrorBox message={text.message} /></Page>;
   const title = man.value.sources.find((s) => s.library_book_id === id)?.title ?? id;
+  const section = man.value.legacyBooks[id];
+  if (!articleOpen(section, p)) {
+    const c = man.value.courses.find((x) => x.slug === section!.course)!;
+    return (
+      <Page title={title} back={back}>
+        <ArticleLock section={section!} course={locCourseMeta(c, lm.state === 'ready' ? lm.value : null).text.title} />
+      </Page>
+    );
+  }
+  if (text.state === 'error') return <Page back={back}><ErrorBox message={text.message} /></Page>;
   return (
     <Page title={title} back={back}>
       <p><StatusBadge status="draft" /> <span className="mut small">{t('article.draft')}</span></p>

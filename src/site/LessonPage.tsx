@@ -9,7 +9,7 @@ import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, loc
 import { Markup } from './md';
 import { playBad, playFinish, playFlip, playOk, playTap } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
-import { COMBO_BONUS, claimQuestRewards, completeLesson, completeReviewSession, dayKey, dueForReview, lessonXp, recordAnswer, streak, visitLesson } from './store';
+import { COMBO_BONUS, claimQuestRewards, completeLesson, completeReviewSession, dayKey, dueForReview, lessonXp, recordAnswer, streak, articleOpen, visitLesson } from './store';
 import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Confetti, StarBurst } from './fx';
 import { IconBolt, IconCheck, IconCross, IconNotes, Mascot } from './icons';
@@ -165,6 +165,9 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   const [start] = useState(() => ({ streak: streak(getProgress()), xp: xpToday(getProgress()) }));
   const [info, setInfo] = useState<FinishInfo>({ streakUp: false, goalHit: false, comboBonus: 0, questXp: 0, questFreezes: 0 });
   const all = useMemo(() => [...steps, ...extra], [steps, extra]);
+  /** Статья раздела уже была открыта на входе в урок — тогда в конце о ней не объявляем. */
+  const article = review ? undefined : course.units.find((u) => u.id === unitId)?.library_book_id;
+  const [wasOpen] = useState(() => !article || articleOpen(manifest.legacyBooks[article], getProgress()));
   // Выход из урока — только с подтверждением (✕, ссылки внутри урока, кнопка «назад» браузера, закрытие страницы).
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
   const exitTo = href.course(course.slug, unitId);
@@ -334,6 +337,12 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
             {info.questFreezes > 0 && <span className="endpill ice">{t('end.questFreeze')}</span>}
           </div>
           <div className="endcards">
+            {article && !wasOpen && articleOpen(manifest.legacyBooks[article], progress) && (
+              <a className="newarticle" href={href.book(article)}>
+                <b>{t('end.article')}</b>
+                <span lang="ru">{manifest.sources.find((s) => s.library_book_id === article)?.title}</span>
+              </a>
+            )}
             {info.streakUp && <StreakCard n={streak(progress)} p={progress} />}
             {(totalXpShown > 0) && <GoalBar p={progress} />}
             {info.goalHit && <p className="goalhit">{t('goal.done')}</p>}
@@ -452,7 +461,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
     return (
       <main className={`lessonpad${showTheory ? ' with-notes' : ''}`}>{bar}{leaveBox}
         <div className={`lesson-split${showTheory ? ' with-notes' : ''}`}>
-          <div className="lesson step-anim" key={`flash-${idx}`}>{head}
+          <div className="lesson step-anim" key={`flash-${idx}`}>
             <div className="kind">{t('lesson.flash')}{step.retry ? ` · ${t('lesson.retryTag')}` : ''}</div>
             {fallbackNote(step.translated)}
             <button
@@ -489,7 +498,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
         key={`pairs-${idx}-${step.id}`}
         step={step}
         bar={bar}
-        head={head}
         leaveBox={leaveBox}
         theoryBox={theoryPane}
         withNotes={showTheory}
@@ -519,15 +527,15 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   const check = () => { if (pick !== null) answerQuestion(it.opts[pick].correct, it, step.retry); };
   const skip = () => answerQuestion(false, it, step.retry);
   const attempts = getProgress().ex[it.key]?.n ?? 0;
-  const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : t('lesson.kind.choice');
+  const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : '';
   const mascotMsg = correct
     ? (run >= 3 ? t('lesson.mascotCombo', { n: run }) : (idx % 2 === 0 ? t('lesson.mascotGood1') : t('lesson.mascotGood2')))
     : t('lesson.mascotOops');
   return (
     <main className={`lessonpad${checked ? ' checked' : ''}${showTheory ? ' with-notes' : ''}`}>{bar}{leaveBox}
       <div className={`lesson-split${showTheory ? ' with-notes' : ''}`}>
-        <div className="lesson step-anim" key={`q-${idx}-${it.key}`}>{head}
-          <div className="kind row tight">{kindLabel}{step.retry ? ` · ${t('lesson.retryTag')}` : ''} · <StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
+        <div className="lesson step-anim" key={`q-${idx}-${it.key}`}>
+          <div className="kind row tight">{[kindLabel, step.retry ? t('lesson.retryTag') : ''].filter(Boolean).map((x) => `${x} · `)}<StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
           {fallbackNote(it.translated)}
           <div {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
             {it.kind === 'case' && <h2>{it.title}</h2>}
@@ -572,7 +580,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
 function PairsStep({
   step,
   bar,
-  head,
   leaveBox,
   theoryBox,
   withNotes,
@@ -582,7 +589,6 @@ function PairsStep({
 }: {
   step: Extract<Step, { t: 'pairs' }>;
   bar: React.ReactNode;
-  head: React.ReactNode;
   leaveBox: React.ReactNode;
   theoryBox: React.ReactNode;
   withNotes: boolean;
@@ -632,7 +638,7 @@ function PairsStep({
   return (
     <main className={`lessonpad${withNotes ? ' with-notes' : ''}`}>{bar}{leaveBox}
       <div className={`lesson-split${withNotes ? ' with-notes' : ''}`}>
-        <div className="lesson step-anim">{head}
+        <div className="lesson step-anim">
         <div className="kind row tight">{t('lesson.kind.pairs')} · <StatusBadge status={step.status} small />{step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}</div>
         {ruShown && !step.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
         <div className="q">{t('lesson.pairsPrompt')}</div>
@@ -935,7 +941,7 @@ function ReviewRunner({
 
   const it = entry.item;
   const correct = pick !== null && it.opts[pick].correct;
-  const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : t('lesson.kind.choice');
+  const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : '';
   const mascotMsg = correct
     ? (run >= 3 ? t('lesson.mascotCombo', { n: run }) : (idx % 2 === 0 ? t('lesson.mascotGood1') : t('lesson.mascotGood2')))
     : t('lesson.mascotOops');
@@ -943,7 +949,7 @@ function ReviewRunner({
     <main className={`lessonpad${checked ? ' checked' : ''}`}>{bar}
       <div className="lesson step-anim" key={`rv-${idx}-${it.key}`}>
         <div className="mut small crumbs">{t('review.titleSession')}</div>
-        <div className="kind row tight">{kindLabel}{entry.retry ? ` · ${t('lesson.retryTag')}` : ''} · <StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
+        <div className="kind row tight">{[kindLabel, entry.retry ? t('lesson.retryTag') : ''].filter(Boolean).map((x) => `${x} · `)}<StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
         {ruShown && !it.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
         <div {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
           {it.kind === 'case' && <h2>{it.title}</h2>}

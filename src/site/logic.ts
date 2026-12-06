@@ -101,7 +101,7 @@ export type Route =
   | { page: 'course'; slug: string; unit?: string }
   | { page: 'guide'; course: string; unit: string }
   | { page: 'lesson'; id: string; course: string }
-  | { page: 'library'; source?: string }
+  | { page: 'library'; source?: string; all?: boolean }
   | { page: 'article'; id: string }
   | { page: 'glossary' }
   | { page: 'review' }
@@ -127,7 +127,7 @@ export function parseHash(hash: string): Route {
     case 'guide': return seg[1] && seg[2] ? { page: 'guide', course: seg[1], unit: seg.slice(2).join('/') } : { page: 'home' };
     case 'lesson': return seg[1] && seg[2] ? { page: 'lesson', course: seg[1], id: seg.slice(2).join('/') } : { page: 'home' };
     case 'library': if (seg[1] === 'book' && BOOK_ID.test(rest(2))) return { page: 'article', id: rest(2) };
-      return { page: 'library', ...(q.get('s') ? { source: q.get('s')! } : {}) };
+      return { page: 'library', ...(q.get('s') ? { source: q.get('s')! } : {}), ...(q.has('all') ? { all: true } : {}) };
     case 'glossary': return { page: 'glossary' };
     case 'review': return seg[1] === 'session' ? { page: 'review-session' } : { page: 'review' };
     case 'quests': return { page: 'quests' };
@@ -150,6 +150,7 @@ export const href = {
   guide: (course: string, unit: string) => `#/guide/${course}/${enc(unit)}`,
   lesson: (course: string, id: string) => `#/lesson/${course}/${enc(id)}`,
   library: (source?: string) => `#/library${source ? `?s=${encodeURIComponent(source)}` : ''}`,
+  allSources: '#/library?all=1',
   glossary: '#/glossary',
   book: (id: string) => `#/library/book/${id}`,
   review: '#/review',

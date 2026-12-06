@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { unlockedLessons, unitReached } from './logic';
+import { unlockedLessons, unitReached, parseHash, href } from './logic';
+import { articleOpen, completeLesson, emptyProgress } from './store';
 
 const course = { units: [{ lessons: [{ id: 'a' }, { id: 'b' }] }, { lessons: [{ id: 'c' }, { id: 'd' }] }] };
 
@@ -36,4 +37,18 @@ test('справочник раздела открыт, только когда 
   assert.equal(unitReached(c, 'u1', () => false), true);
   assert.equal(unitReached(c, 'u2', () => false), false);
   assert.equal(unitReached(c, 'u2', (id) => id === 'a'), true);
+});
+
+test('статья закрыта, пока не пройдены все уроки её раздела; без раздела — открыта', () => {
+  const section = { lessons: ['a', 'b'] };
+  const done = (...ids: string[]) => ids.reduce((p, id) => completeLesson(p, id, 'c', 100), emptyProgress());
+  assert.equal(articleOpen(section, done()), false);
+  assert.equal(articleOpen(section, done('a')), false);
+  assert.equal(articleOpen(section, done('a', 'b')), true);
+  assert.equal(articleOpen(undefined, done()), true);
+});
+
+test('прежний адрес источника и «Все источники» разбираются', () => {
+  assert.deepEqual(parseHash(href.library('src:rohland-2010')), { page: 'library', source: 'src:rohland-2010' });
+  assert.deepEqual(parseHash(href.allSources), { page: 'library', all: true });
 });

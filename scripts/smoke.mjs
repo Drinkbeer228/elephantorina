@@ -151,6 +151,47 @@ await page.waitForSelector('.rv, .state');
 ok((await page.locator('.rv').count()) > 0, 'повторение: есть задания после ошибок');
 
 await goto(page, BASE + '#/library');
+await page.waitForSelector('.libgroup');
+ok((await page.locator('.libitem').count()) === manifest.sources.filter((s) => s.library_book_id).length && (await page.locator('.liblocked').count()) === 0, 'библиотека: все статьи по курсам, после прохождения курсов замков нет');
+await page.click('.libgroup >> nth=0 >> summary');
+ok(await page.locator('.libitem >> nth=0').isVisible(), 'библиотека: курс раскрывается на месте');
+
+// Новый ученик: статья закрыта и по прямой ссылке, последний урок раздела её открывает.
+{
+  const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ru-RU' });
+  const f = await fresh.newPage();
+  f.on('pageerror', (e) => errors.push(e.message));
+  const [book, sec] = Object.entries(manifest.legacyBooks).find(([, s]) => s.course === 'anatomy' && s.n === 1);
+  await goto(f, BASE + '#/library/book/' + book);
+  await f.waitForSelector('.lockbox');
+  ok((await f.locator('.article').count()) === 0 && (await f.textContent('.lockbox')).includes('Пройдите раздел 1'), 'замок: прямая ссылка не пускает в статью');
+  // Все уроки раздела, кроме последнего, отмечаем пройденными, последний проходим по-настоящему.
+  await f.evaluate((ids) => localStorage.setItem('slonolingo.progress.v1', JSON.stringify({ v: 1, migrated: true, ex: {}, lessons: Object.fromEntries(ids.map((id) => [id, { done: true, best: 100, n: 1, at: new Date().toISOString() }])) })), sec.lessons.slice(0, -1));
+  await f.reload();
+  await goto(f, lessonUrl('anatomy', sec.lessons[0]));
+  const src = f.locator('.cardfoot .srclink').first();
+  await src.waitFor();
+  const url = f.url();
+  await src.click();
+  ok((await f.locator('.sheet').count()) === 1 && f.url() === url, 'урок: источник открывается поверх, урок на месте');
+  await f.keyboard.press('Escape');
+  ok((await f.locator('.sheet').count()) === 0 && (await f.locator('.leavebox').count()) === 0, 'урок: источник закрывается');
+  // Новая вкладка: из недопройденного урока выходить не нужно.
+  const g = await fresh.newPage();
+  g.on('pageerror', (e) => errors.push(e.message));
+  await goto(g, lessonUrl('anatomy', sec.lessons.at(-1)));
+  await runLesson(g);
+  ok((await g.textContent('.newarticle')).includes('Открылась статья'), 'конец раздела: «Открылась статья»');
+  await g.click('.newarticle');
+  await g.waitForSelector('.article');
+  ok(true, 'замок: после раздела статья открыта');
+  await fresh.close();
+}
+
+await goto(page, BASE + '#/library?s=' + encodeURIComponent('src:rohland-2010'));
+await page.waitForSelector('.src.hl');
+ok(true, 'прежний адрес источника работает');
+await goto(page, BASE + '#/library?all=1');
 await page.waitForSelector('.src');
 ok((await page.locator('.src').count()) === manifest.sources.length, `библиотека: ${manifest.sources.length} источников`);
 await page.fill('.search', 'Low coverage sequencing');

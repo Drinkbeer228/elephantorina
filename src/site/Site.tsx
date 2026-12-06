@@ -123,7 +123,7 @@ export function Site() {
     case 'guide': page = <GuidebookPage courseSlug={route.course} unitId={route.unit} />; break;
     case 'courses': page = <CoursesPage />; break;
     case 'lesson': page = <LessonPage courseSlug={route.course} lessonId={route.id} />; break;
-    case 'library': page = <Library source={route.source} />; break;
+    case 'library': page = <Library source={route.source} all={route.all} />; break;
     case 'article': page = <ArticlePage id={route.id} />; break;
     case 'glossary': page = <Glossary />; break;
     case 'review': page = <Review />; break;
