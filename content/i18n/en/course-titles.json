@@ -984,6 +984,31 @@
         "title": "Late Pleistocene finds"
       },
       "src_hash": "8b869b4d0570"
+    },
+    {
+      "id": "crs:slonovedenie",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Elephant Studies",
+        "subtitle": "A programme for adult beginners. Draft."
+      },
+      "src_hash": "b5a7166a6a38"
+    },
+    {
+      "id": "unit:slon-1",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Stage 1. Getting acquainted"
+      },
+      "src_hash": "eb974248bac3"
     }
   ]
 }

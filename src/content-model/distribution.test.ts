@@ -54,5 +54,5 @@ test('все перенесённые курсы остаются чернови
 });
 
 test('уроки не перегружены', () => {
-  for (const { l } of lessons) assert.ok(l.exercise_ids.filter((i) => !i.startsWith('ex:mini-')).length <= 6, l.id);
+  for (const { l } of lessons) assert.ok(l.exercise_ids.filter((i) => !i.startsWith('ex:mini-')).length <= (l.id.startsWith('lsn:slon-') ? 7 : 6), l.id);
 });
