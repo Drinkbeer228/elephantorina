@@ -1,3 +1,4 @@
+import { LottieScene } from './LottieScene';
 import { useEffect, useMemo, useState } from 'react';
 import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/siteData';
 import { loadCourse, loadGlossary, loadIdMap, loadShown, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
@@ -156,7 +157,7 @@ export function Review() {
     <Page title={t('review.title')}>
       <p className="mut">{t('review.intro')}</p>
       <p><b>{known.length}</b> {tp('pending', known.length)}. {t('review.total', { n: mistakeCount(p, shown.value) })}</p>
-      {known.length === 0 && <div className="state">{t('review.empty')}</div>}
+      {known.length === 0 && <div className="state"><LottieScene src="anim/lab.json" size={260} ratio={882 / 888} />{t('review.empty')}</div>}
       {known.slice(0, 30).map((id) => {
         const i = info.get(id)!;
         return (
