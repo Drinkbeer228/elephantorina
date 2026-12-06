@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
-import { IconBook, IconCards, IconCheck, IconList, IconLock, IconStar, IconTrophy, Mascot } from './icons';
+import { IconBook, IconCards, IconCheck, IconList, IconLock, IconStar, IconTrophy } from './icons';
 import { LottieScene } from './LottieScene';
 import { useT } from './i18n';
 import { href, unlockedLessons } from './logic';
@@ -12,7 +12,6 @@ import { THEMES, setTheme, useTheme, type Theme } from './theme';
 import { CountsBar, ErrorBox, LangSwitch, Loading, Page, Progress, StatusBadge, TransBadge } from './ui';
 
 const UNIT_COLORS = ['var(--green)', 'var(--blue)', 'var(--terra)', '#9b6bd1', 'var(--gold-d)'];
-const MASCOT_POSES = ['hello', 'onward', 'explain', 'threeq'] as const;
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
 export const REVIEW_PREFIX = 'review:';
@@ -94,7 +93,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                 const rec = p.lessons[n.id];
                 return (
                   <div key={n.id} className={`nodebox${isCur ? ' cur' : ''}`} style={{ left: off }}>
-                    {i % 3 === 1 && <span className="mascot-slot" style={{ [off >= 0 ? 'right' : 'left']: 96 }} aria-hidden><Mascot pose={MASCOT_POSES[(ui + i) % MASCOT_POSES.length]} size={104} anim="none" /></span>}
                     {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
                     {isCur && <span className="ring"><i /></span>}
                     <button className={`node ${n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo'}`} aria-label={n.locked ? t('path.lockedAria', { title }) : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
@@ -129,7 +127,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           </section>
         );
       })}
-      <div className="center" style={{ padding: '10px 0 30px' }}><Mascot pose="curious" size={130} /><p className="mut small">{t('path.end')}</p><a className="btn alt" href={href.courses}>{t('path.courses')}</a></div>
+      <div className="center" style={{ padding: '10px 0 30px' }}><p className="mut small">{t('path.end')}</p><a className="btn alt" href={href.courses}>{t('path.courses')}</a></div>
     </div>
   );
 }
@@ -187,7 +185,6 @@ export function Profile() {
   };
   return (
     <Page title={t('profile.title')}>
-      <div className="center"><Mascot pose="front" size={150} /></div>
       <LottieScene src="anim/chart.json" size={200} />
       <div className="stat-grid">
         <div className="stat"><b>{p.xp ?? 0}</b><span className="small mut">{t('profile.xp')}</span></div>
