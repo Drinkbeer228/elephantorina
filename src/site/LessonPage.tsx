@@ -253,6 +253,10 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
           <div {...(ruShown && !cardTranslated ? { lang: 'ru' } : {})}>
             <h2>{step.card.heading}</h2>
             <Markup text={step.card.body} />
+            {step.card.images && <>
+              <div className="cardpics">{step.card.images.map((p) => <figure key={p.file}><img src={`${import.meta.env.BASE_URL}${p.file}`} alt={p.caption} width={800} height={597} /><figcaption>{p.caption}</figcaption></figure>)}</div>
+              <p className="mut small">{t('lesson.aiDrawings')}</p>
+            </>}
           </div>
           <div className="cardfoot"><div className="row tight"><StatusBadge status={lesson.status} small />{cardTranslated && loc.tstatus && <TransBadge status={loc.tstatus} small />} <span className="mut small">{lesson.status === 'draft' ? t('lesson.cardDraft') : t('lesson.cardChecked')}</span></div>
             {lesson.source_ids.length > 0 && <div className="small">{t('lesson.sources')} {lesson.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div>}</div>

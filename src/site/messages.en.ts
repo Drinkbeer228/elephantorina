@@ -95,6 +95,7 @@ export const en: Record<Key, Msg> = {
   'lesson.empty': 'This lesson has no material yet.',
   'lesson.notFound': 'There is no such lesson. The link may be out of date.',
   'lesson.openCourse': 'Back to the course',
+  'lesson.aiDrawings': 'The drawings are AI-generated: they are diagrams, not photographs.',
   'lesson.cardDraft': 'This text is a draft and has not been checked against sources yet.',
   'lesson.cardChecked': 'Checked against the lesson’s sources.',
   'lesson.sources': 'Lesson sources:',
