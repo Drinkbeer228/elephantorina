@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { IconBook, IconCards, IconCheck, IconList, IconLock, IconStar, IconTrophy } from './icons';
+import { GoalBar, RankCard, WeekRow } from './Gamify';
+import { GOALS, goalOf } from './gamify';
 import { LottieScene } from './LottieScene';
 import { useT } from './i18n';
 import { href, unlockedLessons } from './logic';
@@ -186,6 +188,10 @@ export function Profile() {
   return (
     <Page title={t('profile.title')}>
       <LottieScene src="anim/chart.json" size={200} />
+      <RankCard xp={p.xp ?? 0} />
+      <GoalBar p={p} />
+      <WeekRow p={p} />
+      {(p.freezes ?? 0) > 0 && <p className="small" title={t('streak.freezeHint')}>❄ {t('streak.freeze', { n: p.freezes ?? 0 })}</p>}
       <div className="stat-grid">
         <div className="stat"><b>{p.xp ?? 0}</b><span className="small mut">{t('profile.xp')}</span></div>
         <div className="stat"><b>{streak(p)}</b><span className="small mut">{t('profile.streak')}</span></div>
@@ -193,6 +199,8 @@ export function Profile() {
         <div className="stat"><b>{shown.state === 'ready' ? mistakeCount(p, shown.value) : 0}</b><span className="small mut">{t('profile.mistakes')}</span></div>
       </div>
       <h2>{t('profile.settings')}</h2>
+      <div className="setrow"><span>{t('goal.pick')}</span>
+        <div className="opts-seg" role="group" aria-label={t('goal.pick')}>{GOALS.map((g) => <button key={g} className={g === goalOf(p) ? 'on' : ''} aria-pressed={g === goalOf(p)} onClick={() => updateProgress((x) => ({ ...x, goal: g }))}>{t('goal.opt', { n: g })}</button>)}</div></div>
       <div className="setrow"><span>{t('profile.lang')}</span><LangSwitch /></div>
       <div className="setrow"><span>{t('profile.theme')}</span>
         <div className="opts-seg" role="group" aria-label={t('profile.theme')}>{THEMES.map((x: Theme) => <button key={x} className={x === theme ? 'on' : ''} aria-pressed={x === theme} onClick={() => setTheme(x)}>{t(THEME_KEYS[x])}</button>)}</div></div>

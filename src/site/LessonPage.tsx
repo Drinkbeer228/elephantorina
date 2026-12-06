@@ -8,10 +8,12 @@ import { href, optionOrder, reviewPool, termQuestions, unlockedLessons } from '.
 import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
 import { Markup } from './md';
 import { getProgress, updateProgress, useProgress } from './state';
-import { completeLesson, lessonXp, recordAnswer, visitLesson } from './store';
+import { completeLesson, lessonXp, recordAnswer, streak, visitLesson } from './store';
 import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Confetti, StarBurst } from './fx';
 import { IconBolt } from './icons';
+import { GoalBar, StreakCard } from './Gamify';
+import { goalOf, xpToday } from './gamify';
 import { REVIEW_PREFIX } from './Path';
 import { dayKey } from './store';
 import { loadLangManifest } from './data';
@@ -110,6 +112,7 @@ function NotFound({ slug }: { slug: string }) {
 
 function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course: SiteCourse; lesson: SiteLesson; unitId: string; manifest: Manifest; ov: CourseOverlay | null; lang: Lang; review: boolean }) {
   const { t, tp } = useT();
+  const progress = useProgress();
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const steps = useMemo(() => {
     updateProgress((p) => visitLesson(p, lesson.id, course.slug));
@@ -127,6 +130,9 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
   /** Верных ответов подряд: красит полосу и показывается над ней. */
   const [run, setRun] = useState(0);
   const [gain, setGain] = useState(0);
+  /** Серия и опыт дня на входе в урок: ответы в уроке уже отмечают сегодняшний день. */
+  const [start] = useState(() => ({ streak: streak(getProgress()), xp: xpToday(getProgress()) }));
+  const [info, setInfo] = useState<{ streakUp: boolean; goalHit: boolean }>({ streakUp: false, goalHit: false });
   const all = useMemo(() => [...steps, ...extra], [steps, extra]);
   // Выход из урока — только с подтверждением (✕, ссылки внутри урока, кнопка «назад» браузера, закрытие страницы).
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
@@ -161,6 +167,9 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
     const perfect = rs.length > 0 && rs.every((r) => r.ok);
     setGain(lessonXp(!!getProgress().lessons[lesson.id]?.done, perfect));
     updateProgress((p) => completeLesson(p, lesson.id, course.slug, pct, new Date(), perfect));
+    const after = getProgress();
+    const goal = goalOf(after);
+    setInfo({ streakUp: streak(after) > start.streak, goalHit: start.xp < goal && xpToday(after) >= goal });
     setFinished(true);
   };
   const step = all[idx];
@@ -187,6 +196,11 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
               <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span>{Math.round((ok / results.length) * 100)}%</span></div>
             </div>
           )}
+          <div className="endcards">
+            {info.streakUp && <StreakCard n={streak(progress)} p={progress} />}
+            {gain > 0 && <GoalBar p={progress} />}
+            {info.goalHit && <p className="goalhit">{t('goal.done')}</p>}
+          </div>
           {results.length > 0 ? <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p> : <p>{t('end.read')}</p>}
           {!review && <StatusBadge status={lesson.status} />}
           {!review && <p className="mut small">{t(`status.hint.${lesson.status}` as const)}</p>}
