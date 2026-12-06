@@ -119,3 +119,40 @@ test('опыт за урок: бонус за идеальное только п
   const p = completeLesson(emptyProgress(), 'lsn:p', 'c', 100, T0, true);
   assert.equal(p.xp, LESSON_XP + PERFECT_BONUS);
 });
+
+test('заморозка закрывает один пропущенный день и сохраняет серию', () => {
+  let p = completeLesson(emptyProgress(), 'lsn:1', 'c', 100, day(0));
+  p = completeLesson(p, 'lsn:2', 'c', 100, day(1));
+  assert.equal(streak(p, day(1)), 2);
+  p = { ...p, freezes: 1 };
+  p = completeLesson(p, 'lsn:3', 'c', 100, day(3)); // пропущен день 2
+  assert.equal(p.freezes, 0);
+  assert.deepEqual(p.frozen, [dayKey(day(2))]);
+  assert.equal(streak(p, day(3)), 3, 'пропущенный день не засчитан, но и серию не рвёт');
+});
+
+test('без заморозки серия рвётся; заморозки не хватает на несколько дней', () => {
+  let p = completeLesson(emptyProgress(), 'lsn:1', 'c', 100, day(0));
+  p = completeLesson(p, 'lsn:2', 'c', 100, day(2));
+  assert.equal(streak(p, day(2)), 1);
+  let q = completeLesson(emptyProgress(), 'lsn:1', 'c', 100, day(0));
+  q = completeLesson({ ...q, freezes: 1 }, 'lsn:2', 'c', 100, day(3)); // пропущено два дня, заморозка одна
+  assert.equal(streak(q, day(3)), 1);
+  assert.equal(q.freezes, 1, 'заморозка не тратится зря');
+});
+
+test('каждые 7 дней серии дарят заморозку, но не больше двух', () => {
+  let p = emptyProgress();
+  for (let i = 0; i < 7; i++) p = completeLesson(p, `lsn:${i}`, 'c', 100, day(i));
+  assert.equal(p.freezes, 1);
+  for (let i = 7; i < 21; i++) p = completeLesson(p, `lsn:${i}`, 'c', 100, day(i));
+  assert.equal(p.freezes, 2);
+  const again = completeLesson(p, 'lsn:x', 'c', 100, day(20));
+  assert.equal(again.freezes, 2);
+});
+
+test('опыт за день копится для дневной цели', () => {
+  let p = completeLesson(emptyProgress(), 'lsn:a', 'c', 100, T0, true);
+  p = completeLesson(p, 'lsn:b', 'c', 100, T0);
+  assert.equal(p.xpByDay?.[dayKey(T0)], LESSON_XP + PERFECT_BONUS + LESSON_XP);
+});

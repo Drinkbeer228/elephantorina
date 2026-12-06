@@ -1,0 +1,44 @@
+/** Ступени, дневная цель и неделя серии: чистые функции поверх `Progress` (хранение — в store.ts). */
+import { dayKey, type Progress } from './store';
+
+export const GOALS = [10, 20, 30] as const;
+export const DEFAULT_GOAL = 10;
+
+/** Ступени по накопленному опыту: порог входа и ключ названия в сообщениях. */
+export const RANKS = [
+  { at: 0, key: 'rank.0' },
+  { at: 30, key: 'rank.1' },
+  { at: 100, key: 'rank.2' },
+  { at: 250, key: 'rank.3' },
+  { at: 500, key: 'rank.4' },
+  { at: 1000, key: 'rank.5' },
+] as const;
+export type RankKey = (typeof RANKS)[number]['key'];
+
+export interface RankInfo { index: number; key: RankKey; from: number; to: number | null; pct: number }
+export function rankOf(xp: number): RankInfo {
+  let index = 0;
+  RANKS.forEach((r, i) => { if (xp >= r.at) index = i; });
+  const cur = RANKS[index];
+  const nxt = RANKS[index + 1];
+  return { index, key: cur.key, from: cur.at, to: nxt ? nxt.at : null, pct: nxt ? Math.round(((xp - cur.at) / (nxt.at - cur.at)) * 100) : 100 };
+}
+
+export const goalOf = (p: Progress): number => (GOALS as readonly number[]).includes(p.goal ?? 0) ? (p.goal as number) : DEFAULT_GOAL;
+export const xpToday = (p: Progress, now = new Date()): number => p.xpByDay?.[dayKey(now)] ?? 0;
+
+/** Семь дней текущей недели (с понедельника): был ли рабочий день, закрыт ли заморозкой, сегодня ли. */
+export interface WeekDay { key: string; label: number; done: boolean; frozen: boolean; today: boolean; future: boolean }
+export function weekDays(p: Progress, now = new Date()): WeekDay[] {
+  const days = new Set(p.days ?? []);
+  const frozen = new Set(p.frozen ?? []);
+  const start = new Date(now);
+  start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+  const today = dayKey(now);
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    const key = dayKey(d);
+    return { key, label: i, done: days.has(key), frozen: frozen.has(key), today: key === today, future: key > today };
+  });
+}
