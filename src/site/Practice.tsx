@@ -1,3 +1,4 @@
+import { LottieScene } from './LottieScene';
 import { useState } from 'react';
 import { TRAINERS, TRAINER_PROGRESS_KEY, createTrainerSession, getCompletionVerdict, getTrainer, goToTrainerCase, loadTrainerRecords, selectTrainerOption, summarizeTrainer, type TrainerSession } from '../practice/trainers';
 import { TrainerDiagram } from '../ui/TrainerIllustrations';
@@ -25,6 +26,7 @@ export function Practice({ id }: { id?: string }) {
     return (
       <Page title={t('practice.title')} back={{ to: href.home, label: t('back.home') }}>
         <p className="mut">{t('practice.intro')}</p>
+        <LottieScene src="anim/owl.json" size={170} />
         <div className="grid small-grid">
           {TRAINERS.map((x) => (
             <a key={x.id} className="course" href={href.practice(x.id)} lang="ru">

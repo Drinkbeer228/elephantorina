@@ -61,6 +61,7 @@ h1{font-size:26px;margin:.2em 0 .3em}h2{font-size:20px;margin:1.2em 0 .4em}h3{fo
 .node{position:relative;width:72px;height:66px;border-radius:50%/48%;border:0;background:var(--nc,var(--unit,var(--green)));color:#fff;box-shadow:0 6px 0 var(--nd,rgba(0,0,0,.3));display:flex;align-items:center;justify-content:center;transition:transform .08s}
 .node:active{transform:translateY(4px);box-shadow:0 2px 0 var(--nd,rgba(0,0,0,.3))}
 .node.todo{--nc:var(--node-lock);--nd:var(--node-lock-d);color:var(--mut)}
+.node.locked svg{width:26px;height:26px;opacity:.75}
 .node.done{--nc:var(--gold);--nd:var(--gold-d);color:#fff}
 .node.cur{--nc:var(--unit,var(--green));}
 .ring{position:absolute;inset:-9px;border-radius:50%/48%;border:5px solid var(--line);pointer-events:none}
@@ -188,3 +189,6 @@ h1{font-size:26px;margin:.2em 0 .3em}h2{font-size:20px;margin:1.2em 0 .4em}h3{fo
 .leavebox h3{margin:0}.leavebox p{margin:0}
 .topics{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.topic{font:inherit;font-weight:800;font-size:14px;padding:7px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}.topic.on{background:var(--green);border-color:var(--green);color:var(--on-chip)}
 .nodebox{left:0}
+
+/* Lottie-сцены */
+.lottie-scene{margin:0 auto;pointer-events:none}.lottie-scene svg{display:block;width:100%;height:100%}

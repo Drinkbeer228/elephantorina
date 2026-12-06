@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { unlockedLessons } from './logic';
+
+const course = { units: [{ lessons: [{ id: 'a' }, { id: 'b' }] }, { lessons: [{ id: 'c' }, { id: 'd' }] }] };
+
+test('новый курс: открыт только первый урок', () => {
+  const { open, next } = unlockedLessons(course, () => false);
+  assert.deepEqual([...open], ['a']);
+  assert.equal(next, 'a');
+});
+
+test('пройденные уроки открывают следующий, дальше всё закрыто (в том числе через границу раздела)', () => {
+  const done = new Set(['a', 'b']);
+  const { open, next } = unlockedLessons(course, (id) => done.has(id));
+  assert.deepEqual([...open].sort(), ['a', 'b', 'c']);
+  assert.equal(next, 'c');
+});
+
+test('старый прогресс с пропуском: пройденный урок остаётся открытым, а после первого непройденного закрыто', () => {
+  const done = new Set(['a', 'c']);
+  const { open, next } = unlockedLessons(course, (id) => done.has(id));
+  assert.deepEqual([...open].sort(), ['a', 'b', 'c']);
+  assert.equal(next, 'b');
+  assert.ok(!open.has('d'));
+});
+
+test('курс пройден: все открыты, следующего нет', () => {
+  const { open, next } = unlockedLessons(course, () => true);
+  assert.equal(open.size, 4);
+  assert.equal(next, undefined);
+});

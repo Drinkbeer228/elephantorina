@@ -4,13 +4,12 @@ import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadManifest, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
-import { href, optionOrder, reviewPool, termQuestions } from './logic';
+import { href, optionOrder, reviewPool, termQuestions, unlockedLessons } from './logic';
 import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
 import { Markup } from './md';
-import { getProgress, updateProgress } from './state';
+import { getProgress, updateProgress, useProgress } from './state';
 import { completeLesson, recordAnswer, visitLesson } from './store';
 import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
-import { Mascot } from './icons';
 import { Confetti, StarBurst } from './fx';
 import { REVIEW_PREFIX } from './Path';
 import { dayKey } from './store';
@@ -76,6 +75,7 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
   // Курс, которого нет в каталоге (скрыт: нет доступных уроков), не грузим: файла нет, и вместо ошибки показываем «урок не найден».
   const course = useAsync(async () => ((await loadManifest()).courses.some((c) => c.slug === courseSlug) ? loadCourse(courseSlug) : null), [courseSlug]);
   const manifest = useAsync(loadManifest, []);
+  const progress = useProgress();
   const overlay = useAsync(() => loadLangCourse(lang, courseSlug), [lang, courseSlug]);
   if (course.state === 'loading' || manifest.state === 'loading' || overlay.state === 'loading') return <Page><Loading what="lesson" /></Page>;
   if (course.state === 'error') return <Page><ErrorBox message={course.message} /></Page>;
@@ -85,7 +85,21 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
   const unit = isReview ? course.value.units.find((u) => `${REVIEW_PREFIX}${u.id}` === lessonId) : course.value.units.find((u) => u.lessons.some((l) => l.id === lessonId));
   const lesson = isReview && unit ? reviewLesson(unit, dayKey(new Date())) : unit?.lessons.find((l) => l.id === lessonId);
   if (!unit || !lesson) return <NotFound slug={courseSlug} />;
+  if (!isReview) {
+    const { open, next } = unlockedLessons(course.value, (id) => !!progress.lessons[id]?.done);
+    if (!open.has(lesson.id)) return <LockedLesson slug={courseSlug} next={next} />;
+  }
   return <Runner key={`${lesson.id}:${lang}`} course={course.value} lesson={lesson} unitId={unit.id} manifest={manifest.value} ov={overlay.state === 'ready' ? overlay.value : null} lang={lang} review={isReview} />;
+}
+
+function LockedLesson({ slug, next }: { slug: string; next?: string }) {
+  const { t } = useT();
+  return (
+    <Page back={{ to: href.course(slug), label: t('lesson.openCourse') }}>
+      <div className="state">{t('lesson.locked')}</div>
+      {next && <div className="center"><a className="btn" href={href.lesson(slug, next)}>{t('path.goCurrent')}</a></div>}
+    </Page>
+  );
 }
 
 function NotFound({ slug }: { slug: string }) {
@@ -157,7 +171,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
       <main className="page lessonpad">
         <div className="end">
           {!wrong && results.length > 0 && <Confetti />}
-          <Mascot pose={wrong ? 'sad' : 'congrats'} size={190} anim={wrong ? 'wobble' : 'enter'} />
           <h1>{t('end.title')}</h1>
           {results.length > 0 ? <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p> : <p>{t('end.read')}</p>}
           {!review && <StatusBadge status={lesson.status} />}
@@ -260,7 +273,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
         <div className="checkbar"><div className="in"><button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button></div></div>
       ) : (
         <div className={`checkbar ${correct ? 'ok' : 'bad'}`} aria-live="polite"><div className="in">
-          <div className="verdict">{correct && <StarBurst />}<Mascot pose={correct ? 'joy' : 'sad'} size={64} anim={correct ? 'cheer' : 'wobble'} />{correct ? t('lesson.correct') : t('lesson.wrong')}</div>
+          <div className="verdict">{correct && <StarBurst />}{correct ? t('lesson.correct') : t('lesson.wrong')}</div>
           <div className="sheet-text" {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
             {it.explanation && <p style={{ margin: '0 0 6px' }}>{it.explanation}</p>}
             <details className="evid"><summary>{t('lesson.evidence')}</summary><Evidence item={it} sources={sources} /></details>
