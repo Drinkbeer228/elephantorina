@@ -8,6 +8,7 @@ import { displayLessonTitle, locExercise } from './localize';
 import { getProgress, updateProgress, useProgress } from './state';
 import { LEGACY_PROGRESS_KEY, dueForReview, migrateLegacy, mistakeCount } from './store';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
+import { HubLinks } from './Gamify';
 export { CoursesPage, PathPage, Profile } from './Path';
 
 const lessonsOf = (c: SiteCourse) => c.units.flatMap((u) => u.lessons);
@@ -156,6 +157,7 @@ export function Review() {
   const known = due.filter((id) => info.has(id));
   return (
     <Page title={t('review.title')}>
+      <HubLinks />
       <p className="mut">{t('review.intro')}</p>
       <p><b>{known.length}</b> {tp('pending', known.length)}. {t('review.total', { n: mistakeCount(p, shown.value) })}</p>
       {known.length === 0 && <div className="state"><LottieScene src="anim/lab.json" size={260} ratio={882 / 888} />{t('review.empty')}</div>}

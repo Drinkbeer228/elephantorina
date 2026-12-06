@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { LeaguePage, QuestsPage } from './Gamify';
 import { About, CoursesPage, Glossary, Library, PathPage, Profile, Review, useLegacyMigration } from './Pages';
 import { LessonPage } from './LessonPage';
 import { IconBolt, IconFlame, IconLibrary, IconMistake, IconPath, IconPractice, IconProfile, IconReview } from './icons';
@@ -78,6 +79,8 @@ export function Site() {
     case 'review': page = <Review />; break;
     case 'practice': page = <Suspense fallback={<Loading />}><Practice id={route.id} /></Suspense>; break;
     case 'profile': page = <Profile />; break;
+    case 'quests': page = <QuestsPage />; break;
+    case 'league': page = <LeaguePage />; break;
     case 'about': page = <About />; break;
     case 'book': page = <BookRedirect id={route.id} />; break;
     default: page = <PathPage />;
@@ -88,6 +91,8 @@ export function Site() {
       <nav className="tabbar" aria-label={t('nav.aria')}>
         <a className="brand-side" href="#/">🐘 {t('brand')}</a>
         {TABS.map((x) => <a key={x.to} href={x.to} className={`tab${(x.pages as readonly string[]).includes(route.page) ? ' on' : ''}`} aria-current={(x.pages as readonly string[]).includes(route.page) ? 'page' : undefined}>{x.icon}<span>{t(x.key as Key)}</span></a>)}
+        <a href={href.quests} className={`sidelink${route.page === 'quests' ? ' on' : ''}`}>{t('nav.quests')}</a>
+        <a href={href.league} className={`sidelink${route.page === 'league' ? ' on' : ''}`}>{t('nav.league')}</a>
       </nav>
       <div className="main">
         <StatsBar />

@@ -1,6 +1,9 @@
 import { useT } from './i18n';
+import { Page } from './ui';
+import { useProgress } from './state';
+import { href } from './logic';
 import { IconBolt, IconCheck, IconFlame } from './icons';
-import { goalOf, rankOf, weekDays, xpToday } from './gamify';
+import { RANKS, goalOf, quests, rankOf, weekDays, weeklyXp, xpToday } from './gamify';
 import { MAX_FREEZES, type Progress } from './store';
 
 /** Семь дней недели с понедельника: рабочие дни закрашены, заморозка — ледяная. */
@@ -57,6 +60,70 @@ export function StreakCard({ n, p }: { n: number; p: Progress }) {
       <WeekRow p={p} />
       <p className="mut small">{t('streak.warn')}</p>
       {(p.freezes ?? 0) > 0 && <p className="small">❄ {t('streak.freeze', { n: Math.min(p.freezes ?? 0, MAX_FREEZES) })}</p>}
+    </div>
+  );
+}
+
+export function QuestsPage() {
+  const { t } = useT();
+  const p = useProgress();
+  const list = quests(p);
+  return (
+    <Page title={t('quests.title')}>
+      <p className="mut">{t('quests.intro')}</p>
+      {list.map((q) => (
+        <div key={q.id} className={`questrow${q.done ? ' done' : ''}`}>
+          <span className="qi">{q.done ? <IconCheck size={22} /> : <IconBolt size={22} />}</span>
+          <div className="gb-main">
+            <b>{t(`quests.${q.id}` as 'quests.xp', { n: q.need })}</b>
+            <div className="gb-track"><i style={{ width: `${(q.have / q.need) * 100}%` }} /></div>
+            <span className="small mut">{q.have} / {q.need}</span>
+          </div>
+        </div>
+      ))}
+      <p className="small mut">{t('quests.note')}</p>
+    </Page>
+  );
+}
+
+export function LeaguePage() {
+  const { t } = useT();
+  const p = useProgress();
+  const xp = p.xp ?? 0;
+  const r = rankOf(xp);
+  return (
+    <Page title={t('league.title')}>
+      <div className="ladder" role="list">
+        {RANKS.map((x, i) => (
+          <div key={x.key} role="listitem" className={`rung${i < r.index ? ' past' : ''}${i === r.index ? ' cur' : ''}${i > r.index ? ' lock' : ''}`}>
+            <i>{i + 1}</i>
+            <b>{t(x.key)}</b>
+            <span className="small mut">{t('league.from', { n: x.at })}</span>
+          </div>
+        ))}
+      </div>
+      <RankCard xp={xp} />
+      <div className="stat-grid">
+        <div className="stat"><b>{weeklyXp(p)}</b><span className="small mut">{t('league.week')}</span></div>
+        <div className="stat"><b>{xp}</b><span className="small mut">{t('profile.xp')}</span></div>
+      </div>
+      <p className="mut">{t('league.soon')}</p>
+    </Page>
+  );
+}
+
+/** Карточки быстрых переходов: «Задания», «Рейтинг», «Практика», «Глоссарий». */
+export function HubLinks() {
+  const { t } = useT();
+  const p = useProgress();
+  const list = quests(p);
+  const left = list.filter((q) => !q.done).length;
+  return (
+    <div className="hub">
+      <a className="hubcard" href={href.quests}><b>{t('quests.title')}</b><span className="small mut">{left ? t('quests.left', { n: left }) : t('quests.allDone')}</span></a>
+      <a className="hubcard" href={href.league}><b>{t('league.title')}</b><span className="small mut">{t(rankOf(p.xp ?? 0).key)}</span></a>
+      <a className="hubcard" href={href.practice()}><b>{t('nav.practice')}</b><span className="small mut">{t('hub.practice')}</span></a>
+      <a className="hubcard" href={href.glossary}><b>{t('nav.glossary')}</b><span className="small mut">{t('hub.glossary')}</span></a>
     </div>
   );
 }

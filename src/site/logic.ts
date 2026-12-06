@@ -68,6 +68,8 @@ export type Route =
   | { page: 'library'; source?: string }
   | { page: 'glossary' }
   | { page: 'review' }
+  | { page: 'quests' }
+  | { page: 'league' }
   | { page: 'practice'; id?: string }
   | { page: 'about' }
   | { page: 'book'; id: string };
@@ -88,6 +90,8 @@ export function parseHash(hash: string): Route {
     case 'library': return { page: 'library', ...(q.get('s') ? { source: q.get('s')! } : {}) };
     case 'glossary': return { page: 'glossary' };
     case 'review': return { page: 'review' };
+    case 'quests': return { page: 'quests' };
+    case 'league': return { page: 'league' };
     case 'practice': case 'station': return { page: 'practice', ...(seg[1] ? { id: seg[1] } : {}) };
     case 'about': return { page: 'about' };
     // Прежние адреса старого приложения: книга, тест по книге, термины книги.
@@ -107,6 +111,8 @@ export const href = {
   library: (source?: string) => `#/library${source ? `?s=${encodeURIComponent(source)}` : ''}`,
   glossary: '#/glossary',
   review: '#/review',
+  quests: '#/quests',
+  league: '#/league',
   practice: (id?: string) => `#/practice${id ? `/${id}` : ''}`,
   about: '#/about',
 };
