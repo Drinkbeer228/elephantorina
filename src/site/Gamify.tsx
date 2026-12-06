@@ -127,3 +127,25 @@ export function HubLinks() {
     </div>
   );
 }
+
+/** Правая колонка на широком экране: цель дня, задания и ступень. */
+export function Rail() {
+  const { t } = useT();
+  const p = useProgress();
+  const list = quests(p);
+  return (
+    <aside className="rail" aria-label={t('rail.aria')}>
+      <GoalBar p={p} />
+      <div className="railbox">
+        <div className="gb-title"><b>{t('quests.title')}</b><a className="small" href={href.quests}>{t('rail.all')}</a></div>
+        {list.map((q) => (
+          <div key={q.id} className={`railq${q.done ? ' done' : ''}`}>
+            <span>{q.done ? <IconCheck size={16} /> : <IconBolt size={16} />}</span>
+            <div className="gb-main"><span className="small">{t(`quests.${q.id}` as 'quests.xp', { n: q.need })}</span><div className="gb-track"><i style={{ width: `${(q.have / q.need) * 100}%` }} /></div></div>
+          </div>
+        ))}
+      </div>
+      <a className="railbox raillink" href={href.league}><RankCard xp={p.xp ?? 0} /></a>
+    </aside>
+  );
+}

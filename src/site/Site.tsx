@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { LeaguePage, QuestsPage } from './Gamify';
+import { LeaguePage, QuestsPage, Rail } from './Gamify';
 import { About, CoursesPage, Glossary, Library, PathPage, Profile, Review, useLegacyMigration } from './Pages';
 import { LessonPage } from './LessonPage';
 import { IconBolt, IconFlame, IconLibrary, IconMistake, IconPath, IconPractice, IconProfile, IconReview } from './icons';
@@ -98,6 +98,7 @@ export function Site() {
         <StatsBar />
         <div className="content">{page}</div>
       </div>
+      {!['quests', 'league', 'profile'].includes(route.page) && <Rail />}
     </div>
   );
 }
