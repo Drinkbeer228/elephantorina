@@ -155,6 +155,8 @@ export const en: Record<Key, Msg> = {
   'glossary.search': 'Search terms',
   'glossary.count': 'Terms: {n}',
 
+  'rail.aria': 'Daily goal and quests',
+  'rail.all': 'All',
   'quests.title': 'Quests',
   'quests.intro': 'Daily quests reset every day and are counted from your work today.',
   'quests.xp': 'Earn {n} XP',

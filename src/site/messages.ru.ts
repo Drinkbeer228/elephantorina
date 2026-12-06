@@ -155,6 +155,8 @@ export const ru = {
   'glossary.search': 'Поиск по терминам',
   'glossary.count': 'Терминов: {n}',
 
+  'rail.aria': 'Цель и задания дня',
+  'rail.all': 'Все',
   'quests.title': 'Задания',
   'quests.intro': 'Задания дня обновляются каждый день и считаются по вашей работе за сегодня.',
   'quests.xp': 'Получите {n} XP',
