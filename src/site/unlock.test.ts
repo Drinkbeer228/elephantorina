@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { unlockedLessons } from './logic';
+import { unlockedLessons, unitReached } from './logic';
 
 const course = { units: [{ lessons: [{ id: 'a' }, { id: 'b' }] }, { lessons: [{ id: 'c' }, { id: 'd' }] }] };
 
@@ -29,4 +29,11 @@ test('курс пройден: все открыты, следующего не�
   const { open, next } = unlockedLessons(course, () => true);
   assert.equal(open.size, 4);
   assert.equal(next, undefined);
+});
+
+test('справочник раздела открыт, только когда до раздела дошли', () => {
+  const c = { units: [{ id: 'u1', lessons: [{ id: 'a' }] }, { id: 'u2', lessons: [{ id: 'b' }] }] };
+  assert.equal(unitReached(c, 'u1', () => false), true);
+  assert.equal(unitReached(c, 'u2', () => false), false);
+  assert.equal(unitReached(c, 'u2', (id) => id === 'a'), true);
 });
