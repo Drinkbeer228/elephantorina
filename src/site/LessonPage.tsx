@@ -4,7 +4,7 @@ import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadManifest, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
-import { href, optionOrder, reviewPool, termQuestions, unlockedLessons } from './logic';
+import { href, optionOrder, reviewPool, termQuestions, unlockedLessons, interleave } from './logic';
 import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
 import { Markup } from './md';
 import { getProgress, updateProgress, useProgress } from './state';
@@ -44,10 +44,13 @@ function toItem(e: Exercise, attempt: number, ov: CourseOverlay | null): Item {
 function buildSteps(lesson: SiteLesson, course: SiteCourse, ov: CourseOverlay | null, lang: Lang, attemptOf: (id: string) => number, termPrompt: (t: string) => string, termExpl: (d: string) => string): Step[] {
   const steps: Step[] = [];
   const loc = locLesson(lesson, ov);
-  for (const card of loc.text.cards) steps.push({ t: 'card', card });
+  const q = (e: Exercise): Step => ({ t: 'q', item: toItem(e, attemptOf(e.id), ov) });
+  if (lesson.card_of) {
+    for (const s of interleave(loc.text.cards, lesson.exercises, lesson.card_of)) steps.push('card' in s ? { t: 'card', card: s.card } : q(s.exercise));
+  } else for (const card of loc.text.cards) steps.push({ t: 'card', card });
   const lterms = lesson.terms.map((t) => ({ t, loc: locTerm(t, ov) }));
   for (const x of lterms) steps.push({ t: 'flash', term: x.t, text: x.loc.text, tstatus: x.loc.tstatus, translated: x.loc.translated });
-  for (const e of lesson.exercises) steps.push({ t: 'q', item: toItem(e, attemptOf(e.id), ov) });
+  if (!lesson.card_of) for (const e of lesson.exercises) steps.push(q(e));
   if (lesson.terms.length) {
     const pool = course.units.flatMap((u) => u.lessons.flatMap((l) => l.terms));
     // Вопросы на термины строим на одном языке: переведённом только если переведены и термины урока, и достаточно чужих определений.

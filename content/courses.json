@@ -566,6 +566,7 @@
           "lessons": [
             {
               "id": "lsn:slon-1-1",
+              "interleave": true,
               "title": "Три вида и как их отличить",
               "review": {
                 "status": "draft"

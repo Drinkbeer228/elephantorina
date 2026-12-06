@@ -154,6 +154,8 @@ export interface Lesson {
    * с подтверждением. Остальные остаются в `exercise_ids`, пока для них не появится карточка.
    */
   exercise_support?: Record<string, TaughtRef[]>;
+  /** Показывать карточки вперемежку с заданиями: перед заданием — карточки до той, на которой держится ответ. */
+  interleave?: boolean;
   term_ids?: string[];
 }
 

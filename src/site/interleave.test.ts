@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { interleave } from './logic';
+import { buildSiteData } from '../content-model/siteData';
+import { loadContent } from '../../scripts/content/lib';
+
+test('уровень 1.1: карточка, затем её вопросы (К1 · 1 · К2 · 2–3 · К3 · 4–7)', () => {
+  const data = buildSiteData(loadContent(), 'v');
+  const l = data.courses.slonovedenie!.units[0]!.lessons[0]!;
+  const order = interleave(l.cards.map((_, i) => `К${i + 1}`), l.exercises, l.card_of!).map((s) => ('card' in s ? s.card : s.exercise.id.slice(-1)));
+  assert.deepEqual(order, ['К1', '1', 'К2', '2', '3', 'К3', '4', '5', '6', '7']);
+});
+
+test('чередование включено только там, где отмечено', () => {
+  const data = buildSiteData(loadContent(), 'v');
+  const on = Object.values(data.courses).flatMap((c) => c.units.flatMap((u) => u.lessons.filter((l) => l.card_of).map((l) => l.id)));
+  assert.deepEqual(on, ['lsn:slon-1-1']);
+});
