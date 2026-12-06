@@ -28,7 +28,7 @@
 | `content/i18n/<язык>/` | Переводы содержимого: по записи на сущность оригинала, со своим статусом |
 | `public/mascot/`, `art-source/mascot-sheet.jpg` | Персонаж-слонёнок: лист с позами и вырезанные из него прозрачные картинки (`python3 scripts/make-mascot.py <лист> public/mascot`) |
 | `src/site/` | Сайт (React). Данные берёт из `public/content/`, собирается из `content/` |
-| `src/bank/`, `scripts/content/migrate.ts` | Старый банк и перенос из него; старый интерфейс (`src/app`, `src/ui`) оставлен как есть и не используется |
+| `src/bank/`, `scripts/content/migrate.ts` | Старый банк и перенос из него; старый интерфейс `src/app` оставлен как есть и не используется; из `src/ui` сайт берёт только `TrainerIllustrations` (его импортирует `src/site/Practice.tsx`) |
 
 ## Команды
 ```bash
