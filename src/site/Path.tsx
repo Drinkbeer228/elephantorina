@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { IconBook, IconCards, IconCheck, IconList, IconLock, IconStar, IconTrophy } from './icons';
-import { GoalBar, RankCard, WeekRow } from './Gamify';
+import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
 import { GOALS, goalOf } from './gamify';
 import { LottieScene } from './LottieScene';
 import { useT } from './i18n';
@@ -191,6 +191,7 @@ export function Profile() {
       <RankCard xp={p.xp ?? 0} />
       <GoalBar p={p} />
       <WeekRow p={p} />
+      <HubLinks />
       {(p.freezes ?? 0) > 0 && <p className="small" title={t('streak.freezeHint')}>❄ {t('streak.freeze', { n: p.freezes ?? 0 })}</p>}
       <div className="stat-grid">
         <div className="stat"><b>{p.xp ?? 0}</b><span className="small mut">{t('profile.xp')}</span></div>

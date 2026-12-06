@@ -42,3 +42,26 @@ export function weekDays(p: Progress, now = new Date()): WeekDay[] {
     return { key, label: i, done: days.has(key), frozen: frozen.has(key), today: key === today, future: key > today };
   });
 }
+
+export interface Quest { id: 'xp' | 'answers' | 'repeat'; have: number; need: number; done: boolean }
+
+/** Задания дня считаются по записям прогресса за сегодня: отдельного хранилища им не нужно. */
+export function quests(p: Progress, now = new Date()): Quest[] {
+  const today = dayKey(now);
+  const sameDay = (iso: string): boolean => { const t = new Date(iso); return Number.isFinite(t.getTime()) && dayKey(t) === today; };
+  const answered = Object.values(p.ex).filter((r) => sameDay(r.at));
+  const goal = goalOf(p);
+  const mk = (id: Quest['id'], have: number, need: number): Quest => ({ id, have: Math.min(have, need), need, done: have >= need });
+  return [
+    mk('xp', xpToday(p, now), goal),
+    mk('answers', answered.length, 10),
+    // «Повтор»: верные ответы на вопросы, которые уже встречались раньше.
+    mk('repeat', answered.filter((r) => r.last && r.n > 1).length, 3),
+  ];
+}
+
+/** Опыт за текущую неделю (с понедельника). */
+export function weeklyXp(p: Progress, now = new Date()): number {
+  const keys = new Set(weekDays(p, now).map((d) => d.key));
+  return Object.entries(p.xpByDay ?? {}).reduce((s, [k, v]) => s + (keys.has(k) ? v : 0), 0);
+}
