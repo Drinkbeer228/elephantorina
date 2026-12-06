@@ -11,6 +11,7 @@ import { getProgress, updateProgress } from './state';
 import { completeLesson, recordAnswer, visitLesson } from './store';
 import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Mascot } from './icons';
+import { Confetti, StarBurst } from './fx';
 import { REVIEW_PREFIX } from './Path';
 import { dayKey } from './store';
 import { loadLangManifest } from './data';
@@ -155,7 +156,8 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
     return (
       <main className="page lessonpad">
         <div className="end">
-          <Mascot pose={wrong ? 'sad' : 'congrats'} size={190} />
+          {!wrong && results.length > 0 && <Confetti />}
+          <Mascot pose={wrong ? 'sad' : 'congrats'} size={190} anim={wrong ? 'wobble' : 'enter'} />
           <h1>{t('end.title')}</h1>
           {results.length > 0 ? <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p> : <p>{t('end.read')}</p>}
           {!review && <StatusBadge status={lesson.status} />}
@@ -258,7 +260,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
         <div className="checkbar"><div className="in"><button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button></div></div>
       ) : (
         <div className={`checkbar ${correct ? 'ok' : 'bad'}`} aria-live="polite"><div className="in">
-          <div className="verdict"><Mascot pose={correct ? 'joy' : 'sad'} size={64} />{correct ? t('lesson.correct') : t('lesson.wrong')}</div>
+          <div className="verdict">{correct && <StarBurst />}<Mascot pose={correct ? 'joy' : 'sad'} size={64} anim={correct ? 'cheer' : 'wobble'} />{correct ? t('lesson.correct') : t('lesson.wrong')}</div>
           <div className="sheet-text" {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
             {it.explanation && <p style={{ margin: '0 0 6px' }}>{it.explanation}</p>}
             <details className="evid"><summary>{t('lesson.evidence')}</summary><Evidence item={it} sources={sources} /></details>

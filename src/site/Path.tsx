@@ -91,7 +91,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                 const rec = p.lessons[n.id];
                 return (
                   <div key={n.id} className={`nodebox${isCur ? ' cur' : ''}`} style={{ left: off }}>
-                    {i % 3 === 1 && <span className="mascot-slot" style={{ [off >= 0 ? 'right' : 'left']: 96 }} aria-hidden><Mascot pose={MASCOT_POSES[(ui + i) % MASCOT_POSES.length]} size={104} /></span>}
+                    {i % 3 === 1 && <span className="mascot-slot" style={{ [off >= 0 ? 'right' : 'left']: 96 }} aria-hidden><Mascot pose={MASCOT_POSES[(ui + i) % MASCOT_POSES.length]} size={104} anim="none" /></span>}
                     {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
                     {isCur && <span className="ring"><i /></span>}
                     <button className={`node ${n.done ? 'done' : isCur ? 'cur' : 'todo'}`} aria-label={title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>

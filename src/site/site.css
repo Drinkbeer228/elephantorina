@@ -135,10 +135,37 @@ h1{font-size:26px;margin:.2em 0 .3em}h2{font-size:20px;margin:1.2em 0 .4em}h3{fo
 .lessonpad{padding-bottom:150px}
 @media (prefers-reduced-motion:reduce){.bubble{animation:none}}
 
-.mascot{display:block;object-fit:contain}
+.mascot{display:block;width:fit-content;transform-origin:50% 100%}
+.mascot-img{display:block;object-fit:contain}
 [data-theme="dark"] .mascot,[data-theme="auto"] .mascot{filter:drop-shadow(0 0 1px #f4efe3) drop-shadow(0 0 2px rgba(244,239,227,.55))}
 @media (prefers-color-scheme:light){[data-theme="auto"] .mascot{filter:none}}
 .verdict .mascot{flex:none}
+.verdict{position:relative}.end{position:relative}
+/* Движение маскота: только transform и opacity. */
+@keyframes m-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(.99,1.025)}}
+@keyframes m-pop{0%{transform:scale(.55);opacity:0}55%{transform:scale(1.1,.94);opacity:1}75%{transform:scale(.97,1.03)}100%{transform:scale(1)}}
+@keyframes m-cheer{0%{transform:scale(1.06,.92)}25%{transform:translateY(-16px) scale(.97,1.05) rotate(-3deg)}50%{transform:scale(1.05,.94)}75%{transform:translateY(-9px) rotate(3deg)}100%{transform:none}}
+@keyframes m-wobble{0%,100%{transform:rotate(0)}15%{transform:rotate(-5deg)}35%{transform:rotate(4deg)}55%{transform:rotate(-2.5deg)}75%{transform:rotate(1.5deg)}}
+.mascot[data-anim=idle]{animation:m-breathe 3.8s ease-in-out infinite}
+.mascot[data-anim=enter]{animation:m-pop .6s cubic-bezier(.3,1.4,.5,1) both,m-breathe 3.8s ease-in-out .6s infinite}
+.mascot[data-anim=cheer]{animation:m-cheer .75s ease-out both}
+.mascot[data-anim=wobble]{animation:m-wobble .6s ease-out both}
+/* Награды. */
+.fx-confetti{position:absolute;left:50%;top:96px;width:0;height:0;pointer-events:none;z-index:2}
+.fx-confetti i{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w)*1.6);border-radius:2px;opacity:0;animation:fx-fly 1.3s cubic-bezier(.2,.8,.3,1) var(--d) both}
+.fx-confetti .c0{background:var(--gold)}.fx-confetti .c1{background:var(--green2)}.fx-confetti .c2{background:var(--blue)}.fx-confetti .c3{background:var(--terra)}.fx-confetti .c4{background:#e9a3b5}
+@keyframes fx-fly{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:1}55%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1);opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 70px)) rotate(calc(var(--rot) + 200deg)) scale(.9);opacity:0}}
+.fx-burst{position:absolute;left:-10px;top:-18px;pointer-events:none;overflow:visible}
+.fx-burst .star{transform-box:fill-box;transform-origin:center;animation:fx-star .7s cubic-bezier(.3,1.5,.5,1) both}
+.fx-burst .rays{transform-box:fill-box;transform-origin:center;animation:fx-rays .8s ease-out both}
+@keyframes fx-star{0%{transform:scale(.1) rotate(-40deg);opacity:0}60%{transform:scale(1.2) rotate(8deg);opacity:1}100%{transform:scale(.55) rotate(0);opacity:1}}
+@keyframes fx-rays{0%{transform:scale(.4);opacity:0}30%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+/* Огонёк серии: мерцает, пока серия идёт, и подпрыгивает при росте. */
+@keyframes fx-flicker{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.96,1.07) rotate(-3deg)}50%{transform:scale(1.04,.96) rotate(2deg)}75%{transform:scale(.98,1.05) rotate(-1deg)}}
+@keyframes fx-bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.chip.fire:not(.mut) svg{transform-origin:50% 90%;animation:fx-flicker 1.5s ease-in-out infinite}
+.chip.fire.bump{animation:fx-bump .5s cubic-bezier(.3,1.5,.5,1)}
+@media (prefers-reduced-motion:reduce){.mascot,.fx-confetti i,.fx-burst .star,.fx-burst .rays,.chip.fire,.chip.fire svg{animation:none!important}.fx-confetti,.fx-burst{display:none}}
 
 .nodebox.cur{margin-top:46px}
 .unit{position:relative}

@@ -23,7 +23,15 @@ export const IconMistake = ({ size = 20 }: { size?: number }) => <svg width={siz
 /** Слонёнок-проводник: позы с листа персонажа (`public/mascot`). Картинка декоративная, подписи у неё нет. */
 export type Pose = 'front' | 'threeq' | 'side' | 'joy' | 'curious' | 'thinking' | 'surprise' | 'sad' | 'hello' | 'explain' | 'congrats' | 'onward';
 
-export function Mascot({ pose = 'hello', size = 120 }: { pose?: Pose; size?: number }) {
+/** `idle` — дыхание по кругу; `enter` — появление с пружинкой, затем дыхание; `cheer` — радостный подскок; `wobble` — покачивание; `none` — без движения. */
+export type MascotAnim = 'idle' | 'enter' | 'cheer' | 'wobble' | 'none';
+
+/** Картинка лежит внутри обёртки: движется и отбрасывает контур обёртка, поэтому анимация не пересчитывает filter. */
+export function Mascot({ pose = 'hello', size = 120, anim = 'idle' }: { pose?: Pose; size?: number; anim?: MascotAnim }) {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-  return <img className="mascot" src={`${base}mascot/${pose}.webp`} alt="" width={size} height={size} style={{ height: size, width: 'auto', maxWidth: size * 1.4 }} decoding="async" draggable={false} />;
+  return (
+    <span className="mascot" data-anim={anim}>
+      <img className="mascot-img" src={`${base}mascot/${pose}.webp`} alt="" width={size} height={size} style={{ height: size, width: 'auto', maxWidth: size * 1.4 }} decoding="async" draggable={false} />
+    </span>
+  );
 }
