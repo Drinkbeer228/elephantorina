@@ -1,16 +1,15 @@
 import { useT } from './i18n';
 import { updateProgress, useProgress } from './state';
-import { AVATARS, NAME_MAX, OLD_AVATARS, setPlayer, type Avatar } from './player';
+import { AVATARS, NAME_MAX, setPlayer, toAvatar } from './player';
 
-export const avatarSrc = (a: Avatar): string =>
-  `${import.meta.env.BASE_URL}${(OLD_AVATARS as readonly string[]).includes(a) ? 'mascot' : 'avatar'}/${a}.webp`;
+export const avatarSrc = (a: string): string => `${import.meta.env.BASE_URL}avatar/${toAvatar(a)}.webp`;
 
 /** Имя и аватарка: сохраняются сразу, без кнопки. */
 export function PlayerCard() {
   const { t } = useT();
   const p = useProgress();
   const name = p.player?.name ?? '';
-  const avatar = p.player?.avatar ?? AVATARS[0];
+  const avatar = toAvatar(p.player?.avatar);
   return (
     <section className="player">
       <div className="player-top">

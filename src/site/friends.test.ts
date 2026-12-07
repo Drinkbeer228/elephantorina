@@ -17,7 +17,7 @@ test('отправляются только имя, аватарка и очки
 });
 
 test('очки прошлой недели не считаются недельными', () => {
-  const row = (name: string, week: string, week_xp: number, xp: number): Row => ({ name, avatar: 'joy', week, week_xp, xp, me: false });
+  const row = (name: string, week: string, week_xp: number, xp: number): Row => ({ name, avatar: 'owl', week, week_xp, xp, me: false });
   const out = ranked([row('старый', '2026-11-30', 90, 500), row('новый', weekStart(now), 5, 5)], weekStart(now));
   assert.deepEqual(out.map((r) => [r.name, r.week_xp]), [['новый', 5], ['старый', 0]]);
 });
