@@ -37,8 +37,8 @@ export const ATLAS_TEXT = {
 export interface View { scale: number; x: number; y: number }
 
 /** Масштаб от 1 до 4; сдвиг такой, чтобы рисунок всегда закрывал всё окно. */
-export function clampView(v: View, width: number, height: number): View {
-  const scale = Math.min(4, Math.max(1, v.scale));
+export function clampView(v: View, width: number, height: number, max = 4): View {
+  const scale = Math.min(max, Math.max(1, v.scale));
   const clamp = (n: number, size: number) => Math.min(0, Math.max(size * (1 - scale), n));
   return { scale, x: clamp(v.x, width), y: clamp(v.y, height) };
 }
