@@ -81,7 +81,7 @@
         "kind": "choice",
         "prompt": "Which group of regulatory loci of the mammalian genome most consistently gains methylation with age in epigenetic clock models?",
         "options": [
-          "Promoter regions of developmental genes that are targets of Polycomb Repressive Complex 2 (PRC2)",
+          "Promoter regions of developmental genes that are targets of Polycomb Repressive Complex 2 (PRC2 — Polycomb Repressive Complex 2)",
           "Only ribosomal RNA genes in the mitochondrial circle",
           "Only the terminal telomere repeats (TTAGGG)$_n$, which lack cytosine in a CpG context",
           "Olfactory receptor genes in the distal part of the trunk"
