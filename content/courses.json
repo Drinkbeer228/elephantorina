@@ -681,6 +681,26 @@
         {
           "source_id": "src:slonovedenie/shannon-2013-culling",
           "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/elephants-and-kings",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/proboscidea-preview",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/app-2014-proboscidea",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/proboscidea-evolution-book",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/tetaert-2026-ankle",
+          "role": "required"
         }
       ],
       "units": [
@@ -2727,7 +2747,11 @@
               "interleave": true,
               "title": "Родня и предки",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -2744,8 +2768,10 @@
                 }
               ],
               "source_ids": [
+                "src:slonovedenie/elephants-and-kings",
                 "src:slonovedenie/proboscidea-preview",
-                "src:slonovedenie/app-2014-proboscidea"
+                "src:slonovedenie/app-2014-proboscidea",
+                "src:slonovedenie/poole-2013-loxodonta"
               ],
               "exercise_ids": [
                 "ex:slon-7-1-01",
@@ -2806,7 +2832,11 @@
               "interleave": true,
               "title": "Мамонты и мастодонты",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -2823,11 +2853,9 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/proboscidae-morph-rg",
                 "src:slonovedenie/proboscidea-evolution-book",
-                "src:slonovedenie/2-50",
-                "src:slonovedenie/app-2014-proboscidea",
-                "src:slonovedenie/elephants-and-kings"
+                "src:slonovedenie/tetaert-2026-ankle",
+                "src:slonovedenie/app-2014-proboscidea"
               ],
               "exercise_ids": [
                 "ex:slon-7-2-01",
