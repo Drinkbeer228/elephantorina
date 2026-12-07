@@ -1045,6 +1045,30 @@
         "title": "Stage 4. Family, society and communication"
       },
       "src_hash": "003018cea5ef"
+    },
+    {
+      "id": "unit:slon-5",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Stage 5. The course of life"
+      },
+      "src_hash": "cab6445c0fe4"
+    },
+    {
+      "id": "unit:slon-6",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Stage 6. Mind and behaviour"
+      },
+      "src_hash": "1653f5391df9"
     }
   ]
 }

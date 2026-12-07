@@ -4003,6 +4003,1177 @@
         "Слоны помогают.",
         "Слоны помогают."
       ]
+    },
+    {
+      "id": "ex:slon-5-1-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько примерно длится беременность саванной слонихи?",
+      "options": [
+        "Около 9 месяцев",
+        "Около 3 месяцев",
+        "Около 22 месяцев",
+        "Около 6 лет"
+      ],
+      "correct_index": 2,
+      "explanation": "Это около 22 месяцев.",
+      "option_notes": [
+        "Это около 22 месяцев.",
+        "Это около 22 месяцев.",
+        null,
+        "Это около 22 месяцев."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько детёнышей обычно рождается?",
+      "options": [
+        "Один",
+        "Три",
+        "Пять",
+        "Дюжина"
+      ],
+      "correct_index": 0,
+      "explanation": "Обычно один.",
+      "option_notes": [
+        null,
+        "Обычно один.",
+        "Обычно один.",
+        "Обычно один."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько примерно весит новорождённый?",
+      "options": [
+        "Около 3–4 кг",
+        "Около 100–120 кг",
+        "Около 15 кг",
+        "Около тонны"
+      ],
+      "correct_index": 1,
+      "explanation": "Это около 100–120 кг.",
+      "option_notes": [
+        "Это около 100–120 кг.",
+        null,
+        "Это около 100–120 кг.",
+        "Это около 100–120 кг."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/moss-elephant-memories",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что новорождённый может вскоре после рождения?",
+      "options": [
+        "Лазить по деревьям",
+        "Добывать соль бивнями",
+        "Жить без матери",
+        "Ходить за взрослыми"
+      ],
+      "correct_index": 3,
+      "explanation": "Он быстро встаёт на ноги.",
+      "option_notes": [
+        "Он быстро встаёт на ноги.",
+        "Он быстро встаёт на ноги.",
+        "Он быстро встаёт на ноги.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Чем слонёнок сосёт молоко?",
+      "options": [
+        "Хоботом",
+        "Бивнями",
+        "Ртом",
+        "Ушами"
+      ],
+      "correct_index": 2,
+      "explanation": "Сосёт ртом.",
+      "option_notes": [
+        "Сосёт ртом.",
+        "Сосёт ртом.",
+        null,
+        "Сосёт ртом."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько лет слонёнок сильно зависит от молока?",
+      "options": [
+        "Два года",
+        "Две недели",
+        "Двадцать лет",
+        "Один день"
+      ],
+      "correct_index": 0,
+      "explanation": "Два года.",
+      "option_notes": [
+        null,
+        "Два года.",
+        "Два года.",
+        "Два года."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько обычно проходит между родами?",
+      "options": [
+        "Около месяца",
+        "В среднем 3–5 лет",
+        "Ровно полгода",
+        "Не меньше 20 лет"
+      ],
+      "correct_index": 1,
+      "explanation": "Интервал 3–5 лет.",
+      "option_notes": [
+        "Интервал 3–5 лет.",
+        null,
+        "Интервал 3–5 лет.",
+        "Интервал 3–5 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/moss-elephant-memories",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Когда слонёнок начинает возиться с растениями?",
+      "options": [
+        "Лишь с десяти лет",
+        "В первый же час",
+        "Только после ухода из семьи",
+        "Примерно с трёх месяцев"
+      ],
+      "correct_index": 3,
+      "explanation": "Около трёх месяцев.",
+      "option_notes": [
+        "Около трёх месяцев.",
+        "Около трёх месяцев.",
+        "Около трёх месяцев.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Как малыш узнаёт, что можно есть?",
+      "options": [
+        "Читает запах облаков",
+        "Пробует то, что едят взрослые",
+        "Ест всё подряд один",
+        "Спрашивает у самцов в мусте"
+      ],
+      "correct_index": 1,
+      "explanation": "Он учится у взрослых.",
+      "option_notes": [
+        "Он учится у взрослых.",
+        null,
+        "Он учится у взрослых.",
+        "Он учится у взрослых."
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Кто держится рядом со слонёнком кроме матери?",
+      "options": [
+        "Одинокие быки",
+        "Крокодилы",
+        "«Няньки»",
+        "Никого не бывает"
+      ],
+      "correct_index": 2,
+      "explanation": "Помогают няньки.",
+      "option_notes": [
+        "Помогают няньки.",
+        "Помогают няньки.",
+        null,
+        "Помогают няньки."
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Мать погибла, слонёнку год. Каковы его шансы?",
+      "options": [
+        "Он, скорее всего, не выживет",
+        "Он легко проживёт один",
+        "Его шансы только растут",
+        "Он сразу станет матриархом"
+      ],
+      "correct_index": 0,
+      "explanation": "До двух лет это почти всегда гибель.",
+      "option_notes": [
+        null,
+        "До двух лет это почти всегда гибель.",
+        "До двух лет это почти всегда гибель.",
+        "До двух лет это почти всегда гибель."
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Кто чаще ищет для игры чужих сверстников?",
+      "options": [
+        "Самки",
+        "Матриархи",
+        "Новорождённые",
+        "Самцы"
+      ],
+      "correct_index": 3,
+      "explanation": "Это молодые самцы.",
+      "option_notes": [
+        "Это молодые самцы.",
+        "Это молодые самцы.",
+        "Это молодые самцы.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Кто растёт быстрее после двух лет?",
+      "options": [
+        "Самки",
+        "Самцы",
+        "Оба одинаково",
+        "Никто не растёт"
+      ],
+      "correct_index": 1,
+      "explanation": "Самцы растут быстрее.",
+      "option_notes": [
+        "Самцы растут быстрее.",
+        null,
+        "Самцы растут быстрее.",
+        "Самцы растут быстрее."
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "С кем нежно играют подрастающие самки?",
+      "options": [
+        "С самцами в мусте",
+        "С носорогами",
+        "С младшими в семье",
+        "Только сами с собой"
+      ],
+      "correct_index": 2,
+      "explanation": "Самки возятся с младшими.",
+      "option_notes": [
+        "Самки возятся с младшими.",
+        "Самки возятся с младшими.",
+        null,
+        "Самки возятся с младшими."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "Когда самки в среднем рожают впервые?",
+      "options": [
+        "В 11–14 лет",
+        "В 2–3 года",
+        "В 30–35 лет",
+        "После 60 лет"
+      ],
+      "correct_index": 0,
+      "explanation": "Обычно в 11–14 лет.",
+      "option_notes": [
+        null,
+        "Обычно в 11–14 лет.",
+        "Обычно в 11–14 лет.",
+        "Обычно в 11–14 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-granli-2009",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "Когда у самцов расцвет отцовства?",
+      "options": [
+        "Около 5 лет",
+        "Около 14 лет",
+        "Около 45–50 лет",
+        "Около 80 лет"
+      ],
+      "correct_index": 2,
+      "explanation": "Пик — 45–50 лет.",
+      "option_notes": [
+        "Пик — 45–50 лет.",
+        "Пик — 45–50 лет.",
+        null,
+        "Пик — 45–50 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "Есть ли у слоних менопауза?",
+      "options": [
+        "Да, наступает в 20 лет",
+        "Да, сразу после первых родов",
+        "Это зависит от луны",
+        "Нет, могут рожать и после 50"
+      ],
+      "correct_index": 3,
+      "explanation": "Менопаузы нет.",
+      "option_notes": [
+        "Менопаузы нет.",
+        "Менопаузы нет.",
+        "Менопаузы нет.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "До какого возраста слон может дожить в природе?",
+      "options": [
+        "До 200 лет",
+        "Примерно до 65–70 лет",
+        "До 15 лет",
+        "До 500 лет"
+      ],
+      "correct_index": 1,
+      "explanation": "Предел около 65–70 лет.",
+      "option_notes": [
+        "Предел около 65–70 лет.",
+        null,
+        "Предел около 65–70 лет.",
+        "Предел около 65–70 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "«Слоны живут двести лет». Что об этом известно?",
+      "options": [
+        "Это миф",
+        "Это норма",
+        "Так живут все самцы",
+        "Это доказано в Амбосели"
+      ],
+      "correct_index": 0,
+      "explanation": "Двести лет — преувеличение.",
+      "option_notes": [
+        null,
+        "Двести лет — преувеличение.",
+        "Двести лет — преувеличение.",
+        "Двести лет — преувеличение."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "Что сильно сокращает среднюю жизнь самок в Амбосели?",
+      "options": [
+        "Слишком долгий сон",
+        "Купание в грязи",
+        "Гибель по вине людей",
+        "Игры в детстве"
+      ],
+      "correct_index": 2,
+      "explanation": "Люди — важная причина гибели.",
+      "option_notes": [
+        "Люди — важная причина гибели.",
+        "Люди — важная причина гибели.",
+        null,
+        "Люди — важная причина гибели."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "Кто в среднем живёт меньше?",
+      "options": [
+        "Самки",
+        "Матриархи",
+        "Все поровну",
+        "Самцы"
+      ],
+      "correct_index": 3,
+      "explanation": "Самцы живут меньше.",
+      "option_notes": [
+        "Самцы живут меньше.",
+        "Самцы живут меньше.",
+        "Самцы живут меньше.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько чужих голосов могут помнить саванные слоны?",
+      "options": [
+        "Не больше двух",
+        "Ни одного",
+        "Не меньше сотни",
+        "Только материнский"
+      ],
+      "correct_index": 2,
+      "explanation": "Не менее ста.",
+      "option_notes": [
+        "Не менее ста.",
+        "Не менее ста.",
+        null,
+        "Не менее ста."
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/bates-2007-location",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "По чему ещё слоны узнают членов семьи?",
+      "options": [
+        "По запаху мочи",
+        "По цвету хвоста",
+        "По длине тени",
+        "По следу луны"
+      ],
+      "correct_index": 0,
+      "explanation": "Помогает запах.",
+      "option_notes": [
+        null,
+        "Помогает запах.",
+        "Помогает запах.",
+        "Помогает запах."
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Кто точнее оценивает опасность?",
+      "options": [
+        "Новорождённые",
+        "Старые матриархи",
+        "Молодые самцы",
+        "Все одинаково плохо"
+      ],
+      "correct_index": 1,
+      "explanation": "Опыт помогает.",
+      "option_notes": [
+        "Опыт помогает.",
+        null,
+        "Опыт помогает.",
+        "Опыт помогает."
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Засуха. Какая семья, вероятно, уйдёт дальше за водой?",
+      "options": [
+        "Без взрослых вовсе",
+        "Из одних слонят",
+        "Та, что спит днём",
+        "Со старой самкой во главе"
+      ],
+      "correct_index": 3,
+      "explanation": "Старшие помнят дальние места.",
+      "option_notes": [
+        "Старшие помнят дальние места.",
+        "Старшие помнят дальние места.",
+        "Старшие помнят дальние места.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Как слоны осваивают многие навыки?",
+      "options": [
+        "Знают всё с рождения",
+        "Учатся у птиц",
+        "Учатся у старших",
+        "Получают от матери зубы"
+      ],
+      "correct_index": 2,
+      "explanation": "Важно социальное обучение.",
+      "option_notes": [
+        "Важно социальное обучение.",
+        "Важно социальное обучение.",
+        null,
+        "Важно социальное обучение."
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Для чего слон может отломить ветку?",
+      "options": [
+        "Чтобы отмахиваться от мух",
+        "Чтобы построить дом",
+        "Чтобы развести огонь",
+        "Чтобы писать на песке"
+      ],
+      "correct_index": 0,
+      "explanation": "Это пример орудия.",
+      "option_notes": [
+        null,
+        "Это пример орудия.",
+        "Это пример орудия.",
+        "Это пример орудия."
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-declaration-pittsburgh",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Человек показывает пальцем. Что делает африканский слон?",
+      "options": [
+        "Пугается любой руки",
+        "Понимает жест без обучения",
+        "Всегда отворачивается",
+        "Повторяет жест ногой"
+      ],
+      "correct_index": 1,
+      "explanation": "Слоны понимают указание.",
+      "option_notes": [
+        "Слоны понимают указание.",
+        null,
+        "Слоны понимают указание.",
+        "Слоны понимают указание."
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что слоны делают для сородича в беде?",
+      "options": [
+        "Забирают его корм",
+        "Прогоняют подальше",
+        "Никак не реагируют",
+        "Помогают и утешают"
+      ],
+      "correct_index": 3,
+      "explanation": "Это проявления сочувствия.",
+      "option_notes": [
+        "Это проявления сочувствия.",
+        "Это проявления сочувствия.",
+        "Это проявления сочувствия.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-commonality",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Помогают ли друг другу неродственные самцы?",
+      "options": [
+        "Нет, никогда",
+        "Да, такое наблюдали",
+        "Только матери помогают",
+        "Самцы не видят других"
+      ],
+      "correct_index": 1,
+      "explanation": "Такие случаи описаны.",
+      "option_notes": [
+        "Такие случаи описаны.",
+        null,
+        "Такие случаи описаны.",
+        "Такие случаи описаны."
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-declaration-pittsburgh",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2000-bonds",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Чьи кости интересуют слонов сильнее?",
+      "options": [
+        "Антилоп",
+        "Буйволов",
+        "Своих сородичей",
+        "Птиц"
+      ],
+      "correct_index": 2,
+      "explanation": "Интерес выше к своим.",
+      "option_notes": [
+        "Интерес выше к своим.",
+        "Интерес выше к своим.",
+        null,
+        "Интерес выше к своим."
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2000-bonds",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Как слоны ведут себя возле умершего?",
+      "options": [
+        "Тихо",
+        "Шумно играют",
+        "Начинают купаться",
+        "Устраивают гонки"
+      ],
+      "correct_index": 0,
+      "explanation": "Поведение тихое.",
+      "option_notes": [
+        null,
+        "Поведение тихое.",
+        "Поведение тихое.",
+        "Поведение тихое."
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2000-bonds",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Чем слоны иногда накрывают тело?",
+      "options": [
+        "Камнями из реки",
+        "Своими бивнями",
+        "Снегом",
+        "Растениями"
+      ],
+      "correct_index": 3,
+      "explanation": "Накрывают растениями.",
+      "option_notes": [
+        "Накрывают растениями.",
+        "Накрывают растениями.",
+        "Накрывают растениями.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/shannon-2013-culling",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что слоны пережили в упомянутом исследовании?",
+      "options": [
+        "Долгую зиму",
+        "Отстрел семьи и переселение",
+        "Потоп в зоопарке",
+        "Нашествие саранчи"
+      ],
+      "correct_index": 1,
+      "explanation": "Речь о травме в детстве.",
+      "option_notes": [
+        "Речь о травме в детстве.",
+        null,
+        "Речь о травме в детстве.",
+        "Речь о травме в детстве."
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/shannon-2013-culling",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Как долго сказывались последствия?",
+      "options": [
+        "Один вечер",
+        "Одну неделю",
+        "Спустя десятилетия",
+        "Лишь до утра"
+      ],
+      "correct_index": 2,
+      "explanation": "Следы остаются надолго.",
+      "option_notes": [
+        "Следы остаются надолго.",
+        "Следы остаются надолго.",
+        null,
+        "Следы остаются надолго."
+      ]
     }
   ],
   "terms": []
