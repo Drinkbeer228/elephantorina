@@ -70,9 +70,6 @@ function PracticeList({ id, t, tp }: { id?: string } & Pick<ReturnType<typeof us
             </a>
           ))}
         </div>
-        <div className="hub">
-          <a className="hubcard" href={href.glossary}><b>{t('nav.glossary')}</b><span className="small mut">{t('hub.glossary')}</span></a>
-        </div>
       </Page>
     );
   }
