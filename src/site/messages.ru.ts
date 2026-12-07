@@ -197,6 +197,8 @@ export const ru = {
   'who.sub': 'Определите вид слона по рисунку',
   'atlas.title': 'Атлас слона',
   'atlas.sub': 'Три вида: что снаружи и что внутри',
+  'find.title': 'Найди азиатского слона',
+  'find.sub': 'Он спрятался в стаде саванных',
   'practice.keepers': 'Для киперов',
   'practice.cases': '{n} {w}',
   'practice.best': 'лучший результат {n}%',

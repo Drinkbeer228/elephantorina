@@ -197,6 +197,8 @@ export const en: Record<Key, Msg> = {
   'who.sub': 'Name the elephant species from a drawing (in Russian)',
   'atlas.title': 'Elephant atlas',
   'atlas.sub': 'Three species, outside and inside (in Russian)',
+  'find.title': 'Find the Asian elephant',
+  'find.sub': 'Hidden in a savanna herd (in Russian)',
   'practice.keepers': 'For keepers',
   'practice.cases': '{n} {w}',
   'practice.best': 'best result {n}%',

@@ -1,4 +1,5 @@
 import { Atlas } from './Atlas';
+import { FindGame } from './FindGame';
 import { LottieScene } from './LottieScene';
 import { useEffect, useState } from 'react';
 import { TRAINERS, TRAINER_PROGRESS_KEY, createTrainerSession, getCompletionVerdict, getTrainer, goToTrainerCase, loadTrainerRecords, selectTrainerOption, summarizeTrainer, type TrainerSession } from '../practice/trainers';
@@ -27,6 +28,7 @@ export function Practice({ id }: { id?: string }) {
   const { t, tp } = useT();
   if (id === 'who') return <WhoGame />;
   if (id === 'atlas') return <Atlas />;
+  if (id === 'find') return <FindGame />;
   return <PracticeList id={id} t={t} tp={tp} />;
 }
 
@@ -43,6 +45,10 @@ function PracticeList({ id, t, tp }: { id?: string } & Pick<ReturnType<typeof us
         <a className="who-card" href={href.practice('who')}>
           <img src={`${import.meta.env.BASE_URL}img/practice/savanna-front.jpg`} alt="" width={800} height={597} />
           <span><b>{t('who.title')}</b><span className="small mut">{t('who.sub')}</span></span>
+        </a>
+        <a className="who-card" href={href.practice('find')}>
+          <img src={`${import.meta.env.BASE_URL}img/find/savanna-herd.webp`} alt="" width={1500} height={1120} />
+          <span><b>{t('find.title')}</b><span className="small mut">{t('find.sub')}</span></span>
         </a>
         <a className="who-card" href={href.practice('atlas')}>
           <img src={`${import.meta.env.BASE_URL}img/atlas/savanna.webp`} alt="" width={1200} height={896} />
