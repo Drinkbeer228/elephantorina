@@ -2888,31 +2888,74 @@
     {
       "id": "src:slonovedenie/poole-1992-kenya",
       "kind": "paper",
-      "title": "1992 Poole et al The status of Kenyas elephants.pdf",
+      "title": "The Status of Kenya's Elephants 1992",
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "year": 1992
+      "bibliography_status": "verified",
+      "year": 1992,
+      "authors": [
+        "Poole J. H.",
+        "Aggarwal N.",
+        "Sinange R.",
+        "et al."
+      ],
+      "citation": "Poole J. H. et al. (1992). The Status of Kenya's Elephants 1992. Kenya Wildlife Service and Department of Resource Surveys and Remote Sensing, Nairobi.",
+      "url": "https://www.researchgate.net/publication/263654565_The_Status_of_Kenya's_Elephants_1992",
+      "checked_via": "цитирование в Pachyderm и запись ResearchGate",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/campbell-staton-2021",
       "kind": "paper",
-      "title": "Campbell-Staton et al 2021 Ivory poaching and the rapid evolution of tusklessness.pdf",
+      "title": "Ivory poaching and the rapid evolution of tusklessness in African elephants",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Campbell-Staton S. C.",
+        "Arnold B. J.",
+        "Gonçalves D.",
+        "et al."
+      ],
+      "year": 2021,
+      "citation": "Campbell-Staton S. C. et al. (2021). Ivory poaching and the rapid evolution of tusklessness in African elephants. Science 374: 483–487.",
+      "doi": "10.1126/science.abe7389",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/ch21-ethical-conservation",
       "kind": "paper",
-      "title": "CH21 Ethical Approaches to Ele Conservation.pdf",
+      "title": "Ethical approaches to elephant conservation",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Poole J. H.",
+        "Lindsay W. K.",
+        "Lee P. C.",
+        "Moss C. J."
+      ],
+      "year": 2008,
+      "citation": "Poole J. H. et al. (2008). Ethical approaches to elephant conservation. In: Elephants and Ethics. Johns Hopkins University Press.",
+      "isbn": "9780801888182",
+      "checked_via": "Crossref (ISBN книги); название главы — по файлу из блокнота",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/gaynor-2018",
       "kind": "paper",
-      "title": "Gaynor et al 2018 African Journal of Ecology.pdf",
+      "title": "Effects of human settlement and roads on diel activity patterns of elephants (Loxodonta africana)",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Gaynor K. M.",
+        "Branco P. S.",
+        "Long R. A.",
+        "et al."
+      ],
+      "year": 2018,
+      "citation": "Gaynor K. M. et al. (2018). Effects of human settlement and roads on diel activity patterns of elephants (Loxodonta africana). African Journal of Ecology 56: 872–881.",
+      "doi": "10.1111/aje.12552",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/poole-2010-ekznw",
@@ -2933,18 +2976,32 @@
     {
       "id": "src:slonovedenie/poole-2011-rosie",
       "kind": "paper",
-      "title": "2011 Poole statement Rosie.pdf",
+      "title": "Statement regarding Rosie (Maine)",
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "year": 2011
+      "bibliography_status": "verified",
+      "year": 2011,
+      "authors": [
+        "Poole J. H."
+      ],
+      "citation": "Poole J. H. (2011). Statement regarding Rosie, Maine, 18 May 2011. ElephantVoices.",
+      "url": "https://elephantvoices.org/multimedia-resources/statements-a-testimonies.html",
+      "checked_via": "список заявлений ElephantVoices",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/ate-2006-capture",
       "kind": "paper",
-      "title": "2006 ATE statement on elephant capture.pdf",
+      "title": "ATE statement on elephant capture, KwaZulu-Natal",
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "year": 2006
+      "bibliography_status": "verified",
+      "year": 2006,
+      "authors": [
+        "Amboseli Trust for Elephants"
+      ],
+      "citation": "Amboseli Trust for Elephants (2006). Statement on elephant capture in KwaZulu-Natal, 27 September 2006.",
+      "url": "https://elephantvoices.org/multimedia-resources/statements-a-testimonies.html",
+      "checked_via": "список заявлений ElephantVoices",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/poole-2018-affidavit",
@@ -3095,6 +3152,21 @@
       "citation": "Tetaert C. et al. (2026). Functional adaptations to body mass in proboscidean ankle bones. Palaeontology 69(2): e70042.",
       "doi": "10.1111/pala.70042",
       "checked_via": "Crossref",
+      "kind": "paper",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "src:slonovedenie/elvin-2004-retreat",
+      "title": "The Retreat of the Elephants: An Environmental History of China",
+      "year": 2004,
+      "authors": [
+        "Elvin M."
+      ],
+      "citation": "Elvin M. (2004). The Retreat of the Elephants: An Environmental History of China. Yale University Press.",
+      "isbn": "9780300133530",
+      "checked_via": "Open Library",
       "kind": "paper",
       "rights": "unknown",
       "bibliography_status": "verified",
