@@ -300,11 +300,11 @@ ok(!/[А-Яа-я]/.test(await en.locator('.pop h3').textContent()), 'англи�
 const pop = await en.locator('.pop').boundingBox();
 const z = await en.evaluate(() => [getComputedStyle(document.querySelector('.pop')).zIndex, getComputedStyle(document.querySelector('.banner')).zIndex]);
 ok(Number(z[0]) > Number(z[1]), `карточка урока выше плашек разделов (z ${z[0]} > ${z[1]})`);
-for (const p of ['#/courses', '#/library', '#/glossary', '#/about', '#/review', '#/practice', '#/profile']) {
+for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/practice', '#/profile']) {
   await goto(en, BASE + p);
   await en.waitForSelector('main');
   const ruText = await en.locator('main').evaluate((m) => [...m.querySelectorAll('*')].filter((x) => !x.closest('[lang="ru"]') && x.children.length === 0).map((x) => x.textContent).join(' ').replace(/«[^»]*»/g, ''));
-  const ruAllowed = ['#/library', '#/glossary', '#/review', '#/courses'].includes(p);
+  const ruAllowed = ['#/library', '#/glossary', '#/review'].includes(p);
   ok(ruAllowed || !/[А-Яа-я]{4}/.test(ruText), `английский: ${p} без русского интерфейсного текста`);
 }
 ok(enErrors.length === 0, `английский: ошибок в консоли: ${enErrors.length} ${enErrors.slice(0, 3).join(' | ')}`);
