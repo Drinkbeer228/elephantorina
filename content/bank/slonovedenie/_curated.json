@@ -484,7 +484,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-granli-2009",
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
           "verified": false
         }
       ],
@@ -826,20 +826,20 @@
         "ref": "content/curated: Слоноведение, уровень 1.4"
       },
       "type": "single_choice",
-      "prompt": "Что нужно слонам, чтобы прижиться в разных местах?",
+      "prompt": "Что слоны обычно ищут в сильную жару?",
       "options": [
-        "Снег, скалы и ветер",
-        "Вода, корм и тень",
-        "Песок, жара и соль",
-        "Пещеры, мох и мрак"
+        "Снег и лёд",
+        "Тень или воду",
+        "Песок и соль",
+        "Пещеры и мох"
       ],
       "correct_index": 1,
-      "explanation": "Нужны вода, корм и тень.",
+      "explanation": "В жару нужны тень или вода.",
       "option_notes": [
-        "Слонам нужны вода, корм и тень.",
+        "В жару нужны тень или вода.",
         null,
-        "Слонам нужны вода, корм и тень.",
-        "Слонам нужны вода, корм и тень."
+        "В жару нужны тень или вода.",
+        "В жару нужны тень или вода."
       ]
     },
     {
@@ -2314,7 +2314,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "source_id": "src:slonovedenie/moss-elephant-memories",
           "verified": false
         }
       ],
@@ -2347,7 +2347,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "source_id": "src:slonovedenie/moss-elephant-memories",
           "verified": false
         }
       ],
@@ -2413,7 +2413,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "source_id": "src:slonovedenie/manual-diseases-elephant",
           "verified": false
         }
       ],
@@ -3246,7 +3246,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1989-poaching",
+          "source_id": "src:slonovedenie/moss-elephant-memories",
           "verified": false
         }
       ],
@@ -3844,7 +3844,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "source_id": "src:slonovedenie/bates-2007-location",
           "verified": false
         }
       ],
@@ -4002,6 +4002,3037 @@
         null,
         "Слоны помогают.",
         "Слоны помогают."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько примерно длится беременность саванной слонихи?",
+      "options": [
+        "Около 9 месяцев",
+        "Около 3 месяцев",
+        "Около 22 месяцев",
+        "Около 6 лет"
+      ],
+      "correct_index": 2,
+      "explanation": "Это около 22 месяцев.",
+      "option_notes": [
+        "Это около 22 месяцев.",
+        "Это около 22 месяцев.",
+        null,
+        "Это около 22 месяцев."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько детёнышей обычно рождается?",
+      "options": [
+        "Один",
+        "Три",
+        "Пять",
+        "Дюжина"
+      ],
+      "correct_index": 0,
+      "explanation": "Обычно один.",
+      "option_notes": [
+        null,
+        "Обычно один.",
+        "Обычно один.",
+        "Обычно один."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько примерно весит новорождённый?",
+      "options": [
+        "Около 3–4 кг",
+        "Около 100–120 кг",
+        "Около 15 кг",
+        "Около тонны"
+      ],
+      "correct_index": 1,
+      "explanation": "Это около 100–120 кг.",
+      "option_notes": [
+        "Это около 100–120 кг.",
+        null,
+        "Это около 100–120 кг.",
+        "Это около 100–120 кг."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/moss-elephant-memories",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что новорождённый может вскоре после рождения?",
+      "options": [
+        "Лазить по деревьям",
+        "Добывать соль бивнями",
+        "Жить без матери",
+        "Ходить за взрослыми"
+      ],
+      "correct_index": 3,
+      "explanation": "Он быстро встаёт на ноги.",
+      "option_notes": [
+        "Он быстро встаёт на ноги.",
+        "Он быстро встаёт на ноги.",
+        "Он быстро встаёт на ноги.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Чем слонёнок сосёт молоко?",
+      "options": [
+        "Хоботом",
+        "Бивнями",
+        "Ртом",
+        "Ушами"
+      ],
+      "correct_index": 2,
+      "explanation": "Сосёт ртом.",
+      "option_notes": [
+        "Сосёт ртом.",
+        "Сосёт ртом.",
+        null,
+        "Сосёт ртом."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько лет слонёнок сильно зависит от молока?",
+      "options": [
+        "Два года",
+        "Две недели",
+        "Двадцать лет",
+        "Один день"
+      ],
+      "correct_index": 0,
+      "explanation": "Два года.",
+      "option_notes": [
+        null,
+        "Два года.",
+        "Два года.",
+        "Два года."
+      ]
+    },
+    {
+      "id": "ex:slon-5-1-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько обычно проходит между родами?",
+      "options": [
+        "Около месяца",
+        "В среднем 3–5 лет",
+        "Ровно полгода",
+        "Не меньше 20 лет"
+      ],
+      "correct_index": 1,
+      "explanation": "Интервал 3–5 лет.",
+      "option_notes": [
+        "Интервал 3–5 лет.",
+        null,
+        "Интервал 3–5 лет.",
+        "Интервал 3–5 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/moss-elephant-memories",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Когда слонёнок начинает возиться с растениями?",
+      "options": [
+        "Лишь с десяти лет",
+        "В первый же час",
+        "Только после ухода из семьи",
+        "Примерно с трёх месяцев"
+      ],
+      "correct_index": 3,
+      "explanation": "Около трёх месяцев.",
+      "option_notes": [
+        "Около трёх месяцев.",
+        "Около трёх месяцев.",
+        "Около трёх месяцев.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Как малыш узнаёт, что можно есть?",
+      "options": [
+        "Читает запах облаков",
+        "Пробует то, что едят взрослые",
+        "Ест всё подряд один",
+        "Спрашивает у самцов в мусте"
+      ],
+      "correct_index": 1,
+      "explanation": "Он учится у взрослых.",
+      "option_notes": [
+        "Он учится у взрослых.",
+        null,
+        "Он учится у взрослых.",
+        "Он учится у взрослых."
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Кто держится рядом со слонёнком кроме матери?",
+      "options": [
+        "Одинокие быки",
+        "Крокодилы",
+        "«Няньки»",
+        "Никого не бывает"
+      ],
+      "correct_index": 2,
+      "explanation": "Помогают няньки.",
+      "option_notes": [
+        "Помогают няньки.",
+        "Помогают няньки.",
+        null,
+        "Помогают няньки."
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Мать погибла, слонёнку год. Каковы его шансы?",
+      "options": [
+        "Он, скорее всего, не выживет",
+        "Он легко проживёт один",
+        "Его шансы только растут",
+        "Он сразу станет матриархом"
+      ],
+      "correct_index": 0,
+      "explanation": "До двух лет это почти всегда гибель.",
+      "option_notes": [
+        null,
+        "До двух лет это почти всегда гибель.",
+        "До двух лет это почти всегда гибель.",
+        "До двух лет это почти всегда гибель."
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-granli-2004-play",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Кто чаще ищет для игры чужих сверстников?",
+      "options": [
+        "Самки",
+        "Матриархи",
+        "Новорождённые",
+        "Самцы"
+      ],
+      "correct_index": 3,
+      "explanation": "Это молодые самцы.",
+      "option_notes": [
+        "Это молодые самцы.",
+        "Это молодые самцы.",
+        "Это молодые самцы.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "Кто растёт быстрее после двух лет?",
+      "options": [
+        "Самки",
+        "Самцы",
+        "Оба одинаково",
+        "Никто не растёт"
+      ],
+      "correct_index": 1,
+      "explanation": "Самцы растут быстрее.",
+      "option_notes": [
+        "Самцы растут быстрее.",
+        null,
+        "Самцы растут быстрее.",
+        "Самцы растут быстрее."
+      ]
+    },
+    {
+      "id": "ex:slon-5-2-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-granli-2004-play",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.2"
+      },
+      "type": "single_choice",
+      "prompt": "С кем нежно играют подрастающие самки?",
+      "options": [
+        "С самцами в мусте",
+        "С носорогами",
+        "С младшими в семье",
+        "Только сами с собой"
+      ],
+      "correct_index": 2,
+      "explanation": "Самки возятся с младшими.",
+      "option_notes": [
+        "Самки возятся с младшими.",
+        "Самки возятся с младшими.",
+        null,
+        "Самки возятся с младшими."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "Когда самки в среднем рожают впервые?",
+      "options": [
+        "В 11–14 лет",
+        "В 2–3 года",
+        "В 30–35 лет",
+        "После 60 лет"
+      ],
+      "correct_index": 0,
+      "explanation": "Обычно в 11–14 лет.",
+      "option_notes": [
+        null,
+        "Обычно в 11–14 лет.",
+        "Обычно в 11–14 лет.",
+        "Обычно в 11–14 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-granli-2009",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "Когда у самцов расцвет отцовства?",
+      "options": [
+        "Около 5 лет",
+        "Около 14 лет",
+        "Около 45–50 лет",
+        "Около 80 лет"
+      ],
+      "correct_index": 2,
+      "explanation": "Пик — 45–50 лет.",
+      "option_notes": [
+        "Пик — 45–50 лет.",
+        "Пик — 45–50 лет.",
+        null,
+        "Пик — 45–50 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "Есть ли у слоних менопауза?",
+      "options": [
+        "Да, наступает в 20 лет",
+        "Да, сразу после первых родов",
+        "Это зависит от луны",
+        "Нет, могут рожать и после 50"
+      ],
+      "correct_index": 3,
+      "explanation": "Менопаузы нет.",
+      "option_notes": [
+        "Менопаузы нет.",
+        "Менопаузы нет.",
+        "Менопаузы нет.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "До какого возраста слон может дожить в природе?",
+      "options": [
+        "До 200 лет",
+        "Примерно до 65–70 лет",
+        "До 15 лет",
+        "До 500 лет"
+      ],
+      "correct_index": 1,
+      "explanation": "Предел около 65–70 лет.",
+      "option_notes": [
+        "Предел около 65–70 лет.",
+        null,
+        "Предел около 65–70 лет.",
+        "Предел около 65–70 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "«Слоны живут двести лет». Что об этом известно?",
+      "options": [
+        "Это миф",
+        "Это норма",
+        "Так живут все самцы",
+        "Это доказано в Амбосели"
+      ],
+      "correct_index": 0,
+      "explanation": "Двести лет — преувеличение.",
+      "option_notes": [
+        null,
+        "Двести лет — преувеличение.",
+        "Двести лет — преувеличение.",
+        "Двести лет — преувеличение."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "Что сильно сокращает среднюю жизнь самок в Амбосели?",
+      "options": [
+        "Слишком долгий сон",
+        "Купание в грязи",
+        "Гибель по вине людей",
+        "Игры в детстве"
+      ],
+      "correct_index": 2,
+      "explanation": "Люди — важная причина гибели.",
+      "option_notes": [
+        "Люди — важная причина гибели.",
+        "Люди — важная причина гибели.",
+        null,
+        "Люди — важная причина гибели."
+      ]
+    },
+    {
+      "id": "ex:slon-5-3-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 5.3"
+      },
+      "type": "single_choice",
+      "prompt": "Кто в среднем живёт меньше?",
+      "options": [
+        "Самки",
+        "Матриархи",
+        "Все поровну",
+        "Самцы"
+      ],
+      "correct_index": 3,
+      "explanation": "Самцы живут меньше.",
+      "option_notes": [
+        "Самцы живут меньше.",
+        "Самцы живут меньше.",
+        "Самцы живут меньше.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько чужих голосов могут помнить саванные слоны?",
+      "options": [
+        "Не больше двух",
+        "Ни одного",
+        "Не меньше сотни",
+        "Только материнский"
+      ],
+      "correct_index": 2,
+      "explanation": "Не менее ста.",
+      "option_notes": [
+        "Не менее ста.",
+        "Не менее ста.",
+        null,
+        "Не менее ста."
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/bates-2007-location",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "По чему ещё слоны узнают членов семьи?",
+      "options": [
+        "По запаху мочи",
+        "По цвету хвоста",
+        "По длине тени",
+        "По следу луны"
+      ],
+      "correct_index": 0,
+      "explanation": "Помогает запах.",
+      "option_notes": [
+        null,
+        "Помогает запах.",
+        "Помогает запах.",
+        "Помогает запах."
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Кто точнее оценивает опасность?",
+      "options": [
+        "Новорождённые",
+        "Старые матриархи",
+        "Молодые самцы",
+        "Все одинаково плохо"
+      ],
+      "correct_index": 1,
+      "explanation": "Опыт помогает.",
+      "option_notes": [
+        "Опыт помогает.",
+        null,
+        "Опыт помогает.",
+        "Опыт помогает."
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Засуха. Какая семья, вероятно, уйдёт дальше за водой?",
+      "options": [
+        "Без взрослых вовсе",
+        "Из одних слонят",
+        "Та, что спит днём",
+        "Со старой самкой во главе"
+      ],
+      "correct_index": 3,
+      "explanation": "Старшие помнят дальние места.",
+      "option_notes": [
+        "Старшие помнят дальние места.",
+        "Старшие помнят дальние места.",
+        "Старшие помнят дальние места.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Как слоны осваивают многие навыки?",
+      "options": [
+        "Знают всё с рождения",
+        "Учатся у птиц",
+        "Учатся у старших",
+        "Получают от матери зубы"
+      ],
+      "correct_index": 2,
+      "explanation": "Важно социальное обучение.",
+      "option_notes": [
+        "Важно социальное обучение.",
+        "Важно социальное обучение.",
+        null,
+        "Важно социальное обучение."
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Для чего слон может отломить ветку?",
+      "options": [
+        "Чтобы отмахиваться от мух",
+        "Чтобы построить дом",
+        "Чтобы развести огонь",
+        "Чтобы писать на песке"
+      ],
+      "correct_index": 0,
+      "explanation": "Это пример орудия.",
+      "option_notes": [
+        null,
+        "Это пример орудия.",
+        "Это пример орудия.",
+        "Это пример орудия."
+      ]
+    },
+    {
+      "id": "ex:slon-6-1-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-declaration-pittsburgh",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.1"
+      },
+      "type": "single_choice",
+      "prompt": "Человек показывает пальцем. Что делает африканский слон?",
+      "options": [
+        "Пугается любой руки",
+        "Понимает жест без обучения",
+        "Всегда отворачивается",
+        "Повторяет жест ногой"
+      ],
+      "correct_index": 1,
+      "explanation": "Слоны понимают указание.",
+      "option_notes": [
+        "Слоны понимают указание.",
+        null,
+        "Слоны понимают указание.",
+        "Слоны понимают указание."
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что слоны делают для сородича в беде?",
+      "options": [
+        "Забирают его корм",
+        "Прогоняют подальше",
+        "Никак не реагируют",
+        "Помогают и утешают"
+      ],
+      "correct_index": 3,
+      "explanation": "Это проявления сочувствия.",
+      "option_notes": [
+        "Это проявления сочувствия.",
+        "Это проявления сочувствия.",
+        "Это проявления сочувствия.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-commonality",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Помогают ли друг другу неродственные самцы?",
+      "options": [
+        "Нет, никогда",
+        "Да, такое наблюдали",
+        "Только матери помогают",
+        "Самцы не видят других"
+      ],
+      "correct_index": 1,
+      "explanation": "Такие случаи описаны.",
+      "option_notes": [
+        "Такие случаи описаны.",
+        null,
+        "Такие случаи описаны.",
+        "Такие случаи описаны."
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-declaration-pittsburgh",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2000-bonds",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Чьи кости интересуют слонов сильнее?",
+      "options": [
+        "Антилоп",
+        "Буйволов",
+        "Своих сородичей",
+        "Птиц"
+      ],
+      "correct_index": 2,
+      "explanation": "Интерес выше к своим.",
+      "option_notes": [
+        "Интерес выше к своим.",
+        "Интерес выше к своим.",
+        null,
+        "Интерес выше к своим."
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2000-bonds",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Как слоны ведут себя возле умершего?",
+      "options": [
+        "Тихо",
+        "Шумно играют",
+        "Начинают купаться",
+        "Устраивают гонки"
+      ],
+      "correct_index": 0,
+      "explanation": "Поведение тихое.",
+      "option_notes": [
+        null,
+        "Поведение тихое.",
+        "Поведение тихое.",
+        "Поведение тихое."
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2000-bonds",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Чем слоны иногда накрывают тело?",
+      "options": [
+        "Камнями из реки",
+        "Своими бивнями",
+        "Снегом",
+        "Растениями"
+      ],
+      "correct_index": 3,
+      "explanation": "Накрывают растениями.",
+      "option_notes": [
+        "Накрывают растениями.",
+        "Накрывают растениями.",
+        "Накрывают растениями.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/shannon-2013-culling",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что слоны пережили в упомянутом исследовании?",
+      "options": [
+        "Долгую зиму",
+        "Отстрел семьи и переселение",
+        "Потоп в зоопарке",
+        "Нашествие саранчи"
+      ],
+      "correct_index": 1,
+      "explanation": "Речь о травме в детстве.",
+      "option_notes": [
+        "Речь о травме в детстве.",
+        null,
+        "Речь о травме в детстве.",
+        "Речь о травме в детстве."
+      ]
+    },
+    {
+      "id": "ex:slon-6-2-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/shannon-2013-culling",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 6.2"
+      },
+      "type": "single_choice",
+      "prompt": "Как долго сказывались последствия?",
+      "options": [
+        "Один вечер",
+        "Одну неделю",
+        "Спустя десятилетия",
+        "Лишь до утра"
+      ],
+      "correct_index": 2,
+      "explanation": "Следы остаются надолго.",
+      "option_notes": [
+        "Следы остаются надолго.",
+        "Следы остаются надолго.",
+        null,
+        "Следы остаются надолго."
+      ]
+    },
+    {
+      "id": "ex:slon-7-1-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidea-preview",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.1"
+      },
+      "type": "single_choice",
+      "prompt": "Кто из этих животных — близкая родня слонов?",
+      "options": [
+        "Носороги",
+        "Бегемоты",
+        "Дюгони и ламантины",
+        "Жирафы"
+      ],
+      "correct_index": 2,
+      "explanation": "Это морские сирены.",
+      "option_notes": [
+        "Это морские сирены.",
+        "Это морские сирены.",
+        null,
+        "Это морские сирены."
+      ]
+    },
+    {
+      "id": "ex:slon-7-1-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidea-preview",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой небольшой зверёк тоже родственник слонов?",
+      "options": [
+        "Даман",
+        "Ёж",
+        "Крот",
+        "Суслик"
+      ],
+      "correct_index": 0,
+      "explanation": "Даманы — родня слонов.",
+      "option_notes": [
+        null,
+        "Даманы — родня слонов.",
+        "Даманы — родня слонов.",
+        "Даманы — родня слонов."
+      ]
+    },
+    {
+      "id": "ex:slon-7-1-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidea-preview",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.1"
+      },
+      "type": "single_choice",
+      "prompt": "Где появились хоботные?",
+      "options": [
+        "В Антарктиде",
+        "В Африке и Аравии",
+        "В Австралии",
+        "В Гренландии"
+      ],
+      "correct_index": 1,
+      "explanation": "Родина — Африка и Аравия.",
+      "option_notes": [
+        "Родина — Африка и Аравия.",
+        null,
+        "Родина — Африка и Аравия.",
+        "Родина — Африка и Аравия."
+      ]
+    },
+    {
+      "id": "ex:slon-7-1-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/app-2014-proboscidea",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.1"
+      },
+      "type": "single_choice",
+      "prompt": "Какого роста были самые древние известные хоботные?",
+      "options": [
+        "Около 5 метров",
+        "Около 3 метров",
+        "С десятиэтажный дом",
+        "Около 20–30 сантиметров"
+      ],
+      "correct_index": 3,
+      "explanation": "Они были маленькими.",
+      "option_notes": [
+        "Они были маленькими.",
+        "Они были маленькими.",
+        "Они были маленькими.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-7-1-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/app-2014-proboscidea",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.1"
+      },
+      "type": "single_choice",
+      "prompt": "Как жили некоторые ранние хоботные?",
+      "options": [
+        "Летали",
+        "Рыли норы в снегу",
+        "Полуводно",
+        "Жили на вершинах деревьев"
+      ],
+      "correct_index": 2,
+      "explanation": "Они держались у воды.",
+      "option_notes": [
+        "Они держались у воды.",
+        "Они держались у воды.",
+        null,
+        "Они держались у воды."
+      ]
+    },
+    {
+      "id": "ex:slon-7-1-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidea-preview",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.1"
+      },
+      "type": "single_choice",
+      "prompt": "Из чего в ходе эволюции получились бивни?",
+      "options": [
+        "Из резцов",
+        "Из рогов",
+        "Из рёбер",
+        "Из когтей"
+      ],
+      "correct_index": 0,
+      "explanation": "Бивни — это резцы.",
+      "option_notes": [
+        null,
+        "Бивни — это резцы.",
+        "Бивни — это резцы.",
+        "Бивни — это резцы."
+      ]
+    },
+    {
+      "id": "ex:slon-7-1-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidea-preview",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.1"
+      },
+      "type": "single_choice",
+      "prompt": "Какие ноги появились у крупных хоботных?",
+      "options": [
+        "Плавники",
+        "Похожие на колонны",
+        "Тонкие, как у птиц",
+        "Прыгательные"
+      ],
+      "correct_index": 1,
+      "explanation": "Опора для большого веса.",
+      "option_notes": [
+        "Опора для большого веса.",
+        null,
+        "Опора для большого веса.",
+        "Опора для большого веса."
+      ]
+    },
+    {
+      "id": "ex:slon-7-2-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.2"
+      },
+      "type": "single_choice",
+      "prompt": "На каких материках не находят ископаемых хоботных?",
+      "options": [
+        "В Африке и Азии",
+        "В Европе и Азии",
+        "В обеих Америках",
+        "В Австралии и Антарктиде"
+      ],
+      "correct_index": 3,
+      "explanation": "Только там их нет.",
+      "option_notes": [
+        "Только там их нет.",
+        "Только там их нет.",
+        "Только там их нет.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-7-2-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.2"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько видов хоботных осталось сегодня?",
+      "options": [
+        "Один",
+        "Три",
+        "Тридцать",
+        "Триста"
+      ],
+      "correct_index": 1,
+      "explanation": "Три вида.",
+      "option_notes": [
+        "Три вида.",
+        null,
+        "Три вида.",
+        "Три вида."
+      ]
+    },
+    {
+      "id": "ex:slon-7-2-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/app-2014-proboscidea",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.2"
+      },
+      "type": "single_choice",
+      "prompt": "Какой высоты были уши шерстистого мамонта?",
+      "options": [
+        "Около 3 метров",
+        "Около 10 метров",
+        "Около 30 сантиметров",
+        "Ушей у него не было"
+      ],
+      "correct_index": 2,
+      "explanation": "Уши были маленькими.",
+      "option_notes": [
+        "Уши были маленькими.",
+        "Уши были маленькими.",
+        null,
+        "Уши были маленькими."
+      ]
+    },
+    {
+      "id": "ex:slon-7-2-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/app-2014-proboscidea",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.2"
+      },
+      "type": "single_choice",
+      "prompt": "К чему был приспособлен шерстистый мамонт?",
+      "options": [
+        "К холоду",
+        "К жизни в океане",
+        "К полётам",
+        "К жизни в пустыне"
+      ],
+      "correct_index": 0,
+      "explanation": "Это холодостойкий зверь.",
+      "option_notes": [
+        null,
+        "Это холодостойкий зверь.",
+        "Это холодостойкий зверь.",
+        "Это холодостойкий зверь."
+      ]
+    },
+    {
+      "id": "ex:slon-7-2-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/2-50",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/app-2014-proboscidea",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что случалось с некоторыми слонами на островах?",
+      "options": [
+        "Они вырастали втрое",
+        "Они теряли ноги",
+        "Они начинали летать",
+        "Они мельчали"
+      ],
+      "correct_index": 3,
+      "explanation": "Появлялись карлики.",
+      "option_notes": [
+        "Появлялись карлики.",
+        "Появлялись карлики.",
+        "Появлялись карлики.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-7-2-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/elephants-and-kings",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.2"
+      },
+      "type": "single_choice",
+      "prompt": "Какую причину вымирания мамонтов называют?",
+      "options": [
+        "Нехватку солнечного света",
+        "Смену климата и охоту людей",
+        "Падение всех деревьев разом",
+        "Нашествие мышей"
+      ],
+      "correct_index": 1,
+      "explanation": "Обсуждают климат и охоту.",
+      "option_notes": [
+        "Обсуждают климат и охоту.",
+        null,
+        "Обсуждают климат и охоту.",
+        "Обсуждают климат и охоту."
+      ]
+    },
+    {
+      "id": "ex:slon-7-2-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/app-2014-proboscidea",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 7.2"
+      },
+      "type": "single_choice",
+      "prompt": "У какого из этих животных были маленькие уши для жизни в холоде?",
+      "options": [
+        "У лесного дамана",
+        "У ламантина",
+        "У шерстистого мамонта",
+        "У саванного слона"
+      ],
+      "correct_index": 2,
+      "explanation": "Это мамонт.",
+      "option_notes": [
+        "Это мамонт.",
+        "Это мамонт.",
+        null,
+        "Это мамонт."
+      ]
+    },
+    {
+      "id": "ex:slon-8-1-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/1989-not-beetles",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.1"
+      },
+      "type": "single_choice",
+      "prompt": "Почему слона называют «ключевым видом»?",
+      "options": [
+        "Он умеет открывать замки",
+        "Он самый редкий зверь",
+        "Он сильно влияет на всю экосистему",
+        "Он живёт у ручьёв-ключей"
+      ],
+      "correct_index": 2,
+      "explanation": "От него зависит устройство природы.",
+      "option_notes": [
+        "От него зависит устройство природы.",
+        "От него зависит устройство природы.",
+        null,
+        "От него зависит устройство природы."
+      ]
+    },
+    {
+      "id": "ex:slon-8-1-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.1"
+      },
+      "type": "single_choice",
+      "prompt": "Во что слоны вместе с пожарами могут превращать редколесья?",
+      "options": [
+        "В луга",
+        "В болота с мхом",
+        "В ледники",
+        "В горы"
+      ],
+      "correct_index": 0,
+      "explanation": "Появляются травяные пространства.",
+      "option_notes": [
+        null,
+        "Появляются травяные пространства.",
+        "Появляются травяные пространства.",
+        "Появляются травяные пространства."
+      ]
+    },
+    {
+      "id": "ex:slon-8-1-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/manual-diseases-elephant",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что слоны выкапывают в засуху?",
+      "options": [
+        "Норы для сна",
+        "Ямы с водой",
+        "Клады костей",
+        "Туннели"
+      ],
+      "correct_index": 1,
+      "explanation": "Это водопои.",
+      "option_notes": [
+        "Это водопои.",
+        null,
+        "Это водопои.",
+        "Это водопои."
+      ]
+    },
+    {
+      "id": "ex:slon-8-1-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.1"
+      },
+      "type": "single_choice",
+      "prompt": "Чем слонам удобно копать в поисках воды?",
+      "options": [
+        "Ушами",
+        "Хвостом",
+        "Ресницами",
+        "Бивнями"
+      ],
+      "correct_index": 3,
+      "explanation": "Бивни помогают копать.",
+      "option_notes": [
+        "Бивни помогают копать.",
+        "Бивни помогают копать.",
+        "Бивни помогают копать.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-1-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.1"
+      },
+      "type": "single_choice",
+      "prompt": "Слоны заперты на маленьком участке. Чем это грозит?",
+      "options": [
+        "Мгновенным ростом леса",
+        "Появлением новых видов слонов",
+        "Вредом разнообразию природы",
+        "Окончанием засух"
+      ],
+      "correct_index": 2,
+      "explanation": "Нагрузка становится чрезмерной.",
+      "option_notes": [
+        "Нагрузка становится чрезмерной.",
+        "Нагрузка становится чрезмерной.",
+        null,
+        "Нагрузка становится чрезмерной."
+      ]
+    },
+    {
+      "id": "ex:slon-8-1-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что делает слонов на участке «слишком густыми»?",
+      "options": [
+        "Сокращение доступной им земли",
+        "Долгий сон",
+        "Частое купание",
+        "Громкий рокот"
+      ],
+      "correct_index": 0,
+      "explanation": "Они заперты на сокращающихся участках.",
+      "option_notes": [
+        null,
+        "Они заперты на сокращающихся участках.",
+        "Они заперты на сокращающихся участках.",
+        "Они заперты на сокращающихся участках."
+      ]
+    },
+    {
+      "id": "ex:slon-8-1-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.1"
+      },
+      "type": "single_choice",
+      "prompt": "С чем вместе слоны меняют редколесья?",
+      "options": [
+        "С приливами",
+        "С пожарами",
+        "С метелями",
+        "С землетрясениями"
+      ],
+      "correct_index": 1,
+      "explanation": "Слоны и огонь действуют вместе.",
+      "option_notes": [
+        "Слоны и огонь действуют вместе.",
+        null,
+        "Слоны и огонь действуют вместе.",
+        "Слоны и огонь действуют вместе."
+      ]
+    },
+    {
+      "id": "ex:slon-8-2-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/wasser-2010",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что лесные слоны разносят по лесу?",
+      "options": [
+        "Яйца птиц",
+        "Речные камни",
+        "Угли костров",
+        "Семена крупных деревьев"
+      ],
+      "correct_index": 3,
+      "explanation": "Они садовники леса.",
+      "option_notes": [
+        "Они садовники леса.",
+        "Они садовники леса.",
+        "Они садовники леса.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-2-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/hardin-chap21",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что ещё поддерживают лесные слоны?",
+      "options": [
+        "Ледяные пещеры",
+        "Лесные поляны",
+        "Коралловые рифы",
+        "Каменные мосты"
+      ],
+      "correct_index": 1,
+      "explanation": "Они держат поляны открытыми.",
+      "option_notes": [
+        "Они держат поляны открытыми.",
+        null,
+        "Они держат поляны открытыми.",
+        "Они держат поляны открытыми."
+      ]
+    },
+    {
+      "id": "ex:slon-8-2-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.2"
+      },
+      "type": "single_choice",
+      "prompt": "Хватает ли слонам Амбосели одного парка?",
+      "options": [
+        "Да, они не выходят из него",
+        "Им хватает загона",
+        "Нет, нужна земля намного больше",
+        "Им нужен лишь водопой"
+      ],
+      "correct_index": 2,
+      "explanation": "Парк — малая часть их земель.",
+      "option_notes": [
+        "Парк — малая часть их земель.",
+        "Парк — малая часть их земель.",
+        null,
+        "Парк — малая часть их земель."
+      ]
+    },
+    {
+      "id": "ex:slon-8-2-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.2"
+      },
+      "type": "single_choice",
+      "prompt": "Во сколько раз экосистема слонов Амбосели больше парка?",
+      "options": [
+        "Примерно в 20 раз",
+        "Вдвое меньше",
+        "В миллион раз",
+        "Точно такая же"
+      ],
+      "correct_index": 0,
+      "explanation": "Около 20 раз.",
+      "option_notes": [
+        null,
+        "Около 20 раз.",
+        "Около 20 раз.",
+        "Около 20 раз."
+      ]
+    },
+    {
+      "id": "ex:slon-8-2-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/mara-connectivity-2016",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что такое коридор для слонов?",
+      "options": [
+        "Помещение в зоопарке",
+        "Яма для купания",
+        "Ограда вокруг поля",
+        "Проход между участками обитания"
+      ],
+      "correct_index": 3,
+      "explanation": "Коридоры соединяют участки.",
+      "option_notes": [
+        "Коридоры соединяют участки.",
+        "Коридоры соединяют участки.",
+        "Коридоры соединяют участки.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-2-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/mara-connectivity-2016",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.2"
+      },
+      "type": "single_choice",
+      "prompt": "Какой риск снижают коридоры?",
+      "options": [
+        "Слишком долгого сна",
+        "Близкородственного скрещивания",
+        "Роста бивней",
+        "Дождливой погоды"
+      ],
+      "correct_index": 1,
+      "explanation": "Группы могут смешиваться.",
+      "option_notes": [
+        "Группы могут смешиваться.",
+        null,
+        "Группы могут смешиваться.",
+        "Группы могут смешиваться."
+      ]
+    },
+    {
+      "id": "ex:slon-8-2-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/mara-connectivity-2016",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 8.2"
+      },
+      "type": "single_choice",
+      "prompt": "Кому коридоры помогают встречаться?",
+      "options": [
+        "Только людям с туристами",
+        "Рыбам и птицам океана",
+        "Разным группам слонов",
+        "Мамонтам и мастодонтам"
+      ],
+      "correct_index": 2,
+      "explanation": "Группы перестают быть отрезанными.",
+      "option_notes": [
+        "Группы перестают быть отрезанными.",
+        "Группы перестают быть отрезанными.",
+        null,
+        "Группы перестают быть отрезанными."
+      ]
+    },
+    {
+      "id": "ex:slon-9-1-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/1989-not-beetles",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что случилось с числом африканских слонов в 1979–1989 годах?",
+      "options": [
+        "Выросло вдвое",
+        "Не изменилось",
+        "Сократилось примерно вдвое",
+        "Выросло в десять раз"
+      ],
+      "correct_index": 2,
+      "explanation": "Из-за охоты за костью.",
+      "option_notes": [
+        "Из-за охоты за костью.",
+        "Из-за охоты за костью.",
+        null,
+        "Из-за охоты за костью."
+      ]
+    },
+    {
+      "id": "ex:slon-9-1-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что запретили в 1989 году?",
+      "options": [
+        "Международную торговлю костью",
+        "Фотографировать слонов",
+        "Строить парки",
+        "Изучать слонов"
+      ],
+      "correct_index": 0,
+      "explanation": "Решение конвенции CITES.",
+      "option_notes": [
+        null,
+        "Решение конвенции CITES.",
+        "Решение конвенции CITES.",
+        "Решение конвенции CITES."
+      ]
+    },
+    {
+      "id": "ex:slon-9-1-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что такое CITES в этом уроке?",
+      "options": [
+        "Порода слонов из Азии",
+        "Конвенция о торговле видами под угрозой",
+        "Название заповедника",
+        "Инструмент погонщика"
+      ],
+      "correct_index": 1,
+      "explanation": "Это международное соглашение.",
+      "option_notes": [
+        "Это международное соглашение.",
+        null,
+        "Это международное соглашение.",
+        "Это международное соглашение."
+      ]
+    },
+    {
+      "id": "ex:slon-9-1-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1992-kenya",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/wasser-2010",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.1"
+      },
+      "type": "single_choice",
+      "prompt": "Почему легальные продажи кости опасны?",
+      "options": [
+        "Кость сразу портится",
+        "Слоны узнают о продажах",
+        "Бивни перестают расти",
+        "Под них прячут незаконные бивни"
+      ],
+      "correct_index": 3,
+      "explanation": "Происхождение трудно проверить.",
+      "option_notes": [
+        "Происхождение трудно проверить.",
+        "Происхождение трудно проверить.",
+        "Происхождение трудно проверить.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-9-1-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch21-ethical-conservation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.1"
+      },
+      "type": "single_choice",
+      "prompt": "В кого прежде всего целятся браконьеры?",
+      "options": [
+        "В новорождённых",
+        "В слонов без бивней",
+        "В старых слонов с крупными бивнями",
+        "В спящих птиц"
+      ],
+      "correct_index": 2,
+      "explanation": "Им нужна кость.",
+      "option_notes": [
+        "Им нужна кость.",
+        "Им нужна кость.",
+        null,
+        "Им нужна кость."
+      ]
+    },
+    {
+      "id": "ex:slon-9-1-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/campbell-staton-2021",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что произошло в Горонгосе после войны?",
+      "options": [
+        "Стало больше самок без бивней",
+        "Бивни выросли вдвое",
+        "Слоны стали карликами",
+        "Исчезли все самки"
+      ],
+      "correct_index": 0,
+      "explanation": "Доля безбивневых выросла почти втрое.",
+      "option_notes": [
+        null,
+        "Доля безбивневых выросла почти втрое.",
+        "Доля безбивневых выросла почти втрое.",
+        "Доля безбивневых выросла почти втрое."
+      ]
+    },
+    {
+      "id": "ex:slon-9-1-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/1989-not-beetles",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.1"
+      },
+      "type": "single_choice",
+      "prompt": "До скольких примерно сократилось число слонов к 1989 году?",
+      "options": [
+        "До 13 слонов",
+        "До 625 тысяч",
+        "До 10 миллионов",
+        "До нуля"
+      ],
+      "correct_index": 1,
+      "explanation": "С 1,3 миллиона до 625 тысяч.",
+      "option_notes": [
+        "С 1,3 миллиона до 625 тысяч.",
+        null,
+        "С 1,3 миллиона до 625 тысяч.",
+        "С 1,3 миллиона до 625 тысяч."
+      ]
+    },
+    {
+      "id": "ex:slon-9-2-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/mara-connectivity-2016",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.2"
+      },
+      "type": "single_choice",
+      "prompt": "Из-за чего чаще возникают конфликты?",
+      "options": [
+        "Слоны не любят музыку",
+        "Люди кормят их сладким",
+        "Слоны боятся луны",
+        "Поля и изгороди перекрывают пути"
+      ],
+      "correct_index": 3,
+      "explanation": "Земли дробятся.",
+      "option_notes": [
+        "Земли дробятся.",
+        "Земли дробятся.",
+        "Земли дробятся.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-9-2-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gaynor-2018",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.2"
+      },
+      "type": "single_choice",
+      "prompt": "Когда слоны обычно выходят на поля?",
+      "options": [
+        "В полдень",
+        "Ночью",
+        "Только зимой",
+        "Никогда"
+      ],
+      "correct_index": 1,
+      "explanation": "Так меньше встреч с людьми.",
+      "option_notes": [
+        "Так меньше встреч с людьми.",
+        null,
+        "Так меньше встреч с людьми.",
+        "Так меньше встреч с людьми."
+      ]
+    },
+    {
+      "id": "ex:slon-9-2-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch21-ethical-conservation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.2"
+      },
+      "type": "single_choice",
+      "prompt": "Почему отстрел не решает проблему набегов?",
+      "options": [
+        "Слоны бессмертны",
+        "Пули их не берут",
+        "На место застреленных приходят другие",
+        "Поля сами исчезают"
+      ],
+      "correct_index": 2,
+      "explanation": "Набеги продолжаются.",
+      "option_notes": [
+        "Набеги продолжаются.",
+        "Набеги продолжаются.",
+        null,
+        "Набеги продолжаются."
+      ]
+    },
+    {
+      "id": "ex:slon-9-2-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch21-ethical-conservation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что можно использовать, чтобы отпугнуть слонов без убийства?",
+      "options": [
+        "Ульи с пчёлами",
+        "Приманку из бананов",
+        "Открытые ворота",
+        "Груды соли"
+      ],
+      "correct_index": 0,
+      "explanation": "Это один из мягких способов.",
+      "option_notes": [
+        null,
+        "Это один из мягких способов.",
+        "Это один из мягких способов.",
+        "Это один из мягких способов."
+      ]
+    },
+    {
+      "id": "ex:slon-9-2-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch21-ethical-conservation",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.2"
+      },
+      "type": "single_choice",
+      "prompt": "С кем важно договариваться?",
+      "options": [
+        "С туристами из других стран",
+        "С одними лишь учёными",
+        "Ни с кем",
+        "С местными жителями"
+      ],
+      "correct_index": 3,
+      "explanation": "Без них решение не удержится.",
+      "option_notes": [
+        "Без них решение не удержится.",
+        "Без них решение не удержится.",
+        "Без них решение не удержится.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-9-2-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.2"
+      },
+      "type": "single_choice",
+      "prompt": "О чём может быть такая договорённость?",
+      "options": [
+        "О продаже слонят",
+        "О возмещении потерь",
+        "О запрете дождя",
+        "О переносе реки"
+      ],
+      "correct_index": 1,
+      "explanation": "Людям компенсируют ущерб.",
+      "option_notes": [
+        "Людям компенсируют ущерб.",
+        null,
+        "Людям компенсируют ущерб.",
+        "Людям компенсируют ущерб."
+      ]
+    },
+    {
+      "id": "ex:slon-9-2-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch21-ethical-conservation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что из этого — нелетальное отпугивание?",
+      "options": [
+        "Отстрел самцов",
+        "Отрава в воде",
+        "Шум и перец",
+        "Ловчие ямы"
+      ],
+      "correct_index": 2,
+      "explanation": "Эти способы не убивают.",
+      "option_notes": [
+        "Эти способы не убивают.",
+        "Эти способы не убивают.",
+        null,
+        "Эти способы не убивают."
+      ]
+    },
+    {
+      "id": "ex:slon-9-3-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2010-ekznw",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.3"
+      },
+      "type": "single_choice",
+      "prompt": "Где начали приручать азиатских слонов более 4000 лет назад?",
+      "options": [
+        "В долине Инда",
+        "В Антарктиде",
+        "В Австралии",
+        "В Южной Америке"
+      ],
+      "correct_index": 0,
+      "explanation": "Это долина Инда.",
+      "option_notes": [
+        null,
+        "Это долина Инда.",
+        "Это долина Инда.",
+        "Это долина Инда."
+      ]
+    },
+    {
+      "id": "ex:slon-9-3-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/elephants-and-kings",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.3"
+      },
+      "type": "single_choice",
+      "prompt": "Когда появились боевые слоны?",
+      "options": [
+        "В двадцатом веке",
+        "Миллион лет назад",
+        "Около 1000 года до нашей эры",
+        "В 2000 году"
+      ],
+      "correct_index": 2,
+      "explanation": "Около 1000 года до н. э.",
+      "option_notes": [
+        "Около 1000 года до н. э.",
+        "Около 1000 года до н. э.",
+        null,
+        "Около 1000 года до н. э."
+      ]
+    },
+    {
+      "id": "ex:slon-9-3-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/elephants-and-kings",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.3"
+      },
+      "type": "single_choice",
+      "prompt": "Почему индийские цари охраняли диких слонов?",
+      "options": [
+        "Слоны платили налоги",
+        "Слоны писали законы",
+        "Кость запретил порох",
+        "Армиям нужны были слоны из леса"
+      ],
+      "correct_index": 3,
+      "explanation": "Войско пополняли отловом.",
+      "option_notes": [
+        "Войско пополняли отловом.",
+        "Войско пополняли отловом.",
+        "Войско пополняли отловом.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-9-3-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/elephants-and-kings",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.3"
+      },
+      "type": "single_choice",
+      "prompt": "Что случилось с дикими слонами в Китае?",
+      "options": [
+        "Их стало больше всех",
+        "Их там почти не осталось",
+        "Они ушли в океан",
+        "Они стали карликами"
+      ],
+      "correct_index": 1,
+      "explanation": "Леса расчищали под поля.",
+      "option_notes": [
+        "Леса расчищали под поля.",
+        null,
+        "Леса расчищали под поля.",
+        "Леса расчищали под поля."
+      ]
+    },
+    {
+      "id": "ex:slon-9-3-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/elephants-and-kings",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.3"
+      },
+      "type": "single_choice",
+      "prompt": "Исчезли ли боевые слоны сразу с появлением пороха?",
+      "options": [
+        "Нет, их применяли и после",
+        "Да, в тот же год",
+        "Да, ещё до его появления",
+        "Пороха в Азии не знали"
+      ],
+      "correct_index": 0,
+      "explanation": "Порох не вытеснил слонов сразу.",
+      "option_notes": [
+        null,
+        "Порох не вытеснил слонов сразу.",
+        "Порох не вытеснил слонов сразу.",
+        "Порох не вытеснил слонов сразу."
+      ]
+    },
+    {
+      "id": "ex:slon-9-3-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/elephants-and-kings",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.3"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем в Китае расчищали леса?",
+      "options": [
+        "Под озёра для слонов",
+        "Под ледники",
+        "Под поля",
+        "Под зоопарки слонов"
+      ],
+      "correct_index": 2,
+      "explanation": "Землю пускали под пашню.",
+      "option_notes": [
+        "Землю пускали под пашню.",
+        "Землю пускали под пашню.",
+        null,
+        "Землю пускали под пашню."
+      ]
+    },
+    {
+      "id": "ex:slon-9-3-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/elephants-and-kings",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.3"
+      },
+      "type": "single_choice",
+      "prompt": "Куда распространился опыт боевых слонов из Индии?",
+      "options": [
+        "Только в Антарктиду",
+        "В Австралию и Океанию",
+        "Никуда не вышел",
+        "На запад и в Юго-Восточную Азию"
+      ],
+      "correct_index": 3,
+      "explanation": "Его переняли соседние страны.",
+      "option_notes": [
+        "Его переняли соседние страны.",
+        "Его переняли соседние страны.",
+        "Его переняли соседние страны.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-9-4-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/elephantvoices-2010-bullhooks",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.4"
+      },
+      "type": "single_choice",
+      "prompt": "С чем связывают теснота и цепи?",
+      "options": [
+        "С ростом бивней",
+        "С болезнями стоп и суставов",
+        "С крепким здоровьем",
+        "С лучшим слухом"
+      ],
+      "correct_index": 1,
+      "explanation": "Слонам нужно движение.",
+      "option_notes": [
+        "Слонам нужно движение.",
+        null,
+        "Слонам нужно движение.",
+        "Слонам нужно движение."
+      ]
+    },
+    {
+      "id": "ex:slon-9-4-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2011-rosie",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.4"
+      },
+      "type": "single_choice",
+      "prompt": "Можно ли держать слониху в неволе одну?",
+      "options": [
+        "Это лучше всего",
+        "Только так и надо",
+        "Это ей безразлично",
+        "Не следует"
+      ],
+      "correct_index": 3,
+      "explanation": "Ей нужно общение.",
+      "option_notes": [
+        "Ей нужно общение.",
+        "Ей нужно общение.",
+        "Ей нужно общение.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-9-4-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2018-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.4"
+      },
+      "type": "single_choice",
+      "prompt": "Что нужно слонам кроме простора?",
+      "options": [
+        "Выбор, с кем быть",
+        "Темнота весь день",
+        "Цепь покороче",
+        "Тишина без сородичей"
+      ],
+      "correct_index": 0,
+      "explanation": "Важны социальные партнёры.",
+      "option_notes": [
+        null,
+        "Важны социальные партнёры.",
+        "Важны социальные партнёры.",
+        "Важны социальные партнёры."
+      ]
+    },
+    {
+      "id": "ex:slon-9-4-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/elephantvoices-2010-bullhooks",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.4"
+      },
+      "type": "single_choice",
+      "prompt": "Куда, в частности, прикладывают багор?",
+      "options": [
+        "К кончику хвоста",
+        "К бивням",
+        "За ушами",
+        "К шерсти на спине"
+      ],
+      "correct_index": 2,
+      "explanation": "Это чувствительное место.",
+      "option_notes": [
+        "Это чувствительное место.",
+        "Это чувствительное место.",
+        null,
+        "Это чувствительное место."
+      ]
+    },
+    {
+      "id": "ex:slon-9-4-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ate-2006-capture",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.4"
+      },
+      "type": "single_choice",
+      "prompt": "Что разделяет человека и слона при защищённом контакте?",
+      "options": [
+        "Река с крокодилами",
+        "Барьер",
+        "Ничего",
+        "Тёмная ткань на глазах"
+      ],
+      "correct_index": 1,
+      "explanation": "Они не в одном пространстве.",
+      "option_notes": [
+        "Они не в одном пространстве.",
+        null,
+        "Они не в одном пространстве.",
+        "Они не в одном пространстве."
+      ]
+    },
+    {
+      "id": "ex:slon-9-4-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ate-2006-capture",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.4"
+      },
+      "type": "single_choice",
+      "prompt": "Как учат слона при защищённом контакте?",
+      "options": [
+        "Ударами",
+        "Голодом",
+        "Криком и цепью",
+        "Только поощрением"
+      ],
+      "correct_index": 3,
+      "explanation": "Без принуждения.",
+      "option_notes": [
+        "Без принуждения.",
+        "Без принуждения.",
+        "Без принуждения.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-9-4-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/elephantvoices-2010-bullhooks",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 9.4"
+      },
+      "type": "single_choice",
+      "prompt": "Много ли слоны двигаются в природе?",
+      "options": [
+        "Почти всё время",
+        "Один час в неделю",
+        "Не двигаются",
+        "Только перед дождём"
+      ],
+      "correct_index": 0,
+      "explanation": "Движение — норма их жизни.",
+      "option_notes": [
+        null,
+        "Движение — норма их жизни.",
+        "Движение — норма их жизни.",
+        "Движение — норма их жизни."
       ]
     }
   ],
