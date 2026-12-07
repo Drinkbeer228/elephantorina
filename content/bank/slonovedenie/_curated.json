@@ -4648,11 +4648,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 161: беременность около 660 дней",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4681,11 +4687,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 161: двойни редки",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4714,15 +4726,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/gajah",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 161: вес новорождённого; обычно 100–120 кг",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4731,10 +4745,10 @@
       "type": "single_choice",
       "prompt": "Сколько примерно весит новорождённый?",
       "options": [
-        "Около 3–4 кг",
+        "Примерно 3–4 килограмма",
         "Около 100–120 кг",
-        "Около 15 кг",
-        "Около тонны"
+        "Примерно 15–20 килограмм",
+        "Примерно одну целую тонну"
       ],
       "correct_index": 1,
       "explanation": "Это около 100–120 кг.",
@@ -4751,11 +4765,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/moss-elephant-memories",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 160: ходит с рождения и поспевает за взрослыми",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4784,11 +4804,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/gajah",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 5: сосёт ртом, а не хоботом",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4817,11 +4843,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 161–162: два года зависит от молока",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4850,11 +4882,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/amboseli-elephants",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 190: интервал между родами 3–5 лет",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4883,11 +4921,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/moss-elephant-memories",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 161–165: возится с растениями примерно с трёх месяцев",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4915,12 +4959,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
-          "verified": false
+          "source_id": "src:slonovedenie/moss-elephant-memories",
+          "basis": "full_text",
+          "evidence_note": "с. 164: пробует еду изо рта взрослых",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4948,12 +4998,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
-          "verified": false
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "basis": "full_text",
+          "evidence_note": "с. 227, 235: рядом мать и няньки",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4982,11 +5038,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/amboseli-elephants",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 197, 226: без матери до двух лет почти всегда гибель",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5014,12 +5076,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-granli-2004-play",
-          "verified": false
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "basis": "full_text",
+          "evidence_note": "с. 230–233: самцы ищут новых партнёров по игре",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5048,11 +5116,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 161: рост самцов и самок расходится после двух лет",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5080,12 +5154,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-granli-2004-play",
-          "verified": false
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "basis": "full_text",
+          "evidence_note": "с. 230–231: старшие самки чаще играют с малышами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5114,11 +5194,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/amboseli-elephants",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 190: первые роды в 11–14 лет",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5146,12 +5232,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-granli-2009",
-          "verified": false
+          "source_id": "src:slonovedenie/hollister-smith-2007",
+          "basis": "full_text",
+          "evidence_note": "с. 291–292: пик отцовства в 45–53 года",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5180,11 +5272,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/amboseli-elephants",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 190, 201: самки рожают и после 50",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5212,16 +5310,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/gajah",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/amboseli-elephants",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "с. 10: до 65–70 лет в природе",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5230,10 +5330,10 @@
       "type": "single_choice",
       "prompt": "До какого возраста слон может дожить в природе?",
       "options": [
-        "До 200 лет",
+        "До двухсот с лишним лет",
         "Примерно до 65–70 лет",
-        "До 15 лет",
-        "До 500 лет"
+        "Только до пятнадцати лет",
+        "До пятисот с лишним лет"
       ],
       "correct_index": 1,
       "explanation": "Предел около 65–70 лет.",
@@ -5250,11 +5350,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/gajah",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 5: долголетие слонов преувеличивали",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5282,12 +5388,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "с. 163: 41 год, без гибели по вине людей 54",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5315,12 +5427,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "с. 163: самки 41 год, самцы 24",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
