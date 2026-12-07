@@ -33,6 +33,29 @@
       "src_hash": "6f721a465de7"
     },
     {
+      "id": "ex:step-3-7-1-5",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Reversing anaesthesia",
+        "situation": "After successful immobilisation with etorphine, the elephant has been laid down for veterinary work. The procedure is finished and the animal needs to get up. You have naltrexone and diprenorphine. What do you do?",
+        "options": [
+          {
+            "text": "Give diprenorphine because it will get the animal up fastest, and release the elephant straight away",
+            "feedback": "Risky. Diprenorphine itself partly acts on opioid receptors, so the elephant may become sedated again after getting up. For a wild elephant that is no longer being watched, this is dangerous."
+          },
+          {
+            "text": "Give naltrexone following the veterinarian's protocol and monitor the elephant after it gets up",
+            "feedback": "Correct. Naltrexone is a long-acting opioid receptor antagonist: it reverses etorphine and lowers the risk of renarcotisation."
+          }
+        ]
+      },
+      "src_hash": "f074076bef8b"
+    },
+    {
       "id": "ex:vet-xyl-01",
       "review": {
         "status": "draft",
