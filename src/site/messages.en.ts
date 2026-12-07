@@ -195,6 +195,8 @@ export const en: Record<Key, Msg> = {
   'practice.intro': 'Three field-situation trainers from the old app: choose a keeper’s tactic and read the analysis of each decision. The material was carried over unchanged, has not yet been checked against sources, and exists only in Russian.',
   'who.title': 'Who is this?',
   'who.sub': 'Name the elephant species from a drawing (in Russian)',
+  'atlas.title': 'Elephant atlas',
+  'atlas.sub': 'Three species, outside and inside (in Russian)',
   'practice.keepers': 'For keepers',
   'practice.cases': '{n} {w}',
   'practice.best': 'best result {n}%',
