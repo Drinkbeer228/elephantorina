@@ -669,6 +669,18 @@
         {
           "source_id": "src:slonovedenie/bates-2007-location",
           "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/mccomb-2011-leadership",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/bates-2008-empathy",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/shannon-2013-culling",
+          "role": "required"
         }
       ],
       "units": [
@@ -2536,7 +2548,11 @@
               "interleave": true,
               "title": "Память и учёба",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -2549,15 +2565,15 @@
                 },
                 {
                   "heading": "Учиться и придумывать",
-                  "body": "Многому слоны учатся у старших. Они могут отламывать ветки и отмахиваться ими от мух, а африканские слоны понимают указательный жест человека без обучения."
+                  "body": "Многому слоны учатся у старших. Азиатские слоны могут подправить ветку и отмахиваться ею от мух, а африканские слоны в неволе понимают указательный жест человека без специального обучения."
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/poole-2017-affidavit",
-                "src:slonovedenie/bates-2007-location",
-                "src:slonovedenie/poole-ringling-2008",
                 "src:slonovedenie/bates-poole-byrne-2008",
-                "src:slonovedenie/poole-declaration-pittsburgh"
+                "src:slonovedenie/bates-2007-location",
+                "src:slonovedenie/mccomb-2011-leadership",
+                "src:slonovedenie/poole-2017-affidavit",
+                "src:slonovedenie/poole-moss-2008-chap4"
               ],
               "exercise_ids": [
                 "ex:slon-6-1-01",
@@ -2602,13 +2618,13 @@
                 "ex:slon-6-1-06": [
                   {
                     "card": 2,
-                    "quote": "отламывать ветки и отмахиваться ими от мух"
+                    "quote": "подправить ветку и отмахиваться ею от мух"
                   }
                 ],
                 "ex:slon-6-1-07": [
                   {
                     "card": 2,
-                    "quote": "понимают указательный жест человека без обучения"
+                    "quote": "понимают указательный жест человека без специального обучения"
                   }
                 ]
               }
@@ -2618,7 +2634,11 @@
               "interleave": true,
               "title": "Сочувствие и потери",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -2635,10 +2655,11 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/poole-2017-affidavit",
+                "src:slonovedenie/bates-2008-empathy",
                 "src:slonovedenie/poole-1998-commonality",
-                "src:slonovedenie/poole-declaration-pittsburgh",
-                "src:slonovedenie/poole-2000-bonds",
+                "src:slonovedenie/bates-poole-byrne-2008",
+                "src:slonovedenie/poole-2017-affidavit",
+                "src:slonovedenie/ch08-signals-gestures",
                 "src:slonovedenie/shannon-2013-culling"
               ],
               "exercise_ids": [
