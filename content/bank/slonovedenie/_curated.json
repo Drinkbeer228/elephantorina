@@ -6012,12 +6012,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidea-preview",
-          "verified": false
+          "source_id": "src:slonovedenie/elephants-and-kings",
+          "basis": "full_text",
+          "evidence_note": "ближайшие родственники слонов — дюгони, ламантины и даманы",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6026,10 +6032,10 @@
       "type": "single_choice",
       "prompt": "Кто из этих животных — близкая родня слонов?",
       "options": [
-        "Носороги",
-        "Бегемоты",
+        "Толстокожие носороги",
+        "Крупные бегемоты",
         "Дюгони и ламантины",
-        "Жирафы"
+        "Длинношеие жирафы"
       ],
       "correct_index": 2,
       "explanation": "Это морские сирены.",
@@ -6045,12 +6051,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidea-preview",
-          "verified": false
+          "source_id": "src:slonovedenie/elephants-and-kings",
+          "basis": "full_text",
+          "evidence_note": "даманы — ближайшие родственники слонов",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6079,11 +6091,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidea-preview",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 1, 13: хоботные возникли в Афро-Аравии около 60 млн лет назад",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6092,10 +6110,10 @@
       "type": "single_choice",
       "prompt": "Где появились хоботные?",
       "options": [
-        "В Антарктиде",
+        "Во льдах Антарктиды",
         "В Африке и Аравии",
-        "В Австралии",
-        "В Гренландии"
+        "В степях Австралии",
+        "На севере Гренландии"
       ],
       "correct_index": 1,
       "explanation": "Родина — Африка и Аравия.",
@@ -6112,11 +6130,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/app-2014-proboscidea",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 554: рост в холке древнейших около 20–30 см",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6145,11 +6169,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/app-2014-proboscidea",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 544: ранние хоботные полуводные, ели водные растения",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6177,12 +6207,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidea-preview",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "с. 152: бивни — видоизменённые верхние резцы",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6211,11 +6247,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidea-preview",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. xxi: огромные размеры, столбовидные ноги, хобот",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6243,12 +6285,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/proboscidea-evolution-book",
+          "basis": "full_text",
+          "evidence_note": "с. 337: на всех материках, кроме Антарктиды и Австралии",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6257,9 +6305,9 @@
       "type": "single_choice",
       "prompt": "На каких материках не находят ископаемых хоботных?",
       "options": [
-        "В Африке и Азии",
-        "В Европе и Азии",
-        "В обеих Америках",
+        "В Африке и на юге Азии",
+        "В Европе и на севере Азии",
+        "В Северной и Южной Америке",
         "В Австралии и Антарктиде"
       ],
       "correct_index": 3,
@@ -6276,12 +6324,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/tetaert-2026-ankle",
+          "basis": "full_text",
+          "evidence_note": "с. 2: сегодня три вида хоботных",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6310,11 +6364,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/app-2014-proboscidea",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 543: уши мамонта около 30 см",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6343,11 +6403,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/app-2014-proboscidea",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 543, 548: приспособления мамонта к холоду",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6375,16 +6441,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/2-50",
-          "verified": false
-        },
-        {
           "source_id": "src:slonovedenie/app-2014-proboscidea",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 557, 561–562: островная карликовость",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6412,12 +6480,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/elephants-and-kings",
-          "verified": false
+          "source_id": "src:slonovedenie/proboscidea-evolution-book",
+          "basis": "full_text",
+          "evidence_note": "с. 298: гипотезы о климате и охоте людей",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6446,11 +6520,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/app-2014-proboscidea",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 543: маленькие уши у шерстистого мамонта",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
