@@ -5466,12 +5466,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2017-affidavit",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "basis": "full_text",
+          "evidence_note": "с. R546: узнают голоса не менее 100 слонов",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5500,11 +5506,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/bates-2007-location",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 34–36: по моче узнают родственниц и следят, где они",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5532,12 +5544,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2017-affidavit",
-          "verified": false
+          "source_id": "src:slonovedenie/mccomb-2011-leadership",
+          "basis": "full_text",
+          "evidence_note": "с. 3270–3276: старые матриархи точнее оценивают рёв львов",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5566,11 +5584,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2017-affidavit",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "семьи со старыми матриархами в засуху занимают большие территории",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5579,9 +5603,9 @@
       "type": "single_choice",
       "prompt": "Засуха. Какая семья, вероятно, уйдёт дальше за водой?",
       "options": [
-        "Без взрослых вовсе",
-        "Из одних слонят",
-        "Та, что спит днём",
+        "Семья совсем без взрослых слонов",
+        "Группа из одних только слонят",
+        "Та, что обычно спит целыми днями",
         "Со старой самкой во главе"
       ],
       "correct_index": 3,
@@ -5598,12 +5622,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "basis": "full_text",
+          "evidence_note": "с. 82: знания передаются от старших к младшим",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5632,18 +5662,24 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/bates-poole-byrne-2008",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. R546: азиатские слоны делают из веток мухогонки",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
         "ref": "content/curated: Слоноведение, уровень 6.1"
       },
       "type": "single_choice",
-      "prompt": "Для чего слон может отломить ветку?",
+      "prompt": "Для чего азиатский слон может подправить ветку?",
       "options": [
         "Чтобы отмахиваться от мух",
         "Чтобы построить дом",
@@ -5664,24 +5700,30 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-declaration-pittsburgh",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "basis": "full_text",
+          "evidence_note": "слоны в неволе понимают указательный жест",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
         "ref": "content/curated: Слоноведение, уровень 6.1"
       },
       "type": "single_choice",
-      "prompt": "Человек показывает пальцем. Что делает африканский слон?",
+      "prompt": "Человек показывает пальцем. Что делает африканский слон в неволе?",
       "options": [
-        "Пугается любой руки",
-        "Понимает жест без обучения",
-        "Всегда отворачивается",
-        "Повторяет жест ногой"
+        "Пугается любой протянутой руки",
+        "Понимает жест без дрессировки",
+        "Всегда сразу отворачивается прочь",
+        "Повторяет этот жест передней ногой"
       ],
       "correct_index": 1,
       "explanation": "Слоны понимают указание.",
@@ -5697,12 +5739,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2017-affidavit",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-2008-empathy",
+          "basis": "full_text",
+          "evidence_note": "с. 204: защита, утешение и помощь",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5731,11 +5779,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-1998-commonality",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "помощь между неродственными взрослыми самцами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5763,16 +5817,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-declaration-pittsburgh",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/poole-2000-bonds",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "basis": "full_text",
+          "evidence_note": "с. R545: кости и бивни слонов интересуют больше",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5781,10 +5837,10 @@
       "type": "single_choice",
       "prompt": "Чьи кости интересуют слонов сильнее?",
       "options": [
-        "Антилоп",
-        "Буйволов",
+        "Крупных антилоп",
+        "Диких буйволов",
         "Своих сородичей",
-        "Птиц"
+        "Разных птиц"
       ],
       "correct_index": 2,
       "explanation": "Интерес выше к своим.",
@@ -5800,12 +5856,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2000-bonds",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "basis": "full_text",
+          "evidence_note": "возле умершего движения медленные, звуков мало",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5833,12 +5895,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2000-bonds",
-          "verified": false
+          "source_id": "src:slonovedenie/ch08-signals-gestures",
+          "basis": "full_text",
+          "evidence_note": "накрывают тело растениями и землёй",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5867,11 +5935,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/shannon-2013-culling",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 1: разлука с семьёй и переселение при отстреле",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5880,10 +5954,10 @@
       "type": "single_choice",
       "prompt": "Что слоны пережили в упомянутом исследовании?",
       "options": [
-        "Долгую зиму",
+        "Очень долгую и снежную зиму",
         "Отстрел семьи и переселение",
-        "Потоп в зоопарке",
-        "Нашествие саранчи"
+        "Большой потоп в старом зоопарке",
+        "Нашествие саранчи на пастбище"
       ],
       "correct_index": 1,
       "explanation": "Речь о травме в детстве.",
@@ -5900,11 +5974,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/shannon-2013-culling",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 1: последствия видны спустя десятилетия",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -5913,10 +5993,10 @@
       "type": "single_choice",
       "prompt": "Как долго сказывались последствия?",
       "options": [
-        "Один вечер",
-        "Одну неделю",
+        "Лишь один вечер",
+        "Всего одну неделю",
         "Спустя десятилетия",
-        "Лишь до утра"
+        "Только до самого утра"
       ],
       "correct_index": 2,
       "explanation": "Следы остаются надолго.",

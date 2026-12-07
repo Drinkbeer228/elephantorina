@@ -2719,9 +2719,20 @@
     {
       "id": "src:slonovedenie/shannon-2013-culling",
       "kind": "paper",
-      "title": "Shannon et al 2013 Decades after culling.pdf",
+      "title": "Effects of social disruption in elephants persist decades after culling",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Shannon G.",
+        "Slotow R.",
+        "Durant S. M.",
+        "et al."
+      ],
+      "year": 2013,
+      "citation": "Shannon G. et al. (2013). Effects of social disruption in elephants persist decades after culling. Frontiers in Zoology 10: 62.",
+      "doi": "10.1186/1742-9994-10-62",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/poole-1998-commonality",
@@ -2962,6 +2973,42 @@
       "rights": "unknown",
       "bibliography_status": "verified",
       "checked_via": "Open Library и список публикаций ElephantVoices",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "src:slonovedenie/mccomb-2011-leadership",
+      "title": "Leadership in elephants: the adaptive value of age",
+      "year": 2011,
+      "authors": [
+        "McComb K.",
+        "Shannon G.",
+        "Durant S. M.",
+        "et al."
+      ],
+      "citation": "McComb K. et al. (2011). Leadership in elephants: the adaptive value of age. Proceedings of the Royal Society B 278: 3270–3276.",
+      "doi": "10.1098/rspb.2011.0168",
+      "checked_via": "Crossref",
+      "kind": "paper",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "src:slonovedenie/bates-2008-empathy",
+      "title": "Do elephants show empathy?",
+      "year": 2008,
+      "authors": [
+        "Bates L. A.",
+        "Lee P. C.",
+        "Njiraini N.",
+        "et al."
+      ],
+      "citation": "Bates L. A. et al. (2008). Do elephants show empathy? Journal of Consciousness Studies 15(10–11): 204–225.",
+      "url": "https://www.elephantvoices.org/elephantvoices-publications",
+      "checked_via": "список публикаций ElephantVoices",
+      "kind": "paper",
+      "rights": "unknown",
+      "bibliography_status": "verified",
       "checked_at": "2026-12-07"
     }
   ]
