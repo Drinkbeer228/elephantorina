@@ -2,7 +2,7 @@ import { ArticleBody } from './article';
 import { LottieScene } from './LottieScene';
 import { useEffect, useMemo, useState } from 'react';
 import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/siteData';
-import { loadArticle, loadCourse, loadGlossary, loadIdMap, loadShown, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
+import { loadArticle, loadArticleTitles, loadCourse, loadGlossary, loadIdMap, loadShown, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
 import { useT, type Key } from './i18n';
 import { href } from './logic';
 import { IconLock } from './icons';
@@ -36,6 +36,7 @@ function Articles() {
   const p = useProgress();
   const man = useAsync(loadManifest, []);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
+  const en = useAsync(() => loadArticleTitles(lang), [lang]);
   if (man.state === 'loading') return <Page><Loading /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
   const m = man.value;
@@ -47,7 +48,8 @@ function Articles() {
     const id = s.library_book_id;
     if (!id) return [];
     const sec = m.legacyBooks[id];
-    return [{ id, title: s.title, sec, course: sec?.course ?? id.split('/')[0]!, open: articleOpen(sec, p) }];
+    const tr = en.state === 'ready' ? en.value[id] : undefined;
+    return [{ id, title: tr || s.title, titleLang: tr ? 'en' : 'ru', sec, course: sec?.course ?? id.split('/')[0]!, open: articleOpen(sec, p) }];
   });
   const groups = m.courses.map((c) => ({ slug: c.slug, list: articles.filter((a) => a.course === c.slug).sort((a, b) => (a.sec?.n ?? 0) - (b.sec?.n ?? 0)) })).filter((g) => g.list.length);
   return (
@@ -61,10 +63,10 @@ function Articles() {
           <details key={g.slug} className="libgroup">
             <summary><span {...(ru ? { lang: 'ru' } : {})}>{cm.text.title}</span><span className="mut small tabnum">{t('lib.openCount', { n: g.list.filter((a) => a.open).length, total: g.list.length })}</span></summary>
             {g.list.map((a) => a.open ? (
-              <a key={a.id} className="libitem" href={href.book(a.id)}><span lang="ru">{a.title}</span><span aria-hidden="true">›</span></a>
+              <a key={a.id} className="libitem" href={href.book(a.id)}><span lang={a.titleLang}>{a.title}</span><span aria-hidden="true">›</span></a>
             ) : (
               <details key={a.id} className="liblocked">
-                <summary className="libitem"><span lang="ru">{a.title}</span><IconLock size={18} /></summary>
+                <summary className="libitem"><span lang={a.titleLang}>{a.title}</span><IconLock size={18} /></summary>
                 <ArticleLock section={a.sec!} course={cm.text.title} />
               </details>
             ))}
@@ -141,7 +143,7 @@ export function ArticlePage({ id }: { id: string }) {
   if (text.state === 'error') return <Page back={back}><ErrorBox message={text.message} /></Page>;
   return (
     <Page title={title} back={back}>
-      <p><StatusBadge status="draft" /> <span className="mut small">{t('article.draft')}</span></p>
+      <p><StatusBadge status="draft" /> <span className="mut small">{t(lang === 'en' && !text.value.translated ? 'article.draftRu' : 'article.draft')}</span></p>
       <div lang={text.value.translated ? 'en' : 'ru'}><ArticleBody key={`${id}:${lang}`} source={text.value.text} notesTitle={t('article.notes')} /></div>
     </Page>
   );

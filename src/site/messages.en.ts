@@ -122,7 +122,8 @@ export const en: Record<Key, Msg> = {
   'basis.assessment': 'assessment text',
   'basis.press_release': 'press release',
 
-  'article.draft': 'This article has not been checked against sources. It is available in Russian only.',
+  'article.draft': 'This article has not been checked against sources.',
+  'article.draftRu': 'This article has not been checked against sources. It is available in Russian only.',
   'article.notes': 'Notes and sources',
   'lib.tabArticles': 'Articles',
   'lib.openCount': '{n} of {total} open',

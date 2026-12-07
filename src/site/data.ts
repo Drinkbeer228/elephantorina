@@ -21,6 +21,13 @@ function load<T>(path: string): Promise<T> {
   return p;
 }
 
+/** Переведённые статьи и их английские названия; для русского — пусто. */
+export const loadArticleTitles = async (lang: Lang): Promise<Record<string, string>> => {
+  if (lang !== 'en') return {};
+  await loadManifest();
+  return load<Record<string, string>>('content/articles-en/index.json').catch(() => ({}));
+};
+
 /** Текст статьи: отдельный файл, чтобы не скачивать всю библиотеку сразу. */
 export const loadArticle = async (id: string, lang: Lang = 'ru'): Promise<{ text: string; title: string | null; translated: boolean }> => {
   const m = await loadManifest();

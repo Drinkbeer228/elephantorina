@@ -123,6 +123,7 @@ export const ru = {
   'basis.press_release': 'пресс-релиз',
 
   'article.draft': 'Статья не сверена с источниками.',
+  'article.draftRu': 'Статья не сверена с источниками.',
   'article.notes': 'Примечания и источники',
   'lib.tabArticles': 'Статьи',
   'lib.openCount': 'открыто {n} из {total}',

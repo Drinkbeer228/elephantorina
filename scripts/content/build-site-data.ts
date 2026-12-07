@@ -32,7 +32,7 @@ const w = (p: string, x: unknown) => writeFileSync(join(out, p), JSON.stringify(
 cpSync(articles, join(out, 'articles'), { recursive: true });
 cpSync(articlesEn, join(out, 'articles-en'), { recursive: true });
 // Какие статьи переведены и как называются: без списка сайт не отличит отсутствующий файл от страницы-заглушки.
-w('articles-en/index.json', Object.fromEntries(mdFiles(articlesEn).map((f) => [f.replace(/\\/g, '/').slice(0, -3), /^title: (['"])(.*)\1$/m.exec(readFileSync(join(articlesEn, f), 'utf8'))?.[2] ?? ''])));
+w('articles-en/index.json', Object.fromEntries(mdFiles(articlesEn).map((f) => [f.replace(/\\/g, '/').slice(0, -3), /^title: (['"])(.*)\1$/m.exec(readFileSync(join(articlesEn, f), 'utf8'))?.[2]?.replace(/''/g, "'") ?? ''])));
 w('manifest.json', data.manifest);
 w('glossary.json', data.glossary);
 w('id-map.json', data.idMap);
