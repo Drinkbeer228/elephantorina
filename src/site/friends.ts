@@ -1,6 +1,6 @@
 import { weekDays, weeklyXp } from './gamify';
 import { getProgress, subscribe, updateProgress } from './state';
-import { AVATARS, type Avatar } from './player';
+import { toAvatar, type Avatar } from './player';
 import type { Progress } from './store';
 
 /** Таблица друзей в Supabase. Ключ публичный: сама таблица закрыта, открыты только три функции. */
@@ -27,7 +27,7 @@ export function payload(p: Progress, now = new Date()) {
   if (!name) return null;
   return {
     p_name: name,
-    p_avatar: p.player?.avatar ?? AVATARS[0],
+    p_avatar: toAvatar(p.player?.avatar),
     p_xp: p.xp ?? 0,
     p_week_xp: weeklyXp(p, now),
     p_week: weekStart(now),
