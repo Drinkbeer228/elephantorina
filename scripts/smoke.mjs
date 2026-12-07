@@ -2,6 +2,7 @@
 //   npm run build && npx vite preview --port 4318 &   затем   node scripts/smoke.mjs [адрес]
 // По умолчанию http://localhost:4318/elephantorina/. Проходит все уроки всех курсов на двух языках и основные экраны.
 import { createRequire } from 'node:module';
+import { readdirSync, readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const BASE = (process.argv[2] ?? 'http://localhost:4318/elephantorina/').replace(/\/?$/, '/');
@@ -265,19 +266,23 @@ await en.waitForSelector('.opt');
 ok((await en.textContent('.q')).startsWith('How many species'), 'английский: вопрос переведён');
 await en.locator('.opt').first().click(); await en.click('.go');
 ok(/Correct|Not quite/.test(await en.textContent('.verdict')), 'английский: разбор переведён');
-// Уроки идут по порядку: берём первый урок курса «Анатомия», он открыт сразу.
-const anatomyFile = manifest.courses.find((c) => c.slug === 'anatomy').file;
-const anatomyFirst = (await en.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, anatomyFile])).units[0].lessons[0].id;
-await goto(en, lessonUrl('anatomy', anatomyFirst));
-await en.waitForSelector('.md');
-ok((await en.locator('.fallback').count()) > 0 && (await en.locator('[lang="ru"]').count()) > 0, 'английский: нет перевода — показан русский с пометкой');
+// Пометку о непереведённом тексте проверяем на первом уроке с карточками, у которых нет перевода (если такой остался).
+const enCards = new Set(readdirSync('content/i18n/en').flatMap((f) => JSON.parse(readFileSync(`content/i18n/en/${f}`, 'utf8')).entries)
+  .filter((e) => e.text.cards?.length).map((e) => e.id));
+let fallbackChecked = false;
+await goto(en, BASE); // уйти с начатого урока, иначе проход откроет его в том же состоянии
 let enLessons = 0;
 for (const c of manifest.courses) {
   const course = await en.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
   for (const u of course.units) for (const l of u.lessons) {
     enLessons++;
     await goto(en, lessonUrl(c.slug, l.id));
-    await runLesson(en);
+    if (!fallbackChecked && l.cards?.length && !enCards.has(l.id)) {
+      fallbackChecked = true;
+      await en.waitForSelector('.md');
+      ok((await en.locator('.fallback').count()) > 0 && (await en.locator('[lang="ru"]').count()) > 0, `английский: нет перевода — показан русский с пометкой (${l.id})`);
+    }
+    await runLesson(en).catch((e) => { throw new Error(`en: ${l.id}: ${e.message}`); });
     if (!(await en.locator(END).count())) { fails.push(`en: урок не завершился: ${l.id}`); console.log('✗ en: урок не завершился', l.id); }
   }
 }

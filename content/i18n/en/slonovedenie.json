@@ -1,0 +1,6036 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:slon-1-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Three species and how to tell them apart",
+        "cards": [
+          {
+            "heading": "How many species?",
+            "body": "Three species of elephant live today: the Asian, the African savanna and the African forest elephant. There were once many more elephants and their relatives, but only these three remain."
+          },
+          {
+            "heading": "African or Asian?",
+            "body": "Ears: very large in the African elephant, smaller in the Asian. Back: concave in the African savanna elephant, with the shoulders as the highest point (the forest elephant's back is almost straight); in the Asian it is convex or level, and the highest point is the head with its two domes. Trunk tip: the African has two finger-like projections, the Asian one."
+          },
+          {
+            "heading": "Forest or savanna?",
+            "body": "Both are African, and in the field they are told apart by ears and tusks. The savanna elephant has huge triangular ears and sturdy tusks curving outwards, forwards and down. The forest elephant has smaller, rounder ears and thinner tusks pointing mostly downwards."
+          }
+        ]
+      },
+      "src_hash": "935dd8677017"
+    },
+    {
+      "id": "ex:slon-1-1-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many species of elephant live today?",
+        "options": [
+          "One species: all elephants belong to a single species",
+          "Two species: the Asian and one African",
+          "Three species: the Asian and two African",
+          "Four species: two in Asia and two in Africa"
+        ],
+        "explanation": "Three species of elephant live today: the Asian, the African savanna and the African forest elephant.",
+        "option_notes": [
+          "There are three species today, not one.",
+          "There are two African species: savanna and forest.",
+          null,
+          "There is only one Asian species on this list."
+        ]
+      },
+      "src_hash": "f6819c16b109"
+    },
+    {
+      "id": "ex:slon-1-1-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the tip of an African elephant's trunk differ from an Asian elephant's?",
+        "options": [
+          "The African has one projection at the tip, the Asian two",
+          "The African has two finger-like projections at the tip, the Asian one",
+          "The African tip is smooth, while the Asian has three projections",
+          "Their trunk tips are the same; only the size and shape of the ears differ"
+        ],
+        "explanation": "An African elephant has two finger-like projections at the tip of its trunk, an Asian elephant one.",
+        "option_notes": [
+          "It is the other way round: two in the African, one in the Asian.",
+          null,
+          "The African has two projections, the Asian one.",
+          "Trunk tips differ in the number of projections."
+        ]
+      },
+      "src_hash": "d5ccdc3b75fe"
+    },
+    {
+      "id": "ex:slon-1-1-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "An observer reports: the elephant has very large ears, a concave back and its highest point at the shoulders. Which elephant is it?",
+        "options": [
+          "Asian: its highest point is the head",
+          "Asian: its ears are larger than an African elephant's",
+          "The species cannot be told from ears and back; the elephant's height must be measured first",
+          "African savanna: large ears and a concave back are its features"
+        ],
+        "explanation": "Very large ears and a concave back with the highest point at the shoulders are features of the African savanna elephant.",
+        "option_notes": [
+          "The elephant described is highest at the shoulders, not the head.",
+          "Asian elephants have smaller ears than African ones.",
+          "Ears and back are exactly what separate African from Asian elephants.",
+          null
+        ]
+      },
+      "src_hash": "ba5dde0a7ee1"
+    },
+    {
+      "id": "ex:slon-1-1-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do a forest elephant's ears differ from a savanna elephant's?",
+        "options": [
+          "They are smaller and rounder, while the savanna elephant's are huge and triangular",
+          "They are larger and more triangular, while the savanna elephant's are small and round",
+          "They are the same; only tusks and height differ",
+          "They are shorter and held flat, so they cannot be seen in the field"
+        ],
+        "explanation": "The forest elephant's ears are smaller and rounder, the savanna elephant's huge and triangular.",
+        "option_notes": [
+          null,
+          "It is the other way round: the savanna elephant has the huge triangular ears.",
+          "Savanna and forest elephants are told apart by ears as well as tusks.",
+          "A forest elephant's ears are smaller and rounder than a savanna elephant's; that is how it is recognised in the field."
+        ]
+      },
+      "src_hash": "6c958878cdee"
+    },
+    {
+      "id": "ex:slon-1-1-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In a Central African forest you see an elephant with small round ears and thin tusks pointing down. What is it most likely to be?",
+        "options": [
+          "An African savanna elephant: it has small ears and thin downward tusks",
+          "An Asian elephant: it has small round ears",
+          "An African forest elephant: smaller, rounder ears and thinner downward tusks",
+          "An elephant of another species that no longer exists"
+        ],
+        "explanation": "Small round ears and thin downward tusks are features of the African forest elephant.",
+        "option_notes": [
+          "The savanna elephant has huge ears and sturdy curved tusks.",
+          "The card describes the African forest elephant this way.",
+          null,
+          "These are features of the forest elephant, which is alive today."
+        ]
+      },
+      "src_hash": "2f1719aea104"
+    },
+    {
+      "id": "ex:slon-1-1-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which is the highest point of an Asian elephant's body?",
+        "options": [
+          "The shoulders, as in the African elephant",
+          "The head with its two domes, not the shoulders",
+          "The rump, as the back rises towards the tail",
+          "The withers, which are clearly higher than the head"
+        ],
+        "explanation": "The Asian elephant has a convex or level back, and its highest point is the head with two domes.",
+        "option_notes": [
+          "The shoulders are the highest point in the African elephant.",
+          null,
+          "The highest point in the Asian elephant is the head.",
+          "The highest point in the Asian elephant is the head."
+        ]
+      },
+      "src_hash": "5b6c83df0edd"
+    },
+    {
+      "id": "ex:slon-1-1-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which statement about elephants is true?",
+        "options": [
+          "All African elephants are treated as one species with no differences",
+          "The Asian elephant differs from the African only in its ears",
+          "The forest elephant is an Asian elephant living in Africa",
+          "An African elephant can be recognised by two projections on its trunk"
+        ],
+        "explanation": "Two finger-like projections at the trunk tip are a mark of the African elephant.",
+        "option_notes": [
+          "There are two African species: savanna and forest.",
+          "The back and trunk tip differ too.",
+          "The forest elephant is African.",
+          null
+        ]
+      },
+      "src_hash": "dc1265ff4718"
+    },
+    {
+      "id": "lsn:slon-1-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Male, female and age",
+        "cards": [
+          {
+            "heading": "Male or female?",
+            "body": "The sex of an African savanna elephant is judged from several features at once. A male's forehead is rounded in profile, a female's more angular. A male's tusks are thicker. A female has two mammary glands between the forelegs; they are easy to see from the end of the first pregnancy. The underside of a male's belly slopes down towards the hind legs, while a female's is more rounded. A male has no external scrotum: the testes are inside the body, so a male cannot be identified that way. Asian elephants differ: large tusks occur in males, and not in all of them."
+          },
+          {
+            "heading": "How old is it?",
+            "body": "Researchers in Amboseli divide elephants into age classes: calves (under 2 years), juveniles (2–5 years), adolescents (5–9), young adults (9–20), mature adults (20–40) and old adults (from 40); other authors draw the boundaries differently. Age is estimated from height, teeth and footprint length. In adult females, estimates from height and footprint length are inaccurate: their growth ends by 25–35 years."
+          },
+          {
+            "heading": "Recognising an old elephant",
+            "body": "In old elephants the back sags, the forehead looks wider and the temples become hollow. Age is harder to estimate in elephants without tusks."
+          }
+        ]
+      },
+      "src_hash": "544413551dd0"
+    },
+    {
+      "id": "ex:slon-1-2-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why can't a male be identified by an external scrotum?",
+        "options": [
+          "It appears in males only at the very end of life",
+          "There is no external scrotum: the testes are inside the body",
+          "Both males and females have it, so it does not reveal sex",
+          "It is hidden under the tail and visible only close up from behind"
+        ],
+        "explanation": "A male has no external scrotum: the testes are inside the body.",
+        "option_notes": [
+          "A male has no external scrotum at any age.",
+          null,
+          "Elephants have no external scrotum.",
+          "The testes are inside the body, not under the tail."
+        ]
+      },
+      "src_hash": "e03866bab1dc"
+    },
+    {
+      "id": "ex:slon-1-2-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "An adult savanna elephant's belly slopes down towards the hind legs. What is it most likely to be?",
+        "options": [
+          "An adult female",
+          "A calf in its first year",
+          "An old female without tusks",
+          "An adult male"
+        ],
+        "explanation": "A downward-sloping belly is a male feature; a female's belly is more rounded.",
+        "option_notes": [
+          "A female's belly is more rounded.",
+          "The question is about an adult elephant.",
+          "A female's belly is more rounded.",
+          null
+        ]
+      },
+      "src_hash": "dd54c353c700"
+    },
+    {
+      "id": "ex:slon-1-2-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "An observer has seen only a savanna elephant's tusks and wants to name its sex. What should they do?",
+        "options": [
+          "Look at other features too: forehead, belly, mammary glands",
+          "Call it a male straight away: only males have tusks",
+          "Call it a female if a small calf stands next to it",
+          "Measure the footprint length: it shows the sex at once"
+        ],
+        "explanation": "Sex is judged from several features at once, not from tusks alone.",
+        "option_notes": [
+          null,
+          "The card says a male's tusks are thicker, not that only males have them.",
+          "A nearby calf is not given as a sign of sex.",
+          "In the cards, footprint length is used to estimate age."
+        ]
+      },
+      "src_hash": "2d6e0338dc37"
+    },
+    {
+      "id": "ex:slon-1-2-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is an elephant's age estimated from?",
+        "options": [
+          "Tusk colour and trunk wrinkles",
+          "Height, teeth and footprint length",
+          "Ear span and tail thickness",
+          "Voice loudness and walking speed"
+        ],
+        "explanation": "Age is estimated from height, teeth and footprint length.",
+        "option_notes": [
+          "The card does not name these features.",
+          null,
+          "The card does not name these features.",
+          "The card does not name these features."
+        ]
+      },
+      "src_hash": "808b77cb881c"
+    },
+    {
+      "id": "ex:slon-1-2-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "For which elephants is an age estimate from height and footprint length inaccurate?",
+        "options": [
+          "Calves in their first year",
+          "Adolescents of either sex",
+          "Adult females",
+          "Males of any age"
+        ],
+        "explanation": "The age of an adult female cannot be judged accurately from height and footprint length.",
+        "option_notes": [
+          "Calves are not named in this caveat.",
+          "Adolescents are not named in this caveat.",
+          null,
+          "The caveat is about adult females."
+        ]
+      },
+      "src_hash": "a48f5bdcac97"
+    },
+    {
+      "id": "ex:slon-1-2-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "An elephant has a sagging back and hollow temples. What does this tell you?",
+        "options": [
+          "It is probably an old elephant",
+          "It is probably a calf",
+          "It is an Asian elephant",
+          "It is a forest elephant"
+        ],
+        "explanation": "A sagging back and hollow temples are signs of old age.",
+        "option_notes": [
+          null,
+          "These are signs of old age, not childhood.",
+          "These signs tell us about age, not species.",
+          "These signs tell us about age, not species."
+        ]
+      },
+      "src_hash": "e1af0ea6a290"
+    },
+    {
+      "id": "ex:slon-1-2-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which statement about elephant age is true?",
+        "options": [
+          "Scientists divide elephant ages in exactly the same way",
+          "An adult female's age is judged most accurately from height",
+          "Adult elephants are not divided into any age classes",
+          "Different authors draw the age class boundaries differently"
+        ],
+        "explanation": "The boundaries of age classes differ between authors.",
+        "option_notes": [
+          "Authors draw different boundaries.",
+          "For adult females the estimate is in fact inaccurate.",
+          "There are young, mature and old adults.",
+          null
+        ]
+      },
+      "src_hash": "d2a7ee984a39"
+    },
+    {
+      "id": "lsn:slon-1-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Size, ears and tusks",
+        "cards": [
+          {
+            "heading": "Who is bigger?",
+            "body": "Elephants are the largest land animals. Males are larger than females because they grow faster and for longer. In the African savanna elephant, females grow until about 25–35 years, while males keep growing until 50 and beyond."
+          },
+          {
+            "heading": "Ears as a passport",
+            "body": "Every elephant has its own pattern of veins, notches and holes in its ears. Researchers use these marks to tell one elephant from another. This method is described for savanna elephants with their large ears."
+          },
+          {
+            "heading": "Tusks",
+            "body": "Tusks are modified upper incisors. In male savanna elephants they grow throughout life, while in females growth may stop at around 40. Usually one of the two tusks is the \"working\" one. Not all elephants have tusks: Asian females have no true tusks, though they may have short stumps called tushes. Some African elephants are also tuskless."
+          }
+        ]
+      },
+      "src_hash": "37378a5e99d5"
+    },
+    {
+      "id": "ex:slon-1-3-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which animals are the largest on land?",
+        "options": [
+          "Giraffes",
+          "Elephants",
+          "Rhinoceroses",
+          "Hippopotamuses"
+        ],
+        "explanation": "Elephants are the largest land animals.",
+        "option_notes": [
+          "The largest land animals are elephants.",
+          null,
+          "The largest land animals are elephants.",
+          "The largest land animals are elephants."
+        ]
+      },
+      "src_hash": "5d8dfdb89a11"
+    },
+    {
+      "id": "ex:slon-1-3-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are male savanna elephants larger than females?",
+        "options": [
+          "They are born already adult-sized",
+          "Females stop eating altogether in old age",
+          "They grow only for the first ten years",
+          "They keep growing much longer"
+        ],
+        "explanation": "Males grow faster and longer than females.",
+        "option_notes": [
+          "Size builds up gradually over years.",
+          "What matters is how many years growth lasts.",
+          "Males grow until 50 and beyond.",
+          null
+        ]
+      },
+      "src_hash": "32db2b5fc8e9"
+    },
+    {
+      "id": "ex:slon-1-3-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Until about what age do female savanna elephants grow?",
+        "options": [
+          "Until about 25–35 years",
+          "Until about 5 years",
+          "Until about 12 years",
+          "Until about 70 years"
+        ],
+        "explanation": "Females grow until about 25–35 years.",
+        "option_notes": [
+          null,
+          "Females grow until about 25–35 years.",
+          "Females grow until about 25–35 years.",
+          "Females grow until about 25–35 years."
+        ]
+      },
+      "src_hash": "147b8e743e24"
+    },
+    {
+      "id": "ex:slon-1-3-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "A researcher wants to recognise a familiar savanna elephant. What should they look at?",
+        "options": [
+          "The colour of its skin just after a mud bath",
+          "How loudly it trumpets in the morning",
+          "The pattern of veins, notches and holes in its ears",
+          "The number of trees it is standing near"
+        ],
+        "explanation": "Each elephant has its own ear marks.",
+        "option_notes": [
+          "Colour after bathing depends on the mud.",
+          "The marks in question are on the ears.",
+          null,
+          "That is not a feature of the elephant itself."
+        ]
+      },
+      "src_hash": "2c4d1f597db3"
+    },
+    {
+      "id": "ex:slon-1-3-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are an elephant's tusks?",
+        "options": [
+          "Outgrowths of the lower jaw bones",
+          "Modified upper incisors",
+          "Overgrown lower canines",
+          "Hardened edges of the trunk"
+        ],
+        "explanation": "Tusks are modified upper incisors.",
+        "option_notes": [
+          "Tusks are teeth: upper incisors.",
+          null,
+          "They are incisors, and upper ones.",
+          "Tusks are teeth."
+        ]
+      },
+      "src_hash": "18a570eeecec"
+    },
+    {
+      "id": "ex:slon-1-3-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long do a male savanna elephant's tusks grow?",
+        "options": [
+          "Until a calf is born",
+          "Until five years of age",
+          "Until the skin is shed",
+          "Throughout the elephant's life"
+        ],
+        "explanation": "In male savanna elephants the tusks grow throughout life.",
+        "option_notes": [
+          "In males the tusks grow throughout life.",
+          "In males the tusks grow throughout life.",
+          "In males the tusks grow throughout life.",
+          null
+        ]
+      },
+      "src_hash": "fc78e8ffe2f8"
+    },
+    {
+      "id": "ex:slon-1-3-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "You are looking at an Asian elephant without tusks. Which of these is true?",
+        "options": [
+          "It may be a female",
+          "It is certainly a calf",
+          "It is not an elephant",
+          "It is certainly a male"
+        ],
+        "explanation": "Asian females have no true tusks.",
+        "option_notes": [
+          null,
+          "Asian females have no true tusks at any age.",
+          "Not all elephants have tusks.",
+          "Asian females have no true tusks."
+        ]
+      },
+      "src_hash": "007492226739"
+    },
+    {
+      "id": "lsn:slon-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Where elephants live",
+        "cards": [
+          {
+            "heading": "Africa",
+            "body": "Today elephants live in Africa south of the Sahara and in Asia, in scattered patches. The savanna elephant lives mainly in East and Southern Africa, in Central Africa only in the north, and in West Africa small scattered groups survive. The forest elephant lives in the rainforests of Central and West Africa."
+          },
+          {
+            "heading": "Asia",
+            "body": "Asian elephants live in separate populations cut off from one another in South and Southeast Asia. According to a 2015 estimate, about 60% of them live in India. Elephants live in very varied places, and in great heat they seek shade or water."
+          },
+          {
+            "heading": "Under threat",
+            "body": "In the IUCN assessment of 2021 the savanna elephant is \"Endangered\", while the forest elephant is on the brink of total disappearance (Critically Endangered). In 2020 the IUCN also assessed the Asian elephant as Endangered. The savanna elephant occupies only about 20% of its historical range."
+          }
+        ]
+      },
+      "src_hash": "8503457d6e5a"
+    },
+    {
+      "id": "ex:slon-1-4-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where in Africa do elephants live today?",
+        "options": [
+          "All over the Sahara",
+          "On the Mediterranean coast",
+          "South of the Sahara",
+          "Only on the island of Madagascar"
+        ],
+        "explanation": "African elephants live south of the Sahara.",
+        "option_notes": [
+          "Elephants live south of the Sahara.",
+          "Elephants live south of the Sahara.",
+          null,
+          "Elephants live south of the Sahara."
+        ]
+      },
+      "src_hash": "85c2123eb564"
+    },
+    {
+      "id": "ex:slon-1-4-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where does the forest elephant mainly live?",
+        "options": [
+          "In the forests of Central and West Africa",
+          "In the deserts of the far north of Africa",
+          "In the mountain forests of South America",
+          "On the steppes of East Asia"
+        ],
+        "explanation": "The forest elephant is a rainforest dweller.",
+        "option_notes": [
+          null,
+          "The forest elephant is tied to forest.",
+          "Elephants do not live in South America.",
+          "The forest elephant is an African species."
+        ]
+      },
+      "src_hash": "00b9d49b8120"
+    },
+    {
+      "id": "ex:slon-1-4-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which country do most Asian elephants live, according to the estimate?",
+        "options": [
+          "In Japan",
+          "In Kenya",
+          "In Egypt",
+          "In India"
+        ],
+        "explanation": "India has about 60% of Asian elephants.",
+        "option_notes": [
+          "About 60% are in India.",
+          "Kenya is in Africa.",
+          "About 60% are in India.",
+          null
+        ]
+      },
+      "src_hash": "ebbd144051e1"
+    },
+    {
+      "id": "ex:slon-1-4-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do elephants usually seek in great heat?",
+        "options": [
+          "Snow and ice",
+          "Shade or water",
+          "Sand and salt",
+          "Caves and moss"
+        ],
+        "explanation": "In heat they need shade or water.",
+        "option_notes": [
+          "In heat they need shade or water.",
+          null,
+          "In heat they need shade or water.",
+          "In heat they need shade or water."
+        ]
+      },
+      "src_hash": "70855223255b"
+    },
+    {
+      "id": "ex:slon-1-4-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which of the African elephants is under greater threat according to the IUCN?",
+        "options": [
+          "The savanna elephant",
+          "Both are safe",
+          "Both are already extinct",
+          "The forest elephant"
+        ],
+        "explanation": "The forest elephant is on the brink of total disappearance.",
+        "option_notes": [
+          "The savanna elephant is Endangered, while the forest elephant is on the brink of total disappearance.",
+          "The IUCN considers both species threatened.",
+          "Both species exist.",
+          null
+        ]
+      },
+      "src_hash": "81ebe89f6e11"
+    },
+    {
+      "id": "ex:slon-1-4-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the IUCN assess the Asian elephant in 2020?",
+        "options": [
+          "A species out of danger",
+          "An endangered species",
+          "An extinct species",
+          "A domestic breed"
+        ],
+        "explanation": "The Asian elephant is an endangered species.",
+        "option_notes": [
+          "The IUCN called it endangered.",
+          null,
+          "Asian elephants are still alive today.",
+          "It is a wild species under threat."
+        ]
+      },
+      "src_hash": "bc96a1027ed2"
+    },
+    {
+      "id": "ex:slon-1-4-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does it mean that the savanna elephant occupies about 20% of its historical range?",
+        "options": [
+          "It has lost most of its former land",
+          "Its land has grown fivefold over the centuries",
+          "There are exactly twenty elephants in all of Africa",
+          "It lives in twenty countries of the world"
+        ],
+        "explanation": "About a fifth of the range remains.",
+        "option_notes": [
+          null,
+          "20% is a fifth of what there was, not growth.",
+          "This is about area, not the number of animals.",
+          "This is about the share of area, not countries."
+        ]
+      },
+      "src_hash": "d9021564035b"
+    },
+    {
+      "id": "lsn:slon-2-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The trunk",
+        "cards": [
+          {
+            "heading": "Nose and lip",
+            "body": "The trunk is the nose and upper lip fused together, and there is not a single bone inside it. Its muscles run lengthwise, crosswise and diagonally, so the trunk can stretch, bend and twist."
+          },
+          {
+            "heading": "Hand and jug",
+            "body": "With the tip of its trunk an elephant can pick up even very small objects, such as a peanut. To drink, it sucks water into the trunk and then pours it into its mouth. The tip has sensitive hairs and nerve endings."
+          },
+          {
+            "heading": "Breathing and voice",
+            "body": "An elephant inhales most of its air, about 70%, through the trunk; this was measured in an Asian elephant. The trunk also works as a wind instrument: elephants trumpet and snort."
+          }
+        ]
+      },
+      "src_hash": "6a1318125ba5"
+    },
+    {
+      "id": "ex:slon-2-1-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the trunk develop from?",
+        "options": [
+          "From a lengthened lower jaw",
+          "From the fused nose and upper lip",
+          "From an overgrown tongue",
+          "From elongated forehead bones"
+        ],
+        "explanation": "The trunk is the nose and upper lip together.",
+        "option_notes": [
+          "The trunk is the nose and upper lip together.",
+          null,
+          "The trunk is the nose and upper lip together.",
+          "The trunk is the nose and upper lip together."
+        ]
+      },
+      "src_hash": "99ff14ca91ab"
+    },
+    {
+      "id": "ex:slon-2-1-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many bones are inside the trunk?",
+        "options": [
+          "One long one",
+          "A pair",
+          "Dozens of small ones",
+          "None"
+        ],
+        "explanation": "There are no bones in the trunk.",
+        "option_notes": [
+          "There are no bones in the trunk.",
+          "There are no bones in the trunk.",
+          "There are no bones in the trunk.",
+          null
+        ]
+      },
+      "src_hash": "4cb837cc8025"
+    },
+    {
+      "id": "ex:slon-2-1-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why can the trunk twist?",
+        "options": [
+          "Its muscles run in different directions",
+          "It has many small joints inside",
+          "It inflates with air like a balloon",
+          "The tusks turn it from below"
+        ],
+        "explanation": "Muscles running in different directions provide the movement.",
+        "option_notes": [
+          null,
+          "Muscles running in different directions provide the movement.",
+          "Muscles running in different directions provide the movement.",
+          "Muscles running in different directions provide the movement."
+        ]
+      },
+      "src_hash": "7642eeac5050"
+    },
+    {
+      "id": "ex:slon-2-1-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does an elephant drink using its trunk?",
+        "options": [
+          "Sucks water through the trunk straight into the stomach",
+          "Laps with the tip, as a cat does with its tongue",
+          "Draws water into the trunk and pours it into the mouth",
+          "Collects water with its ears and shakes it off"
+        ],
+        "explanation": "Water from the trunk is poured into the mouth.",
+        "option_notes": [
+          "Water from the trunk is poured into the mouth.",
+          "Water from the trunk is poured into the mouth.",
+          null,
+          "Water from the trunk is poured into the mouth."
+        ]
+      },
+      "src_hash": "c51c6f0a2790"
+    },
+    {
+      "id": "ex:slon-2-1-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What can an elephant pick up with the tip of its trunk?",
+        "options": [
+          "Only things bigger than a stone",
+          "Even a small peanut",
+          "Only tufts of grass",
+          "Nothing but tree branches"
+        ],
+        "explanation": "The tip can pick up very small things.",
+        "option_notes": [
+          "The tip can pick up very small things.",
+          null,
+          "The tip can pick up very small things.",
+          "The tip can pick up very small things."
+        ]
+      },
+      "src_hash": "3eb58362f424"
+    },
+    {
+      "id": "ex:slon-2-1-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does most of the air an elephant inhales pass through?",
+        "options": [
+          "The mouth",
+          "The skin",
+          "The ears",
+          "The trunk"
+        ],
+        "explanation": "About 70% of the air goes through the trunk.",
+        "option_notes": [
+          "About 70% of the air goes through the trunk.",
+          "About 70% of the air goes through the trunk.",
+          "About 70% of the air goes through the trunk.",
+          null
+        ]
+      },
+      "src_hash": "b975a487116d"
+    },
+    {
+      "id": "ex:slon-2-1-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "An elephant trumpets loudly. Which organ works as the instrument here?",
+        "options": [
+          "The trunk",
+          "The tail",
+          "The tusk",
+          "The foot"
+        ],
+        "explanation": "The trunk works as a wind instrument.",
+        "option_notes": [
+          null,
+          "The trunk works as a wind instrument.",
+          "The trunk works as a wind instrument.",
+          "The trunk works as a wind instrument."
+        ]
+      },
+      "src_hash": "3b9af7d0396e"
+    },
+    {
+      "id": "lsn:slon-2-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Ears: cooling and hearing",
+        "cards": [
+          {
+            "heading": "A living fan",
+            "body": "An elephant's ears are threaded with a dense network of blood vessels. In heat the elephant flaps its ears and the blood in them cools. In cold the vessels narrow and the ears are held against the body to keep warmth in."
+          },
+          {
+            "heading": "Low sounds",
+            "body": "Elephants hear very low sounds well, including infrasound, which people cannot hear. High sounds they hear poorly. The hearing experiments were done on an Asian elephant."
+          },
+          {
+            "heading": "Where is it coming from?",
+            "body": "To work out more precisely where a sound comes from, an elephant spreads its ears. Experiments showed that African elephants recognise the voices of familiar individuals up to two kilometres away."
+          }
+        ]
+      },
+      "src_hash": "579291284266"
+    },
+    {
+      "id": "ex:slon-2-2-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does an elephant flap its ears in the heat?",
+        "options": [
+          "To walk faster on sand",
+          "To shake off water after the river",
+          "To cool the blood in its ears",
+          "To trumpet louder"
+        ],
+        "explanation": "Flapping cools the blood.",
+        "option_notes": [
+          "Flapping cools the blood.",
+          "Flapping cools the blood.",
+          null,
+          "Flapping cools the blood."
+        ]
+      },
+      "src_hash": "5b0d31c28b86"
+    },
+    {
+      "id": "ex:slon-2-2-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What helps the ears give off heat?",
+        "options": [
+          "A dense network of blood vessels",
+          "A thick layer of fat under the skin",
+          "Large sweat glands",
+          "Long thick hair"
+        ],
+        "explanation": "There are many vessels in the ears.",
+        "option_notes": [
+          null,
+          "There are many vessels in the ears.",
+          "There are many vessels in the ears.",
+          "There are many vessels in the ears."
+        ]
+      },
+      "src_hash": "276dc87a367c"
+    },
+    {
+      "id": "ex:slon-2-2-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "A cold morning. What will an elephant probably do with its ears?",
+        "options": [
+          "Spread them wider",
+          "Hold them against its body",
+          "Flap them more often",
+          "Dip them in water"
+        ],
+        "explanation": "In cold the ears are held close to save warmth.",
+        "option_notes": [
+          "In cold the ears are held close to save warmth.",
+          null,
+          "In cold the ears are held close to save warmth.",
+          "In cold the ears are held close to save warmth."
+        ]
+      },
+      "src_hash": "73b515eadb50"
+    },
+    {
+      "id": "ex:slon-2-2-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which sounds do elephants hear especially well?",
+        "options": [
+          "Very high ones",
+          "The squeaking of mice",
+          "The whistling of bats",
+          "Very low ones"
+        ],
+        "explanation": "Elephants are strong at low frequencies.",
+        "option_notes": [
+          "Elephants are strong at low frequencies.",
+          "Elephants are strong at low frequencies.",
+          "Elephants are strong at low frequencies.",
+          null
+        ]
+      },
+      "src_hash": "c256fa5ca479"
+    },
+    {
+      "id": "ex:slon-2-2-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is infrasound in this lesson?",
+        "options": [
+          "A high whistle only dogs can hear",
+          "A very loud cry at close range",
+          "A low sound that people cannot hear",
+          "An echo coming back from rocks"
+        ],
+        "explanation": "Infrasound is below the threshold of human hearing.",
+        "option_notes": [
+          "Infrasound is below the threshold of human hearing.",
+          "Infrasound is below the threshold of human hearing.",
+          null,
+          "Infrasound is below the threshold of human hearing."
+        ]
+      },
+      "src_hash": "25b241548785"
+    },
+    {
+      "id": "ex:slon-2-2-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does an elephant spread its ears when listening?",
+        "options": [
+          "To judge more precisely where the sound comes from",
+          "To shade its eyes from the sun",
+          "To make the sound much quieter",
+          "To drive away insects"
+        ],
+        "explanation": "This is how an elephant finds the direction.",
+        "option_notes": [
+          null,
+          "This is how an elephant finds the direction.",
+          "This is how an elephant finds the direction.",
+          "This is how an elephant finds the direction."
+        ]
+      },
+      "src_hash": "72a55b156b02"
+    },
+    {
+      "id": "ex:slon-2-2-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what distance can elephants recognise familiar voices?",
+        "options": [
+          "Up to twenty metres",
+          "Up to two kilometres",
+          "Up to a hundred kilometres",
+          "Only right up close"
+        ],
+        "explanation": "Experiments showed up to two kilometres.",
+        "option_notes": [
+          "Experiments showed up to two kilometres.",
+          null,
+          "Experiments showed up to two kilometres.",
+          "Experiments showed up to two kilometres."
+        ]
+      },
+      "src_hash": "f9d74f3ba897"
+    },
+    {
+      "id": "lsn:slon-2-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Skin and feet",
+        "cards": [
+          {
+            "heading": "Thick but sensitive",
+            "body": "On the back an elephant's skin is several centimetres thick, but behind the ears and around the mouth it is thin, almost like paper. Despite its rough look, the skin is very sensitive to touch."
+          },
+          {
+            "heading": "Mud baths",
+            "body": "There are no sweat glands in the skin of the body and trunk. To cool and protect themselves, elephants spray water over themselves, wallow in mud and dust themselves. Skin folds also help with cooling."
+          },
+          {
+            "heading": "On tiptoe",
+            "body": "An elephant stands so that its toe bones do not touch the ground: beneath them is a large springy fat pad. It softens impacts and lets the animal walk almost silently."
+          }
+        ]
+      },
+      "src_hash": "7594be969805"
+    },
+    {
+      "id": "ex:slon-2-3-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where is an elephant's skin especially thin?",
+        "options": [
+          "On the back and the top of the head",
+          "On the soles of all feet",
+          "All over the back and flanks",
+          "Behind the ears and around the mouth"
+        ],
+        "explanation": "There the skin is almost like paper.",
+        "option_notes": [
+          "There the skin is almost like paper.",
+          "There the skin is almost like paper.",
+          "There the skin is almost like paper.",
+          null
+        ]
+      },
+      "src_hash": "b6821ce70153"
+    },
+    {
+      "id": "ex:slon-2-3-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Does an elephant feel a light touch on its skin?",
+        "options": [
+          "No, the skin is like dead armour",
+          "Yes, the skin is very sensitive",
+          "It feels only with its ears",
+          "Only very hard blows"
+        ],
+        "explanation": "The skin is sensitive, though it looks rough.",
+        "option_notes": [
+          "The skin is sensitive, though it looks rough.",
+          null,
+          "The skin is sensitive, though it looks rough.",
+          "The skin is sensitive, though it looks rough."
+        ]
+      },
+      "src_hash": "17c1e396ed28"
+    },
+    {
+      "id": "ex:slon-2-3-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is missing from the skin of an elephant's body?",
+        "options": [
+          "Folds",
+          "Nerves",
+          "Sweat glands",
+          "Sensory hairs"
+        ],
+        "explanation": "There are no sweat glands on the body.",
+        "option_notes": [
+          "There are no sweat glands on the body.",
+          "There are no sweat glands on the body.",
+          null,
+          "There are no sweat glands on the body."
+        ]
+      },
+      "src_hash": "879fa0da3863"
+    },
+    {
+      "id": "ex:slon-2-3-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "It is hot and an elephant climbs into the mud. Why?",
+        "options": [
+          "To cool down and protect its skin",
+          "To hide its tusks from people",
+          "To become heavier and stronger",
+          "To warm up before night"
+        ],
+        "explanation": "Mud cools and protects.",
+        "option_notes": [
+          null,
+          "Mud cools and protects.",
+          "Mud cools and protects.",
+          "Mud cools and protects."
+        ]
+      },
+      "src_hash": "1016ccd0fe66"
+    },
+    {
+      "id": "ex:slon-2-3-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What else are the skin folds for?",
+        "options": [
+          "They store food",
+          "They replace sight",
+          "They hold the tusks",
+          "They help with cooling"
+        ],
+        "explanation": "Folds help regulate heat.",
+        "option_notes": [
+          "Folds help regulate heat.",
+          "Folds help regulate heat.",
+          "Folds help regulate heat.",
+          null
+        ]
+      },
+      "src_hash": "5b1c646c5f3a"
+    },
+    {
+      "id": "ex:slon-2-3-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What lies beneath an elephant's toe bones?",
+        "options": [
+          "A hard hoof like a horse's",
+          "A large springy fat pad",
+          "A hollow bony ball of air",
+          "A flat bone across the whole sole"
+        ],
+        "explanation": "The bones rest on a fat pad.",
+        "option_notes": [
+          "The bones rest on a fat pad.",
+          null,
+          "The bones rest on a fat pad.",
+          "The bones rest on a fat pad."
+        ]
+      },
+      "src_hash": "c4f6d68623ba"
+    },
+    {
+      "id": "ex:slon-2-3-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does a huge elephant walk almost silently?",
+        "options": [
+          "It steps only on soft moss",
+          "Its legs do not touch the ground",
+          "The pad in the foot softens each step",
+          "It walks only at night"
+        ],
+        "explanation": "The fat pad absorbs impacts.",
+        "option_notes": [
+          "The fat pad absorbs impacts.",
+          "The fat pad absorbs impacts.",
+          null,
+          "The fat pad absorbs impacts."
+        ]
+      },
+      "src_hash": "e56370d38528"
+    },
+    {
+      "id": "lsn:slon-2-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Teeth",
+        "cards": [
+          {
+            "heading": "Six sets",
+            "body": "Over its life an elephant goes through six sets of molars, four teeth in each. Every new tooth is larger than the one before."
+          },
+          {
+            "heading": "A conveyor belt",
+            "body": "A new molar grows not from below but from behind: it moves slowly forward and pushes out the worn one. When the last set wears down, a wild elephant can no longer chew and dies of starvation."
+          },
+          {
+            "heading": "The pattern on a tooth",
+            "body": "The pattern on the chewing surface gives the elephant away: in African elephants it looks like diamonds, in Asian ones like narrow parallel loops. And tusks are not canines but overgrown upper incisors."
+          }
+        ]
+      },
+      "src_hash": "0b34fc5fa139"
+    },
+    {
+      "id": "ex:slon-2-4-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many sets of molars does an elephant go through in its life?",
+        "options": [
+          "Six",
+          "One",
+          "Two",
+          "Twenty"
+        ],
+        "explanation": "There are six sets.",
+        "option_notes": [
+          null,
+          "There are six sets.",
+          "There are six sets.",
+          "There are six sets."
+        ]
+      },
+      "src_hash": "996b1049139b"
+    },
+    {
+      "id": "ex:slon-2-4-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is each new molar like?",
+        "options": [
+          "Smaller than the one before",
+          "Exactly the same",
+          "Larger than the one before",
+          "Sharper than a canine"
+        ],
+        "explanation": "The new tooth is larger.",
+        "option_notes": [
+          "The new tooth is larger.",
+          "The new tooth is larger.",
+          null,
+          "The new tooth is larger."
+        ]
+      },
+      "src_hash": "ef90d8bd1d79"
+    },
+    {
+      "id": "ex:slon-2-4-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where does an elephant's new molar grow from?",
+        "options": [
+          "From below, as in people",
+          "From the side, out of the cheek",
+          "From the front, from the tusk",
+          "From behind, moving forward"
+        ],
+        "explanation": "The teeth advance from behind like a conveyor belt.",
+        "option_notes": [
+          "The teeth advance from behind like a conveyor belt.",
+          "The teeth advance from behind like a conveyor belt.",
+          "The teeth advance from behind like a conveyor belt.",
+          null
+        ]
+      },
+      "src_hash": "caa5bd37b817"
+    },
+    {
+      "id": "ex:slon-2-4-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happens to a worn tooth?",
+        "options": [
+          "It grows back",
+          "The next one pushes it out",
+          "It turns into a tusk",
+          "It stays for good"
+        ],
+        "explanation": "The new tooth pushes out the old one.",
+        "option_notes": [
+          "The new tooth pushes out the old one.",
+          null,
+          "The new tooth pushes out the old one.",
+          "The new tooth pushes out the old one."
+        ]
+      },
+      "src_hash": "f7c11328a8dd"
+    },
+    {
+      "id": "ex:slon-2-4-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is wearing down the last set dangerous?",
+        "options": [
+          "The elephant can no longer chew its food",
+          "The elephant loses hearing and sight",
+          "The tusks fall out at once",
+          "The trunk stops drinking"
+        ],
+        "explanation": "It cannot live without teeth.",
+        "option_notes": [
+          null,
+          "It cannot live without teeth.",
+          "It cannot live without teeth.",
+          "It cannot live without teeth."
+        ]
+      },
+      "src_hash": "c1cf9004a809"
+    },
+    {
+      "id": "ex:slon-2-4-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "A tooth shows diamond shapes. Which elephant is it most likely from?",
+        "options": [
+          "An Asian one",
+          "A mammoth",
+          "An African one",
+          "Any calf"
+        ],
+        "explanation": "Diamonds are a mark of African elephants.",
+        "option_notes": [
+          "Diamonds are a mark of African elephants.",
+          "Diamonds are a mark of African elephants.",
+          null,
+          "Diamonds are a mark of African elephants."
+        ]
+      },
+      "src_hash": "e962628f3dfe"
+    },
+    {
+      "id": "ex:slon-2-4-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What kind of teeth are tusks?",
+        "options": [
+          "Lower canines",
+          "Molars",
+          "Milk canines",
+          "Upper incisors"
+        ],
+        "explanation": "Tusks are incisors.",
+        "option_notes": [
+          "Tusks are incisors.",
+          "Tusks are incisors.",
+          "Tusks are incisors.",
+          null
+        ]
+      },
+      "src_hash": "7b0b6f7a683f"
+    },
+    {
+      "id": "lsn:slon-2-5",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Smell, sight and the trembling ground",
+        "cards": [
+          {
+            "heading": "The leading sense",
+            "body": "Smell is probably the elephant's best developed sense. To catch a distant scent, an elephant raises its trunk like a periscope and turns the tip. It also analyses smells with a special organ in the roof of the mouth."
+          },
+          {
+            "heading": "Sight",
+            "body": "An adult elephant's eyeball is almost the same size as a human's. Elephants probably see best at dusk and worse in bright light. They are quick to notice sudden movements."
+          },
+          {
+            "heading": "Hearing with the feet",
+            "body": "When an elephant rumbles low, part of the sound goes into the ground as vibrations. Other elephants can pick them up with their feet. This has been shown in experiments with African savanna elephants."
+          }
+        ]
+      },
+      "src_hash": "3aa555014b62"
+    },
+    {
+      "id": "ex:slon-2-5-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which sense is probably more developed in elephants than the others?",
+        "options": [
+          "Sight",
+          "Taste",
+          "Smell",
+          "Colour vision"
+        ],
+        "explanation": "The leading sense is smell.",
+        "option_notes": [
+          "The leading sense is smell.",
+          "The leading sense is smell.",
+          null,
+          "The leading sense is smell."
+        ]
+      },
+      "src_hash": "0510bd9a5dc9"
+    },
+    {
+      "id": "ex:slon-2-5-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "An elephant has raised its trunk and is turning the tip. What is it doing?",
+        "options": [
+          "Catching scents from far away",
+          "Warming its trunk in the sun",
+          "Drying it after the river",
+          "Scratching its back"
+        ],
+        "explanation": "This is how it smells the air.",
+        "option_notes": [
+          null,
+          "This is how it smells the air.",
+          "This is how it smells the air.",
+          "This is how it smells the air."
+        ]
+      },
+      "src_hash": "38543aceba67"
+    },
+    {
+      "id": "ex:slon-2-5-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where else, besides the nose, does an elephant analyse smells?",
+        "options": [
+          "With sensitive hairs on its tail",
+          "With a special organ in the roof of the mouth",
+          "With the skin on the tips of its ears",
+          "With the surface of its tusks"
+        ],
+        "explanation": "There is a special organ in the roof of the mouth.",
+        "option_notes": [
+          "There is a special organ in the roof of the mouth.",
+          null,
+          "There is a special organ in the roof of the mouth.",
+          "There is a special organ in the roof of the mouth."
+        ]
+      },
+      "src_hash": "566a79b85dae"
+    },
+    {
+      "id": "ex:slon-2-5-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How big is an adult elephant's eyeball?",
+        "options": [
+          "As big as a football",
+          "As small as a pea",
+          "Bigger than a human head",
+          "Almost like a human's"
+        ],
+        "explanation": "The eyeball is almost like a human one.",
+        "option_notes": [
+          "The eyeball is almost like a human one.",
+          "The eyeball is almost like a human one.",
+          "The eyeball is almost like a human one.",
+          null
+        ]
+      },
+      "src_hash": "e1c1b5a76ef4"
+    },
+    {
+      "id": "ex:slon-2-5-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When do elephants probably see best?",
+        "options": [
+          "At bright midday",
+          "Looking into the sun",
+          "At dusk",
+          "In the total darkness of a cave"
+        ],
+        "explanation": "Best of all at dusk.",
+        "option_notes": [
+          "Best of all at dusk.",
+          "Best of all at dusk.",
+          null,
+          "Best of all at dusk."
+        ]
+      },
+      "src_hash": "69c869a815fa"
+    },
+    {
+      "id": "ex:slon-2-5-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where does part of an elephant's low rumble go?",
+        "options": [
+          "Into the ground",
+          "Into the clouds",
+          "Into the tusks",
+          "Into the water in its mouth"
+        ],
+        "explanation": "Part of the sound travels through the ground.",
+        "option_notes": [
+          null,
+          "Part of the sound travels through the ground.",
+          "Part of the sound travels through the ground.",
+          "Part of the sound travels through the ground."
+        ]
+      },
+      "src_hash": "772d755a28bf"
+    },
+    {
+      "id": "ex:slon-2-5-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What can elephants use to pick up ground vibrations?",
+        "options": [
+          "Their tail",
+          "Their feet",
+          "Their tusks",
+          "Their eyelashes"
+        ],
+        "explanation": "Vibrations are felt with the feet.",
+        "option_notes": [
+          "Vibrations are felt with the feet.",
+          null,
+          "Vibrations are felt with the feet.",
+          "Vibrations are felt with the feet."
+        ]
+      },
+      "src_hash": "6102c9107cc2"
+    },
+    {
+      "id": "lsn:slon-3-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "What and how much they eat",
+        "cards": [
+          {
+            "heading": "A huge appetite",
+            "body": "An adult elephant eats roughly 150–350 kg of plants a day. Finding food and eating takes up most of the day. Researchers' estimates of appetite differ slightly."
+          },
+          {
+            "heading": "A varied menu",
+            "body": "Elephants eat grass, leaves, branches, bark and fruit, and change their diet with the seasons: more grass in the rainy season, more trees and shrubs in the dry season."
+          },
+          {
+            "heading": "How they get it",
+            "body": "An elephant plucks tufts of grass and picks out fruit with its trunk, and strips bark from trees. It may knock grass against its forelegs to shake off soil."
+          }
+        ]
+      },
+      "src_hash": "64c7069b1c8b"
+    },
+    {
+      "id": "ex:slon-3-1-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much plant food does an adult elephant eat a day?",
+        "options": [
+          "About 5–10 kg",
+          "About 20–30 kg",
+          "About 150–350 kg",
+          "About two tonnes"
+        ],
+        "explanation": "It is 150–350 kg a day.",
+        "option_notes": [
+          "It is 150–350 kg a day.",
+          "It is 150–350 kg a day.",
+          null,
+          "It is 150–350 kg a day."
+        ]
+      },
+      "src_hash": "34013219506b"
+    },
+    {
+      "id": "ex:slon-3-1-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much time does an elephant spend on food?",
+        "options": [
+          "Most of the day",
+          "About one hour",
+          "Only the early morning",
+          "One day a week"
+        ],
+        "explanation": "Food takes up most of the day.",
+        "option_notes": [
+          null,
+          "Food takes up most of the day.",
+          "Food takes up most of the day.",
+          "Food takes up most of the day."
+        ]
+      },
+      "src_hash": "854f66b6333a"
+    },
+    {
+      "id": "ex:slon-3-1-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is an elephant's menu?",
+        "options": [
+          "Only grass all year round",
+          "Grass, leaves, branches, bark and fruit",
+          "Meat of small animals and fish",
+          "Nothing but tree fruit"
+        ],
+        "explanation": "The menu is plant-based and varied.",
+        "option_notes": [
+          "The menu is plant-based and varied.",
+          null,
+          "The menu is plant-based and varied.",
+          "The menu is plant-based and varied."
+        ]
+      },
+      "src_hash": "341e692bc23c"
+    },
+    {
+      "id": "ex:slon-3-1-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is there more of in the diet in the rainy season?",
+        "options": [
+          "Bark",
+          "Dry branches",
+          "Stones",
+          "Grass"
+        ],
+        "explanation": "Grass predominates in the rains.",
+        "option_notes": [
+          "Grass predominates in the rains.",
+          "Grass predominates in the rains.",
+          "Grass predominates in the rains.",
+          null
+        ]
+      },
+      "src_hash": "89d0e3459251"
+    },
+    {
+      "id": "ex:slon-3-1-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "The dry season has come. What will an elephant eat more often?",
+        "options": [
+          "Fresh meadow grass",
+          "Water snails",
+          "Trees and shrubs",
+          "Snow and ice"
+        ],
+        "explanation": "In the dry season the share of woody plants grows.",
+        "option_notes": [
+          "In the dry season the share of woody plants grows.",
+          "In the dry season the share of woody plants grows.",
+          null,
+          "In the dry season the share of woody plants grows."
+        ]
+      },
+      "src_hash": "9995ba877278"
+    },
+    {
+      "id": "ex:slon-3-1-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does an elephant use to pluck tufts of grass?",
+        "options": [
+          "Its trunk",
+          "Its tail",
+          "Its ears",
+          "Its forehead"
+        ],
+        "explanation": "Grass is plucked with the trunk.",
+        "option_notes": [
+          null,
+          "Grass is plucked with the trunk.",
+          "Grass is plucked with the trunk.",
+          "Grass is plucked with the trunk."
+        ]
+      },
+      "src_hash": "8ac933402362"
+    },
+    {
+      "id": "ex:slon-3-1-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "An elephant knocks a tuft of grass against its leg. Why?",
+        "options": [
+          "To call the herd",
+          "To shake off soil",
+          "To warm the grass",
+          "To sharpen its tusks"
+        ],
+        "explanation": "This is how food is cleaned.",
+        "option_notes": [
+          "This is how food is cleaned.",
+          null,
+          "This is how food is cleaned.",
+          "This is how food is cleaned."
+        ]
+      },
+      "src_hash": "bcd805e2277c"
+    },
+    {
+      "id": "lsn:slon-3-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Water and salt",
+        "cards": [
+          {
+            "heading": "How much they drink",
+            "body": "An adult elephant needs about 100–160 litres of water a day. It usually drinks at least once a day, but in desert areas during drought elephants can go several days without water. They dig holes in sandy riverbeds."
+          },
+          {
+            "heading": "A store in the throat",
+            "body": "At the base of the tongue there is a pharyngeal pouch holding a reserve of water. In heat the elephant draws this water out with its trunk and sprays itself."
+          },
+          {
+            "heading": "The hunt for salt",
+            "body": "Elephants need salt, so they visit salt licks and eat sodium-rich soil. In the caves of Mount Elgon in Kenya they break off pieces of salty rock with their tusks."
+          }
+        ]
+      },
+      "src_hash": "bc8bfdde821c"
+    },
+    {
+      "id": "ex:slon-3-2-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much water a day does an adult elephant need?",
+        "options": [
+          "About 2–3 litres",
+          "About 10 litres",
+          "About five tonnes",
+          "About 100–160 litres"
+        ],
+        "explanation": "It is 100–160 litres.",
+        "option_notes": [
+          "It is 100–160 litres.",
+          "It is 100–160 litres.",
+          "It is 100–160 litres.",
+          null
+        ]
+      },
+      "src_hash": "9377aa2820b5"
+    },
+    {
+      "id": "ex:slon-3-2-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What can an elephant do in a drought to find water?",
+        "options": [
+          "Squeeze water from stones",
+          "Dig a hole in a sandy riverbed",
+          "Wait for snow in the mountains",
+          "Drink from sea waves"
+        ],
+        "explanation": "Elephants dig holes in riverbeds.",
+        "option_notes": [
+          "Elephants dig holes in riverbeds.",
+          null,
+          "Elephants dig holes in riverbeds.",
+          "Elephants dig holes in riverbeds."
+        ]
+      },
+      "src_hash": "ee1a5c79c4b0"
+    },
+    {
+      "id": "ex:slon-3-2-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where does an elephant keep a reserve of water?",
+        "options": [
+          "In a hump on its back",
+          "Inside hollow tusks",
+          "In a pouch at the base of the tongue",
+          "In the folds of its ears"
+        ],
+        "explanation": "It is the pharyngeal pouch.",
+        "option_notes": [
+          "It is the pharyngeal pouch.",
+          "It is the pharyngeal pouch.",
+          null,
+          "It is the pharyngeal pouch."
+        ]
+      },
+      "src_hash": "0b1ac1db5264"
+    },
+    {
+      "id": "ex:slon-3-2-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "It is hot and there is no water nearby. What can an elephant do?",
+        "options": [
+          "Draw water from its throat and spray itself",
+          "Shed some skin to cool down",
+          "Bury itself in a pile of dry leaves",
+          "Breathe only through its mouth like a dog"
+        ],
+        "explanation": "It takes water from the pharyngeal pouch.",
+        "option_notes": [
+          null,
+          "It takes water from the pharyngeal pouch.",
+          "It takes water from the pharyngeal pouch.",
+          "It takes water from the pharyngeal pouch."
+        ]
+      },
+      "src_hash": "82a2a509482f"
+    },
+    {
+      "id": "ex:slon-3-2-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do elephants eat certain soil?",
+        "options": [
+          "To become heavier",
+          "To sharpen their teeth",
+          "To warm up",
+          "To get salt"
+        ],
+        "explanation": "The soil contains sodium.",
+        "option_notes": [
+          "The soil contains sodium.",
+          "The soil contains sodium.",
+          "The soil contains sodium.",
+          null
+        ]
+      },
+      "src_hash": "2d213e83a9ad"
+    },
+    {
+      "id": "ex:slon-3-2-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is a salt lick in this lesson?",
+        "options": [
+          "A tree with bitter salty bark",
+          "A place where elephants get salt",
+          "A deep river full of fish",
+          "A night shelter for the whole herd"
+        ],
+        "explanation": "They go there for salt.",
+        "option_notes": [
+          "They go there for salt.",
+          null,
+          "They go there for salt.",
+          "They go there for salt."
+        ]
+      },
+      "src_hash": "106efd6f4093"
+    },
+    {
+      "id": "ex:slon-3-2-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do elephants use to break off salty rock in caves?",
+        "options": [
+          "Their tail",
+          "Their ears",
+          "Their tusks",
+          "Their eyelashes"
+        ],
+        "explanation": "The rock is broken off with the tusks.",
+        "option_notes": [
+          "The rock is broken off with the tusks.",
+          "The rock is broken off with the tusks.",
+          null,
+          "The rock is broken off with the tusks."
+        ]
+      },
+      "src_hash": "a6f83e1df2a7"
+    },
+    {
+      "id": "lsn:slon-3-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Digestion and sleep",
+        "cards": [
+          {
+            "heading": "A fast gut",
+            "body": "An elephant does most of its digesting in the large intestine with the help of microbes. Food passes through quickly, in a little over a day, and less than half of it is digested."
+          },
+          {
+            "heading": "What comes out",
+            "body": "Because of this, elephant dung is very fibrous and appears many times a day. Elephants have no gall bladder."
+          },
+          {
+            "heading": "Short sleep",
+            "body": "Adult wild elephants sleep only about 2–4 hours a day. By day they often doze standing, and at night they may lie down on their side. Calves sleep longer than adults."
+          }
+        ]
+      },
+      "src_hash": "0015fc64ca74"
+    },
+    {
+      "id": "ex:slon-3-3-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where does an elephant do most of its digesting?",
+        "options": [
+          "In the large intestine",
+          "In the mouth",
+          "In the trunk",
+          "In the pharyngeal pouch"
+        ],
+        "explanation": "Microbes work in the large intestine.",
+        "option_notes": [
+          null,
+          "Microbes work in the large intestine.",
+          "Microbes work in the large intestine.",
+          "Microbes work in the large intestine."
+        ]
+      },
+      "src_hash": "6fe35ff4234e"
+    },
+    {
+      "id": "ex:slon-3-3-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of the food is digested?",
+        "options": [
+          "All of it without remainder",
+          "Almost all",
+          "Less than half",
+          "None at all"
+        ],
+        "explanation": "Less than half is absorbed.",
+        "option_notes": [
+          "Less than half is absorbed.",
+          "Less than half is absorbed.",
+          null,
+          "Less than half is absorbed."
+        ]
+      },
+      "src_hash": "4b48f951c0ee"
+    },
+    {
+      "id": "ex:slon-3-3-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is elephant dung so fibrous?",
+        "options": [
+          "Elephants swallow dry hair",
+          "Elephants eat only stones",
+          "The stomach weaves threads",
+          "Much of the food is not digested"
+        ],
+        "explanation": "Undigested fibres come out.",
+        "option_notes": [
+          "Undigested fibres come out.",
+          "Undigested fibres come out.",
+          "Undigested fibres come out.",
+          null
+        ]
+      },
+      "src_hash": "0fb1143bf950"
+    },
+    {
+      "id": "ex:slon-3-3-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which organ do elephants lack?",
+        "options": [
+          "The large intestine",
+          "The gall bladder",
+          "The pancreas",
+          "The urinary bladder"
+        ],
+        "explanation": "There is no gall bladder.",
+        "option_notes": [
+          "There is no gall bladder.",
+          null,
+          "There is no gall bladder.",
+          "There is no gall bladder."
+        ]
+      },
+      "src_hash": "bc1ffff3193e"
+    },
+    {
+      "id": "ex:slon-3-3-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long does an adult wild elephant sleep?",
+        "options": [
+          "About 2–4 hours a day",
+          "About 12–14 hours",
+          "The whole winter through",
+          "Exactly half the year"
+        ],
+        "explanation": "Sleep is short.",
+        "option_notes": [
+          null,
+          "Sleep is short.",
+          "Sleep is short.",
+          "Sleep is short."
+        ]
+      },
+      "src_hash": "11a2b0f12185"
+    },
+    {
+      "id": "ex:slon-3-3-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do adult elephants often doze by day?",
+        "options": [
+          "Hanging from a branch",
+          "Lying in water",
+          "Standing up",
+          "On their backs"
+        ],
+        "explanation": "By day they doze standing.",
+        "option_notes": [
+          "By day they doze standing.",
+          "By day they doze standing.",
+          null,
+          "By day they doze standing."
+        ]
+      },
+      "src_hash": "8a6794e93cde"
+    },
+    {
+      "id": "ex:slon-3-3-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who sleeps longer?",
+        "options": [
+          "Adult females",
+          "Adult males",
+          "All the same",
+          "Calves"
+        ],
+        "explanation": "Young ones sleep more.",
+        "option_notes": [
+          "Young ones sleep more.",
+          "Young ones sleep more.",
+          "Young ones sleep more.",
+          null
+        ]
+      },
+      "src_hash": "514024117ca7"
+    },
+    {
+      "id": "lsn:slon-4-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Family and matriarch",
+        "cards": [
+          {
+            "heading": "Who is in the family",
+            "body": "In savanna elephants, females stay in their birth family for life, while males gradually leave as they grow up. The family is led by the matriarch, usually the oldest female."
+          },
+          {
+            "heading": "Splitting and rejoining",
+            "body": "A family may split for a few hours or days and then gather again. When food is plentiful, families come together in large aggregations, and in drought they move in small groups."
+          },
+          {
+            "heading": "Beyond the family",
+            "body": "There are further levels above the family: some closely related families form bond groups, and families sharing a home range belong to a clan. Forest and Asian elephant families are usually smaller."
+          }
+        ]
+      },
+      "src_hash": "2bc0cee1597d"
+    },
+    {
+      "id": "ex:slon-4-1-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who stays in the birth family for life?",
+        "options": [
+          "Males",
+          "Only the biggest bull",
+          "Females",
+          "None of the calves"
+        ],
+        "explanation": "Females do not leave.",
+        "option_notes": [
+          "Females do not leave.",
+          "Females do not leave.",
+          null,
+          "Females do not leave."
+        ]
+      },
+      "src_hash": "98ef1557b0a4"
+    },
+    {
+      "id": "ex:slon-4-1-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happens to young males?",
+        "options": [
+          "They gradually leave the family",
+          "They become matriarchs",
+          "They stay forever",
+          "They lead the family"
+        ],
+        "explanation": "Males leave in time.",
+        "option_notes": [
+          null,
+          "Males leave in time.",
+          "Males leave in time.",
+          "Males leave in time."
+        ]
+      },
+      "src_hash": "aa3d65569a91"
+    },
+    {
+      "id": "ex:slon-4-1-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who is the matriarch?",
+        "options": [
+          "The youngest male in the herd",
+          "The senior female who leads the family",
+          "The noisiest calf",
+          "A lone old bull"
+        ],
+        "explanation": "The matriarch is usually the oldest female.",
+        "option_notes": [
+          "The matriarch is usually the oldest female.",
+          null,
+          "The matriarch is usually the oldest female.",
+          "The matriarch is usually the oldest female."
+        ]
+      },
+      "src_hash": "cc9e0c6db75e"
+    },
+    {
+      "id": "ex:slon-4-1-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "A family has split up for two days. What does it mean?",
+        "options": [
+          "The family has broken up and will not reunite",
+          "The matriarch has driven half of it away for good",
+          "The females quarrelled and became enemies",
+          "This is normal: they will gather again later"
+        ],
+        "explanation": "Elephants split up and come back together.",
+        "option_notes": [
+          "Elephants split up and come back together.",
+          "Elephants split up and come back together.",
+          "Elephants split up and come back together.",
+          null
+        ]
+      },
+      "src_hash": "c220c25d77d7"
+    },
+    {
+      "id": "ex:slon-4-1-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When do families come together in large aggregations?",
+        "options": [
+          "In severe drought",
+          "When there is no water",
+          "When food is plentiful",
+          "Only during sleep"
+        ],
+        "explanation": "Aggregations occur in times of plenty.",
+        "option_notes": [
+          "Aggregations occur in times of plenty.",
+          "Aggregations occur in times of plenty.",
+          null,
+          "Aggregations occur in times of plenty."
+        ]
+      },
+      "src_hash": "254305e7dc19"
+    },
+    {
+      "id": "ex:slon-4-1-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What links closely related families?",
+        "options": [
+          "Bond groups",
+          "Bands of males",
+          "Seasonal pairs",
+          "Troops of calves"
+        ],
+        "explanation": "This is the next level after the family.",
+        "option_notes": [
+          null,
+          "This is the next level after the family.",
+          "This is the next level after the family.",
+          "This is the next level after the family."
+        ]
+      },
+      "src_hash": "8606abbe1b1c"
+    },
+    {
+      "id": "ex:slon-4-1-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Whose families are usually smaller than savanna elephant families?",
+        "options": [
+          "Those of mammoths and steppe bison",
+          "Those of forest and Asian elephants",
+          "Savanna families during the rains",
+          "Families led by a matriarch"
+        ],
+        "explanation": "Their family groups are smaller.",
+        "option_notes": [
+          "Their family groups are smaller.",
+          null,
+          "Their family groups are smaller.",
+          "Their family groups are smaller."
+        ]
+      },
+      "src_hash": "4fecc4186950"
+    },
+    {
+      "id": "lsn:slon-4-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Males and musth",
+        "cards": [
+          {
+            "heading": "Leaving home",
+            "body": "On average, by about 14 years male savanna elephants leave their birth family and stay with other young males or with another family. Outside breeding periods adult males retire to their own \"bull areas\" and put on weight."
+          },
+          {
+            "heading": "What musth is",
+            "body": "Musth is a state that adult males enter from time to time: testosterone and aggression rise. The signs are visible: swollen glands on the temples secrete fluid, and urine drips constantly."
+          },
+          {
+            "heading": "Who ranks higher",
+            "body": "A male in musth, with rare exceptions, ranks above males not in musth, even larger ones. Males in musth over 40 years old sire offspring more often than others."
+          }
+        ]
+      },
+      "src_hash": "d16a79690310"
+    },
+    {
+      "id": "ex:slon-4-2-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "By about what age do males already live outside their birth family?",
+        "options": [
+          "About 2 years",
+          "About 40 years",
+          "About 60 years",
+          "About 14 years"
+        ],
+        "explanation": "It is about 14 years.",
+        "option_notes": [
+          "It is about 14 years.",
+          "It is about 14 years.",
+          "It is about 14 years.",
+          null
+        ]
+      },
+      "src_hash": "9fd7d1411a34"
+    },
+    {
+      "id": "ex:slon-4-2-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do adult males do outside breeding periods?",
+        "options": [
+          "Fight each other for females without stopping",
+          "Retire to their own areas and put on weight",
+          "Return to live with their mothers",
+          "Lead another family instead of its matriarch"
+        ],
+        "explanation": "They recover on their own.",
+        "option_notes": [
+          "They recover on their own.",
+          null,
+          "They recover on their own.",
+          "They recover on their own."
+        ]
+      },
+      "src_hash": "a337387582ec"
+    },
+    {
+      "id": "ex:slon-4-2-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is musth?",
+        "options": [
+          "A skin disease of small calves",
+          "The season of long rains on the savanna",
+          "A time of heightened activity in males",
+          "A greeting ritual of adult females"
+        ],
+        "explanation": "Musth is a state of adult males.",
+        "option_notes": [
+          "Musth is a state of adult males.",
+          "Musth is a state of adult males.",
+          null,
+          "Musth is a state of adult males."
+        ]
+      },
+      "src_hash": "142903321589"
+    },
+    {
+      "id": "ex:slon-4-2-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which of these is a sign of musth?",
+        "options": [
+          "Fluid from swollen glands on the temples",
+          "All the molars falling out at once",
+          "Both ear tips turning white",
+          "A noticeably shortened trunk"
+        ],
+        "explanation": "The temporal glands swell.",
+        "option_notes": [
+          null,
+          "The temporal glands swell.",
+          "The temporal glands swell.",
+          "The temporal glands swell."
+        ]
+      },
+      "src_hash": "2a0db6ea3281"
+    },
+    {
+      "id": "ex:slon-4-2-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "A small male in musth and a large one not in musth. Who usually ranks higher?",
+        "options": [
+          "The large one not in musth",
+          "Both are always equal",
+          "Whichever is younger",
+          "The male in musth"
+        ],
+        "explanation": "Musth raises rank.",
+        "option_notes": [
+          "Musth raises rank.",
+          "Musth raises rank.",
+          "Musth raises rank.",
+          null
+        ]
+      },
+      "src_hash": "ff4fa82d9211"
+    },
+    {
+      "id": "ex:slon-4-2-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who sires offspring more often than others?",
+        "options": [
+          "Males under 10 years old",
+          "Males in musth over 40 years old",
+          "Any calves",
+          "Males not in musth at 15 years"
+        ],
+        "explanation": "Older males in musth are more successful.",
+        "option_notes": [
+          "Older males in musth are more successful.",
+          null,
+          "Older males in musth are more successful.",
+          "Older males in musth are more successful."
+        ]
+      },
+      "src_hash": "73ab42c7d35a"
+    },
+    {
+      "id": "ex:slon-4-2-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Are exceptions to the musth advantage common?",
+        "options": [
+          "Yes, it is almost always so",
+          "Musth affects nothing",
+          "No, they are rare",
+          "It affects only females"
+        ],
+        "explanation": "Exceptions are rare.",
+        "option_notes": [
+          "Exceptions are rare.",
+          "Exceptions are rare.",
+          null,
+          "Exceptions are rare."
+        ]
+      },
+      "src_hash": "299692ab6eef"
+    },
+    {
+      "id": "lsn:slon-4-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Voices",
+        "cards": [
+          {
+            "heading": "Not just trumpeting",
+            "body": "Savanna elephants make various sounds: low rumbles, trumpets, snorts, barks, roars and cries. A very low rumble fades more slowly than high sounds and suits long-distance communication."
+          },
+          {
+            "heading": "Meaning and learning",
+            "body": "Different kinds of rumble are used in different situations, such as greeting or calling to move off. Elephants can learn new sounds and imitate them."
+          },
+          {
+            "heading": "Names and dialects",
+            "body": "A 2024 study showed that savanna elephants address particular companions with special calls resembling names. The rumbles of females from different populations also differ slightly."
+          }
+        ]
+      },
+      "src_hash": "978e5f85b6db"
+    },
+    {
+      "id": "ex:slon-4-3-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which elephant sound is good for long-distance communication?",
+        "options": [
+          "A very low rumble",
+          "A thin squeak",
+          "A click of the tongue",
+          "A quiet sneeze"
+        ],
+        "explanation": "Low sounds travel further.",
+        "option_notes": [
+          null,
+          "Low sounds travel further.",
+          "Low sounds travel further.",
+          "Low sounds travel further."
+        ]
+      },
+      "src_hash": "c55a20ec8177"
+    },
+    {
+      "id": "ex:slon-4-3-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What else can elephants produce besides trumpets?",
+        "options": [
+          "Nothing but a quiet hiss",
+          "Only a high bird-like whistle",
+          "Rumbles, snorts, barks and cries",
+          "No other sounds at all"
+        ],
+        "explanation": "The range of sounds is wide.",
+        "option_notes": [
+          "The range of sounds is wide.",
+          "The range of sounds is wide.",
+          null,
+          "The range of sounds is wide."
+        ]
+      },
+      "src_hash": "a8c3fb10c524"
+    },
+    {
+      "id": "ex:slon-4-3-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Do all kinds of rumble mean the same thing?",
+        "options": [
+          "Yes, it is one and the same signal",
+          "A rumble means nothing",
+          "It is only a rumbling stomach",
+          "No, they are used in different situations"
+        ],
+        "explanation": "Different kinds of rumble belong to different situations.",
+        "option_notes": [
+          "Different kinds of rumble belong to different situations.",
+          "Different kinds of rumble belong to different situations.",
+          "Different kinds of rumble belong to different situations.",
+          null
+        ]
+      },
+      "src_hash": "845c1c405065"
+    },
+    {
+      "id": "ex:slon-4-3-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Can elephants learn a new sound?",
+        "options": [
+          "No, their set is fixed from birth",
+          "Yes, and even imitate it",
+          "Only during musth",
+          "Only calves under one year"
+        ],
+        "explanation": "Elephants are capable of learning sounds.",
+        "option_notes": [
+          "Elephants are capable of learning sounds.",
+          null,
+          "Elephants are capable of learning sounds.",
+          "Elephants are capable of learning sounds."
+        ]
+      },
+      "src_hash": "52073cb3575c"
+    },
+    {
+      "id": "ex:slon-4-3-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What resembles names in savanna elephants?",
+        "options": [
+          "Special calls for a particular elephant",
+          "A unique pattern of forehead wrinkles",
+          "The smell of clay on an elephant's back",
+          "The length and curve of the left tusk"
+        ],
+        "explanation": "These are addressed calls.",
+        "option_notes": [
+          null,
+          "These are addressed calls.",
+          "These are addressed calls.",
+          "These are addressed calls."
+        ]
+      },
+      "src_hash": "16eefa854a20"
+    },
+    {
+      "id": "ex:slon-4-3-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When was this shown by research?",
+        "options": [
+          "In 1824",
+          "In 1924",
+          "In 2024",
+          "It has not been studied yet"
+        ],
+        "explanation": "The work was published in 2024.",
+        "option_notes": [
+          "The work was published in 2024.",
+          "The work was published in 2024.",
+          null,
+          "The work was published in 2024."
+        ]
+      },
+      "src_hash": "f8ce762e8204"
+    },
+    {
+      "id": "ex:slon-4-3-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How can the rumbles of females from different populations differ?",
+        "options": [
+          "By a completely different body language",
+          "By having no sound at all",
+          "Only by ear colour",
+          "By sounding slightly different"
+        ],
+        "explanation": "There are small differences.",
+        "option_notes": [
+          "There are small differences.",
+          "There are small differences.",
+          "There are small differences.",
+          null
+        ]
+      },
+      "src_hash": "e825ba9f56d6"
+    },
+    {
+      "id": "lsn:slon-4-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Gestures and postures",
+        "cards": [
+          {
+            "heading": "Body language",
+            "body": "More than two hundred different gestures and postures have been described for savanna elephants: movements of the body, head, ears and trunk. When threatening, an elephant faces its opponent and spreads its ears wide to look bigger."
+          },
+          {
+            "heading": "I am listening",
+            "body": "When listening, an elephant freezes with its head raised and its ears held out. To show deference to a senior, an elephant may turn around and approach backwards."
+          },
+          {
+            "heading": "Let's go!",
+            "body": "Wanting to lead the family off, a female turns her body in the desired direction and gives a special rumble that means \"let's go\"."
+          }
+        ]
+      },
+      "src_hash": "944950682fb3"
+    },
+    {
+      "id": "ex:slon-4-4-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does an elephant spread its ears wide when threatening?",
+        "options": [
+          "To see behind better",
+          "To look bigger",
+          "To fall asleep standing",
+          "To brush off water"
+        ],
+        "explanation": "It looks larger that way.",
+        "option_notes": [
+          "It looks larger that way.",
+          null,
+          "It looks larger that way.",
+          "It looks larger that way."
+        ]
+      },
+      "src_hash": "5c78741fda45"
+    },
+    {
+      "id": "ex:slon-4-4-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many gestures and postures have been described in savanna elephants?",
+        "options": [
+          "Only three",
+          "About ten",
+          "About a million",
+          "More than two hundred"
+        ],
+        "explanation": "More than two hundred have been described.",
+        "option_notes": [
+          "More than two hundred have been described.",
+          "More than two hundred have been described.",
+          "More than two hundred have been described.",
+          null
+        ]
+      },
+      "src_hash": "291de7543348"
+    },
+    {
+      "id": "ex:slon-4-4-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "An elephant has frozen, raised its head and spread its ears. What is it probably doing?",
+        "options": [
+          "Listening",
+          "Falling fast asleep",
+          "Drinking from a puddle",
+          "Scratching against a trunk"
+        ],
+        "explanation": "This is the listening posture.",
+        "option_notes": [
+          null,
+          "This is the listening posture.",
+          "This is the listening posture.",
+          "This is the listening posture."
+        ]
+      },
+      "src_hash": "f6ae9923ca7d"
+    },
+    {
+      "id": "ex:slon-4-4-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What can approaching a senior backwards mean?",
+        "options": [
+          "A challenge to fight",
+          "A request for food",
+          "Deference",
+          "An invitation to bathe"
+        ],
+        "explanation": "This is how deference is shown.",
+        "option_notes": [
+          "This is how deference is shown.",
+          "This is how deference is shown.",
+          null,
+          "This is how deference is shown."
+        ]
+      },
+      "src_hash": "0574e51cb47e"
+    },
+    {
+      "id": "ex:slon-4-4-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a female show where she wants to go?",
+        "options": [
+          "Throws a big stone that way",
+          "Turns her body that way",
+          "Draws a line on the ground with her tusk",
+          "Closes her eyes and stands a long time"
+        ],
+        "explanation": "The body shows the direction.",
+        "option_notes": [
+          "The body shows the direction.",
+          null,
+          "The body shows the direction.",
+          "The body shows the direction."
+        ]
+      },
+      "src_hash": "6e313430f5f6"
+    },
+    {
+      "id": "ex:slon-4-4-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does a female add to turning her body?",
+        "options": [
+          "A loud whistle",
+          "A thump of the tail on the ground",
+          "A fountain from the trunk",
+          "A special \"let's go\" rumble"
+        ],
+        "explanation": "The \"let's go\" rumble is heard.",
+        "option_notes": [
+          "The \"let's go\" rumble is heard.",
+          "The \"let's go\" rumble is heard.",
+          "The \"let's go\" rumble is heard.",
+          null
+        ]
+      },
+      "src_hash": "79102845fc4d"
+    },
+    {
+      "id": "ex:slon-4-4-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which elephant faces an opponent with spread ears?",
+        "options": [
+          "One that is threatening",
+          "One that is dozing",
+          "One that is giving way",
+          "A calf that is eating"
+        ],
+        "explanation": "This is a threat.",
+        "option_notes": [
+          null,
+          "This is a threat.",
+          "This is a threat.",
+          "This is a threat."
+        ]
+      },
+      "src_hash": "2f7e6c4a869c"
+    },
+    {
+      "id": "lsn:slon-4-5",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Greetings and care",
+        "cards": [
+          {
+            "heading": "Meeting",
+            "body": "When closely bonded elephants reunite, an excited greeting begins: rumbles, trumpets and cries. Males greet each other more calmly and may place the trunk tip in the other's mouth."
+          },
+          {
+            "heading": "The smell of kin",
+            "body": "By smell elephants tell female relatives from strangers. Young females look after the calves of other mothers in their family: this improves the little ones' chances of survival and teaches mothering."
+          },
+          {
+            "heading": "Help",
+            "body": "Elephants protect calves, help those in trouble and comfort distressed companions."
+          }
+        ]
+      },
+      "src_hash": "9c1a23ae146f"
+    },
+    {
+      "id": "ex:slon-4-5-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do closely bonded elephants meet after being apart?",
+        "options": [
+          "They silently go their separate ways",
+          "They lie down side by side and sleep at once",
+          "Excitedly: with rumbles and cries",
+          "They fight until one leaves"
+        ],
+        "explanation": "It is a noisy greeting.",
+        "option_notes": [
+          "It is a noisy greeting.",
+          "It is a noisy greeting.",
+          null,
+          "It is a noisy greeting."
+        ]
+      },
+      "src_hash": "40ae1b1090e6"
+    },
+    {
+      "id": "ex:slon-4-5-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What may a male do when greeting another?",
+        "options": [
+          "Put the tip of his trunk in the other's mouth",
+          "Bite him hard on the ear",
+          "Bury him in sand over the head",
+          "Put his forelegs on the other's back"
+        ],
+        "explanation": "This is a calm greeting.",
+        "option_notes": [
+          null,
+          "This is a calm greeting.",
+          "This is a calm greeting.",
+          "This is a calm greeting."
+        ]
+      },
+      "src_hash": "eb16380233bf"
+    },
+    {
+      "id": "ex:slon-4-5-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do elephants tell female relatives from strangers?",
+        "options": [
+          "By eye colour",
+          "By smell",
+          "By tail length",
+          "By the number of wrinkles"
+        ],
+        "explanation": "Smell helps.",
+        "option_notes": [
+          "Smell helps.",
+          null,
+          "Smell helps.",
+          "Smell helps."
+        ]
+      },
+      "src_hash": "2b39e861dee0"
+    },
+    {
+      "id": "ex:slon-4-5-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who helps a mother look after her calf?",
+        "options": [
+          "Males in musth",
+          "Old lone bulls",
+          "Nobody helps",
+          "Young females"
+        ],
+        "explanation": "These are the \"nannies\".",
+        "option_notes": [
+          "These are the \"nannies\".",
+          "These are the \"nannies\".",
+          "These are the \"nannies\".",
+          null
+        ]
+      },
+      "src_hash": "44ebcaced4be"
+    },
+    {
+      "id": "ex:slon-4-5-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does such care give the young female herself?",
+        "options": [
+          "Longer tusks",
+          "The right to lead the clan",
+          "Experience of mothering",
+          "The ability to swim"
+        ],
+        "explanation": "She learns to care for young.",
+        "option_notes": [
+          "She learns to care for young.",
+          "She learns to care for young.",
+          null,
+          "She learns to care for young."
+        ]
+      },
+      "src_hash": "4c7c783d9fde"
+    },
+    {
+      "id": "ex:slon-4-5-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "A distressed elephant feels bad. What may its companions do?",
+        "options": [
+          "Comfort it",
+          "Drive it out of the family",
+          "Take its water away",
+          "Never notice"
+        ],
+        "explanation": "Elephants comfort each other.",
+        "option_notes": [
+          null,
+          "Elephants comfort each other.",
+          "Elephants comfort each other.",
+          "Elephants comfort each other."
+        ]
+      },
+      "src_hash": "2f796de70042"
+    },
+    {
+      "id": "ex:slon-4-5-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do elephants do when one of them is in trouble?",
+        "options": [
+          "Run off one by one",
+          "Help it",
+          "Wait for people",
+          "Fall asleep nearby"
+        ],
+        "explanation": "Elephants help.",
+        "option_notes": [
+          "Elephants help.",
+          null,
+          "Elephants help.",
+          "Elephants help."
+        ]
+      },
+      "src_hash": "5eafeddfe9b7"
+    },
+    {
+      "id": "lsn:slon-5-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Birth and milk",
+        "cards": [
+          {
+            "heading": "A long wait",
+            "body": "Elephants have the longest pregnancy of any land mammal: about 22 months in the savanna elephant. Usually a single calf weighing about 100–120 kg is born, and twins are very rare."
+          },
+          {
+            "heading": "First steps",
+            "body": "A newborn calf can walk soon after birth and keep up with the adults. It suckles with its mouth, not its trunk."
+          },
+          {
+            "heading": "The milk years",
+            "body": "For two years a calf depends heavily on its mother's milk, and it usually stops suckling near the birth of the next calf. On average 3–5 years pass between a female's births."
+          }
+        ]
+      },
+      "src_hash": "2c52080c94fc"
+    },
+    {
+      "id": "ex:slon-5-1-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "About how long does a savanna elephant's pregnancy last?",
+        "options": [
+          "About 9 months",
+          "About 3 months",
+          "About 22 months",
+          "About 6 years"
+        ],
+        "explanation": "It is about 22 months.",
+        "option_notes": [
+          "It is about 22 months.",
+          "It is about 22 months.",
+          null,
+          "It is about 22 months."
+        ]
+      },
+      "src_hash": "df0636288e65"
+    },
+    {
+      "id": "ex:slon-5-1-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many calves are usually born?",
+        "options": [
+          "One",
+          "Three",
+          "Five",
+          "A dozen"
+        ],
+        "explanation": "Usually one.",
+        "option_notes": [
+          null,
+          "Usually one.",
+          "Usually one.",
+          "Usually one."
+        ]
+      },
+      "src_hash": "d55945e389d1"
+    },
+    {
+      "id": "ex:slon-5-1-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "About how much does a newborn weigh?",
+        "options": [
+          "About 3–4 kilograms",
+          "About 100–120 kg",
+          "About 15–20 kilograms",
+          "About one whole tonne"
+        ],
+        "explanation": "It is about 100–120 kg.",
+        "option_notes": [
+          "It is about 100–120 kg.",
+          null,
+          "It is about 100–120 kg.",
+          "It is about 100–120 kg."
+        ]
+      },
+      "src_hash": "d83636f4f401"
+    },
+    {
+      "id": "ex:slon-5-1-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What can a newborn do soon after birth?",
+        "options": [
+          "Climb trees",
+          "Dig for salt with tusks",
+          "Live without its mother",
+          "Walk after the adults"
+        ],
+        "explanation": "It gets to its feet quickly.",
+        "option_notes": [
+          "It gets to its feet quickly.",
+          "It gets to its feet quickly.",
+          "It gets to its feet quickly.",
+          null
+        ]
+      },
+      "src_hash": "2f02ce952c30"
+    },
+    {
+      "id": "ex:slon-5-1-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does a calf suckle with?",
+        "options": [
+          "Its trunk",
+          "Its tusks",
+          "Its mouth",
+          "Its ears"
+        ],
+        "explanation": "It suckles with its mouth.",
+        "option_notes": [
+          "It suckles with its mouth.",
+          "It suckles with its mouth.",
+          null,
+          "It suckles with its mouth."
+        ]
+      },
+      "src_hash": "8f096d8bd580"
+    },
+    {
+      "id": "ex:slon-5-1-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "For how many years does a calf depend heavily on milk?",
+        "options": [
+          "Two years",
+          "Two weeks",
+          "Twenty years",
+          "One day"
+        ],
+        "explanation": "Two years.",
+        "option_notes": [
+          null,
+          "Two years.",
+          "Two years.",
+          "Two years."
+        ]
+      },
+      "src_hash": "c4d6e31f173a"
+    },
+    {
+      "id": "ex:slon-5-1-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long usually passes between births?",
+        "options": [
+          "About a month",
+          "On average 3–5 years",
+          "Exactly half a year",
+          "No less than 20 years"
+        ],
+        "explanation": "The interval is 3–5 years.",
+        "option_notes": [
+          "The interval is 3–5 years.",
+          null,
+          "The interval is 3–5 years.",
+          "The interval is 3–5 years."
+        ]
+      },
+      "src_hash": "536e74167d83"
+    },
+    {
+      "id": "lsn:slon-5-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Childhood",
+        "cards": [
+          {
+            "heading": "Learning to eat",
+            "body": "From the first week a calf tries to grab small objects with its trunk, and from about three months it starts fiddling with plants. It learns what is edible by reaching its trunk to adults' mouths and tasting their food."
+          },
+          {
+            "heading": "Always close",
+            "body": "In the first years a calf stays close to its mother or \"nannies\". If the mother dies while the calf is under two years old, it almost always does not survive."
+          },
+          {
+            "heading": "Play",
+            "body": "Growing females more often play gently with younger family members, while males seek playmates of their own age, including from other families. After two years males grow faster than females."
+          }
+        ]
+      },
+      "src_hash": "97df9a294bff"
+    },
+    {
+      "id": "ex:slon-5-2-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When does a calf start fiddling with plants?",
+        "options": [
+          "Only from ten years",
+          "In the very first hour",
+          "Only after leaving the family",
+          "From about three months"
+        ],
+        "explanation": "About three months.",
+        "option_notes": [
+          "About three months.",
+          "About three months.",
+          "About three months.",
+          null
+        ]
+      },
+      "src_hash": "35ae37f94883"
+    },
+    {
+      "id": "ex:slon-5-2-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the little one learn what can be eaten?",
+        "options": [
+          "Reads the smell of the clouds",
+          "Tastes what the adults are eating",
+          "Eats everything on its own",
+          "Asks males in musth"
+        ],
+        "explanation": "It learns from adults.",
+        "option_notes": [
+          "It learns from adults.",
+          null,
+          "It learns from adults.",
+          "It learns from adults."
+        ]
+      },
+      "src_hash": "1b5c1f83a20a"
+    },
+    {
+      "id": "ex:slon-5-2-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who stays near a calf besides its mother?",
+        "options": [
+          "Lone bulls",
+          "Crocodiles",
+          "\"Nannies\"",
+          "There is never anyone"
+        ],
+        "explanation": "Nannies help.",
+        "option_notes": [
+          "Nannies help.",
+          "Nannies help.",
+          null,
+          "Nannies help."
+        ]
+      },
+      "src_hash": "b6b42c22f694"
+    },
+    {
+      "id": "ex:slon-5-2-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "The mother has died and the calf is one year old. What are its chances?",
+        "options": [
+          "It will most likely not survive",
+          "It will easily live on its own",
+          "Its chances only improve",
+          "It will at once become matriarch"
+        ],
+        "explanation": "Under two years this almost always means death.",
+        "option_notes": [
+          null,
+          "Under two years this almost always means death.",
+          "Under two years this almost always means death.",
+          "Under two years this almost always means death."
+        ]
+      },
+      "src_hash": "3bad44f9003a"
+    },
+    {
+      "id": "ex:slon-5-2-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who more often seeks playmates of the same age from other families?",
+        "options": [
+          "Females",
+          "Matriarchs",
+          "Newborns",
+          "Males"
+        ],
+        "explanation": "It is the young males.",
+        "option_notes": [
+          "It is the young males.",
+          "It is the young males.",
+          "It is the young males.",
+          null
+        ]
+      },
+      "src_hash": "8c4d545c4f8f"
+    },
+    {
+      "id": "ex:slon-5-2-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who grows faster after two years?",
+        "options": [
+          "Females",
+          "Males",
+          "Both the same",
+          "Neither grows"
+        ],
+        "explanation": "Males grow faster.",
+        "option_notes": [
+          "Males grow faster.",
+          null,
+          "Males grow faster.",
+          "Males grow faster."
+        ]
+      },
+      "src_hash": "28a63c1ee78c"
+    },
+    {
+      "id": "ex:slon-5-2-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Whom do growing females play with gently?",
+        "options": [
+          "With males in musth",
+          "With rhinoceroses",
+          "With younger family members",
+          "Only by themselves"
+        ],
+        "explanation": "Females fuss over the younger ones.",
+        "option_notes": [
+          "Females fuss over the younger ones.",
+          "Females fuss over the younger ones.",
+          null,
+          "Females fuss over the younger ones."
+        ]
+      },
+      "src_hash": "4ce45abd05e4"
+    },
+    {
+      "id": "lsn:slon-5-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Maturity and old age",
+        "cards": [
+          {
+            "heading": "Growth and young",
+            "body": "Female savanna elephants first give birth on average at 11–14 years. In males the peak of fatherhood falls at about 45–50 years."
+          },
+          {
+            "heading": "A long life",
+            "body": "Female elephants have no menopause: they can give birth after 50, though less often. In the wild an elephant can live to about 65–70 years, and tales of two hundred years are a myth."
+          },
+          {
+            "heading": "What shortens life",
+            "body": "In Amboseli a female's life expectancy is about 41 years, and without deaths caused by people it would be about 54 years. Males live shorter lives than females on average."
+          }
+        ]
+      },
+      "src_hash": "8389a369907f"
+    },
+    {
+      "id": "ex:slon-5-3-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When do females first give birth on average?",
+        "options": [
+          "At 11–14 years",
+          "At 2–3 years",
+          "At 30–35 years",
+          "After 60 years"
+        ],
+        "explanation": "Usually at 11–14 years.",
+        "option_notes": [
+          null,
+          "Usually at 11–14 years.",
+          "Usually at 11–14 years.",
+          "Usually at 11–14 years."
+        ]
+      },
+      "src_hash": "68a117271ec4"
+    },
+    {
+      "id": "ex:slon-5-3-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When is the peak of fatherhood in males?",
+        "options": [
+          "About 5 years",
+          "About 14 years",
+          "About 45–50 years",
+          "About 80 years"
+        ],
+        "explanation": "The peak is 45–50 years.",
+        "option_notes": [
+          "The peak is 45–50 years.",
+          "The peak is 45–50 years.",
+          null,
+          "The peak is 45–50 years."
+        ]
+      },
+      "src_hash": "57bcf2deb079"
+    },
+    {
+      "id": "ex:slon-5-3-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Do female elephants have a menopause?",
+        "options": [
+          "Yes, it comes at 20 years",
+          "Yes, right after the first birth",
+          "It depends on the moon",
+          "No, they can give birth after 50"
+        ],
+        "explanation": "There is no menopause.",
+        "option_notes": [
+          "There is no menopause.",
+          "There is no menopause.",
+          "There is no menopause.",
+          null
+        ]
+      },
+      "src_hash": "22fd019c2f47"
+    },
+    {
+      "id": "ex:slon-5-3-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "To what age can an elephant live in the wild?",
+        "options": [
+          "To over two hundred years",
+          "To about 65–70 years",
+          "Only to fifteen years",
+          "To over five hundred years"
+        ],
+        "explanation": "The limit is about 65–70 years.",
+        "option_notes": [
+          "The limit is about 65–70 years.",
+          null,
+          "The limit is about 65–70 years.",
+          "The limit is about 65–70 years."
+        ]
+      },
+      "src_hash": "fd5c3447f1b2"
+    },
+    {
+      "id": "ex:slon-5-3-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "\"Elephants live two hundred years\". What is known about this?",
+        "options": [
+          "It is a myth",
+          "It is the norm",
+          "All males live that long",
+          "It has been proven in Amboseli"
+        ],
+        "explanation": "Two hundred years is an exaggeration.",
+        "option_notes": [
+          null,
+          "Two hundred years is an exaggeration.",
+          "Two hundred years is an exaggeration.",
+          "Two hundred years is an exaggeration."
+        ]
+      },
+      "src_hash": "389ebeaee472"
+    },
+    {
+      "id": "ex:slon-5-3-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What greatly shortens the average life of females in Amboseli?",
+        "options": [
+          "Too much sleep",
+          "Mud bathing",
+          "Deaths caused by people",
+          "Play in childhood"
+        ],
+        "explanation": "People are an important cause of death.",
+        "option_notes": [
+          "People are an important cause of death.",
+          "People are an important cause of death.",
+          null,
+          "People are an important cause of death."
+        ]
+      },
+      "src_hash": "7e2297f483ae"
+    },
+    {
+      "id": "ex:slon-5-3-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who lives shorter on average?",
+        "options": [
+          "Females",
+          "Matriarchs",
+          "All equally",
+          "Males"
+        ],
+        "explanation": "Males live shorter lives.",
+        "option_notes": [
+          "Males live shorter lives.",
+          "Males live shorter lives.",
+          "Males live shorter lives.",
+          null
+        ]
+      },
+      "src_hash": "201c5a75f50a"
+    },
+    {
+      "id": "lsn:slon-6-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Memory and learning",
+        "cards": [
+          {
+            "heading": "Remembering their own",
+            "body": "Savanna elephants remember and recognise the voices of at least a hundred other elephants. By the smell of urine they recognise members of their family and keep track of who is where."
+          },
+          {
+            "heading": "The wisdom of elders",
+            "body": "Old matriarchs judge danger, such as a lion's roar, more accurately. In drought, families led by an older female travel further in search of resources."
+          },
+          {
+            "heading": "Learning and inventing",
+            "body": "Elephants learn much from their elders. Asian elephants may modify a branch and use it to swat flies, and African elephants in captivity understand a human pointing gesture without special training."
+          }
+        ]
+      },
+      "src_hash": "0a75678e6639"
+    },
+    {
+      "id": "ex:slon-6-1-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many other voices can savanna elephants remember?",
+        "options": [
+          "No more than two",
+          "Not one",
+          "At least a hundred",
+          "Only their mother's"
+        ],
+        "explanation": "At least a hundred.",
+        "option_notes": [
+          "At least a hundred.",
+          "At least a hundred.",
+          null,
+          "At least a hundred."
+        ]
+      },
+      "src_hash": "8e4abe9127f9"
+    },
+    {
+      "id": "ex:slon-6-1-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How else do elephants recognise family members?",
+        "options": [
+          "By the smell of urine",
+          "By tail colour",
+          "By the length of their shadow",
+          "By the track of the moon"
+        ],
+        "explanation": "Smell helps.",
+        "option_notes": [
+          null,
+          "Smell helps.",
+          "Smell helps.",
+          "Smell helps."
+        ]
+      },
+      "src_hash": "73b466bedda4"
+    },
+    {
+      "id": "ex:slon-6-1-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who judges danger more accurately?",
+        "options": [
+          "Newborns",
+          "Old matriarchs",
+          "Young males",
+          "All equally badly"
+        ],
+        "explanation": "Experience helps.",
+        "option_notes": [
+          "Experience helps.",
+          null,
+          "Experience helps.",
+          "Experience helps."
+        ]
+      },
+      "src_hash": "2209683ea799"
+    },
+    {
+      "id": "ex:slon-6-1-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Drought. Which family will probably go further for water?",
+        "options": [
+          "A family with no adult elephants at all",
+          "A group made up of calves only",
+          "One that usually sleeps all day",
+          "One led by an old female"
+        ],
+        "explanation": "Elders remember distant places.",
+        "option_notes": [
+          "Elders remember distant places.",
+          "Elders remember distant places.",
+          "Elders remember distant places.",
+          null
+        ]
+      },
+      "src_hash": "26beafdf0cd8"
+    },
+    {
+      "id": "ex:slon-6-1-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do elephants acquire many skills?",
+        "options": [
+          "They know everything from birth",
+          "They learn from birds",
+          "They learn from their elders",
+          "They get them from their mother with their teeth"
+        ],
+        "explanation": "Social learning is important.",
+        "option_notes": [
+          "Social learning is important.",
+          "Social learning is important.",
+          null,
+          "Social learning is important."
+        ]
+      },
+      "src_hash": "61fa16d760af"
+    },
+    {
+      "id": "ex:slon-6-1-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What may an Asian elephant modify a branch for?",
+        "options": [
+          "To swat flies",
+          "To build a house",
+          "To start a fire",
+          "To write on sand"
+        ],
+        "explanation": "This is an example of a tool.",
+        "option_notes": [
+          null,
+          "This is an example of a tool.",
+          "This is an example of a tool.",
+          "This is an example of a tool."
+        ]
+      },
+      "src_hash": "977cbf6deb13"
+    },
+    {
+      "id": "ex:slon-6-1-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "A person points a finger. What does an African elephant in captivity do?",
+        "options": [
+          "Takes fright at any outstretched hand",
+          "Understands the gesture without training",
+          "Always turns away at once",
+          "Repeats the gesture with its foreleg"
+        ],
+        "explanation": "Elephants understand pointing.",
+        "option_notes": [
+          "Elephants understand pointing.",
+          null,
+          "Elephants understand pointing.",
+          "Elephants understand pointing."
+        ]
+      },
+      "src_hash": "a7a44d4026da"
+    },
+    {
+      "id": "lsn:slon-6-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Empathy and loss",
+        "cards": [
+          {
+            "heading": "Help",
+            "body": "Elephants comfort and protect one another and help those in difficulty. Even unrelated adult males have been seen to give help."
+          },
+          {
+            "heading": "The dead",
+            "body": "The bones and tusks of their own kind interest elephants more than the bones of other animals. Near a dead companion they behave quietly, and sometimes cover the body with vegetation."
+          },
+          {
+            "heading": "A long mark",
+            "body": "Elephants that as calves lived through the culling of their families and relocation did worse decades later on tests of social knowledge."
+          }
+        ]
+      },
+      "src_hash": "1d53a708b4ee"
+    },
+    {
+      "id": "ex:slon-6-2-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do elephants do for a companion in trouble?",
+        "options": [
+          "Take its food",
+          "Drive it far away",
+          "Do not react at all",
+          "Help and comfort it"
+        ],
+        "explanation": "These are signs of empathy.",
+        "option_notes": [
+          "These are signs of empathy.",
+          "These are signs of empathy.",
+          "These are signs of empathy.",
+          null
+        ]
+      },
+      "src_hash": "d9c7747fb90e"
+    },
+    {
+      "id": "ex:slon-6-2-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Do unrelated males help each other?",
+        "options": [
+          "No, never",
+          "Yes, this has been observed",
+          "Only mothers help",
+          "Males do not see others"
+        ],
+        "explanation": "Such cases have been described.",
+        "option_notes": [
+          "Such cases have been described.",
+          null,
+          "Such cases have been described.",
+          "Such cases have been described."
+        ]
+      },
+      "src_hash": "094ad57bb2a1"
+    },
+    {
+      "id": "ex:slon-6-2-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Whose bones interest elephants more?",
+        "options": [
+          "Those of large antelopes",
+          "Those of wild buffalo",
+          "Those of their own kind",
+          "Those of various birds"
+        ],
+        "explanation": "Interest in their own is greater.",
+        "option_notes": [
+          "Interest in their own is greater.",
+          "Interest in their own is greater.",
+          null,
+          "Interest in their own is greater."
+        ]
+      },
+      "src_hash": "cb28f7b9a334"
+    },
+    {
+      "id": "ex:slon-6-2-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do elephants behave near a dead companion?",
+        "options": [
+          "Quietly",
+          "They play noisily",
+          "They start bathing",
+          "They hold races"
+        ],
+        "explanation": "Their behaviour is quiet.",
+        "option_notes": [
+          null,
+          "Their behaviour is quiet.",
+          "Their behaviour is quiet.",
+          "Their behaviour is quiet."
+        ]
+      },
+      "src_hash": "80ab28d3b51e"
+    },
+    {
+      "id": "ex:slon-6-2-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do elephants sometimes cover a body with?",
+        "options": [
+          "Stones from the river",
+          "Their tusks",
+          "Snow",
+          "Vegetation"
+        ],
+        "explanation": "They cover it with plants.",
+        "option_notes": [
+          "They cover it with plants.",
+          "They cover it with plants.",
+          "They cover it with plants.",
+          null
+        ]
+      },
+      "src_hash": "a0d7f1729ce1"
+    },
+    {
+      "id": "ex:slon-6-2-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What had the elephants lived through in the study mentioned?",
+        "options": [
+          "A very long snowy winter",
+          "The culling of their families and relocation",
+          "A great flood in an old zoo",
+          "A locust invasion of their pasture"
+        ],
+        "explanation": "This is about trauma in childhood.",
+        "option_notes": [
+          "This is about trauma in childhood.",
+          null,
+          "This is about trauma in childhood.",
+          "This is about trauma in childhood."
+        ]
+      },
+      "src_hash": "48e334f33e61"
+    },
+    {
+      "id": "ex:slon-6-2-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long did the effects last?",
+        "options": [
+          "Just one evening",
+          "Only one week",
+          "Decades later",
+          "Only until morning"
+        ],
+        "explanation": "The marks stay for a long time.",
+        "option_notes": [
+          "The marks stay for a long time.",
+          "The marks stay for a long time.",
+          null,
+          "The marks stay for a long time."
+        ]
+      },
+      "src_hash": "85d29faed8a2"
+    },
+    {
+      "id": "lsn:slon-7-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Kin and ancestors",
+        "cards": [
+          {
+            "heading": "Unexpected relatives",
+            "body": "The elephant's closest living relatives are the sea cows (dugongs and manatees) and small animals called hyraxes."
+          },
+          {
+            "heading": "Out of Africa",
+            "body": "The order Proboscidea appeared about 60 million years ago in Africa and Arabia. The oldest known proboscideans were small: only about 20–30 centimetres at the shoulder."
+          },
+          {
+            "heading": "A long remodelling",
+            "body": "Some early proboscideans were semi-aquatic and ate water plants. In time came huge size, pillar-like legs, tusks formed from incisors, and the trunk."
+          }
+        ]
+      },
+      "src_hash": "1dae93e05a1a"
+    },
+    {
+      "id": "ex:slon-7-1-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which of these animals are close relatives of elephants?",
+        "options": [
+          "Thick-skinned rhinoceroses",
+          "Large hippopotamuses",
+          "Dugongs and manatees",
+          "Long-necked giraffes"
+        ],
+        "explanation": "These are the sea cows.",
+        "option_notes": [
+          "These are the sea cows.",
+          "These are the sea cows.",
+          null,
+          "These are the sea cows."
+        ]
+      },
+      "src_hash": "6df3b497a6f8"
+    },
+    {
+      "id": "ex:slon-7-1-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which small animal is also a relative of elephants?",
+        "options": [
+          "The hyrax",
+          "The hedgehog",
+          "The mole",
+          "The ground squirrel"
+        ],
+        "explanation": "Hyraxes are kin to elephants.",
+        "option_notes": [
+          null,
+          "Hyraxes are kin to elephants.",
+          "Hyraxes are kin to elephants.",
+          "Hyraxes are kin to elephants."
+        ]
+      },
+      "src_hash": "2ce5280f3547"
+    },
+    {
+      "id": "ex:slon-7-1-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where did proboscideans appear?",
+        "options": [
+          "In the ice of Antarctica",
+          "In Africa and Arabia",
+          "On the steppes of Australia",
+          "In northern Greenland"
+        ],
+        "explanation": "Their homeland is Africa and Arabia.",
+        "option_notes": [
+          "Their homeland is Africa and Arabia.",
+          null,
+          "Their homeland is Africa and Arabia.",
+          "Their homeland is Africa and Arabia."
+        ]
+      },
+      "src_hash": "23871e4149ee"
+    },
+    {
+      "id": "ex:slon-7-1-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How tall were the oldest known proboscideans?",
+        "options": [
+          "About 5 metres",
+          "About 3 metres",
+          "As tall as a ten-storey building",
+          "About 20–30 centimetres"
+        ],
+        "explanation": "They were small.",
+        "option_notes": [
+          "They were small.",
+          "They were small.",
+          "They were small.",
+          null
+        ]
+      },
+      "src_hash": "720c6bcc6ce3"
+    },
+    {
+      "id": "ex:slon-7-1-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did some early proboscideans live?",
+        "options": [
+          "They flew",
+          "They dug burrows in snow",
+          "Semi-aquatically",
+          "They lived in treetops"
+        ],
+        "explanation": "They kept close to water.",
+        "option_notes": [
+          "They kept close to water.",
+          "They kept close to water.",
+          null,
+          "They kept close to water."
+        ]
+      },
+      "src_hash": "aa08a9953f68"
+    },
+    {
+      "id": "ex:slon-7-1-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did tusks develop from in the course of evolution?",
+        "options": [
+          "From incisors",
+          "From horns",
+          "From ribs",
+          "From claws"
+        ],
+        "explanation": "Tusks are incisors.",
+        "option_notes": [
+          null,
+          "Tusks are incisors.",
+          "Tusks are incisors.",
+          "Tusks are incisors."
+        ]
+      },
+      "src_hash": "587174605dcf"
+    },
+    {
+      "id": "ex:slon-7-1-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What kind of legs did the large proboscideans develop?",
+        "options": [
+          "Flippers",
+          "Pillar-like ones",
+          "Thin ones like birds'",
+          "Jumping ones"
+        ],
+        "explanation": "Support for great weight.",
+        "option_notes": [
+          "Support for great weight.",
+          null,
+          "Support for great weight.",
+          "Support for great weight."
+        ]
+      },
+      "src_hash": "8c22e4214268"
+    },
+    {
+      "id": "lsn:slon-7-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Mammoths and mastodons",
+        "cards": [
+          {
+            "heading": "All over the world",
+            "body": "Fossil proboscideans are found on every continent except Australia and Antarctica. Today only three species remain of all that variety."
+          },
+          {
+            "heading": "The mammoth and the cold",
+            "body": "The woolly mammoth was adapted to cold. Its ears were small: only about 30 centimetres tall."
+          },
+          {
+            "heading": "Dwarfs and extinction",
+            "body": "On some islands certain elephants and mammoths became dwarfs. Climate change and hunting by people are named among the possible causes of the extinction of mammoths and mastodons."
+          }
+        ]
+      },
+      "src_hash": "8974bcc3d240"
+    },
+    {
+      "id": "ex:slon-7-2-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "On which continents are fossil proboscideans not found?",
+        "options": [
+          "In Africa and southern Asia",
+          "In Europe and northern Asia",
+          "In North and South America",
+          "In Australia and Antarctica"
+        ],
+        "explanation": "Only there are they absent.",
+        "option_notes": [
+          "Only there are they absent.",
+          "Only there are they absent.",
+          "Only there are they absent.",
+          null
+        ]
+      },
+      "src_hash": "03ba0e2eb689"
+    },
+    {
+      "id": "ex:slon-7-2-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many proboscidean species remain today?",
+        "options": [
+          "One",
+          "Three",
+          "Thirty",
+          "Three hundred"
+        ],
+        "explanation": "Three species.",
+        "option_notes": [
+          "Three species.",
+          null,
+          "Three species.",
+          "Three species."
+        ]
+      },
+      "src_hash": "fedf99229d29"
+    },
+    {
+      "id": "ex:slon-7-2-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How tall were a woolly mammoth's ears?",
+        "options": [
+          "About 3 metres",
+          "About 10 metres",
+          "About 30 centimetres",
+          "It had no ears"
+        ],
+        "explanation": "The ears were small.",
+        "option_notes": [
+          "The ears were small.",
+          "The ears were small.",
+          null,
+          "The ears were small."
+        ]
+      },
+      "src_hash": "9289de122c5a"
+    },
+    {
+      "id": "ex:slon-7-2-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was the woolly mammoth adapted to?",
+        "options": [
+          "To cold",
+          "To life in the ocean",
+          "To flight",
+          "To life in the desert"
+        ],
+        "explanation": "It was a cold-hardy animal.",
+        "option_notes": [
+          null,
+          "It was a cold-hardy animal.",
+          "It was a cold-hardy animal.",
+          "It was a cold-hardy animal."
+        ]
+      },
+      "src_hash": "7e8aafd0db89"
+    },
+    {
+      "id": "ex:slon-7-2-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened to some elephants on islands?",
+        "options": [
+          "They grew three times bigger",
+          "They lost their legs",
+          "They began to fly",
+          "They became smaller"
+        ],
+        "explanation": "Dwarfs appeared.",
+        "option_notes": [
+          "Dwarfs appeared.",
+          "Dwarfs appeared.",
+          "Dwarfs appeared.",
+          null
+        ]
+      },
+      "src_hash": "a5acd71b6f58"
+    },
+    {
+      "id": "ex:slon-7-2-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What cause of mammoth extinction is named?",
+        "options": [
+          "Lack of sunlight",
+          "Climate change and hunting by people",
+          "All the trees falling at once",
+          "An invasion of mice"
+        ],
+        "explanation": "Climate and hunting are discussed.",
+        "option_notes": [
+          "Climate and hunting are discussed.",
+          null,
+          "Climate and hunting are discussed.",
+          "Climate and hunting are discussed."
+        ]
+      },
+      "src_hash": "09524d7f08a4"
+    },
+    {
+      "id": "ex:slon-7-2-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which of these animals had small ears for life in the cold?",
+        "options": [
+          "The tree hyrax",
+          "The manatee",
+          "The woolly mammoth",
+          "The savanna elephant"
+        ],
+        "explanation": "It is the mammoth.",
+        "option_notes": [
+          "It is the mammoth.",
+          "It is the mammoth.",
+          null,
+          "It is the mammoth."
+        ]
+      },
+      "src_hash": "2e4bc83dd058"
+    },
+    {
+      "id": "lsn:slon-8-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Nature's engineers",
+        "cards": [
+          {
+            "heading": "A keystone species",
+            "body": "Elephants are called a \"keystone species\": they noticeably affect how savannas and forests are built. Together with fire they can turn woodland into grassland."
+          },
+          {
+            "heading": "Wells",
+            "body": "In drought elephants dig holes and reach hidden water. Their tusks help them dig."
+          },
+          {
+            "heading": "When it is crowded",
+            "body": "If elephants are confined to shrinking areas and there are too many in one place, this can harm the diversity of plants and animals."
+          }
+        ]
+      },
+      "src_hash": "da7b65b75c9d"
+    },
+    {
+      "id": "ex:slon-8-1-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is the elephant called a \"keystone species\"?",
+        "options": [
+          "It can open any lock",
+          "It is the rarest animal in the world",
+          "It strongly affects the whole ecosystem",
+          "It always lives by springs"
+        ],
+        "explanation": "The makeup of nature depends on it.",
+        "option_notes": [
+          "The makeup of nature depends on it.",
+          "The makeup of nature depends on it.",
+          null,
+          "The makeup of nature depends on it."
+        ]
+      },
+      "src_hash": "add20e63d8ed"
+    },
+    {
+      "id": "ex:slon-8-1-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What can elephants, together with fire, turn woodland into?",
+        "options": [
+          "Grassland",
+          "Mossy bogs",
+          "Glaciers",
+          "Mountains"
+        ],
+        "explanation": "Open grassy spaces appear.",
+        "option_notes": [
+          null,
+          "Open grassy spaces appear.",
+          "Open grassy spaces appear.",
+          "Open grassy spaces appear."
+        ]
+      },
+      "src_hash": "fa3b5fcd701a"
+    },
+    {
+      "id": "ex:slon-8-1-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do elephants dig in a drought?",
+        "options": [
+          "Burrows for sleeping",
+          "Water holes",
+          "Hoards of bones",
+          "Tunnels"
+        ],
+        "explanation": "These are watering places.",
+        "option_notes": [
+          "These are watering places.",
+          null,
+          "These are watering places.",
+          "These are watering places."
+        ]
+      },
+      "src_hash": "4e5b0a97ab93"
+    },
+    {
+      "id": "ex:slon-8-1-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do elephants find handy for digging for water?",
+        "options": [
+          "Their ears",
+          "Their tail",
+          "Their eyelashes",
+          "Their tusks"
+        ],
+        "explanation": "Tusks help them dig.",
+        "option_notes": [
+          "Tusks help them dig.",
+          "Tusks help them dig.",
+          "Tusks help them dig.",
+          null
+        ]
+      },
+      "src_hash": "6b579ee2b82e"
+    },
+    {
+      "id": "ex:slon-8-1-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Elephants are confined to a small area. What is the risk?",
+        "options": [
+          "The forest growing instantly",
+          "New elephant species appearing",
+          "Harm to the diversity of nature",
+          "An end to droughts"
+        ],
+        "explanation": "The pressure becomes too great.",
+        "option_notes": [
+          "The pressure becomes too great.",
+          "The pressure becomes too great.",
+          null,
+          "The pressure becomes too great."
+        ]
+      },
+      "src_hash": "06fa06136168"
+    },
+    {
+      "id": "ex:slon-8-1-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What makes elephants \"too crowded\" in an area?",
+        "options": [
+          "Less land being available to them",
+          "Too long a sleep in the daytime",
+          "Too frequent bathing in the river",
+          "Too loud a shared rumbling"
+        ],
+        "explanation": "They are confined to shrinking areas.",
+        "option_notes": [
+          null,
+          "They are confined to shrinking areas.",
+          "They are confined to shrinking areas.",
+          "They are confined to shrinking areas."
+        ]
+      },
+      "src_hash": "7fed5e484932"
+    },
+    {
+      "id": "ex:slon-8-1-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Together with what do elephants change woodland?",
+        "options": [
+          "With tides",
+          "With fires",
+          "With blizzards",
+          "With earthquakes"
+        ],
+        "explanation": "Elephants and fire act together.",
+        "option_notes": [
+          "Elephants and fire act together.",
+          null,
+          "Elephants and fire act together.",
+          "Elephants and fire act together."
+        ]
+      },
+      "src_hash": "3ad820b1108d"
+    },
+    {
+      "id": "lsn:slon-8-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Seeds and corridors",
+        "cards": [
+          {
+            "heading": "Gardeners of the forest",
+            "body": "Forest elephants are the main dispersers of the seeds of large trees in the forests of Central Africa. They also keep forest clearings open."
+          },
+          {
+            "heading": "One park is not enough",
+            "body": "Elephants need far more space than a reserve: in Amboseli they use land about 20 times larger than the park itself."
+          },
+          {
+            "heading": "Corridors",
+            "body": "Corridors are passages linking patches of habitat. They help different elephant groups meet and lower the risk of inbreeding."
+          }
+        ]
+      },
+      "src_hash": "962267a4b92f"
+    },
+    {
+      "id": "ex:slon-8-2-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do forest elephants spread through the forest?",
+        "options": [
+          "The eggs of small forest birds",
+          "Heavy river stones",
+          "Smouldering coals from fires",
+          "The seeds of large trees"
+        ],
+        "explanation": "They are the forest's gardeners.",
+        "option_notes": [
+          "They are the forest's gardeners.",
+          "They are the forest's gardeners.",
+          "They are the forest's gardeners.",
+          null
+        ]
+      },
+      "src_hash": "07d094cc988e"
+    },
+    {
+      "id": "ex:slon-8-2-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What else do forest elephants maintain?",
+        "options": [
+          "Ice caves",
+          "Forest clearings",
+          "Coral reefs",
+          "Stone bridges"
+        ],
+        "explanation": "They keep clearings open.",
+        "option_notes": [
+          "They keep clearings open.",
+          null,
+          "They keep clearings open.",
+          "They keep clearings open."
+        ]
+      },
+      "src_hash": "444fabcd74ef"
+    },
+    {
+      "id": "ex:slon-8-2-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Is one park enough for the Amboseli elephants?",
+        "options": [
+          "Yes, they never leave it",
+          "An enclosure is enough for them",
+          "No, they need much more land",
+          "They only need a watering place"
+        ],
+        "explanation": "The park is a small part of their land.",
+        "option_notes": [
+          "The park is a small part of their land.",
+          "The park is a small part of their land.",
+          null,
+          "The park is a small part of their land."
+        ]
+      },
+      "src_hash": "fb6b4e701899"
+    },
+    {
+      "id": "ex:slon-8-2-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many times larger than the park is the Amboseli elephants' ecosystem?",
+        "options": [
+          "About 20 times",
+          "Half the size",
+          "A million times",
+          "Exactly the same"
+        ],
+        "explanation": "About 20 times.",
+        "option_notes": [
+          null,
+          "About 20 times.",
+          "About 20 times.",
+          "About 20 times."
+        ]
+      },
+      "src_hash": "2176462d37e8"
+    },
+    {
+      "id": "ex:slon-8-2-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is a corridor for elephants?",
+        "options": [
+          "A roomy hall in a zoo",
+          "A deep pit for bathing together",
+          "A tall fence around fields",
+          "A passage between patches of habitat"
+        ],
+        "explanation": "Corridors link patches.",
+        "option_notes": [
+          "Corridors link patches.",
+          "Corridors link patches.",
+          "Corridors link patches.",
+          null
+        ]
+      },
+      "src_hash": "47a17a11143a"
+    },
+    {
+      "id": "ex:slon-8-2-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What risk do corridors reduce?",
+        "options": [
+          "Of too long a daytime sleep",
+          "Of inbreeding",
+          "Of tusks growing too fast",
+          "Of long rainy weather"
+        ],
+        "explanation": "Groups can mix.",
+        "option_notes": [
+          "Groups can mix.",
+          null,
+          "Groups can mix.",
+          "Groups can mix."
+        ]
+      },
+      "src_hash": "efe77208e41e"
+    },
+    {
+      "id": "ex:slon-8-2-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Whom do corridors help to meet?",
+        "options": [
+          "Only people and tourists",
+          "Fish and birds of the ocean",
+          "Different groups of elephants",
+          "Mammoths and mastodons"
+        ],
+        "explanation": "Groups are no longer cut off.",
+        "option_notes": [
+          "Groups are no longer cut off.",
+          "Groups are no longer cut off.",
+          null,
+          "Groups are no longer cut off."
+        ]
+      },
+      "src_hash": "056ba2d34967"
+    },
+    {
+      "id": "lsn:slon-9-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Ivory",
+        "cards": [
+          {
+            "heading": "The collapse",
+            "body": "From 1979 to 1989 hunting for ivory roughly halved the number of African elephants: from 1.3 million to 625 thousand by the 1989 estimate."
+          },
+          {
+            "heading": "The ban",
+            "body": "In 1989 the parties to the CITES convention banned international trade in African elephant ivory. Legal sales are dangerous because illegal tusks can easily be \"laundered\" through them."
+          },
+          {
+            "heading": "Selection for tusklessness",
+            "body": "Poachers target above all old elephants with large tusks. In Gorongosa, after the war, the share of tuskless females grew almost threefold."
+          }
+        ]
+      },
+      "src_hash": "97564063f9c3"
+    },
+    {
+      "id": "ex:slon-9-1-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened to the number of African elephants in 1979–1989?",
+        "options": [
+          "It doubled",
+          "It did not change",
+          "It roughly halved",
+          "It grew tenfold"
+        ],
+        "explanation": "Because of hunting for ivory.",
+        "option_notes": [
+          "Because of hunting for ivory.",
+          "Because of hunting for ivory.",
+          null,
+          "Because of hunting for ivory."
+        ]
+      },
+      "src_hash": "1bc856dfb22d"
+    },
+    {
+      "id": "ex:slon-9-1-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was banned in 1989?",
+        "options": [
+          "International trade in ivory",
+          "Filming elephants in the wild",
+          "Creating new reserves",
+          "Scientific study of elephant life"
+        ],
+        "explanation": "A decision of the CITES convention.",
+        "option_notes": [
+          null,
+          "A decision of the CITES convention.",
+          "A decision of the CITES convention.",
+          "A decision of the CITES convention."
+        ]
+      },
+      "src_hash": "62d7eaa482c8"
+    },
+    {
+      "id": "ex:slon-9-1-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is CITES in this lesson?",
+        "options": [
+          "A special elephant breed from southern Asia",
+          "A convention on trade in threatened species",
+          "The name of a large African reserve",
+          "A working tool of an Asian mahout"
+        ],
+        "explanation": "It is an international agreement.",
+        "option_notes": [
+          "It is an international agreement.",
+          null,
+          "It is an international agreement.",
+          "It is an international agreement."
+        ]
+      },
+      "src_hash": "4a03368de3b6"
+    },
+    {
+      "id": "ex:slon-9-1-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are legal ivory sales dangerous?",
+        "options": [
+          "Ivory spoils at once in storehouses",
+          "Elephants somehow learn of the sales",
+          "Elephants' tusks stop growing",
+          "Illegal tusks are hidden among them"
+        ],
+        "explanation": "The origin is hard to check.",
+        "option_notes": [
+          "The origin is hard to check.",
+          "The origin is hard to check.",
+          "The origin is hard to check.",
+          null
+        ]
+      },
+      "src_hash": "22708ba0ee18"
+    },
+    {
+      "id": "ex:slon-9-1-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Whom do poachers target above all?",
+        "options": [
+          "Newborn calves",
+          "Young elephants with no tusks at all",
+          "Old elephants with large tusks",
+          "Birds sitting on elephants' backs"
+        ],
+        "explanation": "They want the ivory.",
+        "option_notes": [
+          "They want the ivory.",
+          "They want the ivory.",
+          null,
+          "They want the ivory."
+        ]
+      },
+      "src_hash": "c4ea9bc85def"
+    },
+    {
+      "id": "ex:slon-9-1-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened in Gorongosa after the war?",
+        "options": [
+          "There were more tuskless females",
+          "Everyone's tusks grew twice as long",
+          "The elephants gradually became dwarfs",
+          "All the adult females vanished"
+        ],
+        "explanation": "The share of tuskless females grew almost threefold.",
+        "option_notes": [
+          null,
+          "The share of tuskless females grew almost threefold.",
+          "The share of tuskless females grew almost threefold.",
+          "The share of tuskless females grew almost threefold."
+        ]
+      },
+      "src_hash": "425e3d21cea7"
+    },
+    {
+      "id": "ex:slon-9-1-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "To about how many had elephant numbers fallen by 1989?",
+        "options": [
+          "To 13 elephants",
+          "To 625 thousand",
+          "To 10 million",
+          "To zero"
+        ],
+        "explanation": "From 1.3 million to 625 thousand.",
+        "option_notes": [
+          "From 1.3 million to 625 thousand.",
+          null,
+          "From 1.3 million to 625 thousand.",
+          "From 1.3 million to 625 thousand."
+        ]
+      },
+      "src_hash": "68f0c8a7c038"
+    },
+    {
+      "id": "lsn:slon-9-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Living alongside people",
+        "cards": [
+          {
+            "heading": "What the disputes are about",
+            "body": "Conflicts grow when land is broken up and fields and fences block elephants' way to water. Elephants usually enter fields at night."
+          },
+          {
+            "heading": "Shooting does not help",
+            "body": "Shooting individual elephants does not stop crop raids: others take their place."
+          },
+          {
+            "heading": "What helps",
+            "body": "Elephants are deterred without killing: with beehives, chilli, noise and fences. Agreements with local people matter too: which land not to plough and what to pay for losses. Compensation alone, however, is often not enough."
+          }
+        ]
+      },
+      "src_hash": "0bc44fa32413"
+    },
+    {
+      "id": "ex:slon-9-2-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do conflicts most often arise?",
+        "options": [
+          "Elephants dislike people's loud music",
+          "People constantly feed them sweets",
+          "Elephants fear a bright full moon",
+          "Fields and fences block their routes"
+        ],
+        "explanation": "Land is broken up.",
+        "option_notes": [
+          "Land is broken up.",
+          "Land is broken up.",
+          "Land is broken up.",
+          null
+        ]
+      },
+      "src_hash": "8c1acf06e4a1"
+    },
+    {
+      "id": "ex:slon-9-2-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When do elephants usually enter fields?",
+        "options": [
+          "At noon",
+          "At night",
+          "Only in winter",
+          "Never"
+        ],
+        "explanation": "That way they meet fewer people.",
+        "option_notes": [
+          "That way they meet fewer people.",
+          null,
+          "That way they meet fewer people.",
+          "That way they meet fewer people."
+        ]
+      },
+      "src_hash": "55000f78d6ed"
+    },
+    {
+      "id": "ex:slon-9-2-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does shooting not solve the problem of crop raids?",
+        "options": [
+          "Elephants live practically forever",
+          "Bullets do not pierce their thick skin",
+          "Others take the place of those shot",
+          "The fields then vanish by themselves"
+        ],
+        "explanation": "The raids go on.",
+        "option_notes": [
+          "The raids go on.",
+          "The raids go on.",
+          null,
+          "The raids go on."
+        ]
+      },
+      "src_hash": "80a4600f349e"
+    },
+    {
+      "id": "ex:slon-9-2-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What can be used to deter elephants without killing them?",
+        "options": [
+          "Beehives",
+          "Banana bait",
+          "Open gates",
+          "Heaps of salt"
+        ],
+        "explanation": "This is one of the gentle methods.",
+        "option_notes": [
+          null,
+          "This is one of the gentle methods.",
+          "This is one of the gentle methods.",
+          "This is one of the gentle methods."
+        ]
+      },
+      "src_hash": "dc9907dae660"
+    },
+    {
+      "id": "ex:slon-9-2-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "With whom is it important to reach agreements?",
+        "options": [
+          "With tourists from other countries",
+          "With scientists only",
+          "With nobody",
+          "With local people"
+        ],
+        "explanation": "Without them a solution will not last.",
+        "option_notes": [
+          "Without them a solution will not last.",
+          "Without them a solution will not last.",
+          "Without them a solution will not last.",
+          null
+        ]
+      },
+      "src_hash": "ade4b9a2bee1"
+    },
+    {
+      "id": "ex:slon-9-2-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What can such an agreement be about?",
+        "options": [
+          "Selling calves",
+          "Making good losses",
+          "Banning rain",
+          "Moving a river"
+        ],
+        "explanation": "People are compensated for damage.",
+        "option_notes": [
+          "People are compensated for damage.",
+          null,
+          "People are compensated for damage.",
+          "People are compensated for damage."
+        ]
+      },
+      "src_hash": "86b297e37dbe"
+    },
+    {
+      "id": "ex:slon-9-2-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which of these is non-lethal deterrence?",
+        "options": [
+          "Shooting the males",
+          "Poison in the water",
+          "Noise and chilli",
+          "Pit traps"
+        ],
+        "explanation": "These methods do not kill.",
+        "option_notes": [
+          "These methods do not kill.",
+          "These methods do not kill.",
+          null,
+          "These methods do not kill."
+        ]
+      },
+      "src_hash": "f863e85f7008"
+    },
+    {
+      "id": "lsn:slon-9-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephants in the history of Asia",
+        "cards": [
+          {
+            "heading": "Taming",
+            "body": "People began catching and taming Asian elephants in the Indus Valley more than 4000 years ago. War elephants appeared around 1000 BCE."
+          },
+          {
+            "heading": "Royal protection",
+            "body": "Armies needed adult elephants from the forest, so in India wild elephants were protected and killing them was severely punished."
+          },
+          {
+            "heading": "Other paths",
+            "body": "Countries to the west and in Southeast Asia took up war elephants from India. In China forests were cleared for fields, and almost no wild elephants remained there. It is often said that gunpowder put an end to war elephants, but it was not so simple: they were used after it appeared too."
+          }
+        ]
+      },
+      "src_hash": "348658a652fa"
+    },
+    {
+      "id": "ex:slon-9-3-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where did the taming of Asian elephants begin more than 4000 years ago?",
+        "options": [
+          "In the Indus Valley",
+          "In Antarctica",
+          "In Australia",
+          "In South America"
+        ],
+        "explanation": "It was the Indus Valley.",
+        "option_notes": [
+          null,
+          "It was the Indus Valley.",
+          "It was the Indus Valley.",
+          "It was the Indus Valley."
+        ]
+      },
+      "src_hash": "ce3cb387a3a8"
+    },
+    {
+      "id": "ex:slon-9-3-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When did war elephants appear?",
+        "options": [
+          "Only in the twentieth century",
+          "About a million years ago",
+          "Around 1000 BCE",
+          "Only after 2000 CE"
+        ],
+        "explanation": "Around 1000 BCE.",
+        "option_notes": [
+          "Around 1000 BCE.",
+          "Around 1000 BCE.",
+          null,
+          "Around 1000 BCE."
+        ]
+      },
+      "src_hash": "681e7414ee3c"
+    },
+    {
+      "id": "ex:slon-9-3-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did Indian kings protect wild elephants?",
+        "options": [
+          "Elephants duly paid taxes to the treasury",
+          "Elephants helped to write royal laws",
+          "Gunpowder had banned the ivory trade",
+          "Armies needed elephants from the forest"
+        ],
+        "explanation": "The army was replenished by capture.",
+        "option_notes": [
+          "The army was replenished by capture.",
+          "The army was replenished by capture.",
+          "The army was replenished by capture.",
+          null
+        ]
+      },
+      "src_hash": "84f156117128"
+    },
+    {
+      "id": "ex:slon-9-3-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened to the wild elephants in China?",
+        "options": [
+          "They became the most numerous of all",
+          "Almost none remained there",
+          "They went into the ocean",
+          "They became dwarfs"
+        ],
+        "explanation": "Forests were cleared for fields.",
+        "option_notes": [
+          "Forests were cleared for fields.",
+          null,
+          "Forests were cleared for fields.",
+          "Forests were cleared for fields."
+        ]
+      },
+      "src_hash": "58e5043493b6"
+    },
+    {
+      "id": "ex:slon-9-3-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Did war elephants vanish as soon as gunpowder appeared?",
+        "options": [
+          "No, they were used afterwards too",
+          "Yes, in the same year",
+          "Yes, even before it appeared",
+          "Gunpowder was unknown in Asia"
+        ],
+        "explanation": "Gunpowder did not push elephants out at once.",
+        "option_notes": [
+          null,
+          "Gunpowder did not push elephants out at once.",
+          "Gunpowder did not push elephants out at once.",
+          "Gunpowder did not push elephants out at once."
+        ]
+      },
+      "src_hash": "cf6aefed1d78"
+    },
+    {
+      "id": "ex:slon-9-3-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why were forests cleared in China?",
+        "options": [
+          "For lakes for elephants",
+          "For glaciers",
+          "For fields",
+          "For elephant zoos"
+        ],
+        "explanation": "The land was put under the plough.",
+        "option_notes": [
+          "The land was put under the plough.",
+          "The land was put under the plough.",
+          null,
+          "The land was put under the plough."
+        ]
+      },
+      "src_hash": "424b513464b6"
+    },
+    {
+      "id": "ex:slon-9-3-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where did the practice of war elephants spread from India?",
+        "options": [
+          "Only to the ice of distant Antarctica",
+          "To Australia and the islands of Oceania",
+          "Nowhere beyond India itself",
+          "To the west and to Southeast Asia"
+        ],
+        "explanation": "Neighbouring countries took it up.",
+        "option_notes": [
+          "Neighbouring countries took it up.",
+          "Neighbouring countries took it up.",
+          "Neighbouring countries took it up.",
+          null
+        ]
+      },
+      "src_hash": "3c9962d86c03"
+    },
+    {
+      "id": "lsn:slon-9-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Welfare in captivity",
+        "cards": [
+          {
+            "heading": "Movement is needed",
+            "body": "In the wild elephants are on the move almost all the time. Cramped space and chains in captivity are linked with foot and joint disease and other disorders."
+          },
+          {
+            "heading": "Company is needed",
+            "body": "Females in captivity should not be kept alone: social contact is an important part of an elephant's life. Elephants need space and a choice of whom to be with."
+          },
+          {
+            "heading": "Without pain",
+            "body": "The mahout's hook is applied to sensitive places, for example behind the ears. In \"protected contact\" a barrier separates person and elephant, and the elephant is taught with reward only."
+          }
+        ]
+      },
+      "src_hash": "7c4009a3b868"
+    },
+    {
+      "id": "ex:slon-9-4-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are cramped space and chains linked with?",
+        "options": [
+          "Fast tusk growth",
+          "Foot and joint disease",
+          "Especially robust health",
+          "Noticeably better hearing"
+        ],
+        "explanation": "Elephants need movement.",
+        "option_notes": [
+          "Elephants need movement.",
+          null,
+          "Elephants need movement.",
+          "Elephants need movement."
+        ]
+      },
+      "src_hash": "1e2192a40aeb"
+    },
+    {
+      "id": "ex:slon-9-4-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "May a female elephant be kept alone in captivity?",
+        "options": [
+          "That is the best way",
+          "That is the only right way",
+          "She does not care",
+          "She should not be"
+        ],
+        "explanation": "She needs company.",
+        "option_notes": [
+          "She needs company.",
+          "She needs company.",
+          "She needs company.",
+          null
+        ]
+      },
+      "src_hash": "af0ace333547"
+    },
+    {
+      "id": "ex:slon-9-4-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do elephants need besides space?",
+        "options": [
+          "A choice of whom to be with",
+          "Darkness all day",
+          "A shorter chain",
+          "Quiet without others of their kind"
+        ],
+        "explanation": "Social partners matter.",
+        "option_notes": [
+          null,
+          "Social partners matter.",
+          "Social partners matter.",
+          "Social partners matter."
+        ]
+      },
+      "src_hash": "4e2082057b9b"
+    },
+    {
+      "id": "ex:slon-9-4-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where, among other places, is the hook applied?",
+        "options": [
+          "To the tip of the tail",
+          "To the tusks",
+          "Behind the ears",
+          "To the hair on the back"
+        ],
+        "explanation": "It is a sensitive place.",
+        "option_notes": [
+          "It is a sensitive place.",
+          "It is a sensitive place.",
+          null,
+          "It is a sensitive place."
+        ]
+      },
+      "src_hash": "6e85e4fbf4ef"
+    },
+    {
+      "id": "ex:slon-9-4-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What separates person and elephant in protected contact?",
+        "options": [
+          "A river with crocodiles",
+          "A barrier",
+          "Nothing",
+          "A dark cloth over the eyes"
+        ],
+        "explanation": "They do not share the same space.",
+        "option_notes": [
+          "They do not share the same space.",
+          null,
+          "They do not share the same space.",
+          "They do not share the same space."
+        ]
+      },
+      "src_hash": "e8fceb0a9d6f"
+    },
+    {
+      "id": "ex:slon-9-4-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is an elephant taught in protected contact?",
+        "options": [
+          "With blows",
+          "With hunger",
+          "With shouting and a chain",
+          "With reward only"
+        ],
+        "explanation": "Without coercion.",
+        "option_notes": [
+          "Without coercion.",
+          "Without coercion.",
+          "Without coercion.",
+          null
+        ]
+      },
+      "src_hash": "995d97fab7b0"
+    },
+    {
+      "id": "ex:slon-9-4-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Do elephants move much in the wild?",
+        "options": [
+          "Almost all the time",
+          "One hour a week",
+          "They do not move",
+          "Only before rain"
+        ],
+        "explanation": "Movement is the norm of their life.",
+        "option_notes": [
+          null,
+          "Movement is the norm of their life.",
+          "Movement is the norm of their life.",
+          "Movement is the norm of their life."
+        ]
+      },
+      "src_hash": "71fefd18aa60"
+    }
+  ]
+}

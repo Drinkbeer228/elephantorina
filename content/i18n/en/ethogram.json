@@ -1,0 +1,1861 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:ethogram/aggression-dominance-and-reconciliation-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:aggr-dom-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which threat display of the African elephant (Loxodonta africana) comes before a mock charge according to Poole's ethological classification (1999, 2011)?",
+        "options": [
+          "Spreading the ears at right angles to the body (ear-spreading), raising the head above shoulder level (head-high display) and sharply swinging the trunk or flinging vegetation towards the opponent (standing-tall / debris-tossing).",
+          "Pressing the ears to the neck, lowering the head to the ground and slowly backing away without eye contact.",
+          "Lying motionless on one side while rhythmically waving the tail."
+        ],
+        "explanation": "In the elephant ethogram, the ritualised display of dominance and threat includes visually enlarging the front silhouette: spreading the ears fully (ear-spreading), raising the head (head-high), tilting the tusks forward, snorting and displacement activity such as pulling up and throwing grass or dust towards the threat (Poole 1999; Poole & Granli 2011, 2021).\n\nSources: Poole (1999); Poole & Granli (2011, 2021); The Elephant Ethogram."
+      },
+      "src_hash": "37926b84b0c9"
+    },
+    {
+      "id": "ex:aggr-dom-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which key morphological and movement difference reliably tells a demonstrative mock charge from a real deadly charge?",
+        "options": [
+          "In a mock charge the ears are spread wide, the head is high and the run comes with loud trumpeting; in a real charge the ears are pressed tight back to the neck, the head is lowered, the tusks point horizontally forward and the approach is in dead silence at full speed.",
+          "In a real charge an elephant always runs backwards, shielding itself with its rump.",
+          "In a mock charge an elephant shuts its eyes and drops to its knees before the opponent."
+        ],
+        "explanation": "A mock charge aims at psychological intimidation: the elephant flares its ears, trumpets and brakes sharply a few metres short. In a real attack the animal optimises its movement and protects vulnerable zones: the ears hug the neck to protect vessels, the head is lowered so that the tusks form horizontal pikes, and the attack runs at up to 35–40 km/h with no warning call (Poole 1999; Fowler & Mikota 2006).\n\nSources: Poole (1999); Fowler & Mikota (2006)."
+      },
+      "src_hash": "cacb4b1fa772"
+    },
+    {
+      "id": "ex:aggr-dom-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What submissive posture and gesture does a subordinate female or young male show on meeting a dominant matriarch or a male in musth?",
+        "options": [
+          "Lowering the head (head-low), drawing the ears back, avoiding direct eye contact and carefully reaching the trunk tip to the dominant's mouth, temporal gland or genitals (trunk-to-mouth / inspecting temporal gland).",
+          "Raising the tail straight up and roaring loudly without pause.",
+          "Imitating a mating dance while butting the dominant's side with the tusks."
+        ],
+        "explanation": "Submission in elephants shows as making the body look smaller: lowering the head below the level of the rump, folding or pressing the ears, and signalling affiliative intent by touching the trunk tip to the dominant's mouth (trunk-to-mouth) or temporal region to confirm social status (Moss 1988; Poole 1999).\n\nSources: Moss (1988); Poole (1999); Poole & Granli (2021)."
+      },
+      "src_hash": "bbd6d9b8e15b"
+    },
+    {
+      "id": "ex:aggr-dom-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is \"ritualised contest\" (sparring) between immature and young bachelor males (bull groups) outside musth?",
+        "options": [
+          "Playful testing of strength, tusk length and stamina by gently locking tusks, pressing foreheads and pushing with trunks without penetrating injuries.",
+          "A fight to the death until the loser is destroyed or driven out of the population.",
+          "A contest in loudness of infrasonic calls at a distance of 5 kilometres."
+        ],
+        "explanation": "Sparring is a form of play and social learning in males. Young elephants spend hours carefully crossing tusks, pressing the bases of their trunks and pushing, constantly calibrating their own rank and sizing up potential rivals without aggression or wounds, which stabilises the non-linear hierarchy of bachelor groups (Poole 1982, 1989; Chiyo et al. 2011).\n\nSources: Poole (1982, 1989); Chiyo et al. (2011)."
+      },
+      "src_hash": "982cd63d410b"
+    },
+    {
+      "id": "lsn:ethogram/aggression-dominance-and-reconciliation-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Consolation in elephants",
+        "cards": [
+          {
+            "heading": "What consolation is",
+            "body": "Consolation is contact directed by uninvolved bystanders towards others in distress. It is rare in the animal world: so far it has been shown only in great apes, canids and corvids."
+          },
+          {
+            "heading": "What was seen in Asian elephants",
+            "body": "The study was done at an elephant camp in Thailand. After an event that distressed one elephant, the others made directed physical contact and vocalised significantly more often than in control periods. Bystanders moved close to one another and copied the behaviour and emotional state of the first one affected, which points to emotional contagion."
+          },
+          {
+            "heading": "Caution in conclusions",
+            "body": "The first distress reactions were overwhelmingly directed at ambiguous stimuli, so it is hard to know whether bystanders were responding to the distressed animal or, with a delay, to the same stimulus. Nevertheless, the direction and nature of the contacts suggest attention to the emotional states of others, and the authors classify the elephants' behaviour as similar to consolation in apes."
+          }
+        ]
+      },
+      "src_hash": "2a98eddb4ec6"
+    },
+    {
+      "id": "ex:aggr-dom-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Plotnik and de Waal (2014) find about the behaviour of Asian elephants after an event that distressed one of them?",
+        "options": [
+          "The elephants drove the distressed one away and kept their distance",
+          "The elephants did not change behaviour: there was no more contact than usual",
+          "The elephants made contact and vocalised more often than in control periods",
+          "All the elephants froze and fell silent for a long time"
+        ],
+        "explanation": "After a distressing event, elephants made directed physical contact and vocalised significantly more often than in control periods.",
+        "option_notes": [
+          "There was more contact, not less.",
+          "Behaviour changed significantly.",
+          null,
+          "Vocal communication, on the contrary, increased."
+        ]
+      },
+      "src_hash": "ef4f6c8ec00a"
+    },
+    {
+      "id": "ex:aggr-dom-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does an adult male's rank relative to dominant matriarchs and larger males change when he enters musth?",
+        "options": [
+          "Musth temporarily cancels the usual size-based hierarchy: a male in musth absolutely dominates all animals not in musth, including males 1–2 tonnes heavier than him.",
+          "A male in musth loses all status and is driven out of the savanna by females.",
+          "The male's status does not change at all and is determined strictly by tusk length."
+        ],
+        "explanation": "Musth comes with a 20–50-fold surge of testosterone and an extreme readiness for violence. So even a fairly small 30-year-old male in active musth unquestionably dominates giant 50-year-old males in a calm (non-musth) state, since the latter avoid the deadly risk of a fight (Poole 1987, 1989; Hollister-Smith et al. 2007).\n\nSources: Poole (1987, 1989); Hollister-Smith et al. (2007)."
+      },
+      "src_hash": "9da90d32504d"
+    },
+    {
+      "id": "ex:aggr-dom-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What type of call does a dominant matriarch give to end conflicts and restore coordinated movement within the family group?",
+        "options": [
+          "A low-frequency contact / coordination rumble (\"Let's-Go\" rumble) at 16–22 Hz, accompanied by synchronous ear flapping of the whole herd.",
+          "A high-frequency ultrasonic whistle at 40 kHz.",
+          "Short jaw clicks resembling dolphin echolocation."
+        ],
+        "explanation": "The matriarch coordinates the group and defuses social tension with a specialised low-frequency infrasonic rumble (the \"Let's Go\" command). The signal carries for kilometres, comes with a typical listening freeze posture and draws scattered sub-families into a tight defensive formation (Poole et al. 1988; McComb et al. 2011).\n\nSources: Poole et al. (1988); McComb et al. (2011)."
+      },
+      "src_hash": "6e73ceaad080"
+    },
+    {
+      "id": "ex:aggr-dom-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What behavioural abnormality and unusual interspecies aggression resulted from destroying the age structure of males in Pilanesberg National Park (South Africa) in the 1990s?",
+        "options": [
+          "Young orphaned males raised without the control of adult patriarchs went into uncontrolled abnormal hyper-musth and deliberately attacked and killed white rhinos (Ceratotherium simum).",
+          "Elephants stopped eating woody plants altogether and began hunting antelope.",
+          "The elephant herd moved into mountain caves and hibernated all year round."
+        ],
+        "explanation": "The study by Slotow et al. (2000, Nature) showed that removing adult bulls led to a developmental disorder in young orphaned males: they entered musth abnormally early, showed rage and killed more than 40 white rhinos. The situation returned to normal quickly only after 6 mature dominant bulls from Kruger were introduced and suppressed the aggression of the youngsters.\n\nSources: Slotow et al. (2000); Older bull elephants suppress youth violence; Bradshaw et al. (2005)."
+      },
+      "src_hash": "a5d4edd7203f"
+    },
+    {
+      "id": "ex:ethol-consol-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What else did Plotnik and de Waal observe in bystander elephants after a distressing event?",
+        "options": [
+          "They moved close to one another and copied the behaviour and emotional state of the distressed one",
+          "They split into pairs and left the area for a long time",
+          "They attacked the distressed one to drive it out of the group",
+          "They showed no reaction until the event was repeated"
+        ],
+        "explanation": "Bystanders moved close to one another and copied the behaviour and emotional state of the first one affected. This points to emotional contagion.",
+        "option_notes": [
+          null,
+          "The elephants, on the contrary, came closer.",
+          "No attacks on the distressed one were noted.",
+          "The reaction followed at once."
+        ]
+      },
+      "src_hash": "6a544991e302"
+    },
+    {
+      "id": "ex:ethol-consol-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are the authors cautious about concluding that elephants console in this study?",
+        "options": [
+          "The distress was mostly caused by ambiguous stimuli, and it is unclear what the bystanders responded to",
+          "Consolation has long been described in many species, so elephants are unremarkable",
+          "The elephants had no contact with the distressed ones at all, so consolation is out of the question",
+          "The authors thought the data too scanty and did not compare the result with anything"
+        ],
+        "explanation": "The first distress reactions were mostly directed at ambiguous stimuli. So it is hard to decide whether bystanders responded to the distressed animal or, with a delay, to the same stimulus.",
+        "option_notes": [
+          null,
+          "Consolation is considered rare in the animal world.",
+          "There was significantly more contact than usual after the event.",
+          "The authors still classed the elephants' behaviour with consolation in apes."
+        ]
+      },
+      "src_hash": "83b5e69171cb"
+    },
+    {
+      "id": "lsn:ethogram/chemosensory-communication-and-vomeronasal-system-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:chemo-vomer-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "By what anatomical route are low-volatility chemical signals (pheromones) delivered to the vomeronasal organ (Jacobson's organ) during the flehmen response in elephants?",
+        "options": [
+          "The trunk tip collects a sample of urine or secretion, goes into the mouth and presses against the paired ducts of the incisive canal (ductus incisivus) at the front of the hard palate, which lead straight into the VNO.",
+          "Volatile substances are drawn in by a deep breath through the trunk nostrils and settle only on the olfactory epithelium of the ethmoid bone.",
+          "The secretion is rubbed into the temporal gland, from where it diffuses through the temporal bone into the ear canal."
+        ],
+        "explanation": "Unlike most ungulates, which lift the upper lip, an elephant uses the grasping finger at the trunk tip to take a liquid sample. The \"finger\" then goes into the mouth and presses tight against the paired openings of the ductus incisivus on the palate, carrying non-volatile protein molecules and pheromones straight into the vomeronasal organ (Rasmussen et al. 1982, 1997; Fowler & Mikota 2006).\n\nSources: Rasmussen et al. (1982, 1997); Fowler & Mikota (2006)."
+      },
+      "src_hash": "8b14a927d37d"
+    },
+    {
+      "id": "ex:chemo-vomer-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which chemical compound did L. Rasmussen (Rasmussen et al. 1996, 1997) identify in the urine of oestrous female Asian elephants (Elephas maximus) as a classic sex pheromone that triggers flehmen and mating behaviour in males?",
+        "options": [
+          "(Z)-7-dodecenyl acetate ((Z)-7-dodecenyl acetate / Z7-12:Ac).",
+          "Androstenone (5α-androst-16-en-3-one).",
+          "Phenylethylamine."
+        ],
+        "explanation": "Rasmussen et al. (1996, Nature) found that female urine in the preovulatory phase contains rising concentrations of (Z)-7-dodecenyl acetate. Remarkably, the same volatile compound serves as a sex pheromone in more than 140 species of Lepidoptera (noctuid moths, Noctuidae), a classic example of biochemical convergence.\n\nSources: Rasmussen et al. (1996, 1997); Female elephant sex pheromone."
+      },
+      "src_hash": "38a8d8940eeb"
+    },
+    {
+      "id": "ex:chemo-vomer-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which volatile substance dominates the temporal gland secretion (temporin) of male Asian elephants in active musth, giving it a typical sweetish musky smell and signalling high status?",
+        "options": [
+          "Frontalin (1,5-dimethyl-6,8-dioxabicyclo[3.2.1]octane).",
+          "Ethanol.",
+          "Caproic acid."
+        ],
+        "explanation": "During musth the temporal gland and urine of males release frontalin, a bicyclic ketal whose enantiomer make-up changes with age and the progress of musth. The enantiomer mix tells other males of readiness to fight and attracts females as a marker of peak reproductive condition (Rasmussen & Greenwood 1998; Rasmussen et al. 2002).\n\nSources: Rasmussen & Greenwood (1998); Rasmussen et al. (2002)."
+      },
+      "src_hash": "2f4f007ec9d5"
+    },
+    {
+      "id": "ex:chemo-vomer-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What macroscopic feature does the vomeronasal organ (VNO) of elephants have compared with small rodents?",
+        "options": [
+          "It consists of massive tubular cartilage capsules up to 15–20 cm long, lined with chemosensory bipolar epithelium, joined to the mouth through the incisive ducts and separated from the main nasal ethmoid labyrinth.",
+          "It is reduced to a microscopic pit 0.1 mm across with no nerve fibres.",
+          "It lies inside the tusks and is bathed by pulp fluid."
+        ],
+        "explanation": "The elephant's vomeronasal organ is allometrically gigantic: paired elongated structures enclosed in strong cartilage sheaths at the base of the nasal septum above the hard palate (up to 15–20 cm long). Their sensory epithelium sends impulses through the vomeronasal nerve straight to the accessory olfactory bulb of the limbic system (Shoshani 1998; Rasmussen et al. 1982).\n\nSources: Shoshani (1998); Rasmussen et al. (1982); Fowler & Mikota (2006)."
+      },
+      "src_hash": "5e5ee14ddb7a"
+    },
+    {
+      "id": "lsn:ethogram/chemosensory-communication-and-vomeronasal-system-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The elephant's nose: genes and dangerous smells",
+        "cards": [
+          {
+            "heading": "Smell genes",
+            "body": "Smells are detected by olfactory receptors, and their genes form the largest multigene family in mammals. The number of such genes differs greatly between species and reflects their way of life. A comparison of more than 10 000 intact genes in 13 placental mammal species showed that the African elephant has a surprisingly large set: about 2000 functional olfactory receptor genes gathered in expanded clusters."
+          },
+          {
+            "heading": "Dangerous and safe people",
+            "body": "Some animals learn to assess the level of threat from predators or from recognisable individuals. In the Amboseli ecosystem in Kenya, young Maasai men show courage by spearing elephants, while Kamba farmers pose little danger."
+          },
+          {
+            "heading": "Smell and colour",
+            "body": "Elephants showed more fear on smelling clothes previously worn by Maasai men than clothes worn by Kamba men, and reacted aggressively to a colour associated with the Maasai. Elephants can identify these two groups by smell and by colour independently."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "Elephants can divide members of a single species into subgroups that pose different degrees of danger."
+          }
+        ]
+      },
+      "src_hash": "2830955af0ba"
+    },
+    {
+      "id": "ex:chemo-vomer-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What behaviour (\"chemosensory inspection\") does a herd matriarch regularly show towards strange dung piles or urine marks on a trail?",
+        "options": [
+          "\"Ground-sniff\" and \"trunk-tip hover\" (periscope), in which the trunk tip is brought within 1–2 cm of the substrate to catch the scent trail and judge the relatedness or status of the animal that left it.",
+          "Immediately burying the strange dung at least one metre deep.",
+          "Eating the whole dung pile to destroy the smell."
+        ],
+        "explanation": "The ethogram of Poole & Granli (2021) records detailed chemosensory behaviour: elephants hover the trunk tip just above the substrate (sniffing substrate / periscope trunk), drawing in air or touching the substrate with the trunk finger for a later flehmen. This lets matriarchs identify the species, family and reproductive phase of passing elephants (Bates et al. 2007; Poole 1999).\n\nSources: Bates et al. (2007); Poole & Granli (2021); The Elephant Ethogram."
+      },
+      "src_hash": "69df74d9126e"
+    },
+    {
+      "id": "ex:chemo-vomer-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did genomic analysis of the African elephant's olfactory receptors show (Niimura and co-authors, 2014)?",
+        "options": [
+          "The set of smell genes is greatly reduced, and almost all became non-functional pseudogenes",
+          "A very large set: about 2000 functional genes in expanded clusters",
+          "The number of functional genes is the same as in most other mammals",
+          "Few smell genes remain, but the elephant has one other developed smell system"
+        ],
+        "explanation": "The African elephant was found to have a surprisingly large set of functional olfactory receptor genes: about 2000, gathered in expanded clusters.",
+        "option_notes": [
+          "The elephant's smell repertoire, on the contrary, proved huge.",
+          null,
+          "The elephant differs markedly from the other species studied.",
+          "The elephant's set of functional genes is very large."
+        ]
+      },
+      "src_hash": "dd2797831f09"
+    },
+    {
+      "id": "ex:chemo-vomer-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What reaction does the smell of temporin and urine of an adult bull at the height of musth (high frontalin and ketones) produce in young immature males and females?",
+        "options": [
+          "Avoidance, respectful giving way and a show of subordination without making contact.",
+          "An uncontrolled group attack on the dominant bull.",
+          "Falling into lethargic sleep for 24 hours."
+        ],
+        "explanation": "Musth chemical signals act as a remote repellent and regulator of social tension: females with calves and young bachelor males, picking up musth signals at up to 500–1000 m, clear trails and water holes in good time, avoiding contact with an unpredictably aggressive male (Poole 1987, 1989; Rasmussen et al. 2002).\n\nSources: Poole (1987, 1989); Rasmussen et al. (2002)."
+      },
+      "src_hash": "c091d4364237"
+    },
+    {
+      "id": "ex:chemo-vomer-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did Amboseli elephants react to the smell of clothes worn by Maasai and Kamba men (Bates and co-authors, 2007)?",
+        "options": [
+          "They reacted to both smells in the same way",
+          "They were more frightened by the smell of clothes of Kamba farmers",
+          "They did not react, because they do not tell human smells apart",
+          "They were more frightened by the smell of clothes worn by Maasai men"
+        ],
+        "explanation": "Elephants showed more fear on smelling clothes of Maasai men, who spear elephants, than clothes of Kamba men, who pose them little danger.",
+        "option_notes": [
+          "Elephants told the two smells apart and reacted differently.",
+          "Fear was caused by the Maasai smell, not the Kamba.",
+          "Elephants told the groups apart by smell.",
+          null
+        ]
+      },
+      "src_hash": "85f64822a85f"
+    },
+    {
+      "id": "ex:ethol-olf-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is known about the number of olfactory receptor genes in different mammal species?",
+        "options": [
+          "It is the same in all species and does not depend on way of life",
+          "It differs greatly between species and reflects way of life",
+          "It depends only on body size, not way of life",
+          "It rises in species that have become worse at telling smells apart"
+        ],
+        "explanation": "The number of olfactory receptor genes differs greatly between species and reflects their way of life.",
+        "option_notes": [
+          "The number differs greatly between species.",
+          null,
+          "The differences are linked with way of life, not body size.",
+          "Species with a developed sense of smell usually have a larger set."
+        ]
+      },
+      "src_hash": "d89a04b07c72"
+    },
+    {
+      "id": "ex:ethol-olf-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do Amboseli elephants identify groups of people, according to Bates and co-authors (2007)?",
+        "options": [
+          "Only by voice, and smell and colour do not matter",
+          "Only by smell, and they do not tell clothing colour apart",
+          "Only by colour, and smell does not matter to them",
+          "By both smell and colour, independently of each other"
+        ],
+        "explanation": "Elephants can identify the two groups of people by smell and by colour independently.",
+        "option_notes": [
+          "The study speaks of smell and colour.",
+          "Elephants reacted to colour too.",
+          "Smell worked as well: elephants reacted to the smell of clothes.",
+          null
+        ]
+      },
+      "src_hash": "8bdb32454da0"
+    },
+    {
+      "id": "lsn:ethogram/comprehensive-ethogram-behavioral-catalogue-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:etho-cat-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "To which functional class of behaviour in the standardised ElephantVoices database (The Elephant Ethogram, Poole & Granli 2021) does the \"listening freeze\" belong?",
+        "options": [
+          "Acoustic and seismic localisation / vigilance: a sudden halt, spreading the ears at 90° and pressing the soles to the ground to pick up Rayleigh waves.",
+          "A comfort behaviour pattern and preparation for sleep.",
+          "Displacement activity in frustration from lack of food."
+        ],
+        "explanation": "The \"listening freeze\" is a basic vigilance pattern in the ethogram of Poole & Granli (2021). The animal instantly stops walking and chewing, spreads its ears as acoustic screens and freezes, passing ground vibrations through the Pacinian corpuscles of the foot pads and bone conduction of the skeleton to the middle ear.\n\nSources: Poole & Granli (2021); The Elephant Ethogram: A Library of African Elephant Behavior."
+      },
+      "src_hash": "5fe7f8b3d424"
+    },
+    {
+      "id": "ex:etho-cat-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which tactile affiliative pattern (\"Trunk-to-Mouth\") is a key marker of friendliness and confirmation of kinship in family groups?",
+        "options": [
+          "Gently putting the trunk tip into the corner of a relative's mouth or to its teeth on meeting or after separation.",
+          "Grasping the tail of the animal ahead with the trunk while running.",
+          "Hitting an opponent's cheek with the base of the trunk to test reflexes."
+        ],
+        "explanation": "The \"Trunk-to-Mouth\" gesture is documented in both African and Asian elephants as the highest expression of trust, greeting and confirmation of family bonds (Moss 1988; Poole 1999; Poole & Granli 2021). It goes back to a calf's begging for food from its mother and stimulates oxytocin release.\n\nSources: Poole (1999); Moss (1988); Poole & Granli (2021)."
+      },
+      "src_hash": "9b188c4d5fb2"
+    },
+    {
+      "id": "ex:etho-cat-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which elephant behaviour is classed in the ethogram as displacement behaviour in situations of ambivalence between fear and aggression?",
+        "options": [
+          "Mock foraging or grooming (displacement feeding/grooming), pulling up and throwing grass onto its own back or scratching an ear with the trunk while looking at the stimulus.",
+          "Falling deeply asleep on its back with all four legs raised.",
+          "Spinning rapidly without pause on one hind leg."
+        ],
+        "explanation": "When an elephant is in an acute conflict of motives (attack or retreat), it shows displacement activity: it starts furiously pulling up grass, breaking a branch without eating it, or scratching an eye with the trunk tip (displacement grooming/foraging), releasing nervous tension (Poole 1999).\n\nSources: Poole (1999); Signals and Assessment in African Elephants."
+      },
+      "src_hash": "3e43557f9f24"
+    },
+    {
+      "id": "ex:etho-cat-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the \"Greeting Ceremony\" when separated family subgroups (bond groups) reunite?",
+        "options": [
+          "A synchronous approach at a fast walk with ears spread, twining of trunks, temporal gland secretion, urination and a loud chorus of greeting rumbles.",
+          "A single contest of matriarchs until first blood.",
+          "Completely ignoring each other for 24 hours until the smell is recognised."
+        ],
+        "explanation": "The greeting ceremony (Moss 1988; Poole et al. 1988) is one of the most emotional elephant rituals: group members run towards each other giving high-amplitude polyphonic roars and rumbles, twine trunks (\"trunk-twining\"), touch temporal glands, and defecate and urinate profusely from excitement.\n\nSources: Moss (1988); Elephant Memories; Poole et al. (1988)."
+      },
+      "src_hash": "b09eeaac273c"
+    },
+    {
+      "id": "lsn:ethogram/comprehensive-ethogram-behavioral-catalogue-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Sleep of wild elephants",
+        "cards": [
+          {
+            "heading": "How sleep was studied",
+            "body": "Sleep (or inactivity) of two wild free-roaming African elephant matriarchs was studied remotely: with an actigraph implanted under the skin of the trunk, an ordinary elephant collar with GPS and gyroscope, and a portable weather station."
+          },
+          {
+            "heading": "The shortest sleep",
+            "body": "Both females slept several times a day (polyphasic sleep). Mean daily sleep was about 2 hours, mostly between 02:00 and 06:00. This is the shortest daily sleep among all mammals measured at the time of publication."
+          },
+          {
+            "heading": "Standing and lying",
+            "body": "The females slept both standing and lying down, but lying down only every third or fourth day. The authors note that this may limit the ability to enter REM sleep daily."
+          },
+          {
+            "heading": "Nights without sleep",
+            "body": "Five times the females went without sleep for up to 46 hours and walked about 30 km in 10 hours, possibly because of disturbance: potential predation or poachers, and a male in musth. There was no sleep rebound after a night without sleep. Times of falling asleep and waking were well predicted by air temperature and humidity."
+          }
+        ]
+      },
+      "src_hash": "acb92fdca953"
+    },
+    {
+      "id": "ex:etho-cat-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "To which category of comfort behaviour does the regular use of \"rubbing trees and stones\" (rubbing posts) belong?",
+        "options": [
+          "Skin care and removal of ectoparasites: scraping off dried mud with ticks and dead skin from areas the trunk cannot reach (rump, belly, back of the head).",
+          "Marking territory with poisonous armpit glands.",
+          "Sharpening the pelvic bones before a long march."
+        ],
+        "explanation": "Rubbing is an obligatory part of pachyderm hygiene. After mud baths elephants spend hours polishing centuries-old granite boulders or tree trunks (rubbing trees) to a shine, mechanically removing attached ticks, fly larvae and scabs from skin folds (Fowler & Mikota 2006; Poole & Granli 2021).\n\nSources: Fowler & Mikota (2006); Poole & Granli (2021)."
+      },
+      "src_hash": "caa2d6369703"
+    },
+    {
+      "id": "ex:etho-cat-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What spatial arrangement does an elephant herd take in a sudden attack by large predators (lions) on calves?",
+        "options": [
+          "A \"defensive ring\": adult females stand shoulder to shoulder with heads and tusks outward around the edge, sheltering calves inside the circle under their bodies.",
+          "Adults flee in all directions to scatter the predators' attention.",
+          "The whole herd submerges in the nearest water and breathes through the trunks."
+        ],
+        "explanation": "Bunching (the defensive circle) is a highly coordinated anti-predator manoeuvre. The matriarch gives the alarm, and the females instantly form an impenetrable wall of 3–4-tonne bodies with tusks forward, isolating the calves in the middle (Moss 1988; McComb et al. 2011).\n\nSources: Moss (1988); McComb et al. (2011)."
+      },
+      "src_hash": "b83052780473"
+    },
+    {
+      "id": "ex:etho-cat-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was the sleep of the two wild matriarchs whose activity Gravett and co-authors (2017) measured?",
+        "options": [
+          "Monophasic: one continuous night sleep of about 10 hours",
+          "Polyphasic: about 2 hours a day, mostly between 02:00 and 06:00",
+          "By day: a short sleep of about 4 hours in the hottest hours",
+          "The females slept only while walking and never stopped"
+        ],
+        "explanation": "The females slept several times a day, on average about 2 hours, mostly between 02:00 and 06:00. This is the shortest daily sleep among all mammals measured at the time.",
+        "option_notes": [
+          "Sleep was not monophasic and was much shorter.",
+          null,
+          "Sleep fell mostly at night, not by day.",
+          "The females slept both standing and lying."
+        ]
+      },
+      "src_hash": "4e0a221ad458"
+    },
+    {
+      "id": "ex:etho-cat-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is juvenile play, which includes climbing on companions, mock mounting and sliding down sand banks, classified?",
+        "options": [
+          "Locomotor and social play, critically needed for motor calibration of body mass, cerebellar coordination and forming long-term bonds.",
+          "A pathological sign of rabies damage to the central nervous system.",
+          "An early form of senile dementia."
+        ],
+        "explanation": "Play takes up to 20–30% of waking time in young elephants (Poole & Granli 2004). It divides into object play, locomotor tumbles and social contests, and is a marker of psychological well-being and an evolutionary tool for forming adaptive behaviour.\n\nSources: Poole & Granli (2004); Play in Elephants; Fowler & Mikota (2006)."
+      },
+      "src_hash": "38e944447022"
+    },
+    {
+      "id": "ex:ethol-sleep-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How often did the two females in the study sleep lying down?",
+        "options": [
+          "Every night, for several hours at a stretch",
+          "Never: they slept only standing all the time",
+          "Every second day for several hours at a stretch",
+          "Only every third or fourth day"
+        ],
+        "explanation": "The females slept lying down only every third or fourth day. This may limit their ability to enter REM sleep daily.",
+        "option_notes": [
+          "They slept lying down much less often.",
+          "Sleep lying down was observed too, but rarely.",
+          "They slept lying down less often.",
+          null
+        ]
+      },
+      "src_hash": "ff5d38c1e2db"
+    },
+    {
+      "id": "ex:ethol-sleep-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened to the females' sleep after nights without sleep because of disturbance?",
+        "options": [
+          "Sleep the next day was twice as long, and the loss was made up",
+          "The females slept only lying down for several days running",
+          "The lost sleep was not made up: there was no sleep rebound",
+          "The females fell asleep in mid-day, while walking and for a long time"
+        ],
+        "explanation": "There was no sleep rebound after nights without sleep. Sleepless periods reached 46 hours.",
+        "option_notes": [
+          "No catching up on sleep was noted.",
+          "They still rarely slept lying down.",
+          null,
+          "The study does not report this."
+        ]
+      },
+      "src_hash": "5acd6304c0a1"
+    },
+    {
+      "id": "lsn:ethogram/fission-fusion-social-structure-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Core groups, fission and fusion",
+        "cards": [
+          {
+            "heading": "A flexible society",
+            "body": "African savanna elephants live in unusually fluid fission-fusion societies. At the \"core\" of society, groups consist of a predictable set of individuals, but over hours or days such a group may split temporarily and reassemble, or fuse with other groups into much larger gatherings."
+          },
+          {
+            "heading": "Who stays with whom",
+            "body": "A study of one Kenyan population covered 236 individuals from 45 core groups. All were genotyped at 11 microsatellite loci and one mitochondrial DNA locus. When a core group split temporarily, adult females stayed with their closest maternal relatives (first-order relatives)."
+          },
+          {
+            "heading": "Who fuses with whom",
+            "body": "Kinship also predicted fusion: core groups fused with each other more often when the oldest females in them were genetic relatives. Groups sharing mitochondrial DNA haplotypes fused significantly more often than groups without shared haplotypes. Ties between core groups last for decades after the death of the original maternal kin."
+          }
+        ]
+      },
+      "src_hash": "5bc4652afe5c"
+    },
+    {
+      "id": "ex:fiss-fus-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the four-level hierarchical organisation of African elephant (Loxodonta africana) society according to the classic model of Moss & Poole (1983) and Wittemyer et al. (2005)?",
+        "options": [
+          "Level 1: mother and dependent offspring; level 2: family unit (2–15 animals); level 3: bond group (union of related families); level 4: clan / seasonal subpopulation gathering.",
+          "Level 1: solitary males; level 2: harems with 1 male; level 3: a herd of 1000 unrelated animals; level 4: territorial pairs.",
+          "Level 1: patriarchal family; level 2: caste work groups; level 3: military phalanxes; level 4: isolated isolates."
+        ],
+        "explanation": "Elephant society is a multilevel fission-fusion system: the basic cell is the family unit headed by a matriarch (levels 1 and 2), several sister matriarchs form a bond group (level 3), and dozens of interacting families share a common dry-season range as a clan (level 4) (Moss & Poole 1983; Wittemyer et al. 2005).\n\nSources: Moss & Poole (1983); Relationships and social structure of African elephants; Wittemyer et al. (2005)."
+      },
+      "src_hash": "b120609d5c4f"
+    },
+    {
+      "id": "ex:fiss-fus-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the genetic study of Archie and co-authors (2006) show: with whom do adult females stay when a core group splits temporarily?",
+        "options": [
+          "With females of the same age, whether related or not",
+          "With females they saw more often at the water hole last season",
+          "With their closest maternal relatives (first-order relatives)",
+          "At random: kinship has no effect on temporary subgroups"
+        ],
+        "explanation": "Genetic analysis of 236 females showed that when a core group split temporarily, adult females stayed with their closest maternal relatives.",
+        "option_notes": [
+          "Age was not decisive in this study: subgroups formed by kinship.",
+          "Kinship proved decisive, not past meetings.",
+          null,
+          "It was kinship that predicted who would stay together."
+        ]
+      },
+      "src_hash": "ba5511987bb6"
+    },
+    {
+      "id": "ex:fiss-fus-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what age do young male elephants finally leave the maternal family group (natal dispersal), and what is their social path afterwards?",
+        "options": [
+          "At 10–14 years (around puberty); they move to dynamic all-male groups (bull groups) or live alone.",
+          "At 6 months, right after lactation ends, founding families of their own.",
+          "Males never leave the maternal group and obey the matriarch for life."
+        ],
+        "explanation": "Males become independent in the prepubertal period (10–14 years). As females become less tolerant of their behaviour, adolescents separate from the family and join roaming groups of adult bulls, where they gain social experience and take part in sparring (Poole 1982, 1989; Chiyo et al. 2011).\n\nSources: Poole (1982, 1989); Chiyo et al. (2011); Male elephant association patterns."
+      },
+      "src_hash": "d1ba95af1c50"
+    },
+    {
+      "id": "ex:ethol-fusion-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When do two elephant core groups most often fuse temporarily?",
+        "options": [
+          "When both groups are led by females of the same height and age",
+          "When the oldest females in these groups are genetic relatives",
+          "When neither group has young adolescent males",
+          "When both groups have the same number of calves grazing"
+        ],
+        "explanation": "Groups fused more often when their oldest females were relatives; shared mitochondrial DNA haplotypes also raised the likelihood of fusion.",
+        "option_notes": [
+          "Height and age did not predict fusion.",
+          null,
+          "Young males were not considered in this study.",
+          "Calf number is not named among the predictors."
+        ]
+      },
+      "src_hash": "b0e0b03ac9de"
+    },
+    {
+      "id": "ex:ethol-fusion-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Archie and co-authors (2006), how long do ties between elephant core groups last?",
+        "options": [
+          "A few weeks, while the groups use one water hole together",
+          "One rainy season, after which the ties break completely",
+          "Only while the common female who founded both groups is alive",
+          "For decades, even after the death of the original maternal kin"
+        ],
+        "explanation": "The authors write that ties between core groups last for decades after the death of the original maternal kin.",
+        "option_notes": [
+          "The ties proved far longer.",
+          "The ties proved far longer.",
+          "The ties lasted after the death of the original kin too.",
+          null
+        ]
+      },
+      "src_hash": "191094fbca22"
+    },
+    {
+      "id": "lsn:ethogram/fission-fusion-social-structure-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The matriarch: experience the group needs",
+        "cards": [
+          {
+            "heading": "The oldest female holds social knowledge",
+            "body": "Playback experiments with African elephants showed that the ability of a group's oldest female to tell individuals apart affects the social knowledge of the whole group. Such abilities may raise per-female reproductive success in groups led by older females."
+          },
+          {
+            "heading": "Lion roars and defence",
+            "body": "In experiments in 2011, elephants were played lion roars. Groups consistently increased defensive behaviour at the roar of three lions compared with one. But families with younger matriarchs tended to under-react to the roars of male lions, although these are a serious danger."
+          },
+          {
+            "heading": "Sensitivity grows with age",
+            "body": "Sensitivity to this threat increases with the matriarch's age and is highest in the oldest, who probably have the most experience. The authors call this the first empirical evidence that a group may benefit considerably from the influence of an older leader."
+          },
+          {
+            "heading": "What a population loses",
+            "body": "The authors of the 2001 work warn that the loss of older, more experienced individuals, often targeted by hunters for their large size, may have serious consequences for threatened populations of advanced social mammals such as elephants and whales."
+          }
+        ]
+      },
+      "src_hash": "d6f13ee8bf04"
+    },
+    {
+      "id": "ex:fiss-fus-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What role does the matriarch's age play in assessing predator threat, in the experiments of McComb and co-authors (2011)?",
+        "options": [
+          "The older the matriarch, the better the group reacts to male lion roars; with young matriarchs the reaction is weaker",
+          "Young matriarchs react to male lion roars more strongly than old ones because they are more cautious",
+          "The matriarch's age has no effect: all groups react the same to any lion roar",
+          "Old matriarchs react more strongly to the roar of any animal, not only predators"
+        ],
+        "explanation": "In the experiments, families with younger matriarchs tended to under-react to male lion roars. Sensitivity to this threat rose with age and was highest in the oldest matriarchs.",
+        "option_notes": [
+          null,
+          "It is the other way round: the young react more weakly.",
+          "In the experiments the matriarch's age affected the reaction.",
+          "The experiments concerned lion roars, not any animals."
+        ]
+      },
+      "src_hash": "cc6fc61414a3"
+    },
+    {
+      "id": "ex:fiss-fus-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happens to an elephant family group if the dominant matriarch dies tragically or is shot?",
+        "options": [
+          "The family may break into fragments, lose navigational stability or join a related bond group under the leadership of the dead female's elder sister or adult daughter.",
+          "All remaining herd members immediately kill themselves.",
+          "The herd chooses the first young male it meets as leader."
+        ],
+        "explanation": "Loss of the matriarch causes deep social destabilisation. In some cases leadership passes to the eldest surviving daughter, but without experienced females the family often loses social rank, comes under pressure from other clans or is absorbed by a related branch of the clan (Moss 1988; Shannon et al. 2013).\n\nSources: Moss (1988); Shannon et al. (2013); Decades after culling."
+      },
+      "src_hash": "64c4aa762372"
+    },
+    {
+      "id": "ex:fiss-fus-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do patriarch males over 40–45 years affect the social stability of bull societies according to Chiyo et al. (2011)?",
+        "options": [
+          "They act as social stabilisers and mentors: young males prefer to stay near old bulls, picking up foraging routes and showing less misdirected aggression.",
+          "Old bulls drive out and destroy all young males within a 50 km radius.",
+          "They have no contact with youngsters and spend their whole life in caves."
+        ],
+        "explanation": "Male elephant society is highly structured. Old bulls (bull mentors) suppress deviant behaviour of youngsters, regulate the onset of musth in young males through chemosensory signals and lead group movements to safe water and food (Chiyo et al. 2011; Slotow et al. 2000).\n\nSources: Chiyo et al. (2011); Slotow et al. (2000); Nature."
+      },
+      "src_hash": "4215601f4b6a"
+    },
+    {
+      "id": "ex:ethol-matriarch-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did elephant groups in the 2011 experiments react to the roar of three lions compared with one?",
+        "options": [
+          "The same: the number of animals did not affect defensive behaviour",
+          "They relaxed their defence and at once moved far from the sound",
+          "They increased defensive behaviour: three lions were a bigger threat to them",
+          "They did not react to either roar until they smelled the predator"
+        ],
+        "explanation": "Groups consistently increased defensive behaviour at the roar of three lions compared with one.",
+        "option_notes": [
+          "The groups told the two cases apart.",
+          "Defensive behaviour did not weaken but increased.",
+          null,
+          "The groups reacted to the recorded roar."
+        ]
+      },
+      "src_hash": "d97575f250c3"
+    },
+    {
+      "id": "ex:ethol-matriarch-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the authors of 2001, what does the loss of older experienced individuals threaten elephant populations with?",
+        "options": [
+          "Serious consequences for the population: experience the whole group needs is lost",
+          "Nothing: any young female takes over the leader's role at once",
+          "Only a rise in calf numbers, because competition for food falls",
+          "Only a change of the group's routes, which does not affect survival"
+        ],
+        "explanation": "The authors believe that the loss of older, more experienced individuals, often chosen by hunters, may have serious consequences for threatened populations.",
+        "option_notes": [
+          null,
+          "The authors warn of exactly the opposite.",
+          "A rise in calf numbers is not discussed.",
+          "The authors do not write of \"limited\" consequences."
+        ]
+      },
+      "src_hash": "2276871ff9bd"
+    },
+    {
+      "id": "lsn:ethogram/fission-fusion-social-structure-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Asian elephants: hidden stability",
+        "cards": [
+          {
+            "heading": "What was studied",
+            "body": "In Uda Walawe National Park (Sri Lanka), 286 identified adult female Asian elephants were observed over 20 months. Their associations were analysed at three levels: pairs, small sets of direct companions, and the whole population."
+          },
+          {
+            "heading": "Small groups but strong units",
+            "body": "Groups seen in the field on any given day are usually small, and association rates low. But over long observation, individuals form larger social units that can stay remarkably stable for years, while ties between such units change with the seasons."
+          },
+          {
+            "heading": "Dry and wet seasons",
+            "body": "Association rates tend to peak in the dry seasons rather than the wet, with some cyclicity at the level of pairs. Individuals differ markedly in fidelity to companions, but each keeps a circle of long-term companions."
+          },
+          {
+            "heading": "The authors' conclusion",
+            "body": "At the level of the whole population, social networks showed no clear seasonal structure or hierarchical stratification. Low association rates, small groups and fission-fusion conceal stable, extensive and fluid ties."
+          }
+        ]
+      },
+      "src_hash": "220cb7e87c6d"
+    },
+    {
+      "id": "ex:fiss-fus-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which seasons does the association rate of female Asian elephants at Uda Walawe peak, according to de Silva and co-authors (2011)?",
+        "options": [
+          "In the wet seasons, when there is more food around",
+          "In the dry seasons: females meet most often then",
+          "Evenly all year round, with no noticeable seasonal peaks",
+          "In the short period when most calves are born"
+        ],
+        "explanation": "Association rates tend to peak in the dry seasons rather than the wet; ties between social units change from season to season.",
+        "option_notes": [
+          "The peak fell in the dry seasons, not the wet.",
+          null,
+          "Seasonal differences in association rate were observed.",
+          "The abstract says nothing about a link between the peak and calving."
+        ]
+      },
+      "src_hash": "b964e482a97b"
+    },
+    {
+      "id": "ex:fiss-fus-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did long-term observation of female Asian elephants at Uda Walawe (de Silva and co-authors, 2011) show about group size and stability of ties?",
+        "options": [
+          "Females live alone and meet only to mate",
+          "Groups are large every day, and there are no ties between individuals",
+          "Daily groups are small, but individuals form large units stable for years",
+          "Groups are large and stable, and only units within them change"
+        ],
+        "explanation": "Groups seen in the field on a given day are usually small, but over long observation individuals form larger social units stable for years.",
+        "option_notes": [
+          "Females kept a circle of long-term companions.",
+          "There were stable ties in this population.",
+          null,
+          "Daily group sizes proved small."
+        ]
+      },
+      "src_hash": "729ef2b7136e"
+    },
+    {
+      "id": "ex:ethol-asian-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the social networks of female Asian elephants show at the level of the whole population at Uda Walawe?",
+        "options": [
+          "Strict hierarchy levels from family to clan, as in savanna elephants",
+          "No clear seasonal structure or hierarchical stratification was found",
+          "A sharp seasonal split into two non-overlapping halves",
+          "A single indivisible group without fission and fusion"
+        ],
+        "explanation": "At the level of the whole population, the networks showed no clear seasonal structure or hierarchical stratification.",
+        "option_notes": [
+          "No hierarchical stratification was found at this level.",
+          null,
+          "The networks showed no clear seasonal structure.",
+          "Fission and fusion of groups are in fact typical of this population."
+        ]
+      },
+      "src_hash": "9b7c385c0b23"
+    },
+    {
+      "id": "lsn:ethogram/inbreeding-avoidance-and-mate-choice-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Male natal dispersal and the potential for meeting related gene pools…",
+        "cards": [
+          {
+            "heading": "1. Male natal dispersal and the potential for meeting related gene pools",
+            "body": "### Demographic structure and spatial overlap of relatives\nIn Elephantidae, females are matrilocal for life, staying in the related family herd, while males disperse (*natal dispersal*) on reaching sexual maturity at **12–14 years**.\n\n* **Peculiarity of dispersal in proboscideans:** males do not form permanent breeding unions with other herds but move freely across the territory of the whole micro-population.\n* **Chance of meeting relatives:** males keep using the range of their natal group for decades. With a lifespan of 60+ years and a long breeding window, males regularly cross paths both with maternal lines (mothers, sisters) and with *paternal half-siblings* born in neighbouring families.\n* **Risk of inbreeding depression:** direct mating with close relatives ($R > 0.25$) lowers fertility and immune resistance of offspring.\n\n```\n Male disperses from natal family (~14 years) ──► Moves freely through the population\n                                                                   │\n                                                                   ▼\n Frequent meetings with paternal siblings ──► Need for kin recognition\n```"
+          },
+          {
+            "heading": "2. Genetic analysis of Archie et al. (2007) and the gradient of the behavioural barrier",
+            "body": "### Molecular audit of 28 years of observation in Amboseli\nElizabeth Archie and colleagues (*Archie et al., 2007*) genotyped 545 elephants (at 11 microsatellite loci) and compared the results with 28 years of observation of reproductive behaviour.\n\n1. **Evidence of non-random choice:** males had sexual contact with and sired offspring by relatives much less often than random distribution predicts. The share of conceptions by close relatives ($R > 0.25$) was only **3.29–3.85%**.\n2. **Hierarchical gradient of the behavioural barrier:**\n   The closer the stage of interaction is to actual fertilisation, the stronger the behavioural screen:\n\n| Stage of reproductive contact | Frequency of interaction with paternal relatives | Level of behavioural blocking |\n| :--- | :--- | :--- |\n| **Following** | **24.05%** of males follow relatives | Low (first olfactory test) |\n| **Guarding an oestrous female** | **22.22%** of males guard | Medium (status assessment) |\n| **Copulation** | **11.36%** of all matings | High (reproductive barrier) |\n| **Siring offspring** | **3.85%** of calves born | Strict genetic filter |"
+          },
+          {
+            "heading": "3. Balancing selection on MHC (DQA) and phenotype matching",
+            "body": "### Olfactory phenotype and the MHC DQA locus (Archie et al., 2009)\nSince paternal half-siblings grow up in different family groups and have no social markers of familiarity, their recognition rests on ***phenotype matching*** through signals of the major histocompatibility complex (**MHC**).\n\n* **Molecular evolution of MHC DQA:** a polymorphic expressed class II MHC DQA locus has been characterised in elephants. Exon 2 (coding the antigen-binding domain) is under strong balancing selection with **d_N / d_S = 3.18**.\n* **Trans-species allelism:** specific MHC alleles have persisted in the genera *Loxodonta* and *Elephas* for more than **6 million years**, forming a unique chemical marker of urine and temporal gland secretions.\n* **Phenotypic filter:** through the flehmen response and the vomeronasal organ (VNO), a male compares the female's MHC profile with his own genotype and declines to mate when many alleles match.\n\n[CLINICAL GUIDANCE]\n**Genetic protocol of population management:**\nIsolation of fragmented populations in fenced reserves leads to forced inbred matings when animals have no choice of unrelated partners. To prevent loss of MHC alleles, artificial gene exchange must be organised (translocation of animals every 5–10 years)."
+          }
+        ]
+      },
+      "src_hash": "ad8a61f85ab8"
+    },
+    {
+      "id": "ex:step-7-34-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which main result of Elizabeth Archie's genotype study (Archie et al., 2007) confirmed behavioural mechanisms of inbreeding avoidance in African elephants?",
+        "options": [
+          "Males copulated with and sired offspring by close relatives (R > 0.25) much less often than with unrelated females (under 3.85% of conceptions)",
+          "Males mated only with their own mothers to strengthen herd structure",
+          "Inbreeding in wild populations was 95% because of no dispersal",
+          "Females refused to breed with any male over 30"
+        ],
+        "explanation": "The study by Archie et al. (2007) showed that elephants avoid sexual contact with close relatives (R > 0.25), keeping conceptions by relatives below <3.85%.",
+        "option_notes": [
+          null,
+          "Wrong! Matings with mothers are practically absent thanks to the behavioural and olfactory block.",
+          "Wrong! Inbreeding in wild free populations is very low (<4%).",
+          "Wrong! Females, on the contrary, prefer large mature males over 35 in musth."
+        ]
+      },
+      "src_hash": "c9248110a253"
+    },
+    {
+      "id": "ex:step-7-34-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Population simulator: range fragmentation and genetic monitoring",
+        "situation": "A reserve was completely fenced 30 years ago. Molecular analysis shows a 40% fall in MHC DQA allele diversity and a raised inbreeding coefficient (F > 0.125) in 25% of calves. The director proposes doing nothing, believing elephants will avoid inbreeding themselves. What is the scientific veterinary decision?",
+        "options": [
+          {
+            "text": "Agree with the director: natural inbreeding avoidance will work even inside a closed fence",
+            "feedback": "Mistake! In a small closed reserve with no inflow of new genes the behavioural screen breaks down for lack of unrelated partners, and the population degrades."
+          },
+          {
+            "text": "Urgently organise a translocation programme (bring in unrelated mature females and musth bulls from outside populations) to restore MHC allele diversity",
+            "feedback": "Scientifically correct! Artificial gene exchange will remove inbreeding depression and restore the reserve's immunogenetic potential."
+          }
+        ]
+      },
+      "src_hash": "145d75b6e20e"
+    },
+    {
+      "id": "ex:mini-inbr-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what is natal dispersal in male elephants?",
+        "options": [
+          "A female leaves the herd temporarily before giving birth and later returns",
+          "Young males stay in the mother's herd until the end of life",
+          "Males of the whole population gather in one place for winter",
+          "A male leaves the family herd on reaching sexual maturity"
+        ],
+        "explanation": "Females stay in the related herd all their lives, while males leave it on reaching sexual maturity and move freely through the population."
+      },
+      "src_hash": "f990d0492feb"
+    },
+    {
+      "id": "ex:mini-inbr-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the study by Archie and co-authors (2007) show about conceptions by close relatives?",
+        "options": [
+          "Males breed with relatives as often as with unrelated females",
+          "Males sire offspring with relatives less often than random choice would give",
+          "Males sire offspring with relatives more often than random choice would give",
+          "Males have no sexual contact at all with females of other family groups"
+        ],
+        "explanation": "Males had contact with and sired offspring by relatives much less often than random choice predicts."
+      },
+      "src_hash": "8f4399bff5d0"
+    },
+    {
+      "id": "ex:mini-inbr-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, how does a male recognise a relative who grew up in another family group?",
+        "options": [
+          "By height and age, as with acquaintances from his own herd",
+          "By voice, remembered from birth",
+          "By phenotype matching: signals of the MHC complex",
+          "By tracks the relative left on the ground"
+        ],
+        "explanation": "Paternal half-relatives grow up in different families, so there are no familiar signs: recognition rests on phenotype matching through MHC signals."
+      },
+      "src_hash": "59410c13d2a8"
+    },
+    {
+      "id": "lsn:ethogram/inbreeding-avoidance-and-mate-choice-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:ethogram/musth-ethology-and-endocrinology-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Musth: hormones and chemical signals",
+        "cards": [
+          {
+            "heading": "What musth is",
+            "body": "Adult male African and Asian elephants periodically have musth. In this state serum androgens are raised, food intake usually falls, aggression often rises and mating success increases. Males in musth dribble urine almost continuously for a long time."
+          },
+          {
+            "heading": "Musth and testosterone",
+            "body": "Urine samples were taken from free-living African elephants considered to be in and out of musth. Urinary testosterone concentrations measured by radioimmunoassay were significantly higher in males during or near behavioural musth. This confirms the link between observed behavioural signs of musth and urinary testosterone."
+          },
+          {
+            "heading": "Chemistry of urine",
+            "body": "Volatile substances in urine of captive males were studied by gas chromatography with mass spectrometry. The urine of males in musth had more alkan-2-ones, alkan-2-ols and some aromatic compounds than that of males out of musth or of females."
+          },
+          {
+            "heading": "The role of microbes",
+            "body": "As urine ages, levels of ketones and alcohols rise, probably through microbial metabolism of fatty acids. Aromatic metabolites of protein origin also become more abundant after urination. The authors suggest that microbes may play a role in delayed release of musth chemical signals."
+          }
+        ]
+      },
+      "src_hash": "ad3bc3ae514c"
+    },
+    {
+      "id": "ex:step-3-11-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How are musth and urinary testosterone concentration related in free-living African elephants (Poole and co-authors, 1984)?",
+        "options": [
+          "Males in musth have less urinary testosterone than out of musth",
+          "There is no link: males in and out of musth have equally much testosterone",
+          "Males during or near musth have significantly more urinary testosterone",
+          "Testosterone rises only in females, while males show only a rise in cortisol"
+        ],
+        "explanation": "Urinary testosterone concentrations were significantly higher in males during or near behavioural musth. The study confirms the link between behavioural signs of musth and testosterone level.",
+        "option_notes": [
+          "On the contrary: there is more testosterone in musth.",
+          "The differences between males were significant.",
+          null,
+          "The study compared males in and out of musth."
+        ]
+      },
+      "src_hash": "697f624f90bd"
+    },
+    {
+      "id": "ex:step-3-11-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Deviant musth",
+        "situation": "A reserve holds a group of 8 young males aged 15–18, cut off from adult bulls after poaching. Three of them have started continuous temporin secretion (TGS 3–4), urine dribbling and hyper-aggression towards staff and other animal species. What do you do?",
+        "options": [
+          {
+            "text": "Chemically immobilise and castrate all three musth males to stop the aggression",
+            "feedback": "WRONG! Castration does not solve social deprivation and may worsen behavioural deviation. The hyper-aggression is caused by the absence of older dominant bulls, not by excess testosterone as such."
+          },
+          {
+            "text": "Bring 2–3 adult dominant bulls over 40 into the group to restore social hierarchy and stop the deviant musth",
+            "feedback": "CORRECT! You are following the protocol of Slotow et al. (2000). The presence of older dominant bulls activates social suppression: the young males stop musth, testosterone falls and aggression subsides within a few weeks. This treats the cause, not the symptoms."
+          }
+        ]
+      },
+      "src_hash": "8e560876ac73"
+    },
+    {
+      "id": "ex:ethol-musth-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was found in the urine of males in musth compared with males out of musth and females (Goodwin and co-authors, 2012)?",
+        "options": [
+          "Fewer volatile substances: the urine almost lost its smell",
+          "More alkan-2-ones, alkan-2-ols and some aromatic compounds",
+          "The same composition, only the water content differed",
+          "Only more protein, with the rest unchanged"
+        ],
+        "explanation": "The urine of males in musth had more alkan-2-ones, alkan-2-ols and some aromatic compounds than that of males out of musth or of females.",
+        "option_notes": [
+          "There were more volatile substances in the urine of males in musth.",
+          null,
+          "The chemical composition of the urine differed.",
+          "Volatile substances were studied, not protein."
+        ]
+      },
+      "src_hash": "42581ef25fea"
+    },
+    {
+      "id": "ex:ethol-musth-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why, according to the authors, do levels of ketones and alcohols in urine rise as it ages?",
+        "options": [
+          "Probably through microbial metabolism of fatty acids",
+          "Because water evaporates and the substances concentrate",
+          "Because cortisol builds up in the urine",
+          "Because temporal gland secretion gets into it"
+        ],
+        "explanation": "Levels of ketones and alcohols rise as urine ages, probably through microbial metabolism of fatty acids. Microbes may play a role in delayed release of musth signals.",
+        "option_notes": [
+          null,
+          "The authors link the rise with microbes, not evaporation.",
+          "Cortisol is not discussed.",
+          "Gland secretion is not discussed: the rise is linked with microbes."
+        ]
+      },
+      "src_hash": "6b048c84c522"
+    },
+    {
+      "id": "lsn:ethogram/musth-ethology-and-endocrinology-legacy",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "From the old course: further reading (not verified)",
+        "cards": [
+          {
+            "heading": "1. The neuroendocrine storm and testosterone dynamics",
+            "body": "### Musth: a unique neuroendocrine state\nMusth is a periodic neuroendocrine and behavioural state of adult male Asian (Elephas maximus) and African (Loxodonta africana) elephants. It comes with extreme hyperandrogenaemia, hypervigilance, a sharp surge of mate-searching and male-male aggression, and a temporary reordering of the basic social hierarchy.\n\n**Steroidogenesis and testosterone level:**\nIn full musth, testosterone in blood plasma and urine rises 20–60 times compared with the inter-musth period.\n\n* Baseline (inter-musth / non-musth): <1.0–10.0 ng/ml\n* Peak (full musth): rises to 30–150 ng/ml, and in some hyperactive cases exceeds 250–390 ng/ml (or ng/mg creatinine)\n\n**The adrenal axis and the link with cortisol:**\nLong-term monitoring studies (Animals 2022) showed that the systemic glucocorticoid (cortisol) level correlates positively with testosterone during musth. Musth is a state of intense physiological and metabolic stress: the animal spends a great deal of energy patrolling and searching for oestrous females, cutting time for feeding and rest, which leads to gradual exhaustion of fat stores and loss of body condition.\n\n**Age timeline of musth:**\n* In natural wild populations the first mild musth is recorded at 17–28 years (on average 28–30 years) and lasts from a few days to 1–2 weeks.\n* In mature dominant bulls aged 35–50, full musth lasts 2–4 months every year.\n\n[CLINICAL GUIDANCE]\n**Critical safety rule:**\nA bull in musth is extremely dangerous to staff. A testosterone level of 30–150 ng/ml comes with unpredictable aggression. All procedures must be done through a Protected Contact (PC) barrier."
+          },
+          {
+            "heading": "2. Physical signs of musth and the TGS scale",
+            "body": "### Diagnosing and grading the phases of musth (Poole scale)\nDiagnosis and grading of musth rest on a set of visual, chemical and behavioural markers systematised by Joyce Poole:\n\n**A. Temporal gland secretion (TGS):**\nThe paired subcutaneous temporal glands, midway between eye and ear, enlarge sharply in musth and start releasing temporin, a viscous, tar-like, dark brown secretion with a specific sharp smell.\n\n* Difference between secretions: unlike the thin watery secretion of fright or social excitement, musth temporin contains extreme concentrations of testosterone and the pheromone frontalin (2-ethyl-1,6-dioxaspiro[4.4]nonane).\n\n**TGS score (0–4):**\n* 0 — No secretion, gland pit sunken\n* 1 — Slight swelling, gland area flush with the skull\n* 2 — Clear swelling and traces of secretion below the opening\n* 3 — Marked constant flow of temporin down the cheek to the lower jaw\n* 4 — Extreme swelling behind the eye and heavy flow of crusted secretion\n\n**B. Urine dribbling (UD):**\nA bull in musth loses voluntary control of the bladder sphincter. Urine flows continuously, drop by drop or in frequent pulsing spurts (up to several litres an hour), without fully extending the penis from the sheath.\n\n**C. \"Green penis\" syndrome (Green Penis / GP):**\nConstant contact of the sheath skin and inner surfaces of the hind legs with highly concentrated urine leads to drying of urate salts and chromogenic bacterial colonisation. The inner thighs look glossy black and wet, and the end of the sheath and penis turn an intense dark green (Green Penis / GP).\n\n**D. Specific vocal and posture patterns:**\n* Musth Walk: an upright, tense gait with head held high, ears spread and a typical head swaying\n* Musth Rumble: a low-frequency infrasonic rumble (14–20 Hz) with specific amplitude modulation, announcing dominant status up to 5–10 km\n* Trunk-to-Head: a typical gesture in which the bull raises the trunk and rubs its temporal gland area hard with the mouth open"
+          },
+          {
+            "heading": "3. Social suppression and deviant musth",
+            "body": "### Deviant musth in orphans\nIn natural undisturbed populations a strict mechanism of social suppression operates:\n\n**Inhibition of youngsters by mature bulls:**\nThe presence of older dominant bulls aged 35–50 chemically and psychologically suppresses young males (15–25 years) from entering musth. If a young male tries to enter musth, a large musth bull chases him, and urine dribbling stops at once, the temporal glands dry up and testosterone falls.\n\n⚠️ **Deviation after poaching and culling (Slotow et al., 2000):**\nPilanesberg National Park (South Africa), stocked with young orphaned elephants after culling of adult family groups, had no older bulls.\n\n* Result: young males of 15–18 entered uncontrolled hyper-aggressive musth lasting up to several months. Lacking experience and social restraint, they began fatal attacks on white rhinos (Ceratotherium simum), killing more than 100.\n\n* Solution: bringing 6 adult dominant bulls over 40 into the park completely stopped the abnormal musth in young males within a few weeks and ended the rhino deaths.\n\n[CLINICAL GUIDANCE]\n**The importance of social structure:**\nThe absence of older dominant males in a population leads to deviant behaviour of youngsters. Restoring social hierarchy is the key method of correcting hyper-aggression."
+          }
+        ]
+      },
+      "src_hash": "18bacbbe2e63"
+    },
+    {
+      "id": "lsn:ethogram/musth-ethology-and-endocrinology-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:ethogram/seismic-and-infrasonic-communication-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Seismic triangulation",
+        "cards": [
+          {
+            "heading": "Seismic triangulation",
+            "body": "### Mechanics of infrasonic communication\nElephants produce low-frequency infrasonic rumbles at **14–24 Hz** with amplitude up to 117 dB.\n\n* **Rayleigh waves:** the sound passes into the ground as seismic vibrations travelling at 248–264 m/s to a distance of 10–30 km.\n* **Reception:** seismic waves are registered by encapsulated Pacinian corpuscles in the fat pad of the feet and at the trunk tip.\n* ***Freezing* posture:** the elephant instantly stops, lifts one foot and works out the bearing to the source from the difference in arrival time of the wave between the other three feet."
+          }
+        ]
+      },
+      "src_hash": "562027585ec5"
+    },
+    {
+      "id": "ex:step-2-1-1-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what frequencies do elephants produce infrasonic rumbles for long-distance seismic communication?",
+        "options": [
+          "1–5 Hz",
+          "14–24 Hz",
+          "50–100 Hz",
+          "20 000 Hz"
+        ],
+        "explanation": "Elephants use the 14–24 Hz infrasonic range, which fades little in air and passes well through the ground as Rayleigh seismic waves."
+      },
+      "src_hash": "e38ff9ee119f"
+    },
+    {
+      "id": "ex:mini-seis-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, where are the Pacinian corpuscles that register seismic waves?",
+        "options": [
+          "In the fat pad of the feet and at the trunk tip",
+          "In the ears, from where the signal goes straight to the brain",
+          "In the tusks and teeth, as in bone tissue",
+          "In the eyes, next to the retina and optic nerve"
+        ],
+        "explanation": "According to the lesson, seismic waves are registered by encapsulated Pacinian corpuscles in the fat pad of the feet and at the trunk tip."
+      },
+      "src_hash": "751b62bbd098"
+    },
+    {
+      "id": "ex:mini-seis-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what does an elephant do on receiving a seismic signal?",
+        "options": [
+          "Trumpets loudly and rushes towards the source",
+          "Lies down and shuts its eyes until morning",
+          "Starts digging a hole by water with tusks and feet",
+          "Instantly freezes and lifts one foot"
+        ],
+        "explanation": "The elephant stops and lifts one foot; according to the lesson, it estimates the direction to the source from the difference in arrival time of the wave."
+      },
+      "src_hash": "467504228014"
+    },
+    {
+      "id": "lsn:ethogram/trauma-and-social-learning-breakdown-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Social skills after culling",
+        "cards": [
+          {
+            "heading": "What was tested",
+            "body": "Fission-fusion societies are among the most complex and cognitively demanding social systems in animals. Playback experiments tested the decision-making abilities needed for life in such a society in African elephants that decades earlier had been separated from family members and moved during culls."
+          },
+          {
+            "heading": "What came out",
+            "body": "These elephants did poorly in tests of social knowledge: they did not tell callers apart by social familiarity. In addition, elephants of the disturbed population did not tell callers apart when age cues mimicked individuals of increasing social dominance, while in an undisturbed population this ability was well developed."
+          },
+          {
+            "heading": "The authors' conclusion",
+            "body": "Key decision-making abilities may be altered for a long time after highly disruptive events such as culling and translocation. The authors stress that wildlife responses to human pressure are not limited to changes in numbers."
+          }
+        ]
+      },
+      "src_hash": "2b6d5e080538"
+    },
+    {
+      "id": "ex:trauma-learn-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which neurobiological and behavioural model did Bradshaw et al. (2005, Nature) propose to explain outbreaks of hypernormal aggression in young elephants that survived culls?",
+        "options": [
+          "A model of post-traumatic stress disorder (PTSD): breaking early maternal attachment and witnessing the family's death cause chronic dysfunction of the hypothalamic-pituitary-adrenal axis and a defect of the orbitofrontal cortex, depriving elephants of inhibitory control of aggression.",
+          "Toxic damage to the brain stem by heavy metals from hunters' bullets.",
+          "Infectious encephalitis passed through water from wildebeest."
+        ],
+        "explanation": "The landmark work of Bradshaw et al. (2005, Nature; Elephant Breakdown) showed that mass culls of the 1970s–1990s led to the breakdown of elephant institutional culture. Orphans show classic neurobiological symptoms of PTSD: desynchronised stress axis, hyper-reactive amygdala and inability to socially inhibit impulses without adult mentors.\n\nSources: Bradshaw et al. (2005); Elephant breakdown: Social trauma and developmental psychopathology in wild elephants."
+      },
+      "src_hash": "5773737ca6e2"
+    },
+    {
+      "id": "ex:trauma-learn-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What catastrophic ecological and behavioural consequence followed the release of young orphaned males in Pilanesberg National Park (South Africa) without adult patriarchs?",
+        "options": [
+          "Young bulls entered premature, abnormally aggressive musth before 20 and deliberately attacked and killed more than 40 white rhinos (Ceratotherium simum).",
+          "They stopped breeding altogether and left Africa.",
+          "They began building artificial dams from baobab trunks."
+        ],
+        "explanation": "Slotow et al. (2000, Nature) documented a unique behavioural precedent: without supervision by mature bulls, young orphans went into abnormal musth and showed deadly deviant aggression against rhinos. The problem was solved quickly by moving 6 adult bulls of 40–50 years from Kruger into the park, whose dominance suppressed the adolescents' hyper-musth.\n\nSources: Slotow et al. (2000); Older bull elephants suppress youth violence; Nature."
+      },
+      "src_hash": "600107592471"
+    },
+    {
+      "id": "ex:trauma-learn-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the experiments of Shannon and co-authors (2013) show in elephants that had survived culls and separation from family decades earlier?",
+        "options": [
+          "They did not tell callers apart by social familiarity and did poorly in the tests",
+          "They had fully recovered social skills and differed in nothing from elephants of an undisturbed population",
+          "They had learned to tell strangers apart better than before and reacted only to the unfamiliar",
+          "Only their sight was impaired, while social knowledge remained as before"
+        ],
+        "explanation": "Elephants that had survived culls and separation from family decades earlier did poorly in tests of social knowledge and did not tell callers apart by social familiarity.",
+        "option_notes": [
+          null,
+          "The experiments showed lasting impairment even decades later.",
+          "They did not become better at telling callers apart.",
+          "The experiments concerned social knowledge, not sight."
+        ]
+      },
+      "src_hash": "078fb72cbc1b"
+    },
+    {
+      "id": "ex:trauma-learn-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which endocrine biomarker in elephant dung and plasma reliably correlates with psychosocial trauma, poaching and family breakdown according to Gobush et al. (2008)?",
+        "options": [
+          "Persistently raised faecal glucocorticoid metabolites (fGCM / cortisol), showing chronic systemic distress.",
+          "A fall of insulin to zero with type I diabetes.",
+          "Instant disappearance of thyroid hormones (T3 and T4)."
+        ],
+        "explanation": "Analysis of non-invasive faecal cortisol metabolites (Gobush et al. 2008; Wasser et al. 2010) showed that elephants from families hit by culling or heavy poaching live for months and years with high cortisol, which suppresses immunity, lowers reproduction and causes abnormal behaviour.\n\nSources: Gobush, Mutayoba & Wasser (2008); Long-term impacts of poaching on relatedness, stress, and behavior."
+      },
+      "src_hash": "9a6b0f9a424b"
+    },
+    {
+      "id": "ex:ethol-trauma-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did elephants of different populations tell callers apart by age cues that mimicked rising social dominance?",
+        "options": [
+          "Both populations told callers apart equally well",
+          "Elephants of the disturbed population did better than those of the undisturbed one",
+          "Neither population told callers apart by these cues",
+          "The undisturbed population did well, the disturbed one did not"
+        ],
+        "explanation": "This ability was well developed in the undisturbed population, while elephants of the disturbed population did not tell callers apart by age cues.",
+        "option_notes": [
+          "The differences between populations were marked.",
+          "The disturbed population did worse.",
+          "The undisturbed population told callers apart well.",
+          null
+        ]
+      },
+      "src_hash": "fa00be964fee"
+    },
+    {
+      "id": "ex:ethol-trauma-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What general conclusion do Shannon and co-authors draw about the effects of culls and translocations on elephants?",
+        "options": [
+          "Human influence on wildlife shows only in changes of numbers",
+          "Elephants' social skills are inborn and do not depend on experience",
+          "Decision-making abilities may be altered for a long time after severe disruption",
+          "The effects vanish within a year once elephants reunite with family"
+        ],
+        "explanation": "Key decision-making abilities may be altered for a long time after severe disruption such as culling and translocation. Wildlife responses to human pressure are not limited to changes in numbers.",
+        "option_notes": [
+          "The authors stress that numbers are not the whole matter.",
+          "The experiments showed an effect of experience on social skills.",
+          null,
+          "The impairment remained even decades later."
+        ]
+      },
+      "src_hash": "6347f101c594"
+    },
+    {
+      "id": "lsn:ethogram/trauma-and-social-learning-breakdown-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:trauma-learn-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What disturbance of maternal care is recorded in young first-time mothers that grew up cut off from matriarchs and allomothers?",
+        "options": [
+          "A high rate of rejecting the newborn (maternal rejection), inability to guide the calf to the nipples correctly and panic aggression in response to attempts to suckle.",
+          "Over-care, carrying the calf on the tusks without pause for five years.",
+          "Refusal to lactate and attempts to feed the newborn raw meat."
+        ],
+        "explanation": "Maternal behaviour in elephants is not a purely inborn instinct: it needs years of social learning as an \"allomother\" within a healthy family. Orphaned females that never watched experienced mothers often injure newborn calves or abandon them, failing to recognise hunger signals (Lee 1987; Fowler & Mikota 2006).\n\nSources: Lee (1987); Allomothering among African elephants; Fowler & Mikota (2006)."
+      },
+      "src_hash": "adceb4aecd71"
+    },
+    {
+      "id": "ex:trauma-learn-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the \"culture of fear and aggression\" show itself in the elephant population of Gorongosa National Park (Mozambique) that survived years of civil war (Poole et al. 2023)?",
+        "options": [
+          "Surviving matriarchs and their offspring formed a lasting behavioural tradition of extreme hypervigilance and immediate aggressive counter-attack on people and research vehicles at distances over 100 metres.",
+          "The elephants lost the ability to make sounds completely and switched to visual communication.",
+          "Gorongosa elephants moved to mountain tops and stopped coming down into the valleys."
+        ],
+        "explanation": "Research by Joyce Poole and Petter Granli in Gorongosa (Poole et al. 2023; Poole & Granli 2022) revealed an \"enduring legacy of war\": elephants that survived the destruction of 90% of the population during the war of 1977–1992 passed a lasting cultural pattern of attacking aggression against people to the new generation, even 30 years after peace came.\n\nSources: Poole & Granli, ElephantVoices (Gorongosa Restoration Project)."
+      },
+      "src_hash": "ae6b5bad726f"
+    },
+    {
+      "id": "ex:trauma-learn-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which stereotyped behaviour (stereotypy) develops in elephants kept alone in captivity or strictly isolated from others as a marker of severe institutional stress?",
+        "options": [
+          "Continuous rhythmic pendulum swaying of head and body from side to side (weaving / head-bobbing) and shifting from foot to foot for hours.",
+          "Constant running in circles at top speed.",
+          "Attempts to bury its own tusks in the concrete floor."
+        ],
+        "explanation": "Weaving and head-bobbing are classic locomotor stereotypies of captive elephants. They arise under sensory and social deprivation as a pathological way of compensating for endorphin deficit and show deep psychological suppression (Poole & Granli 2008, 2011; Clubb & Mason 2002).\n\nSources: Clubb & Mason (2002); A review of the welfare of zoo elephants; Poole & Granli (2008)."
+      },
+      "src_hash": "2f834c121d4c"
+    },
+    {
+      "id": "ex:trauma-learn-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What therapeutic effect does reintroducing orphaned calves into stable family groups at rehabilitation centres (for example the Daphne Sheldrick Wildlife Trust) have?",
+        "options": [
+          "Touch, gentle rumbling of foster females and the company of older calves relieve acute stress, lower cortisol and restore normal sleep and feeding through social buffering.",
+          "The orphans die at once from competition with local calves.",
+          "The calves' long-term memory is completely erased by drug anaesthesia."
+        ],
+        "explanation": "Social buffering is critical in highly social species. As observations at the David Sheldrick trust showed (Sheldrick 2012; Bradshaw 2009), rearing orphans is impossible without a surrogate family: the physical warmth of other calves and round-the-clock emotional care by keepers stimulate oxytocin and stabilise the autonomic nervous system.\n\nSources: Sheldrick (2012); Love, Life, and Elephants; Bradshaw (2009)."
+      },
+      "src_hash": "50303d07c27a"
+    },
+    {
+      "id": "tm:step-7-34-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Phenotype Matching",
+        "definition": "Recognising genetic relatives without prior acquaintance by comparing the MHC olfactory profile."
+      },
+      "src_hash": "c9d5e1e5ef4d"
+    },
+    {
+      "id": "tm:step-7-34-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "MHC DQA Locus",
+        "definition": "A highly polymorphic histocompatibility locus (d_N/d_S = 3.18) forming an individual immunological and chemical code."
+      },
+      "src_hash": "b1883f6fb82a"
+    },
+    {
+      "id": "tm:step-7-34-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Natal Dispersal",
+        "definition": "Young males leaving the natal family group at 12–14 years while keeping contact with the natal range."
+      },
+      "src_hash": "08d60d5e020f"
+    },
+    {
+      "id": "tm:step-7-34-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Inbreeding Depression",
+        "definition": "Lower viability and immunity of offspring as homozygous harmful mutations accumulate."
+      },
+      "src_hash": "7c04df92fc04"
+    },
+    {
+      "id": "tm:step-3-11-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Musth",
+        "definition": "A periodic neuroendocrine state of adult males with extreme hyperandrogenaemia (testosterone 30–150 ng/ml), hypervigilance and aggression."
+      },
+      "src_hash": "031d5c7be710"
+    },
+    {
+      "id": "tm:step-3-11-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "TGS (Temporal Gland Secretion)",
+        "definition": "Release of temporin (a viscous dark brown secretion with the pheromone frontalin) by the temporal glands. Scored 0–4."
+      },
+      "src_hash": "10d4eaadf51f"
+    },
+    {
+      "id": "tm:step-3-11-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Urine Dribbling (UD)",
+        "definition": "Continuous leaking of urine through loss of bladder sphincter control, up to several litres an hour."
+      },
+      "src_hash": "b4f55ef43414"
+    },
+    {
+      "id": "tm:step-3-11-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Green Penis (GP)",
+        "definition": "Dark green colouring of the sheath from drying of urate salts and chromogenic bacterial colonisation."
+      },
+      "src_hash": "a2b84040af7d"
+    },
+    {
+      "id": "tm:step-3-11-1-5#4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Social Suppression",
+        "definition": "Inhibition of musth in young males (15–25 years) by the presence of older dominant bulls (35–50 years)."
+      },
+      "src_hash": "6b9b66020187"
+    }
+  ]
+}

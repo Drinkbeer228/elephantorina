@@ -1228,6 +1228,900 @@
         "definition": "Faecal transplant: 5–10 kg of fresh donor dung, homogenised 1:2, filtered, 10–20 l given rectally to a depth of 1.0–1.5 m."
       },
       "src_hash": "f4928eec63e7"
+    },
+    {
+      "id": "ex:step-3-2-1-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "To what critical level do platelets fall through consumptive coagulopathy in the terminal stage of EEHV-HD?",
+        "options": [
+          "<200 × 10⁹/l",
+          "<100 × 10⁹/l",
+          "<50 × 10⁹/l",
+          "<10 × 10⁹/l"
+        ],
+        "explanation": "In the terminal stage of EEHV-HD the platelet count falls below 10 × 10⁹/l (normal 200–400 × 10⁹/l) because of consumptive coagulopathy in DIC.",
+        "option_notes": [
+          "Incorrect! <200 × 10⁹/l is the lower limit of normal, not the terminal stage. In DIC the fall is far more catastrophic.",
+          "Incorrect! <100 × 10⁹/l marks the onset of consumptive coagulopathy, not the terminal stage. In the terminal stage the fall is deeper still.",
+          "Incorrect! <50 × 10⁹/l is the threshold for plasma transfusion, but the terminal stage has an even lower count, <10 × 10⁹/l.",
+          null
+        ]
+      },
+      "src_hash": "38833953dbdf"
+    },
+    {
+      "id": "ex:step-3-3-1-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What viral load on qPCR calls for urgent EEHV therapy to start immediately?",
+        "options": [
+          "≥10² copies/µl",
+          "≥10³ copies/µl",
+          "≥10⁴ copies/µl",
+          "≥10⁵ copies/µl"
+        ],
+        "explanation": "A viral load of ≥10³ copies/µl of whole blood on qPCR is the threshold for starting antiviral therapy at once, even without visible clinical signs.",
+        "option_notes": [
+          "Incorrect! ≥10² copies/µl is too low a threshold: it may give false positives and lead to unnecessary treatment.",
+          null,
+          "Incorrect! ≥10⁴ copies/µl is already high viraemia. By then the therapeutic window (24–48 hours) may have been missed.",
+          "Incorrect! ≥10⁵ copies/µl is critical viraemia, at which survival drops sharply. Therapy must start much earlier, at ≥10³ copies/µl."
+        ]
+      },
+      "src_hash": "e731201729b8"
+    },
+    {
+      "id": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The EEHV genome: a new herpesvirus subfamily?",
+        "cards": [
+          {
+            "heading": "What these viruses are",
+            "body": "A family of novel endotheliotropic herpesviruses (EEHV) of the genus *Proboscivirus* has been recognised as the cause of fatal haemorrhagic disease in 70 young Asian elephants worldwide. EEHV does not grow in cell culture, so its DNA was identified directly from clinical tissue samples."
+          },
+          {
+            "heading": "What was sequenced",
+            "body": "The authors determined 378 thousand base pairs of viral DNA from samples of six fatal cases and two survivors. This covers 57 genes, including 32 orthologues of genes shared by all herpesviruses and 10 new genes."
+          },
+          {
+            "heading": "Why a \"new subfamily\"",
+            "body": "Based on gene content and organisation and on the phylogeny of conserved proteins, which share only 20–50% identity or less with orthologues in other herpesviruses, the authors proposed treating EEHV1A, EEHV1B and EEHV2 as a new subfamily, *Deltaherpesvirinae*: an intermediate branch between *Betaherpesvirinae* and *Gammaherpesvirinae*."
+          },
+          {
+            "heading": "Subtypes",
+            "body": "The DNA of EEHV1 and EEHV2 differs by more than 25%, and EEHV1 forms two large subgroups, EEHV1A and EEHV1B, with ancient partially chimeric features. One of the EEHV1B strains studied is interpreted as a modern partial recombinant with EEHV1A. These viruses have caused rapidly fatal haemorrhagic disease in 20% of all Asian elephant calves born in zoos in the USA and Europe since 1980."
+          }
+        ]
+      },
+      "src_hash": "1791d41a04bf"
+    },
+    {
+      "id": "ex:vet-richman-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What place among herpesviruses did Richman et al. (2014) propose for EEHV1A, EEHV1B and EEHV2?",
+        "options": [
+          "A new subfamily, Deltaherpesvirinae, between Betaherpesvirinae and Gammaherpesvirinae",
+          "The subfamily Alphaherpesvirinae, like herpes simplex virus",
+          "A genus within the cytomegaloviruses (Betaherpesvirinae)",
+          "The subfamily Gammaherpesvirinae, like Epstein–Barr virus"
+        ],
+        "explanation": "EEHV1A, EEHV1B and EEHV2 were proposed as a new subfamily, Deltaherpesvirinae, an intermediate branch between Betaherpesvirinae and Gammaherpesvirinae.",
+        "option_notes": [
+          null,
+          "EEHVs diverge greatly from it too.",
+          "The authors set up a separate subfamily.",
+          "The authors set up a separate subfamily."
+        ]
+      },
+      "src_hash": "1f820a739160"
+    },
+    {
+      "id": "ex:vet-richman-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why was EEHV DNA identified directly from clinical tissue samples?",
+        "options": [
+          "The virus does not grow in cell culture",
+          "The virus infects only brain tissue",
+          "The virus is too small to sequence",
+          "Using elephant cell cultures is forbidden"
+        ],
+        "explanation": "EEHV does not grow in cell culture, so its DNA was identified directly from clinical samples.",
+        "option_notes": [
+          null,
+          "The abstract does not say this.",
+          "Sequencing succeeded.",
+          "The abstract does not say this."
+        ]
+      },
+      "src_hash": "09a2ec2ff9a8"
+    },
+    {
+      "id": "ex:vet-richman-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "By how much does the DNA of EEHV1 and EEHV2 differ?",
+        "options": [
+          "By less than 1%",
+          "By about 5%",
+          "By more than 25%",
+          "They are identical"
+        ],
+        "explanation": "The DNA of EEHV1 and EEHV2 differs by more than 25%.",
+        "option_notes": [
+          "The difference is much larger.",
+          "The difference is larger.",
+          null,
+          "They are different viruses."
+        ]
+      },
+      "src_hash": "5ba7c96f014e"
+    },
+    {
+      "id": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "How EEHV destroys blood vessels",
+        "cards": [
+          {
+            "heading": "What is known",
+            "body": "EEHV haemorrhagic disease (EEHV-HD) is an acute fatal disease of elephants. A general scheme of pathogenesis had been proposed, but the mechanisms causing the haemorrhagic and oedematous lesions had not been established."
+          },
+          {
+            "heading": "What was found",
+            "body": "EEHV genomes were mainly detected in the internal organs of animals with EEHV-HD. Endothelial cell damage, vasculitis and thrombosis of small blood vessels predominated. In damaged vessels the number of cells labelled for PECAM-1 and von Willebrand factor rose significantly."
+          },
+          {
+            "heading": "Inflammation",
+            "body": "mRNA expression of pro-inflammatory cytokines was significantly higher in animals with EEHV-HD than in EEHV-negative controls."
+          },
+          {
+            "heading": "Hypothesis",
+            "body": "The authors suggested that the cause is systemic inflammation and destruction of small vessels, followed by disseminated intravascular coagulopathy, which worsens the haemorrhagic and oedematous lesions."
+          }
+        ]
+      },
+      "src_hash": "33e101aad204"
+    },
+    {
+      "id": "ex:vet-pathogen-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which vascular lesions predominated in EEHV-HD (Guntawang et al., 2021)?",
+        "options": [
+          "Endothelial cell damage, vasculitis and thrombosis of small vessels",
+          "Atherosclerotic plaques in the aorta",
+          "Ruptures of large limb arteries",
+          "Dilated lymphatic vessels without inflammation"
+        ],
+        "explanation": "Endothelial cell damage, vasculitis and thrombosis of small blood vessels predominated.",
+        "option_notes": [
+          null,
+          "The abstract does not say this.",
+          "Mainly small vessels are affected.",
+          "Inflammation was marked."
+        ]
+      },
+      "src_hash": "2d3ce2dc2b54"
+    },
+    {
+      "id": "ex:vet-pathogen-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did mRNA expression of pro-inflammatory cytokines change in EEHV-HD?",
+        "options": [
+          "It did not differ from controls",
+          "It was significantly lower",
+          "It was significantly higher than in EEHV-negative controls",
+          "It was not measured"
+        ],
+        "explanation": "mRNA expression of pro-inflammatory cytokines was significantly higher than in EEHV-negative controls.",
+        "option_notes": [
+          "The difference was significant.",
+          "The change was the opposite.",
+          null,
+          "It was measured by RT-PCR."
+        ]
+      },
+      "src_hash": "64289b7e1fa6"
+    },
+    {
+      "id": "ex:vet-pathogen-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What mechanism did the authors suggest for the worsening of haemorrhage and oedema?",
+        "options": [
+          "Systemic inflammation and destruction of small vessels, followed by disseminated intravascular coagulopathy",
+          "Lack of vitamin K in the feed",
+          "Direct action of the virus on bone marrow without vascular damage",
+          "An allergic reaction to treatment"
+        ],
+        "explanation": "The authors suggested systemic inflammation and destruction of small vessels, followed by disseminated intravascular coagulopathy.",
+        "option_notes": [
+          null,
+          "The abstract does not say this.",
+          "Vascular damage was central.",
+          "The abstract does not say this."
+        ]
+      },
+      "src_hash": "d25743be58e8"
+    },
+    {
+      "id": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-5",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Where EEHV lives and how it spreads",
+        "cards": [
+          {
+            "heading": "The question",
+            "body": "EEHV is one of the most devastating viral infections of elephants worldwide. It is still unclear how elephants become infected, where the virus persists and which mechanisms drive pathogenesis. The authors raised an antibody to the virus's glycoprotein B (gB) and studied EEHV tissue tropism and possible transmission routes in Asian elephants."
+          },
+          {
+            "heading": "Material",
+            "body": "They used organ samples from elephants that died of EEHV1A and EEHV4 infections, and peripheral blood mononuclear cells from calves with and without EEHV4 infection."
+          },
+          {
+            "heading": "Results",
+            "body": "EEHV gB antigens were found mainly in epithelial cells of the salivary glands, stomach and intestine. In blood cells of an EEHV4-infected calf, the virus was seen mostly in mononuclear phagocytes."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "The results show the tissue tropism of EEHV1A and EEHV4 and indicate that saliva and intestinal contents are likely sources of transmission to Asian elephants."
+          }
+        ]
+      },
+      "src_hash": "fff88376f5c7"
+    },
+    {
+      "id": "ex:vet-tropism-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which tissues were EEHV gB antigens mainly found (Kochagul et al., 2018)?",
+        "options": [
+          "In brain neurons",
+          "In epithelial cells of the salivary glands, stomach and intestine",
+          "In heart muscle cells",
+          "In skin cells of the feet"
+        ],
+        "explanation": "EEHV gB antigens were found mainly in epithelial cells of the salivary glands, stomach and intestine.",
+        "option_notes": [
+          "The abstract does not say this.",
+          null,
+          "The abstract does not say this.",
+          "The abstract does not say this."
+        ]
+      },
+      "src_hash": "e715c2288744"
+    },
+    {
+      "id": "ex:vet-tropism-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the authors, what are likely sources of EEHV transmission to Asian elephants?",
+        "options": [
+          "Saliva and intestinal contents",
+          "Only the mother's milk",
+          "Only insect bites",
+          "The air in the enclosure"
+        ],
+        "explanation": "Saliva and intestinal contents are likely sources of virus transmission.",
+        "option_notes": [
+          null,
+          "The abstract does not say this.",
+          "The abstract does not say this.",
+          "The abstract does not say this."
+        ]
+      },
+      "src_hash": "7b8cf956b289"
+    },
+    {
+      "id": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Calves in Myanmar's timber camps",
+        "cards": [
+          {
+            "heading": "Worrying cases",
+            "body": "In recent years, fatal acute haemorrhagic disease has become more frequent among Asian elephant calves raised in timber camps in Myanmar. To find out whether the deaths were linked to EEHV infection, diagnostic PCR DNA sequencing was carried out on necropsy tissue samples from three sites."
+          },
+          {
+            "heading": "What was found",
+            "body": "EEHV DNA from seven PCR loci was present in large amounts in all three calves and belonged to type EEHV1A, the same as described in North America, Europe and other parts of Asia. In an analysis of a 5610 base pair region, the strains differed markedly from each other and from all previously described EEHV1A strains."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "Three calves in Myanmar died of the same herpesvirus disease that has affected young Asian elephants in other countries over the past 20 years."
+          }
+        ]
+      },
+      "src_hash": "63941c4ac0b4"
+    },
+    {
+      "id": "ex:step-3-1-1-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which EEHV type was found in the Asian elephant calves that died in Myanmar's camps (Oo et al., 2020)?",
+        "options": [
+          "EEHV1A",
+          "EEHV2",
+          "EEHV4",
+          "EEHV5"
+        ],
+        "explanation": "All three calves had type EEHV1A, the same as described in North America, Europe and other parts of Asia.",
+        "option_notes": [
+          null,
+          "The abstract does not mention this type.",
+          "The abstract does not mention this type.",
+          "The abstract does not mention this type."
+        ]
+      },
+      "src_hash": "4bc712fd52ee"
+    },
+    {
+      "id": "ex:vet-myanmar-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the comparison of strains over a 5610 base pair region show?",
+        "options": [
+          "The strains were identical to those from US zoos",
+          "The strains differed markedly from each other and from all previously described EEHV1A strains",
+          "The strains belonged to a different virus genus",
+          "Comparison was impossible because of poor DNA quality"
+        ],
+        "explanation": "The strains differed markedly from each other and from all previously described EEHV1A strains.",
+        "option_notes": [
+          "They differed.",
+          null,
+          "It was the same type, EEHV1A.",
+          "DNA was present in large amounts."
+        ]
+      },
+      "src_hash": "7b3400c2cb61"
+    },
+    {
+      "id": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-7",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Diagnosis: PCR and silent carriage",
+        "cards": [
+          {
+            "heading": "PCR in elephants without signs",
+            "body": "The study tested whether silent shedders can be detected with a new real-time TaqMan PCR on trunk washes and swabs of the conjunctiva, palate and vulva. Six elephants in a UK collection were sampled weekly for 11 weeks."
+          },
+          {
+            "heading": "Hardman's result",
+            "body": "PCR prevalence of EEHV-1 in the herd was 100%. Viral DNA was detected at all sampling sites, but there was more of it in conjunctival swabs. In two collections in mainland Europe, one animal had virus in a trunk wash; it was typed as EEHV-1A from 231 nucleotides of the terminase gene."
+          },
+          {
+            "heading": "Long viraemia",
+            "body": "A 2-year-old male Asian elephant with a raised platelet count tested positive in blood for EEHV-1A. There were no clinical signs and no treatment, but low-level viraemia persisted for 2.5 years by PCR. Sequencing confirmed that the virus was identical from start to finish."
+          },
+          {
+            "heading": "Why it matters",
+            "body": "The authors describe long, intermittent low-level EEHV-1A viraemia and give information worth considering when deciding whether a case of EEHV infection needs treatment. A direct link between the raised platelet count and viraemia could not be confirmed."
+          }
+        ]
+      },
+      "src_hash": "c058e8e613e5"
+    },
+    {
+      "id": "ex:vet-detect-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was the PCR prevalence of EEHV-1 in the herd of six elephants studied (Hardman et al., 2012)?",
+        "options": [
+          "17%",
+          "50%",
+          "100%",
+          "0%"
+        ],
+        "explanation": "PCR prevalence of EEHV-1 in the herd was 100%.",
+        "option_notes": [
+          "The virus was found in all elephants of the herd.",
+          "The virus was found in all elephants of the herd.",
+          null,
+          "The virus was found in all elephants of the herd."
+        ]
+      },
+      "src_hash": "e4f1d3740444"
+    },
+    {
+      "id": "ex:vet-detect-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which samples contained the most viral DNA (Hardman et al., 2012)?",
+        "options": [
+          "Trunk washes",
+          "Palate swabs",
+          "Conjunctival swabs",
+          "Vulval swabs"
+        ],
+        "explanation": "Viral DNA was found at all sampling sites, but there was more of it in conjunctival swabs.",
+        "option_notes": [
+          "The virus was there too, but there was more in the conjunctiva.",
+          "The virus was there too, but there was more in the conjunctiva.",
+          null,
+          "The virus was there too, but there was more in the conjunctiva."
+        ]
+      },
+      "src_hash": "048d350cc93b"
+    },
+    {
+      "id": "ex:vet-detect-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long did low-level EEHV-1A viraemia persist in a 2-year-old calf without clinical signs (Bauer et al., 2018)?",
+        "options": [
+          "About 2 weeks",
+          "About 6 months",
+          "2.5 years",
+          "About 10 years"
+        ],
+        "explanation": "Low-level viraemia persisted for 2.5 years, and the virus was identical from start to finish.",
+        "option_notes": [
+          "The viraemia lasted much longer.",
+          "The viraemia lasted longer.",
+          null,
+          "The calf was followed for less time."
+        ]
+      },
+      "src_hash": "722d5165db46"
+    },
+    {
+      "id": "ex:vet-detect-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Did Bauer et al. confirm a direct link between a raised platelet count and viraemia?",
+        "options": [
+          "Yes, a raised platelet count always means viraemia",
+          "No, a direct link could not be confirmed",
+          "Yes, but only in females",
+          "Platelets were not counted"
+        ],
+        "explanation": "A direct link between a raised platelet count and viraemia could not be confirmed.",
+        "option_notes": [
+          "The authors drew no such conclusion.",
+          null,
+          "It was a male, and the link was not confirmed.",
+          "Platelets were counted and the number was raised."
+        ]
+      },
+      "src_hash": "9af1cc08a0cd"
+    },
+    {
+      "id": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-8",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Antibodies and the risk of fatal disease",
+        "cards": [
+          {
+            "heading": "EEHV species",
+            "body": "Eleven EEHV (sub)species are distinguished, infecting either Asian or African elephants (*Loxodonta*). All adult elephants are latently infected with at least one EEHV (sub)species, while young elephants with low or undetectable specific antibodies may develop fatal haemorrhagic disease on infection."
+          },
+          {
+            "heading": "Which tests",
+            "body": "To identify animals at risk, gB and gH/gL ELISAs were developed for each EEHV subspecies of Asian elephants and used on 396 sera from 164 Asian elephants in European zoos. Antibody levels against gB of different (sub)species correlated strongly, whereas antibodies against gH/gL varied much more and allowed (sub)species to be told apart."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "All elephants that died (n = 23) had low antibody levels against the gH/gL of the subspecies that caused the disease, although some had high antibodies against gB. A subspecies-specific gH/gL ELISA can therefore be used to identify animals at risk."
+          }
+        ]
+      },
+      "src_hash": "69e9778606ec"
+    },
+    {
+      "id": "ex:vet-antibody-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Hoornweg et al. (2024), which elephants may develop fatal EEHV-HD on infection?",
+        "options": [
+          "Only adult elephants",
+          "Young elephants with low or undetectable specific antibodies",
+          "Only African elephants",
+          "Only elephants with high antibody levels to gB"
+        ],
+        "explanation": "Young elephants with low or undetectable specific antibodies may develop fatal haemorrhagic disease on infection.",
+        "option_notes": [
+          "All adults are latently infected; the risk is in young elephants with low antibodies.",
+          null,
+          "The disease is described in Asian elephants, and both species have their own subspecies of virus.",
+          "It is low antibodies that raise the risk."
+        ]
+      },
+      "src_hash": "4b4afef965e4"
+    },
+    {
+      "id": "ex:vet-antibody-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which measure was low in all elephants that died of EEHV-HD in this study?",
+        "options": [
+          "Antibody level against the gH/gL of the subspecies that caused the disease",
+          "Antibody level against gB",
+          "Platelet count before infection",
+          "Body weight at birth"
+        ],
+        "explanation": "All elephants that died had low antibody levels against the gH/gL of the subspecies that caused the disease.",
+        "option_notes": [
+          null,
+          "Some of those that died had high antibodies against gB.",
+          "The abstract does not mention this measure.",
+          "The abstract does not mention this measure."
+        ]
+      },
+      "src_hash": "23d6939ce5fa"
+    },
+    {
+      "id": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-9",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "An mRNA vaccine against EEHV: trials in mice",
+        "cards": [
+          {
+            "heading": "Why a vaccine",
+            "body": "EEHV causes fatal haemorrhagic disease in Asian and African elephants and remains the leading cause of death of young Asian elephants in zoos in North America and Europe, despite sensitive diagnostics and improved treatment. An effective vaccine is therefore urgently needed."
+          },
+          {
+            "heading": "What was done",
+            "body": "A multi-antigen mRNA vaccine was created encoding glycoproteins gB, gH, gL and gO of subtype EEHV1A. These conserved proteins form the virus entry machinery in a number of betaherpesviruses and elicit humoral and cellular immunity in naturally infected elephants."
+          },
+          {
+            "heading": "Mouse trial",
+            "body": "CD-1 mice were vaccinated with two doses; the mRNA was packaged in lipid nanoparticles. Antibodies to gB, gH and gL were detectable after a single dose, and their titres rose significantly after the booster. Activated CD4+ and CD8+ T cells against all four glycoproteins were induced; no adverse effects were seen."
+          },
+          {
+            "heading": "Status",
+            "body": "The authors call the result an important step towards taking the candidate EEHV1A mRNA vaccine into clinical trials in Asian elephants."
+          }
+        ]
+      },
+      "src_hash": "346c97cf008b"
+    },
+    {
+      "id": "ex:vet-vaccine-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which EEHV1A proteins does the mRNA vaccine of Watts et al. (2024) encode?",
+        "options": [
+          "Glycoproteins gB, gH, gL and gO",
+          "Only glycoprotein gB",
+          "Capsid proteins without glycoproteins",
+          "Viral replication enzymes"
+        ],
+        "explanation": "The vaccine encodes glycoproteins gB, gH, gL and gO of subtype EEHV1A.",
+        "option_notes": [
+          null,
+          "The vaccine is multi-antigen.",
+          "It encodes glycoproteins.",
+          "It encodes glycoproteins."
+        ]
+      },
+      "src_hash": "0cf261bc13f9"
+    },
+    {
+      "id": "ex:vet-vaccine-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which animals was this vaccine tested in the study?",
+        "options": [
+          "In Asian elephants",
+          "In CD-1 mice",
+          "In African elephants",
+          "In horses"
+        ],
+        "explanation": "The vaccine was tested in CD-1 mice; clinical trials in elephants are for the future.",
+        "option_notes": [
+          "That is the next step proposed by the authors.",
+          null,
+          "No elephants took part in this study.",
+          "No horses took part in the study."
+        ]
+      },
+      "src_hash": "0ee65d79c2e4"
+    },
+    {
+      "id": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Taxonomy and genotypes of Proboscivirus",
+        "cards": [
+          {
+            "heading": "1. Taxonomy and genotypes of Proboscivirus",
+            "body": "### Taxonomy and virus specificity\nElephant endotheliotropic herpesvirus (**EEHV**) belongs to the family *Herpesviridae*, subfamily *Betaherpesvirinae*, and forms its own genus, **Proboscivirus**.\n\n* **Host specificity:** the virus infects only elephants (*Elephantidae*) and carries a thymidine kinase (*TK*) gene that determines its sensitivity to nucleoside analogues.\n* **Genotype tropism (7 genotypes and 12 subtypes):**\n  * **EEHV1A and EEHV1B:** the main viral pathogens of Asian elephants (*Elephas maximus*). EEHV1A is associated with **84%** and EEHV1B with **9%** of all deaths from haemorrhagic disease (EEHV-HD) in young calves.\n  * **EEHV4 and EEHV5:** specific to Asian elephants, causing transient or subclinical viraemia.\n  * **EEHV2, 3, 6, 7:** natural pathogens of African elephants (*Loxodonta africana*). In African elephants they cause skin papillomas or lung nodules, but cross-infection of Asian elephants triggers peracute disease with mortality of up to 100%.\n\n[CLINICAL GUIDANCE]\n**Danger: cross-species contact!**\nKeeping Asian and African elephants together in one building is strictly forbidden. Transmission of genotypes EEHV2 and EEHV3 from an African to an Asian elephant leads to acute microvascular collapse with mortality of up to 100%."
+          },
+          {
+            "heading": "2. The epidemiological paradox and colostral immunity",
+            "body": "### The window of high vulnerability (1–8 years)\nLarge molecular epidemiology studies revealed a basic feature of EEHV persistence:\n\n1. **100% latent carriage in adults:** practically all adults are carriers without signs. The virus persists in the trigeminal ganglia (*n. trigeminus*) and in monocytes.\n2. **Periodic shedding:** adults shed the virus in nasal mucus (*trunk wash*) during stress, pregnancy or musth.\n3. **Critical window (1–8 years):** the acute haemorrhagic form strikes calves aged **1 to 8 years** (peak vulnerability **2–4 years**).\n4. **Waning colostral IgG:** maternal neutralising antibodies finally disappear by **36 months of age**. The drop in humoral protection together with stress (weaning, transport) triggers runaway reactivation of the virus."
+          },
+          {
+            "heading": "1. The monocyte vector and endothelial lysis",
+            "body": "### Spread by monocytes and microvascular targets\nThe very high lethality of EEHV-HD comes from the virus's strong tropism for peripheral blood monocytes and for the endothelial cells of capillaries.\n\n* **Spread by monocytes:** entering the blood through the lymphoid ring of the pharynx, the virus first infects monocytes, which carry it to all tissues and organs.\n* **Microvascular targets:** vessel wall damage is densest in the capillaries of the heart muscle, mesentery, tongue, liver and kidney cortex.\n* **Direct lysis of endothelial cells:** replication of viral DNA ends in lytic destruction of the endothelial cell, exposing the subendothelial collagen matrix and von Willebrand factor."
+          },
+          {
+            "heading": "2. The cascade of vascular catastrophe",
+            "body": "### DIC and capillary leak syndrome\nExposure of the capillary basement membrane starts a cascade of very severe disturbances:\n\n**EEHV replication in the endothelium → cell lysis and exposed matrix → activation of von Willebrand factor → systemic microthrombosis (DIC) → consumptive coagulopathy → haemorrhages**\n\n1. **DIC (disseminated intravascular coagulation):** exposed collagen provokes uncontrolled platelet aggregation and systemic microthrombosis of internal organs.\n2. **Critical thrombocytopenia:** through consumptive coagulopathy the platelet count falls from the normal level (200–400 × 10⁹/l) to a catastrophic **<50 × 10⁹/l** (below 10 × 10⁹/l in the terminal stage).\n3. **Capillary leak syndrome:** once the endothelium is broken, capillaries can no longer hold plasma. Water, protein and electrolytes rush into the tissues, producing massive swelling of the head, neck and trunk (trunk diameter increases by 30–50%). Swelling of the tongue leads to venous congestion, ischaemia and a protruding tongue with bright blue-purple cyanosis.\n4. **Decompensated hypovolaemic shock:** loss of circulating blood volume and extensive haemorrhages into the mesentery and heart muscle lead to hypovolaemic shock and asystole within **12–24 hours** of the first visible signs.\n\n[CLINICAL GUIDANCE]\n**Therapeutic window:**\nOnly 12–24 hours pass from the first visible signs (cyanotic tongue, swollen trunk) to death. Starting antiviral therapy within the first 12 hours raises survival to 60–70%."
+          },
+          {
+            "heading": "1. Early signs and the blood warning",
+            "body": "### Hidden viraemia (24–48 hours before visible signs)\nA cyanotic tongue and generalised swelling of the face mean that more than 70% of the endothelium has been destroyed. The hidden early phase shows:\n\n* **Lethargy and apathy:** the calf follows the herd reluctantly and responds weakly to its mother.\n* **Changed sleep:** the animal stops lying down to sleep and stands with its forehead against the enclosure wall (a compensatory posture for raised intracranial pressure and swelling).\n* **Anorexia:** refusal of feed, supplements and suckling.\n\n**Blood warning marker:** 24–48 hours before outward signs, blood tests show deep **monocytopenia (<0.1 × 10⁹/l)** and a sharp drop in **platelets (<100 × 10⁹/l)**. Weekly blood screening is the only way to catch viraemia within the therapeutic window.\n\n[CLINICAL GUIDANCE]\n**Weekly screening protocol:**\nAll calves aged 1 to 8 years have blood taken weekly from the marginal ear vein (*v. auricularis posterior*) for haematology and a qPCR test."
+          },
+          {
+            "heading": "2. Laboratory detection (qPCR and LAMP)",
+            "body": "### Molecular diagnostic methods\n* **qPCR (real-time quantitative PCR):** the gold standard. A positive qPCR with a viral load of **≥10³ copies/µl** of whole blood calls for urgent therapy at once, even if the calf seems perfectly well.\n* **LAMP (loop-mediated isothermal amplification):** a rapid method that needs no complex equipment and gives an answer in 60 minutes right at the enclosure.\n\n**Criteria for starting therapy:**\n* Viral load ≥10³ copies/µl (qPCR) + monocytopenia <0.1 × 10⁹/l + thrombocytopenia <100 × 10⁹/l = **start famciclovir immediately**."
+          }
+        ]
+      },
+      "src_hash": "6aa401092008"
+    },
+    {
+      "id": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Antiviral therapy"
+      },
+      "src_hash": "85198340a319"
+    },
+    {
+      "id": "tm:step-3-1-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Proboscivirus",
+        "definition": "A separate genus of the subfamily Betaherpesvirinae containing 7 genotypes of herpesviruses specific to proboscideans."
+      },
+      "src_hash": "80f980349e12"
+    },
+    {
+      "id": "tm:step-3-1-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Colostral immunity",
+        "definition": "Passive IgG antibody protection that a calf receives with its mother's colostrum and that fades by 36 months of age."
+      },
+      "src_hash": "158524cbe462"
+    },
+    {
+      "id": "tm:step-3-1-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Trunk wash PCR",
+        "definition": "A laboratory method using a rinse of the trunk to detect periodic shedding of viral DNA."
+      },
+      "src_hash": "5fd1e6dd44db"
+    },
+    {
+      "id": "tm:step-3-2-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "DIC",
+        "definition": "Disseminated intravascular coagulation: systemic microthrombosis followed by consumptive coagulopathy and haemorrhages."
+      },
+      "src_hash": "e989b5b45c2d"
+    },
+    {
+      "id": "tm:step-3-2-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Capillary Leak Syndrome",
+        "definition": "The endothelium loses the ability to hold plasma, leading to massive swelling of the tissues."
+      },
+      "src_hash": "c1f1f1b8663e"
+    },
+    {
+      "id": "tm:step-3-3-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Monocytopenia",
+        "definition": "A fall in monocytes below 0.1 × 10⁹/l: a blood warning of viraemia 24–48 hours before visible signs."
+      },
+      "src_hash": "1bccbdd3f89d"
+    },
+    {
+      "id": "tm:step-3-3-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "qPCR",
+        "definition": "Real-time quantitative PCR: the gold standard for diagnosing EEHV, with a threshold of ≥10³ copies/µl for starting therapy."
+      },
+      "src_hash": "4d82e52c5286"
+    },
+    {
+      "id": "tm:step-3-3-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "LAMP assay",
+        "definition": "A rapid loop-mediated isothermal amplification method giving a result in 60 minutes at the enclosure."
+      },
+      "src_hash": "0302f78d45e7"
+    },
+    {
+      "id": "tm:step-3-21-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "qPCR viral load",
+        "definition": "A measure of viraemia: a level of ≥10³ copies/µl of whole blood requires antiviral therapy to start at once."
+      },
+      "src_hash": "b45442a39318"
+    },
+    {
+      "id": "tm:step-3-21-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "LAMP rapid test",
+        "definition": "Loop-mediated isothermal DNA amplification that gives a qualitative result within 60 minutes right at the enclosure."
+      },
+      "src_hash": "b311a7dcdcdb"
     }
   ]
 }

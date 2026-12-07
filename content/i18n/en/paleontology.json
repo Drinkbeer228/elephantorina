@@ -1,0 +1,1058 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:paleontology/isotopic-paleoecology-of-pleistocene-megafauna-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:iso-paleo-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is tooth enamel rather than porous bone preferred for $\\delta^{13}\\text{C}$ and $\\delta^{18}\\text{O}$ analysis in isotope palaeoecology of Pleistocene megafauna?",
+        "options": [
+          "Enamel consists of large, tightly packed bioapatite crystals with very little organic matter (<2%), which makes it highly resistant to post-mortem diagenesis in the ground",
+          "Bone completely lacks carbon and oxygen atoms",
+          "Enamel is remodelled throughout life and reflects only the last week before death",
+          "Tooth enamel takes part in no chemical reaction even in boiling acid"
+        ],
+        "explanation": "Porous bone and dentine hold much collagen and fine apatite crystals that readily exchange carbonate with groundwater (diagenesis). Dense, highly mineralised enamel preserves the lifetime isotope signal far better over hundreds of thousands and millions of years."
+      },
+      "src_hash": "e2064ad78ac5"
+    },
+    {
+      "id": "ex:iso-paleo-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do $\\delta^{13}\\text{C}$ values in enamel bioapatite of large herbivores differ between feeding mainly on trees and shrubs ($C_3$ photosynthesis) and on tropical grasses ($C_4$)?",
+        "options": [
+          "$C_3$ browsers have lower (negative) $\\delta^{13}\\text{C}$ values (about $-14\\text{‰}$ to $-10\\text{‰}$), and $C_4$ grazers higher ones (about $-2\\text{‰}$ to $+2\\text{‰}$)",
+          "$C_4$ grazers have values below $-30\\text{‰}$, and $C_3$ browsers positive values above $+10\\text{‰}$",
+          "Both types of photosynthesis give an identical signature $\\delta^{13}\\text{C} = 0\\text{‰}$ in mammal enamel",
+          "Enamel of large herbivores keeps only the isotope signal of mineral salts from water, not of plants"
+        ],
+        "explanation": "$C_3$ plants discriminate against the heavy isotope $^{13}\\text{C}$ more strongly ($\\delta^{13}\\text{C} \\approx -27\\text{‰}$) than $C_4$ grasses ($\\approx -12\\text{‰}$). Given the metabolic enrichment from diet to enamel carbonate in large herbivores (about $+14\\text{‰}$), pure $C_3$ browsers show $-14\\text{‰}$…$-10\\text{‰}$, and $C_4$ grazers approach $0\\text{‰}$."
+      },
+      "src_hash": "754fa704e3c2"
+    },
+    {
+      "id": "ex:iso-paleo-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is $\\delta^{13}\\text{C}$ alone not enough to reconstruct the diet of the high-latitude woolly mammoth (*Mammuthus primigenius*) on the mammoth steppe, so that enamel meso/microwear and $\\delta^{15}\\text{N}$ are also needed?",
+        "options": [
+          "Cold northern steppes had almost no $C_4$ grasses: in the Arctic both grasses and sedges (grazers' food) and shrubs (browsers' food) used $C_3$ photosynthesis, giving similar $\\delta^{13}\\text{C}$ values",
+          "In the North the isotope $^{13}\\text{C}$ decays spontaneously at low temperatures",
+          "Woolly mammoths ate only sea fish and algae",
+          "Mammoth teeth had no enamel, so $\\delta^{13}\\text{C}$ cannot be measured"
+        ],
+        "explanation": "$C_4$ grasses love warmth and hardly grow at subarctic latitudes. So on the mammoth tundra-steppe all vegetation was $C_3$, and the $\\delta^{13}\\text{C}$ of *M. primigenius* enamel stayed in the \"$C_3$ corridor\" (about $-11\\text{‰}$ to $-9\\text{‰}$), although microwear and coprolites confirm that herbaceous food predominated."
+      },
+      "src_hash": "6e041e502768"
+    },
+    {
+      "id": "ex:iso-paleo-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which anomaly of the heavy nitrogen isotope ($\\delta^{15}\\text{N}$) in bone and dentine collagen is consistently recorded in Pleistocene woolly mammoths compared with horses and bison living alongside them?",
+        "options": [
+          "Consistently raised $\\delta^{15}\\text{N}$ values (often $+7\\text{‰}$ to $+11\\text{‰}$, $2–4\\text{‰}$ higher than in other grazing ungulates of the same horizons)",
+          "A complete absence of $^{15}\\text{N}$ (zero or strongly negative $\\delta^{15}\\text{N}$)",
+          "Mammoth $\\delta^{15}\\text{N}$ matching exactly that of large predators because of meat eating",
+          "Random swings from $-50\\text{‰}$ to $+50\\text{‰}$ within one bone"
+        ],
+        "explanation": "Collagen of *Mammuthus primigenius* shows characteristically high $\\delta^{15}\\text{N}$ relative to horses and bison from the same deposits. Explanations considered include selective feeding on plants of arid and disturbed soils with high $\\delta^{15}\\text{N}$ (grasses, some mosses and herbs), physiological nitrogen recycling in drought and coprophagy."
+      },
+      "src_hash": "51ec5890fb3d"
+    },
+    {
+      "id": "lsn:paleontology/isotopic-paleoecology-of-pleistocene-megafauna-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:iso-paleo-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What palaeoclimatic information does the ratio of stable oxygen isotopes ($\\delta^{18}\\text{O}$) in tooth enamel of Pleistocene elephantids carry?",
+        "options": [
+          "Since proboscideans drink large volumes of surface water daily, enamel $\\delta^{18}\\text{O}$ reflects the isotope make-up of meteoric (rain and melt) water, which depends on air temperature, humidity and rainfall regime",
+          "$\\delta^{18}\\text{O}$ values depend only on the concentration of atmospheric oxygen in the lungs",
+          "A higher share of heavy $^{18}\\text{O}$ always shows the onset of global glaciation at the equator",
+          "Oxygen isotopes in enamel record only the mother's age when the calf was born"
+        ],
+        "explanation": "As obligate drinkers, proboscideans form the isotope make-up of enamel phosphate and carbonate in equilibrium with body water, which comes mostly from surface water bodies. This makes $\\delta^{18}\\text{O}$ a proxy for regional temperature and the water cycle while the crown was mineralising."
+      },
+      "src_hash": "cc03c2000985"
+    },
+    {
+      "id": "ex:iso-paleo-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What can serial micro-sampling of isotopes ($\\delta^{18}\\text{O}$, $\\delta^{13}\\text{C}$, $\\delta^{15}\\text{N}$) along the growth layers of a tusk or molar plate reconstruct?",
+        "options": [
+          "Within-year (seasonal) dynamics of climate and diet change and, from the fall of the raised infant $\\delta^{15}\\text{N}$, the age of weaning",
+          "Only the exact calendar date of death to the hour",
+          "The number of chromosomes in somatic cell nuclei",
+          "Only coat colour and hair length"
+        ],
+        "explanation": "A proboscidean tusk grows continuously by adding cones of dentine throughout life (recording weeks and seasons). Successive micro-samples along the growth axis reveal seasonal $\\delta^{18}\\text{O}$ cycles (winter–summer), moves between pastures and the \"weaning effect\" (a trophic fall of $\\delta^{15}\\text{N}$ by ~2–3‰ after suckling ends)."
+      },
+      "src_hash": "a8c75c1c1a96"
+    },
+    {
+      "id": "ex:iso-paleo-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which isotope marker is not subject to biological fractionation in the food chain and is used to trace long-distance migrations of Pleistocene mammoths and mastodons?",
+        "options": [
+          "The radiogenic strontium isotope ratio ($^{87}\\text{Sr}/^{86}\\text{Sr}$), reflecting the age and geology of the bedrock of the region where the tissue formed",
+          "The ratio of stable helium isotopes ($^3\\text{He}/^4\\text{He}$)",
+          "The ratio of iodine isotopes in the thyroid gland",
+          "The deuterium to protium ratio, independent of precipitation"
+        ],
+        "explanation": "Strontium passes from weathering rock into soil and plants and then replaces calcium in tooth bioapatite with practically no isotope fractionation. By comparing $^{87}\\text{Sr}/^{86}\\text{Sr}$ profiles along a tusk with a geological \"isoscape\" map of the area, researchers reconstruct migration routes of hundreds of kilometres."
+      },
+      "src_hash": "15e0a9aa1300"
+    },
+    {
+      "id": "ex:iso-paleo-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do isotope data confirm niche partitioning between the Columbian mammoth (*Mammuthus columbi*) and the American mastodon (*Mammut americanum*) in the same deposits of North America?",
+        "options": [
+          "At the same sites *Mammuthus columbi* shows high $\\delta^{13}\\text{C}$ values (mixed or $C_4$ grass feeding), and *Mammut americanum* consistently low values of a $C_3$ browser of forest and swamp habitats",
+          "Both species show an identical $C_4$ signal and competed for the same open savannas",
+          "Mastodons lived only in fresh-water lakes eating molluscs, as seen from $\\delta^{15}\\text{N}$",
+          "The Columbian mammoth ate conifer bark and the mastodon only tropical sugar cane"
+        ],
+        "explanation": "Joint burial sites in North America show clear isotope segregation: mastodons ate forest and shrub $C_3$ biomass, avoiding competition with Columbian mammoths, which grazed mainly on open grassland with a high share of $C_4$ grasses."
+      },
+      "src_hash": "bb59315bf11a"
+    },
+    {
+      "id": "lsn:paleontology/isotopic-paleoecology-of-pleistocene-megafauna-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The last mammoths of Wrangel Island",
+        "cards": [
+          {
+            "heading": "The last population",
+            "body": "The world's last population of woolly mammoths lived on Wrangel Island and survived into the Holocene, dying out about 4000 calibrated years ago. By the frequency of radiocarbon dates of remains, the extinction looks rather abrupt."
+          },
+          {
+            "heading": "What was measured",
+            "body": "Carbon, nitrogen and sulphur isotopes were studied in 77 samples of dated mammoths from Wrangel Island and Siberia and compared with published data on mammoths of Beringia, lower-latitude Eurasia and St. Paul Island."
+          },
+          {
+            "heading": "Nitrogen",
+            "body": "Contrary to earlier suggestions of gradual habitat deterioration, nitrogen isotope values of Wrangel mammoths do not support a fall in forage quality or quantity: they remain very similar to those of their ancestors from northern Beringia right to the end."
+          },
+          {
+            "heading": "Carbon and sulphur",
+            "body": "Structural carbonate carbon shows that Wrangel mammoths differed in energy economy from Siberian ones, possibly because they needed fewer adaptations to severe cold. Sulphur isotopes point to increased weathering of rock in the central mountains in the mid-Holocene, which may have worsened water quality."
+          }
+        ]
+      },
+      "src_hash": "2aeffdc951bb"
+    },
+    {
+      "id": "ex:pal-arppe-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many dated mammoth samples from Wrangel Island and Siberia did Arppe and co-authors (2019) study?",
+        "options": [
+          "7",
+          "77",
+          "770",
+          "Only 3 teeth"
+        ],
+        "explanation": "Isotopes were studied in 77 samples of dated mammoths from Wrangel Island and Siberia.",
+        "option_notes": [
+          "There were more samples.",
+          null,
+          "There were fewer samples.",
+          "There were more samples."
+        ]
+      },
+      "src_hash": "79ec9643e1b7"
+    },
+    {
+      "id": "ex:pal-arppe-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did nitrogen isotopes show in Wrangel Island mammoths?",
+        "options": [
+          "A fall in forage quality towards the end of the population",
+          "No fall in forage quality or quantity: values close to ancestors from Beringia",
+          "A switch to a marine diet",
+          "A rise in the share of C4 plants"
+        ],
+        "explanation": "Nitrogen isotope values do not support a fall in forage quality or quantity and are very similar to those of ancestors from northern Beringia.",
+        "option_notes": [
+          "These data did not confirm the earlier suggestions of habitat deterioration.",
+          null,
+          "The abstract says nothing about this.",
+          "The abstract says nothing about this."
+        ]
+      },
+      "src_hash": "4903d0d12b06"
+    },
+    {
+      "id": "ex:pal-arppe-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When, in calibrated years, did the woolly mammoth population of Wrangel Island die out?",
+        "options": [
+          "About 40 000 years ago",
+          "About 4000 years ago",
+          "About 400 years ago",
+          "About 400 000 years ago"
+        ],
+        "explanation": "The population survived into the Holocene and died out about 4000 calibrated years ago.",
+        "option_notes": [
+          "This is much earlier.",
+          null,
+          "This is much later.",
+          "This is much earlier."
+        ]
+      },
+      "src_hash": "90a4ac514a22"
+    },
+    {
+      "id": "lsn:paleontology/isotopic-paleoecology-of-pleistocene-megafauna-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Diet shift of a mastodon from the Brazilian pampa",
+        "cards": [
+          {
+            "heading": "The question",
+            "body": "Isotope studies of South American mastodons on single teeth show varied diets, but reflect only a short span of the animal's life. The authors analysed carbon (δ13C) and oxygen (δ18O) isotope ratios in three molars (m1, m2 and m3) from the jaw of one young adult mastodon from southern Brazil."
+          },
+          {
+            "heading": "Age and time span",
+            "body": "The animal died at about 26–30 years. The isotope signal of each tooth covers about 3–5 years, but there appear to have been considerable gaps (over 5 years) between the mineralisation of the different teeth."
+          },
+          {
+            "heading": "Result",
+            "body": "δ18O did not change significantly between teeth, while the more positive δ13C in m1 points to a diet with a larger share (>30 %) of C4 plants. In m2 and m3 the share of C4 plants was markedly lower (<20 %)."
+          },
+          {
+            "heading": "Causes and conclusion",
+            "body": "The diet shift may have been linked with age-related development, migration or disturbance of plant communities by environmental stress. Mastodons could change their diet on shorter time scales than can be judged from single teeth."
+          }
+        ]
+      },
+      "src_hash": "02f0d7ac16c6"
+    },
+    {
+      "id": "ex:pal-lopes-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of C4 plants in the diet did the first molar (m1) of the Brazilian mastodon show (Lopes and co-authors, 2022)?",
+        "options": [
+          "Less than 20 %",
+          "More than 30 %",
+          "Exactly 0 %",
+          "100 %"
+        ],
+        "explanation": "The more positive δ13C in m1 points to a diet with a share of C4 plants above 30 %, while in m2 and m3 it was less than 20 %.",
+        "option_notes": [
+          "That share was in m2 and m3.",
+          null,
+          "There were C4 plants in the diet.",
+          "The share was lower."
+        ]
+      },
+      "src_hash": "d1ed556ababd"
+    },
+    {
+      "id": "ex:pal-lopes-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did δ18O change between teeth m1, m2 and m3?",
+        "options": [
+          "It did not change significantly",
+          "It rose sharply from tooth to tooth",
+          "It fell sharply from tooth to tooth",
+          "It was not measured"
+        ],
+        "explanation": "δ18O did not change significantly between teeth, unlike δ13C.",
+        "option_notes": [
+          null,
+          "There were no significant changes.",
+          "There were no significant changes.",
+          "It was measured together with δ13C."
+        ]
+      },
+      "src_hash": "6811d6adc69e"
+    },
+    {
+      "id": "ex:pal-lopes-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is analysis of several successive teeth more valuable than analysis of one isolated tooth?",
+        "options": [
+          "It shows that mastodons could change diet on shorter time scales",
+          "It allows the animal's sex to be determined exactly",
+          "It replaces radiocarbon dating",
+          "It shows air temperature month by month"
+        ],
+        "explanation": "The results show that mastodons could change diet on shorter time scales than can be judged from single teeth.",
+        "option_notes": [
+          null,
+          "The abstract says nothing about this.",
+          "The abstract says nothing about this.",
+          "The abstract says nothing about this."
+        ]
+      },
+      "src_hash": "bcf91a7198af"
+    },
+    {
+      "id": "lsn:paleontology/isotopic-paleoecology-of-pleistocene-megafauna-5",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Strontium in enamel: the wanderings of the Neumark-Nord elephants",
+        "cards": [
+          {
+            "heading": "The site",
+            "body": "Straight-tusked elephants (*Palaeoloxodon antiquus*) were the largest land mammals of the European Pleistocene. At Neumark-Nord (about 125 thousand years ago, Saxony-Anhalt) many remains were collected: more than 70 individuals accumulated through hunting and butchery by Neanderthals."
+          },
+          {
+            "heading": "Method",
+            "body": "The authors combined isotope and palaeoproteomic analysis of tooth enamel. Analysis of the 87Sr/86Sr ratio on sections of molars of four adults showed sub-seasonal mobility over up to eight years, and a purpose-built strontium map allowed movements to be traced."
+          },
+          {
+            "heading": "Sex",
+            "body": "Analysis of the protein amelogenin identified three males and one probable female."
+          },
+          {
+            "heading": "Result",
+            "body": "In two males the 87Sr/86Sr profile is raised and differs from local values. These elephants probably foraged up to 300 km away before arriving at Neumark-Nord, where Neanderthals killed and butchered them."
+          }
+        ]
+      },
+      "src_hash": "306068de0186"
+    },
+    {
+      "id": "ex:pal-arm-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many straight-tusked elephants accumulated through hunting and butchery by Neanderthals were found at Neumark-Nord (Armaroli and co-authors, 2026)?",
+        "options": [
+          "About 7",
+          "More than 70",
+          "About 700",
+          "Only 4"
+        ],
+        "explanation": "Remains of more than 70 individuals accumulated at Neumark-Nord, traces of hunting and butchery by Neanderthals.",
+        "option_notes": [
+          "There were more individuals.",
+          null,
+          "There were fewer individuals.",
+          "Four is the number of adults whose enamel was studied."
+        ]
+      },
+      "src_hash": "903e1842769d"
+    },
+    {
+      "id": "ex:pal-arm-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to strontium profiles, how far away could two males have foraged before arriving at Neumark-Nord?",
+        "options": [
+          "Up to 3 km",
+          "Up to 30 km",
+          "Up to 300 km",
+          "Up to 3000 km"
+        ],
+        "explanation": "These elephants probably foraged up to 300 km away before arriving at Neumark-Nord.",
+        "option_notes": [
+          "The distance is much greater.",
+          "The distance is greater.",
+          null,
+          "The distance is smaller."
+        ]
+      },
+      "src_hash": "8f25b21cd8fc"
+    },
+    {
+      "id": "ex:pal-arm-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which protein was used to determine the sex of the four elephants?",
+        "options": [
+          "Amelogenin",
+          "Type I collagen",
+          "Haemoglobin",
+          "Keratin"
+        ],
+        "explanation": "Analysis of the protein amelogenin identified three males and one probable female.",
+        "option_notes": [
+          null,
+          "Collagen has been used in other works for species identification.",
+          "The abstract says nothing about this.",
+          "The abstract says nothing about this."
+        ]
+      },
+      "src_hash": "5641242bd7fe"
+    },
+    {
+      "id": "lsn:paleontology/paleogenomics-vs-paleoproteomics-systematics-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Limits of ancient DNA (aDNA) and palaeoproteomics (ZooMS / type I collagen)…",
+        "cards": [
+          {
+            "heading": "1. Limits of ancient DNA (aDNA) and palaeoproteomics (ZooMS / type I collagen)",
+            "body": "### The molecular revolution in the systematics of extinct megafauna\nFor a long time proboscidean phylogeny was built only on morphometric analysis of skulls and molars. Molecular methods created two key palaeobiochemical tools: **palaeogenomics (ancient DNA / aDNA)** and **palaeoproteomics (peptide analysis of protein sequences)**.\n\n* **Time and heat limit of aDNA:** DNA degrades by cytosine deamination and depurination. In cold conditions (permafrost) aDNA survives for about **1.0–1.5 million years**, but in warm climates (Africa, the Mediterranean) it is destroyed within **20–100 thousand years**.\n* **Palaeoproteomics and mass spectrometry (ZooMS):** the protein **type I collagen (COL1A1 / COL1A2)**, which forms the organic matrix of bone, resists hydrolysis 10–100 times better than DNA. Peptide mass fingerprinting (**ZooMS — Zooarchaeology by Mass Spectrometry**) can extract a phylogenetic signal from samples **up to 3.5–4.0 million years** old from tropical ecosystems.\n\n```\n   aDNA decay in warm climates (limit 20–100 thousand years)\n                                    │\n                                    ▼\n Very stable type I collagen (COL1A1/COL1A2) ──► ZooMS mass spectrometry (up to 4 million years)\n```"
+          },
+          {
+            "heading": "2. Revising the systematics of Palaeoloxodon antiquus (Meyer et al., 2017, eLife)",
+            "body": "### A sensational palaeogenomic shift in classical systematics\nFor a century, skull shape (the POC crest) and tooth lophodonty placed the genus *Palaeoloxodon* close to the Asian elephant (*Elephas maximus*).\n\n1. **The study of Meyer et al. (2017):** scientists extracted nuclear aDNA from bones of European straight-tusked elephants *Palaeoloxodon antiquus* aged 120 000 and 240 000 years (from deposits in Germany).\n2. **A change of the family tree:** nuclear genome sequencing showed that *Palaeoloxodon antiquus* is genetically closest **not to the Asian elephant but to the living African forest elephant (*Loxodonta cyclotis*)**.\n3. **Phylogenetic divergence:** the *Palaeoloxodon* line split from the ancestral branch of *Loxodonta cyclotis* about 3.5–4.0 million years ago, confirming that the genus *Loxodonta* is paraphyletic without palaeoloxodons.\n\n| Proboscidean species | Classical morphological hypothesis | Palaeogenomic / proteomic result |\n| :--- | :--- | :--- |\n| **Palaeoloxodon antiquus** | Sister group of *Elephas maximus* | **Sister clade of *Loxodonta cyclotis*** |\n| **Mammut americanum** | Stem group of Elephantidae | A distant family, Mammutidae (divergence ~26 million years) |\n| **Notiomastodon platensis** | A gomphothere of unexplained origin | A basal branch of Gomphotheriidae (confirmed by ZooMS) |"
+          },
+          {
+            "heading": "3. Reticulate evolution and interspecies introgression of genomes",
+            "body": "### The complex hybrid past of extinct proboscideans (Palkopoulou et al., 2018)\nAnalysis of complete nuclear genomes (Palkopoulou et al., 2018, *Science*) showed that proboscidean history is not a simple branching tree.\n\n* ***Reticulate evolution:*** proboscidean history had repeated epochs of interspecies hybridisation and DNA introgression between species of different genera.\n* **The triple hybrid genome of P. antiquus:** the genome of *Palaeoloxodon antiquus* contains:\n  1. A main component (~60–70%) shared with the African forest form *Loxodonta cyclotis*.\n  2. A component introgressed from an ancient woolly mammoth (*Mammuthus primigenius*).\n  3. A component from an unidentified ancient African branch of proboscideans.\n\n[PALEONTOLOGICAL GUIDANCE]\n**Rule for interpreting ancient taxa:**\nMorphological convergence of teeth and skulls in proboscideans often misleads palaeontologists. When determining the phylogenetic position of a fossil species, priority goes to aDNA palaeogenome sequencing or type I collagen peptide mass spectrometry (ZooMS), not only to bone indices."
+          }
+        ]
+      },
+      "src_hash": "162db0c6901b"
+    },
+    {
+      "id": "ex:step-8-43-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What revolutionary conclusion about the relationship of the straight-tusked elephant (Palaeoloxodon antiquus) did scientists draw from nuclear aDNA sequencing (Meyer et al., 2017), overturning a century-old morphological hypothesis?",
+        "options": [
+          "Palaeoloxodon antiquus proved genetically closest to the living African forest elephant (Loxodonta cyclotis), not the Asian elephant",
+          "Palaeoloxodon antiquus proved to be a direct ancestor of the woolly mammoth",
+          "Palaeoloxodon antiquus was a marsupial that swam over from Australia",
+          "Palaeoloxodon antiquus had no genetic relationship with the order Proboscidea"
+        ],
+        "explanation": "Nuclear genome sequencing by Meyer et al. (2017) showed that Palaeoloxodon antiquus forms a clade with the African forest elephant (Loxodonta cyclotis), not with Elephas maximus.",
+        "option_notes": [
+          null,
+          "Wrong! Mammoths and palaeoloxodons are two different lineages, although some hybridisation occurred between them.",
+          "Wrong! Palaeoloxodons are placental mammals of the macro-clade Afrotheria.",
+          "Wrong! Palaeoloxodon is a classic member of the family Elephantidae."
+        ]
+      },
+      "src_hash": "95870c5f52bf"
+    },
+    {
+      "id": "ex:step-8-43-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Palaeogenomics simulator: identifying a bone fragment from Greece",
+        "situation": "A bone splinter without teeth or diagnostic features was found in Pleistocene deposits. The DNA is badly degraded because of the hot Mediterranean climate. A morphologist says the sample cannot be assigned to a taxon. A palaeoproteomics specialist proposes ZooMS analysis of type I collagen. What is the right scientific decision?",
+        "options": [
+          {
+            "text": "Agree with the morphologist: without teeth or skull the species cannot be determined",
+            "feedback": "Mistake! ZooMS peptide fingerprinting does not require the bone to keep morphological features."
+          },
+          {
+            "text": "Do a ZooMS analysis of type I collagen! COL1A1/COL1A2 sequences will determine genus and species even without aDNA",
+            "feedback": "Scientifically correct! Collagen mass spectrometry (ZooMS) reliably identifies species of extinct megafauna from heat-degraded bone."
+          }
+        ]
+      },
+      "src_hash": "bd02230efa5b"
+    },
+    {
+      "id": "lsn:paleontology/paleogenomics-vs-paleoproteomics-systematics-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The straight-tusked elephant, kin of the forest elephant",
+        "cards": [
+          {
+            "heading": "The old picture",
+            "body": "Straight-tusked elephants *Palaeoloxodon* were widespread in Eurasia in the Pleistocene. Phylogenies built on morphology grouped them with the Asian elephant (*Elephas maximus*), and many palaeontologists place *Palaeoloxodon* inside the genus *Elephas*."
+          },
+          {
+            "heading": "What was extracted",
+            "body": "The authors obtained complete mitochondrial genomes of four and partial nuclear genomes of two fossil *P. antiquus*. The fossils come from two sites in Germany, Neumark-Nord and Weimar-Ehringsdorf, and probably date to interglacials about 120 and 244 thousand years ago."
+          },
+          {
+            "heading": "An unexpected result",
+            "body": "Analysis of nuclear and mitochondrial DNA showed that *P. antiquus* is a close relative of living African forest elephants (*Loxodonta cyclotis*). Species previously assigned to *Palaeoloxodon* are most simply explained as having split from the *Loxodonta* line."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "This means that *Loxodonta* was not confined to Africa. The authors conclude that the current picture of elephant evolution needs substantial revision."
+          }
+        ]
+      },
+      "src_hash": "819e829a6120"
+    },
+    {
+      "id": "ex:pal-meyer-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Whose close relative did Palaeoloxodon antiquus prove to be by nuclear and mitochondrial DNA (Meyer and co-authors, 2017)?",
+        "options": [
+          "The Asian elephant (Elephas maximus)",
+          "The African forest elephant (Loxodonta cyclotis)",
+          "The woolly mammoth",
+          "The American mastodon"
+        ],
+        "explanation": "The analysis showed that P. antiquus is a close relative of living African forest elephants.",
+        "option_notes": [
+          "That was the view from morphology, but DNA showed otherwise.",
+          null,
+          "The abstract says nothing about this.",
+          "The abstract says nothing about this."
+        ]
+      },
+      "src_hash": "266ef48fa954"
+    },
+    {
+      "id": "ex:pal-meyer-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many fossil P. antiquus gave complete mitochondrial genomes?",
+        "options": [
+          "Two",
+          "Four",
+          "Ten",
+          "None, only nuclear genomes"
+        ],
+        "explanation": "Complete mitochondrial genomes of four and partial nuclear genomes of two fossil P. antiquus were obtained.",
+        "option_notes": [
+          "Two is the number of partial nuclear genomes.",
+          null,
+          "There were fewer fossils.",
+          "Mitochondrial genomes were obtained too."
+        ]
+      },
+      "src_hash": "27913172272e"
+    },
+    {
+      "id": "ex:pal-meyer-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What conclusion about the geography of the genus Loxodonta follows from this work?",
+        "options": [
+          "Loxodonta was not confined to Africa",
+          "Loxodonta always lived only in Africa",
+          "Loxodonta arose from the Asian elephant in Eurasia",
+          "Loxodonta died out in the Pleistocene"
+        ],
+        "explanation": "Species previously assigned to Palaeoloxodon split from the Loxodonta line, so Loxodonta was not confined to Africa.",
+        "option_notes": [
+          null,
+          "The work shows the opposite.",
+          "The work shows the opposite.",
+          "The abstract says nothing about this."
+        ]
+      },
+      "src_hash": "f9ad81e341ec"
+    },
+    {
+      "id": "lsn:paleontology/paleogenomics-vs-paleoproteomics-systematics-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:paleontology/skeletal-paleopathology-and-biomechanics-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Palaeopathology and biomechanical distress",
+        "cards": [
+          {
+            "heading": "Palaeopathology and biomechanical distress",
+            "body": "### Studying palaeopathology of fossil Proboscidea\nStudying palaeopathology of fossil Proboscidea helps reconstruct the level of biomechanical distress, age structure and ecophysiological status of extinct populations.\n\n**Spondyloarthrosis and \"bamboo spine\":**\nOld individuals of Mammuthus primigenius and Palaeoloxodon antiquus show massive ossification of the ventral longitudinal ligament of the spine with solid bony bridges (syndesmophytes) between thoracic and lumbar vertebrae.\n\n**Deforming osteoarthritis of foot joints:**\nWear of joint cartilage of phalanges and tarsal/carpal bones with bony osteophytes is recorded in 40–50% of skeletons of individuals over 45, pointing to chronic orthopaedic pain in life.\n\n**Pathology of the 6th set of molars (M3):**\nUneven asymmetric wear of the plates of the VI set of teeth formed sharp enamel steps that injured the tongue and cheeks, causing septic stomatitis and speeding cachexia."
+          },
+          {
+            "heading": "1. Load-related osteoarthritis and deforming spondylosis of heavyweights",
+            "body": "### The palaeopathological profile of mass-induced skeletal wear\nAt body masses of 5 to 15–20 tonnes, the proboscidean locomotor system is under constant huge compression, which with age leads to systemic degenerative changes in joints.\n\n* **Deforming osteoarthritis of foot joints:** joint surfaces of the astragalus, calcaneus and metapodials in old *Mammuthus* and *Palaeoloxodon* show marked eburnation (polishing of bone as cartilage is lost), marginal osteophytes (bone spurs) and subchondral cysts.\n* ***Spondylosis deformans:*** under load, calcifying ligaments around the lumbar and thoracic intervertebral discs ossify, forming bony bridges (*syndesmophytes*) that fuse vertebrae into one rigid block.\n\n```\n   Axial load of 5–15 tonnes ──► Wear of hyaline joint cartilage\n                                                 │\n                                                 ▼\n   Eburnation + osteophytes ──► Spondylosis deformans\n```"
+          },
+          {
+            "heading": "2. Tusk pathology: invasive pulpitis, osteodentomas and asymmetry of working load",
+            "body": "### Trauma and infection of continuously growing incisors\nProboscidean tusks are hydroxyapatite-collagen structures with an open conical pulp chamber at the base.\n\n1. **Invasive necrotic *tusk pulpitis*:**\n   * Lengthwise cracks or chips of the tusk tip that reach the pulp cavity open the way to bacterial infection.\n   * Pulp inflammation causes severe osteomyelitis of the alveolar process of the upper jaw, fistulae and chaotic secondary osteodentine (\"pathological pearls\" or osteodentomas) blocking the canal.\n2. **Working asymmetry of wear (*Master Tusk Phenomenon*):**\n   * Like right- and left-handedness in people, elephants have a preferred \"master tusk\" used to uproot trees and dig. The master tusk is 10–15% shorter because of constant abrasion of the tip.\n\n| Palaeopathological syndrome | Anatomical substrate | Causal factor | Diagnostic marker |\n| :--- | :--- | :--- | :--- |\n| **Spondylosis deformans** | Spinal column | Old age, large size | Bony bridges (syndesmophytes) between vertebrae |\n| **Tusk Pulpitis / Osteodentoma** | Tusk pulp cavity | Chips, pulp infection | Secondary dentine callus, alveolar fistulae |\n| **Harris Lines** | Long bones | Acute hunger in youth | Transverse hypermineralised lines on X-ray |"
+          },
+          {
+            "heading": "3. Combat trauma of males and Harris lines as markers of ecological stress",
+            "body": "### Morphological traces of contests and nutritional hunger\n* **Combat traumatology of musth:** contests between mature males for oestrous females leave typical palaeopathological traces:\n  * Depressed fractures of the frontal bones of the skull from a rival's tusk blows.\n  * Healed fractures of ribs and processes of thoracic vertebrae.\n  * Broken tusk tips with signs of smoothing during later life.\n* ***Harris lines* and enamel hypoplasia:** X-ray analysis of long bones and tooth sections reveals transverse *arrested growth lines* that record periods of seasonal hunger, low calcium or drought in youth.\n\n[PALEONTOLOGICAL GUIDANCE]\n**Telling taphonomy from palaeopathology:**\nWhen analysing fossil skeletons, post-mortem (taphonomic) deformation and breakage under sediment pressure must be strictly distinguished from pathology in life. The main criterion that an injury happened in life is a bony *callus*, reactive periostitis of osteomyelitis or ankylosis."
+          }
+        ]
+      },
+      "src_hash": "98542983711c"
+    },
+    {
+      "id": "ex:step-4-4-1-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In what percentage of skeletons of individuals over 45 is deforming osteoarthritis of the foot joints recorded?",
+        "options": [
+          "10–20%",
+          "25–35%",
+          "40–50%",
+          "60–70%"
+        ],
+        "explanation": "Wear of joint cartilage of phalanges and tarsal/carpal bones with bony osteophytes is recorded in 40–50% of skeletons of individuals over 45, pointing to chronic orthopaedic pain in life."
+      },
+      "src_hash": "d3584c86cab0"
+    },
+    {
+      "id": "ex:step-8-44-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What pathological formation appears in the pulp cavity of a proboscidean tusk after a penetrating chip of the tip and bacterial invasion (Tusk Pulpitis)?",
+        "options": [
+          "Chaotic secondary osteodentine (an osteodentoma) forms, blocking the pulp canal to wall off the infection",
+          "The tusk turns into soft cartilage within 24 hours",
+          "The upper jaw dissolves completely with no bone response",
+          "The whole skeleton turns bright blue"
+        ],
+        "explanation": "In response to pulp infection, odontoblasts and mesenchymal cells lay down a protective barrier of chaotic secondary dentine (an osteodentoma) that tries to wall off the inflammation.",
+        "option_notes": [
+          null,
+          "Wrong! Tusk dentine does not turn into cartilage.",
+          "Wrong! Jaw bone responds with periostitis and sclerosis, not dissolution.",
+          "Wrong! Pulp infection does not change the pigmentation of the whole skeleton."
+        ]
+      },
+      "src_hash": "53feee34901c"
+    },
+    {
+      "id": "ex:step-8-44-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Palaeontology simulator: diagnosing an injury of a woolly mammoth skull",
+        "situation": "On a mammoth skull, a round depression 6 cm across with a massive rim of smooth rounded callus is found in the frontal bone. A lab worker says it is a bullet hole from a modern hunter. What is the correct scientific conclusion?",
+        "options": [
+          {
+            "text": "Agree with the lab worker: the even edges of the depression show a modern gunshot wound",
+            "feedback": "Mistake! A bullet in fresh bone leaves sharp breaks with no signs of healing or callus."
+          },
+          {
+            "text": "Disprove it! A healed callus proves the injury happened in life: it is a blow from a rival's tusk in a musth contest",
+            "feedback": "Scientifically correct! Callus formed in life points to a healed injury from a contest with another male."
+          }
+        ]
+      },
+      "src_hash": "5cb243cbb2b6"
+    },
+    {
+      "id": "ex:mini-ppath-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what did the constant load of huge body mass lead to in old mammoths?",
+        "options": [
+          "Muscle growth and stronger joints",
+          "Extra bones appearing in the foot",
+          "Joint wear and fusion of vertebrae by bony bridges",
+          "Slower tusk growth and loss of all teeth in old age"
+        ],
+        "explanation": "Constant compression led to joint degeneration and bony bridges between vertebrae."
+      },
+      "src_hash": "bf3bec42a0b0"
+    },
+    {
+      "id": "ex:mini-ppath-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what do Harris lines on long bones tell us about?",
+        "options": [
+          "Hunger or drought endured in youth",
+          "The animal's age at death, like tree rings",
+          "Fractures received in contests between males",
+          "That the elephant used one master tusk until death"
+        ],
+        "explanation": "Transverse growth arrest lines record periods of hunger, calcium shortage or drought in youth."
+      },
+      "src_hash": "9a9d8f891012"
+    },
+    {
+      "id": "lsn:paleontology/skeletal-paleopathology-and-biomechanics-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:paleontology/late-pleistocene-finds-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Muirkirk mammoth",
+        "cards": [
+          {
+            "heading": "The find",
+            "body": "The Muirkirk mammoth was found in 1895, 2.4 km north-east of the village of Muirkirk in southern Ontario. It is the most complete woolly mammoth (*Mammuthus primigenius*) skeleton known in Canada."
+          },
+          {
+            "heading": "Age of the animal",
+            "body": "The approximate tusk size and heavy wear of the sixth molars indicate an old male."
+          },
+          {
+            "heading": "Dating",
+            "body": "The first two radiocarbon dates on bone collagen, giving a Holocene age, probably came from contaminated samples. Three new dates on carefully selected bone and tusk are close to each other and average 12 190 years before present (BP): the mammoth died before the end of the Wisconsin glaciation, around the time woolly mammoths vanished from this part of North America."
+          },
+          {
+            "heading": "Environment",
+            "body": "The mammoth, like the Rostock mammoth of similar age, lived in tundra woodland. The Highgate mastodon and a giant beaver found nearby suggest that mammoths and American mastodons lived almost side by side in southern Ontario."
+          }
+        ]
+      },
+      "src_hash": "839b0ecac4b5"
+    },
+    {
+      "id": "ex:pal-harington-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "To what age and sex is the Muirkirk mammoth assigned from tusk size and molar wear?",
+        "options": [
+          "A young female",
+          "An old male",
+          "A calf",
+          "An adult female with a herd"
+        ],
+        "explanation": "Tusk size and heavy wear of the sixth molars point to an old male.",
+        "option_notes": [
+          "The tooth wear points to an old animal.",
+          null,
+          "The tooth wear points to an old animal.",
+          "The signs point to a male."
+        ]
+      },
+      "src_hash": "c66a83c85c40"
+    },
+    {
+      "id": "ex:pal-harington-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What average radiocarbon age did three new dates on bone and tusk of the Muirkirk mammoth give?",
+        "options": [
+          "About 1219 years ago",
+          "About 12 190 years ago",
+          "About 121 900 years ago",
+          "About 1 219 000 years ago"
+        ],
+        "explanation": "Three new dates on carefully selected bone and tusk average 12 190 years ago.",
+        "option_notes": [
+          "The age is much greater.",
+          null,
+          "The age is smaller.",
+          "The age is smaller."
+        ]
+      },
+      "src_hash": "71daa3ecd0bc"
+    },
+    {
+      "id": "tm:step-8-43-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "ZooMS (Zooarchaeology by Mass Spectrometry)",
+        "definition": "A method of identifying species from the mass spectrometry peptide profile of the stable protein type I collagen."
+      },
+      "src_hash": "d270a8940316"
+    },
+    {
+      "id": "tm:step-8-43-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Reticulate Evolution",
+        "definition": "An evolutionary process in which new species and lines form through repeated interspecies hybridisation."
+      },
+      "src_hash": "794b2306376c"
+    },
+    {
+      "id": "tm:step-8-43-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "aDNA (ancient DNA)",
+        "definition": "Fragmented DNA extracted from fossils (limited by age and ambient temperature)."
+      },
+      "src_hash": "057c19a97f17"
+    },
+    {
+      "id": "tm:step-8-43-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Genome introgression",
+        "definition": "Transfer of genetic material from one species to another through interbreeding."
+      },
+      "src_hash": "a1f803ad6fc6"
+    },
+    {
+      "id": "tm:step-4-4-1-3#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Spondyloarthrosis",
+        "definition": "Massive ossification of the ventral longitudinal ligament of the spine with syndesmophytes between vertebrae in old individuals."
+      },
+      "src_hash": "3c35754c0022"
+    },
+    {
+      "id": "tm:step-4-4-1-3#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Autopodial osteoarthritis",
+        "definition": "Wear of joint cartilage of phalanges and tarsal/carpal bones with osteophytes. Recorded in 40–50% of individuals over 45."
+      },
+      "src_hash": "54daecd6aaab"
+    },
+    {
+      "id": "tm:step-4-4-1-3#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "M3 pathology",
+        "definition": "Uneven wear of the plates of the VI set of teeth forming sharp enamel steps that injure tongue and cheeks and cause septic stomatitis."
+      },
+      "src_hash": "2fb5af9a781e"
+    },
+    {
+      "id": "tm:step-8-44-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Spondylosis deformans",
+        "definition": "Ossification of intervertebral ligaments with fusion under body weight."
+      },
+      "src_hash": "d4824d75f887"
+    },
+    {
+      "id": "tm:step-8-44-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Tusk Pulpitis",
+        "definition": "Inflammation of tusk pulp after the tip breaks off, leading to pathological osteodentomas."
+      },
+      "src_hash": "327756fcfbc5"
+    },
+    {
+      "id": "tm:step-8-44-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Harris Lines",
+        "definition": "Radio-opaque transverse lines of arrested bone growth indicating hunger endured in youth."
+      },
+      "src_hash": "1b54da9b2533"
+    },
+    {
+      "id": "tm:step-8-44-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Combat Traumatology",
+        "definition": "Specific skeletal damage (fractures of ribs and frontal bones) received by males in musth contests."
+      },
+      "src_hash": "64cf9c9f7f57"
+    }
+  ]
+}

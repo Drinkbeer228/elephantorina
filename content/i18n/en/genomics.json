@@ -1,0 +1,833 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:genomics/epigenetic-clocks-dna-methylation-and-aging-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:epi-clock-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which covalent modification of DNA underlies epigenetic ageing clocks in mammals, including elephants (Elephantidae)?",
+        "options": [
+          "Methylation of cytosine at position 5 of the pyrimidine ring (5-methylcytosine), mainly in CpG dinucleotides",
+          "Replacement of thymine by uracil in mitochondrial ribosomes at every cell division",
+          "Irreversible shortening of the introns of all autosomes in proportion to age",
+          "Phosphorylation of adenine in the transfer RNA of blood plasma"
+        ],
+        "explanation": "Epigenetic clocks measure the proportion of methylated molecules (β value) at hundreds of specific CpG sites in the genome. The methylation pattern is maintained at replication by the DNA methyltransferase DNMT1, and *de novo* methylation is done by DNMT3A and DNMT3B."
+      },
+      "src_hash": "87bb0828eaff"
+    },
+    {
+      "id": "ex:epi-clock-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do DNA methylation epigenetic clocks have special practical value for elephant conservation biology and veterinary medicine?",
+        "options": [
+          "They allow a non-lethal, accurate estimate of the age of wild or wild-born elephants from a small blood or skin sample, without waiting for post-mortem analysis of molar wear",
+          "They allow the tusk length of an elephant's ancestors 10 generations before its birth to be determined",
+          "They completely replace the need for vaccination and treatment of infections",
+          "They work only on fossil tooth enamel more than 100 thousand years old"
+        ],
+        "explanation": "Many elephants in reserves, rehabilitation centres and zoos have no exact birth date. Classic age estimation from molar succession and wear (Laws' method) is most accurate only on skulls of dead animals or gives wide intervals, while regression models on CpG methylation predict age with an error of about 1–3 years."
+      },
+      "src_hash": "158493cd9d86"
+    },
+    {
+      "id": "ex:epi-clock-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What general rule links the rate of age-related methylation drift (the \"ticking of the epigenetic clock\") and maximum species lifespan in long-lived mammals such as elephants (~65–70 years) compared with short-lived rodents?",
+        "options": [
+          "In long-lived species the average rate of age-related methylation change at conserved loci is much slower, scaling inversely with maximum lifespan",
+          "In elephants the epigenetic clock stops completely at the age of 1 year",
+          "In long-lived species methylation changes 10 times faster than in mice",
+          "Elephants lack the enzyme DNMT1 altogether, so 5-methylcytosine levels do not change with age"
+        ],
+        "explanation": "Comparative epigenomics of placentals revealed a fundamental rule: the rate of age-related methylation change at conserved CpG islands (especially targets of the PRC2 complex) is inversely proportional to the species' maximum lifespan. In elephants, as in humans and cetaceans, the epigenetic \"ticking\" is slow."
+      },
+      "src_hash": "45733f0068c8"
+    },
+    {
+      "id": "ex:epi-clock-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which group of regulatory loci of the mammalian genome most consistently gains methylation with age in epigenetic clock models?",
+        "options": [
+          "Promoter regions of developmental genes that are targets of Polycomb Repressive Complex 2 (PRC2 — Polycomb Repressive Complex 2)",
+          "Only ribosomal RNA genes in the mitochondrial circle",
+          "Only the terminal telomere repeats (TTAGGG)$_n$, which lack cytosine in a CpG context",
+          "Olfactory receptor genes in the distal part of the trunk"
+        ],
+        "explanation": "A universal epigenetic signature of ageing in all mammals studied (including proboscideans) is the gradual build-up of methylation in CpG-rich domains bound by PRC2 (responsible for tissue differentiation in embryos), against overall loss of methylation in repetitive elements."
+      },
+      "src_hash": "8eb47fdc7a45"
+    },
+    {
+      "id": "lsn:genomics/epigenetic-clocks-dna-methylation-and-aging-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:epi-clock-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does the term \"epigenetic age acceleration\" mean when comparing an animal's biological and chronological age?",
+        "options": [
+          "Biological age predicted from methylation exceeding real calendar age, linked with chronic stress, disease or a poor environment",
+          "The ability of an old female to double the rate of fetal maturation during a 22-month pregnancy",
+          "Artificial rejuvenation of tissue through mutations in the TP53 gene",
+          "A reduction in chromosome number at every cell cycle"
+        ],
+        "explanation": "The regression residual between epigenetic age (DNAmAge) and real age reflects the pace of biological ageing. Positive acceleration points to a higher allostatic load, chronic inflammation, metabolic disorders or psychosocial distress."
+      },
+      "src_hash": "8dfeb3818979"
+    },
+    {
+      "id": "ex:epi-clock-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When building calibrated epigenetic clocks for *Loxodonta africana* and *Elephas maximus*, why is DNA methylation often more reliable than measuring leukocyte telomere length?",
+        "options": [
+          "Telomere length varies greatly between individuals from the start and swings in acute infections, while CpG methylation profiles are highly reproducible and closely linearly or logarithmically related to age",
+          "Elephants have no telomeres at the ends of their chromosomes",
+          "Elephant telomeres double in length after every musth period",
+          "DNA methylation does not depend on age at all and is measured only once in the evolution of a species"
+        ],
+        "explanation": "Average leukocyte telomere length varies widely between animals of the same age and depends on blood cell make-up and oxidative stress. In contrast, multi-locus (elastic net) models on hundreds of CpG sites (for example on pan-mammalian arrays) correlate much better with real age."
+      },
+      "src_hash": "8bbef48f185c"
+    },
+    {
+      "id": "ex:epi-clock-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What methodological factor must be considered when calibrating epigenetic clocks only on elephants' peripheral blood?",
+        "options": [
+          "Shifts in white cell make-up (the neutrophil to lymphocyte ratio in infection or stress) can move methylation levels, so tissue-specific corrections or pan-tissue CpG panels are used",
+          "Mature nucleus-free red cells of elephant blood contain 99% of all nuclear DNA in the sample",
+          "Asian elephant blood contains no methylated cytosine at all",
+          "After 20 years all white cells disappear from elephant blood"
+        ],
+        "explanation": "Because nucleus-free red cells have no genomic DNA, the whole methylation signal of whole blood comes from white cells. Different immune cell subsets have their own epigenetic profiles, so in acute inflammation (for example EEHV viraemia or bacterial infection) models are corrected for cell type proportions, or pan-tissue clocks (blood + skin) are built."
+      },
+      "src_hash": "b59df4964d67"
+    },
+    {
+      "id": "ex:epi-clock-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What link between early psychosocial stress and epigenetic regulation in mammals is studied in the context of orphaned calves and deprivation?",
+        "options": [
+          "Lasting change in methylation of regulatory regions of stress axis genes (such as the glucocorticoid receptor gene *NR3C1* and neuroplasticity genes), which can fix stress hyper-reactivity into adulthood",
+          "Complete removal of adrenal genes from the genome of brain cells",
+          "Conversion of mitochondrial DNA into a protein-free circular plasmid",
+          "Blocking of haemoglobin synthesis in bone marrow for the whole suckling period"
+        ],
+        "explanation": "Epigenetic programming in early development is one molecular mechanism linking loss of the mother or trauma with long-term resetting of the hypothalamic-pituitary-adrenal (HPA) axis: differential methylation of stress hormone receptor promoters changes their expression without changing the DNA sequence itself."
+      },
+      "src_hash": "fbf6f80be0ba"
+    },
+    {
+      "id": "lsn:genomics/epigenetic-clocks-dna-methylation-and-aging-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephant epigenetic clocks",
+        "cards": [
+          {
+            "heading": "What clocks are",
+            "body": "Age-related DNA methylation profiles have been used to build very accurate age biomarkers, \"epigenetic clocks\", for humans, mice, dogs and other species. The authors built such clocks for African and Asian elephants."
+          },
+          {
+            "heading": "Material and method",
+            "body": "The clocks were developed from new DNA methylation profiles of 140 blood samples from elephants of known age, at loci highly conserved in mammals, using a custom array, HorvathMammalMethylChip40."
+          },
+          {
+            "heading": "Which clocks",
+            "body": "Clocks were built for Asian elephants, for African elephants and for both species together. By combining human and elephant samples, two more human-elephant models were created."
+          },
+          {
+            "heading": "Which genes",
+            "body": "A genome-wide association analysis found CpG sites linked with age, with nearby genes involved in cell differentiation, organism development, metabolism and circadian rhythms."
+          },
+          {
+            "heading": "What for",
+            "body": "Such clocks can be used in elephant conservation work where accurate age estimates are needed to predict demographic trends."
+          }
+        ]
+      },
+      "src_hash": "118c880a8dfc"
+    },
+    {
+      "id": "ex:gen-prado-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many blood samples from elephants of known age were used to build the clocks (Prado and colleagues, 2021)?",
+        "options": [
+          "14",
+          "140",
+          "1400",
+          "Tissue biopsy samples, not blood"
+        ],
+        "explanation": "The clocks were developed from DNA methylation profiles of 140 blood samples of elephants of known age.",
+        "option_notes": [
+          "There were more samples.",
+          null,
+          "There were fewer samples.",
+          "Blood samples were used."
+        ]
+      },
+      "src_hash": "eb65d34106d4"
+    },
+    {
+      "id": "ex:gen-prado-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do the authors propose using elephant epigenetic clocks for?",
+        "options": [
+          "Estimating age in elephant conservation work and predicting demographic trends",
+          "Determining the sex of calves",
+          "Diagnosing EEHV",
+          "Measuring telomere length"
+        ],
+        "explanation": "The clocks can be used where accurate age estimates are needed to predict demographic trends.",
+        "option_notes": [
+          null,
+          "The abstract says nothing about this.",
+          "The abstract says nothing about this.",
+          "The abstract says nothing about this."
+        ]
+      },
+      "src_hash": "a3efc5e35409"
+    },
+    {
+      "id": "ex:gen-prado-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many human-elephant clocks were built by combining human and elephant samples?",
+        "options": [
+          "One",
+          "Two",
+          "Five",
+          "None"
+        ],
+        "explanation": "By combining human and elephant samples, two more human-elephant models were created.",
+        "option_notes": [
+          "There were more models.",
+          null,
+          "There were fewer models.",
+          "Such clocks were built."
+        ]
+      },
+      "src_hash": "44dcc99f0985"
+    },
+    {
+      "id": "lsn:genomics/mhc-immunogenomics-and-eehv-resistance-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:mhc-eehv-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What fundamental role do major histocompatibility complex (MHC) class I and II molecules play in the adaptive immune response to elephant endotheliotropic herpesvirus (EEHV)?",
+        "options": [
+          "They present viral peptides on the cell surface to T lymphocytes: MHC I to cytotoxic $\\text{CD8}^+$ cells to destroy infected cells, and MHC II to $\\text{CD4}^+$ helpers to coordinate the response",
+          "They directly dissolve the lipid envelope of EEHV virions in plasma, like the enzyme lysozyme",
+          "They carry oxygen into damaged vascular endothelium",
+          "They only clot blood during haemorrhage"
+        ],
+        "explanation": "MHC class I proteins are expressed on almost all nucleated cells (including endothelial cells, the main target of EEHV) and display fragments of intracellular viral proteins on the membrane for $\\text{CD8}^+$ killer T cells. MHC class II molecules on antigen-presenting cells activate $\\text{CD4}^+$ helper T cells, starting production of neutralising antibodies and T cell memory."
+      },
+      "src_hash": "fd87e61bd7db"
+    },
+    {
+      "id": "ex:mhc-eehv-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What evolutionary mechanism maintains the extremely high allelic variety of the peptide-binding regions (PBR) of MHC genes in healthy, freely mixing mammal populations?",
+        "options": [
+          "Balancing selection by pathogens (heterozygote advantage / overdominance and frequency-dependent selection), widening the range of viral epitopes recognised",
+          "A high rate of random decay of MHC genes into neutral pseudogenes without selection",
+          "Strictly stabilising selection fixing a single identical allele in the whole species",
+          "Horizontal transfer of immunity genes from parasitic worms"
+        ],
+        "explanation": "High variety in the exons coding the MHC peptide-binding groove is maintained by an evolutionary \"arms race\" with pathogens: heterozygotes have a twice wider set of MHC molecules to present varied viral antigens, and rare alleles are protected from escaping strains."
+      },
+      "src_hash": "125c28d77fad"
+    },
+    {
+      "id": "ex:mhc-eehv-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does the acute haemorrhagic disease caused by EEHV (*Proboscivirus*, subfamily Betaherpesvirinae) strike mainly young calves aged 1–8 years, while most adult elephants are carriers without symptoms?",
+        "options": [
+          "By 1–4 years the titre of passive maternal antibodies (IgG) falls, and first meeting the virus with T cell immunity still forming or weakened provokes uncontrolled viraemia and damage to small vessel lining",
+          "Adult elephants have no endothelial cells in their blood vessels",
+          "EEHV can replicate only when milk teeth are present in the jaw",
+          "Calves are infected only through venomous snake bites after weaning"
+        ],
+        "explanation": "In adults EEHV circulates widely in latent or persistent form and is shed now and then in saliva and trunk secretions without signs. Newborns are protected by maternal antibodies from the placenta and colostrum, but as these fade, first infection without a mature adaptive response may turn into the fatal haemorrhagic form (EEHV-HD)."
+      },
+      "src_hash": "2e8f64a089d8"
+    },
+    {
+      "id": "ex:mhc-eehv-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the species specificity of the different EEHV genotypes in Asian (*Elephas maximus*) and African (*Loxodonta africana*) elephants?",
+        "options": [
+          "EEHV1A/1B, EEHV4 and EEHV5 are mainly endogenous pathogens of Asian elephants, while EEHV2, EEHV3 and EEHV6 circulate mainly in African elephant populations",
+          "All EEHV strains infect only Asian elephants, and African elephants are totally resistant to every herpesvirus",
+          "EEHV is a single clonal strain with no genetic differences at all",
+          "Only wild pigs and rhinoceroses serve as the natural reservoir of the virus"
+        ],
+        "explanation": "Phylogenetic analysis shows *Proboscivirus* lineages that co-evolved with the two elephant genera: in *Elephas maximus* most fatal cases are linked to EEHV1 (1A/1B), less often EEHV4/EEHV5, while EEHV2, EEHV3 and EEHV6 are endogenous in *Loxodonta* (and can also cause severe disease, especially on cross-species contact or in juveniles)."
+      },
+      "src_hash": "22e2a184ceae"
+    },
+    {
+      "id": "lsn:genomics/mhc-immunogenomics-and-eehv-resistance-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:mhc-eehv-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What immunogenetic risk arises at MHC loci in small isolated populations and captive breeding programmes regarding susceptibility to EEHV?",
+        "options": [
+          "Loss of rare MHC alleles and rising homozygosity limit the range of viral epitopes that can be presented effectively to $\\text{CD8}^+$ T cells to contain early viral replication",
+          "Lower MHC diversity automatically makes all viruses non-viable",
+          "MHC homozygosity doubles the rate of type I interferon production",
+          "Fewer MHC alleles prevent any viral receptor from binding host cells"
+        ],
+        "explanation": "When effective population size ($N_e$) shrinks, genetic drift and inbreeding narrow the repertoire of MHC classes I and II. If an animal has only uniform MHC alleles that do not bind key conserved EEHV peptides with high affinity, the cytotoxic T cell response is delayed, raising the risk of fulminant viraemia."
+      },
+      "src_hash": "a322426b6a9b"
+    },
+    {
+      "id": "ex:mhc-eehv-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which innate pattern recognition receptors (PRR) and lymphocytes work with the MHC system in early containment of herpesvirus infection in elephants?",
+        "options": [
+          "The endosomal receptor TLR9 (which recognises unmethylated CpG DNA of herpesviruses) and natural killer (NK) cells, which police cells with reduced MHC I expression",
+          "Receptors of the olfactory epithelium of the vomeronasal organ",
+          "Only eosinophils reacting to the chitin coat of the virus",
+          "Free platelets without any cytokines"
+        ],
+        "explanation": "The first line of antiviral defence includes recognising viral DNA (through TLR9) with induction of type I interferons, and NK cell control of MHC I levels: if a herpesvirus tries to \"hide\" from $\\text{CD8}^+$ T cells by suppressing MHC I, NK cells lose their inhibitory signal and destroy the infected cell."
+      },
+      "src_hash": "536f12c93c51"
+    },
+    {
+      "id": "ex:mhc-eehv-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is it recommended in modern breeding and genetic management of Asian elephants (*Elephas maximus*) to consider polymorphism of MHC genes (for example class II DRB/DQB and class I) in addition to neutral microsatellites?",
+        "options": [
+          "Neutral markers do not always reflect adaptive immune competence: pairing animals with complementary MHC alleles keeps offspring immune variability as high as possible",
+          "Because microsatellites are inherited only through the maternal line in mitochondria",
+          "Because MHC genes determine tusk length and ear shape of a calf",
+          "Because neutral microsatellites are absent from the elephantid genome"
+        ],
+        "explanation": "Balancing selection and evolutionary history affect MHC differently from the way drift affects neutral markers. In small breeding groups, keeping functional MHC allele diversity is needed to maintain population resistance to new and endemic pathogens, including EEHV."
+      },
+      "src_hash": "11fc1164c798"
+    },
+    {
+      "id": "ex:mhc-eehv-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which surface glycoproteins of the EEHV virion are the main targets of modern mRNA and subunit vaccines to induce adaptive immunity in young calves?",
+        "options": [
+          "Conserved envelope surface glycoproteins (especially gB and the gH/gL complex), which the virus needs to fuse with the endothelial cell membrane",
+          "Type I collagen proteins from tusk dentine",
+          "Enzymes of the microbial cellulosome of the caecum",
+          "Coat proteins of the mother's red blood cells"
+        ],
+        "explanation": "Glycoprotein B (gB) and the gH/gL heterodimer are conserved among betaherpesviruses and responsible for entry into target cells. Presenting them to a calf's immune system with mRNA or recombinant vaccines aims to raise neutralising antibodies and MHC-dependent T cell immunity before maternal protection fades."
+      },
+      "src_hash": "53f58e22db24"
+    },
+    {
+      "id": "lsn:genomics/cancer-resistance-and-tp53-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Peto's paradox: cancer in elephants",
+        "cards": [
+          {
+            "heading": "The question",
+            "body": "Large, long-lived animals have more cells that could become cancerous. The authors tested whether cancer really kills large and long-lived animals more often, and looked for mechanisms of cancer resistance in elephants."
+          },
+          {
+            "heading": "Comparing species",
+            "body": "Necropsy data on 36 mammal species, including 644 elephants, showed that cancer mortality does not rise with body size or maximum lifespan. For elephants, estimated cancer mortality was 4.81 %, while in humans it is 11–25 %."
+          },
+          {
+            "heading": "Copies of TP53",
+            "body": "Humans have one copy of the TP53 gene (two alleles), while African elephants have at least 20 copies (40 alleles), including 19 retrogenes (38 alleles) that show signs of transcriptional activity."
+          },
+          {
+            "heading": "Response to DNA damage",
+            "body": "After irradiation, elephant lymphocytes underwent p53-dependent apoptosis more often than human lymphocytes: 14.64 % in elephants against 7.17 % in healthy people and 2.71 % in patients with Li-Fraumeni syndrome, whose TP53 is damaged. In response to doxorubicin, 24.77 % of elephant cells and 8.10 % of healthy human cells underwent apoptosis."
+          }
+        ]
+      },
+      "src_hash": "afa63de78918"
+    },
+    {
+      "id": "ex:gen-abeg-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the estimated cancer mortality in elephants in the work of Abegglen and co-authors (2015)?",
+        "options": [
+          "11–25 %",
+          "4.81 %",
+          "0 % (elephants do not get cancer)",
+          "About 50 %"
+        ],
+        "explanation": "For elephants, estimated cancer mortality was 4.81 %, and in humans 11–25 %.",
+        "option_notes": [
+          "This is cancer mortality in humans.",
+          null,
+          "Elephants do get cancer, but rarely.",
+          "The estimate is much lower."
+        ]
+      },
+      "src_hash": "50082a9d2e7b"
+    },
+    {
+      "id": "ex:gen-abeg-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many copies of the TP53 gene were found in the genome of African elephants (humans have one)?",
+        "options": [
+          "One, as in humans",
+          "At least 20",
+          "About 5",
+          "Exactly 2"
+        ],
+        "explanation": "African elephants have at least 20 copies of TP53 (40 alleles), including 19 retrogenes.",
+        "option_notes": [
+          "Humans have one copy; elephants have many more.",
+          null,
+          "There are more copies.",
+          "There are more copies."
+        ]
+      },
+      "src_hash": "2618faf5a035"
+    },
+    {
+      "id": "ex:gen-abeg-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which group's lymphocytes was the share of apoptotic cells after irradiation the highest?",
+        "options": [
+          "In elephants — 14.64 %",
+          "In healthy people — 7.17 %",
+          "In patients with Li-Fraumeni syndrome — 2.71 %",
+          "The same in all groups"
+        ],
+        "explanation": "After irradiation, 14.64 % of elephant cells, 7.17 % of cells of healthy people and 2.71 % of cells of Li-Fraumeni patients underwent apoptosis.",
+        "option_notes": [
+          null,
+          "The share was higher in elephants.",
+          "This is the lowest share.",
+          "The shares differed significantly."
+        ]
+      },
+      "src_hash": "91aa7cf50a6b"
+    },
+    {
+      "id": "lsn:genomics/cancer-resistance-and-tp53-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Twenty copies of TP53 and body size",
+        "cards": [
+          {
+            "heading": "Peto's paradox",
+            "body": "The main constraint on the evolution of large body size in animals is a higher risk of cancer. Yet there is no correlation between body size and cancer risk. This lack of correlation is called Peto's paradox."
+          },
+          {
+            "heading": "What was found",
+            "body": "The elephant genome encodes 20 copies of the tumour suppressor gene TP53. The rise in TP53 copy number coincided in time with the evolution of large body size, higher sensitivity to genotoxic stress and a hyperactive TP53 signalling pathway in proboscideans."
+          },
+          {
+            "heading": "Retrogenes",
+            "body": "Several TP53 retrogenes (TP53RTG) are transcribed and probably translated. They do not work directly as transcription factors, but increase the sensitivity of elephant cells to DNA damage and the induction of apoptosis by regulating the activity of the TP53 pathway."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "The authors believe that the increase in TP53 copy number may have directly contributed to the evolution of very large body size and to the resolution of Peto's paradox in proboscideans."
+          }
+        ]
+      },
+      "src_hash": "f7558b59818f"
+    },
+    {
+      "id": "ex:gen-sulak-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many copies of TP53 does the elephant genome encode according to Sulak and co-authors (2016)?",
+        "options": [
+          "One",
+          "Four",
+          "20",
+          "200"
+        ],
+        "explanation": "The elephant genome encodes 20 copies of the tumour suppressor gene TP53.",
+        "option_notes": [
+          "One copy is the human number.",
+          "There are many more copies.",
+          null,
+          "There are fewer copies."
+        ]
+      },
+      "src_hash": "61455bd6013c"
+    },
+    {
+      "id": "ex:gen-sulak-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is called Peto's paradox?",
+        "options": [
+          "The lack of correlation between body size and cancer risk",
+          "A rise in cancer risk in proportion to body mass",
+          "The absence of cancer in all mammals",
+          "A fall in cell number in large animals"
+        ],
+        "explanation": "Peto's paradox is the lack of correlation between body size and cancer risk.",
+        "option_notes": [
+          null,
+          "Exactly this correlation is not found.",
+          "Mammals do get cancer.",
+          "The paradox is not about cell number but about the lack of correlation."
+        ]
+      },
+      "src_hash": "14f0c2e8a2cc"
+    },
+    {
+      "id": "ex:gen-sulak-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do TP53 retrogenes affect elephant cells?",
+        "options": [
+          "They work as transcription factors instead of TP53",
+          "They increase sensitivity to DNA damage and induction of apoptosis by regulating the TP53 pathway",
+          "They suppress apoptosis so that cells live longer",
+          "They are not transcribed"
+        ],
+        "explanation": "TP53 retrogenes increase the sensitivity of elephant cells to DNA damage and induction of apoptosis by regulating the activity of the TP53 pathway.",
+        "option_notes": [
+          "They do not work directly as transcription factors.",
+          null,
+          "The effect is the opposite.",
+          "Several retrogenes are transcribed and probably translated."
+        ]
+      },
+      "src_hash": "dbeedd6b8a61"
+    },
+    {
+      "id": "lsn:genomics/cancer-resistance-and-tp53-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The \"zombie\" gene LIF6",
+        "cards": [
+          {
+            "heading": "The idea",
+            "body": "Large organisms have more cells that could become cancerous, so one would expect a positive correlation between body size and cancer risk. But there is no such correlation between species (\"Peto's paradox\"). The authors showed that elephants and their extinct relatives (proboscideans) may have partly resolved the paradox by restoring function to a pseudogene of leukaemia inhibitory factor, LIF6."
+          },
+          {
+            "heading": "How LIF6 works",
+            "body": "The LIF6 gene is transcriptionally activated by the TP53 protein in response to DNA damage. The LIF6 protein moves to the mitochondria and triggers apoptosis there."
+          },
+          {
+            "heading": "Evolution",
+            "body": "Phylogenetic analysis of living and extinct proboscidean LIF6 genes shows that the TP53 response element appeared at the same time as large body size evolved in the proboscidean stem lineage."
+          },
+          {
+            "heading": "A cautious conclusion",
+            "body": "Restoring function to a pro-apoptotic LIF pseudogene may have been a permissive (but not sufficient) condition for the evolution of large body size in proboscideans."
+          }
+        ]
+      },
+      "src_hash": "4c67dace5395"
+    },
+    {
+      "id": "ex:gen-lif6-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is LIF6 in elephants according to Vazquez and co-authors (2018)?",
+        "options": [
+          "A former LIF pseudogene that gained a pro-apoptotic function",
+          "A new gene brought in by a virus",
+          "A gene that suppresses TP53",
+          "A gene coding for tusks"
+        ],
+        "explanation": "Elephants may have partly resolved Peto's paradox by restoring function to the LIF6 pseudogene with a pro-apoptotic action.",
+        "option_notes": [
+          null,
+          "The abstract says nothing about this.",
+          "On the contrary, LIF6 is activated by the TP53 protein.",
+          "The abstract says nothing about this."
+        ]
+      },
+      "src_hash": "51e1b5082407"
+    },
+    {
+      "id": "ex:gen-lif6-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where does the LIF6 protein move to trigger apoptosis?",
+        "options": [
+          "To the nucleus",
+          "To the mitochondria",
+          "To the lysosomes",
+          "To the cell membrane"
+        ],
+        "explanation": "The LIF6 protein moves to the mitochondria and triggers apoptosis there.",
+        "option_notes": [
+          "The abstract speaks of mitochondria.",
+          null,
+          "The abstract speaks of mitochondria.",
+          "The abstract speaks of mitochondria."
+        ]
+      },
+      "src_hash": "3c803dcded14"
+    },
+    {
+      "id": "lsn:genomics/elephant-genome-sequencing-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Low-coverage sequencing of the Asian elephant",
+        "cards": [
+          {
+            "heading": "Three species",
+            "body": "There are three elephant species: the Asian (*Elephas maximus*) and two African species (*Loxodonta africana* and *Loxodonta cyclotis*). Numbers of all three are falling because of habitat destruction and ivory hunting."
+          },
+          {
+            "heading": "Why genomes",
+            "body": "The species differ in morphology and response to disease. Genomic data on all three will help the study of behaviour, genetic diversity, evolution and disease resistance."
+          },
+          {
+            "heading": "What was done",
+            "body": "The authors obtained low-coverage Illumina sequence data for two Asian elephants: about 5X and 2.5X respectively. Raw and aligned data were published; the genome of the African elephant *L. africana* was used as the reference."
+          }
+        ]
+      },
+      "src_hash": "fbe55ec214a9"
+    },
+    {
+      "id": "ex:gen-dast-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was the genome coverage of the two Asian elephants in the work of Dastjerdi and co-authors (2014)?",
+        "options": [
+          "About 5X and 2.5X",
+          "About 100X and 80X",
+          "About 30X in both",
+          "Less than 0.1X in both"
+        ],
+        "explanation": "Low-coverage data were obtained for two Asian elephants: about 5X and 2.5X.",
+        "option_notes": [
+          null,
+          "Coverage was low.",
+          "Coverage was lower.",
+          "Coverage was higher."
+        ]
+      },
+      "src_hash": "b6422d8f3132"
+    },
+    {
+      "id": "ex:gen-dast-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which elephant's genome served as the reference for alignment?",
+        "options": [
+          "The Asian elephant's",
+          "That of the African elephant Loxodonta africana",
+          "The mammoth's",
+          "That of the forest elephant Loxodonta cyclotis"
+        ],
+        "explanation": "The genome of the African elephant L. africana was used as the reference.",
+        "option_notes": [
+          "The reference was the genome of another species.",
+          null,
+          "The reference was an elephant genome, not a mammoth one.",
+          "The reference was L. africana."
+        ]
+      },
+      "src_hash": "a5e8da554476"
+    }
+  ]
+}

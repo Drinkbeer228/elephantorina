@@ -1,0 +1,2231 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:anatomy/muscular-hydrostat-and-trunk-biomechanics-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The trunk: muscles, boneless joints and skin",
+        "cards": [
+          {
+            "heading": "A trunk without bones",
+            "body": "The elephant's trunk is a muscular hydrostat: it has no bones or joints and bends and stretches by muscle alone. Complex movements are built from a finite set of basic ones, and bends in the trunk work as \"pseudo-joints\": hinges without bones."
+          },
+          {
+            "heading": "The trunk stretches unevenly",
+            "body": "African elephants were asked to reach distant objects by extending the trunk horizontally only. The trunk turned out to stretch unevenly: the upper (dorsal) part, the \"joint\", stretched 15 % more than the matching section underneath (ventral)."
+          },
+          {
+            "heading": "Folds above, wrinkles below",
+            "body": "Part of the difference is explained by the skin. The upper skin is folded and 15 % more compliant than the wrinkled lower skin. The folds protect the top of the trunk and stretch, helping it wrap around objects from above: the way elephants most often pick things up."
+          },
+          {
+            "heading": "Skin is not a passive cover",
+            "body": "Elephant skin is stiff enough to affect the mechanics of the trunk: at the \"joint\", stretching it takes 13 times more energy than stretching muscle of the same length. Folds and wrinkles change stiffness; the authors see an idea here for soft robots too."
+          }
+        ]
+      },
+      "src_hash": "50380ef303ba"
+    },
+    {
+      "id": "ex:step-1-1-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many individual muscle bundles make up the muscular hydrostat of the elephant's trunk?",
+        "options": [
+          "About 1 400 bundles",
+          "About 14 000 bundles",
+          "More than 140 000 bundles",
+          "About 500 000 bundles"
+        ],
+        "explanation": "The trunk consists of more than 140 000 muscle bundles, which combines a lifting force of up to 300 kg with the microsurgical precision of its finger-like processes.",
+        "option_notes": [
+          "Wrong! 1 400 bundles is 100 times less than the real value. Such a number would give only crude movement without precision.",
+          "Wrong! 14 000 bundles is only 10% of the real number. The trunk is an order of magnitude more complex.",
+          null,
+          "Wrong! 500 000 bundles is an exaggeration. The real value is ~140 000, already a record among mammals."
+        ]
+      },
+      "src_hash": "5173cb5684c5"
+    },
+    {
+      "id": "ex:step-3-18-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is thoracocentesis (puncture of the pleural cavity) strictly contraindicated in elephants in veterinary practice?",
+        "options": [
+          "There is no free pleural cavity because the lungs are fibrously fused with the chest wall, so a needle inevitably wounds lung tissue",
+          "Because of the high risk of damaging floating ribs",
+          "Because there are no diaphragm muscles",
+          "Because the epidermis is more than 15 cm thick"
+        ],
+        "explanation": "In elephants the visceral and parietal pleura are fused by fibrous tissue, so there is no free cavity. A puncture instantly damages the lung and causes haemoptysis.",
+        "option_notes": [
+          null,
+          "Wrong! The ban is not about the ribs but about complete obliteration of the pleural space by fibrous tissue.",
+          "Wrong! The elephant's diaphragm, up to 3–4 cm thick, works properly, but there is no pleural cavity.",
+          "Wrong! Skin on the chest is 2.0–2.5 cm thick; the reason for the ban is a penetrating wound of the lung tissue."
+        ]
+      },
+      "src_hash": "bac42a789d0c"
+    },
+    {
+      "id": "ex:step-3-18-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Diagnosing dyspnoea and respiratory support",
+        "situation": "An elephant has developed shortness of breath (14 breaths/min) with muffled vesicular breath sounds on auscultation. A young assistant takes a long trocar and prepares a pleural puncture in the 7th intercostal space. What is the right action?",
+        "options": [
+          {
+            "text": "Let the assistant insert the trocar to drain the presumed pleural effusion",
+            "feedback": "A catastrophic error! The trocar will pierce the adherent lung, causing fatal pulmonary bleeding and haemorrhagic shock."
+          },
+          {
+            "text": "Stop the assistant! Forbid the puncture, perform an ultrasound of the lung and start insufflation of 100% O₂ through a catheter in the trunk (20 L/min)",
+            "feedback": "Clinically correct! With the pleural cavity obliterated, thoracocentesis is lethal. Ultrasound and O₂ insufflation are the only safe protocol."
+          }
+        ]
+      },
+      "src_hash": "dbef05b26fac"
+    },
+    {
+      "id": "ex:anat-trunk-skin-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which part of the trunk stretches more when an elephant reaches forward horizontally with it?",
+        "options": [
+          "The lower (ventral) part: about 15 % more than the upper",
+          "The upper (dorsal) part: about 15 % more than the lower",
+          "Both parts stretch equally",
+          "Only the tip stretches, the rest does not change"
+        ],
+        "explanation": "When the trunk is extended horizontally, the upper part (the \"joint\") stretched 15 % more than the matching section underneath.",
+        "option_notes": [
+          "The other way round: the upper part stretches more.",
+          null,
+          "Measurements showed uneven stretching.",
+          "The whole upper part stretched, not just the tip."
+        ]
+      },
+      "src_hash": "7ed0d90b542d"
+    },
+    {
+      "id": "ex:anat-trunk-skin-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the skin differ between the top and bottom of an elephant's trunk?",
+        "options": [
+          "On top the skin is folded and 15 % more compliant, below it is wrinkled",
+          "On top the skin is smooth and stiff, below it is folded and soft",
+          "The skin is the same above and below; only the muscles differ",
+          "On top the skin is 15 % thinner, and below it has bones built in"
+        ],
+        "explanation": "The upper skin is folded and 15 % more compliant than the wrinkled lower skin. This partly explains why the upper part stretches more.",
+        "option_notes": [
+          null,
+          "There is no smooth skin on top: it is folded.",
+          "The study showed that the skin differs and affects stretching.",
+          "There are no bones in trunk skin, and no 15 % thinning is reported."
+        ]
+      },
+      "src_hash": "ad180a8049fa"
+    },
+    {
+      "id": "ex:anat-trunk-skin-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many times more energy is needed to stretch the skin at the trunk's \"joint\" than muscle of the same length?",
+        "options": [
+          "2 times",
+          "5 times",
+          "13 times",
+          "50 times"
+        ],
+        "explanation": "At the \"joint\" the skin needs 13 times more energy to stretch than muscle of the same length, so the skin noticeably affects trunk mechanics.",
+        "option_notes": [
+          "More than 2 times.",
+          "More than 5 times.",
+          null,
+          "Less than 50 times."
+        ]
+      },
+      "src_hash": "3f20a6bb2e55"
+    },
+    {
+      "id": "lsn:anatomy/muscular-hydrostat-and-trunk-biomechanics-legacy",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "From the old course: further reading (not verified)",
+        "cards": [
+          {
+            "heading": "Anatomy of the muscular hydrostat",
+            "body": "### A unique organ\nThe trunk (*proboscis*) is a muscular hydrostat with no bony or cartilaginous skeleton at all.\n\n* **Muscle mass:** It consists of more than **140 000 individual muscle bundles**, divided into intrinsic (transverse and radial) and extrinsic (longitudinal) groups.\n* **Innervation:** Supplied by a pair of giant infraorbital nerves (a branch of the trigeminal nerve $CN\\ V_2$), which give the tip extreme tactile sensitivity, and by the facial nerve ($CN\\ VII$), responsible for motor coordination.\n\n[CLINICAL GUIDANCE]\n**Tone disorder (Flaccid Trunk Syndrome):** \nA limp trunk hanging like a rope is a sign of severe neuropathy, intoxication or the prodromal phase of EEHV viral endotheliopathy. The elephant loses the ability to drink and take food in the usual way and starts tossing food into its mouth with a swing of the head."
+          },
+          {
+            "heading": "1. Anatomical architecture and biomechanics of the muscular hydrostat",
+            "body": "### Myology and kinematics of the hydrostatic skeleton\nThe elephant's trunk (*proboscis*) is a classic **muscular hydrostat**: a structure without a skeleton whose volume stays constant under any deformation.\n\n* **Myological scale:** The trunk contains from **100 000 to 150 000 muscle bundles**. The elastic modulus of the muscle tissue is **~938 kPa**.\n* **Three anatomical muscle groups:**\n  1. *Longitudinal (Mm. longitudinales):* Superficial dorsal levators, ventral depressors and lateral muscles. They shorten and bend the trunk.\n  2. *Radial (Mm. radiales):* Deep muscles running from the periphery to the nasal passages. Contracting, they reduce the trunk's diameter and lengthen it.\n  3. *Oblique (Mm. obliqui):* Ventral muscle pairs providing twisting and rotation.\n* **Neurosensory innervation:** Sensation is provided by the giant maxillary branch of the trigeminal nerve (CN V₂), motor control by the powerful facial nerve (CN VII). The trunk tip holds dense layers of vibrissae and Pacinian corpuscles.\n\n```\n   Mm. radiales contract ──► Diameter narrows ──► Trunk lengthens (up to +33%)\n                                         │\n                                         ▼\n   Mm. longitudinales contract ──► Trunk shortens + Bends in 3D space\n```"
+          },
+          {
+            "heading": "2. Physiology of snorkelling and obliteration of the pleural cavity",
+            "body": "### The anatomical phenomenon of pleural fusion\nElephants entirely lack a free pleural cavity (*cavum pleurae*).\n\n* **Fibroelastic union:** The visceral and parietal layers of the pleura grow together as early as embryonic development and are replaced by dense fibroelastic tissue.\n* **Biophysics of deep snorkelling:** When swimming at a depth of 2 metres, the hydrostatic pressure of water on the chest exceeds the atmospheric air pressure in the alveoli by **147–150 mmHg (200 cm H₂O)**.\n* **Preventing barotrauma:** In typical mammals such a gradient ruptures capillaries at 40 mmHg. In elephants a fibrous framework surrounds every alveolus and withstands gradients above **150–200 mmHg** without oedema or haemorrhage.\n\n[CLINICAL GUIDANCE]\n**Critical veterinary ban on thoracocentesis:**\nThoracocentesis (puncture of the pleural cavity) is **absolutely forbidden** in elephants! Because there is no free space, the needle inevitably pierces lung tissue, causing massive bleeding (haemoptysis) and death from asphyxia."
+          },
+          {
+            "heading": "3. The pharyngeal pouch and vacuum suction",
+            "body": "### Hydrodynamics of drawing in water and the nasopharyngeal siphon\n* **Pharyngeal pouch:** An anatomical reservoir at the base of the tongue holding up to **4.5 litres**.\n* **Mechanics of vacuum suction:** The elephant presses the distal nostrils to the water and contracts the radial muscles (*Mm. radiales*), widening the inner diameter of the nasal passages by **30–40%**. This creates a powerful negative pressure.\n* **Valve mechanism:** While water is drawn in, the longitudinal muscles press the epiglottic-palatal cartilage valve against the choanae of the skull, completely keeping fluid out of the trachea and frontal sinuses.\n\n```\n Mm. radiales contract ──► Passages widen by 30–40% ──► Vacuum suction\n                                                                   │\n                                                                   ▼\n Epiglottic valve pressed to choanae ──► Trachea protected from aspiration\n```"
+          }
+        ]
+      },
+      "src_hash": "180040e9ebb8"
+    },
+    {
+      "id": "lsn:anatomy/muscular-hydrostat-and-trunk-biomechanics-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:anatomy/integumentary-system-and-skin-morphology-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Skin and cooling: elephants do not sweat",
+        "cards": [
+          {
+            "heading": "Elephants do not sweat",
+            "body": "Elephants have no sweat glands, so they do not cool themselves by sweating. Known ways elephants regulate temperature include ear flapping, bathing, spraying themselves with water and mud, seeking shade and blood flow through the ears."
+          },
+          {
+            "heading": "A network of cracks on the skin",
+            "body": "The surface of African elephant skin is covered in a dense network of microscopic channels. A 2018 study showed that these are cracks in a brittle outer layer of skin that sheds poorly. The horny layer (stratum corneum) gradually thickens, bending stress builds up in the hollows between the millimetre-scale bumps of the skin, and the layer cracks."
+          },
+          {
+            "heading": "What the cracks are for",
+            "body": "The micrometre-wide channels help thermoregulation because they hold water, and they protect against parasites and intense sunlight because mud stays in them."
+          },
+          {
+            "heading": "Sparse hair",
+            "body": "The elephant's body is covered in sparse hair. Calculations and image data show that such a covering increases convective heat loss from the skin: by more than 5 % in all scenarios considered and by up to 23 % in light wind, when cooling is needed most. Fur is usually thought of as insulation, but an elephant's sparse hair helps it shed heat."
+          }
+        ]
+      },
+      "src_hash": "4a7358b538dc"
+    },
+    {
+      "id": "ex:integ-skin-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is known about the elephant's sweat glands?",
+        "options": [
+          "An elephant has no sweat glands, so it does not cool itself by sweating",
+          "Sweat glands densely cover the inner side of the ears and the back",
+          "There are sweat glands, but they secrete only mucus, not water",
+          "There are as many sweat glands as in humans, and they work the same way"
+        ],
+        "explanation": "Elephants have no sweat glands. They cool down in other ways: ear flapping, bathing, spraying water and mud, shade and blood flow through the ears.",
+        "option_notes": [
+          null,
+          "There are no sweat glands on the ears or back.",
+          "There are no sweat glands at all.",
+          "This is one way an elephant differs from a human."
+        ]
+      },
+      "src_hash": "347d2fa8d216"
+    },
+    {
+      "id": "ex:integ-skin-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to a 2018 study, how does the network of microcracks on African elephant skin arise?",
+        "options": [
+          "The brittle horny layer thickens and cracks from bending in the hollows between skin bumps",
+          "The skin cracks from tension as it dries and shrinks after bathing",
+          "A fungus destroys the outer skin layer and is passed to calves at birth",
+          "Salts in savanna dust eat into the skin during bathing"
+        ],
+        "explanation": "The channels on the skin are cracks in a brittle, poorly shed horny layer. As the layer thickens, bending stress appears in the hollows between the millimetre-scale bumps of the skin. The authors rule out the usual shrinkage cracking.",
+        "option_notes": [
+          null,
+          "The authors specifically distinguish this mechanism from shrinkage cracking.",
+          "This is not a disease: the cracks are a normal skin structure.",
+          "The study found no chemical corrosion."
+        ]
+      },
+      "src_hash": "89574a239166"
+    },
+    {
+      "id": "ex:integ-skin-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What benefit does the network of skin cracks give an elephant?",
+        "options": [
+          "It holds water and mud: this cools and protects the skin",
+          "It draws water from mud straight into the skin's blood vessels",
+          "It stops the skin losing heat on cold nights and in winter",
+          "It improves hearing: the skin picks up low-frequency sounds"
+        ],
+        "explanation": "The microscopic channels hold water (so helping thermoregulation) and mud, which protects the skin from parasites and intense sunlight.",
+        "option_notes": [
+          null,
+          "The study says nothing about absorbing water through the skin.",
+          "The channels are for cooling, not warming.",
+          "Skin channels have nothing to do with hearing."
+        ]
+      },
+      "src_hash": "a5f7c8c14a5c"
+    },
+    {
+      "id": "ex:integ-skin-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the maximum thickness of the dermis on the elephant's back, neck and forehead, and what is its histological structure?",
+        "options": [
+          "It reaches 2.5–3.5 cm; it is built of a powerful three-dimensional network of tightly interwoven collagen (types I and III) and elastic fibres with high tear resistance.",
+          "It is exactly 3–4 mm, mostly loose fatty tissue.",
+          "It reaches 10–12 cm because of continuous bony osteoderm plates."
+        ],
+        "explanation": "Elephant skin on the back, shoulders and head reaches a remarkable thickness of 25–35 mm (pachydermy). It consists of a comparatively thin epidermis (0.5–1.5 mm) and a very powerful dermis of thick collagen bundles running in different directions, which withstands stretching and predator bites (Spearman 1970; Fowler & Mikota 2006).\n\nSources: Spearman (1970); Fowler & Mikota (2006)."
+      },
+      "src_hash": "6e499c1d0ef0"
+    },
+    {
+      "id": "ex:integ-skin-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to 2012 thermal modelling, what role does the sparse hair on an elephant's body play?",
+        "options": [
+          "It increases convective heat loss from the skin: it helps the elephant shed heat",
+          "It creates a warm air cushion, like a polar bear's fur",
+          "It collects rainwater and channels it to the trunk",
+          "It protects the skin from insect bites and parasites"
+        ],
+        "explanation": "Calculations showed that the sparse hair increases convective heat loss from the skin (by more than 5 %, up to 23 % in light wind). It is not insulation but an aid to cooling.",
+        "option_notes": [
+          null,
+          "That is true of thick fur, but an elephant has few hairs and they work differently.",
+          "The study did not consider water collection.",
+          "The study says nothing about protection from insects."
+        ]
+      },
+      "src_hash": "a30d9af79979"
+    },
+    {
+      "id": "lsn:anatomy/integumentary-system-and-skin-morphology-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The temporal gland and musth",
+        "cards": [
+          {
+            "heading": "A gland on the head",
+            "body": "Elephants have a temporal gland. Its secretion and the blood were studied in African and Asian elephants: the androgens testosterone and dihydrotestosterone are concentrated in the gland's secretion, with far more there than in the blood. In the Asian male the gland secretes only during musth; in African males and females it appears to accumulate androgens actively."
+          },
+          {
+            "heading": "Musth and hormones",
+            "body": "In Asian males outside musth blood testosterone was 1.84–5.35 ng/mL, and in musth from 19 to 40 ng/mL (about 26 ng/mL on average): the highest androgen levels measured. The change in androgen status comes before the visible change in behaviour or at the same time."
+          }
+        ]
+      },
+      "src_hash": "a1de374753cd"
+    },
+    {
+      "id": "ex:integ-skin-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the morphology and position of the temporal gland (glandula temporalis) in elephants?",
+        "options": [
+          "A paired two-lobed gland weighing up to 1.5–3.0 kg, lying under the skin in the temporal fossa between the ear opening and the eye, its duct opening as a small hole in the middle of the temporal hollow.",
+          "A single gland at the back of the head that secretes through the base of the tusks.",
+          "An internal gland of the mouth whose ducts open under the tongue."
+        ],
+        "explanation": "The temporal gland is a species-specific gland of proboscideans. It lies in the temporal fossa lateral to the temporal muscle and opens outward through a slit-like or round canal. During musth the gland enlarges and secretes an odorous exudate, temporin (Poole 1987; Fowler & Mikota 2006).\n\nSources: Poole (1987); Fowler & Mikota (2006)."
+      },
+      "src_hash": "7f7d05ed5053"
+    },
+    {
+      "id": "ex:integ-skin-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the clinical significance of the lack of sweating when elephants are inactive and kept indoors in high humidity and temperature (>30 °C)?",
+        "options": [
+          "Heat stroke develops quickly, because evaporative cooling is blocked and convective heat loss through the ears becomes ineffective.",
+          "All the teeth fall out spontaneously through demineralisation.",
+          "The skin starts to secrete concentrated hydrochloric acid."
+        ],
+        "explanation": "Unable to sweat, an elephant sheds heat only through the temperature gradient between the air and the skin and ears. If the air approaches body temperature (36–36.5 °C) at 100% humidity (which blocks evaporation of water after bathing), the elephant physically loses the ability to give off heat, leading to coma and cardiovascular collapse (Benedict 1936; Fowler & Mikota 2006).\n\nSources: Benedict (1936); Fowler & Mikota (2006)."
+      },
+      "src_hash": "99efd1e8622a"
+    },
+    {
+      "id": "ex:anat-temporal-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When does the temporal gland of an Asian bull elephant secrete?",
+        "options": [
+          "During musth",
+          "Constantly and in the same amount",
+          "Only in childhood, while the calf feeds on milk",
+          "Only after mating"
+        ],
+        "explanation": "In the Asian male the gland secretes during musth, when androgen levels are highest. The picture differs in African elephants.",
+        "option_notes": [
+          null,
+          "In Asian males the secretion is tied to musth and is not constant.",
+          "This has not been described in calves.",
+          "The work did not examine mating."
+        ]
+      },
+      "src_hash": "478b821d50c5"
+    },
+    {
+      "id": "ex:anat-temporal-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happens to blood testosterone in an Asian bull during musth?",
+        "options": [
+          "It falls to a minimum, as in females",
+          "It stays the same; only behaviour changes",
+          "It rises to the highest values measured",
+          "It fluctuates as in females outside musth"
+        ],
+        "explanation": "In musth the blood testosterone of Asian bulls is from 19 to 40 ng/mL, and outside musth about 2–5 ng/mL. These are the highest androgen levels measured.",
+        "option_notes": [
+          "The other way round: it rises sharply.",
+          "Musth comes with a sharp change.",
+          null,
+          "Females show no such surge."
+        ]
+      },
+      "src_hash": "24e2c12c4c38"
+    },
+    {
+      "id": "lsn:anatomy/skeletal-system-appendicular-and-biomechanics-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Foot pads, the \"sixth toe\" and springy legs",
+        "cards": [
+          {
+            "heading": "The foot pad",
+            "body": "Under the skin of the African elephant's sole lie large subcutaneous cushions. They consist of sheets and strands of fibrous connective tissue forming large chambers and small cells filled with fat. The cushions contain collagen, reticulin and elastic fibres."
+          },
+          {
+            "heading": "A sensitive sole",
+            "body": "The cushions are well supplied with blood and nerves. Vater–Pacinian corpuscles lie in the connective tissue of the cushions and in the dermis, and Meissner corpuscles in the papillae of the sole skin. The authors conclude that besides their mechanical properties, elephant foot cushions are very sensitive. In structure they resemble the digital cushions of cattle and the human sole, but not those of the horse."
+          },
+          {
+            "heading": "The \"sixth toe\"",
+            "body": "Both fore and hind feet have a \"sixth ray\", a predigit (prepollex in the forefoot, prehallux in the hindfoot). In 2006 it was described as cartilaginous rods that support the cushion and do not themselves touch the ground. In 2011 it was shown to be large, unevenly ossified sesamoid structures that act like digits. Elephants used these \"false toes\" for support when foot posture changed."
+          },
+          {
+            "heading": "Springy legs",
+            "body": "Elephants stand and walk on straighter legs, yet their legs are surprisingly compliant even in walking, which keeps peak loads low. The effective mechanical advantage of the leg is about three times lower than predicted for such a mass: lower than a horse's and comparable to a human's. In walking, fore and hind legs both serve for braking and accelerating, like a four-wheel-drive car."
+          }
+        ]
+      },
+      "src_hash": "c046df6ae667"
+    },
+    {
+      "id": "ex:step-2-1-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the minimum safe thickness of horny sole that must remain when trimming an elephant's foot?",
+        "options": [
+          "At least 5 mm",
+          "At least 10 mm",
+          "At least 15–22 mm",
+          "At least 35 mm"
+        ],
+        "explanation": "Thinning the sole below 15–22 mm gives pathogenic bacteria (Fusobacterium necrophorum) a direct route to the fat pad and the phalanges, causing septic osteomyelitis.",
+        "option_notes": [
+          "Wrong! 5 mm is critically thin. It gives no mechanical protection to the papillary layer of the dermis.",
+          "Wrong! 10 mm is still not enough to protect against bacteria penetrating to the fat pad.",
+          null,
+          "Wrong! 35 mm is excessive and would hamper the normal biomechanics and cushioning of the foot."
+        ]
+      },
+      "src_hash": "bbd612156c1a"
+    },
+    {
+      "id": "ex:step-3-5-1-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What minimum daily distance does an adult elephant need to keep the venous pump working normally?",
+        "options": [
+          "2–3 km",
+          "4–5 km",
+          "6–8 km",
+          "10–12 km"
+        ],
+        "explanation": "To keep blood circulation and lymph drainage normal, an adult elephant must walk at least 6–8 km a day. Keeping it in confined areas (less than 4 km of movement a day) switches off the venous pump and leads to severe aseptic pododermatitis.",
+        "option_notes": [
+          "Wrong! 2–3 km is critically insufficient. At that distance the venous pump switches off, leading to lymph stasis and swelling of the sole tissues.",
+          "Wrong! 4–5 km is the threshold below which the venous pump begins to switch off. Normal function needs 6–8 km.",
+          null,
+          "Wrong! 10–12 km is more than needed to maintain basic venous pump function. 6–8 km is enough."
+        ]
+      },
+      "src_hash": "22ca427f5345"
+    },
+    {
+      "id": "ex:integ-skin-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is the elephant's digital cushion built?",
+        "options": [
+          "Sheets and strands of connective tissue form chambers filled with fat",
+          "A solid bony block fused with the toe phalanges",
+          "A hollow air chamber pumped up by muscles at every step",
+          "A solid layer of cartilage without fat or blood vessels"
+        ],
+        "explanation": "The cushions consist of sheets and strands of fibrous connective tissue forming chambers and cells with fat; they contain collagen, reticulin and elastic fibres.",
+        "option_notes": [
+          null,
+          "Bone is not part of the cushion.",
+          "There are no air chambers in the cushions.",
+          "The cushions contain fat and are well supplied with vessels and nerves."
+        ]
+      },
+      "src_hash": "72307c19e6c1"
+    },
+    {
+      "id": "ex:anat-foot-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the elephant's \"sixth toe\"?",
+        "options": [
+          "An extra toe with a hoof on each leg, as in a horse",
+          "An extra ray of the foot, a predigit, which supports the cushion",
+          "A tail the elephant braces on the ground when rising from its knees",
+          "A bone of the trunk used to hold food while eating"
+        ],
+        "explanation": "The predigit (prepollex, prehallux) is an extra \"sixth ray\" in the foot. It supports the cushion and does not itself touch the ground.",
+        "option_notes": [
+          "There is no such toe: this ray is hidden inside the foot.",
+          null,
+          "This is about the foot, not the tail.",
+          "The predigit is part of the leg, not the trunk."
+        ]
+      },
+      "src_hash": "ca7a47fa9815"
+    },
+    {
+      "id": "ex:anat-foot-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to 2010 measurements, how do elephants use their fore and hind legs in walking?",
+        "options": [
+          "The forelegs only brake, the hind legs only accelerate",
+          "The forelegs carry the weight and the hind legs only keep balance",
+          "Both pairs of legs serve for braking and accelerating",
+          "The elephant moves its legs in turn without using them to accelerate"
+        ],
+        "explanation": "The elephant's fore and hind legs play similar braking and accelerating roles. The authors compared this with four-wheel drive rather than a division of roles.",
+        "option_notes": [
+          "Other four-legged animals divide roles that way, but not the elephant.",
+          "The study showed otherwise: both pairs are active.",
+          null,
+          "The elephant uses its legs to accelerate too."
+        ]
+      },
+      "src_hash": "56edb5336e28"
+    },
+    {
+      "id": "lsn:anatomy/skeletal-system-appendicular-and-biomechanics-legacy",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "From the old course: further reading (not verified)",
+        "cards": [
+          {
+            "heading": "Hydraulics of the fat pad",
+            "body": "### Biomechanics of the digital cushion\nThe elephant walks on its toe phalanges ($P_2, P_3$), set at an angle of 45–60°, which rest on a massive **digital cushion**.\n\n* **Pressure distribution:** On stepping, the cushion flattens, increasing contact area by 25–30% and damping peak pressure to 160–240 kPa.\n* **Plantar venous pump:** The veins of elephant limbs lack valves. Venous blood returns to the heart through mechanical compression of the fat pad at each step.\n\n[CLINICAL GUIDANCE]\n**The 3-second rule for work with an angle grinder:**\nDuring orthopaedic trimming of the nail and sole horn, never hold the rotating abrasive disc in one place longer than 3 seconds! Heating the horn above +42°C burns the papillary layer of the dermis, causing subungual phlegmon and detachment of the horn capsule."
+          },
+          {
+            "heading": "1. Anatomical architecture and modified digitigrady",
+            "body": "### Pre-digit digitigrady\nThe outwardly cylindrical, flat foot of the elephant gives a false impression of plantigrade walking. Osteologically, however, the proboscidean locomotor system is built on a highly specialised pre-digit digitigrady.\n\n* **Position of the phalanges:** The phalangeal bones (P₂, P₃) are inclined at 45–60° and do not touch the ground directly. They are enclosed in a common skin \"shoe\" (hoof slipper / skin-shoe) with distal nails.\n* **Biomechanical function of the fat pad:** The space between the phalanges, tarsal bones and the horny sole is filled by a wedge-shaped mass, the **digital (plantar) cushion (fat pad)**. It consists of springy fat lobules enclosed in a strong three-dimensional framework of crossing collagen and elastic fibres.\n* **Deformation and cushioning:** In full static stance a load of many tonnes compresses the cushion. The fatty hydrogel and fibrous chambers deform, increasing foot circumference by 6.5–10.0 cm (by 15–20%) and total ground contact area by 25–30%. This damps up to 70% of the impact energy of a step and lowers peak static pressure to a physiological 160–240 kPa.\n* **Preventing suction:** When the limb is lifted from sticky silt or deep mud, the cushion instantly regains its shape. The smaller foot diameter removes the suction effect and lets the elephant pull its legs from boggy ground easily."
+          },
+          {
+            "heading": "2. The plantar venous pump (Plexus venosus plantaris)",
+            "body": "### Mechanics of venous return\nBecause the large main veins of elephant limbs almost lack venous valves, given their physiological length and high hydrostatic loads, venous blood is returned to the right atrium by the mechanical work of the foot.\n\n**Stance phase (stepping) → Cushion compressed → Blood pushed up the veins → Swing phase (foot lifted) → Cushion expands → Suction of blood from capillaries**\n\n1. **Pump systole (stance phase):** As body weight shifts onto the foot, the digital cushion flattens and squeezes the deep venous plexuses of the sole (plexus venosus plantaris). Blood is forced up the proximal veins of the limb to the heart.\n2. **Pump diastole (swing phase):** As the foot leaves the ground, the elastic framework of the cushion instantly recoils. Local negative hydrostatic pressure arises in the venous plexus and actively draws arterial blood from the capillaries of the toes.\n3. **Haemodynamic contribution:** The plantar pump works as an autonomous \"peripheral heart\" at 1.5–2.5 Hz in a normal walk, providing 60% to 70% of all venous and lymphatic return from the distal limbs.\n4. **Clinical threshold of inactivity:** To keep blood circulation and lymph drainage normal, an adult elephant must walk at least **6–8 km a day**. Keeping it in confined areas (less than 4 km of movement a day) switches off the venous pump, causing lymph stasis, a 15–25% swelling of the sole tissues and severe aseptic pododermatitis.\n\n[CLINICAL GUIDANCE]\n**Critical minimum of movement:**\nAn adult elephant must walk at least 6–8 km a day to keep the venous pump working normally. Keeping it in areas allowing <4 km/day switches off the pump, causing lymph stasis and aseptic pododermatitis."
+          }
+        ]
+      },
+      "src_hash": "3653d630ce7c"
+    },
+    {
+      "id": "lsn:anatomy/skeletal-system-appendicular-and-biomechanics-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:anatomy/skeletal-system-cranial-and-dentition-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The tusk: a tool with a sensitive pulp",
+        "cards": [
+          {
+            "heading": "The tusk at work",
+            "body": "African elephants use their tusks for digging, carrying and display. Tusks heal well after injuries, and pain from damage to the dentine or pulp appears to be slight."
+          },
+          {
+            "heading": "Two parts of the pulp",
+            "body": "The pulp of an African elephant's tusk has two differently built parts. One is a cone with randomly oriented collagen fibres, many nerve fibres and Ruffini endings. In the other, thin collagen fibres run along the tusk, there are large blood vessels and few nerve fibres. The Ruffini endings are probably linked to the use of tusks as tools."
+          }
+        ]
+      },
+      "src_hash": "b72d3872388b"
+    },
+    {
+      "id": "ex:step-3-19-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which crossing angle of Schreger lines in the outer dentine of a tusk serves as a legal and forensic marker that ivory belongs to modern elephants (Loxodonta/Elephas) and not to the woolly mammoth (Mammuthus)?",
+        "options": [
+          "An obtuse angle of more than 105°–115°",
+          "An acute angle of less than 70°–82°",
+          "Exactly a right angle of 90°",
+          "There are no angles: the dentine is uniform"
+        ],
+        "explanation": "In modern elephants the Schreger lines in the outer zones of dentine cross at obtuse angles (>105°–115°), unlike the acute angles (<70°–82°) of mammoths.",
+        "option_notes": [
+          null,
+          "Wrong! An acute angle (less than 70°–82°) is typical of woolly mammoth dentine (Mammuthus primigenius).",
+          "Wrong! A right angle of 90° is not a diagnostic feature of proboscidean dentinal tubules.",
+          "Wrong! Schreger lines are clearly visible on a tusk cross-section in all members of Elephantidae."
+        ]
+      },
+      "src_hash": "374c8dcc333a"
+    },
+    {
+      "id": "ex:step-3-19-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Acute traumatic pulpitis of a tusk",
+        "situation": "A badly judged blow against a metal part of the enclosure has broken the right tusk in its middle third. The exposed pulp chamber is bleeding (opening 4 cm across). The elephant shows severe pain and refuses food. What is the correct veterinary protocol?",
+        "options": [
+          {
+            "text": "Pack the pulp chamber with dry building putty and saw off the rest of the tusk dry with a high-speed saw",
+            "feedback": "A catastrophic error! Dry sawing heats the dentine above +42 °C, causing thermal necrosis of the odontoblasts, and building material leads to osteomyelitis of the skull."
+          },
+          {
+            "text": "Perform antiseptic curettage, lavage with 2% chlorhexidine, trim the tusk with a chainsaw under continuous water cooling and seal it with zinc oxide cement and acrylic resin",
+            "feedback": "Clinically correct! Water cooling prevents osteonecrosis, and sterile lavage with endodontic sealing closes the path of ascending infection to the skull sinuses."
+          }
+        ]
+      },
+      "src_hash": "57d0dae475ce"
+    },
+    {
+      "id": "ex:anat-tusk-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What nerve endings were found in the pulp cone of the African elephant's tusk?",
+        "options": [
+          "Meissner corpuscles",
+          "Ruffini endings",
+          "Taste buds",
+          "Rods and cones"
+        ],
+        "explanation": "The pulp cone has many nerve fibres and Ruffini endings. They are probably linked to elephants using their tusks as tools.",
+        "option_notes": [
+          "Meissner corpuscles were found in the papillae of the sole skin, not in tusk pulp.",
+          null,
+          "Taste buds are in the mouth.",
+          "These are photoreceptors of the eye."
+        ]
+      },
+      "src_hash": "18ff36cce880"
+    },
+    {
+      "id": "ex:anat-tusk-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do the authors link the presence of Ruffini endings in tusk pulp with?",
+        "options": [
+          "The use of tusks as tools",
+          "The constant growth of teeth that are replaced in turn",
+          "The fact that tusks never break",
+          "The production of musth secretion"
+        ],
+        "explanation": "The Ruffini endings are probably linked to using tusks as tools, for digging and carrying.",
+        "option_notes": [
+          null,
+          "A tusk is not one of the succession of cheek teeth.",
+          "Tusks do break, but they heal well.",
+          "Musth is connected with the temporal gland, not the tusks."
+        ]
+      },
+      "src_hash": "de44cd4b06b2"
+    },
+    {
+      "id": "ex:mini-cran-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what do African elephants use their tusks for?",
+        "options": [
+          "Only for defence against predators at night",
+          "For digging, carrying and display",
+          "Only for crushing very hard food",
+          "For hunting small animals in the grass"
+        ],
+        "explanation": "Tusks serve as tools: elephants dig with them, carry objects and display their strength."
+      },
+      "src_hash": "be719d0a8ea1"
+    },
+    {
+      "id": "lsn:anatomy/skeletal-system-cranial-and-dentition-legacy",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "From the old course: further reading (not verified)",
+        "cards": [
+          {
+            "heading": "1. Cranial osteology and the honeycomb pneumatisation of diploe",
+            "body": "### The cranial module and biomechanics of diploe pneumatisation\nIn an adult male African (*Loxodonta africana*) or Asian (*Elephas maximus*) elephant the dry axial skull weighs **40–50 kg**, but fully assembled with the lower jaw, powerful chewing muscles (up to 100 kg) and a pair of tusks the head weighs **150–250 kg**.\n\n* **Biomechanical paradox:** Holding such a massive lever without tearing the neck vertebrae was made possible by an extreme evolutionary modification, **diploe pneumatisation**.\n* **Honeycomb architecture:** The bones of the skull vault (*frontalia, parietalia, maxillae*) form a 3D mass of cellular air sinuses up to **30–40 cm** thick.\n* **Lower specific weight:** The overall volume of the braincase is **4.5–5.2 times** larger than the brain cavity without making the bone heavier.\n* **Cushioning and muscle area:** The cellular trabeculae damp bending deformation during blows with the tusks and provide a large area of attachment for the temporal (*m. temporalis*), masseter (*m. masseter*) and neck muscles (*m. splenius capitis*).\n\n```\n   Axial skull (40–50 kg) + Tusks/Jaw (100–150 kg) ──► Head mass up to 250 kg\n                                                                   │\n                                                                   ▼\n Diploe pneumatisation (30–40 cm honeycomb) ──► 5-fold weight saving + Shock damping\n```"
+          },
+          {
+            "heading": "2. Tusk histomorphology, dentinogenesis and the Schreger pattern",
+            "body": "### Tusks (Incisores I²) and forensic histology\nElephant tusks are rootless, enlarged second upper incisors (I²), without enamel in adults, growing **8–15 cm a year** from an open pulp chamber.\n\n* **Dentine structure:** Most of the mass is highly specialised dentine (ivory), protected outside only by a thin layer of cementum.\n* **Schreger lines:** A cross-section of dentine shows an optical pattern of curving dentinal tubules.\n* **Diagnostic Schreger angle:**\n  1. *Elephantidae (modern elephants):* Schreger lines in the outer dentine cross at strictly obtuse angles, **from 105° to 115°**.\n  2. *Mammuthus (woolly mammoth):* The crossing angles are strictly acute, **from 70° to 82°**.\n\n[CLINICAL GUIDANCE]\n**Protocol for tusk sawing and surgery:**\nWhen a tusk has to be trimmed or treated endodontically, the saw blade or burr must be continuously irrigated with sterile chilled saline. Overheating the dentine above **+42 °C** causes coagulation necrosis of the pulp odontoblasts and ascending purulent osteomyelitis."
+          },
+          {
+            "heading": "3. Horizontal tooth succession (mesial drift) and senile cachexia",
+            "body": "### The conveyor of horizontal tooth replacement\nThe elephant's chewing apparatus works by horizontal replacement of the cheek teeth (*mesial drift*). Elephants have no canines or premolars at all and pass through **6 successive generations of molars** in each jaw quadrant over a lifetime (24 teeth in total).\n\n| Tooth generation | Anatomical index | Period of use | Number of lamellae (enamel plates) |\n| :--- | :--- | :--- | :--- |\n| **Generation I** | dP² (deciduous premolar 1) | From birth to **2.0–2.5 years** | 4–5 |\n| **Generation II** | dP³ (deciduous premolar 2) | From **2.0 to 6.0 years** | 7–9 |\n| **Generation III** | dP⁴ (deciduous premolar 3) | From **6.0 to 15 years** | 10–13 |\n| **Generation IV** | M¹ (permanent molar 1) | From **15 to 28 years** | 12–16 |\n| **Generation V** | M² (permanent molar 2) | From **28 to 43–45 years** | 16–20 |\n| **Generation VI** | M³ (permanent molar 3) | From **43–45 to 60–65 years** | 22–28 (tooth weight up to 5 kg) |\n\n#### Senile cachexia (geriatric starvation):\nBy **60–65 years** the VI generation of molars (M3) is worn down to a smooth plate of cementum. The animal can no longer grind fibre, which leads to inevitable death by starvation. Geriatric elephants in captivity are moved entirely to chopped mash and steamed pellets."
+          }
+        ]
+      },
+      "src_hash": "ad1883456e16"
+    },
+    {
+      "id": "lsn:anatomy/skeletal-system-cranial-and-dentition-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:anatomy/respiratory-system-and-vocal-tract-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The elephant's pleura and breathing under water",
+        "cards": [
+          {
+            "heading": "The pleural cavity is closed up",
+            "body": "It has been known for more than 300 years that the elephant's pleural cavity is filled in with connective tissue, a feature unique among mammals. The usual delicate pleural layers are replaced by dense connective tissue, with loose connective tissue between them that allows a little sliding."
+          },
+          {
+            "heading": "Why: snorkel breathing",
+            "body": "According to J. West's hypothesis (2001), the reason is \"snorkel\" breathing. An elephant can stay under water while breathing through its trunk. The pressure difference inside the chest is then such that small pleural vessels risk rupture or severe oedema. Dense connective tissue solves the problem. The same pressures arise when an elephant draws water into its trunk before drinking, but only briefly."
+          },
+          {
+            "heading": "Thick pleura in the fetus",
+            "body": "The thickness of the endothoracic fascia (from which the parietal pleura develops) was measured in four African elephant fetuses about 111–130 days old: 403 µm on average. In humans at the same stage it is 53 µm, in the rabbit 29, rat 27, mouse 37. Such early thick pleura agrees with the hypothesis of a long history of \"snorkelling\" in the aquatic ancestors of elephants."
+          }
+        ]
+      },
+      "src_hash": "c6ea8d0e3316"
+    },
+    {
+      "id": "ex:resp-vocal-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What feature of pleural structure sets the elephant apart from other mammals?",
+        "options": [
+          "The pleural cavity is filled in with connective tissue",
+          "The pleura is filled with air and connected to the bronchi",
+          "The pleural cavity is three times larger than in other animals",
+          "The lungs have no pleura at all and lie free"
+        ],
+        "explanation": "The elephant's pleural cavity is filled in with connective tissue. This has been known for more than 300 years and is unique among mammals.",
+        "option_notes": [
+          null,
+          "An elephant has no pleural air cushion.",
+          "The cavity is not enlarged but filled in.",
+          "There is pleura, but it is built differently: thickened and fused."
+        ]
+      },
+      "src_hash": "d4a5d4c51387"
+    },
+    {
+      "id": "ex:resp-vocal-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to J. West's hypothesis, how does the fused pleura help an elephant breathing through its trunk under water?",
+        "options": [
+          "Dense tissue protects small pleural vessels from rupture and oedema",
+          "The pleura stores oxygen that the elephant uses under water",
+          "The pleura removes carbon dioxide through the skin of the back",
+          "The pleura helps the trunk take in more air on inhaling"
+        ],
+        "explanation": "Under water the pressure difference in the chest is dangerous for small pleural vessels. Dense connective tissue instead of delicate pleural layers prevents rupture and severe oedema.",
+        "option_notes": [
+          null,
+          "Oxygen storage in the pleura has not been described.",
+          "Gas is not removed through the skin of the back.",
+          "The pleura protects vessels and does not change breath volume."
+        ]
+      },
+      "src_hash": "2f5f75a485b1"
+    },
+    {
+      "id": "ex:resp-vocal-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the average breathing rate of an adult elephant standing at rest and the tidal volume of one quiet breath?",
+        "options": [
+          "The rate is 4–10 breaths a minute, and tidal volume reaches 25–35 litres of air per breath.",
+          "The rate is 28–35 breaths a minute with a tidal volume of 2–3 litres.",
+          "The rate is exactly 1 breath every 3 minutes with a volume of 200 litres."
+        ],
+        "explanation": "At rest the elephant shows marked slow breathing: a healthy standing animal takes only 4 to 8 (rarely up to 10) breaths a minute. The enormous lung capacity provides minute ventilation through a giant tidal volume of 25–35 L per cycle (Benedict 1936; Fowler & Mikota 2006).\n\nSources: Benedict (1936); Fowler & Mikota (2006)."
+      },
+      "src_hash": "a2d11eff2156"
+    },
+    {
+      "id": "ex:anat-pleura-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did measurement of the endothoracic fascia in African elephant fetuses about 111–130 days old show?",
+        "options": [
+          "The fascia is already very thick: about 403 µm (53 µm in humans)",
+          "The fetal lungs are already filled with air and ready to breathe",
+          "The fascia is noticeably thinner than in rabbit and mouse fetuses",
+          "The fetal pleural cavity is large, as in a human fetus"
+        ],
+        "explanation": "Already at an early stage the elephant has a thick parietal pleura (endothoracic fascia about 403 µm against 53 µm in humans). This agrees with the hypothesis of a long history of \"snorkelling\" in its ancestors.",
+        "option_notes": [
+          null,
+          "A fetus in the womb does not breathe air.",
+          "In the elephant the fascia is much thicker than in the rabbit (29 µm) and mouse (37 µm).",
+          "The elephant's pleural cavity is filled in."
+        ]
+      },
+      "src_hash": "642dee2eddee"
+    },
+    {
+      "id": "lsn:anatomy/respiratory-system-and-vocal-tract-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The infrasonic rumble",
+        "cards": [
+          {
+            "heading": "Sounds below human hearing",
+            "body": "Elephants communicate with sounds below the range of human hearing: infrasound (below 20 hertz). It was assumed to come from the larynx. But how? Two mechanisms are possible: nerve-controlled muscle twitching (like a cat's purr) or self-sustained vibration of the vocal folds driven by airflow (as in human speech and singing)."
+          },
+          {
+            "heading": "How infrasound is made",
+            "body": "In 2012 high-speed video of an excised elephant larynx showed that infrasound is produced by self-sustained vibration of the vocal folds driven by airflow. No nerve signals are needed for it, so a \"purring\" mechanism is not required."
+          },
+          {
+            "heading": "One principle for different animals",
+            "body": "The principles of voice production shown by the experiment fit very different mammals: fundamental frequencies and body sizes differ by more than five orders of magnitude."
+          }
+        ]
+      },
+      "src_hash": "0f87dd078efc"
+    },
+    {
+      "id": "ex:resp-vocal-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What mechanism of infrasound production did Herbst et al. (2012) show in an excised larynx?",
+        "options": [
+          "Self-sustained vibration of the vocal folds driven by airflow, without nerve signals",
+          "Twitching of laryngeal muscles under nerve control, as in a cat's purr",
+          "Whistling of air in a narrow slit of the epiglottis",
+          "Sudden collapse of the lungs on exhaling"
+        ],
+        "explanation": "High-speed video of the larynx showed self-sustained vibration of the vocal folds driven by airflow. Nerve-controlled \"purring\" is not needed.",
+        "option_notes": [
+          null,
+          "That is exactly the mechanism the study ruled out.",
+          "No whistling is described in this work.",
+          "The lungs are not involved so directly: the vocal folds vibrate."
+        ]
+      },
+      "src_hash": "8ad588de9caf"
+    },
+    {
+      "id": "ex:resp-vocal-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What morphological feature of the elephant's epiglottis and soft palate explains why nasal breathing is obligatory?",
+        "options": [
+          "The long epiglottis fits snugly behind the rear edge of the long soft palate, sealing the mouth off from the larynx and normally making breathing through the trunk obligatory.",
+          "The epiglottis is completely reduced, so breathing is mainly through the mouth.",
+          "The epiglottis is shaped like a lattice sieve that holds back large food particles."
+        ],
+        "explanation": "The shape of the elephant's pharynx keeps the epiglottis in close contact with the soft palate (intranarial position of the larynx). This creates a continuous isolated airway from trunk to lungs, so the animal can drink or hold branches in its mouth without any risk of inhaling fluid (Shoshani 1998; Fowler & Mikota 2006).\n\nSources: Shoshani (1998); Fowler & Mikota (2006)."
+      },
+      "src_hash": "ea831699f3d0"
+    },
+    {
+      "id": "ex:resp-vocal-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Besides acting as a resonator for vocalisations, what does the elephant's pharyngeal pouch do?",
+        "options": [
+          "It is a reservoir that stores 4–5 litres of clean water, which the elephant can suck back out of its throat with the trunk and use to cool its head quickly in drought.",
+          "It is an organ of chemical digestion of protein with its own pepsin secretion.",
+          "It is a gas cylinder filled with helium to lighten the skull."
+        ],
+        "explanation": "The pharyngeal pouch (diverticulum) is a ventral widening of the pharynx behind the base of the tongue. Elephants can store water in it while drinking and, when stressed or overheated, put the trunk tip into the throat, suck this water out and spray their ears and back (Shoshani 1998; Fowler & Mikota 2006).\n\nSources: Shoshani (1998); Fowler & Mikota (2006)."
+      },
+      "src_hash": "d6a7c8e3cdc6"
+    },
+    {
+      "id": "ex:resp-vocal-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What clinical complication follows a penetrating wound of an elephant's chest wall (for example from a bullet or spear), given the fibrous absence of a pleural cavity?",
+        "options": [
+          "Classic total pneumothorax with a mediastinal shift does not develop: dense pleural adhesions keep lung damage strictly local, but massive internal bleeding occurs.",
+          "Instant collapse of both lungs with asphyxia within the first 10 seconds.",
+          "The chest immediately swells into a ball because air rushes in."
+        ],
+        "explanation": "Because the pleural cavity is obliterated by connective tissue, air from outside cannot spread through a pleural space after a penetrating wound and collapse the whole lung (atelectasis), as in humans or ungulates. Only the directly damaged area of lung collapses (West 2001; Fowler & Mikota 2006).\n\nSources: West (2001); Fowler & Mikota (2006)."
+      },
+      "src_hash": "85f79dd7b8c9"
+    },
+    {
+      "id": "ex:resp-vocal-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which structure is the elephant's infrasonic rumble produced?",
+        "options": [
+          "In the larynx: the vocal folds vibrate",
+          "In a horny drum of the nasopharynx that vibrates when the diaphragm contracts",
+          "In the bony partitions of the ethmoid bone of the skull, as in a whistle",
+          "In the trunk, where its tip vibrates"
+        ],
+        "explanation": "Infrasound is produced in the larynx: the airflow sets the vocal folds going and they vibrate by themselves.",
+        "option_notes": [
+          null,
+          "There is no horny drum in the nasopharynx.",
+          "The ethmoid bone does not produce sound.",
+          "The trunk only directs sound, it does not create it."
+        ]
+      },
+      "src_hash": "1a1dc2368154"
+    },
+    {
+      "id": "ex:anat-infra-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which sounds are called infrasound?",
+        "options": [
+          "Sounds below 20 hertz, below human hearing",
+          "Sounds above 20 thousand hertz, above human hearing",
+          "Very quiet sounds of any frequency and pitch",
+          "Sounds heard only under water and in sleep"
+        ],
+        "explanation": "Infrasound is sound below about 20 hertz, below the range of human hearing. Elephants use it to communicate.",
+        "option_notes": [
+          null,
+          "That is ultrasound.",
+          "It is a matter of frequency, not loudness.",
+          "The medium does not define infrasound."
+        ]
+      },
+      "src_hash": "b4b1e28a365b"
+    },
+    {
+      "id": "lsn:anatomy/digestive-system-macroanatomy-and-vascularization-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Digestibility of food: elephant and horse",
+        "cards": [
+          {
+            "heading": "Elephant and horse",
+            "body": "Six captive Asian elephants were fed six different diets to test whether the horse is a suitable model for elephant nutrition. Elephants resembled horses in how supplements and crude fibre content affect digestibility, how calcium is absorbed and what volatile fatty acids are found in the faeces."
+          },
+          {
+            "heading": "But food passes faster",
+            "body": "However, the absolute digestibility of all nutrients is noticeably lower in elephants than in horses. The cause is a much faster passage of food through the digestive tract. The authors admit it is unclear why elephants do not use the high digestive potential their huge body mass offers."
+          },
+          {
+            "heading": "Captivity and the wild",
+            "body": "Volatile fatty acid concentrations in captive elephants differed from those measured in wild ones. This agrees with the strong dependence of wild elephants on browse."
+          }
+        ]
+      },
+      "src_hash": "a19e874b56a2"
+    },
+    {
+      "id": "ex:step-3-9-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the volume of the caecum in an adult elephant?",
+        "options": [
+          "50–80 litres",
+          "100–120 litres",
+          "150–200 litres",
+          "300–400 litres"
+        ],
+        "explanation": "The elephant's caecum holds 150–200 litres. With its contents the organ weighs up to 12% of body mass. It is the main site of cellulose breakdown."
+      },
+      "src_hash": "ee48ea9f413e"
+    },
+    {
+      "id": "ex:step-3-9-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "A breach of the feeding protocol",
+        "situation": "Lunch break (13:00). A new keeper decides to give the elephant the dry oat porridge with barley left over from the morning, without soaking it into a liquid mash. The elephant stands at the feeder shifting from foot to foot. What do you do?",
+        "options": [
+          {
+            "text": "Give out the dry oat porridge: the animal will eat it anyway, no sense wasting food",
+            "feedback": "CRITICAL ERROR! Dry starch that has not been heat-treated (gelatinised) will not be absorbed in the small intestine and will be dumped unchanged into the caecum. This causes rapid lactic acidosis (pH < 5.5), death of the cellulose-digesting flora, frothy tympany (gas colic) and acute laminitis. The animal may die within 12–24 hours."
+          },
+          {
+            "text": "Cancel the grain outright and make a liquid drench of beet pulp and grass meal (+25 °C, ratio 1:6)",
+            "feedback": "CORRECT! Pulp and grass meal contain soluble fibre (pectins), which ferments in the caecum without risk of acidosis. A warm drench (+25 °C) keeps the bioreactor at its best temperature and stimulates peristalsis. You prevented acidification of the caecum and saved the animal from colic."
+          }
+        ]
+      },
+      "src_hash": "8d1b7f391e0e"
+    },
+    {
+      "id": "ex:anat-digest-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is nutrient digestibility lower in elephants than in horses?",
+        "options": [
+          "Food passes through the tract much faster",
+          "The elephant's stomach secretes almost no acid",
+          "Elephants chew badly and swallow food whole",
+          "There are no microorganisms in the elephant's gut"
+        ],
+        "explanation": "The authors link low digestibility with a much faster passage of food in elephants.",
+        "option_notes": [
+          null,
+          "This work says nothing about stomach secretion.",
+          "This is not the cause the authors name.",
+          "Microorganisms are present; the work did not treat them as a cause."
+        ]
+      },
+      "src_hash": "69a41dedd7d5"
+    },
+    {
+      "id": "ex:anat-digest-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the diet experiments show elephants and horses have in common?",
+        "options": [
+          "The same gut weight and caecum size",
+          "Similar effects of supplements and fibre and similar faecal volatile fatty acids",
+          "The same speed of food passage through the tract",
+          "Equally high digestibility of everything in the diet"
+        ],
+        "explanation": "Elephants resembled horses in the effect of supplements and crude fibre on digestibility, calcium absorption and the volatile fatty acids in faeces. But absolute digestibility is lower in elephants.",
+        "option_notes": [
+          "Organ sizes were not compared.",
+          null,
+          "Passage is much faster in elephants.",
+          "Absolute digestibility is noticeably lower in elephants."
+        ]
+      },
+      "src_hash": "3e6430e8af68"
+    },
+    {
+      "id": "ex:mini-dig-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, why is absolute digestibility lower in elephants than in horses?",
+        "options": [
+          "Elephants have a shorter gut with no fermentation",
+          "Elephants hardly chew and swallow food whole without grinding it",
+          "Food passes through the digestive tract much faster",
+          "Elephants get nutrients only from water"
+        ],
+        "explanation": "The cause is the faster passage of food; the authors admit it is unclear why elephants do not use the potential of their mass."
+      },
+      "src_hash": "743230f1a049"
+    },
+    {
+      "id": "lsn:anatomy/digestive-system-macroanatomy-and-vascularization-legacy",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "From the old course: further reading (not verified)",
+        "cards": [
+          {
+            "heading": "1. The metabolic strategy of hindgut fermentation",
+            "body": "### The caecum bioreactor\nElephants are the peak of evolution of non-ruminant monogastric megaherbivores that built a \"fast passage and high intake\" (high throughput) strategy.\n\n* **Relative gut length:** The elephant's intestine is only 2.5–3.5 times body length (about 30–37 metres), while in the horse the gut exceeds body length 12 times.\n* **Efficiency of fibre use:** Because digesta leaves quickly (transit time 24–33 hours), digestion of cellulose dry matter is relatively low: 40–50% in Asian and 22–44% in African elephants.\n* **The caecum bioreactor:** The main site of cellulose breakdown is a giant caecum holding 150–200 litres (with contents up to 12% of body mass). Under anaerobic conditions at pH 6.2–6.8, a mixed consortium of anaerobic bacteria (Fibrobacter, Ruminococcus), ciliates and anaerobic fungi ferments plant polysaccharides."
+          },
+          {
+            "heading": "2. Biochemistry of volatile fatty acids and the pathogenesis of lactic acidosis",
+            "body": "### Volatile fatty acids and acidosis\nThe symbiotic microflora breaks cellulose and hemicellulose down into volatile fatty acids (VFA), which are absorbed through the walls of the large intestine and cover 50–70% of the elephant's basal energy need.\n\n**Normal physiological molar ratio of the main VFA:**\n* Acetate (acetic acid) ≈ 65–70%\n* Propionate (propionic acid) ≈ 15–20%\n* Butyrate (butyric acid) ≈ 10–12%\n\n**Pathogenesis of lactic acidosis:**\nStarch/sugars reach the caecum → Explosive growth of Streptococcus bovis / Lactobacillus → Lactic acid (D/L-lactate) builds up → pH falls < 5.5 (lactic acidosis) → Cellulose digesters die → Endotoxins released → Tympany, colic and laminitis\n\n1. **Acidification:** Adding high-starch grain concentrates (oats, barley, maize) or fruit with easily digested sugars means the starch is not broken down in time in the small intestine and is dumped into the caecum.\n2. **Explosive lactate production:** Rapid multiplication of starch-digesting bacteria brings excess lactic acid (D/L-lactate). The pH of caecal contents collapses below 5.5.\n3. **Endotoxaemia and tympany:** The acid environment kills cellulose-digesting bacteria and ciliates, releasing bacterial endotoxins (LPS). Frothy gas tympany, smooth muscle atony, toxic paresis and aseptic laminitis (pododermatitis) develop.\n\n[CLINICAL GUIDANCE]\n**Critical rule:**\nA fall in caecal pH below 5.5 causes irreversible death of the cellulose-digesting flora and release of endotoxins. Preventing acidosis is the foundation of elephant veterinary nutrition."
+          },
+          {
+            "heading": "3. Feeding rules: separating the rations",
+            "body": "### Morning vs midday ration\nTo prevent acidotic tympany, elephant veterinary nutrition has strict rules separating grain and fibrous feeds:\n\n**Morning ration (heat gelatinisation):**\n* Hard grain concentrates (oats, barley) must be steeped at length in boiling water at +100 °C for 2.5–3 hours under a lid.\n* Physiological purpose: High temperature destroys the crystalline structure of starch grains (gelatinisation), making them available to pancreatic amylase and ensuring full absorption of glucose in the small intestine without risk of spill into the caecum.\n\n**Midday ration (liquid mash):**\n* Consists only of sources of soluble and semi-soluble fibre: beet pulp, wheat bran, sunflower cake and grass meal.\n* Given as a warm liquid drench (temperature +25...+30 °C, dry matter to water 1:6...1:8).\n* 🛑 Absolute ban on dry grain in the daytime: Giving dry starchy concentrates in the afternoon and evening is strictly forbidden!\n\n[CLINICAL GUIDANCE]\n**Strict ban on daytime grain:**\nA second feed of starchy grain in the daytime dumps undigested starch into the caecum. This causes rapid lactic acidosis (pH < 5.5), death of the normal flora, frothy tympany (gas colic) and acute laminitis."
+          }
+        ]
+      },
+      "src_hash": "5771e66340eb"
+    },
+    {
+      "id": "lsn:anatomy/digestive-system-macroanatomy-and-vascularization-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:anatomy/microbiome-and-hindgut-fermentation-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:micro-hindgut-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What percentage ratio of the main volatile fatty acids (VFA: acetate, propionate, butyrate) forms in the elephant's caecum through microbial breakdown of lignocellulose?",
+        "options": [
+          "Acetate 65–75%, propionate 15–20%, butyrate 8–12%.",
+          "Acetate 20%, propionate 60%, butyrate 20%.",
+          "Butyrate 80%, acetate 10%, propionate 10%."
+        ],
+        "explanation": "Fermentation in the elephant's caecum follows the classic acetate pathway of hindgut fermenters: the molar share of acetate reaches 65–75%, typical of breakdown of structural polysaccharides (fibre), propionate 15–20%, butyrate 8–12% (Van Soest 1994; Clauss et al. 2003).\n\nSources: Van Soest (1994); Clauss et al. (2003)."
+      },
+      "src_hash": "1cbf57541b15"
+    },
+    {
+      "id": "ex:micro-hindgut-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of an adult elephant's basal metabolic energy supply (BMR) is covered by volatile fatty acids (VFA) absorbed through the lining of the caecum and colon?",
+        "options": [
+          "From 60% to 75% of all metabolic energy.",
+          "Less than 5%; the main energy comes as glucose from the stomach.",
+          "Exactly 100%; elephants do not absorb protein or fat."
+        ],
+        "explanation": "Thanks to the huge surface of the caecum and wide colon, elephants get up to 60–75% of their net metabolic energy purely from passive and protein-mediated absorption of short-chain fatty acids formed by microbial fermentation of fibre (Benedict 1936; Van Soest 1994).\n\nSources: Benedict (1936); Van Soest (1994)."
+      },
+      "src_hash": "19080e580689"
+    },
+    {
+      "id": "ex:micro-hindgut-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which microorganisms carry out the first mechanical and hydrolytic breakdown of lignified plant cell walls before the bacterial attack in the elephant's caecum?",
+        "options": [
+          "Obligately anaerobic chytrid fungi (Neocallimastix frontalis, Piromyces spp.), whose rhizomycelium physically tears open lignified walls.",
+          "Aerobic moulds of the genus Penicillium.",
+          "Saccharomyces cerevisiae yeasts that arrive with fruit."
+        ],
+        "explanation": "Anaerobic fungi of the phylum Neocallimastigomycota send rhizoids through dense lignified plant tissue, destroying the cuticle and the lignin–hemicellulose complex and opening the way for the cellulose-digesting bacteria Fibrobacter and Ruminococcus (Hungate 1966; Mackie et al. 2004).\n\nSources: Hungate (1966); Mackie et al. (2004)."
+      },
+      "src_hash": "ad77e019429f"
+    },
+    {
+      "id": "ex:micro-hindgut-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What function do methanogenic archaea of the family Methanobacteriaceae perform in the elephant's hindgut microbiome?",
+        "options": [
+          "They use up free hydrogen (H2), reducing CO2 to methane (CH4), which prevents H2 build-up and lifts the thermodynamic block on glycolysis.",
+          "They break food protein down into free essential amino acids.",
+          "They make hydrochloric acid to keep the caecum acidic."
+        ],
+        "explanation": "Build-up of free hydrogen inhibits microbial fermentation. Methanogenic archaea maintain interspecies hydrogen transfer (H2 interspecies transfer), reducing carbon dioxide to methane (CO2 + 4H2 -> CH4 + 2H2O) and keeping the anaerobic bioreactor in balance (Van Soest 1994; Mackie et al. 2004).\n\nSources: Van Soest (1994); Mackie et al. (2004)."
+      },
+      "src_hash": "c262f7292a84"
+    },
+    {
+      "id": "lsn:anatomy/microbiome-and-hindgut-fermentation-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:micro-hindgut-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why can't an elephant, with a huge symbiotic microbial biomass in its caecum, use the high-quality microbial protein the bacteria make?",
+        "options": [
+          "The caecum and colon lie behind the stomach and small intestine, and colonocytes can absorb only water, electrolytes and VFA, not amino acids and protein.",
+          "Bacterial protein contains a D-isomer of valine that is toxic to elephants.",
+          "Caecal ciliates secrete a poison that inactivates all proteases."
+        ],
+        "explanation": "Unlike ruminants, whose rumen microflora is digested in the abomasum and small intestine as a protein source, in hindgut fermenters microbial protein dies off beyond the ileum and leaves with the faeces, which makes elephants vulnerable to nitrogen shortage in the dry season (Van Soest 1994; Sukumar 1989).\n\nSources: Van Soest (1994); Sukumar (1989)."
+      },
+      "src_hash": "64bf2f6407b9"
+    },
+    {
+      "id": "ex:micro-hindgut-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the average pH values of the caecal contents and colon digesta of a healthy elephant?",
+        "options": [
+          "pH 6.2–6.8 (a weakly acid or near-neutral environment, best for cellulose digesters).",
+          "pH 1.5–2.5 (an extremely acid, stomach-like environment).",
+          "pH 8.5–9.5 (a strongly alkaline environment full of ammonia)."
+        ],
+        "explanation": "Symbiotic cellulose-digesting bacteria (Fibrobacter succinogenes, Ruminococcus flavefaciens) are sensitive to acidosis: a fall of pH below 6.0 blocks their cellulosomes. The buffering capacity of phosphates and bicarbonates in intestinal juice keeps pH at 6.2–6.8 (Van Soest 1994; Fowler & Mikota 2006).\n\nSources: Van Soest (1994); Fowler & Mikota (2006)."
+      },
+      "src_hash": "a15ba7428bc2"
+    },
+    {
+      "id": "ex:micro-hindgut-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What clinical condition develops in an elephant after a sudden excess of easily fermented carbohydrates (bread, sugar cane, ripe fruit)?",
+        "options": [
+          "Acute caecal acidosis (lactic acidosis), build-up of D-lactate, suppression of the symbiotic flora, endotoxic shock and tympany.",
+          "An instant hypoglycaemic crisis with convulsions.",
+          "Calcification of the colon walls with calcium carbonate."
+        ],
+        "explanation": "Quickly fermented sugars stimulate the multiplication of Streptococcus bovis and Lactobacillus, which produce lactic acid. pH falls below 5.5, ciliates and gram-negative cellulose digesters die, and cell wall lipopolysaccharides cause endotoxic shock and gut atony (Fowler & Mikota 2006).\n\nSources: Fowler & Mikota (2006)."
+      },
+      "src_hash": "12e4ea35edae"
+    },
+    {
+      "id": "ex:micro-hindgut-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the total length of the large intestine (caecum + colon + rectum) and the approximate volume of gut contents in an adult elephant?",
+        "options": [
+          "The large intestine is 10–14 m long, and total gut contents reach 400–600 litres.",
+          "The large intestine is 1.5 m long with a volume of 20 litres.",
+          "The large intestine reaches 85 m with a volume above 3000 litres."
+        ],
+        "explanation": "The elephant's large intestine is massive: a caecum 1.5–1.8 m long leads into loops of wide colon (up to 8–10 m long). Together with the small intestine and capacious stomach, the gut of an adult holds 400–600 litres of semi-liquid digesta (Benedict 1936; Fowler & Mikota 2006).\n\nSources: Benedict (1936); Fowler & Mikota (2006)."
+      },
+      "src_hash": "21898e19cd36"
+    },
+    {
+      "id": "lsn:anatomy/cardiovascular-system-and-hemodynamics-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:cardio-hemo-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which macroanatomical feature of the apex of the heart (*apex cordis*), rare among placental mammals, is found in all living elephants?",
+        "options": [
+          "No interventricular septum, with venous and arterial blood mixing in a single ventricle",
+          "A bifid (forked) apex with a deep interventricular notch separating the tips of the right and left ventricles",
+          "A massive heart bone (*os cordis*) in the fibrous ring of the mitral valve",
+          "A reversed (right-sided) aortic arch without a pericardium"
+        ],
+        "explanation": "The elephant heart has a clearly two-pointed (bifid) apex with a deep groove between the right and left ventricles. This trait links proboscideans with their closest marine relatives, the sirenians (Sirenia), within the clade Tethytheria."
+      },
+      "src_hash": "59d41d27abae"
+    },
+    {
+      "id": "ex:cardio-hemo-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What heart rate and systolic blood pressure at heart level are typical of an adult elephant standing at rest?",
+        "options": [
+          "A heart rate of about 25–35 beats a minute with a relatively high systolic pressure (about 150–180 mmHg) to overcome the hydrostatic column of blood",
+          "A heart rate of about 90–110 beats a minute at a pressure of 60/40 mmHg",
+          "A heart rate of about 5–8 beats a minute with regular physiological pauses of 20 seconds",
+          "A heart rate of about 55–65 beats a minute at exactly 100/60 mmHg"
+        ],
+        "explanation": "In line with body mass allometry, a standing elephant at rest has a heart rate of 25–35 beats/min (lying down it usually rises to 35–45 beats/min). To supply a brain high above the ground and overcome the resistance of a huge vascular bed, systolic pressure at the aortic root is kept above the average of small mammals (about 150–180 mmHg)."
+      },
+      "src_hash": "16cb949acfa5"
+    },
+    {
+      "id": "ex:cardio-hemo-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What haemodynamic function do the very dense, barely stretchable fascia and thick dermis of the lower limbs of an elephant perform?",
+        "options": [
+          "They completely cut off arterial blood to the foot when standing",
+          "They create high tissue counter-pressure (a \"natural compression sleeve\") that prevents gravitational swelling of the feet and eases venous return to the heart",
+          "They store up to 50 litres of lymph, replacing the spleen",
+          "They let oxygen be absorbed directly through the skin of the feet into the veins"
+        ],
+        "explanation": "The vertical column of blood in an elephant's limb creates considerable hydrostatic pressure in the veins of the lower parts. The dense fibrous fascial framework limits stretching of tissue, prevents fluid leaking into the interstitium and, together with muscle contraction in walking, works as a venous return pump."
+      },
+      "src_hash": "4b87a3afc4b7"
+    },
+    {
+      "id": "ex:cardio-hemo-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the vascular mechanism of the temperature-regulating function of the ears in the African savanna elephant (*Loxodonta africana*)?",
+        "options": [
+          "Evaporation of sweat through dense sweat glands on the inner side of the ear",
+          "Obligatory constriction of ear vessels in heat to insulate blood from warm air",
+          "Widening of a dense network of arteriovenous anastomoses under the thin ear skin, with convective cooling of blood during flapping",
+          "Direct heat exchange between ear cartilage and the air sacs of the skull"
+        ],
+        "explanation": "The elephant's ears are threaded with a branching network of surface vessels and arteriovenous shunts under thin (1–2 mm) skin. Under heat stress vasodilation sharply increases blood flow through the ears, and flapping creates a convective air current that cools venous blood before it returns to the body core."
+      },
+      "src_hash": "d4aa132991fd"
+    },
+    {
+      "id": "lsn:anatomy/cardiovascular-system-and-hemodynamics-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:cardio-hemo-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What arrangement of the venae cavae entering the right atrium have elephants retained, unlike most large placentals?",
+        "options": [
+          "No caudal vena cava at all, with all blood returning through the azygos vein",
+          "Two separate cranial (anterior) venae cavae, right and left, entering the right atrium independently",
+          "All systemic veins entering the left atrium first through a common venous collector",
+          "A single muscular venous heart in the abdomen"
+        ],
+        "explanation": "Elephants keep paired cranial venae cavae (right and left *vena cava cranialis*), which open into the right atrium separately without joining into one superior vena cava. This archaic feature of the embryonic venous system is typical of proboscideans and some other basal mammals."
+      },
+      "src_hash": "0741b15bd8b5"
+    },
+    {
+      "id": "ex:cardio-hemo-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does an adult elephant's heart weigh, and what share of total body mass does the myocardium make up?",
+        "options": [
+          "About 17–28 kg, roughly 0.4–0.5% of total body mass",
+          "About 120–150 kg, more than 3% of total body mass",
+          "About 3–4 kg, because circulation is maintained by the diaphragm",
+          "About 60–75 kg, four times the typical mammalian allometry"
+        ],
+        "explanation": "An adult elephant's heart weighs on average 17–28 kg (about 0.4–0.5% of body mass). This fully matches the classic isometric scaling of the heart in non-cursorial land mammals."
+      },
+      "src_hash": "bbc0697e449b"
+    },
+    {
+      "id": "ex:cardio-hemo-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is long lying on the side (lateral recumbency) extremely dangerous for haemodynamics and gas exchange during chemical immobilisation of an elephant?",
+        "options": [
+          "Lying on the side instantly closes the foramen ovale of the atrial septum",
+          "The massive gut and abdominal organs compress the caudal vena cava and the lower lung, reducing venous return, cardiac output and the ventilation–perfusion ratio",
+          "On the side, blood flow in the coronary arteries stops completely because the heart axis turns",
+          "The side position triggers a reflex spasm of the carotid arteries"
+        ],
+        "explanation": "The enormous mass of a food-filled gut (hundreds of kilograms) presses on the caudal vena cava when the elephant lies on its side and pushes the diaphragm, sharply limiting venous inflow to the right heart and shunting blood in the compressed lung. So during anaesthesia the aim is to move elephants to sternal position as soon as possible or to shorten immobilisation."
+      },
+      "src_hash": "4f860995f1b4"
+    },
+    {
+      "id": "ex:cardio-hemo-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What morphological feature sets elephant red blood cells apart from those of most other land herbivores?",
+        "options": [
+          "Elephant red cells have nuclei, like those of birds and amphibians",
+          "Elephant red cells are among the largest nucleus-free biconcave discs among mammals (mean diameter about 9.0–9.4 µm, MCV 105–120 fL)",
+          "Elephant red cells are extremely small (<2 µm) at a concentration above 20 million/µL",
+          "Elephant blood has no red cells, and oxygen is carried by free myoglobin in plasma"
+        ],
+        "explanation": "Elephants have the largest (or among the largest) nucleus-free red cells of placentals: their diameter is 9.0–9.4 µm (compare ~7.2 µm in humans and ~4–5 µm in small ruminants), while the concentration of red cells per volume of blood is relatively low (~2.5–4.0 × 10⁶/µL)."
+      },
+      "src_hash": "d3d9c808c960"
+    },
+    {
+      "id": "lsn:anatomy/urogenital-system-and-reproductive-anatomy-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The female's oestrous cycle and two LH peaks",
+        "cards": [
+          {
+            "heading": "A long cycle",
+            "body": "According to a 1998 review of cycle hormones in elephants (Asian and African), the whole cycle lasts about 15–16 weeks. Of these, 8–11 weeks are the luteal phase and 4–6 weeks the shorter interluteal (follicular) period."
+          },
+          {
+            "heading": "Two LH peaks",
+            "body": "The interluteal period has two separate peaks of luteinising hormone (LH) 3 weeks apart, but the rise in progesterone is linked only to the second. The number of ovulations varies; accessory corpora lutea without signs of ovulation probably form in every cycle."
+          }
+        ]
+      },
+      "src_hash": "8a392c7dc394"
+    },
+    {
+      "id": "ex:step-3-13-1-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long is the oestrous cycle of female elephants?",
+        "options": [
+          "4–6 weeks",
+          "8–11 weeks",
+          "15–16 weeks",
+          "20–24 weeks"
+        ],
+        "explanation": "According to a 1998 review the whole cycle lasts about 15–16 weeks: the luteal phase takes 8–11 weeks and the interluteal (follicular) period 4–6 weeks.",
+        "option_notes": [
+          "That is the length of the interluteal period, not the whole cycle.",
+          "That is the length of the luteal phase, not the whole cycle.",
+          null,
+          "Too long for the whole cycle."
+        ]
+      },
+      "src_hash": "ebec0caa29d7"
+    },
+    {
+      "id": "ex:anat-estrus-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many LH peaks occur in the interluteal period of the female elephant's cycle and how are they spaced?",
+        "options": [
+          "One peak, followed at once by ovulation",
+          "Two peaks 3 weeks apart; progesterone rises after the second",
+          "Three peaks in a row a few days apart",
+          "No peaks: ovulation happens without an LH surge"
+        ],
+        "explanation": "In the interluteal period two LH peaks are separated by three weeks, and the rise in progesterone is linked only to the second.",
+        "option_notes": [
+          "There is not just one peak.",
+          null,
+          "The interval is weeks, not days.",
+          "LH surges have been described in elephants."
+        ]
+      },
+      "src_hash": "2ac693673976"
+    },
+    {
+      "id": "ex:anat-estrus-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long does the luteal phase of the female elephant's cycle last?",
+        "options": [
+          "4–6 weeks",
+          "8–11 weeks",
+          "15–16 weeks",
+          "3 weeks"
+        ],
+        "explanation": "The luteal phase takes 8–11 weeks; the whole cycle is about 15–16 weeks and the shorter interluteal period 4–6 weeks.",
+        "option_notes": [
+          "That is the length of the interluteal (follicular) period.",
+          null,
+          "That is the length of the whole cycle.",
+          "That is the interval between the two LH peaks."
+        ]
+      },
+      "src_hash": "8a2f3eb50c82"
+    },
+    {
+      "id": "lsn:anatomy/urogenital-system-and-reproductive-anatomy-legacy",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "From the old course: further reading (not verified)",
+        "cards": [
+          {
+            "heading": "1. The oestrous cycle and the double LH peak",
+            "body": "### Architecture of the oestrous cycle\nThe reproductive physiology of female proboscideans (Loxodonta africana and Elephas maximus) differs radically from that of other land mammals. The oestrous cycle of female elephants is the longest of all land animals, **14–16 weeks** (112–116 days on average).\n\n**Follicular phase (4–6 weeks):**\nMarked by a unique two-wave surge of luteinising hormone (LH):\n\n1. First wave (anLH, anovulatory LH peak): Occurs in week 1–2 of the follicular phase. The LH surge stimulates follicle growth and induces vocal and behavioural signs of oestrus (Estrous Walk, Estrous Rumble) but **does not lead to ovulation**.\n\n2. Second wave (ovLH, ovulatory LH peak): Occurs exactly **21 days (3 weeks)** after the first peak. This second LH surge causes true ovulation of the dominant follicle and formation of the corpus luteum.\n\n**Luteal phase (8–12 weeks):**\nMarked by high secretion of progestagens (mainly 5α-pregnanes such as 5α-pregnane-3,20-dione), which keep the endometrium ready for implantation."
+          },
+          {
+            "heading": "2. Maintaining a 22-month pregnancy",
+            "body": "### Endocrinology of pregnancy and accessory corpora lutea\nPregnancy in elephants lasts **18–22 months** (650–660 days on average).\n\n**Endocrinology of accessory corpora lutea:**\nUnlike most mammals, in which the placenta takes over the main role in progesterone secretion in the second half of pregnancy, in elephants the key source of progestagens throughout all 22 months remains the **corpora lutea**. Under constant waves of luteinisation of anovulatory follicles, from **2 to 26 accessory corpora lutea** form in the ovaries.\n\n**Baseline progestagen level:**\nSerum 5α-pregnane concentration stays steadily high at **5–15 ng/mL** throughout pregnancy.\n\n[CLINICAL GUIDANCE]\n**Pregnancy monitoring:**\nRegular measurement of serum progestagens (5α-pregnanes) confirms pregnancy and tracks its progress. A level below 5 ng/mL early on indicates a threat of pregnancy loss."
+          }
+        ]
+      },
+      "src_hash": "c5c1f3686ade"
+    },
+    {
+      "id": "lsn:anatomy/urogenital-system-and-reproductive-anatomy-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:anatomy/sensory-umwelt-and-multimodal-perception-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Laryngeal acoustics, infrasound and the physics of Rayleigh surface waves",
+        "cards": [
+          {
+            "heading": "1. Laryngeal acoustics, infrasound and the physics of Rayleigh surface waves",
+            "body": "### Biophysics of infrasound production and acoustic-seismic coupling\nThe elephant's vocal apparatus is of unique size: the vocal cords reach **7.5–10.0 cm** in length, 4–5 times those of a human.\n\n* **Frequency range:** The fundamental frequency (f₀) of infrasonic calls (*rumbles*) is **10–20 Hz** at a sound pressure level of up to **103–117 dB** at 1 metre.\n* **Acoustic-seismic coupling:** During low-frequency calling, strong air vibrations are mechanically passed into the soil, generating surface **Rayleigh waves**.\n* **Speed of travel:** In the upper soil layers Rayleigh waves travel at **248–264 m/s** (in air ~340 m/s). Low attenuation of seismic waves gives a communication radius of up to **16 kilometres**.\n\n```\n    Laryngeal call (10–20 Hz, 117 dB)\n                      │\n       ┌──────────────┴──────────────┐\n       ▼                             ▼\nAirborne wave (340 m/s)       Seismic Rayleigh wave (248–264 m/s)\nRadius: 3–5 km                Radius: up to 16 km\n```\n\n| Wave parameter | Air channel | Seismic channel (Rayleigh waves) |\n| :--- | :--- | :--- |\n| **Frequency (f₀)** | **14–24 Hz** | **10–20 Hz** |\n| **Speed in medium** | **~340 m/s** | **248–264 m/s** |\n| **Reception range** | **3–5 km** (depends on wind and inversion) | **Up to 16 km** (stable in the ground) |\n| **Main receptors** | Basilar membrane of the cochlea | Pacinian corpuscles of feet and trunk |"
+          },
+          {
+            "heading": "2. Anatomy of Pacinian corpuscles and the double pathway of seismic reception",
+            "body": "### The anatomical complex of seismic reception\nElephants perceive microseismic ground vibrations through two parallel neuroanatomical channels.\n\n```\n                  Seismic Rayleigh wave from the soil\n                                 │\n         ┌───────────────────────┴───────────────────────┐\n         ▼                                               ▼\n1. Somatosensory pathway                        2. Bone conduction\n(Pacinian corpuscles of foot/trunk)             (Talus ──► Temporomandibular joint)\n         │                                               │\n         ▼                                               ▼\nNerve trunks (n. plantaris)                     Auditory ossicles ──► Cochlea\n         │                                               │\n         ▼                                               ▼\nSomatosensory cortex                            Auditory cortex (A1)\n```\n\n1. **Pacinian corpuscles (*Corpuscula lamellosa*):** Specialised encapsulated mechanoreceptors sensitive to vibration of **20–300 Hz** (peak sensitivity at 250 Hz). Clusters lie in the digital cushion fat pad of the foot and the tip of the trunk.\n2. **Bone conduction:** The seismic impulse passes through the talus and tibia, pelvic girdle, spine and temporal bone straight to the ossicles of the inner ear (malleus, incus, stapes), bypassing the eardrum.\n3. **The behaviour of \"seismic freezing\":** On receiving a seismic signal, elephants freeze, press the trunk to the ground and shift body weight onto 3 legs (tripod stance), increasing ground contact."
+          },
+          {
+            "heading": "3. Vocal names and the spectral ethogram",
+            "body": "### Cognitive acoustics and individual addressing\nStudies by Pardo et al. (2024) showed that African savanna elephants (*Loxodonta africana*) use individual acoustic structures that work as **vocal names**.\n\n* **Addressing a call:** A rumble addressed to a particular individual has a specific acoustic profile, unlike signals to other herd members. When a recording is played back, the addressee replies at once while others ignore the call.\n* **Spectral differences between rumbles:**\n  * *Musth rumble:* Low f₀ (~14 Hz), deep amplitude modulation, high energy in the first formant (F₁).\n  * *Estrous rumble:* A series of pulsing signals made by a female after mating.\n  * *Alarm / contact rumble:* Rich in harmonics, allowing the group to be recognised at 2–5 km.\n\n[CLINICAL GUIDANCE]\n**Acoustic-ecological rules for enclosures:**\nLow-frequency vibrations from heavy construction machinery, compressors and traffic (10–50 Hz) are perceived by elephants as seismic danger signals. Elephant houses must be designed with vibration isolation of the foundation (polyurethane damping pads) to prevent chronic sensory distress and stereotypies."
+          }
+        ]
+      },
+      "src_hash": "e4565f72f5df"
+    },
+    {
+      "id": "ex:step-3-17-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which neuroanatomical pathway for seismic signals lets an elephant perceive ground vibration directly in the auditory cortex, bypassing the mechanoreceptors under the foot skin?",
+        "options": [
+          "Bone conduction through the skeleton of the foot, the tibia and temporal bones to the auditory ossicles",
+          "The optic nerve through the photoreceptors of the retina",
+          "Olfactory conduction through the vomeronasal organ",
+          "The vagus nerve through stretch receptors of the stomach"
+        ],
+        "explanation": "Bone conduction passes seismic waves from the talus and tibia straight to the ossicles of the middle ear and the cochlea.",
+        "option_notes": [
+          null,
+          "Wrong! Retinal photoreceptors detect the light spectrum, not seismic Rayleigh waves.",
+          "Wrong! The vomeronasal organ handles chemical communication by pheromones, not acoustics.",
+          "Wrong! The vagus nerve supplies internal organs and does not carry a seismic audio signal."
+        ]
+      },
+      "src_hash": "0aad4273b1ac"
+    },
+    {
+      "id": "ex:step-3-17-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Sensory distress from construction vibration",
+        "situation": "Pile driving has started 100 metres from the enclosure (ground vibration 15–30 Hz). The elephants keep \"seismic freezing\", stand still, show alarm, refuse food and sway stereotypically. How do you stop the sensory trauma?",
+        "options": [
+          {
+            "text": "Give the elephants sedatives and leave them in the same enclosure while building goes on",
+            "feedback": "Wrong! Sedation does not reduce the seismic exposure, it only depresses the central nervous system. Chronic vibration will cause neurosis and exhaustion."
+          },
+          {
+            "text": "Stop the construction work, move the elephants to an indoor enclosure with a vibration-isolated sand floor (1.5 m layer) and carry out an acoustic audit",
+            "feedback": "Clinically correct! A thick layer of loose dry sand and damping pads absorb Rayleigh waves and remove the source of sensory distress."
+          }
+        ]
+      },
+      "src_hash": "e209f4f279ad"
+    },
+    {
+      "id": "ex:mini-sensory-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what happens to an elephant's low-frequency rumble besides travelling through the air?",
+        "options": [
+          "It turns into a smell that the wind carries over the savanna",
+          "It dies out completely in the air and travels no further",
+          "It passes into the soil and creates surface Rayleigh waves",
+          "It is amplified by water in the trunk and goes up into the sky"
+        ],
+        "explanation": "Air vibrations during low-frequency calling pass into the soil and create surface Rayleigh waves; according to the lesson this is why such a signal can be picked up not only by the ears."
+      },
+      "src_hash": "f17b1b4f0794"
+    },
+    {
+      "id": "ex:mini-sensory-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, which two channels help an elephant perceive ground vibration?",
+        "options": [
+          "Receptors in the feet and trunk, and conduction through bone to the auditory ossicles",
+          "Only sight and the trunk's sense of smell",
+          "Only vibrations felt through the teeth while chewing",
+          "The skin of the ears and the tip of the tail, which catch the ground's tremor"
+        ],
+        "explanation": "The lesson describes two parallel pathways: vibration-sensitive Pacinian corpuscles in the foot and trunk, and bone conduction, by which the impulse reaches the auditory ossicles."
+      },
+      "src_hash": "cd27847a4b19"
+    },
+    {
+      "id": "ex:mini-sensory-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does the lesson report about the study by Pardo and colleagues (2024) on savanna elephant rumbles?",
+        "options": [
+          "All elephant rumbles are exactly alike and do not depend on the addressee",
+          "Elephants make no sounds at all below the range humans can hear",
+          "Elephants answer only calls recorded on video, not the sound",
+          "A rumble addressed to a particular elephant has a distinct acoustic profile"
+        ],
+        "explanation": "According to the lesson, a rumble directed at a particular individual has a different acoustic profile, and it is the addressee who responds. This is the result of a single study, and the course material is not yet verified."
+      },
+      "src_hash": "f03c55ffd97a"
+    },
+    {
+      "id": "lsn:anatomy/sensory-umwelt-and-multimodal-perception-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "tm:step-3-9-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Hindgut fermentation",
+        "definition": "A strategy of digesting fibre in the caecum and colon, after the small intestine."
+      },
+      "src_hash": "84d933688a64"
+    },
+    {
+      "id": "tm:step-3-9-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Lactic acidosis",
+        "definition": "A fall in caecal pH below 5.5 caused by build-up of D/L-lactate when starch spills over. It kills cellulose digesters and causes endotoxaemia."
+      },
+      "src_hash": "b28c7fb06e29"
+    },
+    {
+      "id": "tm:step-3-9-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Starch gelatinisation",
+        "definition": "Heat treatment of grain at +100 °C for 2.5–3 hours to destroy the crystalline structure of starch and allow its absorption in the small intestine."
+      },
+      "src_hash": "58c9720d7f0b"
+    },
+    {
+      "id": "tm:step-3-9-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "VFA",
+        "definition": "Volatile fatty acids (acetate 65–70%, propionate 15–20%, butyrate 10–12%): the main energy substrate, covering 50–70% of an elephant's basal need."
+      },
+      "src_hash": "1ba0a18010c1"
+    },
+    {
+      "id": "tm:step-1-1-3#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Muscular hydrostat",
+        "definition": "An organ made only of muscle and the hydrostatic pressure of incompressible tissue fluid, working without skeletal support."
+      },
+      "src_hash": "2d580227a782"
+    },
+    {
+      "id": "tm:step-1-1-3#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Flaccid trunk syndrome",
+        "definition": "Paralysis of the trunk caused by damage to the facial nerve or severe systemic intoxication."
+      },
+      "src_hash": "c894c78f6ed0"
+    },
+    {
+      "id": "tm:step-1-1-3#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Infraorbital nerve",
+        "definition": "An enlarged branch of the trigeminal nerve providing temporal and tactile sensation of the trunk."
+      },
+      "src_hash": "f74804e474b8"
+    },
+    {
+      "id": "tm:step-3-18-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Pleural obliteration",
+        "definition": "Fibrous fusion of the visceral and parietal pleural layers that prevents capillary barotrauma during snorkelling."
+      },
+      "src_hash": "6a37f5f354af"
+    },
+    {
+      "id": "tm:step-3-18-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Pharyngeal pouch",
+        "definition": "An anatomical pouch of the pharynx holding up to 4.5 L at the base of the tongue, used as a water reservoir."
+      },
+      "src_hash": "a2e150d57bf6"
+    },
+    {
+      "id": "tm:step-3-17-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Rayleigh waves",
+        "definition": "Seismic surface waves (10–20 Hz) arising in the soil when an elephant calls and travelling at 248–264 m/s."
+      },
+      "src_hash": "972d998e353f"
+    },
+    {
+      "id": "tm:step-3-17-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Pacinian corpuscles",
+        "definition": "Vibration mechanoreceptors (20–300 Hz) in the fat pad of the foot and the tip of the elephant's trunk."
+      },
+      "src_hash": "d1da2b2b7725"
+    },
+    {
+      "id": "tm:step-3-17-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Seismic freezing",
+        "definition": "An elephant standing motionless, with weight on 3 legs and trunk pressed to the ground, to receive a seismic signal."
+      },
+      "src_hash": "fa83e90319ba"
+    },
+    {
+      "id": "tm:step-3-17-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Vocal names",
+        "definition": "Individually addressed infrasonic rumbles used by African elephants to call particular group members."
+      },
+      "src_hash": "381e2a027ebb"
+    },
+    {
+      "id": "tm:step-3-5-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Digital cushion",
+        "definition": "A wedge-shaped mass of springy fat lobules in a three-dimensional framework of collagen and elastic fibres between the phalanges and the horny sole."
+      },
+      "src_hash": "038ac6462df6"
+    },
+    {
+      "id": "tm:step-3-5-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Plexus venosus plantaris",
+        "definition": "The deep venous plexus of the sole, squeezed by the digital cushion on stepping to push blood towards the heart."
+      },
+      "src_hash": "91320bda49e9"
+    },
+    {
+      "id": "tm:step-3-5-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Digitigrady",
+        "definition": "Walking on the toes with the phalanges inclined at 45–60° and not touching the ground directly."
+      },
+      "src_hash": "0eed20335472"
+    },
+    {
+      "id": "tm:step-3-19-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Diploe pneumatisation",
+        "definition": "Growth of cellular bone of the skull up to 30–40 cm thick, lowering head weight while keeping muscle attachment area."
+      },
+      "src_hash": "d10ade6dc5e5"
+    },
+    {
+      "id": "tm:step-3-19-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Schreger pattern",
+        "definition": "A criss-cross pattern of dentinal tubules in a tusk, with angles >105°–115° in elephants and <70°–82° in mammoths."
+      },
+      "src_hash": "6d6773f98c59"
+    },
+    {
+      "id": "tm:step-3-19-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Mesial drift",
+        "definition": "A horizontal conveyor replacing 6 successive generations of molars as they wear down."
+      },
+      "src_hash": "dcf339afbb9f"
+    },
+    {
+      "id": "tm:step-3-19-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Senile cachexia",
+        "definition": "The natural limit of an elephant's life (60–65 years), when the VI set of molars, M3, is completely worn down."
+      },
+      "src_hash": "64925e7c8091"
+    },
+    {
+      "id": "tm:step-3-13-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "anLH (anovulatory LH peak)",
+        "definition": "The first LH surge in week 1–2 of the follicular phase. It stimulates follicle growth but does not lead to ovulation."
+      },
+      "src_hash": "fedfed8bee78"
+    },
+    {
+      "id": "tm:step-3-13-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "ovLH (ovulatory LH peak)",
+        "definition": "The second LH surge, 21 days after anLH. It causes true ovulation of the dominant follicle."
+      },
+      "src_hash": "90397f050ae0"
+    },
+    {
+      "id": "tm:step-3-13-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Accessory corpora lutea",
+        "definition": "Extra corpora lutea (2–26 of them) formed by waves of luteinisation. They maintain a 22-month pregnancy."
+      },
+      "src_hash": "6b803fb7fb23"
+    },
+    {
+      "id": "tm:step-3-13-1-4#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "5α-pregnanes",
+        "definition": "The main progestagens of female elephants (5α-pregnane-3,20-dione). Baseline level 5–15 ng/mL throughout pregnancy."
+      },
+      "src_hash": "27987c447ff6"
+    }
+  ]
+}
