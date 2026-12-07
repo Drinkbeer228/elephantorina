@@ -22,11 +22,13 @@ function load<T>(path: string): Promise<T> {
 }
 
 /** Текст статьи: отдельный файл, чтобы не скачивать всю библиотеку сразу. */
-export const loadArticle = async (id: string): Promise<string> => {
+export const loadArticle = async (id: string, lang: Lang = 'ru'): Promise<{ text: string; title: string | null; translated: boolean }> => {
   const m = await loadManifest();
-  const r = await fetch(`${base()}content/articles/${id}.md?v=${m.version}`);
+  const en = lang === 'en' ? await load<Record<string, string>>('content/articles-en/index.json').catch(() => null) : null;
+  const translated = !!en && id in en;
+  const r = await fetch(`${base()}content/${translated ? 'articles-en' : 'articles'}/${id}.md?v=${m.version}`);
   if (!r.ok) throw new Error(`${id}: ${r.status}`);
-  return r.text();
+  return { text: await r.text(), title: translated ? en[id] || null : null, translated };
 };
 export const loadManifest = async (): Promise<Manifest> => {
   const m = await load<Manifest>('content/manifest.json');

@@ -18,7 +18,10 @@ if (terr.length) throw new Error(`В переводах ${terr.length} ошиб�
 const raw = { ...buildSiteData(set, 'tmp'), i18n: buildLangData(set) };
 const articles = join(ROOT, 'content', 'articles');
 const articleHash = createHash('sha1');
-for (const f of readdirSync(articles, { recursive: true, encoding: 'utf8' }).filter((x) => x.endsWith('.md')).sort()) articleHash.update(f).update(readFileSync(join(articles, f)));
+const mdFiles = (dir: string) => readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((x) => x.endsWith('.md')).sort();
+for (const f of mdFiles(articles)) articleHash.update(f).update(readFileSync(join(articles, f)));
+const articlesEn = join(ROOT, 'content', 'articles-en');
+for (const f of mdFiles(articlesEn)) articleHash.update(`en/${f}`).update(readFileSync(join(articlesEn, f)));
 const version = createHash('sha1').update(articleHash.digest('hex')).update(JSON.stringify(raw)).digest('hex').slice(0, 10);
 const data = buildSiteData(set, version);
 const langs = buildLangData(set);
@@ -27,6 +30,9 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'courses'), { recursive: true });
 const w = (p: string, x: unknown) => writeFileSync(join(out, p), JSON.stringify(x));
 cpSync(articles, join(out, 'articles'), { recursive: true });
+cpSync(articlesEn, join(out, 'articles-en'), { recursive: true });
+// Какие статьи переведены и как называются: без списка сайт не отличит отсутствующий файл от страницы-заглушки.
+w('articles-en/index.json', Object.fromEntries(mdFiles(articlesEn).map((f) => [f.replace(/\\/g, '/').slice(0, -3), /^title: (['"])(.*)\1$/m.exec(readFileSync(join(articlesEn, f), 'utf8'))?.[2] ?? ''])));
 w('manifest.json', data.manifest);
 w('glossary.json', data.glossary);
 w('id-map.json', data.idMap);

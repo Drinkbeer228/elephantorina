@@ -124,11 +124,11 @@ export function ArticlePage({ id }: { id: string }) {
   const p = useProgress();
   const man = useAsync(loadManifest, []);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
-  const text = useAsync(() => loadArticle(id), [id]);
+  const text = useAsync(() => loadArticle(id, lang), [id, lang]);
   const back = { to: href.library(), label: t('lib.title') };
   if (man.state === 'loading' || text.state === 'loading') return <Page back={back}><Loading /></Page>;
   if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
-  const title = man.value.sources.find((s) => s.library_book_id === id)?.title ?? id;
+  const title = (text.state === 'ready' ? text.value.title : null) ?? man.value.sources.find((s) => s.library_book_id === id)?.title ?? id;
   const section = man.value.legacyBooks[id];
   if (!articleOpen(section, p)) {
     const c = man.value.courses.find((x) => x.slug === section!.course)!;
@@ -142,7 +142,7 @@ export function ArticlePage({ id }: { id: string }) {
   return (
     <Page title={title} back={back}>
       <p><StatusBadge status="draft" /> <span className="mut small">{t('article.draft')}</span></p>
-      <ArticleBody key={id} source={text.value} notesTitle={t('article.notes')} />
+      <div lang={text.value.translated ? 'en' : 'ru'}><ArticleBody key={`${id}:${lang}`} source={text.value.text} notesTitle={t('article.notes')} /></div>
     </Page>
   );
 }
