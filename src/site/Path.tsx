@@ -6,7 +6,7 @@ import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, 
 import { IconArrowLeft, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, type Pose } from './icons';
 import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
 import { GOALS, goalOf } from './gamify';
-import { unitProgress } from './header';
+import { courseColor, unitProgress } from './header';
 import { LottieScene } from './LottieScene';
 import { ModulePicker } from './ModulePicker';
 import { PlayerCard } from './Player';
@@ -20,16 +20,6 @@ import { CHEST_XP, LESSON_XP, REPEAT_XP, mistakeCount, openChest, streak, type P
 import { THEMES, setTheme, useTheme, type Theme } from './theme';
 import { CountsBar, ErrorBox, LangSwitch, Loading, Page, Sheet, StatusBadge, TransBadge } from './ui';
 
-const UNIT_COLORS = [
-  'var(--green)',
-  '#a259e6',
-  '#00a896',
-  'var(--blue)',
-  '#e85d99',
-  '#ea7a1a',
-  'var(--terra)',
-  '#5c7cfa',
-];
 const UNIT_POSES: Pose[] = ['onward', 'hello', 'curious', 'explain', 'joy', 'threeq', 'thinking', 'side'];
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
@@ -128,7 +118,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   const activeUi = course.units.findIndex((u) => u.id === activeUnitId);
   const activeUnit = course.units[Math.max(0, activeUi)] ?? course.units[0]!;
-  const activeColor = UNIT_COLORS[Math.max(0, activeUi) % UNIT_COLORS.length];
+  const activeColor = courseColor(moduleN - 1 + Math.max(0, activeUi));
   const activeUt = locUnitTitle(activeUnit, ov);
 
 
@@ -162,7 +152,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       {course.units.map((u, ui) => {
         const mine = nodes.filter((n) => n.unitIndex === ui);
         const before = nodes.filter((n) => n.unitIndex < ui).length;
-        const color = UNIT_COLORS[ui % UNIT_COLORS.length];
+        const color = courseColor(moduleN - 1 + ui);
         const unitHasCur = mine.some((n) => n.id === current?.id);
         const mascotNodeIdx = !unitHasCur && mine.length >= 2 ? Math.floor(mine.length / 2) : -1;
         const PAD_TOP = 20;
@@ -317,7 +307,8 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
     );
   }
   const ut = locUnitTitle(unit, ov);
-  const color = UNIT_COLORS[ui % UNIT_COLORS.length];
+  // Тот же цвет, что у раздела на «Пути»: первый раздел — цвет модуля в списке.
+  const color = courseColor(man.value.courses.findIndex((x) => x.slug === course.slug) + ui);
   const sources = new Map(man.value.sources.map((s) => [s.id, s]));
   const src = unit.library_book_id ? sources.get(`src:elephantology/${unit.library_book_id}`) : undefined;
 
