@@ -8,6 +8,7 @@ import { IconBolt, Mascot } from './icons';
 import { href } from './logic';
 import { playBad, playFinish, playOk, playTap } from './sound';
 import { Page, Progress, StatusBadge } from './ui';
+import { WhoGame } from './WhoGame';
 
 function saveScore(id: string, score: number): void {
   try {
@@ -23,6 +24,11 @@ function saveScore(id: string, score: number): void {
 /** Тренажёры существуют только на русском: тексты ситуаций отмечены языком, интерфейс вокруг — на выбранном. */
 export function Practice({ id }: { id?: string }) {
   const { t, tp } = useT();
+  if (id === 'who') return <WhoGame />;
+  return <PracticeList id={id} t={t} tp={tp} />;
+}
+
+function PracticeList({ id, t, tp }: { id?: string } & Pick<ReturnType<typeof useT>, 't' | 'tp'>) {
   const trainer = getTrainer(id);
   if (!trainer) {
     const rec = loadTrainerRecords();
@@ -32,6 +38,11 @@ export function Practice({ id }: { id?: string }) {
           <p className="mut" style={{ flex: 1, margin: 0 }}>{t('practice.intro')}</p>
           <LottieScene src="anim/owl.json" size={140} />
         </div>
+        <a className="who-card" href={href.practice('who')}>
+          <img src={`${import.meta.env.BASE_URL}img/practice/savanna-front.jpg`} alt="" width={800} height={597} />
+          <span><b>{t('who.title')}</b><span className="small mut">{t('who.sub')}</span></span>
+        </a>
+        <h2>{t('practice.keepers')}</h2>
         <div className="grid practice-grid">
           {TRAINERS.map((x) => (
             <a key={x.id} className="course" href={href.practice(x.id)} lang="ru">
