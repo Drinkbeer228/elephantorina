@@ -392,6 +392,7 @@ export const en: Record<Key, Msg> = {
   'path.chestReady': 'Your reward is waiting',
   'path.chestOpened': 'This chest is already open',
   'path.chestOpen': 'Open: +{n} XP',
+  'path.next': 'Next',
   'path.toTop': 'Back to top',
   'path.sectionsAria': 'Jump to course sections',
   'path.jumpHere': 'Jump here',

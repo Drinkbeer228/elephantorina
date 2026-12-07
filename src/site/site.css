@@ -694,3 +694,10 @@ h3{font-size:16px;margin:.8em 0 .3em}
 @keyframes find-miss{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.4)}}
 .find-hint{position:absolute;width:50%;height:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(240,180,40,.45),rgba(240,180,40,0))}
 .find-hintbtn{margin-right:auto;padding:0 14px}
+
+/* Карточка следующего модуля в конце пути */
+.next-module{margin:24px 14px 90px;padding:24px 20px;text-align:center;border:2px solid var(--line);border-radius:18px}
+.next-module-tag{display:inline-block;padding:3px 12px;border-radius:8px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.next-module h2{margin:14px 0 6px;color:var(--mut)}
+.next-module p{margin:0 0 18px;color:var(--mut)}
+.next-module .btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--blue);border-color:color-mix(in srgb,var(--blue) 75%,#000);color:#fff;text-transform:uppercase}
