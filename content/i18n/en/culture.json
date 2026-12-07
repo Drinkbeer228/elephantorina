@@ -1,0 +1,1177 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:culture/china-elephant-retreat-and-environmental-history-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Historical biogeography: elephants in the Yellow River basin and the Shang dynasty (~1300 BCE)",
+        "cards": [
+          {
+            "heading": "1. Historical biogeography: elephants in the Yellow River basin and the Shang dynasty (~1300 BCE)",
+            "body": "### 3000 years of ecological retreat (Mark Elvin, 2004)\nIn the Bronze Age (Shang dynasty, ~1300–1000 BCE) the Asian elephant (*Elephas maximus*) lived in northern China as far as **36° N (the Yellow River basin)**, where the climate was humid with subtropical forests.\n\n* **Archaeological and linguistic evidence:**\n  * The character for \"elephant\" (*Xiàng* 象) appears on Shang dynasty oracle bones.\n  * Bronze ritual vessels shaped like elephants and military use of elephants in the armies of the Shang state.\n* **Gradual southward shift of range:**\n  Over 3000 years of continuous farming colonisation the range retreated **hundreds of kilometres south**, shrinking to southern Yunnan province (Xishuangbanna prefecture).\n\n```\n Yellow River basin (36° N, Shang dynasty) ──► 3000 years of ploughing for farms\n                                                              │\n                                                              ▼\n Retreat to the Yangtze River ──► Pushed into Yunnan (Xishuangbanna, ~300 animals)\n```"
+          },
+          {
+            "heading": "2. Two drivers of displacement: climate cooling vs human ploughing",
+            "body": "### The debate: climate or farming pressure?\nThe historian Mark Elvin showed that the key force pushing elephants out was not simply climate change but a triad of human factors.\n\n1. **Large-scale forest clearance for farmland:**\n   * Expanding rice paddies and ploughing of valleys destroyed the continuous tropical and subtropical forest cover.\n2. **Seasonal and military killing:** Elephants were destroyed for ivory, to protect crops and for use in the military campaigns of the Han, Tang and Song dynasties.\n3. **Climatic drying and cooling (Little Ice Age):** Cooling pushed back the limit of tropical vegetation, but it was people who deprived elephants of the ecological corridors needed to adapt.\n\n| Historical period | Northern limit of range | Regions | Main driver of the shift |\n| :--- | :--- | :--- | :--- |\n| **Shang dynasty (~1300 BCE)** | **36° N** (Yellow River basin) | Henan, Shandong | Subtropical climate, moist forests |\n| **Tang dynasty (618–907)** | **30° N** (Yangtze basin) | Yangtze River, Zhejiang | Large-scale forest clearance for rice |\n| **Ming/Qing dynasties (1368–1911)**| **23° N** (Guangdong) | South China, Guangxi | Population density and military killing |\n| **Today (XXI century)** | **21° N** (Xishuangbanna, Yunnan) | Isolated refugia | **Remnant population (~300 animals)** |"
+          },
+          {
+            "heading": "3. The great migration of 2020–2021 and today's Xishuangbanna reserve",
+            "body": "### Return northward: the march of the Yunnan elephants\nIn 2020–2021 a herd of 15 Asian elephants from Xishuangbanna National Nature Reserve made an unprecedented march north of more than **500 kilometres**, passing the outskirts of Kunming.\n\n* **Ecological causes of the march:**\n  1. Fragmentation of refugia by rubber (*Hevea brasiliensis*) and Pu'er tea plantations.\n  2. Successful protection (numbers rose from 140 to ~300), causing local overshoot of carrying capacity.\n* **Lessons of historical ecology:** The great migration showed the species' surviving spatial memory and the urgent need for cross-border corridors between China and Laos.\n\n[HISTORICAL GUIDANCE]\n**The conclusion of historical ecology:**\nThe history of the elephants' retreat in China shows that human destruction of habitat can push an ecologically flexible species 15° of latitude over a few thousand years. Protecting the remnant population in Yunnan requires strict control of monoculture plantations."
+          }
+        ]
+      },
+      "src_hash": "aaedb9fbb02b"
+    },
+    {
+      "id": "ex:step-9-51-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Mark Elvin's research in historical ecology (Mark Elvin, 2004), how far north did the range of Asian elephants reach in the Bronze Age (Shang dynasty, ~1300 BCE)?",
+        "options": [
+          "To 36° N (the Yellow River basin in northern China)",
+          "To the Arctic Circle",
+          "Elephants never lived in China, only in India",
+          "The range was limited to Hainan Island"
+        ],
+        "explanation": "3000 years ago Asian elephants lived as far as the Yellow River basin (36° N), as bronze vessels and Shang oracle bones confirm.",
+        "option_notes": [
+          null,
+          "Wrong! Asian elephants do not live at the Arctic Circle.",
+          "Wrong! In antiquity China had huge elephant populations.",
+          "Wrong! The range covered all of central and southern China."
+        ]
+      },
+      "src_hash": "5f69f29627b0"
+    },
+    {
+      "id": "ex:step-9-51-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Ecology simulator: why a herd wandered in Yunnan",
+        "situation": "A herd of Asian elephants left a reserve and went 500 km north into densely populated areas. An official says the elephants fled because of a sudden outbreak of madness. An ecologist says the cause was fragmentation of primary forest by monoculture plantations and rising population density. What is the correct scientific explanation?",
+        "options": [
+          {
+            "text": "Agree with the official: the herd's behaviour is abnormal deviation",
+            "feedback": "Wrong! The behaviour of wild animals is purposeful and driven by the search for food and territory."
+          },
+          {
+            "text": "Reject that! The march was caused by loss of primary forest to rubber plantations and growth of the protected herd (carrying capacity exceeded)",
+            "feedback": "Scientifically correct! Fragmentation by monocultures and a growing population forced the herd to look for new feeding grounds."
+          }
+        ]
+      },
+      "src_hash": "ea86edb1ccb6"
+    },
+    {
+      "id": "ex:mini-china-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, where did Asian elephants live in the Shang dynasty?",
+        "options": [
+          "Only in southern China, in today's Yunnan province",
+          "There were no elephants in China then",
+          "Only on the sea coast, where the climate is warm and mild",
+          "In northern China, as far as the Yellow River basin"
+        ],
+        "explanation": "In the Bronze Age elephants lived in northern China, up to the Yellow River basin; their character appears on Shang oracle bones."
+      },
+      "src_hash": "6d691f959193"
+    },
+    {
+      "id": "ex:mini-china-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what does Mark Elvin consider most important in pushing elephants out of China?",
+        "options": [
+          "Only climate cooling and the Little Ice Age",
+          "Human actions: clearing forests for farmland and killing",
+          "Epidemics that destroyed all the herds over centuries",
+          "Elephants migrating south in search of warmer pastures"
+        ],
+        "explanation": "According to the lesson, forest clearance for farms and destruction of elephants played the key role, not climate alone."
+      },
+      "src_hash": "36a0e60b1aa3"
+    },
+    {
+      "id": "ex:mini-china-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, why did elephants from Xishuangbanna head north in 2020–2021?",
+        "options": [
+          "They followed a herd of domestic elephants from the south",
+          "Predators that had become too numerous drove them out",
+          "Plantations broke up their habitat, and numbers had grown",
+          "Water around the reserve ran out completely"
+        ],
+        "explanation": "The refugia are broken up by plantations, and successful protection raised numbers beyond the capacity of the habitat."
+      },
+      "src_hash": "74e4263d22e7"
+    },
+    {
+      "id": "lsn:culture/china-elephant-retreat-and-environmental-history-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:culture/historical-anthropology-and-cultural-domestication-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Capturing wild elephants and its price",
+        "cards": [
+          {
+            "heading": "The khedda in Myanmar",
+            "body": "One way of dealing with human–elephant conflict in Myanmar was to capture whole herds by the khedda system. The herd was lured into a stockade and taming began on the spot. Tamed elephants worked hauling timber, retired at 55 and were then cared for by the state for the rest of their lives."
+          },
+          {
+            "heading": "Ban on the khedda",
+            "body": "Capture by khedda was formally banned in Myanmar in 1985, but small captures under strict state control were allowed until 2013. Their purpose was mainly to catch elephants involved in conflict with people, not to replenish the workforce."
+          },
+          {
+            "heading": "The price of capture",
+            "body": "Records of 5150 elephants from Myanmar timber camps showed that wild-caught elephants died more often than captive-born ones, whatever the capture method. Elephants captured and tamed at an older age suffered more extra mortality than those captured and tamed young. The raised risk was felt even several years after capture and taming."
+          }
+        ]
+      },
+      "src_hash": "18410251d022"
+    },
+    {
+      "id": "ex:hist-anthro-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did a study of Myanmar timber camps (Lahdenperä and colleagues, 2018) show about wild-caught elephants?",
+        "options": [
+          "Caught elephants lived longer than captive-born ones because they were hardier",
+          "Mortality depended on the capture method and was higher with herd capture",
+          "Caught elephants died more often than captive-born ones, whatever the capture method",
+          "There was no difference in mortality: capture did not affect elephants' lives"
+        ],
+        "explanation": "Wild-caught elephants died more often than captive-born ones, and this did not depend on the capture method. Elephants caught at an older age fared especially badly.",
+        "option_notes": [
+          "The opposite: mortality was higher in the caught ones.",
+          "The differences did not depend on the capture method.",
+          null,
+          "Capture noticeably raised mortality."
+        ]
+      },
+      "src_hash": "33571dea10e6"
+    },
+    {
+      "id": "ex:hist-anthro-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Mar's review (2024), how did capture by khedda work in Myanmar?",
+        "options": [
+          "Elephants were put to sleep one by one and taken to centres for training",
+          "The herd was lured into a stockade and taming began on the spot",
+          "Each elephant was noosed at a water hole and trained a year later",
+          "The herd was driven into forests where it was watched without interference"
+        ],
+        "explanation": "Khedda meant capturing whole herds: they were lured into a stockade and taming began at once. The elephants then worked hauling timber.",
+        "option_notes": [
+          "Khedda captured whole herds, not single elephants.",
+          null,
+          "Khedda took the whole herd, and taming began at once.",
+          "Khedda was capture, not observation."
+        ]
+      },
+      "src_hash": "f8979a99be36"
+    },
+    {
+      "id": "ex:hist-anthro-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What role did specially trained \"kumki\" elephants play in the traditional system of capturing and training wild elephants in South Asia?",
+        "options": [
+          "Physically blocking and buffering the aggression of captured wild animals: kumkis held a wild elephant between their flanks, stopping it from knocking down the fence and protecting handlers on foot while tethers were put on.",
+          "Imitating mating calls to lure males into nets.",
+          "Finding underground water for the capture camp."
+        ],
+        "explanation": "Kumkis are the elite of working elephants (usually large, steady tuskless males or strong females). Without their mass and discipline mahouts could not safely approach an enraged wild elephant; kumkis took the blows, pushed back aggressive animals and literally led the captive on a rope to camp (Sanderson 1878; Trautmann 2015).\n\nSources: Sanderson (1878); Trautmann (2015); Elephants and Kings."
+      },
+      "src_hash": "7da1c741a602"
+    },
+    {
+      "id": "ex:hist-anthro-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which very ancient Sanskrit treatise of the IV century BCE (attributed to Kautilya) contains detailed state rules for classifying elephants, daily rations, capture and veterinary care?",
+        "options": [
+          "The Arthashastra, which defined the office of superintendent of elephants (Hastyadhyaksha) and set the death penalty for killing a wild elephant in royal preserves.",
+          "The Kama Sutra.",
+          "The Rigveda."
+        ],
+        "explanation": "In the Arthashastra elephants were treated as the main strategic resource of the Mauryan state (the core of military power). Kautilya recorded strict rules for protecting elephant forests (hastivana), rations of grain, oil and grass, and veterinary supervision (Trautmann 2015; Sukumar 2003).\n\nSources: Trautmann (2015); Kautilya's Arthashastra; Sukumar (2003)."
+      },
+      "src_hash": "3e0a836e0854"
+    },
+    {
+      "id": "ex:cult-capture-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what age did tamed elephants in Myanmar retire from logging and pass into state care?",
+        "options": [
+          "At 25, when growth ended",
+          "At 35, in their prime",
+          "At 55",
+          "At 75, when they could no longer walk"
+        ],
+        "explanation": "The elephants hauled timber and retired at 55, after which the state cared for them for the rest of their lives.",
+        "option_notes": [
+          "The elephants worked considerably longer.",
+          "The elephants worked considerably longer.",
+          null,
+          "The elephants retired earlier."
+        ]
+      },
+      "src_hash": "85a1852e58eb"
+    },
+    {
+      "id": "ex:cult-capture-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who suffered more from raised mortality after capture in Myanmar camps?",
+        "options": [
+          "Elephants captured and tamed at an older age",
+          "Elephants captured and tamed when young",
+          "Only males: female mortality did not change",
+          "All equally: age at capture played no part"
+        ],
+        "explanation": "Elephants captured and tamed at an older age showed a greater rise in mortality than those caught young. The effect was similar for males and females.",
+        "option_notes": [
+          null,
+          "The young coped better with capture.",
+          "The harmful effect was similar in both sexes.",
+          "Age at capture strongly affected mortality."
+        ]
+      },
+      "src_hash": "ceee6eec6455"
+    },
+    {
+      "id": "lsn:culture/historical-anthropology-and-cultural-domestication-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Taming, temples and tourist camps",
+        "cards": [
+          {
+            "heading": "Taming calves",
+            "body": "About a quarter of Asian elephants live in captivity, and more than 90 % of them are tamed and in the care of mahouts. In Myanmar the physiology of 41 calves was followed in the first 10 days of taming and six months later and compared with 16 control animals."
+          },
+          {
+            "heading": "Stress in the first days",
+            "body": "In the first days of taming, calves' measures rose by 50–70 % (faecal glucocorticoid metabolites, cortisol, glucose), by 135 % (heterophil to lymphocyte ratio) and by more than 500 % (creatine kinase): signs of raised stress. Some measures stabilised within 7–10 days and others took longer, indicating mostly acute stress."
+          },
+          {
+            "heading": "Temple and private elephants of Tamil Nadu",
+            "body": "A study of 140 captive elephants in three management systems in Tamil Nadu (India): private, temple and Forest Department. Most private (82 %) and temple (95 %) owners kept a single elephant without contact with others of its kind. Stereotypies were found in 49 % of temple, 26 % of private and 6 % of Forest Department elephants."
+          },
+          {
+            "heading": "Thai tourist camps",
+            "body": "The conclusion that the great majority of captive elephants are abused often rests on anecdote rather than scientific data. The authors of a review conclude that not all tourist activities harm elephants, but management must meet physical, physiological and psychological needs, and decisions should be based on objective data."
+          }
+        ]
+      },
+      "src_hash": "08184f706419"
+    },
+    {
+      "id": "ex:hist-anthro-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did measurements of calf physiology during taming in Myanmar show (Crawley and colleagues, 2024)?",
+        "options": [
+          "The measures did not differ from control animals: taming was calm",
+          "Stress measures rose sharply in the first days and mostly stabilised within 7–10 days",
+          "The measures fell and stayed low for all six months of observation",
+          "The measures rose gradually and peaked only after a month"
+        ],
+        "explanation": "In the first days of taming stress measures rose: by 50–70 % for cortisol and glucose and by more than 500 % for creatine kinase. Some measures stabilised within 7–10 days.",
+        "option_notes": [
+          "The calves' measures rose noticeably.",
+          null,
+          "The measures rose in the first days rather than fell.",
+          "The rise came in the first days, not at the end of the month."
+        ]
+      },
+      "src_hash": "d1ae2965a491"
+    },
+    {
+      "id": "ex:hist-anthro-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What cultural and religious role do white elephants (albino or leucistic, \"chang phueak\") play in the Buddhist monarchic tradition of Thailand and Myanmar?",
+        "options": [
+          "Sacred symbols of supreme royal legitimacy, the cosmic prosperity of the state and the rule of a Chakravartin (righteous Buddhist ruler); they are freed from all work and kept in royal quarters.",
+          "They were used only to plough poor people's rice paddies.",
+          "They were sacrificed to mountain spirits at every full moon."
+        ],
+        "explanation": "In the Theravada tradition the white elephant (with pale skin, pale nails and iris) is sacred: according to legend the Buddha entered the womb of Queen Maya in the form of a white elephant. Finding a white elephant was a sign of the highest blessing on the reigning monarch and required handing it to the sovereign (Trautmann 2015; Sukumar 2011).\n\nSources: Trautmann (2015); Sukumar (2011); The Story of Asia's Elephants."
+      },
+      "src_hash": "afbaf329cd8f"
+    },
+    {
+      "id": "ex:hist-anthro-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the study of elephant keeping in Tamil Nadu (Vanitha and colleagues, 2011) show about temple elephants?",
+        "options": [
+          "Temple elephants are kept in large herds and have the fewest stereotypies",
+          "Most temples had a single elephant, and it showed stereotypies most often",
+          "Temple elephants were healthier than Forest Department elephants",
+          "Temple elephants were kept in pairs and showed no stereotypies"
+        ],
+        "explanation": "Most temple owners kept a single elephant without contact with others, and the share of elephants with stereotypies was highest in temples of the three systems.",
+        "option_notes": [
+          "The opposite: the elephants are kept singly.",
+          null,
+          "Forest Department elephants, with more contact, proved healthier.",
+          "Stereotypies were most common in temple elephants."
+        ]
+      },
+      "src_hash": "4529e51d46db"
+    },
+    {
+      "id": "ex:hist-anthro-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the fundamental crisis of the traditional institution of mahoutship in South Asia in the XXI century?",
+        "options": [
+          "Loss of hereditary continuity and deep ethnobiological knowledge: low pay drives experienced mahouts away, and low-skilled temporary workers who overuse harsh force take their place.",
+          "Government bans on any voice commands.",
+          "Complete disappearance of elephants from all religious institutions of Asia."
+        ],
+        "explanation": "Historically a mahout spent decades with one elephant, forming a social bond between species based on trust and hundreds of subtle voice and touch commands. In the modern age of commercialisation the system of passing on knowledge broke down, leading to more cruelty, injury and death of both elephants and mahouts (Trautmann 2015; Sukumar 2011).\n\nSources: Trautmann (2015); Sukumar (2011); Fowler & Mikota (2006)."
+      },
+      "src_hash": "459017ad94c6"
+    },
+    {
+      "id": "ex:cult-welfare-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do Bansiddhi and colleagues (2020) conclude about elephants in Thai tourist camps?",
+        "options": [
+          "All tourist activities are harmful and the camps should be closed",
+          "Not all activities are harmful, but management to meet elephants' needs and objective data are required",
+          "Welfare of elephants in camps is no different from that in the wild",
+          "Elephant welfare cannot be assessed, so it is not worth studying"
+        ],
+        "explanation": "The authors conclude that not all tourist activities are bad for elephants, but management must meet physical, physiological and psychological needs and decisions should rest on objective data.",
+        "option_notes": [
+          "The authors stress that not all activities are harmful.",
+          null,
+          "The authors draw no such conclusion.",
+          "On the contrary, the authors call for relying on objective data."
+        ]
+      },
+      "src_hash": "2c4e46686414"
+    },
+    {
+      "id": "ex:cult-welfare-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which of the three keeping systems in Tamil Nadu was the share of elephants with stereotypies lowest?",
+        "options": [
+          "In the temple system",
+          "In the private system",
+          "In the Forest Department system",
+          "The same in all three"
+        ],
+        "explanation": "Stereotypies were found in 49 % of temple, 26 % of private and 6 % of Forest Department elephants; the department kept elephants in larger groups.",
+        "option_notes": [
+          "Here the share was highest.",
+          "The share was intermediate, not lowest.",
+          null,
+          "The shares differed greatly."
+        ]
+      },
+      "src_hash": "d2cd71128b98"
+    },
+    {
+      "id": "lsn:culture/historical-ivory-trade-and-exploitation-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Ivory carving: a very ancient art",
+        "cards": [
+          {
+            "heading": "Figurines from Hohle Fels",
+            "body": "Three figurines of mammoth ivory were found in Hohle Fels Cave in the Swabian Jura of south-western Germany. They give new evidence that figurative art appeared more than 30 000 years ago. Among the finds are the oldest known depiction of a bird, a sculpture of a half-human, half-animal being and an animal most like a horse."
+          },
+          {
+            "heading": "A very ancient tradition",
+            "body": "The Aurignacian sculptures of the Swabian Jura belong to one of the oldest traditions of figurative art in the world. The author considers the Upper Danube an important centre of cultural innovation in the early Upper Palaeolithic."
+          }
+        ]
+      },
+      "src_hash": "a76f66b5e61e"
+    },
+    {
+      "id": "ex:ivory-hist-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was found in Hohle Fels Cave in the Swabian Jura (Conard, 2003), and what does it show?",
+        "options": [
+          "Elephant tusks with counting notches about 5 000 years old",
+          "Three mammoth ivory figurines: figurative art appeared more than 30 000 years ago",
+          "A Bronze Age horse carved in elephant ivory brought from Africa",
+          "Three elephant skeletons whose tusks had been cut off with stone knives"
+        ],
+        "explanation": "Three mammoth ivory figurines were found in the cave: a bird, a half-human, half-animal being and an animal like a horse. They show that figurative art appeared more than 30 000 years ago.",
+        "option_notes": [
+          "The finds are far older, and they are figurines, not notched tusks.",
+          null,
+          "The figurines were made of mammoth ivory locally, not brought from Africa.",
+          "These are carved figurines, not skeletons."
+        ]
+      },
+      "src_hash": "54b49917bcc1"
+    },
+    {
+      "id": "ex:ivory-hist-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which microscopic feature on a cross-section of tusk dentine (Schreger lines) lets forensic scientists reliably tell the ivory of modern elephants (*Loxodonta*, *Elephas*) from woolly mammoth (*Mammuthus*) tusk?",
+        "options": [
+          "In modern elephants the outer angles where Schreger lines cross are obtuse (>115°), while in mammoths they are acute (<90°)",
+          "Mammoths have no Schreger lines at all, and the tusk has a porous tubular structure",
+          "In modern elephants Schreger lines are coloured blue by copper salts",
+          "In mammoths Schreger lines run strictly parallel to the long axis without crossing"
+        ],
+        "explanation": "The crossing pattern of dentinal tubules in a tusk cross-section forms Schreger lines. The outer crossing angle (nearer the cementum) is usually obtuse (115–140°) in African and Asian elephants and acute (usually 65–90°) in the extinct woolly mammoth, a key diagnostic test at customs."
+      },
+      "src_hash": "26f64c9c64f4"
+    },
+    {
+      "id": "ex:ivory-hist-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In terms of dental histology, what tissue forms most of an elephant tusk?",
+        "options": [
+          "Modified trabecular skull bone without a collagen matrix",
+          "Pure crystalline enamel up to 15 cm thick across the whole tusk",
+          "Mineralised dentine (type I collagen and hydroxyapatite) around a central pulp cavity, with enamel present only as a thin cap on the tip in young elephants",
+          "Compacted keratin homologous to rhinoceros horn"
+        ],
+        "explanation": "Proboscidean tusks are continuously growing upper second incisors ($I^2$). Their bulk is highly organised dentine covered outside by a thin layer of cementum; true enamel forms only a small temporary cap on the very tip of the erupting tusk, which soon wears off."
+      },
+      "src_hash": "c2245441fa0d"
+    },
+    {
+      "id": "ex:ivory-hist-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which industrial demand in XIX century Europe and North America became the main driver of the large caravan trade in East African ivory through Zanzibar?",
+        "options": [
+          "Mass production of piano keys, billiard balls, combs, fans and cutlery handles",
+          "Use of dentine as a mineral fertiliser in farming",
+          "Smelting hydroxyapatite for railway steam boilers",
+          "Making surgical joint prostheses for hospitals"
+        ],
+        "explanation": "The growth of the middle class in the XIX century created huge demand for ivory goods, above all piano key coverings, turned billiard balls and fancy goods. This drove Swahili-Arab caravans deep into East and Central Africa, closely entwined with the slave trade to carry the heavy tusks to the coast."
+      },
+      "src_hash": "e4256df686b0"
+    },
+    {
+      "id": "ex:cult-ivory-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What images are among the finds from Hohle Fels Cave?",
+        "options": [
+          "A mammoth, an elephant and a rhinoceros carved on the cave walls",
+          "A bird, a half-human, half-animal being and an animal like a horse",
+          "Three identical elephant figures with raised trunks",
+          "Human faces on tusks covered with red ochre"
+        ],
+        "explanation": "The finds include the oldest known depiction of a bird, a half-human, half-animal sculpture and an animal most like a horse.",
+        "option_notes": [
+          "The figures are carved from ivory, not on the cave walls.",
+          null,
+          "No elephants are named among the finds.",
+          "The abstract says nothing about ochre."
+        ]
+      },
+      "src_hash": "9114dde24db3"
+    },
+    {
+      "id": "lsn:culture/historical-ivory-trade-and-exploitation-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Illegal killing and the price of ivory",
+        "cards": [
+          {
+            "heading": "How it was measured",
+            "body": "A 2014 study combined field counts of carcasses and demographic data from a well-studied elephant population in Samburu (Kenya) with data from the CITES programme across Africa. This separated illegal losses from natural deaths."
+          },
+          {
+            "heading": "Samburu: price and China",
+            "body": "In Samburu illegal killing of elephants rose sharply after 2008. It correlated strongly with the local black market price of ivory and with rising seizures of ivory bound for China."
+          },
+          {
+            "heading": "Scale across the continent",
+            "body": "Continental data showed that the rate of illegal killing in 2010–2012 was unsustainable for the species: in 2011 it reached about 8 %, some 40 000 elephants a year, and probably reduced the species by about 3 %. Forest elephants of Central Africa declined throughout the decade."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "The authors conclude that current ivory consumption is unsustainable. It was the most complete assessment of illegal ivory harvest at the time."
+          }
+        ]
+      },
+      "src_hash": "edf29c0ecb02"
+    },
+    {
+      "id": "ex:ivory-hist-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "The search for a cheap substitute for ivory in billiard balls in the 1860s led John Wesley Hyatt to create which first commercially successful thermoplastic?",
+        "options": [
+          "High-density polyethylene",
+          "Celluloid (cellulose nitrate plasticised with camphor)",
+          "Polytetrafluoroethylene (Teflon)",
+          "Vulcanised silicone"
+        ],
+        "explanation": "In response to a prize for a synthetic substitute for ivory billiard balls, the American inventor John Wesley Hyatt patented celluloid (from nitrocellulose and camphor) in 1869–1870. Although celluloid began the plastics industry, elite demand for real ivory lasted more than another century."
+      },
+      "src_hash": "655a3202b488"
+    },
+    {
+      "id": "ex:ivory-hist-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What key international legal decision did the CITES Conference of the Parties take in 1989 (in force from January 1990) in response to the catastrophic decline of African elephants in the 1970–1980s?",
+        "options": [
+          "Moving the African elephant to CITES Appendix I and introducing a global ban on international commercial ivory trade",
+          "Handing all elephant shooting rights to a single state monopoly",
+          "Allowing unlimited tusk trade provided each item is stamped",
+          "Removing elephants from all CITES lists in favour of national quotas regardless of borders"
+        ],
+        "explanation": "In the 1970–1980s commercial poaching more than halved African elephant numbers (from ~1.3 million to ~600 thousand). In October 1989 all populations of *Loxodonta africana* were moved to CITES Appendix I, which banned international commercial ivory trade and for a time stabilised many populations in the 1990s."
+      },
+      "src_hash": "ab593cbb7128"
+    },
+    {
+      "id": "ex:ivory-hist-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are the legal \"one-off sales\" of government ivory stocks under CITES (in 1999 to Japan and in 2008 to China and Japan) sharply criticised by conservation specialists?",
+        "options": [
+          "The ivory sold quickly dissolved in transit because of high humidity",
+          "A legal market channel made it harder for customs to identify illegal ivory, reduced social stigma and stimulated speculative demand, coinciding with the poaching surge of 2009–2014",
+          "The sales crashed black market prices to zero and made poaching pointless",
+          "All government stores turned out to consist of plastic imitations"
+        ],
+        "explanation": "After several southern African populations were placed in Appendix II and one-off auctions held (1999 and 2008), many econometric and forensic studies pointed to growing legal and \"laundered\" demand: legal trade masked freshly poached shipments, which deepened the crisis of 2009–2014 and led to the closure of domestic markets in China (2017), the USA and other countries."
+      },
+      "src_hash": "dade122cd86a"
+    },
+    {
+      "id": "ex:ivory-hist-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What threat to control of the illegal ivory trade comes from the legal collection and sale of fossil woolly mammoth tusks from thawing Siberian permafrost?",
+        "options": [
+          "Fossil mammoth tusks are radioactive and dangerous to carvers",
+          "Mammoth ivory trades legally outside CITES limits and is often used as cover to launder illegal ivory of modern elephants when there is no morphological (Schreger angle) or radiocarbon examination",
+          "Mammoth tusks genetically recombine with the ivory of living elephants when stored together",
+          "Export of mammoth ivory is completely banned by the 1959 international Arctic treaty"
+        ],
+        "explanation": "Because the extinct *Mammuthus primigenius* is not regulated by CITES, carvings and blanks without bark can be passed off as \"mammoth ivory\" to legalise poached modern elephant tusks. Measuring Schreger line angles, radiocarbon analysis ($^{14}\\text{C}$ for the \"bomb peak\" after the 1950s) and DNA barcoding expose the fraud."
+      },
+      "src_hash": "c682cebef08a"
+    },
+    {
+      "id": "ex:cult-ivory-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the rise of illegal elephant killing in Samburu after 2008 correlate with most strongly?",
+        "options": [
+          "With the black market price of ivory and rising seizures of ivory bound for China",
+          "With the number of tourists visiting the reserve in the rainy season",
+          "With droughts and food shortage on the reserve's pastures",
+          "With a rise in elephant numbers in the area and their going into fields"
+        ],
+        "explanation": "Illegal killing rose sharply after 2008 and correlated strongly with the local black market price and with rising seizures of ivory bound for China.",
+        "option_notes": [
+          null,
+          "The authors do not write of a link with tourism.",
+          "The rise was linked with the price of ivory, not climate.",
+          "The rise was linked with the ivory market, not conflict in fields."
+        ]
+      },
+      "src_hash": "2c3e15d9e7c5"
+    },
+    {
+      "id": "ex:cult-ivory-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What general conclusion do Wittemyer and colleagues (2014) draw about current ivory consumption?",
+        "options": [
+          "It is sustainable as long as the trade remains illegal",
+          "It is confirmed to be unsustainable for African elephants",
+          "It has almost no effect on elephant numbers in Africa",
+          "It is dangerous only for small isolated populations"
+        ],
+        "explanation": "The authors conclude that current ivory consumption is unsustainable: the rate of illegal killing in 2010–2012 was unsustainable for the species.",
+        "option_notes": [
+          "The conclusion is the opposite: consumption is unsustainable.",
+          null,
+          "The authors link it with a continental decline in numbers.",
+          "These are continental estimates, not about small populations."
+        ]
+      },
+      "src_hash": "f5707eb0c55c"
+    },
+    {
+      "id": "lsn:culture/sacred-white-elephants-inbreeding-and-captive-genetics-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. The sacred status of Chang Samkhan and the idea of the righteous ruler (Chakravartin)",
+        "cards": [
+          {
+            "heading": "1. The sacred status of Chang Samkhan and the idea of the righteous ruler (Chakravartin)",
+            "body": "### Sacred ethnography and statehood in Southeast Asia\nIn the culture and Buddhist tradition of Southeast Asian countries (Thailand, Myanmar, Laos, Cambodia) the **\"white elephant\" (*Chang Samkhan*)** was historically not merely a rare animal but the highest sacred symbol of the legitimacy of royal power.\n\n* **The Chakravartin:** In Buddhist cosmology, owning a sacred white elephant confirmed that the ruler was a righteous emperor \"turning the wheel of dharma\".\n* **Canonical features of a sacred elephant:**\n  1. Pink or light brown skin when wet.\n  2. Yellow pearly or pale iris.\n  3. White or pale nails on the feet (5 on the front and 4 on the hind).\n  4. Pale hair on ears and tail.\n* **Financial and political burden:** Keeping a *Chang Samkhan* required a huge retinue, golden ornaments and rituals, which gave rise to the idiom of a \"white elephant\": a ruinous gift that cannot be put to work and cannot be refused.\n\n```\n   A pinkish pale animal is found (Chang Samkhan) ──► Check of 7 sacred canonical features\n                                                                       │\n                                                                       ▼\n   Royal title and lifelong care ──► Legitimation of the monarch's power (Chakravartin)\n```"
+          },
+          {
+            "heading": "2. Molecular genetics of colour forms: leucism vs oculocutaneous albinism",
+            "body": "### The genetic nature of hypopigmentation in Elephas maximus\nScientifically, so-called \"white elephants\" are not true albinos.\n\n1. **Leucism / hypopigmentation:**\n   * Most \"white elephants\" have **leucism**, partial or complete loss of pigment cells in the skin due to mutations in genes governing migration of neural crest cells (*KIT*, *EDNRB*, *MITF*).\n   * *Phenotype:* The skin is pinkish grey or marbled, but the eyes keep normal pigment and normal sight.\n2. **Oculocutaneous albinism (*OCA*):**\n   * A rare autosomal recessive mutation in tyrosinase genes (*TYR* or *TYRP1*) blocking melanin synthesis with a normal number of pigment cells.\n   * *Clinical picture:* No skin pigment at all, pink iris, fear of light (*photophobia*) and greater vulnerability to sunburn dermatitis and melanoma in the tropics.\n\n| Genetic form | Causal locus | Skin pigment | Iris | Light sensitivity |\n| :--- | :--- | :--- | :--- | :--- |\n| **Normal type** | Usual genotypes | Dark grey / black | Dark brown | Normal resistance |\n| **Leucism (Chang Samkhan)** | *KIT / EDNRB / MITF* | Pinkish marbled | Brown or pale | Moderate sensitivity |\n| **Albinism (OCA)** | *TYR / TYRP1* | Entirely pink | Red / pink | **Extreme photophobia** |"
+          },
+          {
+            "heading": "3. \"White elephant\" diplomacy and today's move to protected contact",
+            "body": "### The evolution of captive keeping: from royal stables to protected contact\nHistorically white elephants caused bloody wars (for example the Burmese-Siamese war of 1563, the \"War over the White Elephant\"). In the XXI century the approach to keeping any elephant in captivity has been fundamentally revised.\n\n* **\"White diplomacy\":** Using rare animals as gifts between states (like China's \"panda diplomacy\").\n* **The Protected Contact (PC) standard:**\n  * A complete rejection of dominance and traditional harsh tools (*bullhook / ankus*).\n  * All work of vets and keepers is done behind a protective barrier with **positive reinforcement** and clicker training.\n  * The animals present their feet for care voluntarily, allow blood to be taken from ear veins and ultrasound to be done.\n\n[VETERINARY GUIDANCE]\n**Protocol for keeping hypopigmented animals:**\nElephants with leucism or albinism in zoos and rescue centres must have shaded enclosures, protection from direct ultraviolet (UV) light and mineral mud baths to prevent sunburn dermatitis."
+          }
+        ]
+      },
+      "src_hash": "96a0176b2d66"
+    },
+    {
+      "id": "ex:step-9-48-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the main genetic and clinical difference between leucism (typical of most sacred \"white elephants\", Chang Samkhan) and true oculocutaneous albinism (OCA)?",
+        "options": [
+          "Leucism causes partial loss of skin pigment cells while the eyes stay pigmented, whereas albinism is a block of melanin synthesis (TYR mutation) with a pink iris and severe photophobia",
+          "Leucism occurs only in birds and albinism only in elephants",
+          "Albinos live to 150 years and leucistic animals die on the day of birth",
+          "There are no genetic or clinical differences between them"
+        ],
+        "explanation": "Leucism is due to faulty migration of pigment cells into the skin (the eyes stay pigmented), while albinism blocks the enzyme tyrosinase (TYR), depriving eyes and skin of pigment entirely.",
+        "option_notes": [
+          null,
+          "Wrong! Leucism is widespread in all classes of mammals.",
+          "Wrong! Albinism does not lengthen life.",
+          "Wrong! These are two fundamentally different genetic conditions."
+        ]
+      },
+      "src_hash": "2a4859c07daf"
+    },
+    {
+      "id": "ex:step-9-48-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Veterinary simulator: keeping a hypopigmented calf in captivity",
+        "situation": "A calf with pale pinkish skin (leucism) has arrived at a rehabilitation centre. An old keeper suggests training it with a hook (ankus) and keeping it in the open sun to \"toughen\" the skin. The vet insists on protected contact and mud baths. Who is right?",
+        "options": [
+          {
+            "text": "Agree with the keeper: the sun will toughen the pinkish skin and the hook will teach discipline",
+            "feedback": "Wrong! Direct ultraviolet will burn the hypopigmented skin and cause dermatitis, and the ankus will cause psychological trauma."
+          },
+          {
+            "text": "Support the vet! Move to protected contact with clicker training and provide mud baths and shelters to protect the sensitive skin from the sun",
+            "feedback": "Scientifically correct! Mud baths act as a natural sun barrier for leucistic skin, and protected contact ensures psychological wellbeing."
+          }
+        ]
+      },
+      "src_hash": "45013522ae00"
+    },
+    {
+      "id": "ex:mini-white-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what did owning a \"white elephant\" mean in Southeast Asian countries?",
+        "options": [
+          "A symbol of the ruler's lawful power",
+          "A sign of the wealth of traders and merchants",
+          "A reward given to the best warriors",
+          "A sign that war was about to break out"
+        ],
+        "explanation": "According to the lesson, the white elephant was the highest sacred symbol of the legitimacy of royal power."
+      },
+      "src_hash": "4af73db62453"
+    },
+    {
+      "id": "ex:mini-white-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what is the colouring of \"white elephants\" most often due to?",
+        "options": [
+          "True albinism with red eyes and fear of light",
+          "White clay with which elephants coat themselves",
+          "Greying with age that appears in all old elephants",
+          "Leucism, that is, loss of some pigment cells of the skin"
+        ],
+        "explanation": "Most \"white elephants\" have leucism rather than true albinism: the eyes keep normal pigment."
+      },
+      "src_hash": "2b914ea48aaf"
+    },
+    {
+      "id": "ex:mini-white-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what does the Protected Contact standard involve in work with captive elephants?",
+        "options": [
+          "Work in the same enclosure with harsh tools",
+          "Work behind a protective barrier with positive reinforcement",
+          "Abandoning all procedures, including foot examination",
+          "Work only at night while the elephants sleep and do not interfere"
+        ],
+        "explanation": "Protected contact means working behind a barrier, without dominance, with positive reinforcement and clicker training; the elephants take part in procedures voluntarily."
+      },
+      "src_hash": "b92e924e856e"
+    },
+    {
+      "id": "lsn:culture/sacred-white-elephants-inbreeding-and-captive-genetics-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:culture/war-elephants-history-tactics-and-veterinary-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:war-eleph-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What main tactical and psychological function did war elephant corps serve in the armies of the Hellenistic states (Seleucids, Ptolemies) and Carthage in the III–II centuries BCE?",
+        "options": [
+          "Psychological shock (terror of infantry) and disruption of enemy cavalry: horses unused to the particular smell, trumpeting and sight of elephants panicked and stopped obeying their riders.",
+          "Carrying heavy siege catapults directly on their backs.",
+          "Digging trenches under fortress walls with their tusks."
+        ],
+        "explanation": "The main military effect of war elephants was tactical terror. Cavalry horses of antiquity without special training felt instinctive horror at the smell and roar of elephants, which let elephants break flanks and put enemy cavalry to flight (Scullard 1974; Kistler 2006; Trautmann 2015).\n\nSources: Scullard (1974); The Elephant in the Greek and Roman World; Kistler (2006); Trautmann (2015)."
+      },
+      "src_hash": "3acd6928b75f"
+    },
+    {
+      "id": "ex:war-eleph-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which kind of elephant formed the core of the elephant corps of Ptolemaic Egypt at the battle of Raphia (217 BCE) against the Asian elephants (Elephas maximus) of the Seleucid Antiochus III the Great?",
+        "options": [
+          "The North African / forest elephant (Loxodonta africana pharaoensis / L. cyclotis), noticeably inferior to Asian elephants in mass and shoulder height.",
+          "The woolly mammoth (Mammuthus primigenius), brought from the Black Sea region.",
+          "The Cape savanna elephant of record size (over 3.8 m at the shoulder)."
+        ],
+        "explanation": "Polybius (Histories V.84–86) described the clash at Raphia in detail: the Ptolemaic elephants from Eritrea/Nubia (North African forest elephants, Loxodonta cyclotis / pharaoensis) were much smaller than Antiochus's Indian elephants. The African elephants could not withstand the head-on clash, smell and roar of the Indian giants and fled (Scullard 1974; Charles 2007).\n\nSources: Polybios (Histories V.84–86); Scullard (1974); Charles (2008)."
+      },
+      "src_hash": "20d94fb30740"
+    },
+    {
+      "id": "ex:war-eleph-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What counter-tactic against Hannibal's war elephants did Publius Cornelius Scipio Africanus use successfully at the battle of Zama (202 BCE)?",
+        "options": [
+          "Arranging the maniples of the Roman legions with wide lanes through which the charging elephants were let pass, while showering their flanks with javelins (pila) and deafening them with the blare of bronze trumpets.",
+          "Creating ditches of burning oil along the whole front.",
+          "Using trained lions that attacked the elephants from trees."
+        ],
+        "explanation": "At Zama Scipio abandoned the usual chequerboard of maniples. He arranged them in columns with wide through passages. When the Carthaginian elephants charged, light troops and trumpeters deafened them with horns and steered them down the lanes to the rear, where they were dealt with without harm to the heavy infantry (Scullard 1970, 1974; Kistler 2006).\n\nSources: Scullard (1970); Scipio Africanus: Soldier and Politician; Kistler (2006)."
+      },
+      "src_hash": "5826d726ef06"
+    },
+    {
+      "id": "ex:war-eleph-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What critical emergency tool did the driver (cornac/mahout) of an ancient war elephant have in case a wounded animal became enraged and turned on its own army?",
+        "options": [
+          "A steel chisel and mallet, with which he drove a wedge into the joint between the skull and the first neck vertebra (atlas) to sever the spinal cord instantly.",
+          "A vial of fast-acting cyanide poured into the trunk.",
+          "A parachute for emergency escape from the tower (howdah)."
+        ],
+        "explanation": "The invention is attributed to Hasdrubal Barca (Livy XXVII.49). An elephant blinded by arrows or wounded would trample its own ranks; the mahout then set a sharp chisel exactly where the occipital bone meets the atlas and with one powerful blow cut the spinal cord, killing the animal instantly (Scullard 1974; Kistler 2006).\n\nSources: Livy (Ab Urbe Condita XXVII); Scullard (1974); Kistler (2006)."
+      },
+      "src_hash": "b4dc2b8085c5"
+    },
+    {
+      "id": "lsn:culture/war-elephants-history-tactics-and-veterinary-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:war-eleph-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What ranged weaponry and protection were used on the towers of war elephants in the armies of the Successors and Hellenistic kings?",
+        "options": [
+          "A fortified wooden tower (thorakion / howdah) holding 3–4 soldiers armed with long pikes, composite bows and javelins, while the elephant was protected by a head plate (prometopidion) and scale armour.",
+          "A battery of six large-calibre gunpowder cannons.",
+          "A catapult for hurling hives of wild African bees."
+        ],
+        "explanation": "The Hellenistic war elephant became a mobile fortress: a tower with loopholes on its back held archers and spearmen. The animal's head and chest were protected by bronze and leather armour, and metal blades or balls were fixed to the tusks (Scullard 1974; Bar-Kochva 1976).\n\nSources: Scullard (1974); Bar-Kochva (1976); The Seleucid Army: Organization and Tactics."
+      },
+      "src_hash": "5f86469d23f7"
+    },
+    {
+      "id": "ex:war-eleph-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which ancient Indian veterinary treatise, by the sage Palakapya, is devoted entirely to the diseases, surgery and treatment of war elephants (Hasti-Ayurveda)?",
+        "options": [
+          "The Hastyayurveda (Palakapya Samhita), which classes elephant diseases into four humoral categories and describes surgery for arrow wounds.",
+          "The Sushruta Samhita.",
+          "The Charaka Samhita."
+        ],
+        "explanation": "Palakapya's Hasti-Ayurveda is a fundamental monument of ancient Indian veterinary medicine (more than 12 000 verses). It describes in detail how to remove arrow and spear heads from elephants' soft tissue, treat foot injuries, ointments for healing burns and diet therapy for exhaustion on the march (Trautmann 2015; Sukumar 2003).\n\nSources: Trautmann (2015); Palakapya's Hastyayurveda; Sukumar (2003)."
+      },
+      "src_hash": "52693d1da142"
+    },
+    {
+      "id": "ex:war-eleph-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What tactic against elephants (\"incendiary pigs\") do ancient historians (Polyaenus, Procopius of Caesarea) record at the siege of Megara in 266 BCE?",
+        "options": [
+          "Dousing pigs with pitch, setting them alight and releasing them towards the war elephants: the piercing squeals of the burning animals put the elephants of Antigonus Gonatas to panicked flight.",
+          "Throwing rotten pork fat at elephants' trunks to block breathing.",
+          "Using pig skins as shoes to creep up on elephants silently."
+        ],
+        "explanation": "Ancient sources (Polyaenus, Stratagems IV.6; Aelian, De Natura Animalium XVI.36) record that the squealing and flames of burning pigs caused uncontrollable panic in elephants. They threw off their towers, trampled their own troops and fled the field, which later led commanders to train elephants together with piglets.\n\nSources: Polyaenus (Stratagems IV); Scullard (1974); Kistler (2006)."
+      },
+      "src_hash": "acd6a537dce2"
+    },
+    {
+      "id": "ex:war-eleph-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What fatal veterinary and logistical constraint led to the death of the great majority of Hannibal's 37 elephants in crossing the Alps in 218 BCE (Polybius, Livy)?",
+        "options": [
+          "A disastrous combination of hypothermia, frostbite of the lower limbs and foot inflammation on icy rocks, together with an acute shortage of calorie-rich food (37 elephants needed more than 5–7 tonnes of vegetation a day).",
+          "Infection of the elephants with anthrax from Alpine chamois.",
+          "All the elephants falling into an abyss because of an earthquake."
+        ],
+        "explanation": "Elephant physiology is not adapted to mountain cold and snow. Without a fat layer under the skin or thick fur they became deeply hypothermic. On icy slopes they wore their soles to the bone, and the Alpine passes lacked the hundreds of tonnes of forage needed to sustain metabolism; after the crossing and a harsh winter in the Apennines following the battle of Trebia, by 217 BCE only one elephant, Surus, survived (Polybius III.54–56, 74; Livy XXI.58).\n\nSources: Polybios (Histories III); Scullard (1974); Kistler (2006)."
+      },
+      "src_hash": "01081ca68a84"
+    },
+    {
+      "id": "tm:step-9-51-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "The Retreat of the Elephants",
+        "definition": "The fundamental ecological process of the 3000-year southward retreat of elephant range in China under farming colonisation."
+      },
+      "src_hash": "9a4212d94417"
+    },
+    {
+      "id": "tm:step-9-51-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Xishuangbanna",
+        "definition": "The last subtropical refuge of Asian elephants in Yunnan (about ~300 animals)."
+      },
+      "src_hash": "f7f1565c2531"
+    },
+    {
+      "id": "tm:step-9-51-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Oracle bones",
+        "definition": "Shang dynasty artefacts bearing very ancient pictograms of elephants (Xiàng)."
+      },
+      "src_hash": "d6c3733e9985"
+    },
+    {
+      "id": "tm:step-9-51-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "The 2020–2021 migration",
+        "definition": "A march of 15 elephants 500 km north towards Kunming, caused by forest fragmentation by rubber plantations."
+      },
+      "src_hash": "c2cd304151e5"
+    },
+    {
+      "id": "tm:step-9-48-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Chang Samkhan",
+        "definition": "The sacred \"white elephant\" of Southeast Asian culture, symbol of a ruler's piety and legitimacy."
+      },
+      "src_hash": "c912cfacd4cd"
+    },
+    {
+      "id": "tm:step-9-48-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Leucism",
+        "definition": "A mutation of pigment cell migration giving pinkish marbled skin with normal sight and eye pigment."
+      },
+      "src_hash": "4efac7639163"
+    },
+    {
+      "id": "tm:step-9-48-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Protected Contact (PC)",
+        "definition": "The modern humane standard of keeping elephants without direct contact or the ankus, using positive reinforcement."
+      },
+      "src_hash": "d97574dcd812"
+    },
+    {
+      "id": "tm:step-9-48-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Oculocutaneous albinism (OCA)",
+        "definition": "An autosomal recessive defect of melanin synthesis (TYR gene) causing complete lack of pigment and photophobia."
+      },
+      "src_hash": "496ca4ce67ce"
+    }
+  ]
+}
