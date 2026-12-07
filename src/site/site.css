@@ -622,15 +622,15 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .mpick-head h2{margin:0;font-size:19px}
 .mpick-close{position:absolute;left:8px;width:42px;height:42px;border:0;background:transparent;color:var(--mut);font-size:22px;font-weight:800;cursor:pointer}
 .mpick-list{display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto;padding:16px 14px 40px}
-.mpick-card{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:18px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);text-decoration:none}
-.mpick-card.cur{border-color:var(--cc)}
+.mpick-card{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:18px;border:2px solid var(--cc);border-bottom:5px solid color-mix(in srgb,var(--cc) 72%,#000);background:var(--cc);color:#fff;text-decoration:none}
+.mpick-card.cur{outline:3px solid var(--ink);outline-offset:2px}
 .mpick-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.mpick-n{font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--cc)}
-.mpick-count{font-size:12px;color:var(--mut)}
+.mpick-n{font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.mpick-count{font-size:12px;font-weight:700}
 .mpick-title{font-size:19px;font-weight:800;line-height:1.25}
-.mpick-track{display:block;height:14px;border-radius:8px;background:var(--line);overflow:hidden}
-.mpick-track i{display:block;height:100%;border-radius:8px;background:var(--cc)}
-.mpick-go{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--cc)}
+.mpick-track{display:block;height:14px;border-radius:8px;background:rgba(0,0,0,.22);overflow:hidden}
+.mpick-track i{display:block;height:100%;border-radius:8px;background:#fff}
+.mpick-go{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 12px;border-radius:12px;background:#fff;color:color-mix(in srgb,var(--cc) 78%,#000);font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
 
 /* Путь: разделители, сундуки, кнопка «наверх» */
 .banner{transition:background-color .3s ease}
