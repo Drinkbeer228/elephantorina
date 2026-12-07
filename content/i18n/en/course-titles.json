@@ -1009,6 +1009,18 @@
         "title": "Stage 1. Getting acquainted"
       },
       "src_hash": "eb974248bac3"
+    },
+    {
+      "id": "unit:slon-2",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Stage 2. Body and senses"
+      },
+      "src_hash": "d26a983d819a"
     }
   ]
 }
