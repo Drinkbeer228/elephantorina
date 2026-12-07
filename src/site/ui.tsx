@@ -15,6 +15,8 @@ export function StatusBadge({ status, small }: { status: ShownStatus; small?: bo
 /** Состояние перевода: показывается рядом с состоянием содержимого, когда читается перевод. */
 export function TransBadge({ status, small }: { status: ShownStatus; small?: boolean }) {
   const { t } = useT();
+  // О черновом переводе читателю не сообщаем (решение автора); статус в данных остаётся.
+  if (status === 'draft') return null;
   return <span className={`badge tb t-${status}${small ? ' sm' : ''}`} title={t(`tr.hint.${status}` as const)}>{t(`tr.${status}` as const)}</span>;
 }
 

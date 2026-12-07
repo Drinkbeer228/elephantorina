@@ -76,16 +76,15 @@ test('состояние перевода не зависит от состоя�
 const real = loadContent();
 const en = (real.translations ?? []).filter((t) => t.file.lang === 'en').flatMap((t) => t.file.entries);
 
-test('английский перевод пилота: без ошибок, свежий, всё — черновик перевода', () => {
+test('английский перевод пилота: без ошибок, свежий, не объявлен проверенным', () => {
   assert.deepEqual(validateTranslations(real, (real.translations ?? []).map((t) => t.file)).filter((x) => x.severity === 'error'), []);
   const d = buildLangData(real).en!;
   assert.equal(d.manifest.stale.length, 0, 'перевод устарел');
   assert.ok(en.length >= 30);
   const exEntries = en.filter((e) => e.id.startsWith('ex:'));
-  assert.ok(exEntries.every((e) => e.id.startsWith('ex:who-')), 'переведены только упражнения пилота');
   assert.ok(en.every((e) => e.review.status === 'draft'), 'перевод не должен быть объявлен проверенным');
   assert.equal(d.manifest.coverage.exercises.translated, exEntries.length);
-  assert.equal(d.manifest.coverage.terms.translated, 11);
+  assert.equal(d.manifest.coverage.terms.translated, en.filter((e) => e.id.startsWith('tm:')).length);
   assert.equal(d.manifest.coverage.exercises.editorial + d.manifest.coverage.exercises.expert, 0);
 });
 
@@ -95,7 +94,7 @@ test('перевод пилота не меняет ответы: верный �
     const o = byId.get(e.id) as SingleChoice;
     const t = e.text as Extract<TranslationEntry['text'], { kind: 'choice' }>;
     assert.equal(t.options.length, o.options.length, e.id);
-    assert.equal(t.option_notes?.[o.correct_index], null, `${e.id}: у верного варианта не должно быть разбора`);
+    assert.equal(t.option_notes?.[o.correct_index] ?? null, null, `${e.id}: у верного варианта не должно быть разбора`);
   }
 });
 
@@ -124,9 +123,10 @@ test('числа в вариантах стоят на тех же местах,
 
 test('покрытие английского: пилот переведён целиком, у остальных курсов переведены названия курса и разделов', () => {
   const d = buildLangData(real).en!;
-  assert.equal(d.manifest.coverage.exercises.translated, 48);
-  assert.equal(d.manifest.coverage.lessons.translated, 8);
-  // Названия курсов и разделов переведены у всех курсов; содержимое уроков — только у пилота.
+  // Пилот переведён целиком (48 заданий, 8 уроков); остальные курсы переводятся по частям.
+  assert.ok(d.manifest.coverage.exercises.translated >= 48);
+  assert.ok(d.manifest.coverage.lessons.translated >= 8);
+  // Названия курсов и разделов переведены у всех курсов; содержимое уроков переводится по модулям.
   assert.equal(d.manifest.coverage.courses.translated, real.courses.length);
   assert.ok(d.manifest.overlays.includes('who-is-the-elephant'));
   assert.equal(d.manifest.overlays.length, real.courses.length);

@@ -1045,7 +1045,7 @@ function Evidence({ item, sources }: { item: Item; sources: Map<string, Manifest
   return (
     <div>
       <div className="row tight"><StatusBadge status={item.status} small /> <span className="mut small">{t(`status.hint.${item.status}` as const)}</span></div>
-      {item.tstatus && item.translated && <div className="row tight"><TransBadge status={item.tstatus} small /> <span className="mut small">{t(`tr.hint.${item.tstatus}` as const)}</span></div>}
+      {item.tstatus && item.tstatus !== 'draft' && item.translated && <div className="row tight"><TransBadge status={item.tstatus} small /> <span className="mut small">{t(`tr.hint.${item.tstatus}` as const)}</span></div>}
       {item.status === 'draft' ? (
         <div className="small">
           {refs.length === 0 ? <p>{t('evid.noSource')}</p> : (
