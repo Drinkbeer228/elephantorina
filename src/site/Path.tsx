@@ -122,6 +122,9 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
 
 
+  const next = man.value.courses[moduleN];
+  const nm = next ? locCourseMeta(next, lm.state === 'ready' ? lm.value : null) : null;
+
   const activeUi = course.units.findIndex((u) => u.id === activeUnitId);
   const activeUnit = course.units[Math.max(0, activeUi)] ?? course.units[0]!;
   const activeColor = UNIT_COLORS[Math.max(0, activeUi) % UNIT_COLORS.length];
@@ -264,7 +267,16 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           </section>
         );
       })}
-      <div className="center" style={{ padding: '10px 0 30px' }}><p className="mut small">{t('path.end')}</p></div>
+      {next && nm ? (
+        <section className="next-module">
+          <span className="next-module-tag">{t('path.next')}</span>
+          <h2>{t('modules.n', { n: moduleN + 1 })}</h2>
+          <p {...(lang !== 'ru' && !nm.translated ? { lang: 'ru' } : {})}>{nm.text.title}</p>
+          <a className="btn" href={href.course(next.slug)} onClick={() => window.scrollTo(0, 0)}>{t('path.next')}</a>
+        </section>
+      ) : (
+        <div className="center" style={{ padding: '10px 0 30px' }}><p className="mut small">{t('path.end')}</p></div>
+      )}
       {scrolled && (
         <div className="to-top">
           <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label={t('path.toTop')} title={t('path.toTop')}>↑</button>

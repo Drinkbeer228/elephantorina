@@ -392,6 +392,7 @@ export const ru = {
   'path.chestReady': 'Награда ждёт',
   'path.chestOpened': 'Сундук уже открыт',
   'path.chestOpen': 'Открыть: +{n} XP',
+  'path.next': 'Далее',
   'path.toTop': 'Наверх',
   'path.sectionsAria': 'Перейти к разделам курса',
   'path.jumpHere': 'Перейти сюда',
