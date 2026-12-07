@@ -2752,59 +2752,130 @@
     {
       "id": "src:slonovedenie/proboscidea-preview",
       "kind": "paper",
-      "title": "preview-9781482254778_A40656411.pdf",
+      "title": "Evolution and Fossil Record of African Proboscidea",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Sanders W. J."
+      ],
+      "year": 2023,
+      "citation": "Sanders W. J. (2023). Evolution and Fossil Record of African Proboscidea. CRC Press.",
+      "doi": "10.1201/b20016",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/app-2014-proboscidea",
       "kind": "paper",
-      "title": "app001362014.pdf",
+      "title": "Shoulder height, body mass, and shape of proboscideans",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Larramendi A."
+      ],
+      "year": 2016,
+      "citation": "Larramendi A. (2016). Shoulder height, body mass, and shape of proboscideans. Acta Palaeontologica Polonica 61(3): 537–574.",
+      "doi": "10.4202/app.00136.2014",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/proboscidea-evolution-book",
       "kind": "paper",
       "title": "The Proboscidea: Evolution and Palaeoecology of Elephants and Their Relatives",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Shoshani J.",
+        "Tassy P."
+      ],
+      "year": 1996,
+      "citation": "Shoshani J., Tassy P. (eds.) (1996). The Proboscidea: Evolution and Palaeoecology of Elephants and Their Relatives. Oxford University Press.",
+      "isbn": "9780198546528",
+      "checked_via": "Open Library",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/elephants-and-kings",
       "kind": "paper",
       "title": "Elephants and Kings: An Environmental History",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Trautmann T. R."
+      ],
+      "year": 2015,
+      "citation": "Trautmann T. R. (2015). Elephants and Kings: An Environmental History. University of Chicago Press.",
+      "isbn": "9780226264226",
+      "checked_via": "Open Library",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/1989-not-beetles",
       "kind": "paper",
-      "title": "1989 Elephants are not beetles.pdf",
+      "title": "Elephants are not beetles: implications of the ivory trade for the survival of the African elephant",
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "year": 1989
+      "bibliography_status": "verified",
+      "year": 1989,
+      "authors": [
+        "Poole J. H.",
+        "Thomsen J. B."
+      ],
+      "citation": "Poole J. H., Thomsen J. B. (1989). Elephants are not beetles: implications of the ivory trade for the survival of the African elephant. Oryx 23(4): 188–198.",
+      "doi": "10.1017/s0030605300023012",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/wasser-2010",
       "kind": "paper",
-      "title": "Wasser et al 2010 Elephants, Ivory, and Trade.pdf",
+      "title": "Elephants, Ivory, and Trade",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Wasser S.",
+        "Poole J.",
+        "Lee P.",
+        "et al."
+      ],
+      "year": 2010,
+      "citation": "Wasser S. et al. (2010). Elephants, Ivory, and Trade. Science 327: 1331–1332.",
+      "doi": "10.1126/science.1187811",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/hardin-chap21",
       "kind": "paper",
-      "title": "Hardin_Chap21_Ele_Page_Proofs.pdf",
+      "title": "Toward an ethic of intimacy: touring and trophy hunting for elephants in Africa",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Hardin R."
+      ],
+      "year": 2008,
+      "citation": "Hardin R. (2008). Toward an ethic of intimacy: touring and trophy hunting for elephants in Africa. In: Wemmer C., Christen C. A. (eds.) Elephants and Ethics. Johns Hopkins University Press: 419–448.",
+      "isbn": "9780801888182",
+      "checked_via": "Crossref (ISBN книги); название и страницы главы — по цитированию Remis & Hardin (репозиторий University of Michigan)",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/mara-connectivity-2016",
       "kind": "paper",
-      "title": "Mara ecosystem connectivity 20160512.pdf",
+      "title": "Mara ecosystem connectivity",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Poole J.",
+        "Okita-Ouma B.",
+        "Granli P.",
+        "et al."
+      ],
+      "year": 2016,
+      "citation": "Poole J. et al. (2016). Mara ecosystem connectivity: information on elephant population status and movements for spatial planning and conservation in Narok County. Report, 28 p.",
+      "url": "https://www.elephantvoices.org/elephantvoices-publications",
+      "checked_via": "список публикаций ElephantVoices",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/dobson-poole-1992",
@@ -3006,6 +3077,24 @@
       "citation": "Bates L. A. et al. (2008). Do elephants show empathy? Journal of Consciousness Studies 15(10–11): 204–225.",
       "url": "https://www.elephantvoices.org/elephantvoices-publications",
       "checked_via": "список публикаций ElephantVoices",
+      "kind": "paper",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "src:slonovedenie/tetaert-2026-ankle",
+      "title": "Functional adaptations to body mass in proboscidean ankle bones",
+      "year": 2026,
+      "authors": [
+        "Tetaert C.",
+        "Bader C.",
+        "Verbeke C.",
+        "Houssaye A."
+      ],
+      "citation": "Tetaert C. et al. (2026). Functional adaptations to body mass in proboscidean ankle bones. Palaeontology 69(2): e70042.",
+      "doi": "10.1111/pala.70042",
+      "checked_via": "Crossref",
       "kind": "paper",
       "rights": "unknown",
       "bibliography_status": "verified",
