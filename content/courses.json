@@ -717,6 +717,34 @@
         {
           "source_id": "src:slonovedenie/mara-connectivity-2016",
           "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-1992-kenya",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/ch21-ethical-conservation",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/campbell-staton-2021",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/gaynor-2018",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/elvin-2004-retreat",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2011-rosie",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/ate-2006-capture",
+          "role": "required"
         }
       ],
       "units": [
@@ -3114,7 +3142,11 @@
               "interleave": true,
               "title": "Слоновая кость",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -3131,13 +3163,11 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/dobson-poole-1992",
-                "src:slonovedenie/poole-1992-kenya",
-                "src:slonovedenie/wasser-2010",
-                "src:slonovedenie/ch21-ethical-conservation",
-                "src:slonovedenie/campbell-staton-2021",
                 "src:slonovedenie/1989-not-beetles",
-                "src:slonovedenie/poole-2013-loxodonta"
+                "src:slonovedenie/poole-1992-kenya",
+                "src:slonovedenie/poole-2013-loxodonta",
+                "src:slonovedenie/ch21-ethical-conservation",
+                "src:slonovedenie/campbell-staton-2021"
               ],
               "exercise_ids": [
                 "ex:slon-9-1-01",
@@ -3198,7 +3228,11 @@
               "interleave": true,
               "title": "Соседство с людьми",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -3211,7 +3245,7 @@
                 },
                 {
                   "heading": "Что помогает",
-                  "body": "Слонов отпугивают без убийства: ульями с пчёлами, перцем, шумом, изгородями. Важна и договорённость с местными жителями, например о возмещении потерь."
+                  "body": "Слонов отпугивают без убийства: ульями с пчёлами, перцем, шумом, изгородями. Важны и договорённости с местными жителями: о том, какие земли не распахивать, и о выплатах за потери. Одних компенсаций, впрочем, часто не хватает."
                 }
               ],
               "source_ids": [
@@ -3257,13 +3291,13 @@
                 "ex:slon-9-2-05": [
                   {
                     "card": 2,
-                    "quote": "договорённость с местными жителями"
+                    "quote": "договорённости с местными жителями"
                   }
                 ],
                 "ex:slon-9-2-06": [
                   {
                     "card": 2,
-                    "quote": "например о возмещении потерь"
+                    "quote": "о выплатах за потери"
                   }
                 ],
                 "ex:slon-9-2-07": [
@@ -3279,7 +3313,11 @@
               "interleave": true,
               "title": "Слоны в истории Азии",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -3296,8 +3334,9 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/poole-2010-ekznw",
-                "src:slonovedenie/elephants-and-kings"
+                "src:slonovedenie/poole-ringling-2008",
+                "src:slonovedenie/elephants-and-kings",
+                "src:slonovedenie/elvin-2004-retreat"
               ],
               "exercise_ids": [
                 "ex:slon-9-3-01",
@@ -3358,7 +3397,11 @@
               "interleave": true,
               "title": "Благополучие в неволе",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -3375,9 +3418,8 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/elephantvoices-2010-bullhooks",
+                "src:slonovedenie/poole-ringling-2008",
                 "src:slonovedenie/poole-2011-rosie",
-                "src:slonovedenie/poole-2018-affidavit",
                 "src:slonovedenie/ate-2006-capture"
               ],
               "exercise_ids": [
