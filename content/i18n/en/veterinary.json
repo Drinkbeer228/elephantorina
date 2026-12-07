@@ -351,6 +351,296 @@
         "definition": "A direct analeptic of the respiratory centre. Dose: 0.1–0.2 mg/kg IV in persistent apnoea >90 seconds."
       },
       "src_hash": "a7f2eff493fe"
+    },
+    {
+      "id": "lsn:veterinary/clinical-podiatry-and-foot-care-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Aetiology and Fowler’s classification",
+        "cards": [
+          {
+            "heading": "1. Aetiology and Fowler’s classification",
+            "body": "### The aetiological triad of pododermatitis\nDiseases of the distal limbs are the leading group of non-infectious disorders in captive elephants. The key triad is:\n\n* **Inactivity and smooth concrete:** Long standing on hard concrete with no cushioning switches off the hydraulic pump and causes local ischaemia of the nail-bed dermis (nail/sole junction).\n* **Chemical damage by ammonia:** Contact with urine and faeces leads to bacterial breakdown of urea into free ammonia. Ammonia destroys keratinocyte desmosomes and macerates the epidermis.\n* **Bacterial invasion:** Aggressive anaerobic flora enters the microcracks (Fusobacterium necrophorum, Trueperella pyogenes, Bacteroides spp.).\n\n**Stages of pododermatitis (M. Fowler’s classification, 2001):**\n\n**Stage I (mild erosion):** Softening and flaking of the horny epidermis in the interdigital folds. Maceration of horn, superficial lysis of desmosomes. Microbiology: Dermatophilus congolensis. Protocol: clean, dry with a hair dryer, lower sand moisture to 8–12%.\n\n**Stage II (deep erosion):** Erosions 2–5 mm deep with black, “ragged” horn and a putrid smell. Necrosis of the deep epidermis. Microbiology: Fusobacterium necrophorum, Trueperella pyogenes (85% of cases). Protocol: curettage of horn, 37.5% copper naphthenate (Copertox), metronidazole 15 mg/kg IV.\n\n**Stage III (subcutaneous abscess):** Weight-bearing lameness, local warming by 2–4 °C, sinus tracts with thick pus. A purulent cavity between the horn layer and the papillary layer of the dermis. Microbiology: strict anaerobes (Bacteroides spp., Clostridium spp.). Protocol: opening (8–12 mm drain), 30-minute Epsom salt soaks, cefazolin 20 mg/kg IV.\n\n**Stage IV (osteomyelitis of the phalanges):** Complete loss of weight bearing, necrosis of phalanges P₂ and P₃, risk of sepsis. Osteolysis of the phalanges, “onion-skin” periosteal reaction. Microbiology: highly virulent strains of T. pyogenes, S. aureus. Protocol: surgical curettage of bone, intra-arterial perfusion (IVRP) with cefazolin."
+          },
+          {
+            "heading": "2. Routine foot-trimming rules",
+            "body": "### Pedicure protocol (every 4–6 weeks)\nRoutine foot care is carried out in protected contact (PC) using operant training with positive reinforcement (PRT).\n\n**Instruments:**\n1. **Hoof knives:** Large knives (blade 7.0 × 1.3 cm) for paring the callused layer of the sole, and small loop knives (5.7 × 0.4 cm) for delicate work in the cuticle grooves.\n2. **Rasps:** Double-sided, double-cut rasps 27.9 cm long for filing the nails at 45°.\n3. **Routers:** Precision rotary tools with aluminium oxide bits (up to 10,000 rpm).\n\n🛑 **Angle grinders are strictly forbidden:** High-speed angle grinders must never be used! The spinning abrasive disc instantly heats the horny sole above +40–42 °C, causing coagulation necrosis of the papillary dermis, phlegmon under the nail and detachment of the horn capsule.\n\n**Critical standards:**\n* **Safe sole thickness:** When paring overgrown horn layer by layer, the remaining elastic horn must be **at least 15–22 mm** thick. A sole thinner than 15 mm leaves the papillary layer without mechanical protection and allows direct bacterial penetration.\n* **Slipper levelling:** Overgrown, deformed lateral edges of the sole (“slippers”) are ground down with a router until the rounded or oval anatomical shape is restored.\n\n[CLINICAL GUIDANCE]\n**The 3-second rule for grinding tools:**\nWhen trimming horn, never keep a spinning abrasive disc on one spot for more than 3 seconds! Heating the horn above +42°C burns the papillary dermis, leading to phlegmon under the nail and detachment of the horn capsule."
+          },
+          {
+            "heading": "3. Invasive surgery and intra-arterial perfusion (IVRP)",
+            "body": "### Protocols for abscesses and osteomyelitis\nMature subcutaneous abscesses of the digital cushion and osteomyelitis of the phalanges call for invasive protocols:\n\n**Funnel-shaped abscess drainage:** At the point of greatest fluctuation of the sole, a funnel-shaped drainage window 8–12 mm across is cut with a sharp hoof knife. The funnel profile stops the wound edges closing before the dermis has granulated from within. The cavity is curetted with a sharp Volkmann spoon.\n\n**Drawing soaks:** Twice a day the foot is placed for 30 minutes in a bath at +40–45 °C with hypertonic magnesium sulphate (Epsom salt: 200–300 g per 10 L of water) or 2% chlorhexidine. The high osmotic pressure of magnesium sulphate draws purulent exudate out of the sinus tracts.\n\n**Protective sandals (elephant boots):** A removable, individually made polyurethane boot with a 2.5 cm soft pad is put over the wound to keep dirt out. Wear is strictly limited to 6 hours a day to avoid a greenhouse effect and maceration of the horn by sweat.\n\n**Intra-arterial regional perfusion (IVRP):** In osteomyelitis of phalanges P-2 and P-3, systemic antibiotics are of little use. A catheter is placed in the dorsal artery of the foot under ultrasound guidance. A pneumatic tourniquet is applied above the hock or carpus for 20 minutes. A warmed cefazolin solution (20 mg/kg) is injected slowly into the artery. This produces a local antibiotic concentration in the phalangeal bone 50–100 times that reached by systemic dosing."
+          }
+        ]
+      },
+      "src_hash": "d119ec33891c"
+    },
+    {
+      "id": "ex:step-3-6-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the minimum safe thickness of horny sole that must remain after trimming?",
+        "options": [
+          "At least 5 mm",
+          "At least 10 mm",
+          "At least 15–22 mm",
+          "At least 30 mm"
+        ],
+        "explanation": "The remaining sole should be at least 15–22 mm thick. A sole thinner than 15 mm leaves the papillary layer without mechanical protection and allows direct bacterial penetration."
+      },
+      "src_hash": "9fb2adcb2568"
+    },
+    {
+      "id": "lsn:veterinary/clinical-podiatry-and-foot-care-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "CT of elephant feet: what can be seen inside",
+        "cards": [
+          {
+            "heading": "The problem",
+            "body": "Foot problems are a major cause of illness and death in elephants, but they are under-reported because diagnosis is difficult, especially for lesions of bone and internal structures."
+          },
+          {
+            "heading": "Material",
+            "body": "The authors assessed post-mortem CT scans of 52 feet from 21 elephants (seven African, *Loxodonta africana*, and 14 Asian, *Elephas maximus*), describing both pathology and variant anatomy that could be mistaken for disease."
+          },
+          {
+            "heading": "Findings",
+            "body": "All elephants in the study had pathology of some kind in at least one foot. The commonest were bone remodelling, enthesopathy, cyst-like bone lesions and osteoarthritis. Most feet had several categories of change: 81% had two or more diagnoses, 10% had one, and 9% had no significant pathology."
+          },
+          {
+            "heading": "Patterns and conclusion",
+            "body": "Changes were concentrated over the middle and lateral digits, which carry most of the load. Remodelling and osteoarthritis correlated with age, enthesopathy was commoner in Asian elephants and cyst-like lesions in females. The authors stress the need for regular foot examinations and radiography as a tool for improving welfare."
+          }
+        ]
+      },
+      "src_hash": "c43b8bdd105f"
+    },
+    {
+      "id": "ex:vet-ct-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many feet from how many elephants did Regnault et al. (2017) analyse?",
+        "options": [
+          "52 feet from 21 elephants",
+          "12 feet from 3 elephants",
+          "100 feet from 50 elephants",
+          "4 feet from 1 elephant"
+        ],
+        "explanation": "Post-mortem CT scans of 52 feet from 21 elephants were assessed.",
+        "option_notes": [
+          null,
+          "The sample was larger.",
+          "The sample was smaller.",
+          "The sample was larger."
+        ]
+      },
+      "src_hash": "7ce79b891c26"
+    },
+    {
+      "id": "ex:vet-ct-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of feet had two or more diagnoses?",
+        "options": [
+          "10%",
+          "9%",
+          "81%",
+          "50%"
+        ],
+        "explanation": "81% of feet had two or more diagnoses.",
+        "option_notes": [
+          "That is the share of feet with one diagnosis.",
+          "That is the share of feet without significant pathology.",
+          null,
+          "The share was larger."
+        ]
+      },
+      "src_hash": "32adcad74c7f"
+    },
+    {
+      "id": "ex:vet-ct-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where in the feet were the pathological changes concentrated?",
+        "options": [
+          "Over the middle and lateral digits, which carry most of the load",
+          "Only over the medial digits",
+          "Only in the soft tissue of the foot pad",
+          "Evenly across all the bones"
+        ],
+        "explanation": "Changes were concentrated over the middle and lateral digits, which carry most of the load.",
+        "option_notes": [
+          null,
+          "Most of the load falls on the middle and lateral digits.",
+          "The study assessed bone and internal structures on CT.",
+          "The changes were concentrated, not even."
+        ]
+      },
+      "src_hash": "073827effddf"
+    },
+    {
+      "id": "lsn:veterinary/clinical-podiatry-and-foot-care-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Lameness and radiography: two cases from Schönbrunn",
+        "cards": [
+          {
+            "heading": "Causes",
+            "body": "Lameness in captive elephants is most often caused by pododermatitis or degenerative joint disease. The main causes are hard surfaces such as concrete that create a damp, cold environment, as well as wet, dirty ground and restricted movement."
+          },
+          {
+            "heading": "Cases",
+            "body": "Radiography was performed on two African elephants at Vienna’s Schönbrunn Zoo to find the cause and extent of lameness. In a 37-year-old elephant, forelimb lameness was caused by an interdigital abscess, and ultrasound helped to show the fluid-filled abscess. Joint radiographs revealed severe degenerative joint disease."
+          },
+          {
+            "heading": "The second case",
+            "body": "In a 13-year-old elephant with hindlimb lameness, radiographs were taken from the foot to the stifle. They showed open growth plates and early signs of degenerative joint disease."
+          }
+        ]
+      },
+      "src_hash": "6130f190b044"
+    },
+    {
+      "id": "ex:vet-lame-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two causes most often produce lameness in captive elephants (Hittmair and Vielgrader, 2000)?",
+        "options": [
+          "Pododermatitis and degenerative joint disease",
+          "Tusk fractures and hernias",
+          "Lung infections and anaemia",
+          "Heat stroke and obesity"
+        ],
+        "explanation": "Lameness in captive elephants is most often caused by pododermatitis or degenerative joint disease.",
+        "option_notes": [
+          null,
+          "The abstract does not mention this.",
+          "The abstract does not mention this.",
+          "The abstract does not mention this."
+        ]
+      },
+      "src_hash": "fde77dd0c8f6"
+    },
+    {
+      "id": "ex:vet-lame-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which method helped to show the fluid-filled interdigital abscess in the elephant with forelimb lameness?",
+        "options": [
+          "Ultrasound",
+          "Radiography of the foot alone",
+          "Magnetic resonance imaging",
+          "Endoscopy"
+        ],
+        "explanation": "Ultrasound helped to show the fluid-filled abscess.",
+        "option_notes": [
+          null,
+          "The radiograph shows an uneven soft-tissue swelling without involvement of the phalanges.",
+          "MRI was not used in this study.",
+          "Endoscopy was not used in this study."
+        ]
+      },
+      "src_hash": "877252c6b93a"
+    },
+    {
+      "id": "lsn:veterinary/clinical-podiatry-and-foot-care-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "tm:step-3-6-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Copertox",
+        "definition": "37.5% copper naphthenate, used to treat the erosions of stage II pododermatitis after curettage of the horn."
+      },
+      "src_hash": "a114c5bd09ed"
+    },
+    {
+      "id": "tm:step-3-6-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Epsom salt",
+        "definition": "Magnesium sulphate (200–300 g per 10 L of water) for drawing soaks in stage III abscesses."
+      },
+      "src_hash": "4529c047aa2e"
+    },
+    {
+      "id": "tm:step-3-6-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "IVRP",
+        "definition": "Intra-arterial regional perfusion: a way to reach a local antibiotic concentration in the phalangeal bone 50–100 times that of systemic dosing."
+      },
+      "src_hash": "345a462217c7"
+    },
+    {
+      "id": "tm:step-3-6-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Elephant boots",
+        "definition": "A removable polyurethane boot with a 2.5 cm soft pad that isolates a wound. Wear is limited to 6 hours a day."
+      },
+      "src_hash": "16d1e2a729c7"
     }
   ]
 }
