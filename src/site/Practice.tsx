@@ -8,6 +8,7 @@ import { Confetti, StarBurst } from './fx';
 import { useT } from './i18n';
 import { IconBolt, Mascot } from './icons';
 import { href } from './logic';
+import { ReviewBlock } from './Pages';
 import { playBad, playFinish, playOk, playTap } from './sound';
 import { Page, Progress, StatusBadge } from './ui';
 import { WhoGame } from './WhoGame';
@@ -37,10 +38,11 @@ function PracticeList({ id, t, tp }: { id?: string } & Pick<ReturnType<typeof us
   if (!trainer) {
     const rec = loadTrainerRecords();
     return (
-      <Page title={t('practice.title')} back={{ to: href.home, label: t('back.home') }} hideTitleOn="all">
+      <Page title={t('nav.practice')} hideTitleOn="all">
+        <ReviewBlock />
         <div className="practice-intro-row">
-          <p className="mut" style={{ flex: 1, margin: 0 }}>{t('practice.intro')}</p>
-          <LottieScene src="anim/owl.json" size={140} />
+          <h2 style={{ flex: 1, margin: 0 }}>{t('practice.games')}</h2>
+          <LottieScene src="anim/owl.json" size={100} />
         </div>
         <a className="who-card" href={href.practice('who')}>
           <img src={`${import.meta.env.BASE_URL}img/practice/savanna-front.jpg`} alt="" width={800} height={597} />
@@ -55,6 +57,7 @@ function PracticeList({ id, t, tp }: { id?: string } & Pick<ReturnType<typeof us
           <span><b>{t('atlas.title')}</b><span className="small mut">{t('atlas.sub')}</span></span>
         </a>
         <h2>{t('practice.keepers')}</h2>
+        <p className="mut">{t('practice.intro')}</p>
         <div className="grid practice-grid">
           {TRAINERS.map((x) => (
             <a key={x.id} className="course" href={href.practice(x.id)} lang="ru">
@@ -66,6 +69,9 @@ function PracticeList({ id, t, tp }: { id?: string } & Pick<ReturnType<typeof us
               </div>
             </a>
           ))}
+        </div>
+        <div className="hub">
+          <a className="hubcard" href={href.glossary}><b>{t('nav.glossary')}</b><span className="small mut">{t('hub.glossary')}</span></a>
         </div>
       </Page>
     );
