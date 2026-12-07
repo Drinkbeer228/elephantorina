@@ -603,11 +603,15 @@
           "role": "required"
         },
         {
-          "source_id": "src:slonovedenie/steel-1885",
+          "source_id": "src:slonovedenie/manual-diseases-elephant",
           "role": "required"
         },
         {
           "source_id": "src:slonovedenie/oconnell-rodwell-2007",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-1998-tuli",
           "role": "required"
         }
       ],
@@ -1344,7 +1348,7 @@
               "source_ids": [
                 "src:slonovedenie/proboscidae-morph-rg",
                 "src:slonovedenie/gajah",
-                "src:slonovedenie/steel-1885",
+                "src:slonovedenie/manual-diseases-elephant",
                 "src:slonovedenie/poole-2013-loxodonta"
               ],
               "exercise_ids": [
@@ -1503,12 +1507,16 @@
               "interleave": true,
               "title": "Что и сколько едят",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
                   "heading": "Огромный аппетит",
-                  "body": "Взрослый слон съедает за сутки примерно 150–350 кг растений. На поиски корма и еду уходит большая часть суток."
+                  "body": "Взрослый слон съедает за сутки примерно 150–350 кг растений. На поиски корма и еду уходит большая часть суток. Оценки аппетита у разных исследователей немного отличаются."
                 },
                 {
                   "heading": "Разное меню",
@@ -1521,8 +1529,7 @@
               ],
               "source_ids": [
                 "src:slonovedenie/poole-2013-loxodonta",
-                "src:slonovedenie/gajah",
-                "src:slonovedenie/moss-elephant-memories"
+                "src:slonovedenie/manual-diseases-elephant"
               ],
               "exercise_ids": [
                 "ex:slon-3-1-01",
@@ -1583,12 +1590,16 @@
               "interleave": true,
               "title": "Вода и соль",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
                   "heading": "Сколько пьёт",
-                  "body": "Взрослому слону нужно примерно 100–160 литров воды в день. Обычно он пьёт хотя бы раз в сутки, а в засуху может выдержать без воды несколько дней и выкапывает ямы в песчаных руслах рек."
+                  "body": "Взрослому слону нужно примерно 100–160 литров воды в день. Обычно он пьёт хотя бы раз в сутки, а в пустынных местах в засуху слоны могут обходиться без воды несколько дней. Они выкапывают ямы в песчаных руслах рек."
                 },
                 {
                   "heading": "Запас в горле",
@@ -1622,7 +1633,7 @@
                 "ex:slon-3-2-02": [
                   {
                     "card": 0,
-                    "quote": "выкапывает ямы в песчаных руслах рек"
+                    "quote": "выкапывают ямы в песчаных руслах рек"
                   }
                 ],
                 "ex:slon-3-2-03": [
@@ -1662,7 +1673,11 @@
               "interleave": true,
               "title": "Пищеварение и сон",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1680,10 +1695,10 @@
               ],
               "source_ids": [
                 "src:slonovedenie/proboscidae-morph-rg",
-                "src:slonovedenie/poole-ringling-2008",
+                "src:slonovedenie/gajah",
                 "src:slonovedenie/poole-2013-loxodonta",
-                "src:slonovedenie/poole-1998-tuli",
-                "src:slonovedenie/gajah"
+                "src:slonovedenie/poole-ringling-2008",
+                "src:slonovedenie/poole-1998-tuli"
               ],
               "exercise_ids": [
                 "ex:slon-3-3-01",

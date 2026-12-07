@@ -2112,7 +2112,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/steel-1885",
+          "source_id": "src:slonovedenie/manual-diseases-elephant",
           "basis": "full_text",
           "evidence_note": "с. 25–26: у африканского рисунок ромбами, у азиатского вытянутыми петлями",
           "verified": true
@@ -2464,11 +2464,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 158: 150–350 кг в сутки; в других работах оценки шире",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2497,15 +2503,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/gajah",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 158: большая часть суток уходит на кормёжку",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2534,11 +2542,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 157–158: трава, листья, кора, плоды",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2567,11 +2581,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 157: в дождливый сезон преобладает трава",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2600,11 +2620,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 157: в сухой сезон преобладают древесные растения",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2632,12 +2658,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/moss-elephant-memories",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "с. 158: вырывает пучки травы, отбирает плоды",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2665,12 +2697,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/moss-elephant-memories",
-          "verified": false
+          "source_id": "src:slonovedenie/manual-diseases-elephant",
+          "basis": "full_text",
+          "evidence_note": "с. xxxiv: бьёт траву о передние ноги, очищая от земли",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2699,11 +2737,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 158: 100–160 литров в день",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2732,11 +2776,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/manual-diseases-elephant",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. xl: пьёт воду из вырытых в песчаном русле ям",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2765,11 +2815,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 155: мешок у основания языка",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2798,11 +2854,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 155: вода из глоточного мешка",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2812,9 +2874,9 @@
       "prompt": "Жарко, воды рядом нет. Что слон может сделать?",
       "options": [
         "Достать воду из горла и облиться",
-        "Снять часть кожи",
-        "Зарыться в сухие листья",
-        "Дышать только ртом"
+        "Сбросить часть кожи, чтобы остыть",
+        "Зарыться в кучу сухих листьев",
+        "Дышать только ртом, как собака"
       ],
       "correct_index": 0,
       "explanation": "Он берёт воду из глоточного мешка.",
@@ -2831,11 +2893,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 158: поедаемая почва отличается высоким содержанием натрия",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2864,11 +2932,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 158: солонцы",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2877,10 +2951,10 @@
       "type": "single_choice",
       "prompt": "Что такое солонец в этом уроке?",
       "options": [
-        "Дерево с горькой корой",
+        "Дерево с горькой солёной корой",
         "Место, где слоны добывают соль",
-        "Глубокая река с рыбой",
-        "Ночное убежище стада"
+        "Глубокая река, где водится рыба",
+        "Ночное убежище для всего стада"
       ],
       "correct_index": 1,
       "explanation": "Туда ходят за солью.",
@@ -2897,11 +2971,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 158: откалывают куски породы в пещерах Элгона",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2930,11 +3010,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 4: брожение в слепой и ободочной кишке",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2962,12 +3048,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/gajah",
+          "basis": "full_text",
+          "evidence_note": "с. 4: переваривает 40–50% корма",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2995,12 +3087,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "с. 158: пищеварение неэффективно, навоз волокнистый",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3029,11 +3127,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 4: желчного пузыря нет",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3042,10 +3146,10 @@
       "type": "single_choice",
       "prompt": "Какого органа у слона нет?",
       "options": [
-        "Печени",
+        "Толстой кишки",
         "Желчного пузыря",
-        "Сердца",
-        "Желудка"
+        "Поджелудочной",
+        "Мочевого пузыря"
       ],
       "correct_index": 1,
       "explanation": "Желчного пузыря нет.",
@@ -3062,11 +3166,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 13: сон 2–4 часа в сутки",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3094,12 +3204,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "с. 14: днём отдыхают стоя",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3128,15 +3244,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-1998-tuli",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/gajah",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 2: молодые слоны на воле спят 5–7 часов",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",

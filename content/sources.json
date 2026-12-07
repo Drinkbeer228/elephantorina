@@ -2514,8 +2514,15 @@
       "kind": "paper",
       "title": "1998 Poole Tuli Elephants Court Affidavit.pdf",
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "year": 1998
+      "bibliography_status": "verified",
+      "year": 1998,
+      "authors": [
+        "Poole J. H."
+      ],
+      "citation": "Poole J. H. (1998). Affidavit: Tuli elephants court case. ElephantVoices.",
+      "url": "https://www.elephantvoices.org/multimedia-resources/statements-a-testimonies.html",
+      "checked_via": "список заявлений на сайте ElephantVoices",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/poole-1987-musth-rutting",
@@ -2787,23 +2794,16 @@
     },
     {
       "id": "src:slonovedenie/manual-diseases-elephant",
-      "kind": "paper",
-      "title": "A manual of the diseases of the elephant (Internet Archive)",
-      "rights": "unknown",
-      "bibliography_status": "unverified"
-    },
-    {
-      "id": "src:slonovedenie/steel-1885",
       "kind": "book",
       "title": "A Manual of the Diseases of the Elephant and of His Management and Uses",
       "rights": "unknown",
+      "bibliography_status": "verified",
       "year": 1885,
       "authors": [
         "Steel J. H."
       ],
       "citation": "Steel J. H. (1885). A Manual of the Diseases of the Elephant and of His Management and Uses. Lawrence Asylum Press, Madras.",
       "url": "https://archive.org/details/cu31924000918486",
-      "bibliography_status": "verified",
       "checked_via": "карточка издания на archive.org",
       "checked_at": "2026-12-07"
     }
