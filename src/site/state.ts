@@ -4,7 +4,7 @@ import { parseHash, type Route } from './logic';
 
 let progress: Progress = loadProgress();
 const subs = new Set<() => void>();
-const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+export const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
 export const getProgress = () => progress;
 export function updateProgress(fn: (p: Progress) => Progress): void {
   progress = fn(progress);

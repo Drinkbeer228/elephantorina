@@ -1,7 +1,10 @@
 /**
- * Прогресс Слонолинго: хранится в localStorage этого устройства, без аккаунтов и серверов.
+ * Прогресс Слонолинго: хранится в localStorage этого устройства, без аккаунтов.
+ * Наружу уходят только имя, аватарка и очки — и только если вписано имя (friends.ts).
  * Чистые функции: состояние на входе, новое состояние на выходе.
  */
+import type { Player } from './player';
+
 export const PROGRESS_KEY = 'slonolingo.progress.v1';
 export const LEGACY_PROGRESS_KEY = 'elephantorina.progress.v2';
 
@@ -41,6 +44,8 @@ export interface Progress {
   questClaimed?: Record<string, string[]>;
   /** Открытые на пути сундуки: id разделов. */
   chests?: string[];
+  /** Имя и аватарка игрока. */
+  player?: Player;
   /** Прежний прогресс старого приложения уже перенесён. */
   migrated?: boolean;
 }
