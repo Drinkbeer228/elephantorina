@@ -2268,7 +2268,16 @@
       "kind": "paper",
       "title": "ProboscidaeMorph_RG.pdf",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Hooper S.",
+        "Schulz A."
+      ],
+      "year": 2020,
+      "citation": "Hooper S., Schulz A. (2020). Proboscidea Morphology. In: Encyclopedia of Animal Cognition and Behavior. Springer.",
+      "doi": "10.1007/978-3-319-47829-6_1320-1",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/poole-ringling-2008",
@@ -2425,15 +2434,31 @@
       "kind": "paper",
       "title": "647125137-gajah.pdf",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Shoshani J.",
+        "Eisenberg J. F."
+      ],
+      "year": 1982,
+      "citation": "Shoshani J., Eisenberg J. F. (1982). Elephas maximus. Mammalian Species 182.",
+      "doi": "10.2307/3504045",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/poole-1998-communication",
       "kind": "paper",
       "title": "1998 Communication of African Elephants Care for the Wild article.pdf",
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "year": 1998
+      "bibliography_status": "verified",
+      "year": 1998,
+      "authors": [
+        "Poole J. H."
+      ],
+      "citation": "Poole J. H. (1998). Communication of African Elephants. Care for the Wild.",
+      "url": "https://www.elephantvoices.org/elephantvoices-publications",
+      "checked_via": "список публикаций на сайте ElephantVoices",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/poole-2012-zoo-statement",
@@ -2471,8 +2496,18 @@
       "kind": "paper",
       "title": "OConnell_Rodwell_et_al_JASA_2007.pdf",
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "year": 2007
+      "bibliography_status": "verified",
+      "year": 2007,
+      "authors": [
+        "O'Connell-Rodwell C. E.",
+        "Wood J. D.",
+        "Kinzley C.",
+        "et al."
+      ],
+      "citation": "O'Connell-Rodwell C. E. et al. (2007). Wild African elephants discriminate between familiar and unfamiliar conspecific seismic alarm calls. JASA 122(2): 823–830.",
+      "doi": "10.1121/1.2747161",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/poole-1998-tuli",
@@ -2756,6 +2791,21 @@
       "title": "A manual of the diseases of the elephant (Internet Archive)",
       "rights": "unknown",
       "bibliography_status": "unverified"
+    },
+    {
+      "id": "src:slonovedenie/steel-1885",
+      "kind": "book",
+      "title": "A Manual of the Diseases of the Elephant and of His Management and Uses",
+      "rights": "unknown",
+      "year": 1885,
+      "authors": [
+        "Steel J. H."
+      ],
+      "citation": "Steel J. H. (1885). A Manual of the Diseases of the Elephant and of His Management and Uses. Lawrence Asylum Press, Madras.",
+      "url": "https://archive.org/details/cu31924000918486",
+      "bibliography_status": "verified",
+      "checked_via": "карточка издания на archive.org",
+      "checked_at": "2026-12-07"
     }
   ]
 }

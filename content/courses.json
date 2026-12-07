@@ -593,6 +593,22 @@
         {
           "source_id": "src:iucn-press-2021-03-25",
           "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/steel-1885",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/oconnell-rodwell-2007",
+          "role": "required"
         }
       ],
       "units": [
@@ -1033,7 +1049,11 @@
               "interleave": true,
               "title": "Хобот",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1050,8 +1070,8 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/poole-2013-loxodonta",
                 "src:slonovedenie/proboscidae-morph-rg",
+                "src:slonovedenie/moss-elephant-memories",
                 "src:slonovedenie/gajah",
                 "src:slonovedenie/poole-1998-communication"
               ],
@@ -1114,12 +1134,22 @@
               "interleave": true,
               "title": "Уши: прохлада и слух",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
                   "heading": "Живой веер",
-                  "body": "Уши слона пронизаны густой сетью кровеносных сосудов. В жару слон машет ушами, и кровь в них остывает. В холод сосуды сужаются, а уши прижимаются к телу, чтобы сохранить тепло."
+                  "body": "Уши слона пронизаны густой сетью кровеносных сосудов. В жару слон машет ушами, и кровь в них остывает. В холод сосуды сужаются, а уши прижимаются к телу, чтобы сохранить тепло.",
+                  "images": [
+                    {
+                      "file": "img/slonovedenie/ears-vessels-wc.jpg",
+                      "caption": "Уши саванного слона с сетью сосудов"
+                    }
+                  ]
                 },
                 {
                   "heading": "Низкие звуки",
@@ -1131,10 +1161,10 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/proboscidae-morph-rg",
                 "src:slonovedenie/poole-2013-loxodonta",
+                "src:slonovedenie/proboscidae-morph-rg",
                 "src:slonovedenie/poole-1998-communication",
-                "src:slonovedenie/poole-2011-acoustic"
+                "src:slonovedenie/poole-ringling-2008"
               ],
               "exercise_ids": [
                 "ex:slon-2-2-01",
@@ -1195,7 +1225,11 @@
               "interleave": true,
               "title": "Кожа и стопы",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1204,7 +1238,13 @@
                 },
                 {
                   "heading": "Грязевые ванны",
-                  "body": "На коже тела и хобота у слона нет потовых желёз. Чтобы охладиться и защититься, слоны обливаются водой, валяются в грязи и посыпают себя пылью. Складки кожи тоже помогают охлаждаться."
+                  "body": "На коже тела и хобота у слона нет потовых желёз. Чтобы охладиться и защититься, слоны обливаются водой, валяются в грязи и посыпают себя пылью. Складки кожи тоже помогают охлаждаться.",
+                  "images": [
+                    {
+                      "file": "img/slonovedenie/dusting-wc.jpg",
+                      "caption": "Слон посыпает себя пылью"
+                    }
+                  ]
                 },
                 {
                   "heading": "На цыпочках",
@@ -1275,7 +1315,11 @@
               "interleave": true,
               "title": "Зубы",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1284,7 +1328,13 @@
                 },
                 {
                   "heading": "Конвейер",
-                  "body": "Новый коренной зуб растёт не снизу, а сзади: он медленно движется вперёд и вытесняет стёртый. Когда стирается последний набор, дикий слон больше не может жевать и умирает от истощения."
+                  "body": "Новый коренной зуб растёт не снизу, а сзади: он медленно движется вперёд и вытесняет стёртый. Когда стирается последний набор, дикий слон больше не может жевать и умирает от истощения.",
+                  "images": [
+                    {
+                      "file": "img/slonovedenie/jaw-molars-wc.jpg",
+                      "caption": "Нижняя челюсть: новый зуб подходит сзади"
+                    }
+                  ]
                 },
                 {
                   "heading": "Рисунок на зубе",
@@ -1293,10 +1343,9 @@
               ],
               "source_ids": [
                 "src:slonovedenie/proboscidae-morph-rg",
-                "src:slonovedenie/poole-2013-loxodonta",
-                "src:slonovedenie/2-50",
                 "src:slonovedenie/gajah",
-                "src:slonovedenie/poole-ringling-2008"
+                "src:slonovedenie/steel-1885",
+                "src:slonovedenie/poole-2013-loxodonta"
               ],
               "exercise_ids": [
                 "ex:slon-2-4-01",
@@ -1357,16 +1406,26 @@
               "interleave": true,
               "title": "Нюх, зрение и дрожь земли",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
                   "heading": "Главный нюх",
-                  "body": "Обоняние — вероятно, самое развитое чувство слона. Чтобы поймать далёкий запах, слон поднимает хобот вверх, как перископ, и поворачивает кончик. Запахи он разбирает ещё и особым органом на нёбе."
+                  "body": "Обоняние — вероятно, самое развитое чувство слона. Чтобы поймать далёкий запах, слон поднимает хобот вверх, как перископ, и поворачивает кончик. Запахи он разбирает ещё и особым органом на нёбе.",
+                  "images": [
+                    {
+                      "file": "img/slonovedenie/periscope-wc.jpg",
+                      "caption": "Хобот поднят, как перископ"
+                    }
+                  ]
                 },
                 {
                   "heading": "Зрение",
-                  "body": "Глаз взрослого слона почти такого же размера, как у человека. Лучше всего слоны видят, вероятно, в сумерках, а на ярком свету хуже. Они быстро замечают резкие движения."
+                  "body": "Глазное яблоко взрослого слона почти такого же размера, как у человека. Лучше всего слоны видят, вероятно, в сумерках, а на ярком свету хуже. Они быстро замечают резкие движения."
                 },
                 {
                   "heading": "Слышать ногами",
@@ -1376,8 +1435,7 @@
               "source_ids": [
                 "src:slonovedenie/poole-1998-communication",
                 "src:slonovedenie/gajah",
-                "src:slonovedenie/poole-2009-sanwild",
-                "src:slonovedenie/poole-2011-acoustic",
+                "src:slonovedenie/poole-ringling-2008",
                 "src:slonovedenie/oconnell-rodwell-2007"
               ],
               "exercise_ids": [
@@ -1411,7 +1469,7 @@
                 "ex:slon-2-5-04": [
                   {
                     "card": 1,
-                    "quote": "Глаз взрослого слона почти такого же размера, как у человека"
+                    "quote": "Глазное яблоко взрослого слона почти такого же размера, как у человека"
                   }
                 ],
                 "ex:slon-2-5-05": [
