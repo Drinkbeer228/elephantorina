@@ -8,6 +8,7 @@ import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
 import { GOALS, goalOf } from './gamify';
 import { unitProgress } from './header';
 import { LottieScene } from './LottieScene';
+import { ModulePicker } from './ModulePicker';
 import { useT } from './i18n';
 import { href, unlockedLessons, unitReached } from './logic';
 import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle } from './localize';
@@ -54,6 +55,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const ovr = useAsync(() => loadLangCourse(lang, chosen), [lang, chosen]);
   const [open, setOpen] = useState<string | null>(null);
   const [activeUnitId, setActiveUnitId] = useState<string>('');
+  const [picking, setPicking] = useState(false);
 
   useEffect(() => { setActiveUnitId(''); setOpen(null); }, [chosen]);
   useEffect(() => { if (open) window.setTimeout(() => document.getElementById(`pop-${open}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, [open]);
@@ -105,6 +107,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   // Текущий узел — первый непройденный урок: повторение раздела необязательно и путь не держит.
   const current = nodes.find((n) => n.kind === 'lesson' && !n.done);
   const ruTitle = lang !== 'ru' && !cm.translated;
+  const moduleN = man.value.courses.findIndex((x) => x.slug === course.slug) + 1;
 
 
 
@@ -121,12 +124,13 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       {/* Название курса для программ чтения с экрана: на экране его показывает шапка и навигатор разделов. */}
       <h1 className="sr-only" {...(ruTitle ? { lang: 'ru' } : {})}>{cm.text.title}</h1>
       <div className="banner" style={{ ['--unit' as string]: activeColor }}>
-      <div className="banner-main">
-        <span className="banner-kicker">
-          <span>{t('path.sectionOf', { n: Math.max(0, activeUi) + 1, total: course.units.length })}</span>
-        </span>
-        <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{activeUt.text}</span>
-      </div>
+        <button type="button" className="banner-main" onClick={() => setPicking(true)} aria-haspopup="dialog" title={t('modules.open')}>
+          <span className="banner-kicker">
+            <span>{t('path.moduleSection', { m: moduleN, n: Math.max(0, activeUi) + 1 })}</span>
+            <IconChevronDown size={14} />
+          </span>
+          <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{activeUt.text}</span>
+        </button>
         {activeUnit.lessons.some((l) => openLessons.has(l.id)) ? (
           <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)}>
             <IconGuidebook size={18} />
@@ -139,6 +143,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           </button>
         )}
       </div>
+      {picking && <ModulePicker courses={man.value.courses} current={course.slug} onClose={() => setPicking(false)} />}
       {course.units.map((u, ui) => {
         const mine = nodes.filter((n) => n.unitIndex === ui);
         const before = nodes.filter((n) => n.unitIndex < ui).length;

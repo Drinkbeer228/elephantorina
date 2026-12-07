@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { GoalBar, RankCard, WeekRow } from './Gamify';
-import { loadLangManifest, loadManifest, loadShown, useAsync } from './data';
+import { loadShown, useAsync } from './data';
 import { GOALS, goalOf } from './gamify';
-import { courseColor, courseProgress } from './header';
 import { useT } from './i18n';
-import { IconBolt, IconCheck, IconChevronDown, IconCourseBadge, IconFlame, IconMistake, IconMoon, IconSoundOff, IconSoundOn, IconSun, Mascot } from './icons';
-import { locCourseMeta } from './localize';
+import { IconBolt, IconFlame, IconMistake, IconMoon, IconSoundOff, IconSoundOn, IconSun, Mascot } from './icons';
 import { href } from './logic';
 import { setSoundEnabled, useSoundEnabled } from './sound';
 import { updateProgress, useProgress } from './state';
@@ -13,9 +11,7 @@ import { MAX_FREEZES, dayKey, dueForReview, mistakeCount, streak } from './store
 import { setTheme, useTheme } from './theme';
 
 
-const DEFAULT_COURSE = 'who-is-the-elephant';
-
-type Panel = 'course' | 'streak' | 'xp' | 'mistakes' | null;
+type Panel = 'streak' | 'xp' | 'mistakes' | null;
 
 export function SoundButton() {
   const { t } = useT();
@@ -52,8 +48,8 @@ export function ThemeButton() {
   );
 }
 
-export function StatsBar({ wide, activeCourseSlug }: { wide: boolean; activeCourseSlug?: string }) {
-  const { t, tp, lang } = useT();
+export function StatsBar({ wide }: { wide: boolean }) {
+  const { t, tp } = useT();
   const p = useProgress();
   const n = streak(p);
   const prev = useRef(n);
@@ -89,20 +85,9 @@ export function StatsBar({ wide, activeCourseSlug }: { wide: boolean; activeCour
     };
   }, [panel]);
 
-  const man = useAsync(loadManifest, []);
-  const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const shown = useAsync(loadShown, []);
   const m = shown.state === 'ready' ? mistakeCount(p, shown.value) : 0;
   const dueCount = shown.state === 'ready' ? dueForReview(p).filter((id) => shown.value.has(id)).length : 0;
-
-  const courses = man.state === 'ready' ? man.value.courses : [];
-  const wantedSlug = activeCourseSlug ?? p.course ?? p.last?.course ?? DEFAULT_COURSE;
-  const curIdx = Math.max(0, courses.findIndex((c) => c.slug === wantedSlug));
-  const curCourse = courses[curIdx] ?? courses[0];
-  const lmv = lm.state === 'ready' ? lm.value : null;
-  const curLoc = curCourse ? locCourseMeta(curCourse, lmv) : null;
-  const curProg = curCourse ? courseProgress(curCourse, p) : { done: 0, total: 0, pct: 0 };
-  const curColor = courseColor(curIdx);
   const todayDone = (p.days ?? []).includes(dayKey(new Date()));
   const freezes = Math.min(p.freezes ?? 0, MAX_FREEZES);
   const toggle = (next: Exclude<Panel, null>) => setPanel((cur) => (cur === next ? null : next));
@@ -110,23 +95,6 @@ export function StatsBar({ wide, activeCourseSlug }: { wide: boolean; activeCour
   return (
     <div className="statsbar" ref={barRef}>
       <div className={`statsbar-in${wide ? ' wide' : ''}`}>
-        {curCourse && (
-          <button
-            type="button"
-            className={`chip chip-btn chip-course${panel === 'course' ? ' open' : ''}`}
-            style={{ ['--cc' as string]: curColor }}
-            onClick={() => toggle('course')}
-            aria-expanded={panel === 'course'}
-            aria-label={t('header.courseAria')}
-            title={curLoc?.text.title}
-          >
-            <span className="chip-course-ico"><IconCourseBadge size={20} /></span>
-            <span className="chip-course-name" {...(lang !== 'ru' && curLoc && !curLoc.translated ? { lang: 'ru' } : {})}>{curLoc?.text.title}</span>
-            <span className="chip-course-pct tabnum">{curProg.pct}%</span>
-            <IconChevronDown size={14} />
-          </button>
-        )}
-        <span className="sp" />
         <button
           type="button"
           className={`chip chip-btn fire${n ? '' : ' mut'}${bump ? ' bump' : ''}${panel === 'streak' ? ' open' : ''}`}
@@ -164,49 +132,7 @@ export function StatsBar({ wide, activeCourseSlug }: { wide: boolean; activeCour
 
       {panel !== null && (
         <div className="hdr-pop-wrap">
-          <div className={`hdr-pop hdr-pop-${panel}${wide ? ' wide' : ''}`} role="dialog" aria-label={panel === 'course' ? t('header.courseAria') : panel === 'streak' ? t('header.streakTitle') : panel === 'xp' ? t('header.xpTitle') : t('header.mistakesTitle')}>
-            {panel === 'course' && curCourse && (
-              <div className="hdr-pop-body">
-                <div className="hdr-pop-head">
-                  <div>
-                    <div className="hdr-pop-eyebrow">{t('header.currentCourse')}</div>
-                    <div className="hdr-pop-title" {...(lang !== 'ru' && curLoc && !curLoc.translated ? { lang: 'ru' } : {})}>{curLoc?.text.title}</div>
-                  </div>
-                </div>
-                <div className="hdr-cur-prog">
-                  <div className="gb-track"><i style={{ width: `${curProg.pct}%`, background: curColor }} /></div>
-                  <span className="small mut tabnum">{t('header.courseProg', { done: curProg.done, total: curProg.total })}</span>
-                </div>
-                <div className="hdr-pop-sub">{t('header.moreCourses')}</div>
-                <div className="hdr-course-list">
-                  {courses.map((c, ci) => {
-                    const loc = locCourseMeta(c, lmv);
-                    const cp = courseProgress(c, p);
-                    const isCur = c.slug === curCourse.slug;
-                    const color = courseColor(ci);
-                    return (
-                      <a
-                        key={c.id}
-                        href={href.course(c.slug)}
-                        className={`hdr-course-item${isCur ? ' cur' : ''}`}
-                        style={{ ['--cc' as string]: color }}
-                        onClick={() => setPanel(null)}
-                      >
-                        <span className="hdr-course-dot" aria-hidden="true"><IconCourseBadge size={18} /></span>
-                        <span className="hdr-course-info">
-                          <span className="hdr-course-title" {...(lang !== 'ru' && !loc.translated ? { lang: 'ru' } : {})}>{loc.text.title}</span>
-                          <span className="hdr-course-meta tabnum">{t('header.courseProg', { done: cp.done, total: cp.total })}</span>
-                        </span>
-                        <span className="hdr-course-right">
-                          {isCur ? <IconCheck size={16} /> : <span className="tabnum">{cp.pct}%</span>}
-                        </span>
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
+          <div className={`hdr-pop hdr-pop-${panel}${wide ? ' wide' : ''}`} role="dialog" aria-label={panel === 'streak' ? t('header.streakTitle') : panel === 'xp' ? t('header.xpTitle') : t('header.mistakesTitle')}>
             {panel === 'streak' && (
               <div className="hdr-pop-body">
                 <div className="hdr-streak-hero">
