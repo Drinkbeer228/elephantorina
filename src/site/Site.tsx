@@ -9,6 +9,7 @@ import { useRoute } from './state';
 import { SoundButton, StatsBar, ThemeButton } from './TopBar';
 import { LangSwitch, Loading } from './ui';
 import { loadManifest, useAsync } from './data';
+import { startFriendsSync } from './friends';
 
 const Practice = lazy(() => import('./Practice').then((m) => ({ default: m.Practice })));
 
@@ -37,6 +38,7 @@ export function Site() {
   const route = useRoute();
   const { t } = useT();
   useLegacyMigration();
+  useEffect(() => startFriendsSync(), []);
   useEffect(() => {
     const h = legacySearchToHash(window.location.search);
     if (h) {

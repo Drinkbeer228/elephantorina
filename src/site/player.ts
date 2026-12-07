@@ -5,7 +5,12 @@ export const AVATARS = ['hello', 'joy', 'curious', 'congrats', 'surprise', 'thin
 export type Avatar = (typeof AVATARS)[number];
 export const NAME_MAX = 20;
 
-export interface Player { name: string; avatar: Avatar }
+export interface Player {
+  name: string;
+  avatar: Avatar;
+  /** Секретный ключ своей строки в таблице друзей; появляется при первой отправке. */
+  id?: string;
+}
 
 export function setPlayer(p: Progress, patch: Partial<Player>): Progress {
   const next: Player = { name: '', avatar: AVATARS[0], ...p.player, ...patch };

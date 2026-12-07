@@ -39,6 +39,7 @@ export function PlayerCard() {
           </button>
         ))}
       </div>
+      <p className="small mut">{t('player.public')}</p>
     </section>
   );
 }

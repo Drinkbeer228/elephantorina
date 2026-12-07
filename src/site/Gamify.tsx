@@ -1,3 +1,4 @@
+import { FriendsBoard } from './FriendsBoard';
 import { useT } from './i18n';
 import { Page } from './ui';
 import { updateProgress, useProgress } from './state';
@@ -127,7 +128,8 @@ export function LeaguePage() {
   const r = rankOf(xp);
   const questsLeft = quests(p).filter((q) => !q.done).length;
   return (
-    <Page title={t('league.title')} hideTitleOn="desk">
+    <Page title={t('tab.points')} hideTitleOn="desk">
+      <FriendsBoard />
       <div className="split-grid">
         <div className="ladder" role="list">
           {RANKS.map((x, i) => (
@@ -147,7 +149,6 @@ export function LeaguePage() {
           <div className="hub">
             <a className="hubcard" href={href.quests}><b>{t('quests.title')}</b><span className="small mut">{questsLeft ? t('quests.left', { n: questsLeft }) : t('quests.allDone')}</span></a>
           </div>
-          <p className="mut">{t('league.soon')}</p>
         </div>
       </div>
     </Page>
