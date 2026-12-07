@@ -1,0 +1,677 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:veterinary/chemical-immobilization-and-anesthesia-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Standing sedation with xylazine",
+        "cards": [
+          {
+            "heading": "Why",
+            "body": "Assessing and improving immobilisation methods matters for wild animal welfare and biodiversity conservation. The authors studied the sedative and physiological effects of xylazine (50–110 mg per elephant; 0.09–0.15 mg/kg intramuscularly) in 15 juvenile Asian elephants (*Elephas maximus*) in Sri Lanka."
+          },
+          {
+            "heading": "Course",
+            "body": "The first signs of sedation appeared after 5–18 minutes. Standing sedation was achieved in all elephants, but the depth of sedation changed over time in different ways. Twelve elephants stayed standing for the whole sedation period, while three lay down on their side."
+          },
+          {
+            "heading": "Physiology",
+            "body": "Thirty minutes after injection the pulse rate was 30–45 beats per minute, the respiratory rate 4–12 per minute and rectal temperature 35.6–37.2 °C, and these values did not change over time. Gas exchange and acid–base status were adequate (arterial partial pressure of oxygen 73–123 mmHg, haemoglobin saturation 96–99%)."
+          },
+          {
+            "heading": "Reversal",
+            "body": "Yohimbine was given 46–110 minutes after xylazine (0.009–0.03 mg/kg intravenously), and the first signs of recovery appeared within 1–4 minutes. Two elephants became sedated again after reversal."
+          }
+        ]
+      },
+      "src_hash": "6f721a465de7"
+    },
+    {
+      "id": "ex:vet-xyl-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many of the 15 juvenile elephants stayed standing during xylazine sedation (Jansson et al., 2021)?",
+        "options": [
+          "All fifteen",
+          "Twelve",
+          "Three",
+          "None"
+        ],
+        "explanation": "Twelve elephants stayed standing for the whole sedation period, while three lay down on their side.",
+        "option_notes": [
+          "Three elephants lay down on their side.",
+          null,
+          "Three elephants lay down on their side.",
+          "Most stayed standing."
+        ]
+      },
+      "src_hash": "910af4d9316d"
+    },
+    {
+      "id": "ex:vet-xyl-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long after the xylazine injection did the first signs of sedation appear?",
+        "options": [
+          "After 5–18 minutes",
+          "After 1–4 minutes",
+          "After 46–110 minutes",
+          "After 2 hours"
+        ],
+        "explanation": "The first signs of sedation appeared after 5–18 minutes.",
+        "option_notes": [
+          null,
+          "That is when the first signs of recovery appeared after yohimbine.",
+          "That is when yohimbine was given after xylazine.",
+          "Sedation developed faster."
+        ]
+      },
+      "src_hash": "2ebf2f04ec3f"
+    },
+    {
+      "id": "ex:vet-xyl-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which drug was used to reverse xylazine sedation?",
+        "options": [
+          "Yohimbine",
+          "Diprenorphine",
+          "Naltrexone",
+          "Atropine"
+        ],
+        "explanation": "Yohimbine was used for reversal.",
+        "option_notes": [
+          null,
+          "Diprenorphine reverses the opioid etorphine.",
+          "This drug is not mentioned in the study.",
+          "This drug is not mentioned in the study."
+        ]
+      },
+      "src_hash": "2b66f7a732d7"
+    },
+    {
+      "id": "lsn:veterinary/chemical-immobilization-and-anesthesia-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Etorphine and halothane: anaesthesia for dental surgery",
+        "cards": [
+          {
+            "heading": "The case",
+            "body": "Two five-year-old female African elephants (*Loxodonta africana*) needed anaesthesia for dental surgery. Sixty minutes before transport to the hospital each elephant received 120 mg of azaperone as premedication. Before unloading, each was given 1 mg of etorphine intramuscularly to ease the walk into the equine induction and recovery room."
+          },
+          {
+            "heading": "Induction and maintenance",
+            "body": "For induction each elephant received 2 mg of etorphine intramuscularly, and induction was complete within 6 minutes. Surgical anaesthesia was produced with halothane in oxygen after intubation of the trunk."
+          },
+          {
+            "heading": "Measurements",
+            "body": "During surgery the mean heart rates were 61 and 45 beats per minute. Systolic pressure rose to 27.5 and 25.6 kPa and was treated with intravenous azaperone, after which it fell to means of 18.1 and 19.8 kPa. Rectal temperature was 35.6 and 33.9 °C at the start of surgery and 35.3 and 33.5 °C at the end."
+          },
+          {
+            "heading": "Ending",
+            "body": "After 90 minutes of surgery the effect of etorphine was reversed with 5 mg of diprenorphine."
+          }
+        ]
+      },
+      "src_hash": "c96651d16ceb"
+    },
+    {
+      "id": "ex:vet-etor-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How was surgical anaesthesia maintained in the two elephants in the Stegmann (1999) case?",
+        "options": [
+          "With halothane in oxygen after intubation of the trunk",
+          "With repeated doses of etorphine and no inhalation agents",
+          "With intramuscular xylazine only",
+          "With nitrous oxide through a mask"
+        ],
+        "explanation": "Surgical anaesthesia was produced with halothane in oxygen after intubation of the trunk.",
+        "option_notes": [
+          null,
+          "Inhaled halothane was used.",
+          "This drug is not mentioned in the case.",
+          "This drug is not mentioned in the case."
+        ]
+      },
+      "src_hash": "58367450d7d7"
+    },
+    {
+      "id": "ex:vet-etor-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was used to reverse etorphine at the end of surgery?",
+        "options": [
+          "5 mg of diprenorphine",
+          "Yohimbine",
+          "Atipamezole",
+          "Nothing: the elephants woke on their own"
+        ],
+        "explanation": "The effect of etorphine was reversed with 5 mg of diprenorphine after 90 minutes of surgery.",
+        "option_notes": [
+          null,
+          "Yohimbine reverses xylazine.",
+          "This drug is not mentioned in the case.",
+          "Reversal was performed."
+        ]
+      },
+      "src_hash": "c5b55c0334fb"
+    },
+    {
+      "id": "lsn:veterinary/chemical-immobilization-and-anesthesia-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:veterinary/clinical-podiatry-and-foot-care-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Aetiology and Fowler’s classification",
+        "cards": [
+          {
+            "heading": "1. Aetiology and Fowler’s classification",
+            "body": "### The aetiological triad of pododermatitis\nDiseases of the distal limbs are the leading group of non-infectious disorders in captive elephants. The key triad is:\n\n* **Inactivity and smooth concrete:** Long standing on hard concrete with no cushioning switches off the hydraulic pump and causes local ischaemia of the nail-bed dermis (nail/sole junction).\n* **Chemical damage by ammonia:** Contact with urine and faeces leads to bacterial breakdown of urea into free ammonia. Ammonia destroys keratinocyte desmosomes and macerates the epidermis.\n* **Bacterial invasion:** Aggressive anaerobic flora enters the microcracks (Fusobacterium necrophorum, Trueperella pyogenes, Bacteroides spp.).\n\n**Stages of pododermatitis (M. Fowler’s classification, 2001):**\n\n**Stage I (mild erosion):** Softening and flaking of the horny epidermis in the interdigital folds. Maceration of horn, superficial lysis of desmosomes. Microbiology: Dermatophilus congolensis. Protocol: clean, dry with a hair dryer, lower sand moisture to 8–12%.\n\n**Stage II (deep erosion):** Erosions 2–5 mm deep with black, “ragged” horn and a putrid smell. Necrosis of the deep epidermis. Microbiology: Fusobacterium necrophorum, Trueperella pyogenes (85% of cases). Protocol: curettage of horn, 37.5% copper naphthenate (Copertox), metronidazole 15 mg/kg IV.\n\n**Stage III (subcutaneous abscess):** Weight-bearing lameness, local warming by 2–4 °C, sinus tracts with thick pus. A purulent cavity between the horn layer and the papillary layer of the dermis. Microbiology: strict anaerobes (Bacteroides spp., Clostridium spp.). Protocol: opening (8–12 mm drain), 30-minute Epsom salt soaks, cefazolin 20 mg/kg IV.\n\n**Stage IV (osteomyelitis of the phalanges):** Complete loss of weight bearing, necrosis of phalanges P₂ and P₃, risk of sepsis. Osteolysis of the phalanges, “onion-skin” periosteal reaction. Microbiology: highly virulent strains of T. pyogenes, S. aureus. Protocol: surgical curettage of bone, intra-arterial perfusion (IVRP) with cefazolin."
+          },
+          {
+            "heading": "2. Routine foot-trimming rules",
+            "body": "### Pedicure protocol (every 4–6 weeks)\nRoutine foot care is carried out in protected contact (PC) using operant training with positive reinforcement (PRT).\n\n**Instruments:**\n1. **Hoof knives:** Large knives (blade 7.0 × 1.3 cm) for paring the callused layer of the sole, and small loop knives (5.7 × 0.4 cm) for delicate work in the cuticle grooves.\n2. **Rasps:** Double-sided, double-cut rasps 27.9 cm long for filing the nails at 45°.\n3. **Routers:** Precision rotary tools with aluminium oxide bits (up to 10,000 rpm).\n\n🛑 **Angle grinders are strictly forbidden:** High-speed angle grinders must never be used! The spinning abrasive disc instantly heats the horny sole above +40–42 °C, causing coagulation necrosis of the papillary dermis, phlegmon under the nail and detachment of the horn capsule.\n\n**Critical standards:**\n* **Safe sole thickness:** When paring overgrown horn layer by layer, the remaining elastic horn must be **at least 15–22 mm** thick. A sole thinner than 15 mm leaves the papillary layer without mechanical protection and allows direct bacterial penetration.\n* **Slipper levelling:** Overgrown, deformed lateral edges of the sole (“slippers”) are ground down with a router until the rounded or oval anatomical shape is restored.\n\n[CLINICAL GUIDANCE]\n**The 3-second rule for grinding tools:**\nWhen trimming horn, never keep a spinning abrasive disc on one spot for more than 3 seconds! Heating the horn above +42°C burns the papillary dermis, leading to phlegmon under the nail and detachment of the horn capsule."
+          },
+          {
+            "heading": "3. Invasive surgery and intra-arterial perfusion (IVRP)",
+            "body": "### Protocols for abscesses and osteomyelitis\nMature subcutaneous abscesses of the digital cushion and osteomyelitis of the phalanges call for invasive protocols:\n\n**Funnel-shaped abscess drainage:** At the point of greatest fluctuation of the sole, a funnel-shaped drainage window 8–12 mm across is cut with a sharp hoof knife. The funnel profile stops the wound edges closing before the dermis has granulated from within. The cavity is curetted with a sharp Volkmann spoon.\n\n**Drawing soaks:** Twice a day the foot is placed for 30 minutes in a bath at +40–45 °C with hypertonic magnesium sulphate (Epsom salt: 200–300 g per 10 L of water) or 2% chlorhexidine. The high osmotic pressure of magnesium sulphate draws purulent exudate out of the sinus tracts.\n\n**Protective sandals (elephant boots):** A removable, individually made polyurethane boot with a 2.5 cm soft pad is put over the wound to keep dirt out. Wear is strictly limited to 6 hours a day to avoid a greenhouse effect and maceration of the horn by sweat.\n\n**Intra-arterial regional perfusion (IVRP):** In osteomyelitis of phalanges P-2 and P-3, systemic antibiotics are of little use. A catheter is placed in the dorsal artery of the foot under ultrasound guidance. A pneumatic tourniquet is applied above the hock or carpus for 20 minutes. A warmed cefazolin solution (20 mg/kg) is injected slowly into the artery. This produces a local antibiotic concentration in the phalangeal bone 50–100 times that reached by systemic dosing."
+          }
+        ]
+      },
+      "src_hash": "d119ec33891c"
+    },
+    {
+      "id": "ex:step-3-6-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the minimum safe thickness of horny sole that must remain after trimming?",
+        "options": [
+          "At least 5 mm",
+          "At least 10 mm",
+          "At least 15–22 mm",
+          "At least 30 mm"
+        ],
+        "explanation": "The remaining sole should be at least 15–22 mm thick. A sole thinner than 15 mm leaves the papillary layer without mechanical protection and allows direct bacterial penetration."
+      },
+      "src_hash": "9fb2adcb2568"
+    },
+    {
+      "id": "lsn:veterinary/clinical-podiatry-and-foot-care-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "CT of elephant feet: what can be seen inside",
+        "cards": [
+          {
+            "heading": "The problem",
+            "body": "Foot problems are a major cause of illness and death in elephants, but they are under-reported because diagnosis is difficult, especially for lesions of bone and internal structures."
+          },
+          {
+            "heading": "Material",
+            "body": "The authors assessed post-mortem CT scans of 52 feet from 21 elephants (seven African, *Loxodonta africana*, and 14 Asian, *Elephas maximus*), describing both pathology and variant anatomy that could be mistaken for disease."
+          },
+          {
+            "heading": "Findings",
+            "body": "All elephants in the study had pathology of some kind in at least one foot. The commonest were bone remodelling, enthesopathy, cyst-like bone lesions and osteoarthritis. Most feet had several categories of change: 81% had two or more diagnoses, 10% had one, and 9% had no significant pathology."
+          },
+          {
+            "heading": "Patterns and conclusion",
+            "body": "Changes were concentrated over the middle and lateral digits, which carry most of the load. Remodelling and osteoarthritis correlated with age, enthesopathy was commoner in Asian elephants and cyst-like lesions in females. The authors stress the need for regular foot examinations and radiography as a tool for improving welfare."
+          }
+        ]
+      },
+      "src_hash": "c43b8bdd105f"
+    },
+    {
+      "id": "ex:vet-ct-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many feet from how many elephants did Regnault et al. (2017) analyse?",
+        "options": [
+          "52 feet from 21 elephants",
+          "12 feet from 3 elephants",
+          "100 feet from 50 elephants",
+          "4 feet from 1 elephant"
+        ],
+        "explanation": "Post-mortem CT scans of 52 feet from 21 elephants were assessed.",
+        "option_notes": [
+          null,
+          "The sample was larger.",
+          "The sample was smaller.",
+          "The sample was larger."
+        ]
+      },
+      "src_hash": "7ce79b891c26"
+    },
+    {
+      "id": "ex:vet-ct-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of feet had two or more diagnoses?",
+        "options": [
+          "10%",
+          "9%",
+          "81%",
+          "50%"
+        ],
+        "explanation": "81% of feet had two or more diagnoses.",
+        "option_notes": [
+          "That is the share of feet with one diagnosis.",
+          "That is the share of feet without significant pathology.",
+          null,
+          "The share was larger."
+        ]
+      },
+      "src_hash": "32adcad74c7f"
+    },
+    {
+      "id": "ex:vet-ct-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where in the feet were the pathological changes concentrated?",
+        "options": [
+          "Over the middle and lateral digits, which carry most of the load",
+          "Only over the medial digits",
+          "Only in the soft tissue of the foot pad",
+          "Evenly across all the bones"
+        ],
+        "explanation": "Changes were concentrated over the middle and lateral digits, which carry most of the load.",
+        "option_notes": [
+          null,
+          "Most of the load falls on the middle and lateral digits.",
+          "The study assessed bone and internal structures on CT.",
+          "The changes were concentrated, not even."
+        ]
+      },
+      "src_hash": "073827effddf"
+    },
+    {
+      "id": "lsn:veterinary/clinical-podiatry-and-foot-care-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Lameness and radiography: two cases from Schönbrunn",
+        "cards": [
+          {
+            "heading": "Causes",
+            "body": "Lameness in captive elephants is most often caused by pododermatitis or degenerative joint disease. The main causes are hard surfaces such as concrete that create a damp, cold environment, as well as wet, dirty ground and restricted movement."
+          },
+          {
+            "heading": "Cases",
+            "body": "Radiography was performed on two African elephants at Vienna’s Schönbrunn Zoo to find the cause and extent of lameness. In a 37-year-old elephant, forelimb lameness was caused by an interdigital abscess, and ultrasound helped to show the fluid-filled abscess. Joint radiographs revealed severe degenerative joint disease."
+          },
+          {
+            "heading": "The second case",
+            "body": "In a 13-year-old elephant with hindlimb lameness, radiographs were taken from the foot to the stifle. They showed open growth plates and early signs of degenerative joint disease."
+          }
+        ]
+      },
+      "src_hash": "6130f190b044"
+    },
+    {
+      "id": "ex:vet-lame-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two causes most often produce lameness in captive elephants (Hittmair and Vielgrader, 2000)?",
+        "options": [
+          "Pododermatitis and degenerative joint disease",
+          "Tusk fractures and hernias",
+          "Lung infections and anaemia",
+          "Heat stroke and obesity"
+        ],
+        "explanation": "Lameness in captive elephants is most often caused by pododermatitis or degenerative joint disease.",
+        "option_notes": [
+          null,
+          "The abstract does not mention this.",
+          "The abstract does not mention this.",
+          "The abstract does not mention this."
+        ]
+      },
+      "src_hash": "fde77dd0c8f6"
+    },
+    {
+      "id": "ex:vet-lame-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which method helped to show the fluid-filled interdigital abscess in the elephant with forelimb lameness?",
+        "options": [
+          "Ultrasound",
+          "Radiography of the foot alone",
+          "Magnetic resonance imaging",
+          "Endoscopy"
+        ],
+        "explanation": "Ultrasound helped to show the fluid-filled abscess.",
+        "option_notes": [
+          null,
+          "The radiograph shows an uneven soft-tissue swelling without involvement of the phalanges.",
+          "MRI was not used in this study.",
+          "Endoscopy was not used in this study."
+        ]
+      },
+      "src_hash": "877252c6b93a"
+    },
+    {
+      "id": "lsn:veterinary/clinical-podiatry-and-foot-care-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "tm:step-3-6-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Copertox",
+        "definition": "37.5% copper naphthenate, used to treat the erosions of stage II pododermatitis after curettage of the horn."
+      },
+      "src_hash": "a114c5bd09ed"
+    },
+    {
+      "id": "tm:step-3-6-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Epsom salt",
+        "definition": "Magnesium sulphate (200–300 g per 10 L of water) for drawing soaks in stage III abscesses."
+      },
+      "src_hash": "4529c047aa2e"
+    },
+    {
+      "id": "tm:step-3-6-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "IVRP",
+        "definition": "Intra-arterial regional perfusion: a way to reach a local antibiotic concentration in the phalangeal bone 50–100 times that of systemic dosing."
+      },
+      "src_hash": "345a462217c7"
+    },
+    {
+      "id": "tm:step-3-6-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Elephant boots",
+        "definition": "A removable polyurethane boot with a 2.5 cm soft pad that isolates a wound. Wear is limited to 6 hours a day."
+      },
+      "src_hash": "16d1e2a729c7"
+    },
+    {
+      "id": "lsn:veterinary/chemical-immobilization-and-anesthesia-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "An elephant under anaesthesia in the field",
+        "cards": [
+          {
+            "heading": "A field study",
+            "body": "In northern Botswana twenty free-ranging adult African savanna elephants were immobilised. The drug etorphine with hyaluronidase was injected into muscle by dart. The elephants lay down after 8.7 minutes on average, and all were kept lying on their side."
+          },
+          {
+            "heading": "What was monitored",
+            "body": "The heart and chest were listened to, the pulse was felt on the ear, rectal temperature was taken, and breathing and heart rate were counted. In sixteen elephants a pulse oximeter continuously showed pulse rate and blood oxygen saturation."
+          },
+          {
+            "heading": "Waking up",
+            "body": "The effect of etorphine was reversed with diprenorphine. All twenty elephants recovered uneventfully."
+          },
+          {
+            "heading": "Unusual lungs",
+            "body": "The elephant is the only mammal whose pleural space is filled in by connective tissue. The explanation proposed by the physiologist West: this protects the vessels of the pleura from the pressure difference when an elephant breathes through its trunk while deep under water."
+          }
+        ]
+      },
+      "src_hash": "90a962695bbb"
+    },
+    {
+      "id": "ex:vet-immob-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In what position were the wild elephants kept under anaesthesia in the Botswana study (Osofsky, 1997)?",
+        "options": [
+          "On their side",
+          "On their chest",
+          "Standing",
+          "On their back"
+        ],
+        "explanation": "All twenty elephants were kept lying on their side.",
+        "option_notes": [
+          null,
+          "The elephants lay on their side, not on their chest.",
+          "This was immobilisation, not standing sedation.",
+          "No such position is mentioned."
+        ]
+      },
+      "src_hash": "5701b45c0ff5"
+    },
+    {
+      "id": "ex:vet-immob-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the elephant’s chest differ from that of other mammals?",
+        "options": [
+          "The pleural space is filled with tissue",
+          "The lungs are not covered by ribs",
+          "It has no diaphragm",
+          "It has only one lung"
+        ],
+        "explanation": "The elephant’s pleural space is filled in by connective tissue; it is the only such mammal.",
+        "option_notes": [
+          null,
+          "Elephants have ribs.",
+          "Elephants have a diaphragm.",
+          "There are two lungs."
+        ]
+      },
+      "src_hash": "cff9894853ee"
+    },
+    {
+      "id": "tm:step-3-7-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Etorphine (M99)",
+        "definition": "A powerful opioid drug that vets use to immobilise large wild animals, including elephants."
+      },
+      "src_hash": "6bf59c695a5b"
+    },
+    {
+      "id": "tm:step-3-7-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Thiafentanil (A3080)",
+        "definition": "A synthetic opioid drug for immobilising wild animals."
+      },
+      "src_hash": "2a0d338d0e24"
+    },
+    {
+      "id": "tm:step-3-7-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Naltrexone",
+        "definition": "An opioid receptor antagonist: it reverses the effect of opioid drugs."
+      },
+      "src_hash": "32e563aaebc1"
+    },
+    {
+      "id": "tm:step-3-7-1-4#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Azaperone",
+        "definition": "A calming drug (neuroleptic) given before or together with anaesthesia."
+      },
+      "src_hash": "ff1ef5fd3282"
+    },
+    {
+      "id": "tm:step-3-8-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Chest tilt",
+        "definition": "A position in which the elephant’s chest is propped on bolsters to reduce the pressure of its body weight."
+      },
+      "src_hash": "963ec61b7b7d"
+    },
+    {
+      "id": "tm:step-3-8-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "O₂ insufflation",
+        "definition": "Delivering oxygen through a tube passed into the trunk."
+      },
+      "src_hash": "d2060e35faf2"
+    },
+    {
+      "id": "tm:step-3-8-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Butorphanol",
+        "definition": "A mixed-action opioid drug that relieves pain and sedates."
+      },
+      "src_hash": "29f5bed059fd"
+    },
+    {
+      "id": "tm:step-3-8-1-4#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Doxapram",
+        "definition": "A drug that stimulates the respiratory centre."
+      },
+      "src_hash": "664f055c63c2"
+    }
+  ]
+}

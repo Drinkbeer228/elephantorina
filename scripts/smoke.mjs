@@ -259,7 +259,7 @@ await en.click('.langs button:visible:has-text("EN")');
 await goto(en, BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-1-species');
 await en.waitForSelector('.md');
 ok((await en.textContent('main h2')) === 'How many species?', 'английский: карточки первого урока пилота');
-ok((await en.locator('.badge.tb').count()) > 0, 'английский: виден статус перевода');
+ok((await en.locator('.badge.tb.t-draft').count()) === 0, 'английский: пометки о черновом переводе нет');
 await en.click('.go'); await en.click('.go'); await en.click('.go');
 await en.waitForSelector('.opt');
 ok((await en.textContent('.q')).startsWith('How many species'), 'английский: вопрос переведён');

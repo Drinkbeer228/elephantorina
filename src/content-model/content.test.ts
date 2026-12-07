@@ -59,7 +59,7 @@ test('перенесённое из старого банка — только �
   assert.ok(old.every((x) => !isVerified(x)));
   const b = buildBundle(set);
   // Кроме пилота опубликован сверенный этап 1 «Слоноведения».
-  assert.ok([...b.exercises, ...b.terms].every((x) => x.id.includes(':who-') || x.id.startsWith('ex:slon-1-') || x.id.startsWith('ex:slon-2-') || x.id.startsWith('ex:slon-3-') || x.id.startsWith('ex:slon-4-') || x.id.startsWith('ex:slon-5-') || x.id.startsWith('ex:slon-6-') || x.id.startsWith('ex:slon-7-') || x.id.startsWith('ex:slon-8-') || x.id.startsWith('ex:slon-9-') || x.id.startsWith('ex:vet-xyl-') || x.id.startsWith('ex:vet-etor-')));
+  assert.ok([...b.exercises, ...b.terms].every((x) => x.id.includes(':who-') || x.id.startsWith('ex:slon-1-') || x.id.startsWith('ex:slon-2-') || x.id.startsWith('ex:slon-3-') || x.id.startsWith('ex:slon-4-') || x.id.startsWith('ex:slon-5-') || x.id.startsWith('ex:slon-6-') || x.id.startsWith('ex:slon-7-') || x.id.startsWith('ex:slon-8-') || x.id.startsWith('ex:slon-9-') || x.id.startsWith('ex:vet-xyl-') || x.id.startsWith('ex:vet-etor-') || x.id.startsWith('ex:vet-immob-')));
   assert.deepEqual(b.id_map, {});
 });
 
