@@ -98,3 +98,15 @@ export const LogoSlonovet = ({ height = 32 }: { height?: number }) => (
 );
 
 export { ElephantMascot as Mascot, type MascotAnim, type Pose } from './Mascot';
+
+export const IconChest = ({ size = 64, open = false }: { size?: number; open?: boolean }) => (
+  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+    {open ? <path d="M8 18 12 4h40l4 14z" fill="#b86e00" /> : <path d="M8 28V18c0-6 5-10 10-10h28c5 0 10 4 10 10v10z" fill="#ffc800" />}
+    <rect x="8" y="28" width="48" height="28" rx="5" fill="#e0a100" />
+    <rect x="13" y="32" width="38" height="19" rx="2" fill="#8a5200" />
+    {open && <path d="M14 28c4-8 10-8 18-4 8-5 14-2 18 4z" fill="#ffe34d" />}
+    <rect x="8" y="27" width="48" height="7" rx="2" fill="#fff000" />
+    <rect x="26" y="24" width="12" height="14" rx="3" fill="#ffd900" />
+    <circle cx="32" cy="30" r="2.4" fill="#8a5200" /><rect x="30.8" y="30" width="2.4" height="5" fill="#8a5200" />
+  </svg>
+);
