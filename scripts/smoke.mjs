@@ -250,6 +250,8 @@ ok((await en.getAttribute('html', 'lang')) === 'en', 'английский: яз
 ok((await en.textContent('.tabbar')).includes('Path') && (await en.textContent('.tabbar')).includes('Review'), 'английский: нижняя панель');
 await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Who Is an Elephant?', null, { timeout: 15000 }).catch(() => undefined);
 ok((await en.textContent('h1')) === 'Who Is an Elephant?', 'английский: название курса переведено');
+// На телефоне переключатель языка живёт в профиле.
+await goto(en, BASE + '#/profile');
 await en.click('.langs button:visible:has-text("RU")');
 ok((await en.textContent('.tabbar')).includes('Путь') && (await en.getAttribute('html', 'lang')) === 'ru', 'переключатель RU возвращает русский');
 await en.click('.langs button:visible:has-text("EN")');
@@ -279,10 +281,12 @@ for (const c of manifest.courses) {
   }
 }
 ok(enLessons === manifest.stats.lessons, `английский: прошли все ${enLessons} уроков`);
+await goto(en, BASE + '#/profile');
+await en.click('.langs button:visible:has-text("RU")');
 await goto(en, BASE + '#/course/who-is-the-elephant');
 await en.waitForSelector('.node');
-await en.click('.langs button:visible:has-text("RU")');
 ok((await en.locator('.node.done').count()) === 8, 'прогресс общий для обоих языков: 8 из 8 уроков пилота пройдены');
+await goto(en, BASE + '#/profile');
 await en.click('.langs button:visible:has-text("EN")');
 // Курс из старого материала по-английски: названия курса, разделов и уроков — на английском, без русского в оболочке.
 await goto(en, BASE + '#/course/anatomy');
