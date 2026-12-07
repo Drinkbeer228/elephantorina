@@ -3,7 +3,7 @@ import { FindGame } from './FindGame';
 import { LottieScene } from './LottieScene';
 import { useEffect, useState } from 'react';
 import { TRAINERS, TRAINER_PROGRESS_KEY, createTrainerSession, getCompletionVerdict, getTrainer, goToTrainerCase, loadTrainerRecords, selectTrainerOption, summarizeTrainer, type TrainerSession } from '../practice/trainers';
-import { TrainerDiagram } from '../ui/TrainerIllustrations';
+import { TRAINER_DRAWINGS, TrainerDiagram } from '../ui/TrainerIllustrations';
 import { Confetti, StarBurst } from './fx';
 import { useT } from './i18n';
 import { IconBolt, Mascot } from './icons';
@@ -173,6 +173,7 @@ function Runner({ trainerId }: { trainerId: string }) {
           <div className="practice-case">
             <h2 style={{ marginTop: 0 }}>{c.title}</h2>
             <TrainerDiagram id={c.diagram} caption={c.diagramCaption} />
+            {TRAINER_DRAWINGS[c.diagram] && <p className="mut small">{t('lesson.aiDrawings')}</p>}
             <p><b>{t('practice.cue')}.</b> {c.observationCue}</p>
           </div>
           <div className="practice-choices">

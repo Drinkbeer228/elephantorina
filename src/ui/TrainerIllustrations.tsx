@@ -1,10 +1,27 @@
 import type { VisualDiagramId } from '../practice/trainers';
 
+/** Гравюры вместо схем там, где важно разглядеть позу. Остальные случаи показываются векторной схемой. */
+export const TRAINER_DRAWINGS: Partial<Record<VisualDiagramId, string>> = {
+  'alert-freeze': 'img/keepers/alert-freeze.webp',
+  'standing-rest': 'img/keepers/standing-rest.webp',
+  'trunk-to-mouth': 'img/keepers/trunk-to-mouth.webp',
+  'mock-vs-real-charge': 'img/keepers/mock-vs-real-charge.webp',
+};
+
 /**
  * Полевые схемы и силуэты поз для практических тренажёров павильона.
  * Чистый вектор без внешних картинок и сетевых запросов, в палитре станции (#E8E4DA, #F4F1EA, #2C302E, #2E5A44).
  */
 export function TrainerDiagram({ id, caption }: { id: VisualDiagramId; caption: string }) {
+  const drawing = TRAINER_DRAWINGS[id];
+  if (drawing) {
+    return (
+      <figure className="stand-diagram">
+        <img src={`${import.meta.env.BASE_URL}${drawing}`} alt={caption} width={1200} height={896} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 12 }} />
+        <figcaption className="stand-diagram-cap">{caption}</figcaption>
+      </figure>
+    );
+  }
   return (
     <figure className="stand-diagram">
       <svg
