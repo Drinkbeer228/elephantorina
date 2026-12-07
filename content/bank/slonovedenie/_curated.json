@@ -6559,11 +6559,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/1989-not-beetles",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 189: ключевой вид саванн и лесов",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6572,10 +6578,10 @@
       "type": "single_choice",
       "prompt": "Почему слона называют «ключевым видом»?",
       "options": [
-        "Он умеет открывать замки",
-        "Он самый редкий зверь",
+        "Он умеет открывать любые замки",
+        "Он самый редкий зверь на свете",
         "Он сильно влияет на всю экосистему",
-        "Он живёт у ручьёв-ключей"
+        "Он всегда живёт у ручьёв-ключей"
       ],
       "correct_index": 2,
       "explanation": "От него зависит устройство природы.",
@@ -6592,11 +6598,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "слоны вместе с огнём превращают редколесья в луга",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6624,16 +6636,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/gajah",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/manual-diseases-elephant",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "basis": "full_text",
+          "evidence_note": "слоны роют колодцы к скрытой воде",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6661,12 +6675,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/gajah",
-          "verified": false
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "basis": "full_text",
+          "evidence_note": "бивнями копают в поисках воды и соли",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6695,11 +6715,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "скученность на сокращающихся участках вредит разнообразию видов",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6728,11 +6754,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "теснота из-за сокращения доступной территории",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6742,9 +6774,9 @@
       "prompt": "Что делает слонов на участке «слишком густыми»?",
       "options": [
         "Сокращение доступной им земли",
-        "Долгий сон",
-        "Частое купание",
-        "Громкий рокот"
+        "Слишком долгий дневной сон",
+        "Слишком частое купание в реке",
+        "Слишком громкий общий рокот"
       ],
       "correct_index": 0,
       "explanation": "Они заперты на сокращающихся участках.",
@@ -6761,11 +6793,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "слоны и огонь вместе меняют редколесья",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6794,11 +6832,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/wasser-2010",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 1331–1332: главные разносчики семян крупных деревьев Центральной Африки",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6807,9 +6851,9 @@
       "type": "single_choice",
       "prompt": "Что лесные слоны разносят по лесу?",
       "options": [
-        "Яйца птиц",
-        "Речные камни",
-        "Угли костров",
+        "Яйца мелких лесных птиц",
+        "Тяжёлые речные камни",
+        "Тлеющие угли костров",
         "Семена крупных деревьев"
       ],
       "correct_index": 3,
@@ -6827,11 +6871,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/hardin-chap21",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 430: поляны поддерживаются лесными слонами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6859,12 +6909,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/amboseli-elephants",
-          "verified": false
+          "source_id": "src:slonovedenie/mara-connectivity-2016",
+          "basis": "full_text",
+          "evidence_note": "с. 9: охраняемые территории слишком малы для слонов",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6893,11 +6949,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/amboseli-elephants",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "гл. 7: экосистема примерно в 20 раз больше парка",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6926,11 +6988,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/mara-connectivity-2016",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "коридоры соединяют участки с ресурсами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6939,9 +7007,9 @@
       "type": "single_choice",
       "prompt": "Что такое коридор для слонов?",
       "options": [
-        "Помещение в зоопарке",
-        "Яма для купания",
-        "Ограда вокруг поля",
+        "Просторное помещение в зоопарке",
+        "Глубокая яма для общего купания",
+        "Высокая ограда вокруг полей",
         "Проход между участками обитания"
       ],
       "correct_index": 3,
@@ -6959,11 +7027,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/mara-connectivity-2016",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "связность участков снижает инбридинг",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -6972,10 +7046,10 @@
       "type": "single_choice",
       "prompt": "Какой риск снижают коридоры?",
       "options": [
-        "Слишком долгого сна",
+        "Слишком долгого дневного сна",
         "Близкородственного скрещивания",
-        "Роста бивней",
-        "Дождливой погоды"
+        "Чрезмерно быстрого роста бивней",
+        "Затяжной и дождливой погоды"
       ],
       "correct_index": 1,
       "explanation": "Группы могут смешиваться.",
@@ -6992,11 +7066,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/mara-connectivity-2016",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "связность расширяет доступную слонам область",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",

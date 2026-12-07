@@ -2813,31 +2813,69 @@
     {
       "id": "src:slonovedenie/1989-not-beetles",
       "kind": "paper",
-      "title": "1989 Elephants are not beetles.pdf",
+      "title": "Elephants are not beetles: implications of the ivory trade for the survival of the African elephant",
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "year": 1989
+      "bibliography_status": "verified",
+      "year": 1989,
+      "authors": [
+        "Poole J. H.",
+        "Thomsen J. B."
+      ],
+      "citation": "Poole J. H., Thomsen J. B. (1989). Elephants are not beetles: implications of the ivory trade for the survival of the African elephant. Oryx 23(4): 188–198.",
+      "doi": "10.1017/s0030605300023012",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/wasser-2010",
       "kind": "paper",
-      "title": "Wasser et al 2010 Elephants, Ivory, and Trade.pdf",
+      "title": "Elephants, Ivory, and Trade",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Wasser S.",
+        "Poole J.",
+        "Lee P.",
+        "et al."
+      ],
+      "year": 2010,
+      "citation": "Wasser S. et al. (2010). Elephants, Ivory, and Trade. Science 327: 1331–1332.",
+      "doi": "10.1126/science.1187811",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/hardin-chap21",
       "kind": "paper",
-      "title": "Hardin_Chap21_Ele_Page_Proofs.pdf",
+      "title": "Toward an ethic of intimacy: touring and trophy hunting for elephants in Africa",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Hardin R."
+      ],
+      "year": 2008,
+      "citation": "Hardin R. (2008). Toward an ethic of intimacy: touring and trophy hunting for elephants in Africa. In: Wemmer C., Christen C. A. (eds.) Elephants and Ethics. Johns Hopkins University Press: 419–448.",
+      "isbn": "9780801888182",
+      "checked_via": "Crossref (ISBN книги); название и страницы главы — по цитированию Remis & Hardin (репозиторий University of Michigan)",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/mara-connectivity-2016",
       "kind": "paper",
-      "title": "Mara ecosystem connectivity 20160512.pdf",
+      "title": "Mara ecosystem connectivity",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Poole J.",
+        "Okita-Ouma B.",
+        "Granli P.",
+        "et al."
+      ],
+      "year": 2016,
+      "citation": "Poole J. et al. (2016). Mara ecosystem connectivity: information on elephant population status and movements for spatial planning and conservation in Narok County. Report, 28 p.",
+      "url": "https://www.elephantvoices.org/elephantvoices-publications",
+      "checked_via": "список публикаций ElephantVoices",
+      "checked_at": "2026-12-07"
     },
     {
       "id": "src:slonovedenie/dobson-poole-1992",
