@@ -149,7 +149,8 @@ const rsteps = await runLesson(page);
 ok(rsteps >= 8 && rsteps <= 17 && (await page.locator(END).count()) > 0, 'повторение раздела: 8 заданий (+ повторы ошибок), проходится');
 
 await goto(page, BASE + '#/review');
-await page.waitForSelector('.rv, .state');
+// .state есть и у заглушки «Загрузка», поэтому ждём сами задания.
+await page.waitForSelector('.rv', { state: 'attached', timeout: 15000 }).catch(() => {});
 ok((await page.locator('.rv').count()) > 0, 'повторение: есть задания после ошибок');
 
 await goto(page, BASE + '#/library');
