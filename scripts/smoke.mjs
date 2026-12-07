@@ -270,6 +270,7 @@ ok(/Correct|Not quite/.test(await en.textContent('.verdict')), 'английск
 const enCards = new Set(readdirSync('content/i18n/en').flatMap((f) => JSON.parse(readFileSync(`content/i18n/en/${f}`, 'utf8')).entries)
   .filter((e) => e.text.cards?.length).map((e) => e.id));
 let fallbackChecked = false;
+await goto(en, BASE); // уйти с начатого урока, иначе проход откроет его в том же состоянии
 let enLessons = 0;
 for (const c of manifest.courses) {
   const course = await en.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
@@ -281,7 +282,7 @@ for (const c of manifest.courses) {
       await en.waitForSelector('.md');
       ok((await en.locator('.fallback').count()) > 0 && (await en.locator('[lang="ru"]').count()) > 0, `английский: нет перевода — показан русский с пометкой (${l.id})`);
     }
-    await runLesson(en);
+    await runLesson(en).catch((e) => { throw new Error(`en: ${l.id}: ${e.message}`); });
     if (!(await en.locator(END).count())) { fails.push(`en: урок не завершился: ${l.id}`); console.log('✗ en: урок не завершился', l.id); }
   }
 }
