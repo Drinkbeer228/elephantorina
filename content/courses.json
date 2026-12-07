@@ -551,10 +551,6 @@
           "role": "required"
         },
         {
-          "source_id": "src:slonovedenie/gajah-647125137",
-          "role": "required"
-        },
-        {
           "source_id": "src:slonovedenie/two-species-2000",
           "role": "required"
         },
@@ -564,10 +560,6 @@
         },
         {
           "source_id": "src:slonovedenie/lee-2021-cohort",
-          "role": "required"
-        },
-        {
-          "source_id": "src:slonovedenie/poole-1989-musth",
           "role": "required"
         },
         {
@@ -744,6 +736,14 @@
         },
         {
           "source_id": "src:slonovedenie/ate-2006-capture",
+          "role": "required"
+        },
+        {
+          "source_id": "src:iucn-loxodonta-africana-2021",
+          "role": "required"
+        },
+        {
+          "source_id": "src:iucn-elephas-maximus-2020",
           "role": "required"
         }
       ],
@@ -3480,7 +3480,11 @@
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Все девять этапов сверены. Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       }
     }
   ]

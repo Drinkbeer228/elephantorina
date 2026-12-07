@@ -45,12 +45,13 @@ test('все 63 книги стали разделами своих курсов
   for (const c of set.courses.filter((x) => x.discipline)) for (const u of c.units.filter((x) => x.library_book_id)) assert.equal(u.library_book_id!.split('/')[0], c.discipline);
 });
 
-test('все перенесённые курсы остаются черновиками, пилот — редакционно проверен', () => {
+test('перенесённые курсы остаются черновиками; пилот и «Слоноведение» — редакционно проверены', () => {
   for (const c of set.courses) {
     if (c.id === 'crs:who-is-the-elephant') { assert.equal(c.review.level, 'editorial'); continue; }
-    assert.equal(c.review.status, 'draft', c.id);
-    // Этап 1 «Слоноведения» редакционно сверен, остальное ждёт своей очереди.
-    assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === (u.id === 'unit:slon-1' || u.id === 'unit:slon-2' || u.id === 'unit:slon-3' || u.id === 'unit:slon-4' || u.id === 'unit:slon-5' || u.id === 'unit:slon-6' || u.id === 'unit:slon-7' || u.id === 'unit:slon-8' || u.id === 'unit:slon-9' ? 'verified' : 'draft'))), c.id);
+    // «Слоноведение» сверено целиком (все девять этапов), остальные курсы ждут своей очереди.
+    const expected = c.id === 'crs:slonovedenie' ? 'verified' : 'draft';
+    assert.equal(c.review.status, expected, c.id);
+    assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === expected)), c.id);
   }
 });
 
