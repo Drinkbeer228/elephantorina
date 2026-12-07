@@ -39,6 +39,8 @@ export interface Progress {
   frozen?: string[];
   /** Полученные награды за задания дня по ключу дня ГГГГ-ММ-ДД. */
   questClaimed?: Record<string, string[]>;
+  /** Открытые на пути сундуки: id разделов. */
+  chests?: string[];
   /** Прежний прогресс старого приложения уже перенесён. */
   migrated?: boolean;
 }
@@ -196,6 +198,19 @@ export function claimQuestRewards(
     xp,
     freezes,
     claimedIds: newlyClaimed,
+  };
+}
+
+export const CHEST_XP = 5;
+/** Сундук на пути: опыт выдаётся один раз. Серию не продлевает — это награда, а не занятие. */
+export function openChest(p: Progress, unitId: string, now = new Date()): Progress {
+  if (p.chests?.includes(unitId)) return p;
+  const k = dayKey(now);
+  return {
+    ...p,
+    chests: [...(p.chests ?? []), unitId],
+    xp: (p.xp ?? 0) + CHEST_XP,
+    xpByDay: { ...(p.xpByDay ?? {}), [k]: (p.xpByDay?.[k] ?? 0) + CHEST_XP },
   };
 }
 

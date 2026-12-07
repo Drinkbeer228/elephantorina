@@ -3,7 +3,7 @@ import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/si
 import { shownStatus } from '../content-model/status';
 import type { Term } from '../content-model/types';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
-import { IconArrowLeft, IconBook, IconCards, IconCheck, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, type Pose } from './icons';
+import { IconArrowLeft, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, type Pose } from './icons';
 import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
 import { GOALS, goalOf } from './gamify';
 import { unitProgress } from './header';
@@ -15,7 +15,7 @@ import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle } f
 import { Markup } from './md';
 import { setSoundEnabled, useSoundEnabled } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
-import { LESSON_XP, REPEAT_XP, mistakeCount, streak, type Progress as P } from './store';
+import { CHEST_XP, LESSON_XP, REPEAT_XP, mistakeCount, openChest, streak, type Progress as P } from './store';
 import { THEMES, setTheme, useTheme, type Theme } from './theme';
 import { CountsBar, ErrorBox, LangSwitch, Loading, Page, Sheet, StatusBadge, TransBadge } from './ui';
 
@@ -36,11 +36,11 @@ export const REVIEW_PREFIX = 'review:';
 const DEFAULT_COURSE = 'who-is-the-elephant';
 const REVIEW_MIN = 3;
 
-interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review'; lesson?: SiteLesson; done: boolean; locked: boolean }
+interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review' | 'chest'; lesson?: SiteLesson; done: boolean; locked: boolean }
 
 /** Повторение раздела появляется, когда в пройденных уроках раздела набралось достаточно заданий. */
 const doneExercises = (u: SiteCourse['units'][number], p: P) => u.lessons.reduce((a, l) => a + (p.lessons[l.id]?.done ? l.exercises.length : 0), 0);
-const lessonIcon = (l: SiteLesson) => (l.exercises.length ? <IconStar /> : l.terms.length ? <IconCards /> : <IconBook />);
+const lessonIcon = (l: SiteLesson) => (l.exercises.length ? <IconStar /> : <IconBook />);
 
 /** Экран «Путь»: раздел курса за разделом, круглые узлы уроков, слонёнок, нажатие открывает карточку урока. */
 export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
@@ -72,22 +72,21 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     if (activeUi > 0) document.getElementById(c.value.units[activeUi]!.id)?.scrollIntoView({ block: 'start' });
   }, [c.state, chosen, unit]);
 
+  const [scrolled, setScrolled] = useState(false);
+  // Активный раздел — последний, чьё начало (разделитель) уже ушло под плашку; работает в обе стороны прокрутки.
   useEffect(() => {
     if (c.state !== 'ready') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveUnitId(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-70px 0px -60% 0px', threshold: 0 }
-    );
-    const els = document.querySelectorAll('.unit');
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [c.state]);
+    const onScroll = () => {
+      const line = (document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 0) + 24;
+      let id = '';
+      document.querySelectorAll('.unit').forEach((el) => { if (!id || el.getBoundingClientRect().top <= line) id = el.id; });
+      setActiveUnitId(id);
+      setScrolled(window.scrollY > 500);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [c.state, chosen]);
 
   if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
   if (c.state === 'error') return <Page><ErrorBox message={c.message} /></Page>;
@@ -99,10 +98,22 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const { open: openLessons } = unlockedLessons(course, (id) => !!p.lessons[id]?.done);
   const nodes: NodeInfo[] = [];
   course.units.forEach((u, ui) => {
-    const hasReview = doneExercises(u, p) >= REVIEW_MIN;
+    // Кубок стоит в конце раздела всегда, когда в разделе хватает заданий; открывается по мере прохождения.
+    const hasReview = u.lessons.reduce((a, l) => a + l.exercises.length, 0) >= REVIEW_MIN;
+    const chestAfter = u.lessons.length >= 2 ? Math.ceil(u.lessons.length / 2) : 0;
     const total = u.lessons.length + (hasReview ? 1 : 0);
-    u.lessons.forEach((l, i) => nodes.push({ id: l.id, unitIndex: ui, indexInUnit: i, unitTotal: total, kind: 'lesson', lesson: l, done: !!p.lessons[l.id]?.done, locked: !openLessons.has(l.id) }));
-    if (hasReview) nodes.push({ id: `${REVIEW_PREFIX}${u.id}`, unitIndex: ui, indexInUnit: u.lessons.length, unitTotal: total, kind: 'review', done: !!p.lessons[`${REVIEW_PREFIX}${u.id}`]?.done, locked: false });
+    u.lessons.forEach((l, i) => {
+      nodes.push({ id: l.id, unitIndex: ui, indexInUnit: i, unitTotal: total, kind: 'lesson', lesson: l, done: !!p.lessons[l.id]?.done, locked: !openLessons.has(l.id) });
+      if (i + 1 === chestAfter) {
+        const opened = !!p.chests?.includes(u.id);
+        const ready = u.lessons.slice(0, chestAfter).every((x) => p.lessons[x.id]?.done);
+        nodes.push({ id: `chest:${u.id}`, unitIndex: ui, indexInUnit: i, unitTotal: total, kind: 'chest', done: opened, locked: !opened && !ready });
+      }
+    });
+    if (hasReview) {
+      const done = !!p.lessons[`${REVIEW_PREFIX}${u.id}`]?.done;
+      nodes.push({ id: `${REVIEW_PREFIX}${u.id}`, unitIndex: ui, indexInUnit: u.lessons.length, unitTotal: total, kind: 'review', done, locked: !done && doneExercises(u, p) < REVIEW_MIN });
+    }
   });
   // Текущий узел — первый непройденный урок: повторение раздела необязательно и путь не держит.
   const current = nodes.find((n) => n.kind === 'lesson' && !n.done);
@@ -164,6 +175,11 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         const trailH = Math.max(120, accY - NODE_GAP + 20);
         return (
           <section key={u.id} id={u.id} className="unit" style={{ ['--unit' as string]: color }}>
+            {ui > 0 && (
+              <div className="unit-sep">
+                <h2 {...(lang !== 'ru' && !locUnitTitle(u, ov).translated ? { lang: 'ru' } : {})}>{locUnitTitle(u, ov).text}</h2>
+              </div>
+            )}
             <div className="path">
               {trailPts.length > 1 && (
                 <svg className="path-trail" viewBox={`0 0 400 ${trailH}`} width={400} height={trailH} aria-hidden="true">
@@ -185,13 +201,13 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                 const isCur = current?.id === n.id;
                 const isUnitMascot = i === mascotNodeIdx;
                 const isOpen = open === n.id;
-                const title = n.kind === 'review' ? t('path.reviewTitle') : displayLessonTitle(n.lesson!, ov, n.indexInUnit, lang, t).text;
+                const title = n.kind === 'chest' ? t('path.chest') : n.kind === 'review' ? t('path.reviewTitle') : displayLessonTitle(n.lesson!, ov, n.indexInUnit, lang, t).text;
                 const ruNode = false;
-                const go = n.kind === 'review' ? href.lesson(course.slug, n.id) : href.lesson(course.slug, n.lesson!.id);
+                const go = href.lesson(course.slug, n.id);
                 const rec = p.lessons[n.id];
                 const mascotOnLeft = off >= 0;
                 const tagOnRight = (isCur || isUnitMascot) ? mascotOnLeft : off < 0;
-                const nodeKindClass = n.kind === 'review' ? 'review' : n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo';
+                const nodeKindClass = n.kind === 'chest' ? `chest${n.done ? ' opened' : n.locked ? ' locked' : ' ready'}` : n.kind === 'review' ? (n.locked ? 'review locked' : 'review') : n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo';
                 return (
                   <div key={n.id} className={`nodebox${isCur ? ' cur' : ''}${isOpen ? ' open' : ''}`} style={{ left: off }}>
                     {(isCur || isUnitMascot) && (
@@ -212,12 +228,17 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                     {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
                     {isCur && <span className="ring"><i /></span>}
                     <button className={`node ${nodeKindClass}`} aria-label={n.locked ? t('path.lockedAria', { title }) : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
-                      {n.done ? <IconCheck /> : n.locked ? <IconLock /> : n.kind === 'review' ? <IconTrophy /> : lessonIcon(n.lesson!)}
+                      {n.kind === 'chest' ? <IconChest open={n.done} /> : n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : n.locked ? <IconLock /> : lessonIcon(n.lesson!)}
                     </button>
                     {isOpen && (
                       <div className={`pop${n.locked ? ' locked' : ''}`} id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
                         <h3 {...(ruNode ? { lang: 'ru' } : {})}>{title}</h3>
-                        {n.locked ? (
+                        {n.kind === 'chest' ? (
+                          <>
+                            <p className="sub">{n.done ? t('path.chestOpened') : n.locked ? t('path.chestLocked') : t('path.chestReady')}</p>
+                            {!n.done && <button type="button" className={`btn${n.locked ? ' locked-btn' : ''}`} disabled={n.locked} onClick={() => updateProgress((x) => openChest(x, u.id))}>{n.locked ? t('path.lockedBtn') : t('path.chestOpen', { n: CHEST_XP })}</button>}
+                          </>
+                        ) : n.locked ? (
                           <>
                             <p className="sub">{t('path.locked')}</p>
                             <button type="button" className="btn locked-btn" disabled>{t('path.lockedBtn')}</button>
@@ -244,6 +265,11 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         );
       })}
       <div className="center" style={{ padding: '10px 0 30px' }}><p className="mut small">{t('path.end')}</p></div>
+      {scrolled && (
+        <div className="to-top">
+          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label={t('path.toTop')} title={t('path.toTop')}>↑</button>
+        </div>
+      )}
     </div>
   );
 }

@@ -629,3 +629,21 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .mpick-track{display:block;height:14px;border-radius:8px;background:var(--line);overflow:hidden}
 .mpick-track i{display:block;height:100%;border-radius:8px;background:var(--cc)}
 .mpick-go{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--cc)}
+
+/* Путь: разделители, сундуки, кнопка «наверх» */
+.banner{transition:background-color .3s ease}
+.unit-sep{display:flex;align-items:center;gap:14px;padding:22px 16px 8px}
+.unit-sep::before,.unit-sep::after{content:"";flex:1;min-width:20px;height:2px;border-radius:2px;background:var(--line)}
+.unit-sep h2{margin:0;max-width:70%;font-size:16px;font-weight:800;line-height:1.35;text-align:center;color:var(--mut)}
+.path .node.chest{background:transparent;border:0;box-shadow:none}
+.path .node.chest::before,.path .node.chest::after{content:none}
+.path .node.chest.locked{filter:grayscale(1);opacity:.55}
+.path .node.chest svg{width:68px;height:68px;opacity:1;filter:none}
+.path .node.review.locked svg{width:34px;height:34px}
+.path .node.chest.ready{animation:chest-hop 1.6s ease-in-out infinite}
+.path .node.review.locked{filter:grayscale(.55);opacity:.55}
+@keyframes chest-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-7px)}90%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.path .node.chest.ready{animation:none}.banner{transition:none}}
+.to-top{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom));z-index:14;display:flex;justify-content:flex-end;height:0;padding-right:14px}
+.to-top button{transform:translateY(-52px);width:52px;height:52px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--blue);font-size:24px;font-weight:900;cursor:pointer}
+@media(min-width:900px){.to-top{bottom:24px}}
