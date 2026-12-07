@@ -2275,7 +2275,11 @@
               "interleave": true,
               "title": "Рождение и молоко",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -2293,8 +2297,8 @@
               ],
               "source_ids": [
                 "src:slonovedenie/poole-2013-loxodonta",
-                "src:slonovedenie/gajah",
                 "src:slonovedenie/moss-elephant-memories",
+                "src:slonovedenie/gajah",
                 "src:slonovedenie/amboseli-elephants"
               ],
               "exercise_ids": [
@@ -2356,12 +2360,16 @@
               "interleave": true,
               "title": "Детство",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
                   "heading": "Учиться есть",
-                  "body": "Примерно с трёх месяцев слонёнок начинает возиться с растениями и пробовать пользоваться хоботом. Что съедобно, он узнаёт, дотягиваясь хоботом до рта взрослых и пробуя их еду."
+                  "body": "Уже с первой недели слонёнок пробует хватать мелкие предметы хоботом, а примерно с трёх месяцев начинает возиться с растениями. Что съедобно, он узнаёт, дотягиваясь хоботом до рта взрослых и пробуя их еду."
                 },
                 {
                   "heading": "Всегда рядом",
@@ -2374,10 +2382,8 @@
               ],
               "source_ids": [
                 "src:slonovedenie/moss-elephant-memories",
-                "src:slonovedenie/poole-moss-2008-chap4",
                 "src:slonovedenie/amboseli-elephants",
-                "src:slonovedenie/poole-2013-loxodonta",
-                "src:slonovedenie/poole-granli-2004-play"
+                "src:slonovedenie/poole-2013-loxodonta"
               ],
               "exercise_ids": [
                 "ex:slon-5-2-01",
@@ -2392,7 +2398,7 @@
                 "ex:slon-5-2-01": [
                   {
                     "card": 0,
-                    "quote": "Примерно с трёх месяцев слонёнок начинает возиться с растениями"
+                    "quote": "примерно с трёх месяцев начинает возиться с растениями"
                   }
                 ],
                 "ex:slon-5-2-02": [
@@ -2438,7 +2444,11 @@
               "interleave": true,
               "title": "Зрелость и старость",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -2451,14 +2461,15 @@
                 },
                 {
                   "heading": "Что сокращает жизнь",
-                  "body": "В Амбосели средняя продолжительность жизни самки — около 41 года, а без гибели по вине людей была бы около 54 лет. Самцы в среднем живут меньше самок."
+                  "body": "В Амбосели ожидаемая продолжительность жизни самки — около 41 года, а без гибели по вине людей была бы около 54 лет. Самцы в среднем живут меньше самок."
                 }
               ],
               "source_ids": [
                 "src:slonovedenie/amboseli-elephants",
-                "src:slonovedenie/poole-granli-2009",
+                "src:slonovedenie/hollister-smith-2007",
+                "src:slonovedenie/poole-ringling-2008",
                 "src:slonovedenie/gajah",
-                "src:slonovedenie/poole-ringling-2008"
+                "src:slonovedenie/poole-2013-loxodonta"
               ],
               "exercise_ids": [
                 "ex:slon-5-3-01",
