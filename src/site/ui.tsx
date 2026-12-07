@@ -43,11 +43,12 @@ export function ErrorBox({ message }: { message: string }) {
   return <div className="state err">{t('state.error', { message })}</div>;
 }
 
-export function Page({ title, back, children, wide, lang }: { title?: string; back?: { to: string; label: string }; children: ReactNode; wide?: boolean; lang?: string }) {
+export function Page({ title, back, children, wide, lang, hideTitleOn }: { title?: string; back?: { to: string; label: string }; children: ReactNode; wide?: boolean; lang?: string; hideTitleOn?: 'desk' | 'all' }) {
+  const titleCls = hideTitleOn === 'all' ? 'sr-only' : hideTitleOn === 'desk' ? 'page-h1-desk' : undefined;
   return (
     <main className={`page${wide ? ' wide' : ''}`} {...(lang ? { lang } : {})}>
       {back && <a className="back" href={back.to}>← {back.label}</a>}
-      {title && <h1>{title}</h1>}
+      {title && <h1 className={titleCls}>{title}</h1>}
       {children}
     </main>
   );
@@ -66,7 +67,7 @@ export const sourceShort = (s: SiteSource | undefined, fallback = ''): string =>
 };
 
 /** Окно поверх страницы: страница под ним остаётся как была (урок не теряется). */
-export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Sheet({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   const { t } = useT();
   useEffect(() => {
     // Перехватываем клавиши, чтобы Enter и цифры не управляли уроком под окном.
@@ -77,7 +78,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
   }, [onClose]);
   return createPortal(
     <div className="sheet" onClick={(e) => { e.stopPropagation(); if (e.target === e.currentTarget) onClose(); }}>
-      <div className="in" role="dialog" aria-modal="true" aria-label={title}>
+      <div className={`in${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
         <div className="notes-head"><b>{title}</b><button className="notes-close" type="button" autoFocus onClick={onClose} aria-label={t('sheet.close')}>✕</button></div>
         <div className="sheet-body">{children}</div>
       </div>

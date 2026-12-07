@@ -27,7 +27,7 @@ export function Practice({ id }: { id?: string }) {
   if (!trainer) {
     const rec = loadTrainerRecords();
     return (
-      <Page title={t('practice.title')} back={{ to: href.home, label: t('back.home') }}>
+      <Page title={t('practice.title')} back={{ to: href.home, label: t('back.home') }} hideTitleOn="all">
         <div className="practice-intro-row">
           <p className="mut" style={{ flex: 1, margin: 0 }}>{t('practice.intro')}</p>
           <LottieScene src="anim/owl.json" size={140} />

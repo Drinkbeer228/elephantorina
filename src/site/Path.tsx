@@ -3,9 +3,10 @@ import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/si
 import { shownStatus } from '../content-model/status';
 import type { Term } from '../content-model/types';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
-import { IconArrowLeft, IconBook, IconCards, IconCheck, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, type Pose } from './icons';
+import { IconArrowLeft, IconBook, IconCards, IconCheck, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, type Pose } from './icons';
 import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
 import { GOALS, goalOf } from './gamify';
+import { unitProgress } from './header';
 import { LottieScene } from './LottieScene';
 import { useT } from './i18n';
 import { href, unlockedLessons, unitReached } from './logic';
@@ -15,7 +16,7 @@ import { setSoundEnabled, useSoundEnabled } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
 import { LESSON_XP, REPEAT_XP, mistakeCount, streak, type Progress as P } from './store';
 import { THEMES, setTheme, useTheme, type Theme } from './theme';
-import { CountsBar, ErrorBox, LangSwitch, Loading, Page, StatusBadge, TransBadge } from './ui';
+import { CountsBar, ErrorBox, LangSwitch, Loading, Page, Sheet, StatusBadge, TransBadge } from './ui';
 
 const UNIT_COLORS = [
   'var(--green)',
@@ -54,6 +55,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const [activeUnitId, setActiveUnitId] = useState<string>('');
 
+  useEffect(() => { setActiveUnitId(''); setOpen(null); }, [chosen]);
   useEffect(() => { if (open) window.setTimeout(() => document.getElementById(`pop-${open}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, [open]);
   useEffect(() => { if (getProgress().course !== chosen) updateProgress((x) => ({ ...x, course: chosen })); }, [chosen]);
   useEffect(() => {
@@ -111,21 +113,22 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const activeColor = UNIT_COLORS[Math.max(0, activeUi) % UNIT_COLORS.length];
   const activeUt = locUnitTitle(activeUnit, ov);
 
+
+
   return (
     <div onClick={() => setOpen(null)}>
       {lang !== 'ru' && !ov && <p className="mut small fallback center">{t('fallback.note')}</p>}
-      {/* Название курса для программ чтения с экрана: на экране его показывает плашка раздела. */}
+      {/* Название курса для программ чтения с экрана: на экране его показывает шапка и навигатор разделов. */}
       <h1 className="sr-only" {...(ruTitle ? { lang: 'ru' } : {})}>{cm.text.title}</h1>
       <div className="banner" style={{ ['--unit' as string]: activeColor }}>
-        <div className="bt">
-          <a className="banner-back" href={href.courses} aria-label={t('path.bannerBackAria')} onClick={(e) => e.stopPropagation()}>
-            <IconArrowLeft size={15} />
-            <span {...(ruTitle ? { lang: 'ru' } : {})}>{t('path.bannerBack', { title: cm.text.title, n: Math.max(0, activeUi) + 1 })}</span>
-          </a>
-          <div className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{activeUt.text}</div>
-        </div>
+      <div className="banner-main">
+        <span className="banner-kicker">
+          <span>{t('path.sectionOf', { n: Math.max(0, activeUi) + 1, total: course.units.length })}</span>
+        </span>
+        <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{activeUt.text}</span>
+      </div>
         {activeUnit.lessons.some((l) => openLessons.has(l.id)) ? (
-          <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)} onClick={(e) => e.stopPropagation()}>
+          <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)}>
             <IconGuidebook size={18} />
             <span>{t('path.guidebook')}</span>
           </a>
@@ -235,7 +238,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           </section>
         );
       })}
-      <div className="center" style={{ padding: '10px 0 30px' }}><p className="mut small">{t('path.end')}</p><a className="btn alt" href={href.courses}>{t('path.courses')}</a></div>
+      <div className="center" style={{ padding: '10px 0 30px' }}><p className="mut small">{t('path.end')}</p></div>
     </div>
   );
 }
@@ -405,88 +408,6 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
   );
 }
 
-const MODULE_POSES: Pose[] = ['onward', 'hello', 'curious', 'explain', 'joy', 'threeq', 'thinking', 'side'];
-
-export function CoursesPage() {
-  const { t, tp, lang } = useT();
-  const man = useAsync(loadManifest, []);
-  const lm = useAsync(() => loadLangManifest(lang), [lang]);
-  const p = useProgress();
-  if (man.state === 'loading') return <Page><Loading /></Page>;
-  if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
-  const m = man.value;
-  const ex = m.stats.exercises;
-  const lmv = lm.state === 'ready' ? lm.value : null;
-  const cnt = (c: ManifestCourse) => c.exercises.draft + c.exercises.editorial + c.exercises.expert;
-  const current = p.course ?? p.last?.course ?? DEFAULT_COURSE;
-  return (
-    <Page wide>
-      <div className="modules-page">
-        <div className="guide-topbar">
-          <a className="guide-back" href={href.course(current)}>
-            <IconArrowLeft size={16} />
-            <span>{t('guide.back')}</span>
-          </a>
-          <h1 className="modules-h1">{t('courses.title')}</h1>
-        </div>
-        <div className="notice" style={{ margin: '12px 0 16px' }}><b>{t('home.notice.lead')}</b> {t('home.notice.body', { total: ex.draft + ex.editorial + ex.expert, checked: ex.editorial + ex.expert, draft: ex.draft })} <a href={href.about}>{t('home.notice.link')}</a></div>
-        <div className="modules-list">
-          {m.courses.map((c, ci) => {
-            const loc = locCourseMeta(c, lmv);
-            const ruText = lang !== 'ru' && !loc.translated;
-            const done = c.lesson_ids.filter((id) => p.lessons[id]?.done).length;
-            const pct = c.lessons ? Math.round((done / c.lessons) * 100) : 0;
-            const isCur = c.slug === current;
-            const pose = MODULE_POSES[ci % MODULE_POSES.length]!;
-            const quote = loc.text.subtitle || t('courses.fallbackQuote', { units: c.units, unitsW: tp('unit', c.units), lessons: c.lessons, lessonsW: tp('lesson', c.lessons) });
-            const totalEx = cnt(c);
-            const checkedEx = c.exercises.editorial + c.exercises.expert;
-            return (
-              <article key={c.id} className={`module-card${isCur ? ' cur' : ''}`}>
-                <div className="module-main">
-                  <h2 className="module-title" {...(ruText ? { lang: 'ru' } : {})}>{loc.text.title}</h2>
-                  {(isCur || done > 0) && (
-                    <div className="module-prog-row">
-                      <div className={`module-prog-track${pct >= 45 ? ' half' : ''}`} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-                        <i style={{ width: `${pct > 0 ? pct : 0}%` }} />
-                        <span>{pct}%</span>
-                      </div>
-                      <span className={`module-trophy${pct === 100 ? ' full' : done > 0 ? ' active' : ''}`} aria-hidden="true">
-                        <IconTrophy size={22} />
-                      </span>
-                    </div>
-                  )}
-                  <div className="small mut module-meta">
-                    {t('home.counts', { units: c.units, unitsW: tp('unit', c.units), lessons: c.lessons, lessonsW: tp('lesson', c.lessons), ex: totalEx, exW: tp('exercise', totalEx) })}
-                  </div>
-                  <div className="module-counts">
-                    <CountsBar c={c.exercises} />
-                    <div className="small mut row tight">
-                      <span>{checkedEx > 0 ? t('home.checked', { n: checkedEx, total: totalEx }) : t('home.allDraft')}</span>
-                      {loc.translated && loc.tstatus && <TransBadge status={loc.tstatus} small />}
-                    </div>
-                  </div>
-                  <div className="module-actions">
-                    <a className={`btn module-btn${isCur ? ' primary' : ' alt'}`} href={href.course(c.slug)}>
-                      {isCur ? (done > 0 ? t('courses.continueBtn') : t('courses.startBtn')) : t('courses.openBtn')}
-                    </a>
-                  </div>
-                </div>
-                <div className="module-mascot">
-                  <div className="module-quote" {...(ruText && loc.text.subtitle ? { lang: 'ru' } : {})}>{quote}</div>
-                  <div className="module-mascot-fig">
-                    <Mascot pose={pose} size={98} anim={isCur ? 'idle' : 'none'} />
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </Page>
-  );
-}
-
 const THEME_KEYS = { auto: 'theme.auto', dark: 'theme.dark', light: 'theme.light' } as const;
 
 export function Profile() {
@@ -503,7 +424,7 @@ export function Profile() {
     }
   };
   return (
-    <Page title={t('profile.title')}>
+    <Page title={t('profile.title')} hideTitleOn="all">
       <div className="stat-grid">
         <div className="stat"><b>{p.xp ?? 0}</b><span className="small mut">{t('profile.xp')}</span></div>
         <div className="stat"><b>{streak(p)}</b><span className="small mut">{t('profile.streak')}</span></div>

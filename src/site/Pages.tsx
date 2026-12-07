@@ -11,7 +11,7 @@ import { getProgress, updateProgress, useProgress } from './state';
 import { LEGACY_PROGRESS_KEY, articleOpen, dueForReview, migrateLegacy, mistakeCount } from './store';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
 import { HubLinks } from './Gamify';
-export { CoursesPage, GuidebookPage, PathPage, Profile } from './Path';
+export { GuidebookPage, PathPage, Profile } from './Path';
 
 const lessonsOf = (c: SiteCourse) => c.units.flatMap((u) => u.lessons);
 
@@ -52,7 +52,7 @@ function Articles() {
   });
   const groups = m.courses.map((c) => ({ slug: c.slug, list: articles.filter((a) => a.course === c.slug).sort((a, b) => (a.sec?.n ?? 0) - (b.sec?.n ?? 0)) })).filter((g) => g.list.length);
   return (
-    <Page title={t('lib.title')}>
+    <Page title={t('lib.title')} hideTitleOn="all">
       <LibTabs active="articles" />
       <p className="mut">{t('lib.intro')}</p>
       {groups.map((g) => {
@@ -166,7 +166,7 @@ export function Glossary() {
   if (g.state === 'error') return <Page><ErrorBox message={g.message} /></Page>;
   const sources = new Map((man.state === 'ready' ? man.value.sources : []).map((s) => [s.id, s]));
   return (
-    <Page title={t('glossary.title')}>
+    <Page title={t('glossary.title')} hideTitleOn="all">
       <LibTabs active="glossary" />
       <input className="search" type="search" placeholder={t('glossary.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('glossary.search')} />
       <p className="small mut">{t('glossary.count', { n: view.length })}</p>
@@ -234,7 +234,7 @@ export function Review() {
   const known = due.filter((id) => info.has(id));
   const sessionCount = Math.min(known.length, 10);
   return (
-    <Page title={t('review.title')}>
+    <Page title={t('review.title')} hideTitleOn="all">
       <HubLinks />
       <p className="mut">{t('review.intro')}</p>
       <p><b>{known.length}</b> {tp('pending', known.length)}. {t('review.total', { n: mistakeCount(p, shown.value) })}</p>

@@ -81,7 +81,7 @@ export function QuestsPage() {
     updateProgress((cur) => claimQuestRewards(cur, doneIds).progress);
   };
   return (
-    <Page title={t('quests.title')}>
+    <Page title={t('quests.title')} hideTitleOn="desk">
       <div className="split-grid">
         <div>
           {list.map((q) => (
@@ -126,7 +126,7 @@ export function LeaguePage() {
   const xp = p.xp ?? 0;
   const r = rankOf(xp);
   return (
-    <Page title={t('league.title')}>
+    <Page title={t('league.title')} hideTitleOn="desk">
       <div className="split-grid">
         <div className="ladder" role="list">
           {RANKS.map((x, i) => (
