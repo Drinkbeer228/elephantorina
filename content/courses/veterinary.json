@@ -149,7 +149,11 @@
               "id": "lsn:veterinary/chemical-immobilization-and-anesthesia-2",
               "title": "Стоячая седация ксилазином",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5: сверка с аннотациями статей в PubMed (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Утверждения сверены с аннотацией источника; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "source_ids": [
                 "src:jansson-2021"
@@ -206,7 +210,11 @@
               "id": "lsn:veterinary/chemical-immobilization-and-anesthesia-3",
               "title": "Эторфин и галотан: анестезия для операции на зубах",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5: сверка с аннотациями статей в PubMed (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Утверждения сверены с аннотацией источника; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "source_ids": [
                 "src:stegmann-1999"
