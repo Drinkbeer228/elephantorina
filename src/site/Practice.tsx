@@ -1,3 +1,4 @@
+import { Atlas } from './Atlas';
 import { LottieScene } from './LottieScene';
 import { useEffect, useState } from 'react';
 import { TRAINERS, TRAINER_PROGRESS_KEY, createTrainerSession, getCompletionVerdict, getTrainer, goToTrainerCase, loadTrainerRecords, selectTrainerOption, summarizeTrainer, type TrainerSession } from '../practice/trainers';
@@ -25,6 +26,7 @@ function saveScore(id: string, score: number): void {
 export function Practice({ id }: { id?: string }) {
   const { t, tp } = useT();
   if (id === 'who') return <WhoGame />;
+  if (id === 'atlas') return <Atlas />;
   return <PracticeList id={id} t={t} tp={tp} />;
 }
 
@@ -41,6 +43,10 @@ function PracticeList({ id, t, tp }: { id?: string } & Pick<ReturnType<typeof us
         <a className="who-card" href={href.practice('who')}>
           <img src={`${import.meta.env.BASE_URL}img/practice/savanna-front.jpg`} alt="" width={800} height={597} />
           <span><b>{t('who.title')}</b><span className="small mut">{t('who.sub')}</span></span>
+        </a>
+        <a className="who-card" href={href.practice('atlas')}>
+          <img src={`${import.meta.env.BASE_URL}img/atlas/savanna.webp`} alt="" width={1200} height={896} />
+          <span><b>{t('atlas.title')}</b><span className="small mut">{t('atlas.sub')}</span></span>
         </a>
         <h2>{t('practice.keepers')}</h2>
         <div className="grid practice-grid">
