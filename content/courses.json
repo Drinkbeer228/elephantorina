@@ -593,6 +593,22 @@
         {
           "source_id": "src:iucn-press-2021-03-25",
           "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/steel-1885",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/oconnell-rodwell-2007",
+          "role": "required"
         }
       ],
       "units": [
@@ -1033,7 +1049,11 @@
               "interleave": true,
               "title": "Хобот",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1050,8 +1070,8 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/poole-2013-loxodonta",
                 "src:slonovedenie/proboscidae-morph-rg",
+                "src:slonovedenie/moss-elephant-memories",
                 "src:slonovedenie/gajah",
                 "src:slonovedenie/poole-1998-communication"
               ],
@@ -1114,7 +1134,11 @@
               "interleave": true,
               "title": "Уши: прохлада и слух",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1131,10 +1155,10 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/proboscidae-morph-rg",
                 "src:slonovedenie/poole-2013-loxodonta",
+                "src:slonovedenie/proboscidae-morph-rg",
                 "src:slonovedenie/poole-1998-communication",
-                "src:slonovedenie/poole-2011-acoustic"
+                "src:slonovedenie/poole-ringling-2008"
               ],
               "exercise_ids": [
                 "ex:slon-2-2-01",
@@ -1195,7 +1219,11 @@
               "interleave": true,
               "title": "Кожа и стопы",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1275,7 +1303,11 @@
               "interleave": true,
               "title": "Зубы",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1293,10 +1325,9 @@
               ],
               "source_ids": [
                 "src:slonovedenie/proboscidae-morph-rg",
-                "src:slonovedenie/poole-2013-loxodonta",
-                "src:slonovedenie/2-50",
                 "src:slonovedenie/gajah",
-                "src:slonovedenie/poole-ringling-2008"
+                "src:slonovedenie/steel-1885",
+                "src:slonovedenie/poole-2013-loxodonta"
               ],
               "exercise_ids": [
                 "ex:slon-2-4-01",
@@ -1357,7 +1388,11 @@
               "interleave": true,
               "title": "Нюх, зрение и дрожь земли",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1366,7 +1401,7 @@
                 },
                 {
                   "heading": "Зрение",
-                  "body": "Глаз взрослого слона почти такого же размера, как у человека. Лучше всего слоны видят, вероятно, в сумерках, а на ярком свету хуже. Они быстро замечают резкие движения."
+                  "body": "Глазное яблоко взрослого слона почти такого же размера, как у человека. Лучше всего слоны видят, вероятно, в сумерках, а на ярком свету хуже. Они быстро замечают резкие движения."
                 },
                 {
                   "heading": "Слышать ногами",
@@ -1376,8 +1411,7 @@
               "source_ids": [
                 "src:slonovedenie/poole-1998-communication",
                 "src:slonovedenie/gajah",
-                "src:slonovedenie/poole-2009-sanwild",
-                "src:slonovedenie/poole-2011-acoustic",
+                "src:slonovedenie/poole-ringling-2008",
                 "src:slonovedenie/oconnell-rodwell-2007"
               ],
               "exercise_ids": [
@@ -1411,7 +1445,7 @@
                 "ex:slon-2-5-04": [
                   {
                     "card": 1,
-                    "quote": "Глаз взрослого слона почти такого же размера, как у человека"
+                    "quote": "Глазное яблоко взрослого слона почти такого же размера, как у человека"
                   }
                 ],
                 "ex:slon-2-5-05": [

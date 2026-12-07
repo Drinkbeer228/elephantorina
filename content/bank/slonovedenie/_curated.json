@@ -1098,16 +1098,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
-        },
-        {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 2: костей в хоботе нет; слияние носа и верхней губы",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1136,11 +1138,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 2: внутри хобота нет костей",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1169,11 +1177,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 2: радиальные, продольные и косые мышцы дают вытягивание, сгибание и скручивание",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1201,12 +1215,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "source_id": "src:slonovedenie/moss-elephant-memories",
+          "basis": "full_text",
+          "evidence_note": "с. 22: втягивает воду в хобот, кладёт его в рот и выпускает воду",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1235,11 +1255,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 3: поднимает предметы размером с арахис",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1268,11 +1294,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/gajah",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 5: 70% вдыхаемого воздуха — через хобот",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1301,11 +1333,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-1998-communication",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 13: трубит и фыркает, продувая хобот",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1333,16 +1371,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
-        },
-        {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 155: обмахивание ушами с сосудами снижает температуру тела",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1370,12 +1410,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "с. 155: уши пронизаны кровеносными сосудами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1404,11 +1450,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 3: в холод артерии сужаются, уши прижимаются",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1437,11 +1489,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-1998-communication",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 11: слышат примерно от 16 Гц, выше 12 000 Гц не слышат",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1470,11 +1528,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-1998-communication",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 11: нижняя граница около 16 Гц",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1503,11 +1567,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-1998-communication",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 11: расправляют уши, чтобы определить направление звука",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1535,12 +1605,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2011-acoustic",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "с. 14: узнают голоса на расстоянии до 2 км",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1569,15 +1645,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 16: за ушами и вокруг рта кожа почти как бумага",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1606,11 +1684,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 16: кожа — крайне чувствительный орган",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1639,15 +1723,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/gajah",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 3: на коже тела и хобота нет потовых желёз",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1676,11 +1762,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 3: обливаются водой и посыпают себя землёй",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1708,12 +1800,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/gajah",
+          "basis": "full_text",
+          "evidence_note": "с. 4: складки увеличивают площадь отдачи тепла",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1742,15 +1840,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 12: пальцы не касаются земли",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1779,11 +1879,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 3: жировая подушка позволяет ходить без топота",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1812,15 +1918,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 4: шесть наборов по четыре коренных зуба",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1849,11 +1957,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 4: каждый новый зуб крупнее прежнего",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1881,12 +1995,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/2-50",
-          "verified": false
+          "source_id": "src:slonovedenie/gajah",
+          "basis": "full_text",
+          "evidence_note": "с. 3: новые зубы развиваются сзади и движутся вперёд",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1914,12 +2034,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/2-50",
-          "verified": false
+          "source_id": "src:slonovedenie/gajah",
+          "basis": "full_text",
+          "evidence_note": "с. 3: новые крупные зубы постепенно сменяют стёртые",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1948,11 +2074,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/gajah",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 3: после стирания последнего зуба слон умирает от голода",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -1980,12 +2112,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "source_id": "src:slonovedenie/steel-1885",
+          "basis": "full_text",
+          "evidence_note": "с. 25–26: у африканского рисунок ромбами, у азиатского вытянутыми петлями",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2013,16 +2151,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/2-50",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "с. 152: бивни — видоизменённые верхние резцы",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2051,11 +2191,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-1998-communication",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 8: обоняние, вероятно, самое развитое чувство",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2084,11 +2230,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-1998-communication",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 9: поднимают хобот, как перископ",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2116,12 +2268,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/gajah",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "basis": "full_text",
+          "evidence_note": "с. 9: якобсонов орган на нёбе",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2150,18 +2308,24 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-1998-communication",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 4: глазное яблоко почти как у человека",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
         "ref": "content/curated: Слоноведение, уровень 2.5"
       },
       "type": "single_choice",
-      "prompt": "Каков глаз взрослого слона по размеру?",
+      "prompt": "Какого размера глазное яблоко взрослого слона?",
       "options": [
         "С футбольный мяч",
         "С горошину",
@@ -2169,11 +2333,11 @@
         "Почти как у человека"
       ],
       "correct_index": 3,
-      "explanation": "Глаз почти как человеческий.",
+      "explanation": "Глазное яблоко почти как человеческое.",
       "option_notes": [
-        "Глаз почти как человеческий.",
-        "Глаз почти как человеческий.",
-        "Глаз почти как человеческий.",
+        "Глазное яблоко почти как человеческое.",
+        "Глазное яблоко почти как человеческое.",
+        "Глазное яблоко почти как человеческое.",
         null
       ]
     },
@@ -2183,15 +2347,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/gajah",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/poole-1998-communication",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 4: на ярком свету видят плохо, лучше, вероятно, в сумерках",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2219,16 +2385,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2009-sanwild",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/poole-2011-acoustic",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "с. 14: копия сигнала распространяется по земле",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -2256,16 +2424,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2009-sanwild",
-          "verified": false
-        },
-        {
           "source_id": "src:slonovedenie/oconnell-rodwell-2007",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 823: улавливание сейсмических колебаний ногами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
