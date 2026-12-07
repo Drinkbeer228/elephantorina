@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { LeaguePage, QuestsPage, Rail } from './Gamify';
-import { About, Glossary, ArticlePage, GuidebookPage, Library, PathPage, Profile, Review, useLegacyMigration } from './Pages';
+import { About, Glossary, ArticlePage, GuidebookPage, Library, PathPage, Profile, useLegacyMigration } from './Pages';
 import { LessonPage, ReviewSession } from './LessonPage';
-import { IconLeague, IconLibrary, IconPath, IconPractice, IconProfile, IconQuests, IconReview, LogoSlonovet } from './icons';
+import { IconLeague, IconLibrary, IconPath, IconPractice, IconProfile, IconQuests, LogoSlonovet } from './icons';
 import { useT, type Key } from './i18n';
 import { href, legacySearchToHash } from './logic';
 import { useRoute } from './state';
@@ -24,9 +24,8 @@ function BookRedirect({ id }: { id: string }) {
 
 const TABS = [
   { to: '#/', key: 'tab.path', pages: ['home', 'course', 'guide'], icon: <IconPath />, deskOnly: false },
-  { to: '#/review', key: 'tab.review', pages: ['review', 'review-session'], icon: <IconReview />, deskOnly: false },
-  { to: '#/practice', key: 'tab.practice', pages: ['practice'], icon: <IconPractice />, deskOnly: false },
-  { to: href.league, key: 'nav.league', pages: ['league'], icon: <IconLeague />, deskOnly: true },
+  { to: '#/practice', key: 'tab.practice', pages: ['practice', 'review', 'review-session'], icon: <IconPractice />, deskOnly: false },
+  { to: href.league, key: 'tab.points', pages: ['league'], icon: <IconLeague />, deskOnly: false },
   { to: href.quests, key: 'nav.quests', pages: ['quests'], icon: <IconQuests />, deskOnly: true },
   { to: '#/library', key: 'tab.library', pages: ['library', 'article', 'glossary'], icon: <IconLibrary />, deskOnly: false },
   { to: '#/profile', key: 'tab.profile', pages: ['profile', 'about'], icon: <IconProfile />, deskOnly: false },
@@ -54,9 +53,8 @@ export function Site() {
     case 'library': page = <Library source={route.source} all={route.all} />; break;
     case 'article': page = <ArticlePage id={route.id} />; break;
     case 'glossary': page = <Glossary />; break;
-    case 'review': page = <Review />; break;
     case 'review-session': page = <ReviewSession />; break;
-    case 'practice': page = <Suspense fallback={<Loading />}><Practice id={route.id} /></Suspense>; break;
+    case 'review': case 'practice': page = <Suspense fallback={<Loading />}><Practice id={route.page === 'practice' ? route.id : undefined} /></Suspense>; break;
     case 'profile': page = <Profile />; break;
     case 'quests': page = <QuestsPage />; break;
     case 'league': page = <LeaguePage />; break;

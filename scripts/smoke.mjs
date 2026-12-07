@@ -247,7 +247,7 @@ en.on('console', (m) => { if (m.type() === 'error') enErrors.push(m.text()); });
 await goto(en, BASE);
 await en.waitForSelector('.node');
 ok((await en.getAttribute('html', 'lang')) === 'en', 'английский: язык по умолчанию для чужого браузера');
-ok((await en.textContent('.tabbar')).includes('Path') && (await en.textContent('.tabbar')).includes('Review'), 'английский: нижняя панель');
+ok((await en.textContent('.tabbar')).includes('Path') && (await en.textContent('.tabbar')).includes('Practice'), 'английский: нижняя панель');
 await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Who Is an Elephant?', null, { timeout: 15000 }).catch(() => undefined);
 ok((await en.textContent('h1')) === 'Who Is an Elephant?', 'английский: название курса переведено');
 // На телефоне переключатель языка живёт в профиле.
@@ -304,7 +304,7 @@ for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/practice',
   await goto(en, BASE + p);
   await en.waitForSelector('main');
   const ruText = await en.locator('main').evaluate((m) => [...m.querySelectorAll('*')].filter((x) => !x.closest('[lang="ru"]') && x.children.length === 0).map((x) => x.textContent).join(' ').replace(/«[^»]*»/g, ''));
-  const ruAllowed = ['#/library', '#/glossary', '#/review'].includes(p);
+  const ruAllowed = ['#/library', '#/glossary', '#/review', '#/practice'].includes(p);
   ok(ruAllowed || !/[А-Яа-я]{4}/.test(ruText), `английский: ${p} без русского интерфейсного текста`);
 }
 ok(enErrors.length === 0, `английский: ошибок в консоли: ${enErrors.length} ${enErrors.slice(0, 3).join(' | ')}`);

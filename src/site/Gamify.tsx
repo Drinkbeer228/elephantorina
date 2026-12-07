@@ -125,6 +125,7 @@ export function LeaguePage() {
   const p = useProgress();
   const xp = p.xp ?? 0;
   const r = rankOf(xp);
+  const questsLeft = quests(p).filter((q) => !q.done).length;
   return (
     <Page title={t('league.title')} hideTitleOn="desk">
       <div className="split-grid">
@@ -142,6 +143,9 @@ export function LeaguePage() {
           <div className="stat-grid two">
             <div className="stat"><b>{weeklyXp(p)}</b><span className="small mut">{t('league.week')}</span></div>
             <div className="stat"><b>{xp}</b><span className="small mut">{t('profile.xp')}</span></div>
+          </div>
+          <div className="hub">
+            <a className="hubcard" href={href.quests}><b>{t('quests.title')}</b><span className="small mut">{questsLeft ? t('quests.left', { n: questsLeft }) : t('quests.allDone')}</span></a>
           </div>
           <p className="mut">{t('league.soon')}</p>
         </div>
