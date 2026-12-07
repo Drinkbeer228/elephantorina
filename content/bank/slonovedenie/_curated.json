@@ -7105,11 +7105,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/1989-not-beetles",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 188: с 1,3 млн в 1979 до 625 тысяч в 1989",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7137,12 +7143,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-1992-kenya",
+          "basis": "full_text",
+          "evidence_note": "с. 2: CITES запретила торговлю костью",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7152,9 +7164,9 @@
       "prompt": "Что запретили в 1989 году?",
       "options": [
         "Международную торговлю костью",
-        "Фотографировать слонов",
-        "Строить парки",
-        "Изучать слонов"
+        "Съёмку слонов в дикой природе",
+        "Создание новых заповедников",
+        "Научное изучение жизни слонов"
       ],
       "correct_index": 0,
       "explanation": "Решение конвенции CITES.",
@@ -7170,12 +7182,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-1992-kenya",
+          "basis": "full_text",
+          "evidence_note": "с. 2: конвенция о торговле видами под угрозой",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7184,10 +7202,10 @@
       "type": "single_choice",
       "prompt": "Что такое CITES в этом уроке?",
       "options": [
-        "Порода слонов из Азии",
+        "Особая порода слонов из южной Азии",
         "Конвенция о торговле видами под угрозой",
-        "Название заповедника",
-        "Инструмент погонщика"
+        "Название крупного африканского заповедника",
+        "Рабочий инструмент азиатского погонщика"
       ],
       "correct_index": 1,
       "explanation": "Это международное соглашение.",
@@ -7203,16 +7221,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1992-kenya",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/wasser-2010",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "легальная торговля прикрывает отмывание незаконной кости",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7221,9 +7241,9 @@
       "type": "single_choice",
       "prompt": "Почему легальные продажи кости опасны?",
       "options": [
-        "Кость сразу портится",
-        "Слоны узнают о продажах",
-        "Бивни перестают расти",
+        "Кость на складах сразу портится",
+        "Слоны как-то узнают о продажах",
+        "Бивни у слонов перестают расти",
         "Под них прячут незаконные бивни"
       ],
       "correct_index": 3,
@@ -7241,11 +7261,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ch21-ethical-conservation",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "охота за костью бьёт по старым слонам с тяжёлыми бивнями",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7254,10 +7280,10 @@
       "type": "single_choice",
       "prompt": "В кого прежде всего целятся браконьеры?",
       "options": [
-        "В новорождённых",
-        "В слонов без бивней",
+        "В только что родившихся слонят",
+        "В молодых слонов совсем без бивней",
         "В старых слонов с крупными бивнями",
-        "В спящих птиц"
+        "В птиц, сидящих на спинах слонов"
       ],
       "correct_index": 2,
       "explanation": "Им нужна кость.",
@@ -7274,11 +7300,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/campbell-staton-2021",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "доля безбивневых самок выросла с 18,5% до 50,9%",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7288,9 +7320,9 @@
       "prompt": "Что произошло в Горонгосе после войны?",
       "options": [
         "Стало больше самок без бивней",
-        "Бивни выросли вдвое",
-        "Слоны стали карликами",
-        "Исчезли все самки"
+        "Бивни у всех выросли вдвое",
+        "Слоны постепенно стали карликами",
+        "Исчезли все взрослые самки"
       ],
       "correct_index": 0,
       "explanation": "Доля безбивневых выросла почти втрое.",
@@ -7307,11 +7339,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/1989-not-beetles",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 188: около 625 тысяч в 1989 году",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7340,11 +7378,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/mara-connectivity-2016",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "дробление земель, изгороди у воды перекрывают пути",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7353,9 +7397,9 @@
       "type": "single_choice",
       "prompt": "Из-за чего чаще возникают конфликты?",
       "options": [
-        "Слоны не любят музыку",
-        "Люди кормят их сладким",
-        "Слоны боятся луны",
+        "Слоны не любят громкую музыку людей",
+        "Люди постоянно кормят их сладостями",
+        "Слоны боятся яркой полной луны",
         "Поля и изгороди перекрывают пути"
       ],
       "correct_index": 3,
@@ -7373,11 +7417,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/gaynor-2018",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "слоны заходят к людям в основном ночью",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7406,11 +7456,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ch21-ethical-conservation",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "застреленных заменяют другие",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7419,10 +7475,10 @@
       "type": "single_choice",
       "prompt": "Почему отстрел не решает проблему набегов?",
       "options": [
-        "Слоны бессмертны",
-        "Пули их не берут",
+        "Слоны живут практически вечно",
+        "Пули не пробивают их толстую кожу",
         "На место застреленных приходят другие",
-        "Поля сами исчезают"
+        "Поля после этого исчезают сами"
       ],
       "correct_index": 2,
       "explanation": "Набеги продолжаются.",
@@ -7439,11 +7495,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ch21-ethical-conservation",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "шум, перец, ульи, изгороди",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7472,15 +7534,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ch21-ethical-conservation",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/amboseli-elephants",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "договорённости с владельцами земель",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7509,11 +7573,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/amboseli-elephants",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "вставка 19.1: «утешительные» выплаты за убитый скот",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7542,11 +7612,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ch21-ethical-conservation",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "отпугивание шумом и перцем",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7574,12 +7650,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2010-ekznw",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "ловля и приручение в долине Инда более 4000 лет назад",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7608,11 +7690,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/elephants-and-kings",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "гл. 2: боевой слон придуман около 1000 г. до н. э.",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7621,10 +7709,10 @@
       "type": "single_choice",
       "prompt": "Когда появились боевые слоны?",
       "options": [
-        "В двадцатом веке",
-        "Миллион лет назад",
+        "Только в двадцатом веке",
+        "Около миллиона лет назад",
         "Около 1000 года до нашей эры",
-        "В 2000 году"
+        "Лишь после 2000 года нашей эры"
       ],
       "correct_index": 2,
       "explanation": "Около 1000 года до н. э.",
@@ -7641,11 +7729,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/elephants-and-kings",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "гл. 1, 8: слонов ловили взрослыми; за убийство — смерть",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7654,9 +7748,9 @@
       "type": "single_choice",
       "prompt": "Почему индийские цари охраняли диких слонов?",
       "options": [
-        "Слоны платили налоги",
-        "Слоны писали законы",
-        "Кость запретил порох",
+        "Слоны исправно платили налоги в казну",
+        "Слоны помогали писать царские законы",
+        "Торговлю костью запретил порох",
         "Армиям нужны были слоны из леса"
       ],
       "correct_index": 3,
@@ -7674,11 +7768,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/elephants-and-kings",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "гл. 8: резкое сокращение везде, кроме Юньнани",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7707,11 +7807,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/elephants-and-kings",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "гл. 7: порох не сразу положил конец боевым слонам",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7739,12 +7845,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/elephants-and-kings",
-          "verified": false
+          "source_id": "src:slonovedenie/elvin-2004-retreat",
+          "basis": "full_text",
+          "evidence_note": "гл. 2: леса расчищали под поля",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7773,11 +7885,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/elephants-and-kings",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "гл. 1, 6, 7: на запад и в Юго-Восточную Азию",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7786,9 +7904,9 @@
       "type": "single_choice",
       "prompt": "Куда распространился опыт боевых слонов из Индии?",
       "options": [
-        "Только в Антарктиду",
-        "В Австралию и Океанию",
-        "Никуда не вышел",
+        "Только во льды далёкой Антарктиды",
+        "В Австралию и на острова Океании",
+        "Никуда за пределы самой Индии",
         "На запад и в Юго-Восточную Азию"
       ],
       "correct_index": 3,
@@ -7805,12 +7923,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/elephantvoices-2010-bullhooks",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "с. 30: неволя и неподвижность ведут к болезням стоп и суставов",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7819,10 +7943,10 @@
       "type": "single_choice",
       "prompt": "С чем связывают теснота и цепи?",
       "options": [
-        "С ростом бивней",
+        "С быстрым ростом бивней",
         "С болезнями стоп и суставов",
-        "С крепким здоровьем",
-        "С лучшим слухом"
+        "С особенно крепким здоровьем",
+        "С заметно лучшим слухом"
       ],
       "correct_index": 1,
       "explanation": "Слонам нужно движение.",
@@ -7839,11 +7963,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2011-rosie",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "самок не следует держать поодиночке",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7871,12 +8001,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2018-affidavit",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "с. 32: простор и выбор партнёров",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7904,12 +8040,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/elephantvoices-2010-bullhooks",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "с. 23: багор применяют за ушами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7938,11 +8080,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ate-2006-capture",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "при защищённом контакте нет общего пространства",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -7971,11 +8119,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ate-2006-capture",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "только положительное подкрепление",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -8003,12 +8157,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/elephantvoices-2010-bullhooks",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "с. 13–14: в движении 20 часов из 24",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
