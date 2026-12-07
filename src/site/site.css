@@ -217,7 +217,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .opts-seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}.opts-seg button{border:0;background:transparent;padding:6px 12px;font-weight:800;font-size:13px;color:var(--mut)}.opts-seg button.on{background:var(--green);color:var(--on-chip)}
 .danger{background:transparent;color:var(--terra);border:2px solid var(--terra);border-radius:12px;padding:8px 14px;font-weight:800}
 .stand-diagram{margin:10px 0}.stand-diagram svg{width:100%;height:auto;display:block}.stand-diagram-cap{font-size:13px;color:var(--mut);margin-top:4px}
-.srclink{text-decoration:underline}
+.srclink{text-decoration:underline;font:inherit;color:var(--green2);background:none;border:0;padding:0;text-align:left}
 
 /* ── Урок: по центру на любом экране + боковая шпаргалка на ПК ── */
 .lessonview{min-height:100vh;display:flex;flex-direction:column}
@@ -541,4 +541,20 @@ h3{font-size:16px;margin:.8em 0 .3em}
 /* Статья библиотеки */
 .article{overflow-wrap:anywhere}.article h2{margin:28px 0 10px;font-size:22px}.article h3{margin:20px 0 8px;font-size:18px}.article img{display:block;max-width:100%;height:auto;border-radius:12px;margin:12px 0}
 .article blockquote{margin:12px 0;padding:2px 14px;border-left:4px solid var(--line)}.article pre{overflow-x:auto;overflow-wrap:normal;font-size:12px}.article .tablewrap{overflow-x:auto;overflow-wrap:normal}.article hr{border:0;border-top:1.5px solid var(--line);margin:24px 0}
-.article .fnref{font-size:11px;opacity:.6;margin-left:3px}.fnotes{margin-top:28px;font-size:14px}.fnotes summary{cursor:pointer;font-weight:700;padding:10px 0}.fnotes ul{padding-left:0;list-style:none}.fnotes li{margin:8px 0}
+.article .fnref{font-size:11px;opacity:.6;margin-left:3px}.article button.fnref{opacity:1;color:var(--green2);background:none;border:0;padding:4px 2px;margin:0;line-height:1;text-decoration:underline}.fnotes{margin-top:28px;font-size:14px}.fnotes summary{cursor:pointer;font-weight:700;padding:10px 0}.fnotes ul{padding-left:0;list-style:none}.fnotes li{margin:8px 0}
+
+/* Библиотека: курсы-строки, замок, окно источника */
+.libgroup{border:1.5px solid var(--line);border-radius:14px;background:var(--surface);margin:10px 0;overflow:hidden}
+.libgroup>summary{display:flex;align-items:center;gap:10px;padding:14px;font-weight:800;cursor:pointer;list-style:none}
+.libgroup summary::-webkit-details-marker{display:none}
+.libgroup>summary::before{content:"▸";color:var(--mut);transition:transform .14s}.libgroup[open]>summary::before{transform:rotate(90deg)}
+.libgroup>summary span:first-child{flex:1}.libgroup>summary:active,.libitem:active{background:var(--surface2)}
+.libitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;cursor:pointer;list-style:none}
+.libitem svg{flex:none;color:var(--mut)}.liblocked>summary{color:var(--mut)}
+.lockbox{padding:10px 14px 16px;text-align:center}.liblocked .lockbox{background:var(--surface2)}
+.newarticle{display:flex;flex-direction:column;gap:4px;margin:10px 0;padding:14px;border:1.5px solid var(--green2);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;text-align:center}
+.newarticle b{color:var(--green2)}
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.58);text-align:left;color:var(--ink);font-style:normal;font-size:16px;line-height:1.5}
+.sheet .in{width:100%;max-width:520px;max-height:80vh;display:flex;flex-direction:column;background:var(--surface);border-radius:20px 20px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet-body{overflow:auto;overflow-wrap:anywhere}
+.sheet .btn{text-transform:none;letter-spacing:0}

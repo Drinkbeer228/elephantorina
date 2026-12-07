@@ -2,8 +2,10 @@
  * Чтение статьи библиотеки. Разбирает ту разметку, что есть в статьях: заголовки, списки (с вложенными),
  * таблицы, схемы, цитаты, картинки, ссылки и сноски. Без innerHTML.
  */
-import { Fragment, type ReactNode } from 'react';
+import { createContext, Fragment, useContext, useState, type ReactNode } from 'react';
+import { useT } from './i18n';
 import { href } from './logic';
+import { Sheet } from './ui';
 
 /** `\frac{3}{3}` и прочие простые формулы — обычным текстом. */
 const plainFormula = (s: string) =>
@@ -30,11 +32,27 @@ function inline(s: string): ReactNode[] {
     if (t.startsWith('**')) return <b key={i}>{inline(t.slice(2, -2))}</b>;
     if (t.startsWith('*')) return <i key={i}>{inline(t.slice(1, -1))}</i>;
     if (t.startsWith('$')) return <i key={i} className="fx">{plainFormula(t.replace(/^\$+|\$+$/g, ''))}</i>;
-    if (t.startsWith('[^')) return <sup key={i} className="fnref">{t.slice(2, -1)}</sup>;
+    if (t.startsWith('[^')) return <FootRef key={i} id={t.slice(2, -1)} />;
     if (t.startsWith('<br')) return <br key={i} />;
     const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(t)!;
     return link(inline(m[1]!), m[2]!, i);
   });
+}
+
+const Notes = createContext<Record<string, string>>({});
+
+/** Номер сноски: нажатие открывает источник поверх статьи, не сбивая место чтения. */
+function FootRef({ id }: { id: string }) {
+  const { t } = useT();
+  const text = useContext(Notes)[id];
+  const [shown, setShown] = useState(false);
+  if (!text) return <sup className="fnref">{id}</sup>;
+  return (
+    <sup>
+      <button type="button" className="fnref" onClick={() => setShown(true)}>{id}</button>
+      {shown && <Sheet title={t('sheet.title')} onClose={() => setShown(false)}><p lang="ru">{inline(text)}</p></Sheet>}
+    </sup>
+  );
 }
 
 const ITEM = /^(\s*)([-*]|\d+\.)\s+(.*)$/;
@@ -112,6 +130,7 @@ export function splitArticle(source: string): { body: string; notes: { id: strin
 export function ArticleBody({ source, notesTitle }: { source: string; notesTitle: string }) {
   const { body, notes } = splitArticle(source);
   return (
+    <Notes.Provider value={Object.fromEntries(notes.map((n) => [n.id, n.text]))}>
     <div className="md article" lang="ru">
       {blocks(body.split('\n'))}
       {notes.length > 0 && (
@@ -121,5 +140,6 @@ export function ArticleBody({ source, notesTitle }: { source: string; notesTitle
         </details>
       )}
     </div>
+    </Notes.Provider>
   );
 }

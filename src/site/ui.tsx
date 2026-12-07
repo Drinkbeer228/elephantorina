@@ -1,6 +1,10 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import type { ShownStatus, SiteSource, StatusCounts } from '../content-model/siteData';
+import { loadManifest, useAsync } from './data';
 import { href } from './logic';
+import { useProgress } from './state';
+import { articleOpen } from './store';
 import { LANGS, setLang, useT, type Lang } from './i18n';
 
 export function StatusBadge({ status, small }: { status: ShownStatus; small?: boolean }) {
@@ -61,16 +65,67 @@ export const sourceShort = (s: SiteSource | undefined, fallback = ''): string =>
   return `${first}${s.year ? ` ${s.year}` : ''}`;
 };
 
-export function SourceLink({ source, id }: { source?: SiteSource; id: string }) {
-  return <a href={href.library(id)} className="srclink">{sourceShort(source, id.replace(/^src:/, ''))}</a>;
+/** Окно поверх страницы: страница под ним остаётся как была (урок не теряется). */
+export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const { t } = useT();
+  useEffect(() => {
+    // Перехватываем клавиши, чтобы Enter и цифры не управляли уроком под окном.
+    const onKey = (e: KeyboardEvent) => { e.stopPropagation(); if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('hashchange', onClose);
+    return () => { window.removeEventListener('keydown', onKey, true); window.removeEventListener('hashchange', onClose); };
+  }, [onClose]);
+  return createPortal(
+    <div className="sheet" onClick={(e) => { e.stopPropagation(); if (e.target === e.currentTarget) onClose(); }}>
+      <div className="in" role="dialog" aria-modal="true" aria-label={title}>
+        <div className="notes-head"><b>{title}</b><button className="notes-close" type="button" autoFocus onClick={onClose} aria-label={t('sheet.close')}>✕</button></div>
+        <div className="sheet-body">{children}</div>
+      </div>
+    </div>,
+    document.body,
+  );
 }
 
-/** Переключатель «Источники | Глоссарий» на страницах библиотеки. */
-export function LibTabs({ active }: { active: 'sources' | 'glossary' }) {
+function SourceInfo({ source }: { source: SiteSource }) {
+  const { t } = useT();
+  const p = useProgress();
+  const man = useAsync(loadManifest, []);
+  const book = source.library_book_id;
+  const external = source.url && /^https?:/.test(source.url) ? source.url : source.doi ? `https://doi.org/${source.doi}` : undefined;
+  // Из урока по ссылке не уходим: статью можно будет открыть в библиотеке.
+  const inLesson = /^#\/(lesson|review\/session)/.test(window.location.hash);
+  const open = !!book && man.state === 'ready' && articleOpen(man.value.legacyBooks[book], p);
+  return (
+    <>
+      <p {...(book ? { lang: 'ru' } : {})}><b>{source.title}</b></p>
+      {(source.authors?.length || source.year) && <p className="mut">{[source.authors?.join(', '), source.year].filter(Boolean).join(' · ')}</p>}
+      {external && <p><a className="btn alt" href={external} target="_blank" rel="noreferrer">{source.doi ? `DOI: ${source.doi}` : t('lib.read')}</a></p>}
+      {book && !inLesson && <p><a className="btn alt" href={href.book(book)}>{t('sheet.article')}</a></p>}
+      {book && inLesson && <p className="mut small">{t(open ? 'sheet.inLibrary' : 'sheet.locked')}</p>}
+    </>
+  );
+}
+
+/** Название источника в тексте: нажатие открывает сведения о нём поверх страницы. */
+export function SourceLink({ source, id }: { source?: SiteSource; id: string }) {
+  const { t } = useT();
+  const [shown, setShown] = useState(false);
+  const label = sourceShort(source, id.replace(/^src:/, ''));
+  if (!source) return <span>{label}</span>;
+  return (
+    <>
+      <button type="button" className="srclink" onClick={() => setShown(true)}>{label}</button>
+      {shown && <Sheet title={t('sheet.title')} onClose={() => setShown(false)}><SourceInfo source={source} /></Sheet>}
+    </>
+  );
+}
+
+/** Переключатель «Статьи | Глоссарий» на страницах библиотеки. */
+export function LibTabs({ active }: { active: 'articles' | 'glossary' }) {
   const { t } = useT();
   return (
     <div className="seg" role="tablist">
-      <a role="tab" aria-selected={active === 'sources'} className={active === 'sources' ? 'on' : ''} href={href.library()}>{t('lib.tabSources')}</a>
+      <a role="tab" aria-selected={active === 'articles'} className={active === 'articles' ? 'on' : ''} href={href.library()}>{t('lib.tabArticles')}</a>
       <a role="tab" aria-selected={active === 'glossary'} className={active === 'glossary' ? 'on' : ''} href={href.glossary}>{t('lib.tabGlossary')}</a>
     </div>
   );
