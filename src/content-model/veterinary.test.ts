@@ -23,12 +23,12 @@ test('курс: все исходные задания на месте, с пр�
   }
 });
 
-test('курс: подтверждённые задания — черновики со сверенными источниками; цитаты дословны', () => {
+test('курс: задания со сверенными источниками; проверенными объявлены только сверенные уроки; цитаты дословны', () => {
   const shown = lessons.flatMap((l) => taughtExercises(l, exOf).map((e) => e.id)).filter((id) => !id.startsWith(MINI)); // «мини-версия» проверяется в mini.test.ts
   assert.equal(shown.length, 35);
   for (const id of shown) {
     const e = exOf.get(id)!;
-    assert.notEqual(e.review.status, 'verified', id);
+    assert.equal(e.review.status === 'verified', /^ex:vet-(xyl|etor)-/.test(id), id);
     assert.ok(e.source_refs.length >= 1, id);
   }
   assert.deepEqual(validateContent(real).filter((x) => x.severity === 'error').slice(0, 5), []);
