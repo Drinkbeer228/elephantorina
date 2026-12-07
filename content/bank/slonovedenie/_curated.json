@@ -2139,6 +2139,707 @@
         "Колебания чувствуют ногами.",
         "Колебания чувствуют ногами."
       ]
+    },
+    {
+      "id": "ex:slon-3-1-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько растений взрослый слон съедает за сутки?",
+      "options": [
+        "Примерно 5–10 кг",
+        "Примерно 20–30 кг",
+        "Примерно 150–350 кг",
+        "Около двух тонн"
+      ],
+      "correct_index": 2,
+      "explanation": "Это 150–350 кг в сутки.",
+      "option_notes": [
+        "Это 150–350 кг в сутки.",
+        "Это 150–350 кг в сутки.",
+        null,
+        "Это 150–350 кг в сутки."
+      ]
+    },
+    {
+      "id": "ex:slon-3-1-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько времени слон тратит на корм?",
+      "options": [
+        "Большую часть суток",
+        "Около одного часа",
+        "Лишь раннее утро",
+        "Один день в неделю"
+      ],
+      "correct_index": 0,
+      "explanation": "Корм занимает большую часть суток.",
+      "option_notes": [
+        null,
+        "Корм занимает большую часть суток.",
+        "Корм занимает большую часть суток.",
+        "Корм занимает большую часть суток."
+      ]
+    },
+    {
+      "id": "ex:slon-3-1-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое меню у слона?",
+      "options": [
+        "Одна лишь трава круглый год",
+        "Трава, листья, ветки, кора и плоды",
+        "Мясо мелких животных и рыба",
+        "Исключительно плоды деревьев"
+      ],
+      "correct_index": 1,
+      "explanation": "Меню растительное и разное.",
+      "option_notes": [
+        "Меню растительное и разное.",
+        null,
+        "Меню растительное и разное.",
+        "Меню растительное и разное."
+      ]
+    },
+    {
+      "id": "ex:slon-3-1-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.1"
+      },
+      "type": "single_choice",
+      "prompt": "Чего в рационе больше в дождливый сезон?",
+      "options": [
+        "Коры",
+        "Сухих веток",
+        "Камней",
+        "Травы"
+      ],
+      "correct_index": 3,
+      "explanation": "В дожди преобладает трава.",
+      "option_notes": [
+        "В дожди преобладает трава.",
+        "В дожди преобладает трава.",
+        "В дожди преобладает трава.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-3-1-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.1"
+      },
+      "type": "single_choice",
+      "prompt": "Наступил сухой сезон. Что слон станет есть чаще?",
+      "options": [
+        "Свежую траву лугов",
+        "Водных улиток",
+        "Деревья и кусты",
+        "Снег и лёд"
+      ],
+      "correct_index": 2,
+      "explanation": "В сухое время растёт доля древесных растений.",
+      "option_notes": [
+        "В сухое время растёт доля древесных растений.",
+        "В сухое время растёт доля древесных растений.",
+        null,
+        "В сухое время растёт доля древесных растений."
+      ]
+    },
+    {
+      "id": "ex:slon-3-1-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.1"
+      },
+      "type": "single_choice",
+      "prompt": "Чем слон срывает пучки травы?",
+      "options": [
+        "Хоботом",
+        "Хвостом",
+        "Ушами",
+        "Лбом"
+      ],
+      "correct_index": 0,
+      "explanation": "Траву срывают хоботом.",
+      "option_notes": [
+        null,
+        "Траву срывают хоботом.",
+        "Траву срывают хоботом.",
+        "Траву срывают хоботом."
+      ]
+    },
+    {
+      "id": "ex:slon-3-1-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.1"
+      },
+      "type": "single_choice",
+      "prompt": "Слон бьёт пучок травы о ногу. Зачем?",
+      "options": [
+        "Чтобы позвать стадо",
+        "Чтобы стряхнуть землю",
+        "Чтобы согреть траву",
+        "Чтобы заточить бивни"
+      ],
+      "correct_index": 1,
+      "explanation": "Так очищают корм.",
+      "option_notes": [
+        "Так очищают корм.",
+        null,
+        "Так очищают корм.",
+        "Так очищают корм."
+      ]
+    },
+    {
+      "id": "ex:slon-3-2-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.2"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько воды в день нужно взрослому слону?",
+      "options": [
+        "Примерно 2–3 литра",
+        "Примерно 10 литров",
+        "Около пяти тонн",
+        "Примерно 100–160 литров"
+      ],
+      "correct_index": 3,
+      "explanation": "Это 100–160 литров.",
+      "option_notes": [
+        "Это 100–160 литров.",
+        "Это 100–160 литров.",
+        "Это 100–160 литров.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-3-2-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что слон может сделать в засуху, чтобы найти воду?",
+      "options": [
+        "Выжать воду из камней",
+        "Выкопать яму в песчаном русле",
+        "Дождаться снега в горах",
+        "Пить из морских волн"
+      ],
+      "correct_index": 1,
+      "explanation": "Слоны копают ямы в руслах.",
+      "option_notes": [
+        "Слоны копают ямы в руслах.",
+        null,
+        "Слоны копают ямы в руслах.",
+        "Слоны копают ямы в руслах."
+      ]
+    },
+    {
+      "id": "ex:slon-3-2-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.2"
+      },
+      "type": "single_choice",
+      "prompt": "Где у слона хранится запас воды?",
+      "options": [
+        "В горбу на спине",
+        "Внутри пустых бивней",
+        "В мешке у основания языка",
+        "В складках ушей"
+      ],
+      "correct_index": 2,
+      "explanation": "Это глоточный мешок.",
+      "option_notes": [
+        "Это глоточный мешок.",
+        "Это глоточный мешок.",
+        null,
+        "Это глоточный мешок."
+      ]
+    },
+    {
+      "id": "ex:slon-3-2-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.2"
+      },
+      "type": "single_choice",
+      "prompt": "Жарко, воды рядом нет. Что слон может сделать?",
+      "options": [
+        "Достать воду из горла и облиться",
+        "Снять часть кожи",
+        "Зарыться в сухие листья",
+        "Дышать только ртом"
+      ],
+      "correct_index": 0,
+      "explanation": "Он берёт воду из глоточного мешка.",
+      "option_notes": [
+        null,
+        "Он берёт воду из глоточного мешка.",
+        "Он берёт воду из глоточного мешка.",
+        "Он берёт воду из глоточного мешка."
+      ]
+    },
+    {
+      "id": "ex:slon-3-2-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.2"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем слоны едят некоторую землю?",
+      "options": [
+        "Чтобы стать тяжелее",
+        "Чтобы точить зубы",
+        "Чтобы согреться",
+        "Чтобы получить соль"
+      ],
+      "correct_index": 3,
+      "explanation": "В земле есть натрий.",
+      "option_notes": [
+        "В земле есть натрий.",
+        "В земле есть натрий.",
+        "В земле есть натрий.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-3-2-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что такое солонец в этом уроке?",
+      "options": [
+        "Дерево с горькой корой",
+        "Место, где слоны добывают соль",
+        "Глубокая река с рыбой",
+        "Ночное убежище стада"
+      ],
+      "correct_index": 1,
+      "explanation": "Туда ходят за солью.",
+      "option_notes": [
+        "Туда ходят за солью.",
+        null,
+        "Туда ходят за солью.",
+        "Туда ходят за солью."
+      ]
+    },
+    {
+      "id": "ex:slon-3-2-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.2"
+      },
+      "type": "single_choice",
+      "prompt": "Чем слоны откалывают солёную породу в пещерах?",
+      "options": [
+        "Хвостом",
+        "Ушами",
+        "Бивнями",
+        "Ресницами"
+      ],
+      "correct_index": 2,
+      "explanation": "Породу откалывают бивнями.",
+      "option_notes": [
+        "Породу откалывают бивнями.",
+        "Породу откалывают бивнями.",
+        null,
+        "Породу откалывают бивнями."
+      ]
+    },
+    {
+      "id": "ex:slon-3-3-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.3"
+      },
+      "type": "single_choice",
+      "prompt": "Где у слона идёт основное переваривание?",
+      "options": [
+        "В толстом кишечнике",
+        "Во рту",
+        "В хоботе",
+        "В глоточном мешке"
+      ],
+      "correct_index": 0,
+      "explanation": "Микробы работают в толстом кишечнике.",
+      "option_notes": [
+        null,
+        "Микробы работают в толстом кишечнике.",
+        "Микробы работают в толстом кишечнике.",
+        "Микробы работают в толстом кишечнике."
+      ]
+    },
+    {
+      "id": "ex:slon-3-3-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.3"
+      },
+      "type": "single_choice",
+      "prompt": "Какая доля корма переваривается?",
+      "options": [
+        "Весь без остатка",
+        "Почти весь",
+        "Меньше половины",
+        "Ровно ничего"
+      ],
+      "correct_index": 2,
+      "explanation": "Усваивается меньше половины.",
+      "option_notes": [
+        "Усваивается меньше половины.",
+        "Усваивается меньше половины.",
+        null,
+        "Усваивается меньше половины."
+      ]
+    },
+    {
+      "id": "ex:slon-3-3-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.3"
+      },
+      "type": "single_choice",
+      "prompt": "Почему навоз слона такой волокнистый?",
+      "options": [
+        "Слон глотает сухую шерсть",
+        "Слон ест одни камни",
+        "Желудок плетёт нити",
+        "Многое в корме не переваривается"
+      ],
+      "correct_index": 3,
+      "explanation": "Непереваренные волокна выходят наружу.",
+      "option_notes": [
+        "Непереваренные волокна выходят наружу.",
+        "Непереваренные волокна выходят наружу.",
+        "Непереваренные волокна выходят наружу.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-3-3-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.3"
+      },
+      "type": "single_choice",
+      "prompt": "Какого органа у слона нет?",
+      "options": [
+        "Печени",
+        "Желчного пузыря",
+        "Сердца",
+        "Желудка"
+      ],
+      "correct_index": 1,
+      "explanation": "Желчного пузыря нет.",
+      "option_notes": [
+        "Желчного пузыря нет.",
+        null,
+        "Желчного пузыря нет.",
+        "Желчного пузыря нет."
+      ]
+    },
+    {
+      "id": "ex:slon-3-3-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.3"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько спит взрослый дикий слон?",
+      "options": [
+        "Около 2–4 часов в сутки",
+        "Около 12–14 часов",
+        "Всю зиму подряд",
+        "Ровно половину года"
+      ],
+      "correct_index": 0,
+      "explanation": "Сон короткий.",
+      "option_notes": [
+        null,
+        "Сон короткий.",
+        "Сон короткий.",
+        "Сон короткий."
+      ]
+    },
+    {
+      "id": "ex:slon-3-3-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.3"
+      },
+      "type": "single_choice",
+      "prompt": "Как взрослые слоны часто дремлют днём?",
+      "options": [
+        "Вися на ветке",
+        "Лёжа в воде",
+        "Стоя",
+        "На спине"
+      ],
+      "correct_index": 2,
+      "explanation": "Днём дремлют стоя.",
+      "option_notes": [
+        "Днём дремлют стоя.",
+        "Днём дремлют стоя.",
+        null,
+        "Днём дремлют стоя."
+      ]
+    },
+    {
+      "id": "ex:slon-3-3-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-tuli",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 3.3"
+      },
+      "type": "single_choice",
+      "prompt": "Кто спит дольше?",
+      "options": [
+        "Взрослые самки",
+        "Взрослые самцы",
+        "Все одинаково",
+        "Слонята"
+      ],
+      "correct_index": 3,
+      "explanation": "Детёныши спят больше.",
+      "option_notes": [
+        "Детёныши спят больше.",
+        "Детёныши спят больше.",
+        "Детёныши спят больше.",
+        null
+      ]
     }
   ],
   "terms": []

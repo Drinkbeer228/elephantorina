@@ -1021,6 +1021,18 @@
         "title": "Stage 2. Body and senses"
       },
       "src_hash": "d26a983d819a"
+    },
+    {
+      "id": "unit:slon-3",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Stage 3. Feeding and how the body works"
+      },
+      "src_hash": "dd397f4c2383"
     }
   ]
 }
