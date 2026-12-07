@@ -85,11 +85,13 @@ ok(!page.url().includes('#/lesson/'), 'урок: «Выйти» уходит и�
 await page.goBack().catch(() => {});
 await page.goto(BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-1-species', { waitUntil: 'load' });
 
-// Список курсов.
-await goto(page, BASE + '#/courses');
-await page.waitForSelector('.module-card');
-ok((await page.locator('.module-card').count()) === manifest.courses.length, `курсы: ${manifest.courses.length}`);
-ok((await page.textContent('.notice')).includes('Идёт наполнение'), 'курсы: заметка о черновиках');
+// Список модулей (курсов): открывается с плашки пути.
+await goto(page, BASE);
+await page.locator('.banner-main').click();
+await page.waitForSelector('.mpick-card');
+ok((await page.locator('.mpick-card').count()) === manifest.courses.length, `модули: ${manifest.courses.length}`);
+await page.keyboard.press('Escape');
+ok((await page.locator('.mpick').count()) === 0, 'модули: Escape закрывает список');
 
 // Все уроки всех курсов.
 let lessons = 0, steps = 0, badges = 0;
@@ -231,8 +233,8 @@ ok(page.url().includes('#/course/veterinary'), 'старая ссылка #/test
 const ctx2 = await browser.newContext({ locale: 'ru-RU' });
 const p2 = await ctx2.newPage();
 await p2.addInitScript(() => localStorage.setItem('elephantorina.progress.v2', JSON.stringify({ questions: { 'resp-vocal-01': { ok: false, n: 1, at: '2026-11-01T00:00:00Z' } }, topics: {} })));
-await goto(p2, BASE + '#/courses');
-await p2.waitForSelector('.module-card');
+await goto(p2, BASE);
+await p2.waitForSelector('.node');
 await p2.waitForFunction(() => JSON.parse(localStorage.getItem('slonolingo.progress.v1') || '{}').ex?.['ex:resp-vocal-01']);
 ok(true, 'старый прогресс перенесён по таблице id');
 
@@ -248,6 +250,8 @@ ok((await en.getAttribute('html', 'lang')) === 'en', 'английский: яз
 ok((await en.textContent('.tabbar')).includes('Path') && (await en.textContent('.tabbar')).includes('Review'), 'английский: нижняя панель');
 await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Who Is an Elephant?', null, { timeout: 15000 }).catch(() => undefined);
 ok((await en.textContent('h1')) === 'Who Is an Elephant?', 'английский: название курса переведено');
+// На телефоне переключатель языка живёт в профиле.
+await goto(en, BASE + '#/profile');
 await en.click('.langs button:visible:has-text("RU")');
 ok((await en.textContent('.tabbar')).includes('Путь') && (await en.getAttribute('html', 'lang')) === 'ru', 'переключатель RU возвращает русский');
 await en.click('.langs button:visible:has-text("EN")');
@@ -277,10 +281,12 @@ for (const c of manifest.courses) {
   }
 }
 ok(enLessons === manifest.stats.lessons, `английский: прошли все ${enLessons} уроков`);
+await goto(en, BASE + '#/profile');
+await en.click('.langs button:visible:has-text("RU")');
 await goto(en, BASE + '#/course/who-is-the-elephant');
 await en.waitForSelector('.node');
-await en.click('.langs button:visible:has-text("RU")');
 ok((await en.locator('.node.done').count()) === 8, 'прогресс общий для обоих языков: 8 из 8 уроков пилота пройдены');
+await goto(en, BASE + '#/profile');
 await en.click('.langs button:visible:has-text("EN")');
 // Курс из старого материала по-английски: названия курса, разделов и уроков — на английском, без русского в оболочке.
 await goto(en, BASE + '#/course/anatomy');
@@ -294,11 +300,11 @@ ok(!/[А-Яа-я]/.test(await en.locator('.pop h3').textContent()), 'англи�
 const pop = await en.locator('.pop').boundingBox();
 const z = await en.evaluate(() => [getComputedStyle(document.querySelector('.pop')).zIndex, getComputedStyle(document.querySelector('.banner')).zIndex]);
 ok(Number(z[0]) > Number(z[1]), `карточка урока выше плашек разделов (z ${z[0]} > ${z[1]})`);
-for (const p of ['#/courses', '#/library', '#/glossary', '#/about', '#/review', '#/practice', '#/profile']) {
+for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/practice', '#/profile']) {
   await goto(en, BASE + p);
   await en.waitForSelector('main');
   const ruText = await en.locator('main').evaluate((m) => [...m.querySelectorAll('*')].filter((x) => !x.closest('[lang="ru"]') && x.children.length === 0).map((x) => x.textContent).join(' ').replace(/«[^»]*»/g, ''));
-  const ruAllowed = ['#/library', '#/glossary', '#/review', '#/courses'].includes(p);
+  const ruAllowed = ['#/library', '#/glossary', '#/review'].includes(p);
   ok(ruAllowed || !/[А-Яа-я]{4}/.test(ruText), `английский: ${p} без русского интерфейсного текста`);
 }
 ok(enErrors.length === 0, `английский: ошибок в консоли: ${enErrors.length} ${enErrors.slice(0, 3).join(' | ')}`);

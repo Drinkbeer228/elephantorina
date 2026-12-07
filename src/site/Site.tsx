@@ -67,7 +67,6 @@ export function Site() {
   if (route.page === 'lesson' || route.page === 'review-session') return <div className="lessonview">{page}</div>;
   const showRail = RAIL_PAGES.has(route.page);
   const wide = !showRail;
-  const activeCourseSlug = route.page === 'course' ? route.slug : route.page === 'guide' ? route.course : undefined;
   return (
     <div className="shell">
       <nav className="tabbar" aria-label={t('nav.aria')}>
@@ -94,7 +93,7 @@ export function Site() {
         </div>
       </nav>
       <div className="main">
-        <StatsBar wide={wide} activeCourseSlug={activeCourseSlug} />
+        <StatsBar wide={wide} />
         <div className={`content${wide ? ' wide' : ''}`}>{page}</div>
       </div>
       {showRail && <Rail />}
