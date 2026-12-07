@@ -85,11 +85,13 @@ ok(!page.url().includes('#/lesson/'), 'урок: «Выйти» уходит и�
 await page.goBack().catch(() => {});
 await page.goto(BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-1-species', { waitUntil: 'load' });
 
-// Список курсов.
-await goto(page, BASE + '#/courses');
-await page.waitForSelector('.module-card');
-ok((await page.locator('.module-card').count()) === manifest.courses.length, `курсы: ${manifest.courses.length}`);
-ok((await page.textContent('.notice')).includes('Идёт наполнение'), 'курсы: заметка о черновиках');
+// Список модулей (курсов): открывается с плашки пути.
+await goto(page, BASE);
+await page.locator('.banner-main').click();
+await page.waitForSelector('.mpick-card');
+ok((await page.locator('.mpick-card').count()) === manifest.courses.length, `модули: ${manifest.courses.length}`);
+await page.keyboard.press('Escape');
+ok((await page.locator('.mpick').count()) === 0, 'модули: Escape закрывает список');
 
 // Все уроки всех курсов.
 let lessons = 0, steps = 0, badges = 0;
@@ -231,8 +233,8 @@ ok(page.url().includes('#/course/veterinary'), 'старая ссылка #/test
 const ctx2 = await browser.newContext({ locale: 'ru-RU' });
 const p2 = await ctx2.newPage();
 await p2.addInitScript(() => localStorage.setItem('elephantorina.progress.v2', JSON.stringify({ questions: { 'resp-vocal-01': { ok: false, n: 1, at: '2026-11-01T00:00:00Z' } }, topics: {} })));
-await goto(p2, BASE + '#/courses');
-await p2.waitForSelector('.module-card');
+await goto(p2, BASE);
+await p2.waitForSelector('.node');
 await p2.waitForFunction(() => JSON.parse(localStorage.getItem('slonolingo.progress.v1') || '{}').ex?.['ex:resp-vocal-01']);
 ok(true, 'старый прогресс перенесён по таблице id');
 

@@ -33,12 +33,12 @@ export function ModulePicker({ courses, current, onClose }: { courses: ManifestC
   }, []);
 
   return (
-    <div className="modules" role="dialog" aria-modal="true" aria-label={t('modules.title')} onClick={(e) => e.stopPropagation()}>
-      <div className="modules-head">
-        <button ref={closeRef} type="button" className="modules-close" onClick={onClose} aria-label={t('modules.close')}>✕</button>
+    <div className="mpick" role="dialog" aria-modal="true" aria-label={t('modules.title')} onClick={(e) => e.stopPropagation()}>
+      <div className="mpick-head">
+        <button ref={closeRef} type="button" className="mpick-close" onClick={onClose} aria-label={t('modules.close')}>✕</button>
         <h2>{t('modules.title')}</h2>
       </div>
-      <div className="modules-list">
+      <div className="mpick-list">
         {courses.map((c, i) => {
           const loc = locCourseMeta(c, lm.state === 'ready' ? lm.value : null);
           const prog = courseProgress(c, p);
@@ -48,18 +48,18 @@ export function ModulePicker({ courses, current, onClose }: { courses: ManifestC
               key={c.id}
               ref={isCur ? curRef : undefined}
               href={href.course(c.slug)}
-              className={`module-card${isCur ? ' cur' : ''}`}
+              className={`mpick-card${isCur ? ' cur' : ''}`}
               style={{ ['--cc' as string]: courseColor(i) }}
               aria-current={isCur ? 'true' : undefined}
               onClick={onClose}
             >
-              <span className="module-top">
-                <span className="module-n">{t('modules.n', { n: i + 1 })}</span>
-                <span className="module-count tabnum">{t('header.courseProg', { done: prog.done, total: prog.total })}</span>
+              <span className="mpick-top">
+                <span className="mpick-n">{t('modules.n', { n: i + 1 })}</span>
+                <span className="mpick-count tabnum">{t('header.courseProg', { done: prog.done, total: prog.total })}</span>
               </span>
-              <span className="module-title" {...(lang !== 'ru' && !loc.translated ? { lang: 'ru' } : {})}>{loc.text.title}</span>
-              <span className="module-track"><i style={{ width: `${prog.pct}%` }} /></span>
-              <span className="module-go">
+              <span className="mpick-title" {...(lang !== 'ru' && !loc.translated ? { lang: 'ru' } : {})}>{loc.text.title}</span>
+              <span className="mpick-track"><i style={{ width: `${prog.pct}%` }} /></span>
+              <span className="mpick-go">
                 {isCur ? <><IconCheck size={14} /> {t('modules.here')}</> : t('path.jumpHere')}
               </span>
             </a>
