@@ -2840,6 +2840,1169 @@
         "Детёныши спят больше.",
         null
       ]
+    },
+    {
+      "id": "ex:slon-4-1-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1987-musth-rutting",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.1"
+      },
+      "type": "single_choice",
+      "prompt": "Кто остаётся в родной семье на всю жизнь?",
+      "options": [
+        "Самцы",
+        "Лишь самый крупный бык",
+        "Самки",
+        "Никто из слонят"
+      ],
+      "correct_index": 2,
+      "explanation": "Самки не уходят.",
+      "option_notes": [
+        "Самки не уходят.",
+        "Самки не уходят.",
+        null,
+        "Самки не уходят."
+      ]
+    },
+    {
+      "id": "ex:slon-4-1-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1987-musth-rutting",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что происходит с молодыми самцами?",
+      "options": [
+        "Они постепенно уходят из семьи",
+        "Они становятся матриархами",
+        "Они остаются навсегда",
+        "Они возглавляют семью"
+      ],
+      "correct_index": 0,
+      "explanation": "Самцы со временем уходят.",
+      "option_notes": [
+        null,
+        "Самцы со временем уходят.",
+        "Самцы со временем уходят.",
+        "Самцы со временем уходят."
+      ]
+    },
+    {
+      "id": "ex:slon-4-1-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.1"
+      },
+      "type": "single_choice",
+      "prompt": "Кто такой матриарх?",
+      "options": [
+        "Самый молодой самец стада",
+        "Старшая самка, ведущая семью",
+        "Самый громкий слонёнок",
+        "Одинокий старый бык"
+      ],
+      "correct_index": 1,
+      "explanation": "Матриарх — обычно самая старая самка.",
+      "option_notes": [
+        "Матриарх — обычно самая старая самка.",
+        null,
+        "Матриарх — обычно самая старая самка.",
+        "Матриарх — обычно самая старая самка."
+      ]
+    },
+    {
+      "id": "ex:slon-4-1-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-granli-2009",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.1"
+      },
+      "type": "single_choice",
+      "prompt": "Семья разделилась на два дня. Что это значит?",
+      "options": [
+        "Семья распалась навсегда",
+        "Матриарх изгнала половину",
+        "Все самки стали врагами",
+        "Это обычное дело: потом соберутся"
+      ],
+      "correct_index": 3,
+      "explanation": "Слоны расходятся и сходятся.",
+      "option_notes": [
+        "Слоны расходятся и сходятся.",
+        "Слоны расходятся и сходятся.",
+        "Слоны расходятся и сходятся.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-4-1-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.1"
+      },
+      "type": "single_choice",
+      "prompt": "Когда семьи сходятся в большие скопления?",
+      "options": [
+        "В сильную засуху",
+        "Когда воды нет",
+        "Когда корма много",
+        "Лишь во время сна"
+      ],
+      "correct_index": 2,
+      "explanation": "Скопления бывают при изобилии.",
+      "option_notes": [
+        "Скопления бывают при изобилии.",
+        "Скопления бывают при изобилии.",
+        null,
+        "Скопления бывают при изобилии."
+      ]
+    },
+    {
+      "id": "ex:slon-4-1-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1989-mate-guarding",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что объединяет близкие семьи?",
+      "options": [
+        "Группы связей",
+        "Стаи самцов",
+        "Пары на сезон",
+        "Отряды слонят"
+      ],
+      "correct_index": 0,
+      "explanation": "Это следующий уровень после семьи.",
+      "option_notes": [
+        null,
+        "Это следующий уровень после семьи.",
+        "Это следующий уровень после семьи.",
+        "Это следующий уровень после семьи."
+      ]
+    },
+    {
+      "id": "ex:slon-4-1-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch17-male-social-dynamics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.1"
+      },
+      "type": "single_choice",
+      "prompt": "У кого семьи обычно меньше, чем у саванных?",
+      "options": [
+        "У мамонтов и зубров",
+        "У лесных и азиатских слонов",
+        "У слонов в мусте",
+        "У слонят-самцов"
+      ],
+      "correct_index": 1,
+      "explanation": "У них семейные группы мельче.",
+      "option_notes": [
+        "У них семейные группы мельче.",
+        null,
+        "У них семейные группы мельче.",
+        "У них семейные группы мельче."
+      ]
+    },
+    {
+      "id": "ex:slon-4-2-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1987-musth-rutting",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.2"
+      },
+      "type": "single_choice",
+      "prompt": "Примерно к какому возрасту самцы уже держатся вне родной семьи?",
+      "options": [
+        "Около 2 лет",
+        "Около 40 лет",
+        "Около 60 лет",
+        "Около 14 лет"
+      ],
+      "correct_index": 3,
+      "explanation": "Это около 14 лет.",
+      "option_notes": [
+        "Это около 14 лет.",
+        "Это около 14 лет.",
+        "Это около 14 лет.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-4-2-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch17-male-social-dynamics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что взрослые самцы делают вне поры размножения?",
+      "options": [
+        "Непрерывно дерутся за самок",
+        "Уходят на свои участки и набирают вес",
+        "Возвращаются к матерям",
+        "Ведут семью вместо матриарха"
+      ],
+      "correct_index": 1,
+      "explanation": "Они восстанавливаются отдельно.",
+      "option_notes": [
+        "Они восстанавливаются отдельно.",
+        null,
+        "Они восстанавливаются отдельно.",
+        "Они восстанавливаются отдельно."
+      ]
+    },
+    {
+      "id": "ex:slon-4-2-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1987-musth-rutting",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что такое муст?",
+      "options": [
+        "Болезнь кожи у слонят",
+        "Сезон дождей в саванне",
+        "Время повышенной активности самцов",
+        "Обряд приветствия самок"
+      ],
+      "correct_index": 2,
+      "explanation": "Муст — состояние взрослых самцов.",
+      "option_notes": [
+        "Муст — состояние взрослых самцов.",
+        "Муст — состояние взрослых самцов.",
+        null,
+        "Муст — состояние взрослых самцов."
+      ]
+    },
+    {
+      "id": "ex:slon-4-2-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1987-musth-rutting",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что из этого — признак муста?",
+      "options": [
+        "Секрет из набухших желёз на висках",
+        "Выпавшие коренные зубы",
+        "Побелевшие кончики ушей",
+        "Укороченный хобот"
+      ],
+      "correct_index": 0,
+      "explanation": "Железы на висках набухают.",
+      "option_notes": [
+        null,
+        "Железы на висках набухают.",
+        "Железы на висках набухают.",
+        "Железы на висках набухают."
+      ]
+    },
+    {
+      "id": "ex:slon-4-2-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.2"
+      },
+      "type": "single_choice",
+      "prompt": "Небольшой самец в мусте и крупный без муста. Кто обычно выше?",
+      "options": [
+        "Крупный без муста",
+        "Оба всегда равны",
+        "Тот, кто моложе",
+        "Самец в мусте"
+      ],
+      "correct_index": 3,
+      "explanation": "Муст повышает ранг.",
+      "option_notes": [
+        "Муст повышает ранг.",
+        "Муст повышает ранг.",
+        "Муст повышает ранг.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-4-2-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1989-poaching",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.2"
+      },
+      "type": "single_choice",
+      "prompt": "Кто чаще других оставляет потомство?",
+      "options": [
+        "Самцы младше 10 лет",
+        "Самцы в мусте старше 40 лет",
+        "Любые слонята",
+        "Самцы без муста в 15 лет"
+      ],
+      "correct_index": 1,
+      "explanation": "Успешнее старшие самцы в мусте.",
+      "option_notes": [
+        "Успешнее старшие самцы в мусте.",
+        null,
+        "Успешнее старшие самцы в мусте.",
+        "Успешнее старшие самцы в мусте."
+      ]
+    },
+    {
+      "id": "ex:slon-4-2-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.2"
+      },
+      "type": "single_choice",
+      "prompt": "Часты ли исключения из преимущества муста?",
+      "options": [
+        "Да, это почти всегда",
+        "Муст не влияет ни на что",
+        "Нет, они редки",
+        "Он действует лишь на самок"
+      ],
+      "correct_index": 2,
+      "explanation": "Исключения редки.",
+      "option_notes": [
+        "Исключения редки.",
+        "Исключения редки.",
+        null,
+        "Исключения редки."
+      ]
+    },
+    {
+      "id": "ex:slon-4-3-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2011-acoustic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.3"
+      },
+      "type": "single_choice",
+      "prompt": "Какой звук слонов хорош для дальней связи?",
+      "options": [
+        "Очень низкий рокот",
+        "Тонкий писк",
+        "Щёлканье языком",
+        "Тихое чихание"
+      ],
+      "correct_index": 0,
+      "explanation": "Низкие звуки уходят дальше.",
+      "option_notes": [
+        null,
+        "Низкие звуки уходят дальше.",
+        "Низкие звуки уходят дальше.",
+        "Низкие звуки уходят дальше."
+      ]
+    },
+    {
+      "id": "ex:slon-4-3-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2011-acoustic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.3"
+      },
+      "type": "single_choice",
+      "prompt": "Что ещё, кроме трубных сигналов, умеют издавать слоны?",
+      "options": [
+        "Одно лишь шипение",
+        "Только свист",
+        "Рокот, фырканье, лай и крики",
+        "Никаких других звуков"
+      ],
+      "correct_index": 2,
+      "explanation": "Набор звуков широкий.",
+      "option_notes": [
+        "Набор звуков широкий.",
+        "Набор звуков широкий.",
+        null,
+        "Набор звуков широкий."
+      ]
+    },
+    {
+      "id": "ex:slon-4-3-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.3"
+      },
+      "type": "single_choice",
+      "prompt": "Одинаковы ли все виды рокота по смыслу?",
+      "options": [
+        "Да, это один и тот же сигнал",
+        "Рокот ничего не значит",
+        "Это лишь урчание живота",
+        "Нет, они звучат в разных ситуациях"
+      ],
+      "correct_index": 3,
+      "explanation": "У разных видов рокота свои ситуации.",
+      "option_notes": [
+        "У разных видов рокота свои ситуации.",
+        "У разных видов рокота свои ситуации.",
+        "У разных видов рокота свои ситуации.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-4-3-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2011-acoustic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.3"
+      },
+      "type": "single_choice",
+      "prompt": "Могут ли слоны выучить новый звук?",
+      "options": [
+        "Нет, набор задан с рождения",
+        "Да, и даже подражать ему",
+        "Лишь во время муста",
+        "Только слонята до года"
+      ],
+      "correct_index": 1,
+      "explanation": "Слоны способны учиться звукам.",
+      "option_notes": [
+        "Слоны способны учиться звукам.",
+        null,
+        "Слоны способны учиться звукам.",
+        "Слоны способны учиться звукам."
+      ]
+    },
+    {
+      "id": "ex:slon-4-3-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/pardo-2024-names",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.3"
+      },
+      "type": "single_choice",
+      "prompt": "Что похоже на имена у саванных слонов?",
+      "options": [
+        "Особые сигналы для конкретного слона",
+        "Узор складок на лбу",
+        "Запах глины на спине",
+        "Длина бивней"
+      ],
+      "correct_index": 0,
+      "explanation": "Это адресные сигналы.",
+      "option_notes": [
+        null,
+        "Это адресные сигналы.",
+        "Это адресные сигналы.",
+        "Это адресные сигналы."
+      ]
+    },
+    {
+      "id": "ex:slon-4-3-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/pardo-2024-names",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.3"
+      },
+      "type": "single_choice",
+      "prompt": "Когда это показано исследованием?",
+      "options": [
+        "В 1824 году",
+        "В 1924 году",
+        "В 2024 году",
+        "Ещё не изучалось"
+      ],
+      "correct_index": 2,
+      "explanation": "Работа вышла в 2024 году.",
+      "option_notes": [
+        "Работа вышла в 2024 году.",
+        "Работа вышла в 2024 году.",
+        null,
+        "Работа вышла в 2024 году."
+      ]
+    },
+    {
+      "id": "ex:slon-4-3-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/pardo-2024-names",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2011-acoustic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.3"
+      },
+      "type": "single_choice",
+      "prompt": "Чем может отличаться рокот самок из разных популяций?",
+      "options": [
+        "Совершенно другим языком тела",
+        "Отсутствием всякого звука",
+        "Только цветом ушей",
+        "Немного разным звучанием"
+      ],
+      "correct_index": 3,
+      "explanation": "Есть небольшие различия.",
+      "option_notes": [
+        "Есть небольшие различия.",
+        "Есть небольшие различия.",
+        "Есть небольшие различия.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-4-4-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch08-signals-gestures",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.4"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем слон широко расправляет уши при угрозе?",
+      "options": [
+        "Чтобы лучше видеть сзади",
+        "Чтобы казаться больше",
+        "Чтобы уснуть стоя",
+        "Чтобы смахнуть воду"
+      ],
+      "correct_index": 1,
+      "explanation": "Так он выглядит крупнее.",
+      "option_notes": [
+        "Так он выглядит крупнее.",
+        null,
+        "Так он выглядит крупнее.",
+        "Так он выглядит крупнее."
+      ]
+    },
+    {
+      "id": "ex:slon-4-4-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.4"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько положений тела описано у саванных слонов, примерно?",
+      "options": [
+        "Всего три",
+        "Около десяти",
+        "Миллион",
+        "Около ста"
+      ],
+      "correct_index": 3,
+      "explanation": "Около ста.",
+      "option_notes": [
+        "Около ста.",
+        "Около ста.",
+        "Около ста.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-4-4-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch08-signals-gestures",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.4"
+      },
+      "type": "single_choice",
+      "prompt": "Слон замер, поднял голову и отвёл уши. Что он, вероятно, делает?",
+      "options": [
+        "Прислушивается",
+        "Спит",
+        "Пьёт воду",
+        "Купается"
+      ],
+      "correct_index": 0,
+      "explanation": "Это поза прислушивания.",
+      "option_notes": [
+        null,
+        "Это поза прислушивания.",
+        "Это поза прислушивания.",
+        "Это поза прислушивания."
+      ]
+    },
+    {
+      "id": "ex:slon-4-4-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch08-signals-gestures",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.4"
+      },
+      "type": "single_choice",
+      "prompt": "Что может означать подход задом к старшему?",
+      "options": [
+        "Вызов на бой",
+        "Просьбу дать корм",
+        "Уступчивость",
+        "Приглашение купаться"
+      ],
+      "correct_index": 2,
+      "explanation": "Так показывают уступчивость.",
+      "option_notes": [
+        "Так показывают уступчивость.",
+        "Так показывают уступчивость.",
+        null,
+        "Так показывают уступчивость."
+      ]
+    },
+    {
+      "id": "ex:slon-4-4-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.4"
+      },
+      "type": "single_choice",
+      "prompt": "Как слониха показывает, куда хочет идти?",
+      "options": [
+        "Бросает туда камень",
+        "Разворачивает корпус в ту сторону",
+        "Рисует линию бивнем",
+        "Закрывает глаза"
+      ],
+      "correct_index": 1,
+      "explanation": "Корпус указывает направление.",
+      "option_notes": [
+        "Корпус указывает направление.",
+        null,
+        "Корпус указывает направление.",
+        "Корпус указывает направление."
+      ]
+    },
+    {
+      "id": "ex:slon-4-4-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.4"
+      },
+      "type": "single_choice",
+      "prompt": "Что добавляет слониха к развороту корпуса?",
+      "options": [
+        "Громкий свист",
+        "Удар хвостом о землю",
+        "Фонтан из хобота",
+        "Особый рокот «пошли»"
+      ],
+      "correct_index": 3,
+      "explanation": "Звучит рокот «пошли».",
+      "option_notes": [
+        "Звучит рокот «пошли».",
+        "Звучит рокот «пошли».",
+        "Звучит рокот «пошли».",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-4-4-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch08-signals-gestures",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.4"
+      },
+      "type": "single_choice",
+      "prompt": "Кто смотрит на противника с расправленными ушами?",
+      "options": [
+        "Слон, который угрожает",
+        "Слон, который дремлет",
+        "Слон, который уступает",
+        "Слонёнок, который ест"
+      ],
+      "correct_index": 0,
+      "explanation": "Это угроза.",
+      "option_notes": [
+        null,
+        "Это угроза.",
+        "Это угроза.",
+        "Это угроза."
+      ]
+    },
+    {
+      "id": "ex:slon-4-5-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch08-signals-gestures",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.5"
+      },
+      "type": "single_choice",
+      "prompt": "Как встречаются близкие слоны после разлуки?",
+      "options": [
+        "Молча расходятся",
+        "Сразу ложатся спать",
+        "Бурно: с рокотом и криками",
+        "Дерутся насмерть"
+      ],
+      "correct_index": 2,
+      "explanation": "Это шумное приветствие.",
+      "option_notes": [
+        "Это шумное приветствие.",
+        "Это шумное приветствие.",
+        null,
+        "Это шумное приветствие."
+      ]
+    },
+    {
+      "id": "ex:slon-4-5-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/ch08-signals-gestures",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.5"
+      },
+      "type": "single_choice",
+      "prompt": "Что может сделать самец, здороваясь с другим?",
+      "options": [
+        "Вложить кончик хобота ему в рот",
+        "Укусить его за ухо",
+        "Полить его песком",
+        "Лечь ему на спину"
+      ],
+      "correct_index": 0,
+      "explanation": "Это спокойное приветствие.",
+      "option_notes": [
+        null,
+        "Это спокойное приветствие.",
+        "Это спокойное приветствие.",
+        "Это спокойное приветствие."
+      ]
+    },
+    {
+      "id": "ex:slon-4-5-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.5"
+      },
+      "type": "single_choice",
+      "prompt": "Как слоны отличают родственниц от чужих?",
+      "options": [
+        "По цвету глаз",
+        "По запаху",
+        "По длине хвоста",
+        "По числу складок"
+      ],
+      "correct_index": 1,
+      "explanation": "Помогает обоняние.",
+      "option_notes": [
+        "Помогает обоняние.",
+        null,
+        "Помогает обоняние.",
+        "Помогает обоняние."
+      ]
+    },
+    {
+      "id": "ex:slon-4-5-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.5"
+      },
+      "type": "single_choice",
+      "prompt": "Кто присматривает за чужими слонятами?",
+      "options": [
+        "Самцы в мусте",
+        "Старые одинокие быки",
+        "Никто не помогает",
+        "Молодые самки"
+      ],
+      "correct_index": 3,
+      "explanation": "Это «няньки».",
+      "option_notes": [
+        "Это «няньки».",
+        "Это «няньки».",
+        "Это «няньки».",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-4-5-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.5"
+      },
+      "type": "single_choice",
+      "prompt": "Что даёт такая забота самой молодой самке?",
+      "options": [
+        "Более длинные бивни",
+        "Право вести клан",
+        "Опыт материнства",
+        "Умение плавать"
+      ],
+      "correct_index": 2,
+      "explanation": "Она учится ухаживать.",
+      "option_notes": [
+        "Она учится ухаживать.",
+        "Она учится ухаживать.",
+        null,
+        "Она учится ухаживать."
+      ]
+    },
+    {
+      "id": "ex:slon-4-5-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.5"
+      },
+      "type": "single_choice",
+      "prompt": "Встревоженному слону плохо. Что могут сделать сородичи?",
+      "options": [
+        "Успокоить его",
+        "Прогнать из семьи",
+        "Забрать у него воду",
+        "Не замечать никогда"
+      ],
+      "correct_index": 0,
+      "explanation": "Слоны утешают друг друга.",
+      "option_notes": [
+        null,
+        "Слоны утешают друг друга.",
+        "Слоны утешают друг друга.",
+        "Слоны утешают друг друга."
+      ]
+    },
+    {
+      "id": "ex:slon-4-5-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 4.5"
+      },
+      "type": "single_choice",
+      "prompt": "Что делают слоны, когда кто-то попал в беду?",
+      "options": [
+        "Убегают поодиночке",
+        "Помогают ему",
+        "Ждут людей",
+        "Засыпают рядом"
+      ],
+      "correct_index": 1,
+      "explanation": "Слоны помогают.",
+      "option_notes": [
+        "Слоны помогают.",
+        null,
+        "Слоны помогают.",
+        "Слоны помогают."
+      ]
     }
   ],
   "terms": []
