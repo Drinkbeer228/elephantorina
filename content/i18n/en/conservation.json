@@ -1,0 +1,1886 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:conservation/cites-mike-and-anti-poaching-monitoring-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The CITES MIKE programme and genetic selection",
+        "cards": [
+          {
+            "heading": "The CITES MIKE programme and genetic selection",
+            "body": "### International monitoring and microevolution\n* **The CITES MIKE programme:** A system for *Monitoring the Illegal Killing of Elephants*, which analyses the proportion of illegally killed animals (PIKE) in monitored areas.\n* **Rapid evolution of tusklessness:** Intense poaching (for example during the civil war in Gorongosa National Park) caused severe selection: the share of tuskless females jumped from 18.5% to 50.9%. It is an X-linked dominant trait (the AMELX gene)."
+          },
+          {
+            "heading": "1. CITES legal regimes: Appendix I vs Appendix II and one-off sales",
+            "body": "### The international legal order of wildlife trade\nThe CITES convention (*Convention on International Trade in Endangered Species of Wild Fauna and Flora*) regulates the legal status of elephants through a system of Appendices.\n\n* **Appendix I:** A complete ban on international commercial trade in ivory and live elephants (introduced in 1989 at CoP7 because of the catastrophic poaching crisis of the 1980s).\n* **Appendix II:** Allows strictly regulated export for the populations of Botswana, Namibia, South Africa and Zimbabwe, provided sustainable reproduction is confirmed.\n* **One-off sales:**\n  * In **1999** (to Japan) and **2008** (to Japan and China) CITES authorised one-off sales of **102 tonnes** of confiscated government ivory stocks from 4 southern African countries.\n  * *Economic effect:* The experiment of legalising stocks had the opposite effect: an expanded Asian market for laundering illegal ivory and a surge of poaching in 2009–2015.\n\n```\n   1989 trade ban (Appendix I) ──► Moratorium on the international ivory market\n                                                          │\n                                                          ▼\n One-off sales (1999, 2008, 102 t) ──► Surge of the black market and poaching\n```"
+          },
+          {
+            "heading": "2. The MIKE programme and the PIKE index (Proportion of Illegally Killed Elephants)",
+            "body": "### Monitoring the Illegal Killing of Elephants (MIKE)\nTo monitor elephant deaths objectively at dozens of sites in Africa and Asia, CITES set up the **MIKE (*Monitoring the Illegal Killing of Elephants*)** programme.\n\n1. **The PIKE metric (*Proportion of Illegally Killed Elephants*):**\n   * The main measure of poaching pressure, the number of carcasses of illegally killed elephants divided by the total number of carcasses found:\n   $$\\text{PIKE} = \\frac{N_{\\text{illegally killed}}}{N_{\\text{all carcasses (natural deaths + poaching)}}}$$\n2. **Critical sustainability threshold ($\text{PIKE} = 0.50$):**\n   * When $\\text{PIKE} > 0.50$, poaching deaths exceed the population's natural rate of increase (~5% a year), and the population shrinks fast.\n   * At the peak of the poaching crisis in 2011, PIKE in Central Africa reached **0.80–0.90**.\n3. **The ETIS database (*Elephant Trade Information System*):** A register of all seizures of smuggled ivory worldwide, tracking the routes of transnational crime syndicates.\n\n| CITES indicator | Description and purpose | Critical value | Ecological status |\n| :--- | :--- | :--- | :--- |\n| **PIKE < 0.50** | Poaching below the natural rate of increase | Safe zone | Population grows or is stable |\n| **PIKE = 0.50** | Threshold of zero population balance | Zero growth | Population on the edge of decline |\n| **PIKE > 0.50** | Poaching exceeds births | **RED ZONE** | Population steadily declines |"
+          },
+          {
+            "heading": "3. Forensic genetic audit of seizures and SMART patrolling",
+            "body": "### Molecular mapping and anti-poaching platforms\nThe fight against ivory smuggling has moved from passive barriers to proactive forensic genetic monitoring.\n\n* **Forensic genetic identification of cartels (*Wasser et al.*):** Genotyping dentine from large CITES seizures links paired tusks of one elephant found in different shipments, revealing the logistics hubs of crime groups.\n* **The SMART platform (*Spatial Monitoring and Reporting Tool*):** An integrated patrol system in which anti-poaching teams record the positions of fresh carcasses, cartridge cases, tracks and PIKE data in real time.\n\n[FIELD GUIDANCE]\n**Protocol for investigating illegal deaths (MIKE standard):**\nWhen an elephant carcass is found in the field, the skull must be examined for removal of tusks, metal fragments of projectiles or bullets sought with a metal detector, the stage of decomposition recorded and the data entered on the official MIKE form for calculating PIKE."
+          }
+        ]
+      },
+      "src_hash": "e4351eb93a62"
+    },
+    {
+      "id": "ex:step-4-3-1-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "A clinical-ecological scenario",
+        "situation": "Population data from a wild reserve show that the share of tuskless females has risen above 50% and PIKE has grown to > 54%. What measures are needed?",
+        "options": [
+          {
+            "text": "Ignore the shift, since tusklessness is a random mutation",
+            "feedback": "Wrong! A PIKE above 54% indicates population decline from poaching pressure, which is causing a microevolutionary shift."
+          },
+          {
+            "text": "Strengthen anti-poaching patrols and use DNA fingerprinting of seized ivory",
+            "feedback": "Correct! A PIKE above 54% calls for immediate strengthening of protection and genetic mapping of illegal tusk shipments."
+          }
+        ]
+      },
+      "src_hash": "e2a2ff8513f2"
+    },
+    {
+      "id": "ex:step-9-47-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Assessing poaching pressure in the Selous ecosystem",
+        "situation": "In a year the monitoring service found 100 elephant carcasses in the reserve: 75 had sawn-off tusks and bullet wounds (poaching) and 25 had died of old age and drought. Calculate PIKE. What should the reserve director conclude?",
+        "options": [
+          {
+            "text": "PIKE = 0.25 (25%). The population is completely safe and growing",
+            "feedback": "Wrong! The PIKE formula divides poached carcasses (75) by the total number (100), not natural death carcasses."
+          },
+          {
+            "text": "PIKE = 0.75 (75%). The population is in the critical red zone (PIKE > 0.50) and declining fast, requiring urgently stronger patrols",
+            "feedback": "Scientifically correct! PIKE = 75 / 100 = 0.75 (75%), well above the 0.50 threshold, which indicates a population disaster."
+          }
+        ]
+      },
+      "src_hash": "d50ef41d45d0"
+    },
+    {
+      "id": "lsn:conservation/cites-mike-and-anti-poaching-monitoring-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Trends in illegal killing from MIKE data",
+        "cards": [
+          {
+            "heading": "MIKE data",
+            "body": "The most complete data on poaching of African elephants come from the Monitoring the Illegal Killing of Elephants (MIKE) programme: rangers report the number of carcasses of illegally killed animals found. Recent work using these data had concluded that poaching peaked in 2011 and declined up to 2018."
+          },
+          {
+            "heading": "The 2020 reanalysis",
+            "body": "The authors reanalysed MIKE data with state-space models that account for missing data and errors in counting carcasses. For 2011–2018 they found no significant time trends in illegal killing in southern, central and western Africa. Poaching declined noticeably only in East Africa."
+          },
+          {
+            "heading": "Conclusion of the reanalysis",
+            "body": "For Africa as a whole poaching did decline in 2011–2018, but the decline was due entirely to East African sites. The results indicate that ivory poaching has not diminished across most of Africa; constant vigilance and anti-poaching action are needed."
+          },
+          {
+            "heading": "The 2014 estimate",
+            "body": "An earlier estimate from CITES data showed that in 2011 the rate of illegal killing reached about 8 %, or some 40 000 elephants, and was unsustainable for the species in 2010–2012."
+          }
+        ]
+      },
+      "src_hash": "4959279f8752"
+    },
+    {
+      "id": "ex:step-9-47-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the state-space reanalysis of MIKE data (Schlossberg and colleagues, 2020) show for 2011–2018?",
+        "options": [
+          "Poaching fell about equally in all regions of Africa",
+          "Poaching rose across the continent, especially in East Africa",
+          "The decline for Africa as a whole was due to East Africa, with no significant trend in other regions",
+          "MIKE data are unusable, so poaching trends cannot be judged"
+        ],
+        "explanation": "For Africa as a whole poaching declined, but the decline was due entirely to East African sites; no significant trends were found in the south, centre and west.",
+        "option_notes": [
+          "In most regions there was no decline.",
+          "No continental rise is shown: poaching fell in East Africa.",
+          null,
+          "The authors in fact improved the analysis of these data."
+        ]
+      },
+      "src_hash": "55b5fdcaf505"
+    },
+    {
+      "id": "ex:cons-mike-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the authors of the 2020 reanalysis account for missing data and carcass counting errors?",
+        "options": [
+          "They replaced carcass counts with satellite images of populations",
+          "They used state-space models",
+          "They excluded all sites where few carcasses were found",
+          "They counted only carcasses of elephants with tusks"
+        ],
+        "explanation": "The authors used state-space models, which account for missing data and carcass counting errors.",
+        "option_notes": [
+          "MIKE data are rangers' carcass counts, not images.",
+          null,
+          "No exclusion of sites is mentioned.",
+          "No tusk criterion is mentioned."
+        ]
+      },
+      "src_hash": "5a08cb4190c5"
+    },
+    {
+      "id": "ex:cons-mike-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was the rate of illegal killing of elephants in Africa in 2011 according to Wittemyer and colleagues (2014)?",
+        "options": [
+          "About 0,8 %, roughly 4 000 elephants a year",
+          "About 18 %, roughly 90 000 elephants a year",
+          "About 8 %, roughly 40 000 elephants a year",
+          "About 3 %, and the species was not declining"
+        ],
+        "explanation": "In 2011 the rate of illegal killing reached about 8 %, or some 40 000 elephants, and was unsustainable for the species.",
+        "option_notes": [
+          "That is far below the authors' estimate.",
+          "That is far above the authors' estimate.",
+          null,
+          "The rate was unsustainable and the species was declining."
+        ]
+      },
+      "src_hash": "a79a6fc20fe1"
+    },
+    {
+      "id": "lsn:conservation/cites-mike-and-anti-poaching-monitoring-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:conservation/climate-change-and-range-shift-projections-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:clim-shift-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What loss of climatically suitable habitat for the Asian elephant (Elephas maximus) by 2070–2100 do ensemble MaxEnt models predict under severe IPCC scenarios (SSP5-8.5 / RCP 8.5)?",
+        "options": [
+          "A loss of 40% to 60% of present suitable habitat in South and Southeast Asia through drying, shifting monsoon rains and rising temperatures.",
+          "Complete disappearance of 100% of plant species that elephants can eat.",
+          "Expansion of suitable habitat by 200% as Siberia turns tropical."
+        ],
+        "explanation": "Ecological niche (MaxEnt) and bioclimatic envelope modelling under the high-emission SSP5-8.5 scenario predicts the loss of more than 40–60% of the range of Elephas maximus, especially on the plains of India, Sri Lanka and Indochina, increasing fragmentation of metapopulations (Sukumar 2003; Kanagaraj et al. 2019).\n\nSources: Kanagaraj et al. (2019); Sukumar (2003); Fowler & Mikota (2006)."
+      },
+      "src_hash": "875f16f0ca6b"
+    },
+    {
+      "id": "ex:clim-shift-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which geographical and altitudinal direction are climate refugia of the Asian elephant predicted to shift under global warming?",
+        "options": [
+          "Upward on the slopes of the Himalayan foothills (Siwalik) and Western Ghats, and into more northerly moist forests.",
+          "Into the arid plains of the Thar Desert.",
+          "To the coastal sand spits of the Bay of Bengal."
+        ],
+        "explanation": "As drying and temperatures increase, lowland ecosystems lose surface runoff and food capacity. Models predict that stable refugia will concentrate along altitude gradients of the Eastern and Western Ghats and along the Himalayan foothills, where moist broadleaf forests persist (Kanagaraj et al. 2019; Sukumar 1989).\n\nSources: Kanagaraj et al. (2019); Sukumar (1989)."
+      },
+      "src_hash": "09553ae7d153"
+    },
+    {
+      "id": "ex:clim-shift-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What key ecological factor limits African savanna elephants from moving to follow shifting rainfall zones south of the Sahara?",
+        "options": [
+          "The human barrier effect: a dense network of roads, farm fences, settlements and ploughed land physically blocking historic cross-border migration corridors.",
+          "Elephants' physiological inability to walk more than 5 kilometres a day.",
+          "Elephants' lack of visual orientation over long distances."
+        ],
+        "explanation": "Although elephants historically roamed hundreds of kilometres following the rain front, today's human landscape is fragmented. Fences, settlements and highways turn protected areas into closed isolates, making climate migration impossible without landscape corridors (Douglas-Hamilton et al. 2005; Poole & Granli 2011).\n\nSources: Douglas-Hamilton et al. (2005); Poole & Granli (2011)."
+      },
+      "src_hash": "442895885a7c"
+    },
+    {
+      "id": "ex:clim-shift-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to long-term observations in Amboseli (Moss 2001; Lee et al. 2013), how do more frequent extreme droughts (driven by El Niño / IOD) affect the death rate of newborn calves?",
+        "options": [
+          "A sharp catastrophic jump in first-year calf mortality (up to 50–70%) because exhausted mothers produce less milk and calves overheat on treks between dried-up water holes.",
+          "Complete halt of embryonic development, delaying birth by 5 years.",
+          "Calves born at double the body weight through a compensatory mechanism."
+        ],
+        "explanation": "In the catastrophic drought of 2009 in Amboseli more than 60% of calves and dozens of old matriarchs died. Nursing females short of crude protein cannot make energy-rich milk, and calves cannot survive treks of more than 25–30 km between scarce water points (Moss 2001; Lee et al. 2013).\n\nSources: Moss (2001); Lee et al. (2013); Enduring consequences of early experiences."
+      },
+      "src_hash": "8241b89eb6b9"
+    },
+    {
+      "id": "lsn:conservation/climate-change-and-range-shift-projections-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:clim-shift-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the global rise in CO2 and temperature affect the nutritional value of elephants' food plants (C/N ratio and lignification)?",
+        "options": [
+          "Lignification of plant tissue speeds up and the carbon to nitrogen ratio (C:N) rises, lowering crude protein and the digestibility of dry forage and forcing elephants to eat even more biomass a day.",
+          "Plants accumulate surplus protein and turn into a full concentrate feed.",
+          "All savanna grasses and trees lose the ability to make cellulose."
+        ],
+        "explanation": "The \"CO2 fertilisation effect\" stimulates build-up of non-structural carbohydrates and lignin at the expense of protein. For elephants, hindgut fermenters that digest lignin poorly, the fall in the nutritional value of branches and grasses leads to chronic seasonal protein hunger (Van Soest 1994; Sukumar 1989).\n\nSources: Van Soest (1994); Sukumar (1989)."
+      },
+      "src_hash": "d8e1712e501b"
+    },
+    {
+      "id": "ex:clim-shift-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What bioengineering and adaptive tool for managing climate risk is being considered in the KAZA transfrontier parks (Kavango-Zambezi Transfrontier Conservation Area)?",
+        "options": [
+          "Removing veterinary and border fences and restoring cross-border mega-corridors linking Botswana, Namibia, Zambia, Zimbabwe and Angola, so elephants can move freely to the stable basins of the Okavango and Zambezi rivers.",
+          "Installing giant stationary air conditioners around water holes.",
+          "Flying elephants by cargo plane to the Congo rainforest."
+        ],
+        "explanation": "The KAZA TFCA initiative, covering more than 500 000 km², aims to dismantle fences that separated populations, allowing 250 000 elephants to move freely between catchments according to local rainfall and evening out pressure on vegetation (Poole & Granli 2011; Ferguson & Hanks 2010).\n\nSources: Poole & Granli (2011); Ferguson & Hanks (2010)."
+      },
+      "src_hash": "39e88b08ffa3"
+    },
+    {
+      "id": "ex:clim-shift-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What hydrological feature of seasonal rivers drying up (wadis / sand rivers) in arid zones requires matriarchs to preserve spatial cultural traditions?",
+        "options": [
+          "Elephants dig deep wells with tusks and trunk in the dry bed down to groundwater, giving access to water not only to their herd but to dozens of other species living alongside.",
+          "Elephants migrate to the ocean and drink salt sea water without harm to their kidneys.",
+          "Elephants go into summer dormancy (aestivation), burying themselves in the river bed."
+        ],
+        "explanation": "Digging holes in dry sandy river beds is classic elephant ecosystem engineering. Experienced matriarchs pinpoint underground lenses of fresh water and dig shafts up to 1.5–2 metres deep, creating watering oases for the whole ecosystem (Moss 1988; Western 1975).\n\nSources: Moss (1988); Western (1975); Fowler & Mikota (2006)."
+      },
+      "src_hash": "ef9606f4f48e"
+    },
+    {
+      "id": "ex:clim-shift-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What conflict does the climate-driven exhaustion of natural water holes and feeding patches at the edges of protected areas lead to?",
+        "options": [
+          "A sharp rise in human–elephant conflict (HEC): elephants invade irrigated fields, destroy village water tanks and pipes and provoke retaliatory killing and poaching.",
+          "Elephants give themselves up to zoos for guaranteed feeding.",
+          "All contact between elephants and people ceases."
+        ],
+        "explanation": "When wild pastures dry out, juicy irrigated crops (maize, sugar cane, bananas) become an irresistible attraction for elephants. Night raids on fields (crop-raiding) and damage to water infrastructure lead to the deaths of hundreds of people and elephants every year (Hoare 1999; Sukumar 1989; Chiyo et al. 2011).\n\nSources: Hoare (1999); Sukumar (1989); Chiyo et al. (2011)."
+      },
+      "src_hash": "94f805d4ac85"
+    },
+    {
+      "id": "lsn:conservation/human-elephant-conflict-mitigation-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Ethological deterrence: beehive fences",
+        "cards": [
+          {
+            "heading": "Ethological deterrence: beehive fences",
+            "body": "### Beehive fences (the method of Lucy King and Fritz Vollrath)\nThe deterrent method developed by Lucy King and Fritz Vollrath is based on elephants' evolved fear of honeybee (Apis mellifera) stings in sensitive places (eyes, inside of the trunk and behind the ears).\n\n**Construction rules:**\nWooden hives or dummy hives are hung around fields at a height of 1.5–1.8 m, 10 metres apart, and linked by steel wire.\n\n**The remote effect of a swarm:**\nWhen an elephant tries to enter the field, touching the wire swings the hives and brings the bees out. A burst of infrasonic alarm rumbling (the \"bee panic rumble\") makes even animals that did not touch the fence turn and leave the area within up to 100 metres.\n\n**Effectiveness:**\nBeehive fences prevent 80% to 86% of attempted elephant intrusions while giving local communities extra income from selling \"Elephant-Friendly Honey\"."
+          },
+          {
+            "heading": "Scent repellents and a comparison of methods",
+            "body": "### Chilli barriers and chemical repellents\nThe elephant has an enormously sensitive vomeronasal organ and olfactory bulb (with more than 2000 olfactory receptor genes).\n\n**How capsaicin works:**\nCapsaicin (the active alkaloid of hot pepper, Capsicum frutescens) causes powerful irritation of the lining of the trunk and the conjunctiva of the eyes.\n\n**Ways of using it:**\n1. Chilli briquettes: A mix of dried crushed chilli, dry cow dung and used oil is pressed into briquettes and burned around fields at night.\n2. Chilli ropes: Rope barriers are soaked in industrial oil with chilli extract added (capsaicin concentration ≥ 1.5%).\n\n**Limitations:**\nThey need regular renewal after rain and work mainly in combination with physical or acoustic means.\n\n**Comparison of methods for protecting farmland:**\n- Beehive fences: 80–86% effective, low cost, minimal behavioural risks\n- Chilli barriers: 60–75% effective, very low cost, quick habituation\n- Electric fences: 70–90% effective, high cost, risk of bulls learning to break wires\n- Acoustic noise: 50–70% effective, low cost, rapid habituation after 3–5 encounters"
+          },
+          {
+            "heading": "1. Demography and seasonal drivers of crop-raiding",
+            "body": "### Spatial ecology of HEC and foraging behaviour\n**Human-Elephant Conflict (HEC)** is the main threat to elephant survival in Asia and Africa outside protected areas.\n\n* **Seasonal peak of crop-raiding:** Coincides with the ripening of cereals and high-calorie crops ($C_4$ plants: maize, sugar cane, rice, bananas) at the end of the rainy season.\n* **Energy gain vs risk:** Cultivated plants contain **2–4 times more sodium, phosphorus and easily digested carbohydrates** than wild savanna or rainforest forage.\n* **Who the raiders are:**\n  * Up to **80–90% of raids** are by **males** (lone or in bachelor groups).\n  * Males tend to a *high-risk, high-gain strategy*, especially in musth and while building body condition before contests.\n\n```\n C₄ crops ripen (maize/sugar cane) ──► 2-4 times more Na, P and sugars\n                                                                        │\n                                                                        ▼\n Musth / young bulls enter fields ──► High-risk, high-gain strategy\n```"
+          },
+          {
+            "heading": "2. Bioacoustic and scent non-lethal deterrents (King et al., 2011)",
+            "body": "### Applied ethology: using natural aversive stimuli\nTraditional lethal shooting and continuous electric fencing have proved of limited value because animals adapt quickly and upkeep is costly.\n\n1. **Beehive fences (King et al., 2011):**\n   * Live hives of African honeybees (*Apis mellifera scutellata*) every 10 metres along field edges, linked by wire.\n   * When an elephant tries to pass, the wire shakes the hive and draws the bees out. The hum of the swarm and fear of painful stings on trunk and eyes cause retreat in **80–85% of cases**.\n2. **Chilli scent deterrents (*Chili-pepper fences*):**\n   * Briquettes of dung, dried hot chilli (*capsaicin*) and motor oil (\"chilli bombs\").\n   * Capsaicin irritates the sensitive receptors of the vomeronasal organ (VNO) and trunk lining, forming a lasting chemical aversion.\n\n| Deterrent method | How it works | Effectiveness (stop rate) | Extra benefit to the community |\n| :--- | :--- | :--- | :--- |\n| **Beehive Fences** | Bee sound + stings | **80–85%** | Honey production and sale (\"Elephant-Friendly Honey\") |\n| **Chili Fences / Bombs** | Capsaicin irritation of the VNO | **65–75%** | Chilli harvest for sale |\n| **Early Warning Geofencing** | Satellite GPS/GSM monitoring | **90%** (when acted on) | Prevents sudden encounters with people |"
+          },
+          {
+            "heading": "3. Geofencing and early warning systems (EWS)",
+            "body": "### Digital monitoring and virtual barriers\nModern protection relies on telemetry and artificial intelligence.\n\n* **Virtual geofencing:** Digital boundaries are set up around villages and farmland. When an elephant with a GPS/GSM collar crosses one, the system automatically sends a text message to rangers and farmers.\n* **AI cameras and seismic sensors:** Seismic geophones register low-frequency vibration from elephants' feet at up to **100–300 metres** and switch on floodlights and sirens before the herd reaches the field.\n\n[FIELD GUIDANCE]\n**Protocol for combined HEC mitigation:**\nNever rely on a single method. The best result comes from a hybrid system: chilli planting around the edge + beehive fences + geofencing of leaders' GPS collars with mobile patrols on duty."
+          }
+        ]
+      },
+      "src_hash": "12984d159155"
+    },
+    {
+      "id": "ex:step-4-7-1-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which method of protecting farmland is the most effective (80–86%)?",
+        "options": [
+          "Chilli barriers",
+          "Electric fences",
+          "Beehive fences",
+          "Acoustic warning noise"
+        ],
+        "explanation": "Beehive fences prevent 80% to 86% of attempted elephant intrusions. The method relies on elephants' evolved fear of bee stings in sensitive places and gives extra income from selling elephant-friendly honey.",
+        "option_notes": [
+          "Wrong! Chilli barriers are 60–75% effective, less than beehive fences. They also need regular renewal after rain.",
+          "Wrong! Electric fences are 70–90% effective but expensive to install and maintain. Bulls also learn to break the wires with their tusks.",
+          null,
+          "Wrong! Acoustic warning noise is only 50–70% effective because of rapid habituation after 3–5 encounters."
+        ]
+      },
+      "src_hash": "0fffd08bec85"
+    },
+    {
+      "id": "ex:step-4-7-1-5",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "A clinical-ecological scenario: choosing protection",
+        "situation": "A local community borders a national park. Elephants regularly damage maize crops. The budget is limited, and a lasting solution with minimal behavioural risks and extra income is needed. What do you recommend?",
+        "options": [
+          {
+            "text": "Put up high-voltage electric fences (6–10 kV) around the fields",
+            "feedback": "WRONG! Electric fences are expensive to install and maintain and need regular grass clearing. Bulls learn to break the wires with tusks or felled trees. No extra income."
+          },
+          {
+            "text": "Introduce beehive fences at 10 m spacing, giving 80–86% protection and income from elephant-friendly honey",
+            "feedback": "CORRECT! Beehive fences are the most effective (80–86%), cheap, with minimal behavioural risks, and bring extra income from selling Elephant-Friendly Honey. A lasting solution with positive feedback for the community."
+          }
+        ]
+      },
+      "src_hash": "317062d80591"
+    },
+    {
+      "id": "ex:step-9-46-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Designing protection against raids by musth bulls",
+        "situation": "A group of large males in musth breaks an ordinary wire fence every night and destroys the maize harvest. Farmers demand licences to shoot the bulls. An ecologist proposes a combined system: beehive fences with chilli briquettes and GSM alerts. What is the best evidence-based solution?",
+        "options": [
+          {
+            "text": "Issue licences to shoot all musth bulls",
+            "feedback": "Wrong! Shooting dominant bulls would destroy the social structure, make young elephants hyperaggressive and worsen the conflict."
+          },
+          {
+            "text": "Introduce a combined non-lethal system (beehive fences + capsaicin chilli briquettes + GSM alerts)! It will cut raids by 85% and bring income from honey",
+            "feedback": "Scientifically correct! The combined method protects fields, saves valuable breeding bulls and gives the community steady income."
+          }
+        ]
+      },
+      "src_hash": "ac2eca6c2be1"
+    },
+    {
+      "id": "lsn:conservation/human-elephant-conflict-mitigation-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Beehive fences: field trials in Kenya",
+        "cards": [
+          {
+            "heading": "Why they were tested",
+            "body": "Growing habitat fragmentation and human numbers in Africa have intensified conflict between small farmers and free-living African elephants. In 2012 the Kenya Wildlife Service adopted a 10-year strategy for elephant conservation and management, which included testing whether beehive fences can ease the conflict."
+          },
+          {
+            "heading": "How the trial was set up",
+            "body": "From 2012 to 2015, 10 farms of 0.4 ha next to Tsavo East National Park were tested. Hives were hung along the farm boundary every 10 m and linked by strong wire. On 8 of the 10 farms flat dummy hives were added between real ones to make the fence cheaper. Each trial plot had a neighbouring control plot of the same size."
+          },
+          {
+            "heading": "Results",
+            "body": "Of the 131 hives hung, 88 % were occupied at least once during the 3,5 years of the trial. 253 elephants entered the farming area, mostly aged 20–45, usually in the crop ripening season. Of the elephants that approached the trial farms, 80 % were kept out of the plots protected by fences, and elephants that broke through moved in smaller than average groups."
+          }
+        ]
+      },
+      "src_hash": "4b2f2685992e"
+    },
+    {
+      "id": "ex:step-9-46-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of elephants approaching the trial farms did beehive fences keep out in the Kenyan trial (King and colleagues, 2017)?",
+        "options": [
+          "About 20 %",
+          "About 50 %",
+          "About 80 %",
+          "Every one without exception"
+        ],
+        "explanation": "Of the elephants that approached the trial farms, 80 % were kept out of plots protected by beehive fences.",
+        "option_notes": [
+          "The fences held back many more elephants.",
+          "The fences held back many more elephants.",
+          null,
+          "Some elephants did break through."
+        ]
+      },
+      "src_hash": "c5dfb664a31a"
+    },
+    {
+      "id": "ex:cons-hec-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How were hives placed around the trial farms in the Kenyan trial?",
+        "options": [
+          "Only along roads leading from the farms to the park",
+          "Along the farm boundary every 10 m, linked by wire",
+          "In the centre of the farm, one hive per hectare",
+          "On trees in the park, away from the farms"
+        ],
+        "explanation": "Hives were hung along the farm boundary every 10 m and linked by strong wire.",
+        "option_notes": [
+          "The hives were hung on the boundary of the farm itself.",
+          null,
+          "The hives were on the boundary, not in the centre.",
+          "The hives were hung around the farms, not in the park."
+        ]
+      },
+      "src_hash": "86acad23e603"
+    },
+    {
+      "id": "ex:cons-hec-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why were flat dummy hives added between real ones on some farms?",
+        "options": [
+          "So that elephants would get used to the sight of hives",
+          "To attract more bees to nearby trees",
+          "To make the fence cheaper",
+          "To tell trial plots from control plots"
+        ],
+        "explanation": "Two-dimensional dummies were added between real hives to make the fence cheaper.",
+        "option_notes": [
+          "Habituating elephants was not the point.",
+          "Attracting bees was not the point.",
+          null,
+          "Control plots differed by having no fence."
+        ]
+      },
+      "src_hash": "151a5daaf71c"
+    },
+    {
+      "id": "lsn:conservation/human-elephant-conflict-mitigation-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:conservation/ivory-trade-and-forensic-genetics-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Samuel Wasser's molecular methodology",
+        "cards": [
+          {
+            "heading": "Samuel Wasser's molecular methodology",
+            "body": "### Bayesian spatial DNA mapping\nTo fight illegal cross-border trade in ivory seizures, Professor Samuel Wasser developed a unique method of Bayesian spatial DNA mapping.\n\n**1. Reference database (DNA map):**\nCollection and genotyping of 653 dung and tissue samples of wild populations from 28 African countries at 16 microsatellite loci.\n\n**2. Extracting DNA from ivory:**\nA seized shipment is micro-drilled. A mathematical model of genotype probability calculates the geographical coordinates of a tusk's origin:\n\nP(G | x, y) = ∏(l=1 to 16) P(A1,l, A2,l | x, y)\n\n**3. Resolution:**\nThe method places the site where the animal was killed to within 300 km²."
+          },
+          {
+            "heading": "Exposing the logistics of poaching syndicates",
+            "body": "### Orphan tusks and paired shipments\nGenotyping of large seized containers (1 to 6 tonnes) revealed the main secret of the illegal market.\n\n**Orphan tusks:**\nMore than 60–70% of tusks in any confiscated shipment lacked their physical pair (the other tusk of the same elephant).\n\n**Identifying paired shipments:**\nDNA comparison showed that the second tusks of pairs were packed in different containers and sent from different ports 3–6 months apart.\n\n**Evidence:**\nA complete DNA profile match between a tusk from Shipment A (seized in Singapore) and one from Shipment B (seized in Hong Kong), with probability P < 10⁻¹², showed that more than 85% of illegal ivory came from just two African hotspots:\n\n1. **East African savanna cluster:** Selous (Tanzania) and Niassa (Mozambique).\n2. **West equatorial forest cluster:** The TRIDOM area (Gabon, Cameroon, Congo)."
+          },
+          {
+            "heading": "Radiocarbon dating and sampling protocol",
+            "body": "### Dating by the \"bomb carbon\" curve (¹⁴C)\nTo refute smugglers' false claims of \"legal antiques from before 1989\", dating by the \"bomb carbon\" curve (¹⁴C) is used. Measuring the ¹⁴C/¹²C ratio in the newest dentine next to the pulp gives the year of the elephant's death to within 11–15 months.\n\n[CLINICAL GUIDANCE / CONSERVATION]\n**Rules for taking dentine for analysis:**\n\n**1. Sampling point:**\nThe proximal (root) end of the tusk by the pulp chamber (highest concentration of preserved organic matter).\n\n**2. Preventing heat damage:**\n* Never use high-speed drills without cooling! Heating dentine above +120 °C instantly destroys heat-sensitive DNA chains, making PCR amplification impossible.\n* Drill at low speed (no more than 150–200 rpm) with a bone hole saw, or cut by hand with a surgical saw under constant irrigation with sterile chilled 0.9% NaCl.\n\n**3. Amount and preservation:**\nA dentine sample of 1.5–3.0 g is placed in a sterile vial with silica gel for rapid drying. The sealed vial is transported at +4 °C...-20 °C to an accredited CITES laboratory."
+          },
+          {
+            "heading": "1. DNA extraction from acellular tusk dentine and the pan-African reference map (Wasser et al.)",
+            "body": "### A forensic genetic revolution against poaching\nLarge seizures of illegal ivory of 3–5 tonnes at international sea ports long gave no way to establish where the animals were shot. The breakthrough came with forensic DNA extraction from tusk dentine by Samuel Wasser's group (*Samuel Wasser et al.*).\n\n* **Anatomical source of DNA:** Living odontoblasts are only in the pulp chamber at the base of the tusk, while the body of the tusk is dense calcified dentine matrix. DNA extraction requires scraping the inner dentine of the pulp cavity and demineralising the powder with *EDTA* solution.\n* **Building a pan-African reference map:** Researchers collected and genotyped **653 fresh dung samples from 28 African countries** at a panel of **16 highly polymorphic tetranucleotide microsatellite (STR) loci**, producing a continuous geographical map of allele frequencies.\n\n```\n Scraping pulp cavity dentine ──► Demineralising the powder with EDTA\n                                                             │\n                                                             ▼\n Genotyping at 16 STR loci ──► Comparison with the pan-African dung map\n```"
+          },
+          {
+            "heading": "2. The Bayesian spatial mapping algorithm (SCAT) and locating poaching hotspots",
+            "body": "### Isolation by distance and locating transnational syndicates\nBecause the elephant gene pool follows **isolation by distance** owing to the strong matrilocality of females, microsatellite allele frequencies change continuously across space.\n\n1. **The SCAT algorithm (Spatial Smoothing and Assignment Tool):**\n   * A Bayesian program matches the 16-locus STR profile of a confiscated tusk to the geographical gradient of alleles.\n   * The origin of each tusk is established with high accuracy, **within a radius of 300 km** of the place of killing.\n2. **Discovery of Africa's two main poaching hotspots (Wasser et al., 2015):**\n   * *Forest hotspot:* Lake Tondo / the *TRIDOM* ecoregion in the Congo basin (Gabon, Cameroon, CAR), source of more than **85% of smuggled forest ivory**.\n   * *Savanna hotspot:* The cross-border Selous-Mikumi (Tanzania) and Niassa (Mozambique) complex, source of more than **70% of savanna ivory**.\n\n| Smuggled type | Main killing hotspot | STR markers | Mapping accuracy |\n| :--- | :--- | :--- | :--- |\n| **Forest elephants (L. cyclotis)** | TRIDOM ecoregion (Congo/Gabon) | 16 tetranucleotides | Radius <300 km |\n| **Savanna elephants (L. africana)** | Niassa Reserve / Selous | 16 tetranucleotides | Radius <300 km |"
+          },
+          {
+            "heading": "3. Genotyping matching pairs and exposing CITES logistics networks",
+            "body": "### Analysis of paired tusks and links between large seizures\nFurther development of Wasser's method (*Wasser et al., 2018*) made it possible to prove that scattered shipments belong to the same transnational poaching cartels.\n\n* **Matching tusks:** Poachers often split the tusks of one killed elephant between different containers or shipments to reduce risk.\n* **Identifying a matching genotype:** Comparing 16 STR loci identifies twin tusks with a profile match probability of $P_{ID} < 10^{-12}$.\n* **Exposing cartels:** Finding genetically identical tusks in shipments seized a few months apart in the ports of Malaysia, Singapore and Vietnam proves that the same organised crime group is making regular shipments.\n\n[CLINICAL GUIDANCE]\n**CITES forensic veterinary sampling protocol:**\nWhen inspecting confiscated ivory, a dentine sample (drilling with a 2 mm bit at the base of the pulp cavity) must be taken from every tusk weighing $>3$ kg. All samples must be entered into the international CITES DNA database to coordinate Interpol investigations."
+          }
+        ]
+      },
+      "src_hash": "81c7487d5c69"
+    },
+    {
+      "id": "ex:step-4-5-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "A forensic scenario",
+        "situation": "Customs have seized 2.5 tonnes of ivory. The smugglers say it is \"legal antiques from before 1989\". You have access to a CITES laboratory. What do you do?",
+        "options": [
+          {
+            "text": "Accept the smugglers' statement and release the cargo as antiques",
+            "feedback": "WRONG! 85% of illegal ivory is disguised as \"antiques\". ¹⁴C radiocarbon dating and DNA genotyping are needed to establish the origin and time of death of the animals."
+          },
+          {
+            "text": "Carry out ¹⁴C radiocarbon dating of the dentine next to the pulp and DNA genotyping at 16 microsatellite loci to determine origin",
+            "feedback": "CORRECT! ¹⁴C radiocarbon dating gives the year of death to within 11–15 months, refuting the \"antiques\" claim. DNA genotyping by Wasser's method places the killing site to within 300 km² and reveals paired shipments."
+          }
+        ]
+      },
+      "src_hash": "7b92ac1d69ac"
+    },
+    {
+      "id": "ex:step-7-36-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What fundamental biological property of elephant population structure allowed Samuel Wasser (Wasser et al., 2004, 2015) to develop an algorithm locating the origin of smuggled ivory to within 300 km?",
+        "options": [
+          "Continuous geographical change in microsatellite allele frequencies by isolation by distance, owing to female philopatry",
+          "A complete absence of mutations in mitochondrial DNA for 10 million years",
+          "The ability of tusks to change colour with the chemistry of the soil",
+          "Random mating and mixing of all African populations every spring"
+        ],
+        "explanation": "Strong spatial structuring of the gene pool (isolation by distance) creates geographical gradients of allele frequencies, from which the SCAT algorithm calculates the coordinates of the killing.",
+        "option_notes": [
+          null,
+          "Wrong! Elephant mtDNA evolves at a normal rate, but mtDNA alone is not enough to locate to within 300 km.",
+          "Wrong! Ivory colour depends on external dirt and storage and does not determine the DNA profile.",
+          "Wrong! Elephant populations are structured and do not mix at random across the continent."
+        ]
+      },
+      "src_hash": "1fcd29f958b3"
+    },
+    {
+      "id": "ex:step-7-36-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Forensic genetics simulator: investigating a seaport ivory seizure",
+        "situation": "Singapore customs have intercepted a container with 4.2 tonnes of tusks. The police department proposes simply burning the ivory without DNA analysis to save money. A veterinary geneticist insists on taking dentine samples by drilling the base of the pulp cavity of every tusk. What is the right decision?",
+        "options": [
+          {
+            "text": "Support the police and burn the whole shipment without sampling, since the criminals will never be found anyway",
+            "feedback": "Wrong! Destroying ivory without genetic analysis shelters the syndicate's organisers and deprives investigators of evidence about the poaching hotspot."
+          },
+          {
+            "text": "Drill the dentine, genotype the samples at 16 STR loci and compare them with the SCAT database and the CITES register of matching tusks",
+            "feedback": "Scientifically correct! DNA analysis will identify the national park where the animals were shot and link this container to earlier seizures, so the cartel's leaders can be arrested."
+          }
+        ]
+      },
+      "src_hash": "20c2396e466f"
+    },
+    {
+      "id": "lsn:conservation/ivory-trade-and-forensic-genetics-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Where a tusk came from: DNA and geography",
+        "cards": [
+          {
+            "heading": "The task",
+            "body": "The revival of illegal ivory trade is again putting elephants at risk. Control of the trade would improve greatly if the geographical origin of tusks could be checked. A genetic and statistical method was developed to determine the origin of poached ivory."
+          },
+          {
+            "heading": "How the method works",
+            "body": "The method uses smoothing to estimate allele frequencies across the whole range of African elephants for 16 microsatellite loci. It used 315 tissue and 84 dung samples from forest and savanna elephants at 28 locations. These estimates make it possible to determine where a DNA sample from an unknown tusk came from."
+          },
+          {
+            "heading": "Accuracy",
+            "body": "Across the continent, 50 % of samples were placed within 500 km of their true origin and 80 % within 932 km. Accuracy differed between regions (medians): West Africa 135 km, central savanna 286 km, central forest 411 km, South 535 km, East 697 km."
+          }
+        ]
+      },
+      "src_hash": "b71985d68547"
+    },
+    {
+      "id": "ex:step-4-5-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How accurately did the method of Wasser and colleagues (2004) place the origin of samples across Africa as a whole?",
+        "options": [
+          "Half the samples within 5000 km, 80 % within 9320 km",
+          "Every sample to within a few kilometres",
+          "Half the samples within 500 km, 80 % within 932 km",
+          "Half the samples within 50 km, 80 % within 93 km"
+        ],
+        "explanation": "Across the continent 50 % of samples were placed within 500 km of their true origin and 80 % within 932 km; accuracy depended on the region.",
+        "option_notes": [
+          "The method was far more accurate.",
+          "The method could not place every sample that accurately.",
+          null,
+          "The method was not that accurate."
+        ]
+      },
+      "src_hash": "6895fe22ff8f"
+    },
+    {
+      "id": "ex:cons-forens-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which region was the median accuracy of placing samples best?",
+        "options": [
+          "In southern Africa",
+          "In West Africa",
+          "In East Africa",
+          "In the central forests"
+        ],
+        "explanation": "Accuracy was best for West Africa: a median of 135 km. The method worked worst in the east (697 km).",
+        "option_notes": [
+          "The median for the south is noticeably worse.",
+          null,
+          "The median for the east is the worst.",
+          "The median for the central forest is worse than for the west."
+        ]
+      },
+      "src_hash": "26fa0909cd32"
+    },
+    {
+      "id": "ex:cons-forens-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What samples were used to estimate allele frequencies in the 2004 work?",
+        "options": [
+          "Only tusks seized by customs in world ports",
+          "Tissue and dung samples of forest and savanna elephants at 28 locations",
+          "Blood of elephants living in zoos in various countries",
+          "Water and soil samples from water holes in several parks"
+        ],
+        "explanation": "They used 315 tissue and 84 dung samples of forest and savanna elephants at 28 locations.",
+        "option_notes": [
+          "Samples were taken from wild elephants, not from seizures.",
+          null,
+          "Zoo elephants were not used.",
+          "They took elephant tissue and dung, not water and soil."
+        ]
+      },
+      "src_hash": "2cc643960975"
+    },
+    {
+      "id": "lsn:conservation/ivory-trade-and-forensic-genetics-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:conservation/population-genetics-and-phylogeography-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephant species and distinct lineages",
+        "cards": [
+          {
+            "heading": "Forest and savanna elephants",
+            "body": "Forest elephants of Africa's tropical forests differ in form from savanna, or bush, elephants. Samples were taken by dart biopsy from 195 free-ranging African elephants in 21 populations, and sequence variation in four nuclear genes (1732 base pairs) was studied."
+          },
+          {
+            "heading": "The differences between them",
+            "body": "The phylogenetic difference between forest and savanna elephant populations was 58 % of the difference in the same genes between the genera Loxodonta (African) and Elephas (Asian). The large genetic distance, many fixed nucleotide differences, differences in form and habitat and very limited gene flow support recognising and conserving two African species: Loxodonta africana and Loxodonta cyclotis."
+          },
+          {
+            "heading": "Borneo elephants",
+            "body": "The origin of Borneo elephants is disputed: either they are native and date from the Pleistocene, or they descend from elephants introduced in the XVI–XVIII centuries. Their DNA was compared with that of elephants from the whole range of the Asian elephant, using a fragment of mitochondrial DNA and five autosomal microsatellite loci."
+          },
+          {
+            "heading": "Conclusion about Borneo",
+            "body": "Borneo elephants are genetically distinct, and the degree of molecular divergence indicates colonisation of Borneo in the Pleistocene followed by isolation. The authors reject the introduction hypothesis. They consider cross-breeding of Borneo elephants with other populations in captivity undesirable and the Borneo elephants one of the highest priority Asian elephant populations for conservation."
+          }
+        ]
+      },
+      "src_hash": "c74dd2bd7d65"
+    },
+    {
+      "id": "ex:pop-gen-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the cytonuclear discordance found by whole-genome sequencing of African elephants (Roca et al. 2001, 2015; Meyer et al. 2017)?",
+        "options": [
+          "The nuclear genome clearly separates savanna (Loxodonta africana) and forest (L. cyclotis) elephants into two deeply diverged species, yet some savanna populations carry forest-type F-clade mitochondrial haplogroups because of ancient maternal introgression through hybridisation.",
+          "The mitochondrial DNA of African elephants is identical to woolly mammoth DNA, while the nuclear genome is close to hyraxes.",
+          "Elephants entirely lack a mitochondrial genome in all body cells."
+        ],
+        "explanation": "Nuclear genomics proved deep divergence (2.5–5 million years) of savanna and forest elephants. Yet some savanna populations of Central and East Africa carry forest-type mitochondrial DNA (F-clade), reflecting asymmetric gene flow: forest females mated with dispersing savanna males and the introgressed mtDNA became fixed (Roca et al. 2001, 2015; Meyer et al. 2017).\n\nSources: Roca et al. (2001, 2015); Genetic evidence for two species of living African elephants; Meyer et al. (2017)."
+      },
+      "src_hash": "d6cd81ee9b63"
+    },
+    {
+      "id": "ex:pop-gen-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did comparison of four nuclear genes in forest and savanna African elephants show (Roca and colleagues, 2001)?",
+        "options": [
+          "There are no differences: it is one species and forest elephants are just smaller",
+          "The difference was only 5 % and falls within variation inside a species",
+          "The difference was 58 % of that between the genera Loxodonta and Elephas: these are two species",
+          "Forest elephants are closer to Asian than to African savanna elephants"
+        ],
+        "explanation": "The difference between forest and savanna elephants in four nuclear genes was 58 % of that between the genera Loxodonta and Elephas; with other data this supports recognising two African species.",
+        "option_notes": [
+          "The differences were considerable.",
+          "The differences were much larger.",
+          null,
+          "Both African species remain in one genus, Loxodonta."
+        ]
+      },
+      "src_hash": "9d1d99c7a2bf"
+    },
+    {
+      "id": "ex:pop-gen-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the allelic diversity and phylogeographic structure of the Asian elephant (Elephas maximus) from variation in the mtDNA control region (D-loop) (Fleischer et al. 2001; Vidya et al. 2005)?",
+        "options": [
+          "There are two basal mitochondrial clades (clade α and clade β), which arose 1.5–2.0 million years ago and coexist in most mainland populations of India and Indochina.",
+          "Each subspecies has a strictly unique single haplogroup with no range overlap.",
+          "Only one universal haplogroup without a single mutation has been found in the Asian elephant."
+        ],
+        "explanation": "Mitochondrial studies of Asian elephants (Fleischer et al. 2001; Vidya et al. 2005) revealed the paradoxical presence of two ancient clades (α and β) in the same populations. This is explained by secondary contact of previously isolated Pleistocene populations that diverged apart in refugia of India and Sundaland.\n\nSources: Fleischer et al. (2001); Vidya et al. (2005); Population genetics of wild Asian elephants."
+      },
+      "src_hash": "d320060ca8ea"
+    },
+    {
+      "id": "ex:pop-gen-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did Fernando and colleagues (2003) assess the origin of Borneo elephants from DNA?",
+        "options": [
+          "They descend from elephants introduced to the island in the XVI–XVIII centuries",
+          "They are genetically distinct and colonised the island in the Pleistocene rather than being introduced",
+          "They are no different from the elephants of India and Sumatra",
+          "They crossed the strait recently and have not yet had time to differ"
+        ],
+        "explanation": "Borneo elephants are genetically distinct: the degree of divergence indicates colonisation in the Pleistocene and later isolation. The authors reject the introduction hypothesis.",
+        "option_notes": [
+          "This is exactly the introduction hypothesis the authors rejected.",
+          null,
+          "DNA showed genetic distinctness.",
+          "The divergence indicates Pleistocene colonisation."
+        ]
+      },
+      "src_hash": "69edef8a4a4f"
+    },
+    {
+      "id": "ex:cons-popgen-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two species of African elephant did Roca and colleagues (2001) propose recognising?",
+        "options": [
+          "Loxodonta africana and Elephas maximus",
+          "Loxodonta africana and Loxodonta cyclotis",
+          "Loxodonta cyclotis and Mammuthus primigenius",
+          "Loxodonta africana and Palaeoloxodon antiquus"
+        ],
+        "explanation": "The authors proposed recognising and conserving two African species: Loxodonta africana (savanna) and Loxodonta cyclotis (forest).",
+        "option_notes": [
+          "Elephas maximus is the Asian elephant, not an African one.",
+          null,
+          "The mammoth is an extinct species and not an African elephant.",
+          "This is an extinct elephant, not one of the living African species."
+        ]
+      },
+      "src_hash": "8ee414aed230"
+    },
+    {
+      "id": "ex:cons-popgen-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Fernando and colleagues (2003), what follows from the distinctness of Borneo elephants for keeping them in captivity?",
+        "options": [
+          "They should be crossed with Indian elephants to enrich the gene pool",
+          "Crossing them with elephants of other populations is undesirable",
+          "They can be freely mixed with other Asian elephant populations",
+          "Their conservation is not a priority since they descend from introduced elephants"
+        ],
+        "explanation": "The authors consider cross-breeding Borneo elephants with other populations in captivity undesirable.",
+        "option_notes": [
+          "The authors advise exactly the opposite.",
+          null,
+          "The authors advise exactly the opposite.",
+          "The authors reject the introduction hypothesis, and conservation priority is high."
+        ]
+      },
+      "src_hash": "12b1cd73eab5"
+    },
+    {
+      "id": "lsn:conservation/population-genetics-and-phylogeography-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Selection by poaching: elephants without tusks",
+        "cards": [
+          {
+            "heading": "Gorongosa",
+            "body": "The effect of ivory poaching during the Mozambican civil war (1977–1992) on the evolution of African savanna elephants was studied in Gorongosa National Park. Poaching caused strong selection in favour of tusklessness amid a rapid fall in numbers."
+          },
+          {
+            "heading": "Inheritance and genes",
+            "body": "Survey data showed a pattern of tusk inheritance consistent with a dominant, X-linked trait lethal to males. Genome scans pointed to two candidate genes with known roles in mammalian tooth development: AMELX and MEP1a."
+          },
+          {
+            "heading": "A human parallel",
+            "body": "One of these loci, AMELX, is associated in humans with a dominant, X-linked, male-lethal syndrome that stunts the growth of the upper lateral incisors (homologues of elephant tusks)."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "The study provides evidence of rapid selection driven by poaching for the loss of a conspicuous anatomical trait in a keystone species."
+          }
+        ]
+      },
+      "src_hash": "dd4c528d9d0a"
+    },
+    {
+      "id": "ex:pop-gen-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does extreme selective removal of males with large tusks by poaching affect effective population size (Ne) and allelic richness?",
+        "options": [
+          "A sharp fall in effective population size (Ne) relative to the total number (Nc), loss of rare low-frequency alleles and a drop in heterozygosity because a limited pool of remaining tuskless males dominates breeding.",
+          "Spontaneous doubling of chromosome number with polyploidy.",
+          "A rise in genetic diversity through stress-induced mutation."
+        ],
+        "explanation": "When poachers deliberately wipe out large tusked bulls, reproduction passes to young or tuskless males. The Ne/Nc ratio falls to critical values (<0.1), narrowing a genetic bottleneck and speeding random genetic drift (Dobson et al. 1991; Campbell-Staton et al. 2021).\n\nSources: Dobson et al. (1991); Campbell-Staton et al. (2021); Ivory poaching and rapid evolution."
+      },
+      "src_hash": "7f30ccdfca47"
+    },
+    {
+      "id": "ex:pop-gen-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Campbell-Staton and colleagues (2021) find in the elephants of Gorongosa National Park?",
+        "options": [
+          "Tusklessness is caused by lack of calcium in the diet and is not inherited",
+          "Poachers preferred tuskless elephants, so there are fewer of them",
+          "Tusklessness appeared after the war because of disease and is unrelated to selection",
+          "Poaching caused strong selection for tusklessness, and the trait behaves as X-linked"
+        ],
+        "explanation": "Poaching caused strong selection for tusklessness amid falling numbers. Inheritance is consistent with a dominant X-linked trait lethal to males.",
+        "option_notes": [
+          "Survey data showed that the trait is inherited.",
+          "Selection favoured elephants without tusks.",
+          "The study showed a link with poaching selection.",
+          null
+        ]
+      },
+      "src_hash": "b4acb661043b"
+    },
+    {
+      "id": "ex:pop-gen-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the significance of the inbreeding coefficient (F) and inbreeding depression in isolated elephant subpopulations in India's fragmented reserves (Vidya 2014; Sukumar 2003)?",
+        "options": [
+          "A rise of F above 0.125 comes with lower female fertility, disease in newborn calves, more frequent difficult births and greater susceptibility to bacterial and viral infections.",
+          "Inbreeding makes elephants hardier and leads to gigantism.",
+          "Inbreeding is genetically impossible in elephants because of spontaneous crossing over."
+        ],
+        "explanation": "In small isolated pockets (fewer than 50–100 animals) the lack of immigrant genes leads to fixation of harmful recessive mutations. Lower allelic diversity at MHC loci and microsatellites correlates directly with higher juvenile mortality and susceptibility to infection (Vidya 2014; Sukumar 2003).\n\nSources: Vidya (2014); Sukumar (2003); Living Elephants."
+      },
+      "src_hash": "7b6b3b8ef9fd"
+    },
+    {
+      "id": "ex:pop-gen-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which forensic technique, developed by Samuel Wasser et al. (2004, 2008, 2015), determines the geographical origin of confiscated illegal ivory to within hundreds of kilometres?",
+        "options": [
+          "Matching the variation of 16 microsatellite (STR) markers in DNA extracted from tusks with a continent-wide map of allele frequencies of African elephants (geographic DNA assignment).",
+          "Measuring radioactive decay of uranium isotopes in dentine.",
+          "Determining the optical polarisation of hydroxyapatite crystals."
+        ],
+        "explanation": "Wasser's group (Wasser et al. 2004, 2015; Science) created a continental DNA reference map of elephant populations. By analysing microsatellite DNA profiles from the central pulp of seized tusks, forensic scientists calculate the coordinates of poaching hotspots (the TRIDOM region of Gabon, Cameroon and Congo, and Selous–Niassa in Tanzania and Mozambique).\n\nSources: Wasser et al. (2004, 2015); Assigning African elephant tusks to locations of origin; Science."
+      },
+      "src_hash": "3a5c99f3a07c"
+    },
+    {
+      "id": "ex:cons-tusk-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two candidate genes did the authors name for tusklessness in elephants?",
+        "options": [
+          "TP53 and LIF6, linked to cancer protection",
+          "KIT and MITF, linked to skin pigmentation",
+          "FOXP2 and ARC, linked to learning and speech",
+          "AMELX and MEP1a, linked to tooth development"
+        ],
+        "explanation": "Genome scans pointed to AMELX and MEP1a, genes with known roles in mammalian tooth development.",
+        "option_notes": [
+          "These genes are linked to the response to DNA damage.",
+          "These genes are linked to pigmentation.",
+          "These genes are linked to the nervous system.",
+          null
+        ]
+      },
+      "src_hash": "c06b86589b91"
+    },
+    {
+      "id": "ex:cons-tusk-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which period is selection for tusklessness in Gorongosa linked with?",
+        "options": [
+          "The Mozambican civil war of 1977–1992",
+          "Droughts of the late XX century",
+          "An epidemic that killed tusked elephants",
+          "The creation of the park and growing tourist numbers"
+        ],
+        "explanation": "Selection was caused by ivory poaching during the Mozambican civil war (1977–1992), when elephant numbers fell fast.",
+        "option_notes": [
+          null,
+          "The authors link the selection with poaching.",
+          "No epidemic is mentioned.",
+          "Tourism is not discussed in this study."
+        ]
+      },
+      "src_hash": "cc2ce636987b"
+    },
+    {
+      "id": "lsn:conservation/spatial-ecology-and-connectivity-corridors-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Landscapes of fear and the shift to night activity",
+        "cards": [
+          {
+            "heading": "Landscapes of fear and the shift to night activity",
+            "body": "### Human transformation of the environment\nHuman transformation of nature, expanding road networks and fragmented forests shrink the effective area where proboscideans can live. In ecosystems affected by people, elephants inevitably find their migration routes crossing roads, farms and settlements.\n\n**The \"landscape of fear\":**\nPast shooting and poaching give elephants a lasting avoidance of human presence. They treat human infrastructure as high-risk zones.\n\n**Shift in daily activity:**\nAt the edges of protected areas and farming buffer zones, elephants switch to a strictly nocturnal and twilight life. By day herds hide deep in national parks or dense forest, and trips to river water and farmland are made only under cover of darkness.\n\n**Speed-marching (streaking):**\nCrossing open or dangerous ground (roads, farmland), elephants bunch tightly and move purposefully at up to 8–12 km/h, keeping time in the exposed zone to a minimum."
+          },
+          {
+            "heading": "GIS mapping and least-cost analysis",
+            "body": "### Mathematical modelling of migration corridors\nElephant movement relies on a very complex mental map of resources held in the memory of matriarchs and old bulls. Blocking traditional routes with mesh or wooden fences provokes forcing of barriers and outbreaks of conflict.\n\nTo keep landscape connectivity, combined GIS monitoring is used:\n\n1. **Satellite GPS telemetry:** Real-time recording of movement with collar sensors.\n\n2. **Least-Cost Path (LCP) analysis:** Algorithms for the \"path of least resistance\" taking account of topography, vegetation density, distance to water and human pressure.\n\n3. **Legal protection of corridors:** Protected strips 500 m to 2 km wide, with a ban on building and ploughing within 30–100 metres of watercourses and permanent trails."
+          },
+          {
+            "heading": "1. Satellite GPS/GSM telemetry and home range estimation (MCP & KDE)",
+            "body": "### Spatial ecology of megaherbivores and geoinformation methods\nThe movements of elephants (*Elephantidae*) are dictated by the distribution of water, rich feeding patches, seasonal vegetation and avoidance of human pressure.\n\n* **Minimum Convex Polygon (MCP):** A historical method drawing the outer boundary of a range from the outermost locations. Its limitation is that it includes unused human areas and water bodies.\n* **Kernel Density Estimation (KDE):**\n  * *95% KDE:* Shows the overall **home range**, covering seasonal movements.\n  * *50% KDE:* Marks the **core area** of key water sources, mineral licks (*bais*) and resting places.\n* **Daily activity shifts (Gaynor et al., 2018):** In fragmented landscapes elephants separate use of resources in time (*diel activity shift*), crossing human zones and roads only at night.\n\n```\n   GPS/GSM telemetry ──► Building probabilistic KDE contours\n                                       │\n                                       ▼\n  50% KDE (key cores: water/licks) vs 95% KDE (overall seasonal range)\n```"
+          },
+          {
+            "heading": "2. Least-Cost Path modelling and design of ecological corridors",
+            "body": "### Landscape resistance and connectivity algorithms (Circuitscape)\nThe cutting up of natural ranges by roads, canals and fenced private land (*group ranches*) threatens to isolate populations.\n\n1. **Cost surface (friction map):** Each pixel of landscape is given a resistance to movement based on slope, road density, traffic and closeness to settlements.\n2. **Least-Cost Path (LCP):** Calculates the best route between protected areas with the least energy and stress cost to animals.\n3. **Circuit theory (Circuitscape):** Models alternative diffuse migration paths and finds narrow chokepoints that urgently need to be bought or protected by easements.\n\n| Spatial algorithm | Inputs | Output | Practical value |\n| :--- | :--- | :--- | :--- |\n| **Minimum Convex Polygon (MCP)** | GPS location points | Overall outer boundary | First estimate of maximum extent |\n| **Kernel Density Estimation (KDE)** | Density of GPS points in space | 50% and 95% probability contours | Identifying critical habitat cores |\n| **Least-Cost Path (LCP)** | Friction map (cost surface) | Line of least resistance | Designing physical corridors |\n| **Circuit Theory (Circuitscape)** | Topography + resistance | Map of currents and chokepoints | Assessing flexibility of the migration network |"
+          },
+          {
+            "heading": "3. Veterinary side of translocation, metapopulation management and genetic rescue",
+            "body": "### Moving wild elephants (Fernando et al., 2012; Pinter-Wollman et al., 2009)\nTranslocation, the forced capture and transport of animals, is used as a last resort to resolve HEC or for the genetic rescue of isolated populations.\n\n* **Veterinary immobilisation protocol:** Potent opioids (etorphine / thiafentanil) combined with sedatives (azaperone / xylazine), with antagonists (diprenorphine / naltrexone) given immediately after loading into transport containers.\n* **Rule of keeping families together:** Capturing and moving members of one family separately is strictly forbidden. Breaking social bonds causes severe post-traumatic stress disorder (*PTSD*), hyperaggression and high mortality.\n* **Moving single problem bulls does not work:** Research by Prithiviraj Fernando (*Fernando et al., 2012*) showed that lone foraging males moved 100–200 km either march back to their home range (*homing behaviour*) or start damaging settlements in the new place.\n\n[FIELD GUIDANCE]\n**Protocol for translocating elephants:**\nTranslocation should be planned only for a whole matrilineal family. Before release into a new reserve the group needs preliminary adaptation in soft enclosures (*boma*) and continuous GPS monitoring to check for homing and adjustment to local water sources."
+          }
+        ]
+      },
+      "src_hash": "3c10e99d451d"
+    },
+    {
+      "id": "ex:step-4-6-1-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What speed do elephants reach when speed-marching across dangerous ground?",
+        "options": [
+          "3–5 km/h",
+          "8–12 km/h",
+          "15–20 km/h",
+          "25–30 km/h"
+        ],
+        "explanation": "Crossing open or dangerous ground, elephants bunch tightly and move purposefully at up to 8–12 km/h, keeping time in the exposed zone to a minimum."
+      },
+      "src_hash": "30713eedacf3"
+    },
+    {
+      "id": "ex:step-9-49-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What key conclusion did the studies of Pinter-Wollman et al. (2009) and Fernando et al. (2012) draw about translocating single problem bulls?",
+        "options": [
+          "Translocating single bulls does not solve the conflict: elephants either return to their home range (homing) or resume raiding in the new place because they do not know the area",
+          "Single bulls instantly forget past habits and become tame",
+          "Moved elephants stop drinking altogether and die within 24 hours",
+          "Translocation always turns an elephant into a forest browser that does not raid"
+        ],
+        "explanation": "Studies showed that translocating single problem bulls is ineffective: the animals return to their home range (homing) or carry the conflict to new farms because of stress and unfamiliarity.",
+        "option_notes": [
+          null,
+          "Wrong! Wild elephants do not become tame from being carried in a container.",
+          "Wrong! Elephants do not stop drinking because they have moved.",
+          "Wrong! Elephants' feeding habits do not change instantly on translocation."
+        ]
+      },
+      "src_hash": "02ad0394caf9"
+    },
+    {
+      "id": "ex:step-9-49-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Judging translocation and designing a corridor",
+        "situation": "A new highway has cut off a family group of elephants (12 animals) in an isolated forest fragment of 15 km². Farmers demand that only the matriarch be captured and removed at once to break up the herd. An ecologist insists on designing a safe wildlife crossing (corridor) under the highway or translocating the whole family together. What is the right scientific decision?",
+        "options": [
+          {
+            "text": "Agree with the farmers: remove only the matriarch, leaving the calves without a leader",
+            "feedback": "Wrong! Removing the matriarch will cause social collapse, hyperaggression and higher mortality among the remaining family members."
+          },
+          {
+            "text": "Design a protected corridor (wildlife crossing) from LCP modelling, or translocate the whole matrilineal family at once with prior acclimatisation",
+            "feedback": "Scientifically correct! Keeping the family socially intact and ensuring long-term landscape connectivity through corridors is the gold standard of spatial ecology."
+          }
+        ]
+      },
+      "src_hash": "28a3ddfe6b76"
+    },
+    {
+      "id": "lsn:conservation/spatial-ecology-and-connectivity-corridors-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Translocating \"problem\" elephants",
+        "cards": [
+          {
+            "heading": "The idea",
+            "body": "Human–elephant conflict threatens the survival of Asian elephants. Translocating \"problem\" elephants is considered an important strategy for easing conflict and conserving elephants across their range: hundreds of animals are moved every year."
+          },
+          {
+            "heading": "The study",
+            "body": "In the first comprehensive assessment of translocation, 16 translocations in Sri Lanka were followed with GPS collars. All elephants were released into national parks. Two were killed in the parks where they were released, and all the others left those parks."
+          },
+          {
+            "heading": "Three types of response",
+            "body": "The elephants responded differently: \"homers\" returned to the capture site, \"wanderers\" ranged widely and \"settlers\" soon took up areas in new places."
+          },
+          {
+            "heading": "Result",
+            "body": "Translocation led to wider spread and intensification of human–elephant conflict and to higher elephant mortality. The authors conclude that translocation defeats both the goal of easing conflict and that of conserving elephants."
+          }
+        ]
+      },
+      "src_hash": "852d09e32293"
+    },
+    {
+      "id": "ex:cons-transl-00",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Fernando and colleagues (2012) conclude about the effectiveness of translocating \"problem\" elephants in Sri Lanka?",
+        "options": [
+          "Translocation solved the problem: the elephants stayed in the parks and did not return",
+          "Translocation reduced both conflict and mortality, though some elephants returned",
+          "The outcome depended only on the elephant's age, not on the release site",
+          "Translocation did not ease conflict or help conservation: mortality rose"
+        ],
+        "explanation": "Translocation spread and intensified conflict and raised elephant mortality; the authors conclude that it achieves neither the goal of easing conflict nor that of conserving elephants.",
+        "option_notes": [
+          "Almost all the elephants left the parks where they were released.",
+          "Elephant mortality, on the contrary, rose.",
+          "Age is not mentioned in the authors' conclusions.",
+          null
+        ]
+      },
+      "src_hash": "2c146a29e87a"
+    },
+    {
+      "id": "ex:cons-transl-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did elephants behave after release into Sri Lankan national parks in the 2012 study?",
+        "options": [
+          "All stayed in the parks and formed new herds there",
+          "All returned to the capture site within the first week",
+          "Two were killed in the parks and the rest left the parks",
+          "Half stayed in the parks and half starved to death"
+        ],
+        "explanation": "Two elephants were killed in the parks where they were released, and all the others left those parks.",
+        "option_notes": [
+          "Almost all the elephants left the parks.",
+          "The responses differed, and not all returned.",
+          null,
+          "No deaths from starvation are reported."
+        ]
+      },
+      "src_hash": "9e727883900f"
+    },
+    {
+      "id": "ex:cons-transl-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Whom did the study call \"homers\"?",
+        "options": [
+          "Elephants that ranged widely",
+          "Elephants that soon took up areas in new places",
+          "Elephants that returned to the capture site",
+          "Elephants that died soon after release"
+        ],
+        "explanation": "\"Homers\" returned to the capture site; \"wanderers\" ranged widely; \"settlers\" took up areas in new places.",
+        "option_notes": [
+          "That is how \"wanderers\" behaved.",
+          "That is how \"settlers\" behaved.",
+          null,
+          "The authors identified no such group."
+        ]
+      },
+      "src_hash": "c84eab7d92a0"
+    },
+    {
+      "id": "lsn:conservation/spatial-ecology-and-connectivity-corridors-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:conservation/translocation-reintroduction-and-metapopulations-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Veterinary and ecological risks of translocation",
+        "cards": [
+          {
+            "heading": "Veterinary and ecological risks of translocation",
+            "body": "### Hidden consequences of moving elephants\nMoving problem family groups or single bulls from high-conflict areas to distant national parks has historically been used as a humane alternative to shooting. However, monitoring has shown serious hidden consequences.\n\n**1. Loss of the cognitive map of the area:**\nMoved elephants lose knowledge of local water sources, seasonal pastures and mineral licks.\n\n**2. Homing instinct:**\nIndividuals try to cover hundreds of kilometres in a straight line back to home territory, breaking through any farm barriers and provoking outbreaks of conflict on the way.\n\n**3. Chronic distress and death:**\nTranslocated elephants (for example moved from Shimba Hills to Tsavo East) show lasting raised glucocorticoids, weight loss and higher mortality in the first 2–3 years."
+          },
+          {
+            "heading": "Population genetics and genetic rescue",
+            "body": "### Overcoming inbreeding depression\nWhen populations are isolated in limited reserves, there is a risk of inbreeding depression and loss of genetic diversity.\n\n**Allelic richness (AR) and heterozygosity (He):**\nGenetic status is monitored by genotyping dung at 14–16 microsatellite loci.\n\n**Inbreeding and fixation of harmful mutations:**\nThe population inbreeding coefficient (FIS) rises in isolated refugia (for example FIS = 0.55–0.58 in north-eastern India), with lower resistance to pathogens and falling fertility.\n\n**Genetic rescue:**\nTo prevent the genetic isolation of small subpopulations (for example in east-central India or small private reserves in South Africa), instead of moving whole families, young animals or young adult bulls from genetically distant populations are moved one at a time to restore normal gene exchange."
+          }
+        ]
+      },
+      "src_hash": "f92fd6428d7c"
+    },
+    {
+      "id": "ex:step-4-8-1-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What inbreeding coefficient (FIS) is recorded in isolated populations of north-eastern India?",
+        "options": [
+          "0.10–0.15",
+          "0.25–0.30",
+          "0.55–0.58",
+          "0.80–0.85"
+        ],
+        "explanation": "The population inbreeding coefficient (FIS) rises to 0.55–0.58 in isolated refugia of north-eastern India, with lower resistance to pathogens and falling fertility. This calls for genetic rescue."
+      },
+      "src_hash": "54ab31d9dfec"
+    },
+    {
+      "id": "ex:step-4-8-1-5",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "A clinical-ecological scenario: an isolated population",
+        "situation": "Genetic monitoring shows an inbreeding coefficient FIS = 0.56, reduced allelic richness and falling fertility. The population has been isolated for 15 years. What do you recommend?",
+        "options": [
+          {
+            "text": "Translocate the whole family group (45 animals) to another reserve to mix with another population",
+            "feedback": "WRONG! Moving a whole family group causes loss of the cognitive map, homing, chronic distress and high mortality. It does not solve inbreeding but creates new veterinary and ecological risks."
+          },
+          {
+            "text": "Use genetic rescue: move 3–5 young adult bulls from a genetically distant population to restore gene exchange",
+            "feedback": "CORRECT! Genetic rescue means moving young animals or young adult bulls from genetically distant populations. It restores normal gene exchange without the stress of moving a family group and lowers the inbreeding coefficient FIS."
+          }
+        ]
+      },
+      "src_hash": "2dad12422c2c"
+    },
+    {
+      "id": "ex:mini-transl-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what is the \"homing effect\" in moved elephants?",
+        "options": [
+          "Elephants quickly get used to a new place and stop leaving",
+          "Elephants try to return to home territory, overcoming barriers",
+          "Elephants stay at the release site and lose interest in long journeys",
+          "Elephants find a new group themselves and join it at once without conflict"
+        ],
+        "explanation": "Moved elephants may travel hundreds of kilometres home, passing through farm barriers on the way, which causes new conflicts."
+      },
+      "src_hash": "51c9885dc3ac"
+    },
+    {
+      "id": "ex:mini-transl-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what do elephants moved to another park lose?",
+        "options": [
+          "The ability to find food at any time of year in the new place",
+          "The ability to communicate by voice with their family group",
+          "Knowledge of water sources, pastures and salt licks",
+          "The ability to draw water with the trunk in the dry season"
+        ],
+        "explanation": "In a new place elephants do not know where the water, seasonal pastures and salt licks are, which is why they are stressed."
+      },
+      "src_hash": "41eab1228839"
+    },
+    {
+      "id": "ex:mini-transl-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what is \"genetic rescue\" of isolated populations?",
+        "options": [
+          "Moving young animals or young bulls from genetically distant populations",
+          "Keeping elephants in captivity to breed without release",
+          "Moving whole family groups with their young from one population to another",
+          "Catching the oldest females and moving them to reserves"
+        ],
+        "explanation": "Instead of moving whole families into an isolated population, young animals or young bulls from genetically distant populations are moved individually to restore gene exchange."
+      },
+      "src_hash": "81c0352e07f9"
+    },
+    {
+      "id": "lsn:conservation/translocation-reintroduction-and-metapopulations-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "tm:step-9-47-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "PIKE (Proportion of Illegally Killed Elephants)",
+        "definition": "The number of carcasses of poached elephants divided by the total number of carcasses found."
+      },
+      "src_hash": "b4c079781811"
+    },
+    {
+      "id": "tm:step-9-47-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "CITES Appendix I",
+        "definition": "The highest level of CITES protection, completely banning international commercial trade in ivory."
+      },
+      "src_hash": "82cf7f8cee8f"
+    },
+    {
+      "id": "tm:step-9-47-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "ETIS",
+        "definition": "Elephant Trade Information System: the CITES international database of ivory seizures."
+      },
+      "src_hash": "34bca2fd0f83"
+    },
+    {
+      "id": "tm:step-9-47-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "SMART",
+        "definition": "Spatial Monitoring and Reporting Tool: software for coordinating and auditing anti-poaching patrols."
+      },
+      "src_hash": "65ea98c3507c"
+    },
+    {
+      "id": "tm:step-4-7-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Beehive fences",
+        "definition": "Hives at 1.5–1.8 m, 10 m apart, linked by wire. 80–86% effective."
+      },
+      "src_hash": "552d735df3cf"
+    },
+    {
+      "id": "tm:step-4-7-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Chilli ropes",
+        "definition": "Rope barriers soaked in industrial oil with chilli extract (capsaicin ≥ 1.5%). 60–75% effective."
+      },
+      "src_hash": "b1b3cc5a8571"
+    },
+    {
+      "id": "tm:step-4-7-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Bee panic rumble",
+        "definition": "An infrasonic alarm rumble when bees fly out, making the herd leave an area of up to 100 metres."
+      },
+      "src_hash": "a92b076cd128"
+    },
+    {
+      "id": "tm:step-4-7-1-4#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Elephant-friendly honey",
+        "definition": "Honey from beehive fences: extra income for local communities."
+      },
+      "src_hash": "6a6708c6dddc"
+    },
+    {
+      "id": "tm:step-9-46-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Crop-raiding",
+        "definition": "A night or day raid by elephants on farmland to eat high-calorie crops."
+      },
+      "src_hash": "2fe04e9c37a4"
+    },
+    {
+      "id": "tm:step-9-46-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Virtual geofencing",
+        "definition": "Digital boundaries around fields that send automatic alert texts when GPS-collared elephants enter."
+      },
+      "src_hash": "f753ba9a2862"
+    },
+    {
+      "id": "tm:step-9-46-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "High-risk, high-gain strategy",
+        "definition": "The behaviour of male elephants who risk their lives in fields to get valuable nutrients."
+      },
+      "src_hash": "29a6563dcce3"
+    },
+    {
+      "id": "tm:step-4-5-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "DNA map (Wasser)",
+        "definition": "A reference database of 653 dung and tissue samples from 28 African countries at 16 microsatellite loci for spatial mapping."
+      },
+      "src_hash": "e6a082cc1bca"
+    },
+    {
+      "id": "tm:step-4-5-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Orphan tusks",
+        "definition": "60–70% of tusks in confiscated shipments have no physical pair. The second tusks are sent from other ports 3–6 months apart."
+      },
+      "src_hash": "c9721964e07c"
+    },
+    {
+      "id": "tm:step-4-5-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "¹⁴C dating",
+        "definition": "Radiocarbon dating on the \"bomb carbon\" curve gives the year of an elephant's death to within 11–15 months."
+      },
+      "src_hash": "5f0464fa1bcd"
+    },
+    {
+      "id": "tm:step-4-5-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Dentine sampling protocol",
+        "definition": "Low speed (150–200 rpm) + cooling with 0.9% NaCl. A 1.5–3.0 g sample in silica gel at +4 °C...-20 °C. No heating above +120 °C."
+      },
+      "src_hash": "204ecf7d8a34"
+    },
+    {
+      "id": "tm:step-7-36-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "SCAT algorithm",
+        "definition": "Spatial Smoothing and Assignment Tool: a Bayesian program mapping the origin of DNA to within 300 km."
+      },
+      "src_hash": "1d7e6576282c"
+    },
+    {
+      "id": "tm:step-7-36-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Matching tusks",
+        "definition": "Genetically identical tusks of one animal spread by poachers between different smuggling containers."
+      },
+      "src_hash": "9b4226619657"
+    },
+    {
+      "id": "tm:step-7-36-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "TRIDOM & Niassa",
+        "definition": "Africa's two largest poaching hotspots, identified by DNA mapping of seizures."
+      },
+      "src_hash": "0bf8072dea41"
+    },
+    {
+      "id": "tm:step-7-36-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Pulp cavity dentine",
+        "definition": "The base of the tusk with the most preserved DNA, used for forensic genetic analysis."
+      },
+      "src_hash": "7f8c8c9e652e"
+    },
+    {
+      "id": "tm:step-4-6-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Landscape of fear",
+        "definition": "Elephants' avoidance of human infrastructure because of past shooting and poaching."
+      },
+      "src_hash": "1181dea5487e"
+    },
+    {
+      "id": "tm:step-4-6-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Diel activity shift",
+        "definition": "A switch to strictly nocturnal and twilight life at the edges of protected areas."
+      },
+      "src_hash": "6c07a505148b"
+    },
+    {
+      "id": "tm:step-4-6-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "LCP analysis",
+        "definition": "Least-Cost Path Analysis: analysing movement cost to find the path of least resistance."
+      },
+      "src_hash": "0938d186d40e"
+    },
+    {
+      "id": "tm:step-4-6-1-4#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Streaking",
+        "definition": "Speed-marching: purposeful fast movement (8–12 km/h) across dangerous ground in the shortest time."
+      },
+      "src_hash": "a3060db73f2d"
+    },
+    {
+      "id": "tm:step-9-49-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Least-Cost Path (LCP)",
+        "definition": "An algorithm calculating the route for animals with the least landscape resistance."
+      },
+      "src_hash": "099a7d3ba51a"
+    },
+    {
+      "id": "tm:step-9-49-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Kernel Density Estimation (KDE)",
+        "definition": "A statistical method giving 50% (core) and 95% (home range) probability contours of area use."
+      },
+      "src_hash": "6fb5d5ad6d74"
+    },
+    {
+      "id": "tm:step-9-49-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Homing behaviour",
+        "definition": "The drive of translocated elephants to return hundreds of kilometres to their home range."
+      },
+      "src_hash": "de665adb1427"
+    },
+    {
+      "id": "tm:step-9-49-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Genetic rescue",
+        "definition": "Introducing unrelated animals into an isolated inbred population to restore allelic diversity."
+      },
+      "src_hash": "2e966aa9f788"
+    },
+    {
+      "id": "tm:step-4-8-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Homing instinct",
+        "definition": "The drive of translocated elephants to travel hundreds of kilometres back to home territory."
+      },
+      "src_hash": "910e4d5fa1bc"
+    },
+    {
+      "id": "tm:step-4-8-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Allelic Richness (AR)",
+        "definition": "A measure monitoring genetic status by genotyping dung at 14–16 microsatellite loci."
+      },
+      "src_hash": "1713880a1d57"
+    },
+    {
+      "id": "tm:step-4-8-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "FIS (inbreeding coefficient)",
+        "definition": "The population inbreeding coefficient. Values of 0.55–0.58 indicate critical isolation and a need for genetic rescue."
+      },
+      "src_hash": "80db16a78bde"
+    },
+    {
+      "id": "tm:step-4-8-1-4#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Genetic rescue",
+        "definition": "Moving young animals or young bulls individually from genetically distant populations to restore gene exchange."
+      },
+      "src_hash": "64c37e09037c"
+    }
+  ]
+}
