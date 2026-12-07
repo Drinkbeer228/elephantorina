@@ -672,6 +672,539 @@
         "definition": "A drug that stimulates the respiratory centre."
       },
       "src_hash": "664f055c63c2"
+    },
+    {
+      "id": "lsn:veterinary/clinical-welfare-and-protected-contact-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. The neurobiology of trauma: Elephant Breakdown",
+        "cards": [
+          {
+            "heading": "1. The neurobiology of trauma: Elephant Breakdown",
+            "body": "### Elephant Breakdown and PTSD in proboscideans\nThanks to a highly developed neocortex, hippocampus and amygdala, elephants have very complex emotional memory, empathy and social learning. Forcible breaking of family bonds, poaching, cruel training and isolation lead to profound neuromorphological changes.\n\n**Pathomorphology of Elephant Breakdown (Bradshaw et al., 2005):**\nEarly trauma (witnessing the mother's death, removal from the herd) destroys early attachment mechanisms and leads to hypertrophy of the amygdaloid complex with atrophy of the hippocampus.\n\n**Clinical signs of PTSD in elephants:**\n1. Hypervigilance and hyperaggression: disproportionately violent, unprovoked attacks on people, vehicles and other animals (for example, the Gorongosa population after the civil war in Mozambique).\n2. Stereotypic behaviour: continuous atypical head bobbing and shifting from foot to foot (rocking / swaying), caused by chronic sensory deprivation in captivity.\n3. Impaired social learning: loss of the ability to read the signals of other elephants and to care for their own newborn calves.\n\n[CLINICAL GUIDANCE]\n**Diagnosing PTSD:**\nStereotypic behaviour (rocking, foot shifting) + unprovoked hyperaggression + disrupted maternal behaviour = a complex post-traumatic stress syndrome. Behavioural therapy and environmental enrichment are required."
+          },
+          {
+            "heading": "2. A change of paradigm: from Free Contact to Protected Contact",
+            "body": "### How elephant management evolved\nHistorically, elephant management relied on Free Contact (FC), in which person and elephant shared the same unprotected space.\n\n**FREE CONTACT (FC):**\n* Person and elephant in one space\n* Dominance through fear and pain\n* Tool: the ankus (bullhook)\n* High injury rate, PTSD in the elephant\n\n**PROTECTED CONTACT (PC):**\n* Person and elephant separated by a barrier (training wall)\n* Positive reinforcement (PRT)\n* Tools: clicker, target, treats\n* Safety for staff, autonomy for the elephant\n\n🛑 **Harmful aspects of Free Contact (FC):**\n\n* Use of the ankus (bullhook): a hook with a sharp tip was used to strike and jab the most sensitive areas with thin skin and a very high density of Pacinian corpuscles — behind the ears, around the eyes, in the folds of the feet, at the base of the trunk and around the mouth.\n\n* Learned helplessness: submission was achieved by breaking the animal's will (the breaking process), causing severe physiological stress and hidden aggression.\n\n* Trauma to onlookers: because elephants have empathy and social learning, inflicting pain on one animal causes negative emotional reactions in all the elephants nearby.\n\n✅ **Principles and standards of Protected Contact (PC):**\nFormulated in 1994 (T. Desmond & G. Laule), Protected Contact (PC) completely rules out a person and an elephant sharing one unprotected enclosure.\n\n1. Physical barrier (training wall): all interactions take place through a strong barred wall with openings for presenting the feet, ears or trunk.\n2. Freedom of choice and autonomy: the elephant has every right to refuse a procedure and walk off to any part of the enclosure. The only consequence of refusal is missing out on the treat."
+          },
+          {
+            "heading": "3. Operant training (PRT)",
+            "body": "### Positive Reinforcement Training (PRT)\nOperant training with positive reinforcement (PRT) within PC makes it possible to carry out invasive veterinary procedures without sedation or restraint.\n\n**Key PRT tools:**\n* Marker (whistle / clicker): a sound given at the exact moment of the correct action, signalling that a reward is coming (bridge signal).\n* Target stick: a pole with a soft ball on the end that the elephant touches with a particular body part (trunk tip, foot, ear).\n* Primary reinforcer: a high-calorie treat (pieces of apple, carrot, banana).\n\n**Trained veterinary behaviours:**\n1. Foot presentation: placing a leg on a support in the wall opening for foot trimming and wound care.\n2. Ear presentation: holding the ear still for blood sampling from the marginal vein (v. auricularis posterior) or for an IV infusion.\n3. Trunk wash: instilling 60 ml of sterile saline into the trunk, which the elephant then blows into a sterile bag for PCR testing for tuberculosis or EEHV.\n4. Accepting a rectal catheter: calmly holding position while a rectal tube is inserted to deliver famciclovir for EEHV or an enema for colic.\n\n[CLINICAL GUIDANCE]\n**Benefits of PRT:**\n* No stress and no risk of PTSD\n* Complex veterinary procedures can be done without sedation\n* Safer for staff\n* Better welfare and autonomy for the elephant"
+          }
+        ]
+      },
+      "src_hash": "2a9194e3b836"
+    },
+    {
+      "id": "ex:step-3-12-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What key principle distinguishes Protected Contact (PC) from Free Contact (FC)?",
+        "options": [
+          "Use of stronger anaesthetics",
+          "A physical barrier between person and elephant + freedom of choice for the elephant",
+          "A larger enclosure",
+          "Use of electric prods"
+        ],
+        "explanation": "The key principle of Protected Contact (PC) is a physical barrier (training wall) between person and elephant plus freedom of choice and autonomy for the elephant. The elephant may refuse a procedure with no negative consequences (apart from missing the treat)."
+      },
+      "src_hash": "0b8e665cc09b"
+    },
+    {
+      "id": "lsn:veterinary/clinical-welfare-and-protected-contact-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Do elephants in zoos live shorter lives?",
+        "cards": [
+          {
+            "heading": "The data",
+            "body": "An analysis of data on more than 4500 elephants showed that the median lifespan of elephants in European zoos is about half that of elephants in protected populations in range countries."
+          },
+          {
+            "heading": "Asian and African elephants",
+            "body": "The gap is clearest in Asian elephants: unlike African elephants in zoos, this species has very high infant mortality (for example, twice that seen in Burmese timber camps), and adult survival in zoos has not improved significantly in recent years."
+          },
+          {
+            "heading": "Risk factors",
+            "body": "One risk factor for Asian zoo elephants is transfer between institutions, and early separation from the mother has additional adverse effects. Another is being born in a zoo rather than imported from the wild: poor adult survival of zoo Asian elephants seems to be set before birth or in early infancy."
+          },
+          {
+            "heading": "A hypothesis",
+            "body": "The authors name stress and/or obesity as likely causes of the reduced survival of zoo elephants."
+          }
+        ]
+      },
+      "src_hash": "ca5c40390965"
+    },
+    {
+      "id": "ex:vet-clubb-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the median lifespan of elephants in European zoos compare with that in protected populations in range countries (Clubb et al., 2008)?",
+        "options": [
+          "It is about half as long in zoos",
+          "It is the same",
+          "It is about twice as long in zoos",
+          "It cannot be compared"
+        ],
+        "explanation": "The median lifespan of elephants in European zoos is about half that in protected populations in range countries.",
+        "option_notes": [
+          null,
+          "The difference was large.",
+          "It is the other way round.",
+          "The authors analysed data on more than 4500 elephants."
+        ]
+      },
+      "src_hash": "262a2c79fd1e"
+    },
+    {
+      "id": "ex:vet-clubb-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which elephant species has especially high infant mortality in zoos?",
+        "options": [
+          "The African elephant",
+          "The Asian elephant",
+          "Both species equally",
+          "Neither"
+        ],
+        "explanation": "Asian elephants have very high infant mortality, unlike African elephants in zoos.",
+        "option_notes": [
+          "No such problem is described for African elephants in zoos.",
+          null,
+          "The species differ.",
+          "In the Asian species it is very high."
+        ]
+      },
+      "src_hash": "3a85df90a637"
+    },
+    {
+      "id": "ex:vet-clubb-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do the authors suggest as likely causes of the reduced survival of zoo elephants?",
+        "options": [
+          "Stress and/or obesity",
+          "Infectious disease only",
+          "Enclosures that are too large",
+          "Too much exercise"
+        ],
+        "explanation": "The authors suggest stress and/or obesity.",
+        "option_notes": [
+          null,
+          "The authors draw no such conclusion.",
+          "The authors draw no such conclusion.",
+          "The authors draw no such conclusion."
+        ]
+      },
+      "src_hash": "b58cf497ff17"
+    },
+    {
+      "id": "lsn:veterinary/clinical-welfare-and-protected-contact-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "tm:step-3-12-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Elephant Breakdown",
+        "definition": "Post-traumatic stress syndrome in elephants: amygdala hypertrophy, hippocampal atrophy, hypervigilance, stereotypies, impaired social learning."
+      },
+      "src_hash": "a547112d60c8"
+    },
+    {
+      "id": "tm:step-3-12-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Free Contact (FC)",
+        "definition": "An outdated management system: person and elephant share one space, dominance through fear and pain, use of the ankus."
+      },
+      "src_hash": "8cd87f43a0f7"
+    },
+    {
+      "id": "tm:step-3-12-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Protected Contact (PC)",
+        "definition": "A modern management system: physical barrier (training wall), positive reinforcement (PRT), freedom of choice for the elephant."
+      },
+      "src_hash": "1eddd4a73331"
+    },
+    {
+      "id": "tm:step-3-12-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "PRT (Positive Reinforcement Training)",
+        "definition": "Operant training with positive reinforcement: clicker, target, treats. Allows veterinary procedures without sedation."
+      },
+      "src_hash": "4300f4589953"
+    },
+    {
+      "id": "tm:step-3-12-1-5#4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Veterinary Behaviors",
+        "definition": "Trained veterinary behaviours: presenting a foot or an ear, trunk wash, accepting a rectal catheter."
+      },
+      "src_hash": "c429aad08824"
+    },
+    {
+      "id": "lsn:veterinary/elephant-neonatology-and-calves-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Assessing the newborn and preventing infection",
+        "cards": [
+          {
+            "heading": "1. Assessing the newborn and preventing infection",
+            "body": "### The first minutes of life\nA newborn elephant calf weighs **80–120 kg** and stands **75–90 cm** at the shoulder. A healthy calf normally gets to its feet within **15–30 minutes** of birth and starts actively looking for the mother's udder.\n\n**Preventing omphalophlebitis (umbilical sepsis):**\nThe umbilical stump is treated at once with 5% alcoholic iodine or 0.5% chlorhexidine to stop infection ascending.\n\n**Colostrum:**\nReceiving the first colostrum within the first **6–12 hours** is critical for passive colostral immunity (IgG), which protects against bacteraemia and the early form of EEHV.\n\n[CLINICAL GUIDANCE]\n**Critical window:**\nGetting colostrum within the first 6–12 hours of life is essential for survival. After this period the gut loses the ability to absorb immunoglobulins, and the calf is left defenceless against infections."
+          },
+          {
+            "heading": "2. Milk biochemistry and the ban on cow's milk",
+            "body": "### Biochemical profile of elephant milk\nElephant milk has a specific composition adapted to slow growth and the brain's high demand for fatty acids:\n\n**Composition:**\n* **Low lactose (up to 1.5–2.0%):** the carbohydrate fraction consists mainly of specific oligosaccharides.\n* **High content of easily digested fats (10–18%):** short- and medium-chain triglycerides predominate.\n* **High protein (3.5–5.0%):** the albumin fraction predominates.\n\n🛑 **Strict veterinary ban on ordinary cow's milk and whole goat's milk:**\nFeeding an orphaned calf whole cow's milk is absolutely forbidden! The high concentration of lactose and whole casein causes massive osmotic diarrhoea, necrotic enteritis, dehydration and death from septic shock within 48–72 hours.\n\n[CLINICAL GUIDANCE]\n**Absolute contraindication:**\nWhole cow's or goat's milk = death of the calf within 48–72 hours from osmotic diarrhoea and septic shock. Use only specialised milk replacers."
+          },
+          {
+            "heading": "3. Milk replacer protocol",
+            "body": "### Artificial Milk Formula\nWhen a first-time mother rejects her calf (maternal rejection), or when an orphan is taken in, a specially adapted replacer is used:\n\n**Base:** lactose-free / hydrolysed infant formula + ground rice (as a decoction)\n\n**Added fat:** coconut oil / fresh coconut cream (a source of MCT fats)\n\n**Supplements:** acidophilus probiotics + electrolytes + lactase enzyme (1000 U/l)\n\n**Feeding schedule:**\nThe calf takes a volume of **10–15% of body weight per day**, split into 12–16 feeds (every 1.5–2 hours), warmed to **+36...+37 °C**.\n\n**The role of allomothers:**\nIn a social group, young females (aged 3–9 years) act as allomothers, caring for calves and teaching them to feed, which lowers the newborn's stress cortisol and improves its survival."
+          }
+        ]
+      },
+      "src_hash": "ce4a7e7a7304"
+    },
+    {
+      "id": "ex:step-3-15-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Within what time is it critical for a newborn calf to receive its first colostrum?",
+        "options": [
+          "Within the first 1–2 hours",
+          "Within the first 6–12 hours",
+          "Within the first 24 hours",
+          "Within the first 48 hours"
+        ],
+        "explanation": "Receiving the first colostrum within the first 6–12 hours is critical for passive colostral immunity (IgG). After this period the gut loses the ability to absorb immunoglobulins.",
+        "option_notes": [
+          "Incorrect! 1–2 hours is ideal but not the critical deadline. The gut can still absorb IgG up to 6–12 hours.",
+          null,
+          "Incorrect! 24 hours is already too late. After 12 hours the gut loses the ability to absorb immunoglobulins, and the calf is left defenceless against infections.",
+          "Incorrect! 48 hours is critically late. By then the window for passive immunity has closed, and the calf is vulnerable to bacteraemia and EEHV."
+        ]
+      },
+      "src_hash": "b343681775a1"
+    },
+    {
+      "id": "ex:step-3-15-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "An orphaned calf",
+        "situation": "The mother died during birth. The calf is 8 hours old and weighs 95 kg. It has had no colostrum. You have whole cow's milk, lactose-free infant formula and coconut oil. What do you do?",
+        "options": [
+          {
+            "text": "Feed whole cow's milk — it is nutritious and easy to get",
+            "feedback": "A CATASTROPHIC MISTAKE! Whole cow's milk contains a high concentration of lactose and casein, which cause massive osmotic diarrhoea, necrotic enteritis and death from septic shock within 48–72 hours. It is absolutely contraindicated."
+          },
+          {
+            "text": "Prepare the Artificial Milk Formula: lactose-free infant formula + rice decoction + coconut oil + probiotics + lactase. Feed every 1.5–2 hours, warmed to +37 °C",
+            "feedback": "CORRECT! You are using a specialised replacer for elephant milk: the lactose-free base prevents osmotic diarrhoea, coconut oil provides MCT fats, probiotics and lactase support digestion. Feeding every 1.5–2 hours matches the physiological need (10–15% of body weight per day)."
+          }
+        ]
+      },
+      "src_hash": "314b0b8c4afe"
+    },
+    {
+      "id": "ex:mini-neo-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, why is it so important for a calf to get colostrum in the first hours of life?",
+        "options": [
+          "It fully replaces ordinary food until the age of one",
+          "It keeps the calf warm on the cold nights of the first day",
+          "It helps the calf stand up sooner after birth",
+          "It gives passive immunity against infections"
+        ],
+        "explanation": "Colostrum supplies immunoglobulins, that is, passive immunity that protects against infections, including the early form of EEHV."
+      },
+      "src_hash": "8853e8a7516c"
+    },
+    {
+      "id": "ex:mini-neo-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, why must an orphaned calf not be given ordinary cow's milk?",
+        "options": [
+          "It is too fatty and makes the calf obese quickly",
+          "It is high in lactose and casein, which causes severe diarrhoea",
+          "It is too cold and causes muscle cramps",
+          "It smells strongly and the calf refuses to drink it"
+        ],
+        "explanation": "Elephant milk contains little lactose, while cow's milk causes osmotic diarrhoea and dehydration, so special replacers are needed."
+      },
+      "src_hash": "b9ec772dc741"
+    },
+    {
+      "id": "lsn:veterinary/elephant-neonatology-and-calves-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "tm:step-3-15-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Omphalophlebitis",
+        "definition": "Umbilical sepsis: ascending infection of the umbilical stump. Prevention: treatment with 5% iodine or 0.5% chlorhexidine."
+      },
+      "src_hash": "7a7c493b00e8"
+    },
+    {
+      "id": "tm:step-3-15-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Colostrum",
+        "definition": "The first milk, rich in IgG. It is critical to receive it within the first 6–12 hours to build passive immunity."
+      },
+      "src_hash": "3cdf1036d69a"
+    },
+    {
+      "id": "tm:step-3-15-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Allomothering",
+        "definition": "Care of calves by young females acting as allomothers (3–9 years old). Lowers cortisol and improves survival."
+      },
+      "src_hash": "fca28752bd38"
+    },
+    {
+      "id": "tm:step-3-15-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Artificial Milk Formula",
+        "definition": "Milk replacer: lactose-free base + coconut oil (MCT fats) + probiotics + lactase. Fed every 1.5–2 hours."
+      },
+      "src_hash": "0f90edaa3d16"
+    },
+    {
+      "id": "lsn:veterinary/gastrointestinal-physiology-and-colic-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The caecal bioreactor and acidosis"
+      },
+      "src_hash": "07d2aa7d099e"
+    },
+    {
+      "id": "ex:step-3-1-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "The midday feed",
+        "situation": "Lunch break (13:00). The keeper is in a hurry and suggests giving the elephant the dry oat-and-barley porridge left from the morning, without soaking it into a liquid mash. The elephant is standing at the trough, shifting from foot to foot.",
+        "options": [
+          {
+            "text": "Give the dry oat porridge — the animal will eat it anyway, why waste it",
+            "feedback": "A CRITICAL MISTAKE! Dry starch that has not been heat-treated (gelatinised) will not be digested in the small intestine and will pass unchanged into the caecum. This causes rapid lactic acidosis (pH < 6.0), death of the cellulolytic microflora, frothy bloat (gas colic) and acute laminitis. The animal may die within 12–24 hours."
+          },
+          {
+            "text": "Rule out grain entirely and prepare a liquid mash of beet pulp and grass meal (+25°C)",
+            "feedback": "CORRECT! Beet pulp and grass meal contain soluble fibre (pectins), which ferments in the caecum with no risk of acidosis. A warm mash (+25°C) keeps the bioreactor at a good temperature and stimulates peristalsis. You have prevented acidification of the caecum and saved the animal from colic."
+          }
+        ]
+      },
+      "src_hash": "c42cbe98f525"
+    },
+    {
+      "id": "ex:mini-colic-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, where is the elephant's main site of fibre digestion?",
+        "options": [
+          "In the stomach, as in ruminants",
+          "In the small intestine, just after the stomach",
+          "In the caecum",
+          "In the mouth, where food is thoroughly ground"
+        ],
+        "explanation": "The elephant is a hindgut fermenter, and fibre is digested mainly in the caecum."
+      },
+      "src_hash": "c9752e637271"
+    },
+    {
+      "id": "ex:mini-colic-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, which posture indicates acute abdominal pain in an elephant?",
+        "options": [
+          "The elephant clamps the trunk tip between its teeth and chews without food",
+          "The elephant stands on three legs for a long time, warming itself in the sun",
+          "The elephant calmly lies down on its side and sleeps for a long time",
+          "The elephant raises its trunk and trumpets loudly several times"
+        ],
+        "explanation": "One marker of colic: the elephant curls the trunk tip and clamps it between its teeth, making chewing movements without food."
+      },
+      "src_hash": "778f4210ae60"
+    },
+    {
+      "id": "ex:mini-colic-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what causes frothy bloat (gas colic)?",
+        "options": [
+          "Blockage of the oesophagus by a dense lump of unchewed hay and dry grass",
+          "Swallowed sand settling in the bends of the colon",
+          "Spasm of the intestinal muscles after ice-cold food or water",
+          "Lactic acidosis and a build-up of gas in the caecum and colon"
+        ],
+        "explanation": "Gas colic is linked to lactic acidosis and gas accumulation when the microflora is disturbed, not to spasm or sand."
+      },
+      "src_hash": "3418d522c3c8"
+    },
+    {
+      "id": "lsn:veterinary/gastrointestinal-physiology-and-colic-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "tm:step-3-10-1-6#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Deep enemas",
+        "definition": "Infusing 100–150 l of warm (+37 °C) isotonic solution with Epsom salt (1–2 kg) to a depth of 1.2–1.5 m to soften faecal stones."
+      },
+      "src_hash": "e3c04ebba087"
+    },
+    {
+      "id": "tm:step-3-10-1-6#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "FMT (transfaunation)",
+        "definition": "Faecal transplant: 5–10 kg of fresh donor dung, homogenised 1:2, filtered, 10–20 l given rectally to a depth of 1.0–1.5 m."
+      },
+      "src_hash": "f4928eec63e7"
     }
   ]
 }
