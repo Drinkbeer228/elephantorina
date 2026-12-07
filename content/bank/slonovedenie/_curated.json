@@ -3282,12 +3282,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1987-musth-rutting",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "basis": "full_text",
+          "evidence_note": "с. R545: дочери остаются с матерью на всю жизнь, самцы уходят",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3315,12 +3321,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1987-musth-rutting",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "basis": "full_text",
+          "evidence_note": "с. R545: самцы покидают родную семью",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3349,11 +3361,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/bates-poole-byrne-2008",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. R545: матриарх — обычно старшая самка",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3381,12 +3399,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-granli-2009",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "basis": "full_text",
+          "evidence_note": "с. R545: семья делится на часы, дни или недели",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3395,9 +3419,9 @@
       "type": "single_choice",
       "prompt": "Семья разделилась на два дня. Что это значит?",
       "options": [
-        "Семья распалась навсегда",
-        "Матриарх изгнала половину",
-        "Все самки стали врагами",
+        "Семья распалась и больше не сойдётся",
+        "Матриарх навсегда изгнала половину",
+        "Самки поссорились и стали врагами",
         "Это обычное дело: потом соберутся"
       ],
       "correct_index": 3,
@@ -3415,11 +3439,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-moss-2008-chap4",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 73: при обилии корма — крупные скопления, в сушь — малые группы",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3447,12 +3477,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1989-mate-guarding",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-1998-commonality",
+          "basis": "full_text",
+          "evidence_note": "с. 2–3: группы связей есть не у всех семей; общий участок — клан",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3480,12 +3516,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/ch17-male-social-dynamics",
-          "verified": false
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "basis": "full_text",
+          "evidence_note": "с. 223, 235: семьи лесных слонов совсем малы",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3494,10 +3536,10 @@
       "type": "single_choice",
       "prompt": "У кого семьи обычно меньше, чем у саванных?",
       "options": [
-        "У мамонтов и зубров",
+        "У мамонтов и степных зубров",
         "У лесных и азиатских слонов",
-        "У слонов в мусте",
-        "У слонят-самцов"
+        "У семей саванных в дожди",
+        "У семей с матриархом во главе"
       ],
       "correct_index": 1,
       "explanation": "У них семейные группы мельче.",
@@ -3513,12 +3555,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1987-musth-rutting",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "basis": "full_text",
+          "evidence_note": "с. R545: самцы уходят из семьи примерно в 14 лет",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3546,12 +3594,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/ch17-male-social-dynamics",
-          "verified": false
+          "source_id": "src:slonovedenie/moss-elephant-memories",
+          "basis": "full_text",
+          "evidence_note": "с. 142: в мужских участках набирают вес",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3560,10 +3614,10 @@
       "type": "single_choice",
       "prompt": "Что взрослые самцы делают вне поры размножения?",
       "options": [
-        "Непрерывно дерутся за самок",
+        "Непрерывно дерутся друг с другом за самок",
         "Уходят на свои участки и набирают вес",
-        "Возвращаются к матерям",
-        "Ведут семью вместо матриарха"
+        "Возвращаются жить к своим матерям",
+        "Ведут чужую семью вместо матриарха"
       ],
       "correct_index": 1,
       "explanation": "Они восстанавливаются отдельно.",
@@ -3579,16 +3633,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1987-musth-rutting",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "basis": "full_text",
+          "evidence_note": "с. R545: муст — рост тестостерона и агрессивности",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3597,10 +3653,10 @@
       "type": "single_choice",
       "prompt": "Что такое муст?",
       "options": [
-        "Болезнь кожи у слонят",
-        "Сезон дождей в саванне",
+        "Кожная болезнь маленьких слонят",
+        "Сезон долгих дождей в саванне",
         "Время повышенной активности самцов",
-        "Обряд приветствия самок"
+        "Обряд приветствия взрослых самок"
       ],
       "correct_index": 2,
       "explanation": "Муст — состояние взрослых самцов.",
@@ -3616,12 +3672,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1987-musth-rutting",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-granli-2009",
+          "basis": "full_text",
+          "evidence_note": "с. 9: набухшие височные железы и капающая моча",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3631,9 +3693,9 @@
       "prompt": "Что из этого — признак муста?",
       "options": [
         "Секрет из набухших желёз на висках",
-        "Выпавшие коренные зубы",
-        "Побелевшие кончики ушей",
-        "Укороченный хобот"
+        "Выпадение сразу всех коренных зубов",
+        "Побелевшие кончики обоих ушей",
+        "Заметно укоротившийся хобот"
       ],
       "correct_index": 0,
       "explanation": "Железы на висках набухают.",
@@ -3649,12 +3711,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-granli-2009",
+          "basis": "full_text",
+          "evidence_note": "с. 9: самцы в мусте выше самцов без муста",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3682,12 +3750,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/moss-elephant-memories",
-          "verified": false
+          "source_id": "src:slonovedenie/hollister-smith-2007",
+          "basis": "full_text",
+          "evidence_note": "с. 291–292: отцовство растёт с возрастом, пик в 45–53 года",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3715,12 +3789,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-granli-2009",
+          "basis": "full_text",
+          "evidence_note": "с. 9: исключения немногочисленны",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3749,11 +3829,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2011-acoustic",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 125: низкий звук затухает медленнее",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3782,11 +3868,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2011-acoustic",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 129, 134–135: рокот, трубы, рёв, крики, фырканье",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3795,10 +3887,10 @@
       "type": "single_choice",
       "prompt": "Что ещё, кроме трубных сигналов, умеют издавать слоны?",
       "options": [
-        "Одно лишь шипение",
-        "Только свист",
+        "Одно лишь тихое шипение",
+        "Только высокий птичий свист",
         "Рокот, фырканье, лай и крики",
-        "Никаких других звуков"
+        "Никаких других звуков вовсе"
       ],
       "correct_index": 2,
       "explanation": "Набор звуков широкий.",
@@ -3814,12 +3906,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1998-communication",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2011-acoustic",
+          "basis": "full_text",
+          "evidence_note": "с. 127: разные типы рокота для разных ситуаций",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3847,12 +3945,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2011-acoustic",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2005-vocal-learning",
+          "basis": "full_text",
+          "evidence_note": "с. 455–456: слоны способны к вокальному обучению",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3881,11 +3985,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/pardo-2024-names",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 1: особые сигналы для конкретного адресата",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3895,9 +4005,9 @@
       "prompt": "Что похоже на имена у саванных слонов?",
       "options": [
         "Особые сигналы для конкретного слона",
-        "Узор складок на лбу",
-        "Запах глины на спине",
-        "Длина бивней"
+        "Неповторимый узор складок на лбу",
+        "Запах глины на спине у слона",
+        "Длина и изгиб левого бивня"
       ],
       "correct_index": 0,
       "explanation": "Это адресные сигналы.",
@@ -3914,11 +4024,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/pardo-2024-names",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "исследование опубликовано в 2024 году",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3946,16 +4062,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/pardo-2024-names",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/poole-2011-acoustic",
-          "verified": false
+          "source_id": "src:slonovedenie/pardo-2024-rumbles",
+          "basis": "full_text",
+          "evidence_note": "с. 1: рокот самок различается между популяциями и группами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -3984,11 +4102,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ch08-signals-gestures",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 110: расправленные уши увеличивают видимый размер",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4016,31 +4140,37 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1998-communication",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "basis": "full_text",
+          "evidence_note": "с. 15: описано больше 200 жестов",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
         "ref": "content/curated: Слоноведение, уровень 4.4"
       },
       "type": "single_choice",
-      "prompt": "Сколько положений тела описано у саванных слонов, примерно?",
+      "prompt": "Сколько жестов и поз описано у саванных слонов?",
       "options": [
         "Всего три",
         "Около десяти",
-        "Миллион",
-        "Около ста"
+        "Около миллиона",
+        "Больше двухсот"
       ],
       "correct_index": 3,
-      "explanation": "Около ста.",
+      "explanation": "Описано больше двухсот.",
       "option_notes": [
-        "Около ста.",
-        "Около ста.",
-        "Около ста.",
+        "Описано больше двухсот.",
+        "Описано больше двухсот.",
+        "Описано больше двухсот.",
         null
       ]
     },
@@ -4050,11 +4180,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ch08-signals-gestures",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 123: замирает с поднятой головой и отведёнными ушами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4064,9 +4200,9 @@
       "prompt": "Слон замер, поднял голову и отвёл уши. Что он, вероятно, делает?",
       "options": [
         "Прислушивается",
-        "Спит",
-        "Пьёт воду",
-        "Купается"
+        "Крепко засыпает",
+        "Пьёт из лужи",
+        "Чешется о ствол"
       ],
       "correct_index": 0,
       "explanation": "Это поза прислушивания.",
@@ -4083,11 +4219,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ch08-signals-gestures",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 112: движение задом — жест умиротворения",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4115,12 +4257,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2017-affidavit",
-          "verified": false
+          "source_id": "src:slonovedenie/ch08-signals-gestures",
+          "basis": "full_text",
+          "evidence_note": "с. 116: встаёт лицом в нужную сторону",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4129,10 +4277,10 @@
       "type": "single_choice",
       "prompt": "Как слониха показывает, куда хочет идти?",
       "options": [
-        "Бросает туда камень",
+        "Бросает в ту сторону большой камень",
         "Разворачивает корпус в ту сторону",
-        "Рисует линию бивнем",
-        "Закрывает глаза"
+        "Чертит бивнем линию на земле",
+        "Закрывает глаза и долго стоит"
       ],
       "correct_index": 1,
       "explanation": "Корпус указывает направление.",
@@ -4148,12 +4296,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2017-affidavit",
-          "verified": false
+          "source_id": "src:slonovedenie/ch08-signals-gestures",
+          "basis": "full_text",
+          "evidence_note": "с. 116: рокот «пошли»",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4182,11 +4336,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ch08-signals-gestures",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 110: угрожая, встаёт лицом с расправленными ушами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4214,12 +4374,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/ch08-signals-gestures",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2000-reunions",
+          "basis": "full_text",
+          "evidence_note": "с. 22: рокот, крики, рёв и трубные звуки при встрече",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4228,10 +4394,10 @@
       "type": "single_choice",
       "prompt": "Как встречаются близкие слоны после разлуки?",
       "options": [
-        "Молча расходятся",
-        "Сразу ложатся спать",
+        "Молча расходятся по сторонам",
+        "Сразу ложатся рядом и спят",
         "Бурно: с рокотом и криками",
-        "Дерутся насмерть"
+        "Дерутся, пока один не уйдёт"
       ],
       "correct_index": 2,
       "explanation": "Это шумное приветствие.",
@@ -4248,11 +4414,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/ch08-signals-gestures",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 115: самцы вкладывают хобот в рот друг другу",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4262,9 +4434,9 @@
       "prompt": "Что может сделать самец, здороваясь с другим?",
       "options": [
         "Вложить кончик хобота ему в рот",
-        "Укусить его за ухо",
-        "Полить его песком",
-        "Лечь ему на спину"
+        "Крепко укусить его за ухо",
+        "Засыпать его с головой песком",
+        "Положить передние ноги на спину"
       ],
       "correct_index": 0,
       "explanation": "Это спокойное приветствие.",
@@ -4281,11 +4453,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/bates-2007-location",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 35–36: отличают родственниц по запаху",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4314,18 +4492,24 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-moss-2008-chap4",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 79–80: няньки — молодые самки семьи",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
         "ref": "content/curated: Слоноведение, уровень 4.5"
       },
       "type": "single_choice",
-      "prompt": "Кто присматривает за чужими слонятами?",
+      "prompt": "Кто помогает матери присматривать за слонёнком?",
       "options": [
         "Самцы в мусте",
         "Старые одинокие быки",
@@ -4347,11 +4531,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-moss-2008-chap4",
-          "verified": false
+          "basis": "full_text",
+          "evidence_note": "с. 79–80: опыт ухода за детёнышами",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4379,12 +4569,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2017-affidavit",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "basis": "full_text",
+          "evidence_note": "с. R545: сородичи успокаивают",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -4412,12 +4608,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2017-affidavit",
-          "verified": false
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "basis": "full_text",
+          "evidence_note": "с. R545: сородичи помогают",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",

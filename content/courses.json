@@ -613,6 +613,62 @@
         {
           "source_id": "src:slonovedenie/poole-1998-tuli",
           "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-1998-commonality",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/amboseli-elephants",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-granli-2009",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/hollister-smith-2007",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2011-acoustic",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2005-vocal-learning",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/pardo-2024-names",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/pardo-2024-rumbles",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/ch08-signals-gestures",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2017-affidavit",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2000-reunions",
+          "role": "required"
+        },
+        {
+          "source_id": "src:slonovedenie/bates-2007-location",
+          "role": "required"
         }
       ],
       "units": [
@@ -1765,7 +1821,11 @@
               "interleave": true,
               "title": "Семья и матриарх",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1778,16 +1838,14 @@
                 },
                 {
                   "heading": "Дальше семьи",
-                  "body": "Над семьёй есть ещё уровни: близкие семьи образуют группы связей, а те входят в кланы. У лесных и азиатских слонов семьи обычно меньше."
+                  "body": "Над семьёй есть ещё уровни: некоторые близкие семьи образуют группы связей, а семьи с общим участком обитания входят в клан. У лесных и азиатских слонов семьи обычно меньше."
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/poole-1987-musth-rutting",
                 "src:slonovedenie/bates-poole-byrne-2008",
-                "src:slonovedenie/poole-granli-2009",
                 "src:slonovedenie/poole-moss-2008-chap4",
-                "src:slonovedenie/poole-1989-mate-guarding",
-                "src:slonovedenie/ch17-male-social-dynamics"
+                "src:slonovedenie/poole-1998-commonality",
+                "src:slonovedenie/amboseli-elephants"
               ],
               "exercise_ids": [
                 "ex:slon-4-1-01",
@@ -1848,12 +1906,16 @@
               "interleave": true,
               "title": "Самцы и муст",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
                   "heading": "Уход из дома",
-                  "body": "К возрасту около 14 лет самцы саванного слона уже держатся с другими молодыми самцами или с чужой семьёй. Взрослые самцы вне поры размножения уходят в свои «мужские» участки и набирают вес."
+                  "body": "В среднем примерно к 14 годам самцы саванного слона покидают родную семью и держатся с другими молодыми самцами или с чужой семьёй. Взрослые самцы вне поры размножения уходят в свои «мужские» участки и набирают вес."
                 },
                 {
                   "heading": "Что такое муст",
@@ -1865,12 +1927,10 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/poole-1987-musth-rutting",
-                "src:slonovedenie/ch17-male-social-dynamics",
-                "src:slonovedenie/poole-2013-loxodonta",
-                "src:slonovedenie/poole-ringling-2008",
-                "src:slonovedenie/poole-1989-poaching",
-                "src:slonovedenie/moss-elephant-memories"
+                "src:slonovedenie/bates-poole-byrne-2008",
+                "src:slonovedenie/moss-elephant-memories",
+                "src:slonovedenie/poole-granli-2009",
+                "src:slonovedenie/hollister-smith-2007"
               ],
               "exercise_ids": [
                 "ex:slon-4-2-01",
@@ -1885,7 +1945,7 @@
                 "ex:slon-4-2-01": [
                   {
                     "card": 0,
-                    "quote": "К возрасту около 14 лет самцы саванного слона"
+                    "quote": "примерно к 14 годам самцы саванного слона покидают родную семью"
                   }
                 ],
                 "ex:slon-4-2-02": [
@@ -1931,7 +1991,11 @@
               "interleave": true,
               "title": "Голоса",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -1949,8 +2013,9 @@
               ],
               "source_ids": [
                 "src:slonovedenie/poole-2011-acoustic",
-                "src:slonovedenie/poole-1998-communication",
-                "src:slonovedenie/pardo-2024-names"
+                "src:slonovedenie/poole-2005-vocal-learning",
+                "src:slonovedenie/pardo-2024-names",
+                "src:slonovedenie/pardo-2024-rumbles"
               ],
               "exercise_ids": [
                 "ex:slon-4-3-01",
@@ -2011,12 +2076,16 @@
               "interleave": true,
               "title": "Жесты и позы",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
                   "heading": "Язык тела",
-                  "body": "Для саванных слонов описано около ста положений тела, головы, ушей и хобота. Угрожая, слон встаёт лицом к противнику и широко расправляет уши, чтобы казаться больше."
+                  "body": "Для саванных слонов описано больше двухсот разных жестов и поз: это движения тела, головы, ушей и хобота. Угрожая, слон встаёт лицом к противнику и широко расправляет уши, чтобы казаться больше."
                 },
                 {
                   "heading": "Слушаю",
@@ -2029,7 +2098,6 @@
               ],
               "source_ids": [
                 "src:slonovedenie/ch08-signals-gestures",
-                "src:slonovedenie/poole-1998-communication",
                 "src:slonovedenie/poole-2017-affidavit"
               ],
               "exercise_ids": [
@@ -2051,7 +2119,7 @@
                 "ex:slon-4-4-02": [
                   {
                     "card": 0,
-                    "quote": "описано около ста положений тела, головы, ушей и хобота"
+                    "quote": "описано больше двухсот разных жестов и поз"
                   }
                 ],
                 "ex:slon-4-4-03": [
@@ -2091,7 +2159,11 @@
               "interleave": true,
               "title": "Приветствия и забота",
               "review": {
-                "status": "draft"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+                "reviewed_at": "2026-12-07",
+                "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
               },
               "intro_cards": [
                 {
@@ -2100,7 +2172,7 @@
                 },
                 {
                   "heading": "Запах родни",
-                  "body": "По запаху слоны отличают родственниц от чужих. Молодые самки присматривают за чужими слонятами: это повышает шансы малышей выжить и учит материнству."
+                  "body": "По запаху слоны отличают родственниц от чужих. Молодые самки присматривают за слонятами других матерей своей семьи: это повышает шансы малышей выжить и учит материнству."
                 },
                 {
                   "heading": "Помощь",
@@ -2108,10 +2180,11 @@
                 }
               ],
               "source_ids": [
+                "src:slonovedenie/poole-2000-reunions",
                 "src:slonovedenie/ch08-signals-gestures",
+                "src:slonovedenie/bates-2007-location",
                 "src:slonovedenie/poole-moss-2008-chap4",
-                "src:slonovedenie/poole-2017-affidavit",
-                "src:slonovedenie/bates-2007-location"
+                "src:slonovedenie/bates-poole-byrne-2008"
               ],
               "exercise_ids": [
                 "ex:slon-4-5-01",
@@ -2144,7 +2217,7 @@
                 "ex:slon-4-5-04": [
                   {
                     "card": 1,
-                    "quote": "Молодые самки присматривают за чужими слонятами"
+                    "quote": "Молодые самки присматривают за слонятами других матерей своей семьи"
                   }
                 ],
                 "ex:slon-4-5-05": [
