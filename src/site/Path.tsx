@@ -443,6 +443,34 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
   );
 }
 
+const INSTALL_STEPS = {
+  android: ['install.android1', 'install.android2', 'install.android3'],
+  ios: ['install.ios1', 'install.ios2', 'install.ios3'],
+} as const;
+
+/** «Установить на устройство»: кнопка, выбор системы и шаги. */
+function InstallHelp() {
+  const { t } = useT();
+  const [open, setOpen] = useState(false);
+  const [os, setOs] = useState<keyof typeof INSTALL_STEPS | null>(null);
+  return (
+    <div className="install">
+      <div className="setrow"><button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{t('install.button')}</button></div>
+      {open && (
+        <>
+          <div className="setrow"><span>{t('install.pick')}</span>
+            <div className="opts-seg" role="group" aria-label={t('install.pick')}>
+              <button type="button" className={os === 'android' ? 'on' : ''} aria-pressed={os === 'android'} onClick={() => setOs('android')}>Android</button>
+              <button type="button" className={os === 'ios' ? 'on' : ''} aria-pressed={os === 'ios'} onClick={() => setOs('ios')}>iPhone / iPad</button>
+            </div>
+          </div>
+          {os && <ol>{INSTALL_STEPS[os].map((k) => <li key={k}>{t(k)}</li>)}</ol>}
+        </>
+      )}
+    </div>
+  );
+}
+
 const THEME_KEYS = { auto: 'theme.auto', dark: 'theme.dark', light: 'theme.light' } as const;
 
 export function Profile() {
@@ -493,6 +521,7 @@ export function Profile() {
           </div>
           <div className="setrow"><span>{t('profile.theme')}</span>
             <div className="opts-seg" role="group" aria-label={t('profile.theme')}>{THEMES.map((x: Theme) => <button key={x} className={x === theme ? 'on' : ''} aria-pressed={x === theme} onClick={() => setTheme(x)}>{t(THEME_KEYS[x])}</button>)}</div></div>
+          <InstallHelp />
           <div className="setrow"><a href={href.about}>{t('profile.about')}</a></div>
           <div className="setrow"><a href={href.practice()}>{t('profile.practice')}</a></div>
           {man.state === 'ready' && <p className="small mut">{t('profile.version', { v: man.value.version })}</p>}
