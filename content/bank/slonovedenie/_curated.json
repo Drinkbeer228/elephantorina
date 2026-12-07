@@ -6,12 +6,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "с. 8: сегодня остались три вида",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -40,15 +46,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/gajah-647125137",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 8–9: два выступа на хоботе у африканского, один у азиатского"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -77,11 +85,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 8: большие уши, вогнутая спина, высшая точка — плечи"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -93,10 +107,10 @@
         "Азиатский: у него самая высокая точка тела — голова",
         "Азиатский: у него уши крупнее, чем у африканского",
         "Определить вид по ушам и спине нельзя, нужно сначала измерить рост слона",
-        "Африканский: большие уши и вогнутая спина — его признаки"
+        "Африканский саванный: большие уши и вогнутая спина — его признаки"
       ],
       "correct_index": 3,
-      "explanation": "Очень большие уши и вогнутая спина с самой высокой точкой в плечах — признаки африканского слона.",
+      "explanation": "Очень большие уши и вогнутая спина с самой высокой точкой в плечах — признаки африканского саванного слона.",
       "option_notes": [
         "У описанного слона самая высокая точка — плечи, а не голова.",
         "У азиатского уши меньше, чем у африканского.",
@@ -110,11 +124,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/two-species-2000",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 2: уши саванного огромные треугольные, лесного меньше и круглее"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -143,11 +163,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/two-species-2000",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 2: уши и бивни лесного слона"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -176,11 +202,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 8: высшая точка азиатского — голова с двумя буграми"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -209,15 +241,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/gajah-647125137",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 8–9: два выступа на хоботе африканского"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -246,15 +280,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 152: мошонки нет, семенники внутри"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -283,11 +319,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 152: скат живота у самцов"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -316,11 +358,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 152: пол определяют по нескольким признакам"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -348,16 +396,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-1989-musth",
-          "verified": false
-        },
-        {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-1989-mate-guarding",
+          "basis": "full_text",
+          "evidence_note": "с. 843: возраст по высоте в плечах, зубам и длине следа",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -385,12 +435,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "source_id": "src:slonovedenie/lee-2021-cohort",
+          "basis": "full_text",
+          "evidence_note": "с. 2: самки растут до 25–35 лет, самцы до 50",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -419,11 +475,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-1989-poaching",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "раздел 5.1.3: провисшая спина и впалые виски у старых"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -452,11 +514,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/lee-2021-cohort",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 2: возрастные группы; в других работах границы иные"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -484,12 +552,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "с. 151: крупнейшие наземные животные",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -517,12 +591,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-1989-mate-guarding",
+          "basis": "full_text",
+          "evidence_note": "с. 842: самцы растут быстрее и дольше",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -537,7 +617,7 @@
         "Они продолжают расти намного дольше"
       ],
       "correct_index": 3,
-      "explanation": "Самцы растут дольше самок.",
+      "explanation": "Самцы растут быстрее и дольше самок.",
       "option_notes": [
         "Размер набирается постепенно, годами.",
         "Дело в том, сколько лет длится рост.",
@@ -550,12 +630,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "source_id": "src:slonovedenie/lee-2021-cohort",
+          "basis": "full_text",
+          "evidence_note": "с. 2: самки растут до 25–35 лет",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -564,18 +650,18 @@
       "type": "single_choice",
       "prompt": "Примерно до какого возраста растут самки саванного слона?",
       "options": [
-        "Примерно до 30 лет",
+        "Примерно до 25–35 лет",
         "Примерно до 5 лет",
         "Примерно до 12 лет",
         "Примерно до 70 лет"
       ],
       "correct_index": 0,
-      "explanation": "Самки растут примерно до 30 лет.",
+      "explanation": "Самки растут примерно до 25–35 лет.",
       "option_notes": [
         null,
-        "Самки растут около 30 лет.",
-        "Самки растут около 30 лет.",
-        "Самки растут около 30 лет."
+        "Самки растут примерно до 25–35 лет.",
+        "Самки растут примерно до 25–35 лет.",
+        "Самки растут примерно до 25–35 лет."
       ]
     },
     {
@@ -583,12 +669,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/chiyo-2011",
-          "verified": false
+          "source_id": "src:slonovedenie/moss-elephant-memories",
+          "basis": "full_text",
+          "evidence_note": "с. 28: дырки, надрывы и узор вен на ушах свои",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -616,12 +708,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "с. 152: бивни — видоизменённые верхние резцы",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -649,19 +747,25 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/proboscidae-morph-rg",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "basis": "full_text",
+          "evidence_note": "с. 152: у самцов рост бивней с возрастом ускоряется, у самок прекращается около 40 лет",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
         "ref": "content/curated: Слоноведение, уровень 1.3"
       },
       "type": "single_choice",
-      "prompt": "Как долго растут бивни?",
+      "prompt": "Как долго растут бивни у самца саванного слона?",
       "options": [
         "До рождения телёнка",
         "До пяти лет",
@@ -669,11 +773,11 @@
         "Всю жизнь слона"
       ],
       "correct_index": 3,
-      "explanation": "Бивни растут всю жизнь.",
+      "explanation": "У самцов саванного слона бивни растут всю жизнь.",
       "option_notes": [
-        "Бивни растут всю жизнь.",
-        "Бивни растут всю жизнь.",
-        "Бивни растут всю жизнь.",
+        "У самцов бивни растут всю жизнь.",
+        "У самцов бивни растут всю жизнь.",
+        "У самцов бивни растут всю жизнь.",
         null
       ]
     },
@@ -683,11 +787,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 8: у азиатских самок только таши"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -715,12 +825,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:slonovedenie/poole-granli-2009",
-          "verified": false
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "basis": "full_text",
+          "evidence_note": "с. 8: Африка южнее Сахары и Азия, разрозненно",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -749,11 +865,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/pardo-2019",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 2: дождевые леса Центральной Африки, остатки в Западной"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -762,7 +884,7 @@
       "type": "single_choice",
       "prompt": "Где в основном живёт лесной слон?",
       "options": [
-        "В дождевых лесах Центральной и Западной Африки",
+        "В лесах Центральной и Западной Африки",
         "В пустынях на самом севере Африки",
         "В горных лесах Южной Америки",
         "В степях Восточной Азии"
@@ -782,11 +904,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/pan-india-genetics",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 2: около 60% в Индии"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -815,11 +943,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-ringling-2008",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 16: в жару ищут тень или воду"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -848,15 +982,17 @@
       "source_refs": [
         {
           "source_id": "src:iucn-press-2021-03-25",
-          "verified": false
-        },
-        {
-          "source_id": "src:iucn-loxodonta-africana-2021",
-          "verified": false
+          "verified": true,
+          "basis": "press_release",
+          "evidence_note": "пресс-релиз: лесной — CR, саванный — EN"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -884,12 +1020,18 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:iucn-elephas-maximus-2020",
-          "verified": false
+          "source_id": "src:slonovedenie/pan-india-genetics",
+          "basis": "full_text",
+          "evidence_note": "с. 2: азиатский — Endangered, Williams et al. 2020",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",
@@ -918,11 +1060,17 @@
       "source_refs": [
         {
           "source_id": "src:slonovedenie/poole-2013-loxodonta",
-          "verified": false
+          "verified": true,
+          "basis": "full_text",
+          "evidence_note": "с. 154: занимает 20% исторического ареала"
         }
       ],
       "review": {
-        "status": "draft"
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-07",
+        "notes": "Цитаты и страницы подобраны NotebookLM по загруженным источникам; принято по поручению автора. Это не независимая экспертная рецензия."
       },
       "origin": {
         "kind": "topic-file",

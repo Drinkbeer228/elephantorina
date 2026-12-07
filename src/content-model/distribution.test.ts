@@ -49,7 +49,8 @@ test('все перенесённые курсы остаются чернови
   for (const c of set.courses) {
     if (c.id === 'crs:who-is-the-elephant') { assert.equal(c.review.level, 'editorial'); continue; }
     assert.equal(c.review.status, 'draft', c.id);
-    assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === 'draft')), c.id);
+    // Этап 1 «Слоноведения» редакционно сверен, остальное ждёт своей очереди.
+    assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === (u.id === 'unit:slon-1' ? 'verified' : 'draft'))), c.id);
   }
 });
 

@@ -2276,7 +2276,14 @@
       "title": "2008-Joyce-Poole-…-Ringling-Brothers-Circus.pdf",
       "year": 2008,
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Poole J. H."
+      ],
+      "citation": "Poole J. H. (2008). Redacted expert report (Ringling Brothers Circus).",
+      "checked_via": "веб-поиск (копия на сайте ElephantVoices) и NotebookLM",
+      "checked_at": "2026-12-07",
+      "url": "https://www.elephantvoices.org/phocadownload/Joyce_Poole_redacted_expert_report_Ringling.pdf"
     },
     {
       "id": "src:slonovedenie/gajah-647125137",
@@ -2291,7 +2298,17 @@
       "title": "Living African elephants belong to two species…",
       "year": 2000,
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Grubb P.",
+        "Groves C. P.",
+        "Dudley J. P.",
+        "Shoshani J."
+      ],
+      "citation": "Grubb P., Groves C. P., Dudley J. P., Shoshani J. (2000). Living African elephants belong to two species. Elephant 2(4): 1–4.",
+      "checked_via": "Crossref (DOI) и NotebookLM",
+      "checked_at": "2026-12-07",
+      "doi": "10.22237/elephant/1521732169"
     },
     {
       "id": "src:slonovedenie/poole-2013-loxodonta",
@@ -2299,7 +2316,16 @@
       "title": "2013 Poole et al. Loxodonta africana reduced copy.pdf",
       "year": 2013,
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Poole J. H.",
+        "Whyte I.",
+        "Kahumbu P."
+      ],
+      "citation": "Poole J. H., Whyte I., Kahumbu P. (2013). Loxodonta africana. In: Mammals of Africa. Academic Press.",
+      "checked_via": "Crossref (ISBN тома Mammals of Africa) и NotebookLM",
+      "checked_at": "2026-12-07",
+      "isbn": "9781408122518"
     },
     {
       "id": "src:slonovedenie/lee-2021-cohort",
@@ -2307,7 +2333,17 @@
       "title": "Lee et al 2021 Cohort.pdf",
       "year": 2021,
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "authors": [
+        "Lee P. C.",
+        "Moss C. J.",
+        "Njiraini N.",
+        "et al."
+      ],
+      "citation": "Lee P. C., Moss C. J., Njiraini N. et al. (2021). Cohort consequences of drought and family disruption for male and female African elephants. Behavioral Ecology.",
+      "checked_via": "Crossref (DOI) и NotebookLM",
+      "checked_at": "2026-12-07",
+      "doi": "10.1093/beheco/arab148"
     },
     {
       "id": "src:slonovedenie/poole-1989-musth",
@@ -2323,7 +2359,14 @@
       "title": "Poole 1989 The effect of poaching on elephant populations.pdf",
       "year": 1989,
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "checked_via": "каталог библиотеки МСОП (сборник целиком) и NotebookLM",
+      "checked_at": "2026-12-07",
+      "authors": [
+        "Poole J. H."
+      ],
+      "citation": "Poole J. H. (1989). The effects of poaching on the age structures and social and reproductive patterns of selected East African elephant populations. In: The Ivory Trade and the Future of the African Elephant, vol. II.",
+      "url": "https://portals.iucn.org/library/node/27252"
     },
     {
       "id": "src:slonovedenie/poole-granli-2009",
@@ -2347,7 +2390,17 @@
       "title": "Pardo_etal_2019_elephant_combo_calls.pdf",
       "year": 2019,
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "checked_via": "Crossref (DOI) и NotebookLM",
+      "checked_at": "2026-12-07",
+      "authors": [
+        "Pardo M. A.",
+        "Poole J. H.",
+        "Stoeger A. S.",
+        "et al."
+      ],
+      "citation": "Pardo M. A. et al. (2019). Differences in combinatorial calls among the 3 elephant species cannot be explained by phylogeny. Behavioral Ecology 30(3): 809–820.",
+      "doi": "10.1093/beheco/arz018"
     },
     {
       "id": "src:slonovedenie/pan-india-genetics",
@@ -2355,7 +2408,17 @@
       "title": "Pan-India population genetics signifies the importance of habitat connectivity for wild Asian elephant conservation",
       "year": 2021,
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "checked_via": "Crossref (DOI) и NotebookLM",
+      "checked_at": "2026-12-07",
+      "authors": [
+        "De R.",
+        "Sharma R.",
+        "Davidar P.",
+        "et al."
+      ],
+      "citation": "De R. et al. (2021). Pan-India population genetics signifies the importance of habitat connectivity for wild Asian elephant conservation. Global Ecology and Conservation 32: e01888.",
+      "doi": "10.1016/j.gecco.2021.e01888"
     },
     {
       "id": "src:slonovedenie/gajah",
@@ -2439,8 +2502,15 @@
       "kind": "paper",
       "title": "1989 Poole mate guarding reproductive success female choice african elephants.pdf",
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "year": 1989
+      "bibliography_status": "verified",
+      "year": 1989,
+      "authors": [
+        "Poole J. H."
+      ],
+      "citation": "Poole J. H. (1989). Mate guarding, reproductive success and female choice in African elephants. Animal Behaviour 37: 842–849.",
+      "checked_via": "Crossref (DOI) и NotebookLM",
+      "checked_at": "2026-12-07",
+      "doi": "10.1016/0003-3472(89)90068-7"
     },
     {
       "id": "src:slonovedenie/ch17-male-social-dynamics",
@@ -2483,7 +2553,15 @@
       "kind": "paper",
       "title": "Elephant Memories - Cynthia Moss",
       "rights": "unknown",
-      "bibliography_status": "unverified"
+      "bibliography_status": "verified",
+      "checked_via": "веб-поиск (ISBN издания Ballantine) и NotebookLM",
+      "checked_at": "2026-12-07",
+      "authors": [
+        "Moss C."
+      ],
+      "year": 1988,
+      "citation": "Moss C. (1988). Elephant Memories: Thirteen Years in the Life of an Elephant Family. Fawcett Columbine, New York.",
+      "isbn": "9780449903629"
     },
     {
       "id": "src:slonovedenie/amboseli-elephants",

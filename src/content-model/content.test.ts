@@ -58,7 +58,8 @@ test('перенесённое из старого банка — только �
   assert.equal(old.length, 300 + 198);
   assert.ok(old.every((x) => !isVerified(x)));
   const b = buildBundle(set);
-  assert.ok([...b.exercises, ...b.terms].every((x) => x.id.includes(':who-')));
+  // Кроме пилота опубликован сверенный этап 1 «Слоноведения».
+  assert.ok([...b.exercises, ...b.terms].every((x) => x.id.includes(':who-') || x.id.startsWith('ex:slon-1-')));
   assert.deepEqual(b.id_map, {});
 });
 

@@ -113,7 +113,7 @@ test('пилот: курс, задания и термины проверены 
   assert.ok(pilotTerms.every(isVerified));
   const b = buildBundle(set);
   assert.deepEqual(b.courses.map((c) => c.id), [COURSE_ID]);
-  assert.equal(b.exercises.length, 48);
+  assert.equal(b.exercises.length, 48 + 28); // 28 — этап 1 «Слоноведения»
   assert.equal(b.terms.length, pilotTerms.length);
   // в сборку входят только источники, на которые ссылается проверенное
   assert.ok(b.sources.every((s) => s.bibliography_status === 'verified'));
