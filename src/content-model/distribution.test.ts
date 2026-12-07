@@ -51,7 +51,9 @@ test('перенесённые курсы остаются черновикам�
     // «Слоноведение» сверено целиком (все девять этапов), остальные курсы ждут своей очереди.
     const expected = c.id === 'crs:slonovedenie' ? 'verified' : 'draft';
     assert.equal(c.review.status, expected, c.id);
-    assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === expected)), c.id);
+    // В ветеринарии по статьям сверены два урока о седации и анестезии; курс в целом — черновик.
+    const checked = new Set(['lsn:veterinary/chemical-immobilization-and-anesthesia-2', 'lsn:veterinary/chemical-immobilization-and-anesthesia-3']);
+    assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === (checked.has(l.id) ? 'verified' : expected))), c.id);
   }
 });
 
