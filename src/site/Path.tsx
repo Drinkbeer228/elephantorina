@@ -9,6 +9,7 @@ import { GOALS, goalOf } from './gamify';
 import { unitProgress } from './header';
 import { LottieScene } from './LottieScene';
 import { ModulePicker } from './ModulePicker';
+import { PlayerCard } from './Player';
 import { useT } from './i18n';
 import { href, unlockedLessons, unitReached } from './logic';
 import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle } from './localize';
@@ -463,11 +464,12 @@ export function Profile() {
   const done = Object.values(p.lessons).filter((l) => l.done).length;
   const reset = () => {
     if (window.confirm(t('profile.resetConfirm'))) {
-      updateProgress(() => ({ v: 1, lessons: {}, ex: {}, migrated: true }));
+      updateProgress((x) => ({ v: 1, lessons: {}, ex: {}, migrated: true, player: x.player }));
     }
   };
   return (
     <Page title={t('profile.title')} hideTitleOn="all">
+      <PlayerCard />
       <div className="stat-grid">
         <div className="stat"><b>{p.xp ?? 0}</b><span className="small mut">{t('profile.xp')}</span></div>
         <div className="stat"><b>{streak(p)}</b><span className="small mut">{t('profile.streak')}</span></div>
