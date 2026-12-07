@@ -874,7 +874,7 @@
                 },
                 {
                   "heading": "Азия",
-                  "body": "Азиатские слоны живут отдельными, оторванными друг от друга популяциями в Южной и Юго-Восточной Азии. По оценке 2015 года, около 60% из них обитает в Индии. Слонам подходят разные места, если там есть вода, корм и тень."
+                  "body": "Азиатские слоны живут отдельными, оторванными друг от друга популяциями в Южной и Юго-Восточной Азии. По оценке 2015 года, около 60% из них обитает в Индии. Слоны живут в самых разных местах, а в сильную жару ищут тень или воду."
                 },
                 {
                   "heading": "Под угрозой",
@@ -922,7 +922,7 @@
                 "ex:slon-1-4-04": [
                   {
                     "card": 1,
-                    "quote": "Слонам подходят разные места, если там есть вода, корм и тень"
+                    "quote": "в сильную жару ищут тень или воду"
                   }
                 ],
                 "ex:slon-1-4-05": [
@@ -1386,7 +1386,8 @@
               ],
               "source_ids": [
                 "src:slonovedenie/poole-2013-loxodonta",
-                "src:slonovedenie/gajah"
+                "src:slonovedenie/gajah",
+                "src:slonovedenie/moss-elephant-memories"
               ],
               "exercise_ids": [
                 "ex:slon-3-1-01",
@@ -1464,7 +1465,8 @@
                 }
               ],
               "source_ids": [
-                "src:slonovedenie/poole-2013-loxodonta"
+                "src:slonovedenie/poole-2013-loxodonta",
+                "src:slonovedenie/manual-diseases-elephant"
               ],
               "exercise_ids": [
                 "ex:slon-3-2-01",
@@ -1717,7 +1719,8 @@
                 "src:slonovedenie/ch17-male-social-dynamics",
                 "src:slonovedenie/poole-2013-loxodonta",
                 "src:slonovedenie/poole-ringling-2008",
-                "src:slonovedenie/poole-1989-poaching"
+                "src:slonovedenie/poole-1989-poaching",
+                "src:slonovedenie/moss-elephant-memories"
               ],
               "exercise_ids": [
                 "ex:slon-4-2-01",
@@ -1957,7 +1960,8 @@
               "source_ids": [
                 "src:slonovedenie/ch08-signals-gestures",
                 "src:slonovedenie/poole-moss-2008-chap4",
-                "src:slonovedenie/poole-2017-affidavit"
+                "src:slonovedenie/poole-2017-affidavit",
+                "src:slonovedenie/bates-2007-location"
               ],
               "exercise_ids": [
                 "ex:slon-4-5-01",
@@ -2125,7 +2129,8 @@
                 "src:slonovedenie/moss-elephant-memories",
                 "src:slonovedenie/poole-moss-2008-chap4",
                 "src:slonovedenie/amboseli-elephants",
-                "src:slonovedenie/poole-2013-loxodonta"
+                "src:slonovedenie/poole-2013-loxodonta",
+                "src:slonovedenie/poole-granli-2004-play"
               ],
               "exercise_ids": [
                 "ex:slon-5-2-01",
@@ -2530,8 +2535,8 @@
                   "body": "Ископаемых хоботных находят на всех материках, кроме Австралии и Антарктиды. Сегодня из всего этого разнообразия осталось три вида."
                 },
                 {
-                  "heading": "Два великана",
-                  "body": "Американский мастодонт был по преимуществу лесным животным. У шерстистого мамонта были густая шерсть и маленькие уши — приспособления к холоду."
+                  "heading": "Мамонт и холод",
+                  "body": "Шерстистый мамонт был приспособлен к холоду. Уши у него были маленькие: всего около 30 сантиметров в высоту."
                 },
                 {
                   "heading": "Карлики и вымирание",
@@ -2570,13 +2575,13 @@
                 "ex:slon-7-2-03": [
                   {
                     "card": 1,
-                    "quote": "мастодонт был по преимуществу лесным животным"
+                    "quote": "всего около 30 сантиметров в высоту"
                   }
                 ],
                 "ex:slon-7-2-04": [
                   {
                     "card": 1,
-                    "quote": "густая шерсть и маленькие уши — приспособления к холоду"
+                    "quote": "Шерстистый мамонт был приспособлен к холоду"
                   }
                 ],
                 "ex:slon-7-2-05": [
@@ -2594,7 +2599,7 @@
                 "ex:slon-7-2-07": [
                   {
                     "card": 1,
-                    "quote": "У шерстистого мамонта были густая шерсть"
+                    "quote": "Уши у него были маленькие"
                   }
                 ]
               }
@@ -2619,7 +2624,7 @@
                 },
                 {
                   "heading": "Колодцы",
-                  "body": "В засуху слоны выкапывают ямы с водой, которыми пользуются и другие животные."
+                  "body": "В засуху слоны роют ямы и добираются до скрытой воды. Копать им помогают бивни."
                 },
                 {
                   "heading": "Когда тесно",
@@ -2629,7 +2634,9 @@
               "source_ids": [
                 "src:slonovedenie/1989-not-beetles",
                 "src:slonovedenie/poole-2013-loxodonta",
-                "src:slonovedenie/proboscidea-evolution-book"
+                "src:slonovedenie/proboscidea-evolution-book",
+                "src:slonovedenie/gajah",
+                "src:slonovedenie/manual-diseases-elephant"
               ],
               "exercise_ids": [
                 "ex:slon-8-1-01",
@@ -2656,13 +2663,13 @@
                 "ex:slon-8-1-03": [
                   {
                     "card": 1,
-                    "quote": "В засуху слоны выкапывают ямы с водой"
+                    "quote": "В засуху слоны роют ямы"
                   }
                 ],
                 "ex:slon-8-1-04": [
                   {
                     "card": 1,
-                    "quote": "которыми пользуются и другие животные"
+                    "quote": "Копать им помогают бивни"
                   }
                 ],
                 "ex:slon-8-1-05": [
@@ -2782,7 +2789,7 @@
               "intro_cards": [
                 {
                   "heading": "Обвал",
-                  "body": "С 1979 по 1989 год охота ради слоновой кости сократила число африканских слонов более чем вдвое: примерно с 1,3 миллиона до 609 тысяч."
+                  "body": "С 1979 по 1989 год охота ради слоновой кости сократила число африканских слонов примерно вдвое: с 1,3 миллиона до 625 тысяч по оценке 1989 года."
                 },
                 {
                   "heading": "Запрет",
@@ -2798,7 +2805,9 @@
                 "src:slonovedenie/poole-1992-kenya",
                 "src:slonovedenie/wasser-2010",
                 "src:slonovedenie/ch21-ethical-conservation",
-                "src:slonovedenie/campbell-staton-2021"
+                "src:slonovedenie/campbell-staton-2021",
+                "src:slonovedenie/1989-not-beetles",
+                "src:slonovedenie/poole-2013-loxodonta"
               ],
               "exercise_ids": [
                 "ex:slon-9-1-01",
@@ -2813,7 +2822,7 @@
                 "ex:slon-9-1-01": [
                   {
                     "card": 0,
-                    "quote": "сократила число африканских слонов более чем вдвое"
+                    "quote": "сократила число африканских слонов примерно вдвое"
                   }
                 ],
                 "ex:slon-9-1-02": [
@@ -2849,7 +2858,7 @@
                 "ex:slon-9-1-07": [
                   {
                     "card": 0,
-                    "quote": "с 1,3 миллиона до 609 тысяч"
+                    "quote": "с 1,3 миллиона до 625 тысяч"
                   }
                 ]
               }
@@ -2953,7 +2962,7 @@
                 },
                 {
                   "heading": "Другие пути",
-                  "body": "Из Индии боевых слонов переняли страны на западе и в Юго-Восточной Азии. В Китае леса расчищали под поля, и диких слонов там почти не осталось. Порох положил конец боевым слонам."
+                  "body": "Из Индии боевых слонов переняли страны на западе и в Юго-Восточной Азии. В Китае леса расчищали под поля, и диких слонов там почти не осталось. Часто говорят, что боевым слонам положил конец порох, но всё было не так просто: их применяли и после его появления."
                 }
               ],
               "source_ids": [
@@ -2997,7 +3006,7 @@
                 "ex:slon-9-3-05": [
                   {
                     "card": 2,
-                    "quote": "Порох положил конец боевым слонам"
+                    "quote": "их применяли и после его появления"
                   }
                 ],
                 "ex:slon-9-3-06": [
