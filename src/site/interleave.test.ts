@@ -14,5 +14,5 @@ test('уровень 1.1: карточка, затем её вопросы (К1 
 test('чередование включено только там, где отмечено', () => {
   const data = buildSiteData(loadContent(), 'v');
   const on = Object.values(data.courses).flatMap((c) => c.units.flatMap((u) => u.lessons.filter((l) => l.card_of).map((l) => l.id)));
-  assert.deepEqual(on, ['lsn:slon-1-1', 'lsn:slon-1-2']);
+  assert.deepEqual(on, ['lsn:slon-1-1', 'lsn:slon-1-2', 'lsn:slon-1-3', 'lsn:slon-1-4']);
 });

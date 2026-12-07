@@ -478,6 +478,472 @@
         "Есть группы молодых, зрелых и старых.",
         null
       ]
+    },
+    {
+      "id": "ex:slon-1-3-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-granli-2009",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.3"
+      },
+      "type": "single_choice",
+      "prompt": "Какие животные самые крупные на суше?",
+      "options": [
+        "Жирафы",
+        "Слоны",
+        "Носороги",
+        "Бегемоты"
+      ],
+      "correct_index": 1,
+      "explanation": "Слоны — самые крупные наземные животные.",
+      "option_notes": [
+        "Самые крупные наземные животные — слоны.",
+        null,
+        "Самые крупные наземные животные — слоны.",
+        "Самые крупные наземные животные — слоны."
+      ]
+    },
+    {
+      "id": "ex:slon-1-3-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.3"
+      },
+      "type": "single_choice",
+      "prompt": "Почему самцы саванного слона крупнее самок?",
+      "options": [
+        "Они рождаются уже взрослого размера",
+        "Самки совсем перестают есть в старости",
+        "Они растут лишь первые десять лет",
+        "Они продолжают расти намного дольше"
+      ],
+      "correct_index": 3,
+      "explanation": "Самцы растут дольше самок.",
+      "option_notes": [
+        "Размер набирается постепенно, годами.",
+        "Дело в том, сколько лет длится рост.",
+        "Самцы растут до 50 лет и дольше.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-1-3-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.3"
+      },
+      "type": "single_choice",
+      "prompt": "Примерно до какого возраста растут самки саванного слона?",
+      "options": [
+        "Примерно до 30 лет",
+        "Примерно до 5 лет",
+        "Примерно до 12 лет",
+        "Примерно до 70 лет"
+      ],
+      "correct_index": 0,
+      "explanation": "Самки растут примерно до 30 лет.",
+      "option_notes": [
+        null,
+        "Самки растут около 30 лет.",
+        "Самки растут около 30 лет.",
+        "Самки растут около 30 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-1-3-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/chiyo-2011",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.3"
+      },
+      "type": "single_choice",
+      "prompt": "Исследователь хочет узнать знакомого саванного слона. На что смотреть?",
+      "options": [
+        "На цвет кожи сразу после купания в грязи",
+        "На то, как громко слон трубит утром",
+        "На узор вен, надрывы и дырки на ушах",
+        "На число деревьев, у которых он стоит"
+      ],
+      "correct_index": 2,
+      "explanation": "Приметы на ушах у каждого свои.",
+      "option_notes": [
+        "Цвет после купания зависит от грязи.",
+        "Приметы, о которых шла речь, находятся на ушах.",
+        null,
+        "Это не примета самого слона."
+      ]
+    },
+    {
+      "id": "ex:slon-1-3-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.3"
+      },
+      "type": "single_choice",
+      "prompt": "Чем являются бивни слона?",
+      "options": [
+        "Выростами костей нижней челюсти",
+        "Видоизменёнными верхними резцами",
+        "Разросшимися нижними клыками",
+        "Затвердевшими краями хобота"
+      ],
+      "correct_index": 1,
+      "explanation": "Бивни — это видоизменённые верхние резцы.",
+      "option_notes": [
+        "Бивни — это зубы: верхние резцы.",
+        null,
+        "Это резцы, и верхние.",
+        "Бивни — это зубы."
+      ]
+    },
+    {
+      "id": "ex:slon-1-3-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.3"
+      },
+      "type": "single_choice",
+      "prompt": "Как долго растут бивни?",
+      "options": [
+        "До рождения телёнка",
+        "До пяти лет",
+        "До смены кожи",
+        "Всю жизнь слона"
+      ],
+      "correct_index": 3,
+      "explanation": "Бивни растут всю жизнь.",
+      "option_notes": [
+        "Бивни растут всю жизнь.",
+        "Бивни растут всю жизнь.",
+        "Бивни растут всю жизнь.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-1-3-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.3"
+      },
+      "type": "single_choice",
+      "prompt": "Перед вами азиатский слон без бивней. Что из этого верно?",
+      "options": [
+        "Это может быть самка",
+        "Это точно телёнок",
+        "Это не слон",
+        "Это точно самец"
+      ],
+      "correct_index": 0,
+      "explanation": "У азиатских самок бивней нет.",
+      "option_notes": [
+        null,
+        "У азиатских самок бивней нет в любом возрасте.",
+        "Бивни есть не у всех слонов.",
+        "У азиатских самок бивней нет."
+      ]
+    },
+    {
+      "id": "ex:slon-1-4-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-granli-2009",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.4"
+      },
+      "type": "single_choice",
+      "prompt": "Где в Африке сегодня живут слоны?",
+      "options": [
+        "По всей Сахаре",
+        "На побережье Средиземного моря",
+        "Южнее Сахары",
+        "Только на острове Мадагаскар"
+      ],
+      "correct_index": 2,
+      "explanation": "Африканские слоны живут южнее Сахары.",
+      "option_notes": [
+        "Слоны живут южнее Сахары.",
+        "Слоны живут южнее Сахары.",
+        null,
+        "Слоны живут южнее Сахары."
+      ]
+    },
+    {
+      "id": "ex:slon-1-4-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/pardo-2019",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.4"
+      },
+      "type": "single_choice",
+      "prompt": "Где в основном живёт лесной слон?",
+      "options": [
+        "В дождевых лесах Центральной Африки",
+        "В пустынях на самом севере Африки",
+        "В горных лесах Южной Америки",
+        "В степях Восточной Азии"
+      ],
+      "correct_index": 0,
+      "explanation": "Лесной слон — житель дождевых лесов.",
+      "option_notes": [
+        null,
+        "Лесной слон связан с лесом.",
+        "В Южной Америке слоны не живут.",
+        "Лесной слон — африканский вид."
+      ]
+    },
+    {
+      "id": "ex:slon-1-4-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/pan-india-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.4"
+      },
+      "type": "single_choice",
+      "prompt": "В какой стране, по оценке, живёт большинство азиатских слонов?",
+      "options": [
+        "В Японии",
+        "В Кении",
+        "В Египте",
+        "В Индии"
+      ],
+      "correct_index": 3,
+      "explanation": "В Индии около 60% азиатских слонов.",
+      "option_notes": [
+        "Около 60% — в Индии.",
+        "Кения находится в Африке.",
+        "Около 60% — в Индии.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-1-4-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.4"
+      },
+      "type": "single_choice",
+      "prompt": "Что нужно слонам, чтобы прижиться в разных местах?",
+      "options": [
+        "Снег, скалы и ветер",
+        "Вода, корм и тень",
+        "Песок, жара и соль",
+        "Пещеры, мох и мрак"
+      ],
+      "correct_index": 1,
+      "explanation": "Нужны вода, корм и тень.",
+      "option_notes": [
+        "Слонам нужны вода, корм и тень.",
+        null,
+        "Слонам нужны вода, корм и тень.",
+        "Слонам нужны вода, корм и тень."
+      ]
+    },
+    {
+      "id": "ex:slon-1-4-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:iucn-press-2021-03-25",
+          "verified": false
+        },
+        {
+          "source_id": "src:iucn-loxodonta-africana-2021",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.4"
+      },
+      "type": "single_choice",
+      "prompt": "Какой из африканских слонов, по оценке МСОП, под большей угрозой?",
+      "options": [
+        "Саванный слон",
+        "Оба в безопасности",
+        "Оба уже исчезли",
+        "Лесной слон"
+      ],
+      "correct_index": 3,
+      "explanation": "Лесной слон на грани полного исчезновения.",
+      "option_notes": [
+        "Саванный — вымирающий, а лесной — на грани полного исчезновения.",
+        "МСОП считает оба вида находящимися под угрозой.",
+        "Оба вида существуют.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-1-4-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:iucn-elephas-maximus-2020",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.4"
+      },
+      "type": "single_choice",
+      "prompt": "Как МСОП в 2020 году оценил азиатского слона?",
+      "options": [
+        "Вид вне опасности",
+        "Вымирающий вид",
+        "Исчезнувший вид",
+        "Домашняя порода"
+      ],
+      "correct_index": 1,
+      "explanation": "Азиатский слон — вымирающий вид.",
+      "option_notes": [
+        "МСОП назвал его вымирающим.",
+        null,
+        "Азиатские слоны живут и сегодня.",
+        "Это дикий вид под угрозой."
+      ]
+    },
+    {
+      "id": "ex:slon-1-4-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 1.4"
+      },
+      "type": "single_choice",
+      "prompt": "Что значит, что саванный слон занимает около 20% исторического ареала?",
+      "options": [
+        "Большую часть прежних земель он потерял",
+        "Его земли за века выросли в пять раз",
+        "Слонов стало ровно двадцать на всю Африку",
+        "Он живёт в двадцати странах мира"
+      ],
+      "correct_index": 0,
+      "explanation": "Осталась примерно пятая часть ареала.",
+      "option_notes": [
+        null,
+        "20% — это пятая часть прежнего, а не рост.",
+        "Речь о площади, а не о числе животных.",
+        "Речь о доле площади, а не о странах."
+      ]
     }
   ],
   "terms": []
