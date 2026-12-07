@@ -13,7 +13,7 @@ test('без имени ничего не отправляется', () => {
 
 test('отправляются только имя, аватарка и очки', () => {
   const p = setPlayer({ ...emptyProgress(), xp: 40, xpByDay: { '2026-12-08': 15, '2026-11-30': 25 } }, { name: ' Маша ' });
-  assert.deepEqual(payload(p, now), { p_name: 'Маша', p_avatar: 'hello', p_xp: 40, p_week_xp: 15, p_week: '2026-12-07' });
+  assert.deepEqual(payload(p, now), { p_name: 'Маша', p_avatar: 'elephant', p_xp: 40, p_week_xp: 15, p_week: '2026-12-07' });
 });
 
 test('очки прошлой недели не считаются недельными', () => {

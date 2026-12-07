@@ -1,10 +1,11 @@
 import { useT } from './i18n';
 import { updateProgress, useProgress } from './state';
-import { AVATARS, NAME_MAX, setPlayer, type Avatar } from './player';
+import { AVATARS, NAME_MAX, OLD_AVATARS, setPlayer, type Avatar } from './player';
 
-export const avatarSrc = (a: Avatar): string => `${import.meta.env.BASE_URL}mascot/${a}.webp`;
+export const avatarSrc = (a: Avatar): string =>
+  `${import.meta.env.BASE_URL}${(OLD_AVATARS as readonly string[]).includes(a) ? 'mascot' : 'avatar'}/${a}.webp`;
 
-/** Имя и слонёнок-аватарка: сохраняются сразу, без кнопки. */
+/** Имя и аватарка: сохраняются сразу, без кнопки. */
 export function PlayerCard() {
   const { t } = useT();
   const p = useProgress();
