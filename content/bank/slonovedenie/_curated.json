@@ -944,6 +944,1201 @@
         "Речь о площади, а не о числе животных.",
         "Речь о доле площади, а не о странах."
       ]
+    },
+    {
+      "id": "ex:slon-2-1-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.1"
+      },
+      "type": "single_choice",
+      "prompt": "Из чего получился хобот?",
+      "options": [
+        "Из вытянувшейся нижней челюсти",
+        "Из сросшихся носа и верхней губы",
+        "Из разросшегося языка слона",
+        "Из удлинённых костей лба"
+      ],
+      "correct_index": 1,
+      "explanation": "Хобот — это нос и верхняя губа вместе.",
+      "option_notes": [
+        "Хобот — это нос и верхняя губа вместе.",
+        null,
+        "Хобот — это нос и верхняя губа вместе.",
+        "Хобот — это нос и верхняя губа вместе."
+      ]
+    },
+    {
+      "id": "ex:slon-2-1-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.1"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько костей внутри хобота?",
+      "options": [
+        "Одна длинная",
+        "Две парные",
+        "Десятки мелких",
+        "Ни одной"
+      ],
+      "correct_index": 3,
+      "explanation": "Костей в хоботе нет.",
+      "option_notes": [
+        "Костей в хоботе нет.",
+        "Костей в хоботе нет.",
+        "Костей в хоботе нет.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-1-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.1"
+      },
+      "type": "single_choice",
+      "prompt": "Почему хобот может скручиваться?",
+      "options": [
+        "Мышцы в нём идут в разных направлениях",
+        "Внутри него много мелких суставов",
+        "Он надувается воздухом, как шар",
+        "Его поворачивают бивни снизу"
+      ],
+      "correct_index": 0,
+      "explanation": "Движения дают мышцы разных направлений.",
+      "option_notes": [
+        null,
+        "Движения дают мышцы разных направлений.",
+        "Движения дают мышцы разных направлений.",
+        "Движения дают мышцы разных направлений."
+      ]
+    },
+    {
+      "id": "ex:slon-2-1-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.1"
+      },
+      "type": "single_choice",
+      "prompt": "Как слон пьёт воду с помощью хобота?",
+      "options": [
+        "Всасывает через хобот прямо в желудок",
+        "Лакает кончиком, как кошка языком",
+        "Набирает в хобот и выливает в рот",
+        "Собирает воду ушами и стряхивает"
+      ],
+      "correct_index": 2,
+      "explanation": "Вода из хобота выливается в рот.",
+      "option_notes": [
+        "Вода из хобота выливается в рот.",
+        "Вода из хобота выливается в рот.",
+        null,
+        "Вода из хобота выливается в рот."
+      ]
+    },
+    {
+      "id": "ex:slon-2-1-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.1"
+      },
+      "type": "single_choice",
+      "prompt": "Что слон может поднять кончиком хобота?",
+      "options": [
+        "Лишь предметы крупнее камня",
+        "Даже маленький орех арахиса",
+        "Одни только пучки травы",
+        "Исключительно ветки деревьев"
+      ],
+      "correct_index": 1,
+      "explanation": "Кончик берёт очень мелкие вещи.",
+      "option_notes": [
+        "Кончик берёт очень мелкие вещи.",
+        null,
+        "Кончик берёт очень мелкие вещи.",
+        "Кончик берёт очень мелкие вещи."
+      ]
+    },
+    {
+      "id": "ex:slon-2-1-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.1"
+      },
+      "type": "single_choice",
+      "prompt": "Через что проходит большая часть вдыхаемого слоном воздуха?",
+      "options": [
+        "Через рот",
+        "Через кожу",
+        "Через уши",
+        "Через хобот"
+      ],
+      "correct_index": 3,
+      "explanation": "Около 70% воздуха идёт через хобот.",
+      "option_notes": [
+        "Около 70% воздуха идёт через хобот.",
+        "Около 70% воздуха идёт через хобот.",
+        "Около 70% воздуха идёт через хобот.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-1-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.1"
+      },
+      "type": "single_choice",
+      "prompt": "Слон громко трубит. Какой орган здесь работает как инструмент?",
+      "options": [
+        "Хобот",
+        "Хвост",
+        "Бивень",
+        "Стопа"
+      ],
+      "correct_index": 0,
+      "explanation": "Хобот работает как духовой инструмент.",
+      "option_notes": [
+        null,
+        "Хобот работает как духовой инструмент.",
+        "Хобот работает как духовой инструмент.",
+        "Хобот работает как духовой инструмент."
+      ]
+    },
+    {
+      "id": "ex:slon-2-2-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.2"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем слон машет ушами в жару?",
+      "options": [
+        "Чтобы быстрее идти по песку",
+        "Чтобы стряхнуть воду после реки",
+        "Чтобы остудить кровь в ушах",
+        "Чтобы громче трубить"
+      ],
+      "correct_index": 2,
+      "explanation": "Взмахи охлаждают кровь.",
+      "option_notes": [
+        "Взмахи охлаждают кровь.",
+        "Взмахи охлаждают кровь.",
+        null,
+        "Взмахи охлаждают кровь."
+      ]
+    },
+    {
+      "id": "ex:slon-2-2-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что помогает ушам отдавать тепло?",
+      "options": [
+        "Густая сеть кровеносных сосудов",
+        "Толстый слой жира под кожей",
+        "Крупные потовые железы",
+        "Длинная густая шерсть"
+      ],
+      "correct_index": 0,
+      "explanation": "В ушах много сосудов.",
+      "option_notes": [
+        null,
+        "В ушах много сосудов.",
+        "В ушах много сосудов.",
+        "В ушах много сосудов."
+      ]
+    },
+    {
+      "id": "ex:slon-2-2-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.2"
+      },
+      "type": "single_choice",
+      "prompt": "Холодное утро. Что слон, вероятно, сделает с ушами?",
+      "options": [
+        "Расправит пошире",
+        "Прижмёт их к телу",
+        "Замашет ими чаще",
+        "Опустит в воду"
+      ],
+      "correct_index": 1,
+      "explanation": "В холод уши прижимают, чтобы сберечь тепло.",
+      "option_notes": [
+        "В холод уши прижимают, чтобы сберечь тепло.",
+        null,
+        "В холод уши прижимают, чтобы сберечь тепло.",
+        "В холод уши прижимают, чтобы сберечь тепло."
+      ]
+    },
+    {
+      "id": "ex:slon-2-2-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.2"
+      },
+      "type": "single_choice",
+      "prompt": "Какие звуки слоны слышат особенно хорошо?",
+      "options": [
+        "Очень высокие",
+        "Писк мышей",
+        "Свист летучих мышей",
+        "Очень низкие"
+      ],
+      "correct_index": 3,
+      "explanation": "Слоны сильны в низких частотах.",
+      "option_notes": [
+        "Слоны сильны в низких частотах.",
+        "Слоны сильны в низких частотах.",
+        "Слоны сильны в низких частотах.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-2-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.2"
+      },
+      "type": "single_choice",
+      "prompt": "Что такое инфразвук в этом уроке?",
+      "options": [
+        "Высокий свист, слышный одним собакам",
+        "Очень громкий крик на близком расстоянии",
+        "Низкий звук, который человек не слышит",
+        "Эхо, которое возвращается от скал"
+      ],
+      "correct_index": 2,
+      "explanation": "Инфразвук — ниже порога слуха человека.",
+      "option_notes": [
+        "Инфразвук — ниже порога слуха человека.",
+        "Инфразвук — ниже порога слуха человека.",
+        null,
+        "Инфразвук — ниже порога слуха человека."
+      ]
+    },
+    {
+      "id": "ex:slon-2-2-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.2"
+      },
+      "type": "single_choice",
+      "prompt": "Почему слон расправляет уши, прислушиваясь?",
+      "options": [
+        "Чтобы точнее понять, откуда звук",
+        "Чтобы закрыть глаза от солнца",
+        "Чтобы звук стал намного тише",
+        "Чтобы отогнать насекомых"
+      ],
+      "correct_index": 0,
+      "explanation": "Так слон определяет направление.",
+      "option_notes": [
+        null,
+        "Так слон определяет направление.",
+        "Так слон определяет направление.",
+        "Так слон определяет направление."
+      ]
+    },
+    {
+      "id": "ex:slon-2-2-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2011-acoustic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.2"
+      },
+      "type": "single_choice",
+      "prompt": "На каком расстоянии слоны могут узнавать знакомые голоса?",
+      "options": [
+        "До двадцати метров",
+        "До двух километров",
+        "До ста километров",
+        "Лишь вплотную"
+      ],
+      "correct_index": 1,
+      "explanation": "Опыты показали до двух километров.",
+      "option_notes": [
+        "Опыты показали до двух километров.",
+        null,
+        "Опыты показали до двух километров.",
+        "Опыты показали до двух километров."
+      ]
+    },
+    {
+      "id": "ex:slon-2-3-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.3"
+      },
+      "type": "single_choice",
+      "prompt": "Где кожа слона особенно тонкая?",
+      "options": [
+        "На спине и на макушке",
+        "На подошвах всех ног",
+        "На всей спине и боках",
+        "За ушами и вокруг рта"
+      ],
+      "correct_index": 3,
+      "explanation": "Там кожа почти как бумага.",
+      "option_notes": [
+        "Там кожа почти как бумага.",
+        "Там кожа почти как бумага.",
+        "Там кожа почти как бумага.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-3-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.3"
+      },
+      "type": "single_choice",
+      "prompt": "Чувствует ли слон лёгкое прикосновение к коже?",
+      "options": [
+        "Нет, кожа как мёртвая броня",
+        "Да, кожа очень чувствительна",
+        "Чувствует одними ушами",
+        "Лишь удары большой силы"
+      ],
+      "correct_index": 1,
+      "explanation": "Кожа чуткая, хоть и выглядит грубой.",
+      "option_notes": [
+        "Кожа чуткая, хоть и выглядит грубой.",
+        null,
+        "Кожа чуткая, хоть и выглядит грубой.",
+        "Кожа чуткая, хоть и выглядит грубой."
+      ]
+    },
+    {
+      "id": "ex:slon-2-3-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.3"
+      },
+      "type": "single_choice",
+      "prompt": "Чего нет на коже тела слона?",
+      "options": [
+        "Складок",
+        "Нервов",
+        "Потовых желёз",
+        "Волосков чувств"
+      ],
+      "correct_index": 2,
+      "explanation": "Потовых желёз на теле нет.",
+      "option_notes": [
+        "Потовых желёз на теле нет.",
+        "Потовых желёз на теле нет.",
+        null,
+        "Потовых желёз на теле нет."
+      ]
+    },
+    {
+      "id": "ex:slon-2-3-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.3"
+      },
+      "type": "single_choice",
+      "prompt": "Жарко, а слон лезет в грязь. Зачем?",
+      "options": [
+        "Чтобы охладиться и защитить кожу",
+        "Чтобы спрятать бивни от людей",
+        "Чтобы стать тяжелее и сильнее",
+        "Чтобы согреться перед ночью"
+      ],
+      "correct_index": 0,
+      "explanation": "Грязь охлаждает и защищает.",
+      "option_notes": [
+        null,
+        "Грязь охлаждает и защищает.",
+        "Грязь охлаждает и защищает.",
+        "Грязь охлаждает и защищает."
+      ]
+    },
+    {
+      "id": "ex:slon-2-3-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.3"
+      },
+      "type": "single_choice",
+      "prompt": "Для чего ещё служат складки кожи?",
+      "options": [
+        "Хранят запас пищи",
+        "Заменяют зрение",
+        "Держат бивни",
+        "Помогают охлаждаться"
+      ],
+      "correct_index": 3,
+      "explanation": "Складки помогают регулировать тепло.",
+      "option_notes": [
+        "Складки помогают регулировать тепло.",
+        "Складки помогают регулировать тепло.",
+        "Складки помогают регулировать тепло.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-3-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.3"
+      },
+      "type": "single_choice",
+      "prompt": "Что находится под костями пальцев слона?",
+      "options": [
+        "Твёрдое копыто, как у лошади",
+        "Большая упругая жировая подушка",
+        "Полый костяной шар с воздухом",
+        "Плоская кость во всю подошву"
+      ],
+      "correct_index": 1,
+      "explanation": "Кости опираются на жировую подушку.",
+      "option_notes": [
+        "Кости опираются на жировую подушку.",
+        null,
+        "Кости опираются на жировую подушку.",
+        "Кости опираются на жировую подушку."
+      ]
+    },
+    {
+      "id": "ex:slon-2-3-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.3"
+      },
+      "type": "single_choice",
+      "prompt": "Почему огромный слон ходит почти бесшумно?",
+      "options": [
+        "Он ступает лишь по мягкому мху",
+        "Его ноги не касаются земли",
+        "Подушка в стопе смягчает шаг",
+        "Он ходит только по ночам"
+      ],
+      "correct_index": 2,
+      "explanation": "Жировая подушка гасит удары.",
+      "option_notes": [
+        "Жировая подушка гасит удары.",
+        "Жировая подушка гасит удары.",
+        null,
+        "Жировая подушка гасит удары."
+      ]
+    },
+    {
+      "id": "ex:slon-2-4-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2013-loxodonta",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.4"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько наборов коренных зубов сменяется у слона за жизнь?",
+      "options": [
+        "Шесть",
+        "Один",
+        "Два",
+        "Двадцать"
+      ],
+      "correct_index": 0,
+      "explanation": "Наборов шесть.",
+      "option_notes": [
+        null,
+        "Наборов шесть.",
+        "Наборов шесть.",
+        "Наборов шесть."
+      ]
+    },
+    {
+      "id": "ex:slon-2-4-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.4"
+      },
+      "type": "single_choice",
+      "prompt": "Каким бывает каждый новый коренной зуб?",
+      "options": [
+        "Меньше прежнего",
+        "Точно таким же",
+        "Крупнее прежнего",
+        "Острее клыка"
+      ],
+      "correct_index": 2,
+      "explanation": "Новый зуб крупнее.",
+      "option_notes": [
+        "Новый зуб крупнее.",
+        "Новый зуб крупнее.",
+        null,
+        "Новый зуб крупнее."
+      ]
+    },
+    {
+      "id": "ex:slon-2-4-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/2-50",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.4"
+      },
+      "type": "single_choice",
+      "prompt": "Откуда растёт новый коренной зуб слона?",
+      "options": [
+        "Снизу, как у человека",
+        "Сбоку, из щеки",
+        "Спереди, от бивня",
+        "Сзади, продвигаясь вперёд"
+      ],
+      "correct_index": 3,
+      "explanation": "Зубы идут конвейером сзади.",
+      "option_notes": [
+        "Зубы идут конвейером сзади.",
+        "Зубы идут конвейером сзади.",
+        "Зубы идут конвейером сзади.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-4-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/2-50",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.4"
+      },
+      "type": "single_choice",
+      "prompt": "Что происходит со стёртым зубом?",
+      "options": [
+        "Он отрастает заново",
+        "Его вытесняет следующий",
+        "Он становится бивнем",
+        "Он остаётся навсегда"
+      ],
+      "correct_index": 1,
+      "explanation": "Новый зуб выталкивает старый.",
+      "option_notes": [
+        "Новый зуб выталкивает старый.",
+        null,
+        "Новый зуб выталкивает старый.",
+        "Новый зуб выталкивает старый."
+      ]
+    },
+    {
+      "id": "ex:slon-2-4-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.4"
+      },
+      "type": "single_choice",
+      "prompt": "Почему стирание последнего набора опасно?",
+      "options": [
+        "Слон больше не может жевать пищу",
+        "Слон теряет слух и зрение",
+        "Бивни сразу выпадают",
+        "Хобот перестаёт пить"
+      ],
+      "correct_index": 0,
+      "explanation": "Без зубов не прожить.",
+      "option_notes": [
+        null,
+        "Без зубов не прожить.",
+        "Без зубов не прожить.",
+        "Без зубов не прожить."
+      ]
+    },
+    {
+      "id": "ex:slon-2-4-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-ringling-2008",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.4"
+      },
+      "type": "single_choice",
+      "prompt": "На зубе видны ромбы. Какой это, вероятнее всего, слон?",
+      "options": [
+        "Азиатский",
+        "Мамонт",
+        "Африканский",
+        "Любой телёнок"
+      ],
+      "correct_index": 2,
+      "explanation": "Ромбы — признак африканских.",
+      "option_notes": [
+        "Ромбы — признак африканских.",
+        "Ромбы — признак африканских.",
+        null,
+        "Ромбы — признак африканских."
+      ]
+    },
+    {
+      "id": "ex:slon-2-4-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/2-50",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/proboscidae-morph-rg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.4"
+      },
+      "type": "single_choice",
+      "prompt": "Какими зубами являются бивни?",
+      "options": [
+        "Нижними клыками",
+        "Коренными зубами",
+        "Молочными клыками",
+        "Верхними резцами"
+      ],
+      "correct_index": 3,
+      "explanation": "Бивни — резцы.",
+      "option_notes": [
+        "Бивни — резцы.",
+        "Бивни — резцы.",
+        "Бивни — резцы.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-5-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.5"
+      },
+      "type": "single_choice",
+      "prompt": "Какое чувство у слона, вероятно, развито сильнее других?",
+      "options": [
+        "Зрение",
+        "Вкус",
+        "Обоняние",
+        "Чувство цвета"
+      ],
+      "correct_index": 2,
+      "explanation": "Главное чувство — нюх.",
+      "option_notes": [
+        "Главное чувство — нюх.",
+        "Главное чувство — нюх.",
+        null,
+        "Главное чувство — нюх."
+      ]
+    },
+    {
+      "id": "ex:slon-2-5-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.5"
+      },
+      "type": "single_choice",
+      "prompt": "Слон поднял хобот и крутит кончиком. Что он делает?",
+      "options": [
+        "Ловит запахи издалека",
+        "Греет хобот на солнце",
+        "Сушит его после реки",
+        "Чешет спину сзади"
+      ],
+      "correct_index": 0,
+      "explanation": "Так он нюхает воздух.",
+      "option_notes": [
+        null,
+        "Так он нюхает воздух.",
+        "Так он нюхает воздух.",
+        "Так он нюхает воздух."
+      ]
+    },
+    {
+      "id": "ex:slon-2-5-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.5"
+      },
+      "type": "single_choice",
+      "prompt": "Где ещё, кроме носа, слон разбирает запахи?",
+      "options": [
+        "Чуткими волосками на хвосте",
+        "Особым органом на нёбе",
+        "Кожей на кончиках ушей",
+        "Поверхностью бивней"
+      ],
+      "correct_index": 1,
+      "explanation": "На нёбе есть особый орган.",
+      "option_notes": [
+        "На нёбе есть особый орган.",
+        null,
+        "На нёбе есть особый орган.",
+        "На нёбе есть особый орган."
+      ]
+    },
+    {
+      "id": "ex:slon-2-5-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.5"
+      },
+      "type": "single_choice",
+      "prompt": "Каков глаз взрослого слона по размеру?",
+      "options": [
+        "С футбольный мяч",
+        "С горошину",
+        "Больше головы человека",
+        "Почти как у человека"
+      ],
+      "correct_index": 3,
+      "explanation": "Глаз почти как человеческий.",
+      "option_notes": [
+        "Глаз почти как человеческий.",
+        "Глаз почти как человеческий.",
+        "Глаз почти как человеческий.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-5-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/gajah",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/poole-1998-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.5"
+      },
+      "type": "single_choice",
+      "prompt": "Когда слоны, вероятно, видят лучше всего?",
+      "options": [
+        "В яркий полдень",
+        "Глядя на солнце",
+        "В сумерках",
+        "В полной темноте пещеры"
+      ],
+      "correct_index": 2,
+      "explanation": "Лучше всего — в сумерках.",
+      "option_notes": [
+        "Лучше всего — в сумерках.",
+        "Лучше всего — в сумерках.",
+        null,
+        "Лучше всего — в сумерках."
+      ]
+    },
+    {
+      "id": "ex:slon-2-5-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2009-sanwild",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/poole-2011-acoustic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.5"
+      },
+      "type": "single_choice",
+      "prompt": "Куда уходит часть низкого рокота слона?",
+      "options": [
+        "В землю",
+        "В облака",
+        "В бивни",
+        "В воду рта"
+      ],
+      "correct_index": 0,
+      "explanation": "Часть звука идёт по земле.",
+      "option_notes": [
+        null,
+        "Часть звука идёт по земле.",
+        "Часть звука идёт по земле.",
+        "Часть звука идёт по земле."
+      ]
+    },
+    {
+      "id": "ex:slon-2-5-07",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:slonovedenie/poole-2009-sanwild",
+          "verified": false
+        },
+        {
+          "source_id": "src:slonovedenie/oconnell-rodwell-2007",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: Слоноведение, уровень 2.5"
+      },
+      "type": "single_choice",
+      "prompt": "Чем слоны могут улавливать колебания земли?",
+      "options": [
+        "Хвостом",
+        "Ногами",
+        "Бивнями",
+        "Ресницами"
+      ],
+      "correct_index": 1,
+      "explanation": "Колебания чувствуют ногами.",
+      "option_notes": [
+        "Колебания чувствуют ногами.",
+        null,
+        "Колебания чувствуют ногами.",
+        "Колебания чувствуют ногами."
+      ]
     }
   ],
   "terms": []
