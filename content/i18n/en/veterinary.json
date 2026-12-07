@@ -3,55 +3,6 @@
   "lang": "en",
   "entries": [
     {
-      "id": "lsn:veterinary/chemical-immobilization-and-anesthesia-1",
-      "review": {
-        "status": "draft",
-        "notes": "Перевод на английский (Claude)."
-      },
-      "text": {
-        "kind": "lesson",
-        "title": "1. Etorphine (M99) and thiafentanil (A3080)",
-        "cards": [
-          {
-            "heading": "1. Etorphine (M99) and thiafentanil (A3080)",
-            "body": "### Highly potent opioid agonists\nChemical immobilisation of elephants relies on high-potency semi-synthetic opioids.\n\n**Etorphine hydrochloride (M99):**\n* **Pharmacological profile:** A semi-synthetic opioid derived from thebaine. Analgesic potency 10,000–80,000 times that of morphine. A highly selective agonist of the μ-, κ- and δ-opioid receptors of the CNS.\n* **Dosing in free-ranging elephants:** 2.0–3.0 mg per tonne of body weight (8–12 mg for a 4–5 t bull), because of high stress and the need for rapid induction.\n* **Dosing in captive elephants:** 0.5–1.0 mg/t combined with tranquillisers in a controlled environment.\n* **Pharmacokinetics:** Full induction 7–15 minutes after intramuscular injection.\n\n**Thiafentanil oxalate (A3080):**\n* **Pharmacological profile:** A synthetic opioid of the fentanyl series, 2–3 times more potent than etorphine, with a faster onset.\n* **Dosing:** 1.5–2.5 mg/t.\n* **Advantages:** Induction time of 3–6 minutes (critical when capturing in hilly terrain). Less marked respiratory depression at the peak of induction."
-          },
-          {
-            "heading": "2. Synergistic adjuncts and antagonists",
-            "body": "### Neuroleptics and α₂-agonists\nPure opioids cause psychomotor excitement, muscle rigidity, hypertension and tachycardia. For smooth induction and to cut the opioid dose by 20–35%, synergistic neuroleptics are used:\n\n**Azaperone (a butyrophenone neuroleptic):**\n* The most stable agent for field anaesthesia of elephants.\n* **Dosing:** 1.0–1.5 mg per 1 mg of etorphine (12–15 mg per adult animal).\n* **Mechanism:** Blocks peripheral α₁-adrenoceptors, controls hypertension, relieves opioid muscle rigidity.\n\n**Xylazine hydrochloride (α₂-agonist):**\n* **Dosing:** 50–150 mg per adult as a muscle relaxant and sedative component.\n* **Risk:** Bradycardia; requires monitoring.\n\n**Medetomidine (α₂-agonist):**\n* **Dosing:** 0.01–0.02 mg/kg for deep neuroleptanalgesia.\n\n### Specific antagonists\n**Naltrexone hydrochloride (pure antagonist):**\n* **Pharmacological profile:** A pure, long-acting μ-opioid receptor antagonist.\n* **Dosing:** 100–120 mg per 1 mg of etorphine, or 20–50 mg per 1 mg of thiafentanil.\n* **Administration:** Half the dose IV for immediate neutralisation, the other half SC for prolonged displacement. Full recovery to standing in 1.5–3.0 minutes.\n\n**Diprenorphine (M5050):**\n* **Pharmacological profile:** A mixed agonist–antagonist, 1.25–1.5 mg per 1 mg of etorphine.\n* ⚠️ **Risk of renarcotisation:** Because diprenorphine is cleared faster than etorphine, there is a high risk of the animal falling asleep again 2–6 hours after standing.\n\n[CLINICAL GUIDANCE]\n**Critical rule:**\nNaltrexone gives safe reversal without a risk of renarcotisation. Diprenorphine is used only when naltrexone is not available, with mandatory monitoring for 6 hours after the animal stands."
-          },
-          {
-            "heading": "1. Pleural obliteration and compression collapse",
-            "body": "### The anatomical phenomenon of pleural obliteration\nElephants have no free pleural cavity at all: the visceral and parietal layers of the pleura are replaced by strong fibroelastic connective tissue.\n\n* **Evolutionary adaptation:** The fibrous framework that fixes the lungs to the rib wall and diaphragm withstands high transmural pressure during deep snorkelling (a pressure difference of up to 150 mmHg), preventing capillary barotrauma.\n* 🛑 **Thoracocentesis is strictly forbidden:** Pleural puncture must never be performed! A trocar or needle inserted into an intercostal space will inevitably pierce the lung parenchyma, causing massive haemoptysis and fatal pneumothorax.\n\n### Pathophysiology of positional cardiorespiratory collapse\nWhen an elephant lies down under anaesthesia, the multi-tonne mass of the gastrointestinal tract (500–800 kg) exerts enormous pressure:\n\n1. **Compression of the caudal vena cava (v. cava caudalis):** In lateral or sternal recumbency the gut presses the vena cava against the spine, reducing venous return to the heart by 50–70%. Cardiac output falls and arterial hypotension follows (MAP < 60 mmHg).\n2. **Compression atelectasis:** With the lungs rigidly fixed to the diaphragm, cranial displacement of the gut collapses the caudal lobes of the lower lung, reducing functional residual capacity (FRC) by 40–50%.\n3. **Limit on lateral recumbency:** The maximum safe time for an adult elephant on its side is 30–40 minutes (critical limit 60 minutes). Exceeding it leads to ischaemic compartment syndrome of the limb muscles and hypostatic pulmonary oedema.\n\n[CLINICAL GUIDANCE]\n**Critical prohibition:**\nThoracocentesis must never be performed in elephants! With no free pleural cavity, an inserted needle will inevitably pierce the lung parenchyma and cause fatal pneumothorax."
-          },
-          {
-            "heading": "2. Oxygen therapy and resuscitation protocol",
-            "body": "### Algorithm for managing hypoxia\n**Elephant down → tilt the chest 15–20° → catheter 1.0–1.2 m into the trunk → O₂ (15–30 L/min) → if SpO₂ < 80% or EtCO₂ > 65 mmHg → butorphanol IV (1.0–2.0 mg per 1 mg M99)**\n\n1. **Positioning:** Firm bolsters are placed under the shoulder girdle to create a 15–20° lateral tilt, relieving the caudal vena cava and diaphragm.\n2. **High-flow oxygen insufflation:** A flexible polymer catheter is immediately passed 1.0–1.2 metres into a nasal passage of the trunk, and 100% oxygen is delivered at 15–30 L/min.\n3. **Capnographic monitoring:** EtCO₂ is kept within 45–60 mmHg.\n4. **Partial reversal with butorphanol (managing the “pink elephant”):**\n   * **Mechanism:** Butorphanol tartrate (a mixed μ-antagonist / κ-agonist) displaces etorphine from the μ-receptors of the respiratory centre, relieving hypoxia while keeping sedation through κ-receptor stimulation.\n   * **Dosing:** Given intravenously at 1.0–2.0 mg per 1 mg of etorphine administered. Within 2–4 minutes the respiratory rate rises to 6–10 breaths/min and saturation climbs above 90%.\n5. **Doxapram stimulation:** In persistent apnoea (>90 seconds) the direct analeptic doxapram (0.1–0.2 mg/kg IV) is given to restart the respiratory centre."
-          }
-        ]
-      },
-      "src_hash": "17ba733b1ed1"
-    },
-    {
-      "id": "ex:step-3-8-1-3",
-      "review": {
-        "status": "draft",
-        "notes": "Перевод на английский (Claude)."
-      },
-      "text": {
-        "kind": "choice",
-        "prompt": "What is the maximum safe time for an adult elephant to lie on its side under anaesthesia?",
-        "options": [
-          "10–15 minutes",
-          "30–40 minutes",
-          "60–90 minutes",
-          "120 minutes"
-        ],
-        "explanation": "The maximum safe time for an adult elephant on its side is 30–40 minutes (critical limit 60 minutes). Exceeding it leads to ischaemic compartment syndrome of the limb muscles and hypostatic pulmonary oedema."
-      },
-      "src_hash": "8bccfaf32825"
-    },
-    {
       "id": "lsn:veterinary/chemical-immobilization-and-anesthesia-2",
       "review": {
         "status": "draft",
@@ -247,110 +198,6 @@
         "title": "Terms"
       },
       "src_hash": "e82d33a22df6"
-    },
-    {
-      "id": "tm:step-3-7-1-4#0",
-      "review": {
-        "status": "draft",
-        "notes": "Перевод на английский (Claude)."
-      },
-      "text": {
-        "kind": "term",
-        "term": "Etorphine (M99)",
-        "definition": "A semi-synthetic opioid, 10,000–80,000 times more potent than morphine. Dose: 2.0–3.0 mg/t (wild), 0.5–1.0 mg/t (captive). Induction 7–15 min."
-      },
-      "src_hash": "0bd912b1b09e"
-    },
-    {
-      "id": "tm:step-3-7-1-4#1",
-      "review": {
-        "status": "draft",
-        "notes": "Перевод на английский (Claude)."
-      },
-      "text": {
-        "kind": "term",
-        "term": "Thiafentanil (A3080)",
-        "definition": "A synthetic opioid, 2–3 times more potent than etorphine. Dose: 1.5–2.5 mg/t. Induction 3–6 min."
-      },
-      "src_hash": "a7e53e59979d"
-    },
-    {
-      "id": "tm:step-3-7-1-4#2",
-      "review": {
-        "status": "draft",
-        "notes": "Перевод на английский (Claude)."
-      },
-      "text": {
-        "kind": "term",
-        "term": "Naltrexone",
-        "definition": "A pure μ-receptor antagonist. Dose: 100–120 mg per 1 mg of etorphine. Half IV, half SC. Standing in 1.5–3 min."
-      },
-      "src_hash": "db2447e55f2a"
-    },
-    {
-      "id": "tm:step-3-7-1-4#3",
-      "review": {
-        "status": "draft",
-        "notes": "Перевод на английский (Claude)."
-      },
-      "text": {
-        "kind": "term",
-        "term": "Azaperone",
-        "definition": "A butyrophenone neuroleptic. Dose: 1.0–1.5 mg per 1 mg of etorphine. Blocks α₁-receptors, controls hypertension."
-      },
-      "src_hash": "d948c6c44fbf"
-    },
-    {
-      "id": "tm:step-3-8-1-4#0",
-      "review": {
-        "status": "draft",
-        "notes": "Перевод на английский (Claude)."
-      },
-      "text": {
-        "kind": "term",
-        "term": "Chest tilt",
-        "definition": "A 15–20° lateral tilt with firm bolsters under the shoulder girdle to relieve the caudal vena cava and diaphragm."
-      },
-      "src_hash": "ba3846c557a6"
-    },
-    {
-      "id": "tm:step-3-8-1-4#1",
-      "review": {
-        "status": "draft",
-        "notes": "Перевод на английский (Claude)."
-      },
-      "text": {
-        "kind": "term",
-        "term": "O₂ insufflation",
-        "definition": "A catheter 1.0–1.2 m into the trunk, delivering 100% oxygen at 15–30 L/min."
-      },
-      "src_hash": "9c0bf8cd6245"
-    },
-    {
-      "id": "tm:step-3-8-1-4#2",
-      "review": {
-        "status": "draft",
-        "notes": "Перевод на английский (Claude)."
-      },
-      "text": {
-        "kind": "term",
-        "term": "Butorphanol",
-        "definition": "A mixed μ-antagonist / κ-agonist. Dose: 1.0–2.0 mg per 1 mg of etorphine IV. Relieves hypoxia while keeping sedation."
-      },
-      "src_hash": "f3e3e0aa0883"
-    },
-    {
-      "id": "tm:step-3-8-1-4#3",
-      "review": {
-        "status": "draft",
-        "notes": "Перевод на английский (Claude)."
-      },
-      "text": {
-        "kind": "term",
-        "term": "Doxapram",
-        "definition": "A direct analeptic of the respiratory centre. Dose: 0.1–0.2 mg/kg IV in persistent apnoea >90 seconds."
-      },
-      "src_hash": "a7f2eff493fe"
     },
     {
       "id": "lsn:veterinary/clinical-podiatry-and-foot-care-1",
@@ -641,6 +488,190 @@
         "definition": "A removable polyurethane boot with a 2.5 cm soft pad that isolates a wound. Wear is limited to 6 hours a day."
       },
       "src_hash": "16d1e2a729c7"
+    },
+    {
+      "id": "lsn:veterinary/chemical-immobilization-and-anesthesia-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "An elephant under anaesthesia in the field",
+        "cards": [
+          {
+            "heading": "A field study",
+            "body": "In northern Botswana twenty free-ranging adult African savanna elephants were immobilised. The drug etorphine with hyaluronidase was injected into muscle by dart. The elephants lay down after 8.7 minutes on average, and all were kept lying on their side."
+          },
+          {
+            "heading": "What was monitored",
+            "body": "The heart and chest were listened to, the pulse was felt on the ear, rectal temperature was taken, and breathing and heart rate were counted. In sixteen elephants a pulse oximeter continuously showed pulse rate and blood oxygen saturation."
+          },
+          {
+            "heading": "Waking up",
+            "body": "The effect of etorphine was reversed with diprenorphine. All twenty elephants recovered uneventfully."
+          },
+          {
+            "heading": "Unusual lungs",
+            "body": "The elephant is the only mammal whose pleural space is filled in by connective tissue. The explanation proposed by the physiologist West: this protects the vessels of the pleura from the pressure difference when an elephant breathes through its trunk while deep under water."
+          }
+        ]
+      },
+      "src_hash": "90a962695bbb"
+    },
+    {
+      "id": "ex:vet-immob-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In what position were the wild elephants kept under anaesthesia in the Botswana study (Osofsky, 1997)?",
+        "options": [
+          "On their side",
+          "On their chest",
+          "Standing",
+          "On their back"
+        ],
+        "explanation": "All twenty elephants were kept lying on their side.",
+        "option_notes": [
+          null,
+          "The elephants lay on their side, not on their chest.",
+          "This was immobilisation, not standing sedation.",
+          "No such position is mentioned."
+        ]
+      },
+      "src_hash": "5701b45c0ff5"
+    },
+    {
+      "id": "ex:vet-immob-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the elephant’s chest differ from that of other mammals?",
+        "options": [
+          "The pleural space is filled with tissue",
+          "The lungs are not covered by ribs",
+          "It has no diaphragm",
+          "It has only one lung"
+        ],
+        "explanation": "The elephant’s pleural space is filled in by connective tissue; it is the only such mammal.",
+        "option_notes": [
+          null,
+          "Elephants have ribs.",
+          "Elephants have a diaphragm.",
+          "There are two lungs."
+        ]
+      },
+      "src_hash": "cff9894853ee"
+    },
+    {
+      "id": "tm:step-3-7-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Etorphine (M99)",
+        "definition": "A powerful opioid drug that vets use to immobilise large wild animals, including elephants."
+      },
+      "src_hash": "6bf59c695a5b"
+    },
+    {
+      "id": "tm:step-3-7-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Thiafentanil (A3080)",
+        "definition": "A synthetic opioid drug for immobilising wild animals."
+      },
+      "src_hash": "2a0d338d0e24"
+    },
+    {
+      "id": "tm:step-3-7-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Naltrexone",
+        "definition": "An opioid receptor antagonist: it reverses the effect of opioid drugs."
+      },
+      "src_hash": "32e563aaebc1"
+    },
+    {
+      "id": "tm:step-3-7-1-4#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Azaperone",
+        "definition": "A calming drug (neuroleptic) given before or together with anaesthesia."
+      },
+      "src_hash": "ff1ef5fd3282"
+    },
+    {
+      "id": "tm:step-3-8-1-4#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Chest tilt",
+        "definition": "A position in which the elephant’s chest is propped on bolsters to reduce the pressure of its body weight."
+      },
+      "src_hash": "963ec61b7b7d"
+    },
+    {
+      "id": "tm:step-3-8-1-4#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "O₂ insufflation",
+        "definition": "Delivering oxygen through a tube passed into the trunk."
+      },
+      "src_hash": "d2060e35faf2"
+    },
+    {
+      "id": "tm:step-3-8-1-4#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Butorphanol",
+        "definition": "A mixed-action opioid drug that relieves pain and sedates."
+      },
+      "src_hash": "29f5bed059fd"
+    },
+    {
+      "id": "tm:step-3-8-1-4#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Doxapram",
+        "definition": "A drug that stimulates the respiratory centre."
+      },
+      "src_hash": "664f055c63c2"
     }
   ]
 }

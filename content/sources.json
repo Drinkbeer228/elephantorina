@@ -3171,6 +3171,36 @@
       "rights": "unknown",
       "bibliography_status": "verified",
       "checked_at": "2026-12-07"
+    },
+    {
+      "id": "src:osofsky-1997",
+      "kind": "paper",
+      "title": "A practical anesthesia monitoring protocol for free-ranging adult African elephants (Loxodonta africana)",
+      "authors": [
+        "Osofsky S. A."
+      ],
+      "year": 1997,
+      "doi": "10.7589/0090-3558-33.1.72",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "Osofsky S. A. (1997). A practical anesthesia monitoring protocol for free-ranging adult African elephants (Loxodonta africana). Journal of Wildlife Diseases, 33(1), 72–77. https://doi.org/10.7589/0090-3558-33.1.72",
+      "checked_via": "PubMed: выходные данные и аннотация",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "src:west-2001-pleura",
+      "kind": "paper",
+      "title": "Snorkel breathing in the elephant explains the unique anatomy of its pleura",
+      "authors": [
+        "West J. B."
+      ],
+      "year": 2001,
+      "doi": "10.1016/s0034-5687(01)00203-1",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "citation": "West J. B. (2001). Snorkel breathing in the elephant explains the unique anatomy of its pleura. Respiration Physiology, 126(1), 1–8. https://doi.org/10.1016/s0034-5687(01)00203-1",
+      "checked_via": "PubMed: выходные данные и аннотация",
+      "checked_at": "2026-12-07"
     }
   ]
 }
