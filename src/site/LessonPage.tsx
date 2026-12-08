@@ -3,6 +3,7 @@ import type { Exercise, IntroCard, Term } from '../content-model/types';
 import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
+import { openCourses } from './header';
 import { useT, type Key, type Lang } from './i18n';
 import { hash, href, interleave, optionOrder, reviewPool, termPairRounds, termQuestions, unlockedLessons, type TermPair } from './logic';
 import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
@@ -104,6 +105,7 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
   const unit = isReview ? course.value.units.find((u) => `${REVIEW_PREFIX}${u.id}` === lessonId) : course.value.units.find((u) => u.lessons.some((l) => l.id === lessonId));
   const lesson = isReview && unit ? reviewLesson(unit, dayKey(new Date())) : unit?.lessons.find((l) => l.id === lessonId);
   if (!unit || !lesson) return <NotFound slug={courseSlug} />;
+  if (!openCourses(manifest.value.courses, progress).has(courseSlug)) return <LockedLesson slug={courseSlug} />;
   if (!isReview) {
     const { open, next } = unlockedLessons(course.value, (id) => !!progress.lessons[id]?.done);
     if (!open.has(lesson.id)) return <LockedLesson slug={courseSlug} next={next} />;

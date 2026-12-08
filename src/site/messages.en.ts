@@ -17,6 +17,7 @@ export const en: Record<Key, Msg> = {
   'transfer.bad': 'This is not a transfer code',
   'transfer.confirm': 'Progress on this device will be replaced. Continue?',
   'transfer.done': 'Done: profile moved',
+  'modules.locked': 'Opens after the previous module',
   'nav.glossary': 'Glossary',
   'nav.practice': 'Practice',
   'nav.about': 'About the review',

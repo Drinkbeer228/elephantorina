@@ -710,3 +710,5 @@ h3{font-size:16px;margin:.8em 0 .3em}
 
 .install ol{margin:8px 0 12px;padding-left:22px}.install li{margin:4px 0}
 .install .setrow button:not(.opts-seg button){border:0;background:transparent;padding:0;font:inherit;color:var(--link,inherit);text-decoration:underline;cursor:pointer}
+
+.mpick-card[aria-disabled="true"]{opacity:.55;cursor:default}

@@ -17,6 +17,7 @@ export const ru = {
   'transfer.bad': 'Это не код переноса',
   'transfer.confirm': 'Прогресс на этом устройстве заменится. Продолжить?',
   'transfer.done': 'Готово: профиль перенесён',
+  'modules.locked': 'Откроется после предыдущего модуля',
   'nav.glossary': 'Глоссарий',
   'nav.practice': 'Практика',
   'nav.about': 'О проверке',
