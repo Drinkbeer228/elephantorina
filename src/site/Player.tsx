@@ -1,4 +1,5 @@
 import { useT } from './i18n';
+import { Transfer } from './Transfer';
 import { updateProgress, useProgress } from './state';
 import { AVATARS, NAME_MAX, setPlayer, toAvatar } from './player';
 
@@ -40,6 +41,7 @@ export function PlayerCard() {
         ))}
       </div>
       <p className="small mut">{t('player.public')}</p>
+      <Transfer />
     </section>
   );
 }
