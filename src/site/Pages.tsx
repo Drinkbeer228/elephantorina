@@ -3,6 +3,7 @@ import { LottieScene } from './LottieScene';
 import { useEffect, useMemo, useState } from 'react';
 import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/siteData';
 import { loadArticle, loadArticleTitles, loadCourse, loadGlossary, loadIdMap, loadShown, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
+import { openCourses } from './header';
 import { useT, type Key } from './i18n';
 import { href } from './logic';
 import { IconLock } from './icons';
@@ -67,7 +68,7 @@ function Articles() {
             ) : (
               <details key={a.id} className="liblocked">
                 <summary className="libitem"><span lang={a.titleLang}>{a.title}</span><IconLock size={18} /></summary>
-                <ArticleLock section={a.sec!} course={cm.text.title} />
+                <ArticleLock section={a.sec!} course={cm.text.title} shut={!openCourses(m.courses, p).has(a.sec!.course)} />
               </details>
             ))}
           </details>
@@ -78,12 +79,12 @@ function Articles() {
   );
 }
 
-function ArticleLock({ section, course }: { section: { course: string; unit: string; n: number }; course: string }) {
+function ArticleLock({ section, course, shut }: { section: { course: string; unit: string; n: number }; course: string; shut: boolean }) {
   const { t } = useT();
   return (
     <div className="lockbox">
       <p>{t('article.locked', { n: section.n, course })}</p>
-      <a className="btn" href={href.course(section.course, section.unit)}>{t('article.toSection')}</a>
+      {shut ? <p className="small mut">{t('modules.locked')}</p> : <a className="btn" href={href.course(section.course, section.unit)}>{t('article.toSection')}</a>}
     </div>
   );
 }
@@ -136,7 +137,7 @@ export function ArticlePage({ id }: { id: string }) {
     const c = man.value.courses.find((x) => x.slug === section!.course)!;
     return (
       <Page title={title} back={back}>
-        <ArticleLock section={section!} course={locCourseMeta(c, lm.state === 'ready' ? lm.value : null).text.title} />
+        <ArticleLock section={section!} course={locCourseMeta(c, lm.state === 'ready' ? lm.value : null).text.title} shut={!openCourses(man.value.courses, p).has(c.slug)} />
       </Page>
     );
   }

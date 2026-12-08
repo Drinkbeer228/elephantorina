@@ -6,7 +6,7 @@ import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, 
 import { IconArrowLeft, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, type Pose } from './icons';
 import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
 import { GOALS, goalOf } from './gamify';
-import { courseColor, unitProgress } from './header';
+import { courseColor, unitProgress, openCourses } from './header';
 import { LottieScene } from './LottieScene';
 import { ModulePicker } from './ModulePicker';
 import { PlayerCard } from './Player';
@@ -50,7 +50,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   useEffect(() => { setActiveUnitId(''); setOpen(null); }, [chosen]);
   useEffect(() => { if (open) window.setTimeout(() => document.getElementById(`pop-${open}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, [open]);
-  useEffect(() => { if (getProgress().course !== chosen) updateProgress((x) => ({ ...x, course: chosen })); }, [chosen]);
+  const shut = man.state === 'ready' && !openCourses(man.value.courses, p).has(chosen);
+  useEffect(() => { if (man.state === 'ready' && !shut && getProgress().course !== chosen) updateProgress((x) => ({ ...x, course: chosen })); }, [chosen, man.state, shut]);
   useEffect(() => {
     if (c.state !== 'ready') return;
     if (unit) {
@@ -86,7 +87,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const ov = ovr.state === 'ready' ? ovr.value : null;
   const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
 
-  const { open: openLessons } = unlockedLessons(course, (id) => !!p.lessons[id]?.done);
+  const openLessons = shut ? new Set<string>() : unlockedLessons(course, (id) => !!p.lessons[id]?.done).open;
   const nodes: NodeInfo[] = [];
   course.units.forEach((u, ui) => {
     // Кубок стоит в конце раздела всегда, когда в разделе хватает заданий; открывается по мере прохождения.
@@ -299,7 +300,7 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
       </Page>
     );
   }
-  if (!unitReached(course, unit.id, (id) => !!p.lessons[id]?.done)) {
+  if (!openCourses(man.value.courses, p).has(course.slug) || !unitReached(course, unit.id, (id) => !!p.lessons[id]?.done)) {
     return (
       <Page back={{ to: href.course(course.slug), label: t('guide.back') }}>
         <div className="state">{t('guide.locked')}</div>

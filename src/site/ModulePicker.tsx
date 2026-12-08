@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import type { ManifestCourse } from '../content-model/siteData';
 import { loadLangManifest, useAsync } from './data';
-import { courseColor, courseProgress } from './header';
+import { courseColor, courseProgress, openCourses } from './header';
 import { useT } from './i18n';
-import { IconCheck } from './icons';
+import { IconCheck, IconLock } from './icons';
 import { locCourseMeta } from './localize';
 import { href } from './logic';
 import { useProgress } from './state';
@@ -12,6 +12,7 @@ import { useProgress } from './state';
 export function ModulePicker({ courses, current, onClose }: { courses: ManifestCourse[]; current: string; onClose: () => void }) {
   const { t, lang } = useT();
   const p = useProgress();
+  const open = openCourses(courses, p);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const curRef = useRef<HTMLAnchorElement>(null);
@@ -47,11 +48,12 @@ export function ModulePicker({ courses, current, onClose }: { courses: ManifestC
             <a
               key={c.id}
               ref={isCur ? curRef : undefined}
-              href={href.course(c.slug)}
+              href={open.has(c.slug) ? href.course(c.slug) : undefined}
+              aria-disabled={!open.has(c.slug)}
               className={`mpick-card${isCur ? ' cur' : ''}`}
               style={{ ['--cc' as string]: courseColor(i) }}
               aria-current={isCur ? 'true' : undefined}
-              onClick={onClose}
+              onClick={open.has(c.slug) ? onClose : undefined}
             >
               <span className="mpick-top">
                 <span className="mpick-n">{t('modules.n', { n: i + 1 })}</span>
@@ -60,7 +62,7 @@ export function ModulePicker({ courses, current, onClose }: { courses: ManifestC
               <span className="mpick-title" {...(lang !== 'ru' && !loc.translated ? { lang: 'ru' } : {})}>{loc.text.title}</span>
               <span className="mpick-track"><i style={{ width: `${prog.pct}%` }} /></span>
               <span className="mpick-go">
-                {isCur ? <><IconCheck size={14} /> {t('modules.here')}</> : t('path.jumpHere')}
+                {!open.has(c.slug) ? <><IconLock size={14} /> {t('modules.locked')}</> : isCur ? <><IconCheck size={14} /> {t('modules.here')}</> : t('path.jumpHere')}
               </span>
             </a>
           );
