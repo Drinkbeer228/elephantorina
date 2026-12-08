@@ -712,3 +712,171 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .install .setrow button:not(.opts-seg button){border:0;background:transparent;padding:0;font:inherit;color:var(--link,inherit);text-decoration:underline;cursor:pointer}
 
 .mpick-card[aria-disabled="true"]{opacity:.55;cursor:default}
+
+/* ── Персонажи-слоны на экране «Путь» ── */
+.unit{overflow-x:clip}
+.cast-slot{position:absolute;top:44%;transform:translateY(-50%);pointer-events:none;z-index:1;transition:opacity .18s ease}
+.cast-slot.side-l{right:calc(100% + 20px)}
+.cast-slot.side-r{left:calc(100% + 20px)}
+.cast-slot.dimmed{opacity:.42}
+
+.path-cast{display:inline-flex;align-items:flex-end;justify-content:center;pointer-events:none;user-select:none}
+.path-cast-inner{display:inline-flex;transform-origin:50% 88%;transition:transform .2s ease}
+.path-cast.flip .path-cast-inner{transform:scaleX(-1)}
+.pc-svg{display:block;overflow:visible;height:auto}
+.pc-svg g,.pc-svg path,.pc-svg circle,.pc-svg rect,.pc-svg ellipse{transform-box:view-box}
+.pc-svg .pc-satchel-tool{transform-box:fill-box;transform-origin:50% 100%}
+.pc-svg .pc-satchel-lid{transform-box:fill-box;transform-origin:50% 20%}
+.pc-svg .pc-gear{transform-box:fill-box;transform-origin:50% 50%}
+.pc-svg .pc-dog-tail{transform-box:fill-box;transform-origin:0% 100%}
+.pc-svg .pc-dog-body{transform-box:fill-box;transform-origin:50% 100%}
+.pc-svg .pc-dog-head{transform-box:fill-box;transform-origin:50% 85%}
+.pc-svg .pc-page{transform-box:fill-box;transform-origin:0% 50%}
+[data-theme="dark"] .pc-shadow{fill:rgba(0,0,0,.38)}
+@media (prefers-color-scheme:dark){[data-theme="auto"] .pc-shadow{fill:rgba(0,0,0,.38)}}
+
+.unit-sep{position:relative}
+.unit-sep.has-cast{padding-top:62px}
+.unit-sep-cast{position:absolute;top:-6px;pointer-events:none;z-index:2}
+.unit-sep-cast.side-left{left:20px}
+.unit-sep-cast.side-right{right:20px}
+.unit-sep-cast .path-cast-peek .pc-svg{width:96px}
+.unit-sep-cast .path-cast-sit .pc-svg{width:96px}
+.unit-sep-cast .path-cast-peek{transform:translateY(4px)}
+
+.next-module.has-cast{position:relative;margin-top:52px}
+.next-module-peek{position:absolute;top:-54px;right:20px;pointer-events:none;z-index:2}
+.next-module-peek .pc-svg{width:96px}
+.path-end{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 16px 36px}
+.path-end .pc-svg{width:98px}
+
+/* Базовая микрожизнь с естественными паузами покоя и рассинхронизацией */
+@keyframes pc-blink{0%,88%,95%,100%{transform:scaleY(1)}91.5%{transform:scaleY(.08)}}
+@keyframes pc-ear-f{0%,42%,74%,100%{transform:rotate(0deg)}54%{transform:rotate(4deg)}64%{transform:rotate(-1.5deg)}}
+@keyframes pc-ear-b{0%,42%,74%,100%{transform:rotate(0deg)}54%{transform:rotate(-3.5deg)}64%{transform:rotate(1deg)}}
+@keyframes pc-tail{0%,56%,88%,100%{transform:rotate(0deg)}66%{transform:rotate(7deg)}76%{transform:rotate(-5deg)}}
+@keyframes pc-tuft{0%,46%,86%,100%{transform:rotate(0deg)}60%{transform:rotate(3.5deg)}72%{transform:rotate(-2deg)}}
+
+.path-cast .pc-eyes{animation:pc-blink 6.8s ease-in-out var(--pc-eye-delay,0s) infinite}
+.path-cast .pc-ear-front{animation:pc-ear-f 7.4s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast .pc-ear-back{animation:pc-ear-b 7.4s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast .pc-tail{animation:pc-tail 8.3s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast .pc-tuft{animation:pc-tuft 9.5s ease-in-out var(--pc-eye-delay,0s) infinite}
+
+/* 1. Исследователь: пишет в блокноте, затем поднимает голову и осматривается */
+@keyframes pc-res-head{0%,48%,86%,100%{transform:rotate(2deg)}58%,76%{transform:rotate(-7deg)}}
+@keyframes pc-res-pupils{0%,50%,84%,100%{transform:translate(0,0)}58%,76%{transform:translate(1.1px,-.9px)}}
+@keyframes pc-res-trunk{0%,12%,48%,100%{transform:rotate(0deg)}20%{transform:rotate(5deg)}28%{transform:rotate(-1deg)}36%{transform:rotate(5deg)}42%{transform:rotate(1deg)}}
+@keyframes pc-res-pencil{0%,12%,48%,100%{transform:translate(0,0) rotate(0deg)}20%{transform:translate(2px,1.5px) rotate(-6deg)}28%{transform:translate(-1px,.5px) rotate(4deg)}36%{transform:translate(2px,2px) rotate(-5deg)}}
+@keyframes pc-res-book{0%,12%,50%,100%{transform:rotate(0deg)}24%,42%{transform:rotate(-2deg)}}
+.path-cast[data-role="researcher"] .pc-head{animation:pc-res-head 10.6s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="researcher"] .pc-pupils{animation:pc-res-pupils 10.6s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="researcher"] .pc-trunk{animation:pc-res-trunk 10.6s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="researcher"] .pc-pencil{animation:pc-res-pencil 10.6s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="researcher"] .pc-notebook{animation:pc-res-book 10.6s ease-in-out var(--pc-delay,0s) infinite}
+
+/* 2. Врач: наклоняется к чемоданчику, перебирает инструменты, затем ободряюще машет */
+@keyframes pc-doc-torso{0%,20%,66%,100%{transform:rotate(0deg)}30%,56%{transform:rotate(3.5deg)}}
+@keyframes pc-doc-head{0%,20%,64%,86%,100%{transform:rotate(0deg)}30%,54%{transform:rotate(6.5deg)}72%,79%{transform:rotate(-3.5deg)}}
+@keyframes pc-doc-trunk{0%,20%,62%,86%,100%{transform:rotate(0deg)}30%,54%{transform:rotate(9deg)}70%,80%{transform:rotate(-9deg)}}
+@keyframes pc-doc-lid{0%,24%,62%,100%{transform:rotate(0deg)}32%,54%{transform:rotate(-13deg)}}
+@keyframes pc-doc-tool{0%,26%,60%,100%{transform:translateY(0) rotate(0deg);opacity:.85}36%,52%{transform:translateY(-4px) rotate(6deg);opacity:1}}
+@keyframes pc-doc-steth{0%,22%,64%,100%{transform:rotate(0deg)}34%{transform:rotate(4deg)}52%{transform:rotate(-2deg)}}
+.path-cast[data-role="doctor"] .pc-torso{animation:pc-doc-torso 11.4s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="doctor"] .pc-head{animation:pc-doc-head 11.4s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="doctor"] .pc-trunk{animation:pc-doc-trunk 11.4s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="doctor"] .pc-satchel-lid{animation:pc-doc-lid 11.4s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="doctor"] .pc-satchel-tool{animation:pc-doc-tool 11.4s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="doctor"] .pc-steth{animation:pc-doc-steth 11.4s ease-in-out var(--pc-delay,0s) infinite}
+
+/* 3. Механик: наклоняется вперёд, крутит гаечным ключом, шестерёнка проворачивается */
+@keyframes pc-mech-torso{0%,22%,68%,100%{transform:rotate(0deg)}32%,58%{transform:rotate(4.5deg)}}
+@keyframes pc-mech-head{0%,22%,68%,100%{transform:rotate(0deg)}32%,58%{transform:rotate(3.5deg)}}
+@keyframes pc-mech-trunk{0%,24%,66%,100%{transform:rotate(0deg)}34%{transform:rotate(10deg)}44%{transform:rotate(-3deg)}54%{transform:rotate(11deg)}}
+@keyframes pc-mech-wrench{0%,24%,66%,100%{transform:rotate(0deg)}34%{transform:rotate(12deg)}44%{transform:rotate(-6deg)}54%{transform:rotate(13deg)}}
+@keyframes pc-mech-gear{0%,28%{transform:rotate(0deg)}64%,100%{transform:rotate(90deg)}}
+.path-cast[data-role="mechanic"] .pc-torso{animation:pc-mech-torso 9.8s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="mechanic"] .pc-head{animation:pc-mech-head 9.8s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="mechanic"] .pc-trunk{animation:pc-mech-trunk 9.8s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="mechanic"] .pc-wrench{animation:pc-mech-wrench 9.8s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="mechanic"] .pc-gear{animation:pc-mech-gear 9.8s ease-in-out var(--pc-delay,0s) infinite}
+
+/* 4. Садовник: наклоняет лейку, капли падают на росток, росток живо колышется */
+@keyframes pc-gard-torso{0%,22%,70%,100%{transform:rotate(0deg)}32%,60%{transform:rotate(3.2deg)}}
+@keyframes pc-gard-trunk{0%,22%,68%,100%{transform:rotate(0deg)}32%,58%{transform:rotate(8deg)}}
+@keyframes pc-gard-can{0%,22%,68%,100%{transform:rotate(0deg)}32%,58%{transform:rotate(13deg)}}
+@keyframes pc-gard-drop{0%,30%{transform:translateY(-3px);opacity:0}38%{opacity:.95}58%{transform:translateY(13px);opacity:.9}64%,100%{transform:translateY(16px);opacity:0}}
+@keyframes pc-gard-sprout{0%,34%,78%,100%{transform:rotate(0deg) scale(1)}46%{transform:rotate(-6deg) scale(1.04)}58%{transform:rotate(6deg) scale(1.06)}68%{transform:rotate(-2deg) scale(1.02)}}
+.path-cast[data-role="gardener"] .pc-torso{animation:pc-gard-torso 11.8s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="gardener"] .pc-trunk{animation:pc-gard-trunk 11.8s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="gardener"] .pc-can{animation:pc-gard-can 11.8s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="gardener"] .pc-drop-1{animation:pc-gard-drop 11.8s ease-in var(--pc-delay,0s) infinite}
+.path-cast[data-role="gardener"] .pc-drop-2{animation:pc-gard-drop 11.8s ease-in calc(var(--pc-delay,0s) + .22s) infinite}
+.path-cast[data-role="gardener"] .pc-drop-3{animation:pc-gard-drop 11.8s ease-in calc(var(--pc-delay,0s) + .44s) infinite}
+.path-cast[data-role="gardener"] .pc-sprout{animation:pc-gard-sprout 11.8s ease-in-out var(--pc-delay,0s) infinite}
+
+/* 5. Путешественник: поправляет рюкзак, приподнимает карту и оглядывается */
+@keyframes pc-trav-pack{0%,12%,42%,100%{transform:translateY(0) rotate(0deg)}20%{transform:translateY(-3px) rotate(-3deg)}27%{transform:translateY(-.5px) rotate(1deg)}34%{transform:translateY(-2.5px) rotate(-2deg)}}
+@keyframes pc-trav-torso{0%,12%,44%,100%{transform:translateY(0)}22%,34%{transform:translateY(-1.2px)}}
+@keyframes pc-trav-head{0%,40%,82%,100%{transform:rotate(0deg)}50%{transform:rotate(-5.5deg)}66%{transform:rotate(5deg)}}
+@keyframes pc-trav-pupils{0%,40%,82%,100%{transform:translateX(0)}50%{transform:translateX(-1.2px)}66%{transform:translateX(1.2px)}}
+@keyframes pc-trav-map{0%,38%,80%,100%{transform:rotate(0deg) translateY(0)}48%,70%{transform:rotate(-5deg) translateY(-1.5px)}}
+@keyframes pc-trav-peek{0%,16%,82%,100%{transform:translateY(2px)}28%,70%{transform:translateY(-2px)}}
+.path-cast[data-role="traveler"] .pc-backpack{animation:pc-trav-pack 10.2s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="traveler"] .pc-torso{animation:pc-trav-torso 10.2s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="traveler"] .pc-head{animation:pc-trav-head 10.2s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="traveler"] .pc-pupils{animation:pc-trav-pupils 10.2s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="traveler"] .pc-map{animation:pc-trav-map 10.2s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="traveler"] .pc-peek-body{animation:pc-trav-peek 10.2s ease-in-out var(--pc-delay,0s) infinite}
+
+/* 6. Слон с собачкой: гладит щенка хоботом, щенок виляет хвостом и радуется */
+@keyframes pc-dog-head-el{0%,16%,68%,100%{transform:rotate(0deg)}28%,56%{transform:rotate(4deg)}}
+@keyframes pc-dog-trunk{0%,16%,66%,100%{transform:rotate(0deg)}28%{transform:rotate(8.5deg)}38%{transform:rotate(1.5deg)}48%{transform:rotate(8.5deg)}58%{transform:rotate(2deg)}}
+@keyframes pc-dog-tail{0%,12%,68%,100%{transform:rotate(0deg)}22%,34%,46%,58%{transform:rotate(16deg)}28%,40%,52%{transform:rotate(-10deg)}}
+@keyframes pc-dog-pup{0%,16%,66%,100%{transform:rotate(0deg)}28%,56%{transform:rotate(-7.5deg)}}
+@keyframes pc-dog-body{0%,24%,58%,100%{transform:translateY(0)}36%,48%{transform:translateY(-1.8px)}}
+@keyframes pc-heart{0%,18%,72%,100%{transform:scale(.82) translateY(0);opacity:.45}34%,54%{transform:scale(1.16) translateY(-4px);opacity:1}}
+.path-cast[data-role="dogFriend"] .pc-head{animation:pc-dog-head-el 9.2s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="dogFriend"] .pc-trunk{animation:pc-dog-trunk 9.2s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="dogFriend"] .pc-dog-tail{animation:pc-dog-tail 9.2s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="dogFriend"] .pc-dog-head{animation:pc-dog-pup 9.2s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="dogFriend"] .pc-dog-body{animation:pc-dog-body 9.2s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="dogFriend"] .pc-heart{animation:pc-heart 9.2s ease-in-out var(--pc-delay,0s) infinite}
+
+/* 7. Читатель: водит глазами по строкам и переворачивает страницу */
+@keyframes pc-read-head{0%,58%,84%,100%{transform:rotate(0deg)}66%,74%{transform:rotate(4deg)}}
+@keyframes pc-read-pupils{0%,34%,68%,100%{transform:translateX(0)}12%{transform:translateX(-.9px)}26%{transform:translateX(.9px)}}
+@keyframes pc-read-trunk{0%,34%,62%,100%{transform:rotate(0deg)}44%,52%{transform:rotate(-7.5deg)}}
+@keyframes pc-read-page{0%,38%{transform:scaleX(1) translateY(0);opacity:0}41%{transform:scaleX(1) translateY(0);opacity:1}50%{transform:scaleX(.12) translateY(-2.5px);opacity:1}59%{transform:scaleX(-1) translateY(0);opacity:.95}64%,100%{transform:scaleX(-1) translateY(0);opacity:0}}
+.path-cast[data-role="reader"] .pc-head{animation:pc-read-head 12.4s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="reader"] .pc-pupils{animation:pc-read-pupils 12.4s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="reader"] .pc-trunk{animation:pc-read-trunk 12.4s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="reader"] .pc-page{animation:pc-read-page 12.4s ease-in-out var(--pc-delay,0s) infinite}
+
+/* 8. Наблюдатель: подносит подзорную трубу к глазу и осматривает окрестности */
+@keyframes pc-obs-peek{0%,18%,80%,100%{transform:translateY(2px)}28%,70%{transform:translateY(-2.2px)}}
+@keyframes pc-obs-trunk{0%,20%,78%,100%{transform:rotate(0deg) translateY(0)}32%,68%{transform:rotate(-10deg) translateY(-3px)}}
+@keyframes pc-obs-head{0%,26%,76%,100%{transform:rotate(0deg)}38%{transform:rotate(-5.5deg)}56%{transform:rotate(4.5deg)}}
+@keyframes pc-obs-scope{0%,20%,78%,100%{transform:rotate(0deg)}32%,68%{transform:rotate(7deg)}}
+.path-cast[data-role="observer"] .pc-peek-body{animation:pc-obs-peek 11.1s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="observer"] .pc-trunk{animation:pc-obs-trunk 11.1s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="observer"] .pc-head{animation:pc-obs-head 11.1s ease-in-out var(--pc-delay,0s) infinite}
+.path-cast[data-role="observer"] .pc-spyglass{animation:pc-obs-scope 11.1s ease-in-out var(--pc-delay,0s) infinite}
+
+@media(max-width:520px){
+  .cast-slot.side-l{right:calc(100% + 14px)}
+  .cast-slot.side-r{left:calc(100% + 14px)}
+  .path-cast-node .pc-svg{width:84px}
+  .path-cast-node[data-role="dogFriend"] .pc-svg{width:94px}
+  .unit-sep.has-cast{padding-top:56px}
+  .unit-sep-cast{top:-4px}
+  .unit-sep-cast.side-left{left:12px}
+  .unit-sep-cast.side-right{right:12px}
+  .unit-sep-cast .pc-svg{width:84px}
+  .next-module-peek{right:14px;top:-48px}
+  .next-module-peek .pc-svg{width:84px}
+}
+@media(prefers-reduced-motion:reduce){
+  .path-cast,.path-cast *{animation:none!important}
+}
+

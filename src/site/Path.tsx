@@ -3,7 +3,9 @@ import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/si
 import { shownStatus } from '../content-model/status';
 import type { Term } from '../content-model/types';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
-import { IconArrowLeft, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, type Pose } from './icons';
+import { IconArrowLeft, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot } from './icons';
+import { PathCharacter } from './PathCharacters';
+import { planPathCast, tagOnRightForNode } from './pathCast';
 import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
 import { GOALS, goalOf } from './gamify';
 import { courseColor, unitProgress, openCourses } from './header';
@@ -20,7 +22,6 @@ import { CHEST_XP, LESSON_XP, REPEAT_XP, mistakeCount, openChest, streak, type P
 import { THEMES, setTheme, useTheme, type Theme } from './theme';
 import { CountsBar, ErrorBox, LangSwitch, Loading, Page, Sheet, StatusBadge, TransBadge } from './ui';
 
-const UNIT_POSES: Pose[] = ['onward', 'hello', 'curious', 'explain', 'joy', 'threeq', 'thinking', 'side'];
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
 export const REVIEW_PREFIX = 'review:';
@@ -122,6 +123,17 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const activeColor = courseColor(moduleN - 1 + Math.max(0, activeUi));
   const activeUt = locUnitTitle(activeUnit, ov);
 
+  let castCursor = 0;
+  const castPlans = planPathCast(
+    course.units.map((u, ui) => {
+      const mine = nodes.filter((n) => n.unitIndex === ui);
+      const currentNodeIndex = mine.findIndex((n) => n.id === current?.id);
+      const waveOffsets = mine.map((_, i) => waveOffset(castCursor + i));
+      castCursor += mine.length;
+      return { id: u.id, nodeCount: mine.length, currentNodeIndex, waveOffsets };
+    }),
+  );
+
 
 
   return (
@@ -154,8 +166,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         const mine = nodes.filter((n) => n.unitIndex === ui);
         const before = nodes.filter((n) => n.unitIndex < ui).length;
         const color = courseColor(moduleN - 1 + ui);
-        const unitHasCur = mine.some((n) => n.id === current?.id);
-        const mascotNodeIdx = !unitHasCur && mine.length >= 2 ? Math.floor(mine.length / 2) : -1;
+        const plan = castPlans[ui]!;
         const PAD_TOP = 20;
         const NODE_H = 76;
         const NODE_GAP = 20;
@@ -171,7 +182,18 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         return (
           <section key={u.id} id={u.id} className="unit" style={{ ['--unit' as string]: color }}>
             {ui > 0 && (
-              <div className="unit-sep">
+              <div className={`unit-sep${plan.separator ? ' has-cast' : ''}`}>
+                {plan.separator && (
+                  <span className={`unit-sep-cast side-${plan.separator.side}`} aria-hidden="true">
+                    <PathCharacter
+                      role={plan.separator.role}
+                      side={plan.separator.side}
+                      attitude={plan.separator.attitude}
+                      variant="separator"
+                      phase={ui * 5 + 1}
+                    />
+                  </span>
+                )}
                 <h2 {...(lang !== 'ru' && !locUnitTitle(u, ov).translated ? { lang: 'ru' } : {})}>{locUnitTitle(u, ov).text}</h2>
               </div>
             )}
@@ -194,20 +216,19 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
               {mine.map((n, i) => {
                 const off = waveOffset(before + i);
                 const isCur = current?.id === n.id;
-                const isUnitMascot = i === mascotNodeIdx;
+                const nodeCast = plan.nodes[i];
                 const isOpen = open === n.id;
                 const title = n.kind === 'chest' ? t('path.chest') : n.kind === 'review' ? t('path.reviewTitle') : displayLessonTitle(n.lesson!, ov, n.indexInUnit, lang, t).text;
                 const ruNode = false;
                 const go = href.lesson(course.slug, n.id);
                 const rec = p.lessons[n.id];
-                const mascotOnLeft = off >= 0;
-                const tagOnRight = (isCur || isUnitMascot) ? mascotOnLeft : off < 0;
+                const tagOnRight = tagOnRightForNode(off, nodeCast);
                 const nodeKindClass = n.kind === 'chest' ? `chest${n.done ? ' opened' : n.locked ? ' locked' : ' ready'}` : n.kind === 'review' ? (n.locked ? 'review locked' : 'review') : n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo';
                 return (
                   <div key={n.id} className={`nodebox${isCur ? ' cur' : ''}${isOpen ? ' open' : ''}`} style={{ left: off }}>
-                    {(isCur || isUnitMascot) && (
-                      <span className="mascot-slot" style={mascotOnLeft ? { right: 'calc(100% + 18px)' } : { left: 'calc(100% + 18px)' }}>
-                        <Mascot pose={isCur ? 'onward' : UNIT_POSES[ui % UNIT_POSES.length]!} size={86} anim={isCur ? 'idle' : 'none'} />
+                    {nodeCast && (
+                      <span className={`cast-slot side-${nodeCast.side === 'left' ? 'l' : 'r'}${isOpen ? ' dimmed' : ''}`} aria-hidden="true">
+                        <PathCharacter role={nodeCast.role} side={nodeCast.side} attitude={nodeCast.attitude} variant="node" phase={before + i} />
                       </span>
                     )}
                     <button
@@ -260,14 +281,20 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         );
       })}
       {next && nm ? (
-        <section className="next-module">
+        <section className="next-module has-cast">
+          <span className="next-module-peek" aria-hidden="true">
+            <PathCharacter role="observer" side="right" attitude="peek" variant="end" phase={9} />
+          </span>
           <span className="next-module-tag">{t('path.next')}</span>
           <h2>{t('modules.n', { n: moduleN + 1 })}</h2>
           <p {...(lang !== 'ru' && !nm.translated ? { lang: 'ru' } : {})}>{nm.text.title}</p>
           <a className="btn" href={href.course(next.slug)} onClick={() => window.scrollTo(0, 0)}>{t('path.next')}</a>
         </section>
       ) : (
-        <div className="center" style={{ padding: '10px 0 30px' }}><p className="mut small">{t('path.end')}</p></div>
+        <div className="path-end center">
+          <PathCharacter role="reader" side="left" attitude="sit" variant="end" phase={11} />
+          <p className="mut small">{t('path.end')}</p>
+        </div>
       )}
       {scrolled && (
         <div className="to-top">
