@@ -30,6 +30,16 @@ export function getBolusPlacement(nodes: readonly BolusNodeRef[]): BolusPlacemen
   return { anchorId: BOLUS_START_ID, onCompletedNode: false, nodeIndex: -1 };
 }
 
+/**
+ * Finds the next active main-path lesson ID (excluding optional section reviews and chests,
+ * which never block progression and must not hijack the active "Start" ring).
+ */
+export function getCurrentLessonId(
+  nodes: readonly (BolusNodeRef & { locked: boolean })[],
+): string | undefined {
+  return nodes.find((n) => n.kind === 'lesson' && !n.done && !n.locked)?.id;
+}
+
 export type BolusAnchorMap = Record<string, string>;
 
 export function loadBolusAnchors(storage?: Pick<Storage, 'getItem'> | null): BolusAnchorMap {

@@ -1101,3 +1101,200 @@ h3{font-size:16px;margin:.8em 0 .3em}
   .pc-ear-front, .pc-tail, .pc-pupils, .bolus-squash, .bolus-sprout,
   .bolus-shadow, .bolus-stick, .bolus-sack { animation: none !important; }
 }
+/* ============================================================
+   Module 1 «Кто такой слон» — visual upgrade
+   Drop-in: append to src/site/site.css (no JSX changes needed)
+   Keyframes prefixed ev1- to avoid collisions.
+   ============================================================ */
+
+/* ---------- 1. Уровни-узлы ---------- */
+
+/* Пульсирующее свечение текущего урока */
+@keyframes ev1-glow {
+  from { opacity: .45; transform: scale(.94); }
+  to   { opacity: .95; transform: scale(1.08); }
+}
+.nodebox.cur::before {
+  content: '';
+  position: absolute;
+  inset: -16px -14px -18px;
+  border-radius: 50%/47%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--unit, var(--green)) 38%, transparent),
+    color-mix(in srgb, var(--unit, var(--green)) 12%, transparent) 62%,
+    transparent 75%);
+  animation: ev1-glow 1.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.nodebox.cur { z-index: 5; }
+
+/* Кольцо-«спиннер» → мягкий бегущий акцент */
+.nodebox .ring {
+  border: none;
+  inset: -9px -12px;
+}
+.nodebox .ring i {
+  inset: 0;
+  border-width: 4px;
+  border-radius: 50%/47%;
+  border-color: transparent;
+  border-top-color: color-mix(in srgb, var(--unit, var(--green2)) 80%, #fff);
+  border-right-color: color-mix(in srgb, var(--unit, var(--green2)) 45%, transparent);
+  animation: ev1-ring-spin 2.6s linear infinite;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--unit, var(--green)) 55%, transparent));
+}
+@keyframes ev1-ring-spin { to { transform: rotate(330deg); } }
+
+/* Пройденный урок: тёплый «золотой» ободок заслуги */
+.node.done {
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.32),
+    inset 0 -3px 0 rgba(0,0,0,.14),
+    0 0 0 3px color-mix(in srgb, var(--gold) 65%, transparent),
+    0 9px 0 var(--nd),
+    0 14px 12px rgba(15,23,42,.15);
+}
+
+/* Узел, на котором сейчас стоит игрок (Болюс): чёткий изумрудный акцент и скрытие перекрытой галочки */
+.nodebox.has-bolus::before {
+  content: '';
+  position: absolute;
+  inset: -12px -12px -14px;
+  border-radius: 50%/47%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--green2) 34%, transparent),
+    color-mix(in srgb, var(--green2) 10%, transparent) 64%,
+    transparent 78%);
+  pointer-events: none;
+}
+.nodebox.has-bolus > .node {
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.36),
+    inset 0 -3px 0 rgba(0,0,0,.16),
+    0 0 0 3px var(--green2),
+    0 0 14px color-mix(in srgb, var(--green2) 45%, transparent),
+    0 9px 0 var(--nd),
+    0 14px 14px rgba(15,23,42,.20);
+}
+.nodebox.has-bolus > .node svg { opacity: 0; }
+.node-tag.has-bolus {
+  border-color: color-mix(in srgb, var(--green2) 65%, var(--line));
+  background: color-mix(in srgb, var(--green2) 9%, var(--surface));
+}
+.node-tag-here { color: var(--green2); font-weight: 800; }
+
+/* Заблокированный — чуть глубже приглушён */
+.node.todo.locked, .node.locked { filter: saturate(.55); }
+.node.todo.locked svg, .node.locked svg { opacity: .7; }
+
+/* Ховер: узел приподнимается */
+.node { transition: transform .12s ease, box-shadow .12s ease, filter .12s ease; }
+.nodebox:not(.open) > .node:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.04);
+}
+
+/* Путь-тропа: «поток» пунктира вперёд, пройденное — с мягким свечением */
+@keyframes ev1-trail-flow { to { stroke-dashoffset: -64; } }
+.trail-seg {
+  animation: ev1-trail-flow 2.8s linear infinite;
+}
+.trail-seg.done {
+  animation: none;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--gold) 60%, transparent));
+}
+
+/* Плашка START — мягкая тень уже есть, добавим лёгкое покачивание */
+@keyframes ev1-bob {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%     { transform: translateX(-50%) translateY(-4px); }
+}
+.bubble { animation: ev1-bob 1.6s ease-in-out infinite !important; }
+
+/* ---------- 2. Река и джунгли (JungleScene) ---------- */
+
+/* Течение: поверхность «плывёт» вниз по течению реки.
+   Требует двух наложенных path в JungleScene.tsx — см. комментарий ниже. */
+@keyframes ev1-flow { to { stroke-dashoffset: -290; } }
+.jf-river-flow {
+  stroke: var(--jf-river-stream, rgba(255,255,255,.3));
+  stroke-linecap: round;
+  stroke-dasharray: 3 26;
+  animation: ev1-flow 5s linear infinite;
+  opacity: .8;
+}
+.jf-river-glint {
+  stroke: var(--jf-river-glint, rgba(255,255,255,.55));
+  stroke-linecap: round;
+  stroke-dasharray: 1 130;
+  animation: ev1-flow 9s linear infinite;
+}
+
+/* Пена у переправ */
+@keyframes ev1-foam { 0%,100% { opacity: .5; } 50% { opacity: .95; } }
+.jf-crossing .jf-water-foam { animation: ev1-foam 3.2s ease-in-out infinite; }
+
+/* Флора качается, лёгкая тень от листвы */
+@keyframes ev1-sway { from { transform: rotate(-1.8deg); } to { transform: rotate(2deg); } }
+.jf-sway { animation: ev1-sway 5.5s ease-in-out infinite alternate; }
+.jf-prop { filter: drop-shadow(0 3px 4px rgba(15,23,42,.08)); }
+
+/* ---------- 3. Слоники-персонажи (PathCharacters) ---------- */
+
+@keyframes ev1-head { from { transform: rotate(-1deg); } to { transform: rotate(1.2deg); } }
+.pc-head  { animation: ev1-head 6s ease-in-out infinite alternate; }
+.pc-torso { animation: ev1-head 6s ease-in-out infinite alternate-reverse; }
+
+@keyframes ev1-ear {
+  0%,86%,100% { transform: rotate(0deg); }
+  90% { transform: rotate(-7deg); }
+  94% { transform: rotate(2deg); }
+}
+.pc-ear-front { animation: ev1-ear 4.6s ease-in-out infinite; }
+
+@keyframes ev1-tail { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+.pc-tail { animation: ev1-tail 3.8s ease-in-out infinite alternate; }
+
+@keyframes ev1-glance {
+  0%,55%,100% { transform: translate(0,0); }
+  62% { transform: translate(1.6px,-.6px); }
+  70% { transform: translate(-1px,0); }
+}
+.pc-pupils { animation: ev1-glance 7s ease-in-out infinite; }
+
+.pc-svg { filter: drop-shadow(0 5px 8px rgba(15,23,42,.10)); }
+
+/* ---------- 4. Болюс (Bolus) ---------- */
+
+@keyframes ev1-bolus-idle {
+  0%,100% { transform: scale(1,1); }
+  50%     { transform: scale(1.025,.975) translateY(.6px); }
+}
+.bolus-squash { animation: ev1-bolus-idle 3.4s ease-in-out infinite; }
+
+@keyframes ev1-sprout { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+.bolus-sprout { animation: ev1-sprout 3.4s ease-in-out infinite; }
+
+@keyframes ev1-bolus-shadow {
+  0%,100% { transform: scaleX(1); opacity: 1; }
+  50%     { transform: scaleX(1.06); opacity: .85; }
+}
+.bolus-shadow { animation: ev1-bolus-shadow 3.4s ease-in-out infinite; }
+
+@keyframes ev1-stick { 0%,100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.4deg); } }
+.bolus-stick { animation: ev1-stick 3.4s ease-in-out infinite; }
+
+@keyframes ev1-sack { 0%,100% { transform: rotate(2.5deg); } 50% { transform: rotate(-2.5deg); } }
+.bolus-sack { animation: ev1-sack 3.4s ease-in-out infinite; }
+
+.bolus-fig { filter: drop-shadow(0 6px 10px rgba(15,23,42,.16)); }
+
+/* ---------- 5. Доступность ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .jf-river-flow, .jf-river-glint, .jf-sway, .pc-head, .pc-torso,
+  .pc-ear-front, .pc-tail, .pc-pupils,
+  .bolus-squash, .bolus-sprout, .bolus-shadow, .bolus-stick, .bolus-sack,
+  .trail-seg, .nodebox .ring i, .nodebox.cur::before, .bubble {
+    animation: none !important;
+  }
+}

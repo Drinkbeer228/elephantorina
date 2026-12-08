@@ -7,6 +7,7 @@ import {
   BOLUS_START_ID,
   buildJumpKeyframes,
   getBolusPlacement,
+  getCurrentLessonId,
   loadBolusAnchors,
   resolveBolusTransition,
   saveBolusAnchors,
@@ -123,7 +124,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   }, [c.state, chosen, unit]);
 
   const [scrolled, setScrolled] = useState(false);
-  const [jumpState, setJumpState] = useState<{ fromId: string; toId: string } | null>(null);
+  const [jumpState, setJumpState] = useState<{ fromId: string; toId: string; key: string } | null>(null);
   const pathRootRef = useRef<HTMLDivElement | null>(null);
   const jungleWrapRef = useRef<HTMLDivElement | null>(null);
   const bolusMoverRef = useRef<HTMLSpanElement | null>(null);
@@ -148,7 +149,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const isJungle = readyCourse?.slug === JUNGLE_COURSE_SLUG;
   const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p, shut) : []), [readyCourse, p, shut]);
   const bolusPlacement = useMemo(() => getBolusPlacement(nodes), [nodes]);
-  const currentLessonId = useMemo(() => nodes.find((n) => n.kind === 'lesson' && !n.done)?.id, [nodes]);
+  const currentLessonId = useMemo(() => getCurrentLessonId(nodes), [nodes]);
   const castPlans = useMemo(() => {
     if (!readyCourse) return [];
     let castCursor = 0;
@@ -290,7 +291,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       saveBolusAnchors({ ...map, [readyCourse.slug]: decision.nextStoredAnchor }, storage);
     }
 
-    setJumpState(decision.jump);
+    if (decision.jump) setJumpState({ ...decision.jump, key });
   }, [readyCourse, nodes, bolusPlacement]);
 
   useLayoutEffect(() => {
@@ -300,7 +301,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     if (!root || !mover) return;
 
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setJumpState(null);
       return;
     }
 
@@ -311,7 +311,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     const toEl = root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.toId)}"]`);
 
     if (!fromEl || !toEl || typeof mover.animate !== 'function') {
-      setJumpState(null);
       return;
     }
 
@@ -321,7 +320,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     const dy = fromRect.top - toRect.top;
 
     if (Math.hypot(dx, dy) < 4) {
-      setJumpState(null);
       return;
     }
 
@@ -338,7 +336,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
     let alive = true;
     const finish = () => {
-      if (alive) setJumpState(null);
+      // Гарантируем отсутствие «хвоста» трансформа: иначе возможны микродёргания на месте.
+      mover.style.transform = '';
     };
     anim.onfinish = finish;
     anim.oncancel = finish;
@@ -357,8 +356,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
 
   const openLessons = shut ? new Set<string>() : unlockedLessons(course, (id) => !!p.lessons[id]?.done).open;
-  // Текущий узел — первый непройденный урок: повторение раздела необязательно и путь не держит.
-  const current = nodes.find((n) => n.kind === 'lesson' && !n.done);
+  // Текущий узел — ближайший непройденный основной урок (повторения не перехватывают активный фокус)
+  const current = nodes.find((n) => n.id === currentLessonId);
   const ruTitle = lang !== 'ru' && !cm.translated;
   const moduleN = man.value.courses.findIndex((x) => x.slug === course.slug) + 1;
 
@@ -481,7 +480,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                       key={n.id}
                       data-jungle-node={isJungle ? n.id : undefined}
                       data-bank={isJungle ? (off >= 0 ? 'right' : 'left') : undefined}
-                      className={`nodebox${isCur ? ' cur' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}`}
+                      data-node-state={n.done ? 'done' : n.locked ? 'locked' : isCur ? 'current' : 'open'}
+                      className={`nodebox${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}`}
                       style={{ left: off }}
                     >
                       {nodeCast && (
@@ -491,24 +491,22 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                       )}
                       <button
                         type="button"
-                        className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${n.done ? ' done' : ''}${n.locked ? ' lock' : ''}`}
+                        className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}${n.locked ? ' lock' : ''}`}
                         onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
                         tabIndex={-1}
                         aria-hidden="true"
                       >
                         <span className="node-tag-title">{title}</span>
-                        {rec?.done && <span className="node-tag-meta tabnum">{rec.best}%</span>}
+                        {(rec?.done || isBolusNodeHere) && (
+                          <span className="node-tag-meta tabnum">
+                            {rec?.done ? `${rec.best}%` : null}
+                            {isBolusNodeHere && <span className="node-tag-here">{rec?.done ? ' · ' : ''}{t('modules.here')}</span>}
+                          </span>
+                        )}
                       </button>
                       {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
                       {isCur && <span className="ring"><i /></span>}
-                      <button
-                        type="button"
-                        className={`node ${nodeKindClass}`}
-                        data-node-state={n.done ? 'done' : n.locked ? 'locked' : isCur ? 'current' : 'open'}
-                        aria-label={n.locked ? t('path.lockedAria', { title }) : title}
-                        aria-expanded={isOpen}
-                        onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
-                      >
+                      <button className={`node ${nodeKindClass}`} aria-label={n.locked ? t('path.lockedAria', { title }) : isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
                         {n.kind === 'chest' ? <IconChest open={n.done} /> : n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : n.locked ? <IconLock /> : lessonIcon(n.lesson!)}
                       </button>
                       {isFirstNode && (
@@ -520,7 +518,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                           )}
                         </span>
                       )}
-                      {n.kind === 'lesson' && (
+                      {(n.kind === 'lesson' || n.kind === 'review') && (
                         <span className="bolus-spot bolus-spot-node" data-bolus-node={n.id} aria-hidden="true">
                           {isBolusNodeHere && (
                             <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={n.id}>

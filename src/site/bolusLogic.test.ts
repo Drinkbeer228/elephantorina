@@ -4,6 +4,7 @@ import {
   BOLUS_START_ID,
   buildJumpKeyframes,
   getBolusPlacement,
+  getCurrentLessonId,
   resolveBolusTransition,
   type BolusNodeRef,
 } from './bolusLogic';
@@ -32,6 +33,14 @@ describe('bolusLogic', () => {
     assert.equal(place.anchorId, 'l2');
     assert.equal(place.onCompletedNode, true);
     assert.equal(place.nodeIndex, 2);
+  });
+
+  it('selects the next open lesson as current, never a skipped optional review node', () => {
+    const list = nodes(['l1', 'l2']).map((n) => ({ ...n, locked: false }));
+    assert.equal(getCurrentLessonId(list), 'l3');
+
+    const allLessonsDone = nodes(['l1', 'l2', 'l3']).map((n) => ({ ...n, locked: false }));
+    assert.equal(getCurrentLessonId(allLessonsDone), undefined);
   });
 
   it('does not replay jumps on first load with existing saved progress or on reload', () => {
