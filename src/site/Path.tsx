@@ -1,9 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { shownStatus } from '../content-model/status';
 import type { Term } from '../content-model/types';
+import { Bolus } from './Bolus';
+import {
+  BOLUS_START_ID,
+  buildJumpKeyframes,
+  getBolusPlacement,
+  loadBolusAnchors,
+  resolveBolusTransition,
+  saveBolusAnchors,
+} from './bolusLogic';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { IconArrowLeft, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot } from './icons';
+import {
+  JUNGLE_COURSE_SLUG,
+  module1TagOnRight,
+  module1WaveOffset,
+  type JungleNodeSpot,
+  type JungleSepSpot,
+} from './jungleLayout';
+import { JungleScene } from './JungleScene';
 import { PathCharacter } from './PathCharacters';
 import { planPathCast, tagOnRightForNode } from './pathCast';
 import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
@@ -33,6 +50,46 @@ interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTot
 /** Повторение раздела появляется, когда в пройденных уроках раздела набралось достаточно заданий. */
 const doneExercises = (u: SiteCourse['units'][number], p: P) => u.lessons.reduce((a, l) => a + (p.lessons[l.id]?.done ? l.exercises.length : 0), 0);
 const lessonIcon = (l: SiteLesson) => (l.exercises.length ? <IconStar /> : <IconBook />);
+
+function buildPathNodes(course: SiteCourse, p: P, shut: boolean): NodeInfo[] {
+  const openLessons = shut ? new Set<string>() : unlockedLessons(course, (id) => !!p.lessons[id]?.done).open;
+  const out: NodeInfo[] = [];
+  course.units.forEach((u, ui) => {
+    const hasReview = u.lessons.reduce((a, l) => a + l.exercises.length, 0) >= REVIEW_MIN;
+    const chestAfter = u.lessons.length >= 2 ? Math.ceil(u.lessons.length / 2) : 0;
+    const total = u.lessons.length + (hasReview ? 1 : 0);
+    u.lessons.forEach((l, i) => {
+      out.push({
+        id: l.id,
+        unitIndex: ui,
+        indexInUnit: i,
+        unitTotal: total,
+        kind: 'lesson',
+        lesson: l,
+        done: !!p.lessons[l.id]?.done,
+        locked: !openLessons.has(l.id),
+      });
+      if (i + 1 === chestAfter) {
+        const opened = !!p.chests?.includes(u.id);
+        const ready = u.lessons.slice(0, chestAfter).every((x) => p.lessons[x.id]?.done);
+        out.push({ id: `chest:${u.id}`, unitIndex: ui, indexInUnit: i, unitTotal: total, kind: 'chest', done: opened, locked: !opened && !ready });
+      }
+    });
+    if (hasReview) {
+      const done = !!p.lessons[`${REVIEW_PREFIX}${u.id}`]?.done;
+      out.push({
+        id: `${REVIEW_PREFIX}${u.id}`,
+        unitIndex: ui,
+        indexInUnit: u.lessons.length,
+        unitTotal: total,
+        kind: 'review',
+        done,
+        locked: !done && doneExercises(u, p) < REVIEW_MIN,
+      });
+    }
+  });
+  return out;
+}
 
 /** Экран «Путь»: раздел курса за разделом, круглые узлы уроков, слонёнок, нажатие открывает карточку урока. */
 export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
@@ -66,6 +123,12 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   }, [c.state, chosen, unit]);
 
   const [scrolled, setScrolled] = useState(false);
+  const [jumpState, setJumpState] = useState<{ fromId: string; toId: string } | null>(null);
+  const pathRootRef = useRef<HTMLDivElement | null>(null);
+  const jungleWrapRef = useRef<HTMLDivElement | null>(null);
+  const bolusMoverRef = useRef<HTMLSpanElement | null>(null);
+  const resolvedBolusKeyRef = useRef<string>('');
+
   // Активный раздел — последний, чьё начало (разделитель) уже ушло под плашку; работает в обе стороны прокрутки.
   useEffect(() => {
     if (c.state !== 'ready') return;
@@ -81,6 +144,211 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, [c.state, chosen]);
 
+  const readyCourse = c.state === 'ready' && man.state === 'ready' ? c.value : null;
+  const isJungle = readyCourse?.slug === JUNGLE_COURSE_SLUG;
+  const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p, shut) : []), [readyCourse, p, shut]);
+  const bolusPlacement = useMemo(() => getBolusPlacement(nodes), [nodes]);
+  const currentLessonId = useMemo(() => nodes.find((n) => n.kind === 'lesson' && !n.done)?.id, [nodes]);
+  const castPlans = useMemo(() => {
+    if (!readyCourse) return [];
+    let castCursor = 0;
+    return planPathCast(
+      readyCourse.units.map((u, ui) => {
+        const mine = nodes.filter((n) => n.unitIndex === ui);
+        const currentNodeIndex = mine.findIndex((n) => n.id === currentLessonId);
+        const waveOffsets = mine.map((_, i) => (isJungle ? module1WaveOffset(castCursor + i) : waveOffset(castCursor + i)));
+        castCursor += mine.length;
+        return { id: u.id, nodeCount: mine.length, currentNodeIndex, waveOffsets };
+      }),
+    );
+  }, [readyCourse, nodes, currentLessonId, isJungle]);
+
+  const [jungleMetrics, setJungleMetrics] = useState<{
+    width: number;
+    height: number;
+    nodes: JungleNodeSpot[];
+    seps: JungleSepSpot[];
+  }>({ width: 0, height: 0, nodes: [], seps: [] });
+
+  useLayoutEffect(() => {
+    if (!isJungle || !readyCourse) {
+      setJungleMetrics((prev) => (prev.width === 0 && prev.height === 0 && prev.nodes.length === 0 ? prev : { width: 0, height: 0, nodes: [], seps: [] }));
+      return;
+    }
+    const wrap = jungleWrapRef.current;
+    if (!wrap) return;
+
+    const nodeMeta = new Map<string, Omit<JungleNodeSpot, 'x' | 'y'>>();
+    readyCourse.units.forEach((_, ui) => {
+      const mine = nodes.filter((n) => n.unitIndex === ui);
+      const before = nodes.filter((n) => n.unitIndex < ui).length;
+      const plan = castPlans[ui];
+      mine.forEach((n, i) => {
+        const off = module1WaveOffset(before + i);
+        const slot = plan?.nodes[i];
+        nodeMeta.set(n.id, {
+          id: n.id,
+          bank: off >= 0 ? 'right' : 'left',
+          kind: n.kind,
+          done: n.done,
+          hasCast: Boolean(slot),
+          castSide: slot?.side,
+        });
+      });
+    });
+
+    const sepMeta = new Map<string, Omit<JungleSepSpot, 'y'>>();
+    readyCourse.units.forEach((u, ui) => {
+      const sepCast = castPlans[ui]?.separator;
+      sepMeta.set(u.id, {
+        id: u.id,
+        hasCast: Boolean(sepCast),
+        castSide: sepCast?.side,
+      });
+    });
+
+    const measure = () => {
+      const wrapRect = wrap.getBoundingClientRect();
+      const width = Math.round(wrapRect.width);
+      const height = Math.round(wrapRect.height);
+      if (width <= 0 || height <= 0) return;
+
+      const measuredNodes: JungleNodeSpot[] = [];
+      wrap.querySelectorAll<HTMLElement>('[data-jungle-node]').forEach((el) => {
+        const id = el.dataset.jungleNode;
+        if (!id) return;
+        const meta = nodeMeta.get(id);
+        if (!meta) return;
+        const r = el.getBoundingClientRect();
+        measuredNodes.push({
+          ...meta,
+          x: Math.round((r.left - wrapRect.left + r.width / 2) * 10) / 10,
+          y: Math.round((r.top - wrapRect.top + r.height / 2) * 10) / 10,
+        });
+      });
+
+      const measuredSeps: JungleSepSpot[] = [];
+      wrap.querySelectorAll<HTMLElement>('[data-jungle-sep]').forEach((el) => {
+        const id = el.dataset.jungleSep;
+        if (!id) return;
+        const meta = sepMeta.get(id);
+        if (!meta) return;
+        const r = el.getBoundingClientRect();
+        measuredSeps.push({
+          ...meta,
+          y: Math.round((r.top - wrapRect.top + r.height / 2) * 10) / 10,
+        });
+      });
+
+      setJungleMetrics((prev) => {
+        if (
+          prev.width === width &&
+          prev.height === height &&
+          prev.nodes.length === measuredNodes.length &&
+          prev.seps.length === measuredSeps.length &&
+          prev.nodes.every(
+            (pn, idx) =>
+              pn.id === measuredNodes[idx]?.id &&
+              pn.x === measuredNodes[idx]?.x &&
+              pn.y === measuredNodes[idx]?.y &&
+              pn.done === measuredNodes[idx]?.done &&
+              pn.hasCast === measuredNodes[idx]?.hasCast,
+          ) &&
+          prev.seps.every((ps, idx) => ps.id === measuredSeps[idx]?.id && ps.y === measuredSeps[idx]?.y)
+        ) {
+          return prev;
+        }
+        return { width, height, nodes: measuredNodes, seps: measuredSeps };
+      });
+    };
+
+    measure();
+    let alive = true;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (alive) measure();
+      });
+    }
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      alive = false;
+      window.removeEventListener('resize', measure);
+    };
+  }, [isJungle, readyCourse, nodes, castPlans, lang]);
+
+  useEffect(() => {
+    if (!readyCourse) return;
+    const key = `${readyCourse.slug}:${bolusPlacement.anchorId}`;
+    if (resolvedBolusKeyRef.current === key) return;
+    resolvedBolusKeyRef.current = key;
+
+    const storage = typeof window !== 'undefined' ? window.localStorage : null;
+    const map = loadBolusAnchors(storage);
+    const decision = resolveBolusTransition(nodes, map[readyCourse.slug], bolusPlacement);
+
+    if (map[readyCourse.slug] !== decision.nextStoredAnchor) {
+      saveBolusAnchors({ ...map, [readyCourse.slug]: decision.nextStoredAnchor }, storage);
+    }
+
+    setJumpState(decision.jump);
+  }, [readyCourse, nodes, bolusPlacement]);
+
+  useLayoutEffect(() => {
+    if (!jumpState) return;
+    const root = pathRootRef.current;
+    const mover = bolusMoverRef.current;
+    if (!root || !mover) return;
+
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setJumpState(null);
+      return;
+    }
+
+    const fromEl =
+      jumpState.fromId === BOLUS_START_ID
+        ? root.querySelector<HTMLElement>('[data-bolus-start="1"]')
+        : root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.fromId)}"]`);
+    const toEl = root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.toId)}"]`);
+
+    if (!fromEl || !toEl || typeof mover.animate !== 'function') {
+      setJumpState(null);
+      return;
+    }
+
+    const fromRect = fromEl.getBoundingClientRect();
+    const toRect = toEl.getBoundingClientRect();
+    const dx = fromRect.left - toRect.left;
+    const dy = fromRect.top - toRect.top;
+
+    if (Math.hypot(dx, dy) < 4) {
+      setJumpState(null);
+      return;
+    }
+
+    const steps = buildJumpKeyframes(dx, dy).map((k) => ({
+      offset: k.offset,
+      transform: `translate(${k.x}px, ${k.y}px) scale(${k.scaleX}, ${k.scaleY}) rotate(${k.rotateDeg}deg)`,
+    }));
+
+    const anim = mover.animate(steps, {
+      duration: 860,
+      easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+      fill: 'none',
+    });
+
+    let alive = true;
+    const finish = () => {
+      if (alive) setJumpState(null);
+    };
+    anim.onfinish = finish;
+    anim.oncancel = finish;
+
+    return () => {
+      alive = false;
+      anim.cancel();
+    };
+  }, [jumpState]);
+
   if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
   if (c.state === 'error') return <Page><ErrorBox message={c.message} /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
@@ -89,25 +357,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
 
   const openLessons = shut ? new Set<string>() : unlockedLessons(course, (id) => !!p.lessons[id]?.done).open;
-  const nodes: NodeInfo[] = [];
-  course.units.forEach((u, ui) => {
-    // Кубок стоит в конце раздела всегда, когда в разделе хватает заданий; открывается по мере прохождения.
-    const hasReview = u.lessons.reduce((a, l) => a + l.exercises.length, 0) >= REVIEW_MIN;
-    const chestAfter = u.lessons.length >= 2 ? Math.ceil(u.lessons.length / 2) : 0;
-    const total = u.lessons.length + (hasReview ? 1 : 0);
-    u.lessons.forEach((l, i) => {
-      nodes.push({ id: l.id, unitIndex: ui, indexInUnit: i, unitTotal: total, kind: 'lesson', lesson: l, done: !!p.lessons[l.id]?.done, locked: !openLessons.has(l.id) });
-      if (i + 1 === chestAfter) {
-        const opened = !!p.chests?.includes(u.id);
-        const ready = u.lessons.slice(0, chestAfter).every((x) => p.lessons[x.id]?.done);
-        nodes.push({ id: `chest:${u.id}`, unitIndex: ui, indexInUnit: i, unitTotal: total, kind: 'chest', done: opened, locked: !opened && !ready });
-      }
-    });
-    if (hasReview) {
-      const done = !!p.lessons[`${REVIEW_PREFIX}${u.id}`]?.done;
-      nodes.push({ id: `${REVIEW_PREFIX}${u.id}`, unitIndex: ui, indexInUnit: u.lessons.length, unitTotal: total, kind: 'review', done, locked: !done && doneExercises(u, p) < REVIEW_MIN });
-    }
-  });
   // Текущий узел — первый непройденный урок: повторение раздела необязательно и путь не держит.
   const current = nodes.find((n) => n.kind === 'lesson' && !n.done);
   const ruTitle = lang !== 'ru' && !cm.translated;
@@ -122,22 +371,12 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const activeUnit = course.units[Math.max(0, activeUi)] ?? course.units[0]!;
   const activeColor = courseColor(moduleN - 1 + Math.max(0, activeUi));
   const activeUt = locUnitTitle(activeUnit, ov);
-
-  let castCursor = 0;
-  const castPlans = planPathCast(
-    course.units.map((u, ui) => {
-      const mine = nodes.filter((n) => n.unitIndex === ui);
-      const currentNodeIndex = mine.findIndex((n) => n.id === current?.id);
-      const waveOffsets = mine.map((_, i) => waveOffset(castCursor + i));
-      castCursor += mine.length;
-      return { id: u.id, nodeCount: mine.length, currentNodeIndex, waveOffsets };
-    }),
-  );
+  const offsetAt = (n: number) => (isJungle ? module1WaveOffset(n) : waveOffset(n));
 
 
 
   return (
-    <div onClick={() => setOpen(null)}>
+    <div ref={pathRootRef} onClick={() => setOpen(null)}>
       {lang !== 'ru' && !ov && <p className="mut small fallback center">{t('fallback.note')}</p>}
       {/* Название курса для программ чтения с экрана: на экране его показывает шапка и навигатор разделов. */}
       <h1 className="sr-only" {...(ruTitle ? { lang: 'ru' } : {})}>{cm.text.title}</h1>
@@ -162,124 +401,169 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         )}
       </div>
       {picking && <ModulePicker courses={man.value.courses} current={course.slug} onClose={() => setPicking(false)} />}
-      {course.units.map((u, ui) => {
-        const mine = nodes.filter((n) => n.unitIndex === ui);
-        const before = nodes.filter((n) => n.unitIndex < ui).length;
-        const color = courseColor(moduleN - 1 + ui);
-        const plan = castPlans[ui]!;
-        const PAD_TOP = 20;
-        const NODE_H = 76;
-        const NODE_GAP = 20;
-        const CUR_EXTRA = 46;
-        let accY = PAD_TOP;
-        const trailPts = mine.map((n, i) => {
-          if (current?.id === n.id) accY += CUR_EXTRA;
-          const y = accY + NODE_H / 2;
-          accY += NODE_H + NODE_GAP;
-          return { x: 200 + waveOffset(before + i), y, done: n.done };
-        });
-        const trailH = Math.max(120, accY - NODE_GAP + 20);
-        return (
-          <section key={u.id} id={u.id} className="unit" style={{ ['--unit' as string]: color }}>
-            {ui > 0 && (
-              <div className={`unit-sep${plan.separator ? ' has-cast' : ''}`}>
-                {plan.separator && (
-                  <span className={`unit-sep-cast side-${plan.separator.side}`} aria-hidden="true">
-                    <PathCharacter
-                      role={plan.separator.role}
-                      side={plan.separator.side}
-                      attitude={plan.separator.attitude}
-                      variant="separator"
-                      phase={ui * 5 + 1}
-                    />
-                  </span>
-                )}
-                <h2 {...(lang !== 'ru' && !locUnitTitle(u, ov).translated ? { lang: 'ru' } : {})}>{locUnitTitle(u, ov).text}</h2>
-              </div>
-            )}
-            <div className="path">
-              {trailPts.length > 1 && (
-                <svg className="path-trail" viewBox={`0 0 400 ${trailH}`} width={400} height={trailH} aria-hidden="true">
-                  {trailPts.slice(0, -1).map((a, idx) => {
-                    const b = trailPts[idx + 1]!;
-                    const midY = (a.y + b.y) / 2;
-                    return (
-                      <path
-                        key={idx}
-                        d={`M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`}
-                        className={a.done && b.done ? 'trail-seg done' : 'trail-seg'}
+      <div ref={isJungle ? jungleWrapRef : undefined} className={isJungle ? 'jungle-scene' : undefined}>
+        {isJungle && (
+          <JungleScene
+            nodes={jungleMetrics.nodes}
+            seps={jungleMetrics.seps}
+            width={jungleMetrics.width}
+            height={jungleMetrics.height}
+          />
+        )}
+        {course.units.map((u, ui) => {
+          const mine = nodes.filter((n) => n.unitIndex === ui);
+          const before = nodes.filter((n) => n.unitIndex < ui).length;
+          const color = courseColor(moduleN - 1 + ui);
+          const plan = castPlans[ui]!;
+          const PAD_TOP = 20;
+          const NODE_H = 76;
+          const NODE_GAP = 20;
+          const CUR_EXTRA = 46;
+          let accY = PAD_TOP;
+          const trailPts = mine.map((n, i) => {
+            if (current?.id === n.id) accY += CUR_EXTRA;
+            const y = accY + NODE_H / 2;
+            accY += NODE_H + NODE_GAP;
+            return { x: 200 + offsetAt(before + i), y, done: n.done };
+          });
+          const trailH = Math.max(120, accY - NODE_GAP + 20);
+          return (
+            <section key={u.id} id={u.id} className="unit" style={{ ['--unit' as string]: color }}>
+              {ui > 0 && (
+                <div className={`unit-sep${plan.separator ? ' has-cast' : ''}`} data-jungle-sep={isJungle ? u.id : undefined}>
+                  {plan.separator && (
+                    <span className={`unit-sep-cast side-${plan.separator.side}`} aria-hidden="true">
+                      <PathCharacter
+                        role={plan.separator.role}
+                        side={plan.separator.side}
+                        attitude={plan.separator.attitude}
+                        variant="separator"
+                        phase={ui * 5 + 1}
                       />
-                    );
-                  })}
-                </svg>
+                    </span>
+                  )}
+                  <h2 {...(lang !== 'ru' && !locUnitTitle(u, ov).translated ? { lang: 'ru' } : {})}>{locUnitTitle(u, ov).text}</h2>
+                </div>
               )}
-              {mine.map((n, i) => {
-                const off = waveOffset(before + i);
-                const isCur = current?.id === n.id;
-                const nodeCast = plan.nodes[i];
-                const isOpen = open === n.id;
-                const title = n.kind === 'chest' ? t('path.chest') : n.kind === 'review' ? t('path.reviewTitle') : displayLessonTitle(n.lesson!, ov, n.indexInUnit, lang, t).text;
-                const ruNode = false;
-                const go = href.lesson(course.slug, n.id);
-                const rec = p.lessons[n.id];
-                const tagOnRight = tagOnRightForNode(off, nodeCast);
-                const nodeKindClass = n.kind === 'chest' ? `chest${n.done ? ' opened' : n.locked ? ' locked' : ' ready'}` : n.kind === 'review' ? (n.locked ? 'review locked' : 'review') : n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo';
-                return (
-                  <div key={n.id} className={`nodebox${isCur ? ' cur' : ''}${isOpen ? ' open' : ''}`} style={{ left: off }}>
-                    {nodeCast && (
-                      <span className={`cast-slot side-${nodeCast.side === 'left' ? 'l' : 'r'}${isOpen ? ' dimmed' : ''}`} aria-hidden="true">
-                        <PathCharacter role={nodeCast.role} side={nodeCast.side} attitude={nodeCast.attitude} variant="node" phase={before + i} />
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${n.done ? ' done' : ''}${n.locked ? ' lock' : ''}`}
-                      onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
-                      tabIndex={-1}
-                      aria-hidden="true"
+              <div className="path">
+                {trailPts.length > 1 && (
+                  <svg className="path-trail" viewBox={`0 0 400 ${trailH}`} width={400} height={trailH} aria-hidden="true">
+                    {trailPts.slice(0, -1).map((a, idx) => {
+                      const b = trailPts[idx + 1]!;
+                      const midY = (a.y + b.y) / 2;
+                      return (
+                        <path
+                          key={idx}
+                          d={`M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`}
+                          className={a.done && b.done ? 'trail-seg done' : 'trail-seg'}
+                        />
+                      );
+                    })}
+                  </svg>
+                )}
+                {mine.map((n, i) => {
+                  const off = offsetAt(before + i);
+                  const isCur = current?.id === n.id;
+                  const nodeCast = plan.nodes[i];
+                  const isOpen = open === n.id;
+                  const title = n.kind === 'chest' ? t('path.chest') : n.kind === 'review' ? t('path.reviewTitle') : displayLessonTitle(n.lesson!, ov, n.indexInUnit, lang, t).text;
+                  const ruNode = false;
+                  const go = href.lesson(course.slug, n.id);
+                  const rec = p.lessons[n.id];
+                  const tagOnRight = isJungle ? module1TagOnRight(off, nodeCast) : tagOnRightForNode(off, nodeCast);
+                  const nodeKindClass = n.kind === 'chest' ? `chest${n.done ? ' opened' : n.locked ? ' locked' : ' ready'}` : n.kind === 'review' ? (n.locked ? 'review locked' : 'review') : n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo';
+                  const isFirstNode = before + i === 0;
+                  const isBolusStartHere = isFirstNode && !bolusPlacement.onCompletedNode;
+                  const isBolusNodeHere = bolusPlacement.onCompletedNode && bolusPlacement.anchorId === n.id;
+                  const isBolusJumpingHere = Boolean(jumpState && isBolusNodeHere);
+                  return (
+                    <div
+                      key={n.id}
+                      data-jungle-node={isJungle ? n.id : undefined}
+                      data-bank={isJungle ? (off >= 0 ? 'right' : 'left') : undefined}
+                      className={`nodebox${isCur ? ' cur' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}`}
+                      style={{ left: off }}
                     >
-                      <span className="node-tag-title">{title}</span>
-                      {rec?.done && <span className="node-tag-meta tabnum">{rec.best}%</span>}
-                    </button>
-                    {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
-                    {isCur && <span className="ring"><i /></span>}
-                    <button className={`node ${nodeKindClass}`} aria-label={n.locked ? t('path.lockedAria', { title }) : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
-                      {n.kind === 'chest' ? <IconChest open={n.done} /> : n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : n.locked ? <IconLock /> : lessonIcon(n.lesson!)}
-                    </button>
-                    {isOpen && (
-                      <div className={`pop${n.locked ? ' locked' : ''}`} id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
-                        <h3 {...(ruNode ? { lang: 'ru' } : {})}>{title}</h3>
-                        {n.kind === 'chest' ? (
-                          <>
-                            <p className="sub">{n.done ? t('path.chestOpened') : n.locked ? t('path.chestLocked') : t('path.chestReady')}</p>
-                            {!n.done && <button type="button" className={`btn${n.locked ? ' locked-btn' : ''}`} disabled={n.locked} onClick={() => updateProgress((x) => openChest(x, u.id))}>{n.locked ? t('path.lockedBtn') : t('path.chestOpen', { n: CHEST_XP })}</button>}
-                          </>
-                        ) : n.locked ? (
-                          <>
-                            <p className="sub">{t('path.locked')}</p>
-                            <button type="button" className="btn locked-btn" disabled>{t('path.lockedBtn')}</button>
-                          </>
-                        ) : (
-                          <>
-                            <p className="sub">
-                              {n.kind === 'review'
-                                ? t('path.reviewOf', { n: doneExercises(u, p) })
-                                : rec?.done
-                                  ? t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal, best: rec.best })
-                                  : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
-                            </p>
-                            <a className="btn" href={go}>{rec?.done ? t('path.againXp', { n: REPEAT_XP }) : t('path.startXp', { n: LESSON_XP })}</a>
-                          </>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
+                      {nodeCast && (
+                        <span className={`cast-slot side-${nodeCast.side === 'left' ? 'l' : 'r'}${isOpen ? ' dimmed' : ''}`} aria-hidden="true">
+                          <PathCharacter role={nodeCast.role} side={nodeCast.side} attitude={nodeCast.attitude} variant="node" phase={before + i} />
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${n.done ? ' done' : ''}${n.locked ? ' lock' : ''}`}
+                        onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                      >
+                        <span className="node-tag-title">{title}</span>
+                        {rec?.done && <span className="node-tag-meta tabnum">{rec.best}%</span>}
+                      </button>
+                      {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
+                      {isCur && <span className="ring"><i /></span>}
+                      <button
+                        type="button"
+                        className={`node ${nodeKindClass}`}
+                        data-node-state={n.done ? 'done' : n.locked ? 'locked' : isCur ? 'current' : 'open'}
+                        aria-label={n.locked ? t('path.lockedAria', { title }) : title}
+                        aria-expanded={isOpen}
+                        onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
+                      >
+                        {n.kind === 'chest' ? <IconChest open={n.done} /> : n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : n.locked ? <IconLock /> : lessonIcon(n.lesson!)}
+                      </button>
+                      {isFirstNode && (
+                        <span className="bolus-spot bolus-spot-start" data-bolus-start="1" aria-hidden="true">
+                          {isBolusStartHere && (
+                            <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={BOLUS_START_ID}>
+                              <Bolus jumping={false} />
+                            </span>
+                          )}
+                        </span>
+                      )}
+                      {n.kind === 'lesson' && (
+                        <span className="bolus-spot bolus-spot-node" data-bolus-node={n.id} aria-hidden="true">
+                          {isBolusNodeHere && (
+                            <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={n.id}>
+                              <Bolus jumping={Boolean(jumpState)} />
+                            </span>
+                          )}
+                        </span>
+                      )}
+                      {isOpen && (
+                        <div className={`pop${n.locked ? ' locked' : ''}`} id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
+                          <h3 {...(ruNode ? { lang: 'ru' } : {})}>{title}</h3>
+                          {n.kind === 'chest' ? (
+                            <>
+                              <p className="sub">{n.done ? t('path.chestOpened') : n.locked ? t('path.chestLocked') : t('path.chestReady')}</p>
+                              {!n.done && <button type="button" className={`btn${n.locked ? ' locked-btn' : ''}`} disabled={n.locked} onClick={() => updateProgress((x) => openChest(x, u.id))}>{n.locked ? t('path.lockedBtn') : t('path.chestOpen', { n: CHEST_XP })}</button>}
+                            </>
+                          ) : n.locked ? (
+                            <>
+                              <p className="sub">{t('path.locked')}</p>
+                              <button type="button" className="btn locked-btn" disabled>{t('path.lockedBtn')}</button>
+                            </>
+                          ) : (
+                            <>
+                              <p className="sub">
+                                {n.kind === 'review'
+                                  ? t('path.reviewOf', { n: doneExercises(u, p) })
+                                  : rec?.done
+                                    ? t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal, best: rec.best })
+                                    : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
+                              </p>
+                              <a className="btn" href={go}>{rec?.done ? t('path.againXp', { n: REPEAT_XP }) : t('path.startXp', { n: LESSON_XP })}</a>
+                            </>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
       {next && nm ? (
         <section className="next-module has-cast">
           <span className="next-module-peek" aria-hidden="true">
