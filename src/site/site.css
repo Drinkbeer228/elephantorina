@@ -1109,26 +1109,28 @@ h3{font-size:16px;margin:.8em 0 .3em}
 
 /* ---------- 1. Уровни-узлы ---------- */
 
-/* Пульсирующее свечение текущего урока */
+/* Пульсирующее свечение активного узла */
 @keyframes ev1-glow {
   from { opacity: .45; transform: scale(.94); }
   to   { opacity: .95; transform: scale(1.08); }
 }
-.nodebox.cur::before {
+/* Активный узел (текущий урок + Болюс): единое изумрудное свечение на одном узле */
+.nodebox.cur::before,
+.nodebox.has-bolus::before {
   content: '';
   position: absolute;
   inset: -16px -14px -18px;
   border-radius: 50%/47%;
   background: radial-gradient(closest-side,
-    color-mix(in srgb, var(--unit, var(--green)) 38%, transparent),
-    color-mix(in srgb, var(--unit, var(--green)) 12%, transparent) 62%,
+    color-mix(in srgb, var(--green2) 32%, transparent),
+    color-mix(in srgb, var(--green2) 10%, transparent) 62%,
     transparent 75%);
   animation: ev1-glow 1.8s ease-in-out infinite alternate;
   pointer-events: none;
 }
 .nodebox.cur { z-index: 5; }
 
-/* Кольцо-«спиннер» → мягкий бегущий акцент */
+/* Кольцо-«спиннер» активного узла → мягкий бегущий акцент (всегда изумрудный, без цвета модуля) */
 .nodebox .ring {
   border: none;
   inset: -9px -12px;
@@ -1138,10 +1140,10 @@ h3{font-size:16px;margin:.8em 0 .3em}
   border-width: 4px;
   border-radius: 50%/47%;
   border-color: transparent;
-  border-top-color: color-mix(in srgb, var(--unit, var(--green2)) 80%, #fff);
-  border-right-color: color-mix(in srgb, var(--unit, var(--green2)) 45%, transparent);
+  border-top-color: color-mix(in srgb, var(--green2) 80%, #fff);
+  border-right-color: color-mix(in srgb, var(--green2) 45%, transparent);
   animation: ev1-ring-spin 2.6s linear infinite;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--unit, var(--green)) 55%, transparent));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--green2) 55%, transparent));
 }
 @keyframes ev1-ring-spin { to { transform: rotate(330deg); } }
 
@@ -1155,18 +1157,8 @@ h3{font-size:16px;margin:.8em 0 .3em}
     0 14px 12px rgba(15,23,42,.15);
 }
 
-/* Узел, на котором сейчас стоит игрок (Болюс): чёткий изумрудный акцент и скрытие перекрытой галочки */
-.nodebox.has-bolus::before {
-  content: '';
-  position: absolute;
-  inset: -12px -12px -14px;
-  border-radius: 50%/47%;
-  background: radial-gradient(closest-side,
-    color-mix(in srgb, var(--green2) 34%, transparent),
-    color-mix(in srgb, var(--green2) 10%, transparent) 64%,
-    transparent 78%);
-  pointer-events: none;
-}
+/* Узел, на котором сейчас стоит игрок (Болюс): чёткий изумрудный акцент и скрытие перекрытой галочки
+   (свечение ::before задан общим правилом .nodebox.cur::before / .nodebox.has-bolus::before выше) */
 .nodebox.has-bolus > .node {
   box-shadow:
     inset 0 2px 0 rgba(255,255,255,.36),
@@ -1265,36 +1257,14 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .pc-svg { filter: drop-shadow(0 5px 8px rgba(15,23,42,.10)); }
 
 /* ---------- 4. Болюс (Bolus) ---------- */
-
-@keyframes ev1-bolus-idle {
-  0%,100% { transform: scale(1,1); }
-  50%     { transform: scale(1.025,.975) translateY(.6px); }
-}
-.bolus-squash { animation: ev1-bolus-idle 3.4s ease-in-out infinite; }
-
-@keyframes ev1-sprout { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
-.bolus-sprout { animation: ev1-sprout 3.4s ease-in-out infinite; }
-
-@keyframes ev1-bolus-shadow {
-  0%,100% { transform: scaleX(1); opacity: 1; }
-  50%     { transform: scaleX(1.06); opacity: .85; }
-}
-.bolus-shadow { animation: ev1-bolus-shadow 3.4s ease-in-out infinite; }
-
-@keyframes ev1-stick { 0%,100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.4deg); } }
-.bolus-stick { animation: ev1-stick 3.4s ease-in-out infinite; }
-
-@keyframes ev1-sack { 0%,100% { transform: rotate(2.5deg); } 50% { transform: rotate(-2.5deg); } }
-.bolus-sack { animation: ev1-sack 3.4s ease-in-out infinite; }
-
-.bolus-fig { filter: drop-shadow(0 6px 10px rgba(15,23,42,.16)); }
+/* Ключевые кадры и классы .bolus-* объявлены выше (блок «Bolus: breathing idle»): дубль удалён. */
 
 /* ---------- 5. Доступность ---------- */
 @media (prefers-reduced-motion: reduce) {
   .jf-river-flow, .jf-river-glint, .jf-sway, .pc-head, .pc-torso,
   .pc-ear-front, .pc-tail, .pc-pupils,
   .bolus-squash, .bolus-sprout, .bolus-shadow, .bolus-stick, .bolus-sack,
-  .trail-seg, .nodebox .ring i, .nodebox.cur::before, .bubble {
+  .trail-seg, .nodebox .ring i, .nodebox.cur::before, .nodebox.has-bolus::before, .bubble {
     animation: none !important;
   }
 }

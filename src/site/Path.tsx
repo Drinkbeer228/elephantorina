@@ -472,8 +472,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                   const tagOnRight = isJungle ? module1TagOnRight(off, nodeCast) : tagOnRightForNode(off, nodeCast);
                   const nodeKindClass = n.kind === 'chest' ? `chest${n.done ? ' opened' : n.locked ? ' locked' : ' ready'}` : n.kind === 'review' ? (n.locked ? 'review locked' : 'review') : n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo';
                   const isFirstNode = before + i === 0;
-                  const isBolusStartHere = isFirstNode && !bolusPlacement.onCompletedNode;
-                  const isBolusNodeHere = bolusPlacement.onCompletedNode && bolusPlacement.anchorId === n.id;
+                  const isBolusStartHere = bolusPlacement.anchorId === BOLUS_START_ID;
+                  const isBolusNodeHere = bolusPlacement.onNode && bolusPlacement.anchorId === n.id;
                   const isBolusJumpingHere = Boolean(jumpState && isBolusNodeHere);
                   return (
                     <div
