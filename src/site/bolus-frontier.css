@@ -1,0 +1,33 @@
+/* Emerald frontier accent shared by the current node and Bolus anchor. */
+.nodebox.cur::before,
+.nodebox.has-bolus::before {
+  content: '';
+  position: absolute;
+  inset: -16px -14px -18px;
+  border-radius: 50%/47%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--green2) 32%, transparent),
+    color-mix(in srgb, var(--green2) 10%, transparent) 62%,
+    transparent 75%);
+  animation: ev1-glow 1.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.nodebox .ring i {
+  inset: 0;
+  border-width: 4px;
+  border-radius: 50%/47%;
+  border-color: transparent;
+  border-top-color: color-mix(in srgb, var(--green2) 80%, #fff);
+  border-right-color: color-mix(in srgb, var(--green2) 45%, transparent);
+  animation: ev1-ring-spin 2.6s linear infinite;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--green2) 55%, transparent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nodebox.cur::before,
+  .nodebox.has-bolus::before,
+  .nodebox .ring i {
+    animation: none !important;
+  }
+}
