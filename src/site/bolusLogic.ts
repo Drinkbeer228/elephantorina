@@ -23,14 +23,12 @@ export interface BolusPlacement {
  * anchors at the last lesson; zero progress — at the start threshold.
  */
 export function getBolusPlacement(nodes: readonly BolusNodeRef[]): BolusPlacement {
-  // Фронтир: первый открытый непройденный урок — здесь игрок сейчас.
   for (let i = 0; i < nodes.length; i++) {
     const n = nodes[i]!;
     if (n.kind === 'lesson' && !n.done && !n.locked) {
       return { anchorId: n.id, onNode: true, nodeIndex: i };
     }
   }
-  // Курс пройден целиком: стоим на последнем уроке.
   for (let i = nodes.length - 1; i >= 0; i--) {
     const n = nodes[i]!;
     if (n.kind === 'lesson' && n.done) {
