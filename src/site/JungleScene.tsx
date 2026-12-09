@@ -1,64 +1,230 @@
 import { useId, useMemo } from 'react';
 import {
-  buildBankPolygons,
-  buildFireflies,
-  buildJungleProps,
-  buildSmoothSvgPath,
-  computeRiverPoints,
-  findRiverCrossings,
+  buildRiverScene,
+  JUNGLE_COURSE_SLUG,
   type BankProp,
   type JungleNodeSpot,
   type JungleSepSpot,
+  type JungleUnitBand,
   type RiverCrossing,
+  type RiverFeature,
 } from './jungleLayout';
 
 export interface JungleSceneProps {
+  courseSlug?: string;
   nodes: readonly JungleNodeSpot[];
   seps: readonly JungleSepSpot[];
+  units?: readonly JungleUnitBand[];
   width: number;
   height: number;
 }
 
-/** Stepping-stone / mossy log ford drawn underneath the trail where levels cross the river. */
-function CrossingFords({ crossing }: { crossing: RiverCrossing }) {
+/** Arched wooden plank footbridge with stone approaches, handrails, and hanging vines. */
+function CrossingBridge({ crossing, compact }: { crossing: RiverCrossing; compact: boolean }) {
+  // Keep bridge upright (arch always curves upward) with gentle natural tilt toward target bank
+  const dir = crossing.toBank === 'left' ? -1 : 1;
+  const tilt = dir * (compact ? 6 : 8);
+  const scale = compact ? 1.0 : 1.14;
+
   return (
     <g
       className={`jf-crossing${crossing.done ? ' done' : ''}`}
-      transform={`translate(${crossing.x}, ${crossing.y}) rotate(${crossing.angleDeg})`}
+      transform={`translate(${crossing.x}, ${crossing.y}) rotate(${tilt}) scale(${scale})`}
     >
-      {/* Warm log & flat river stones bridging shallow water */}
-      <ellipse cx="0" cy="3" rx="34" ry="12" className="jf-water-foam" />
-      <rect x="-32" y="-5.5" width="64" height="11" rx="5.5" className="jf-log" />
-      <path d="M-24 -1 H24" className="jf-log-grain" />
-      <ellipse cx="-16" cy="0" rx="8.5" ry="6" className="jf-stone" />
-      <ellipse cx="0" cy="-0.5" rx="9.5" ry="6.5" className="jf-stone" />
-      <ellipse cx="16" cy="0.5" rx="8" ry="5.5" className="jf-stone" />
+      {/* Cobblestone / stepping-stone approaches on both riverbanks */}
+      <g className="jf-cobbles">
+        <ellipse cx="-46" cy="4" rx="8.5" ry="5" className="jf-stone" />
+        <ellipse cx="-37" cy="1" rx="6.5" ry="4" className="jf-stone" />
+        <ellipse cx="-52" cy="9" rx="5.5" ry="3.5" className="jf-stone" />
+        <ellipse cx="46" cy="4" rx="8.5" ry="5" className="jf-stone" />
+        <ellipse cx="37" cy="1" rx="6.5" ry="4" className="jf-stone" />
+        <ellipse cx="52" cy="9" rx="5.5" ry="3.5" className="jf-stone" />
+      </g>
+
+      {/* Water shadow & foam ripples beneath the arched bridge */}
+      <ellipse cx="0" cy="12" rx="38" ry="11" className="jf-bridge-shadow" />
+      <ellipse cx="-26" cy="11" rx="10" ry="4" className="jf-water-foam" />
+      <ellipse cx="26" cy="11" rx="10" ry="4" className="jf-water-foam" />
+
+      {/* Back handrail & posts */}
+      <path d="M-34 -7 Q0 -19 34 -7" className="jf-bridge-rail" />
+      <rect x="-35" y="-12" width="5.5" height="17" rx="2" className="jf-bridge-post" />
+      <rect x="29.5" y="-12" width="5.5" height="17" rx="2" className="jf-bridge-post" />
+
+      {/* Arched timber deck */}
+      <path
+        d="M-36 3 Q0 -11 36 3 L34 11 Q0 -3 -34 11 Z"
+        className="jf-bridge-side"
+      />
+      <path
+        d="M-36 0 Q0 -14 36 0 L34 6 Q0 -8 -34 6 Z"
+        className="jf-bridge-deck"
+      />
+      {/* Plank dividers */}
+      <g className="jf-bridge-planks">
+        <line x1="-24" y1="-3" x2="-23" y2="3" />
+        <line x1="-14" y1="-6" x2="-13.5" y2="0" />
+        <line x1="-4" y1="-7.5" x2="-4" y2="-1.5" />
+        <line x1="6" y1="-7.5" x2="6" y2="-1.5" />
+        <line x1="16" y1="-5.5" x2="15.5" y2="0.5" />
+        <line x1="25" y1="-2.5" x2="24" y2="3.5" />
+      </g>
+
+      {/* Front handrail & end posts */}
+      <path d="M-33 1 Q0 -12 33 1" className="jf-bridge-rail-front" />
+      <rect x="-35.5" y="-4" width="6" height="16" rx="2" className="jf-bridge-post" />
+      <rect x="29.5" y="-4" width="6" height="16" rx="2" className="jf-bridge-post" />
+      <circle cx="-32.5" cy="-4.5" r="3" className="jf-bridge-cap" />
+      <circle cx="32.5" cy="-4.5" r="3" className="jf-bridge-cap" />
+
+      {/* Creeping green vines draped over the bridge railing */}
+      <g className="jf-bridge-vines">
+        <path d="M18 -5 Q24 2 22 10" className="jf-vine-stem" />
+        <ellipse cx="19" cy="-1" rx="3.2" ry="2.1" transform="rotate(-25 19 -1)" className="jf-leaf-mid" />
+        <ellipse cx="23" cy="4" rx="3.4" ry="2.2" transform="rotate(20 23 4)" className="jf-leaf-light" />
+        <ellipse cx="21" cy="9" rx="2.8" ry="1.9" transform="rotate(-15 21 9)" className="jf-leaf-dark" />
+        <ellipse cx="-22" cy="1" rx="3" ry="2" transform="rotate(18 -22 1)" className="jf-leaf-mid" />
+        <ellipse cx="-18" cy="5" rx="2.6" ry="1.8" transform="rotate(-20 -18 5)" className="jf-leaf-light" />
+      </g>
     </g>
   );
 }
 
-/** Stylized storybook tropical flora matched softly to PathCharacters & Bolus line weight. */
+/** Floating lily pads (with lotus flower) and river pebbles with water foam collars. */
+function RiverFeatureArt({ feature }: { feature: RiverFeature }) {
+  if (feature.kind === 'lilypad') {
+    return (
+      <g transform={`translate(${feature.x}, ${feature.y}) scale(${feature.scale}) rotate(${feature.rotation})`}>
+        {feature.paired && (
+          <g transform="translate(13, -8) scale(0.66) rotate(40)">
+            <ellipse cx="1" cy="3" rx="12" ry="7.5" className="jf-water-shadow" />
+            <path d="M0 0 L9 -4 A11 7.5 0 1 1 7 5 Z" className="jf-lilypad" />
+            <path d="M-2 -1 L-8 -3 M-2 1 L-7 3" className="jf-lilypad-vein" />
+          </g>
+        )}
+        {/* Water shadow */}
+        <ellipse cx="1" cy="3" rx="13" ry="8" className="jf-water-shadow" />
+        {/* Notched lily pad */}
+        <path
+          d="M0 0 L10 -5 A12 8.5 0 1 1 8 6 Z"
+          className="jf-lilypad"
+        />
+        <path d="M-2 -1 L-9 -3 M-2 1 L-8 4 M0 2 L2 7" className="jf-lilypad-vein" />
+        {feature.hasFlower && (
+          <g transform="translate(-3, -2)">
+            <ellipse cx="-4" cy="0" rx="4" ry="2.5" transform="rotate(-25 -4 0)" className="jf-lotus-outer" />
+            <ellipse cx="4" cy="0" rx="4" ry="2.5" transform="rotate(25 4 0)" className="jf-lotus-outer" />
+            <ellipse cx="0" cy="-3" rx="3.2" ry="4" className="jf-lotus-inner" />
+            <ellipse cx="-2" cy="-1" rx="2.5" ry="3.2" transform="rotate(-15 -2 -1)" className="jf-lotus-hi" />
+            <ellipse cx="2" cy="-1" rx="2.5" ry="3.2" transform="rotate(15 2 -1)" className="jf-lotus-hi" />
+            <circle cx="0" cy="-1" r="1.6" className="jf-flower-core" />
+          </g>
+        )}
+      </g>
+    );
+  }
+
+  return (
+    <g transform={`translate(${feature.x}, ${feature.y}) scale(${feature.scale})`}>
+      <ellipse cx="0" cy="3.5" rx="11" ry="4.5" className="jf-water-foam" />
+      <path d="M-7 2 C-7 -4, -1 -6, 4 -5 C9 -4, 10 0, 8 3 Z" className="jf-stone" />
+      <path d="M-3 -3.5 C0 -4.5, 4 -4, 6 -2" className="jf-stone-hi" />
+      <ellipse cx="8" cy="4" rx="3.2" ry="2" className="jf-stone" />
+    </g>
+  );
+}
+
+/** Rich storybook botanical flora, mushrooms, grass texture patches, wildflowers, and wildlife. */
 function FloraProp({ prop }: { prop: BankProp }) {
   const sx = prop.flip ? -prop.scale : prop.scale;
   const sy = prop.scale;
   const tf = `translate(${prop.x}, ${prop.y}) scale(${sx}, ${sy})`;
+  const v = prop.variant ?? 0;
+
+  if (prop.kind === 'grassPatch') {
+    return (
+      <g transform={tf} className="jf-grass-patch">
+        <ellipse cx="0" cy="4" rx="26" ry="12" className="jf-meadow-patch" />
+        <path d="M-12 5 Q-14 -1 -17 -3 M-10 5 Q-9 -2 -8 -4 M-8 5 Q-5 0 -3 -1" className="jf-grass-tuft" />
+        <path d="M8 6 Q6 0 4 -2 M11 6 Q12 -1 14 -3" className="jf-grass-tuft" />
+        {v === 0 && <circle cx="3" cy="2" r="1.8" className="jf-clover" />}
+      </g>
+    );
+  }
 
   if (prop.kind === 'tree') {
     return (
       <g transform={tf} className="jf-prop jf-tree">
-        <ellipse cx="0" cy="24" rx="22" ry="6" className="jf-cast-shadow" />
-        {/* Curved tropical trunk */}
-        <path d="M-4 24 Q-7 2 -2 -16 L5 -16 Q1 2 5 24 Z" className="jf-trunk" />
-        <path d="M-3 12 H3 M-4 2 H2 M-3 -7 H3" className="jf-trunk-ring" />
-        {/* Lush layered palm/canopy foliage with gentle sway */}
+        <ellipse cx="0" cy="26" rx="27" ry="8" className="jf-cast-shadow" />
+        {/* Flared trunk with roots and bark texture */}
+        <path
+          d="M-11 26 Q-5 20 -5 6 Q-6 -7 -3 -18 L6 -18 Q4 -5 6 7 Q8 20 13 26 Q4 24 0 26 Q-5 24 -11 26 Z"
+          className="jf-trunk"
+        />
+        <path d="M-2 16 Q-3 6 -1 -4 M3 14 Q2 2 3 -8" className="jf-trunk-ring" />
+        {/* Small branch & shelf mushrooms */}
+        <path d="M4 -3 Q13 -7 18 -11" className="jf-trunk" strokeWidth="3.5" />
+        <path d="M-6 9 C-11 7, -12 11, -6 12 Z" className="jf-shelf-mush" />
+        <path d="M-5 3 C-9 1.5, -10 5, -5 5.5 Z" className="jf-shelf-mush" />
+
+        {/* Multi-layered lush scalloped canopy with dark underside, mid crown, and sunlit leaf tufts */}
         <g className="jf-sway" style={{ transformOrigin: '0px -14px' }}>
-          <path d="M0 -18 C-18 -30, -34 -22, -36 -8 C-23 -13, -10 -12, 0 -13 Z" className="jf-leaf-dark" />
-          <path d="M0 -18 C18 -30, 34 -22, 36 -8 C23 -13, 10 -12, 0 -13 Z" className="jf-leaf-dark" />
-          <circle cx="-13" cy="-22" r="14" className="jf-leaf-mid" />
-          <circle cx="14" cy="-21" r="13" className="jf-leaf-mid" />
-          <circle cx="0" cy="-28" r="16" className="jf-leaf-light" />
-          <circle cx="-5" cy="-32" r="5" className="jf-leaf-hi" />
+          <path
+            d="M-30 -11 C-36 -20, -27 -32, -16 -28 C-11 -39, 11 -39, 16 -28 C27 -31, 35 -20, 29 -10 C22 -4, 10 -3, 0 -4 C-11 -3, -23 -5, -30 -11 Z"
+            className="jf-leaf-dark"
+          />
+          <path
+            d="M-25 -18 C-28 -27, -18 -35, -10 -31 C-5 -42, 11 -41, 15 -30 C23 -32, 28 -23, 22 -16 C15 -11, 5 -11, 0 -12 C-8 -11, -19 -12, -25 -18 Z"
+            className="jf-leaf-mid"
+          />
+          <path
+            d="M-15 -26 C-16 -34, -8 -39, -1 -37 C6 -41, 15 -34, 12 -26 C6 -22, -8 -22, -15 -26 Z"
+            className="jf-leaf-light"
+          />
+          <ellipse cx="-5" cy="-33" rx="5.5" ry="3.2" className="jf-leaf-hi" />
+          <ellipse cx="6" cy="-30" rx="4.2" ry="2.6" className="jf-leaf-hi" />
+          {/* Little scalloped foliage texture arcs */}
+          <path d="M-17 -21 Q-12 -25 -7 -21 M4 -27 Q9 -31 14 -27 M-5 -15 Q0 -18 5 -15" className="jf-leaf-vein" />
         </g>
+
+        {/* Optional perched storybook songbird */}
+        {prop.hasBird && (
+          <g transform="translate(15, -14)">
+            <ellipse cx="0" cy="0" rx="5.2" ry="4" className="jf-bird-body" />
+            <ellipse cx="-1.5" cy="1.2" rx="3.2" ry="2.2" className="jf-bird-belly" />
+            <circle cx="4" cy="-3" r="3" className="jf-bird-body" />
+            <path d="M6.5 -3 L9.5 -2 L6.5 -1 Z" className="jf-bird-beak" />
+            <circle cx="4.8" cy="-3.5" r="0.8" fill="#1e293b" />
+            <path d="M-4.5 0 L-8.5 -2 L-7 2 Z" className="jf-bird-body" />
+          </g>
+        )}
+      </g>
+    );
+  }
+
+  if (prop.kind === 'berryBush') {
+    return (
+      <g transform={tf} className="jf-prop jf-berry-bush">
+        <ellipse cx="0" cy="11" rx="24" ry="5.5" className="jf-cast-shadow" />
+        <path
+          d="M-21 5 C-25 -4, -17 -12, -9 -9 C-5 -18, 8 -18, 11 -9 C19 -11, 25 -3, 21 5 C14 9, -14 9, -21 5 Z"
+          className="jf-leaf-dark"
+        />
+        <path
+          d="M-16 1 C-18 -7, -10 -13, -4 -10 C0 -17, 9 -16, 11 -8 C16 -9, 19 -2, 15 3 C8 6, -9 6, -16 1 Z"
+          className="jf-leaf-mid"
+        />
+        <ellipse cx="-3" cy="-9" rx="7.5" ry="4.5" className="jf-leaf-light" />
+        <ellipse cx="7" cy="-6" rx="5" ry="3.4" className="jf-leaf-light" />
+        {/* Red & indigo berries with specular highlights */}
+        <circle cx="-10" cy="0" r="2.6" className="jf-berry-red" />
+        <circle cx="6" cy="2" r="2.6" className="jf-berry-red" />
+        <circle cx="1" cy="-8" r="2.4" className="jf-berry-red" />
+        <circle cx="-2" cy="3" r="2.6" className="jf-berry-blue" />
+        <circle cx="11" cy="-2" r="2.4" className="jf-berry-blue" />
+        <circle cx="-11" cy="-1" r="0.7" fill="#fff" opacity="0.75" />
+        <circle cx="5" cy="1" r="0.7" fill="#fff" opacity="0.75" />
+        <circle cx="-3" cy="2" r="0.7" fill="#fff" opacity="0.7" />
       </g>
     );
   }
@@ -66,12 +232,19 @@ function FloraProp({ prop }: { prop: BankProp }) {
   if (prop.kind === 'fern') {
     return (
       <g transform={tf} className="jf-prop jf-fern">
-        <ellipse cx="0" cy="8" rx="16" ry="4.5" className="jf-cast-shadow" />
-        <g className="jf-sway" style={{ transformOrigin: '0px 6px' }}>
-          <path d="M0 6 C-8 -6, -20 -8, -24 2 C-14 0, -6 3, 0 6 Z" className="jf-leaf-dark" />
-          <path d="M0 6 C8 -6, 20 -8, 24 2 C14 0, 6 3, 0 6 Z" className="jf-leaf-dark" />
-          <path d="M0 6 C-5 -10, -10 -18, -2 -22 C2 -13, 2 -4, 0 6 Z" className="jf-leaf-light" />
-          <path d="M0 6 C5 -9, 12 -16, 8 -20 C4 -12, 1 -3, 0 6 Z" className="jf-leaf-mid" />
+        <ellipse cx="0" cy="8" rx="19" ry="5" className="jf-cast-shadow" />
+        <g className="jf-sway" style={{ transformOrigin: '0px 7px' }}>
+          {/* Left arching serrated frond */}
+          <path d="M0 7 C-7 -1, -18 -5, -24 2 C-17 0, -13 2, -16 5 C-10 3, -6 4, 0 7 Z" className="jf-leaf-dark" />
+          {/* Right arching serrated frond */}
+          <path d="M0 7 C7 -1, 18 -5, 24 2 C17 0, 13 2, 16 5 C10 3, 6 4, 0 7 Z" className="jf-leaf-dark" />
+          {/* Upper left frond */}
+          <path d="M0 7 C-5 -6, -15 -14, -18 -11 C-12 -10, -10 -7, -13 -5 C-7 -5, -4 0, 0 7 Z" className="jf-leaf-mid" />
+          {/* Upper right frond */}
+          <path d="M0 7 C5 -6, 15 -14, 18 -11 C12 -10, 10 -7, 13 -5 C7 -5, 4 0, 0 7 Z" className="jf-leaf-mid" />
+          {/* Center tall frond */}
+          <path d="M0 7 C-3 -7, -6 -17, 0 -22 C6 -17, 3 -7, 0 7 Z" className="jf-leaf-light" />
+          <path d="M0 7 L0 -17" className="jf-leaf-vein" />
         </g>
       </g>
     );
@@ -80,13 +253,96 @@ function FloraProp({ prop }: { prop: BankProp }) {
   if (prop.kind === 'bush') {
     return (
       <g transform={tf} className="jf-prop jf-bush">
-        <ellipse cx="0" cy="10" rx="20" ry="5" className="jf-cast-shadow" />
-        <circle cx="-11" cy="2" r="10.5" className="jf-leaf-dark" />
-        <circle cx="11" cy="3" r="9.5" className="jf-leaf-dark" />
-        <circle cx="0" cy="-3" r="12.5" className="jf-leaf-mid" />
-        <circle cx="-3" cy="-6" r="6" className="jf-leaf-hi" />
-        <circle cx="9" cy="-1" r="2.2" className="jf-flower" />
-        <circle cx="-8" cy="1" r="2" className="jf-flower" />
+        <ellipse cx="0" cy="10" rx="22" ry="5" className="jf-cast-shadow" />
+        <path
+          d="M-19 5 C-22 -3, -15 -11, -8 -8 C-4 -16, 7 -16, 10 -8 C17 -10, 22 -3, 18 5 C11 8, -11 8, -19 5 Z"
+          className="jf-leaf-dark"
+        />
+        <path
+          d="M-14 1 C-16 -6, -9 -11, -3 -9 C1 -15, 9 -14, 11 -7 C15 -8, 17 -2, 13 3 C7 6, -8 6, -14 1 Z"
+          className="jf-leaf-mid"
+        />
+        <ellipse cx="-2" cy="-7" rx="6.5" ry="4" className="jf-leaf-light" />
+        <g transform="translate(8, -1)">
+          <circle cx="0" cy="0" r="2.7" className={v === 0 ? 'jf-flower-pink' : 'jf-flower-lav'} />
+          <circle cx="0" cy="0" r="1" className="jf-flower-core" />
+        </g>
+        <g transform="translate(-8, 1)">
+          <circle cx="0" cy="0" r="2.5" className={v === 0 ? 'jf-flower-lav' : 'jf-flower-pink'} />
+          <circle cx="0" cy="0" r="0.9" className="jf-flower-core" />
+        </g>
+        <g transform="translate(0, -6)">
+          <circle cx="0" cy="0" r="2.2" className="jf-flower-white" />
+          <circle cx="0" cy="0" r="0.8" className="jf-flower-core" />
+        </g>
+      </g>
+    );
+  }
+
+  if (prop.kind === 'mushrooms') {
+    return (
+      <g transform={tf} className="jf-prop jf-mushrooms">
+        <ellipse cx="0" cy="7" rx="13" ry="3.6" className="jf-cast-shadow" />
+        {/* Larger toadstool */}
+        <path d="M-3 6 Q-2 1 -2.5 -3 H2.5 Q2 1 3 6 Z" className="jf-mush-stem" />
+        <path d="M-10 -2 C-10 -10, 10 -10, 10 -2 Q0 -1 -10 -2 Z" className="jf-mush-cap" />
+        <circle cx="-4" cy="-6" r="1.4" fill="#fff8eb" />
+        <circle cx="3.5" cy="-5.5" r="1.2" fill="#fff8eb" />
+        <circle cx="0" cy="-8" r="1" fill="#fff8eb" />
+        {/* Little companion toadstool */}
+        <path d="M7 6.5 L7.5 1.5 H10.5 L11 6.5 Z" className="jf-mush-stem" />
+        <path d="M4 2 C4 -3, 14 -3, 14 2 Z" className="jf-mush-cap" />
+        <circle cx="9" cy="-0.5" r="1" fill="#fff8eb" />
+      </g>
+    );
+  }
+
+  if (prop.kind === 'wildflowers') {
+    const petalClass = v === 0 ? 'jf-flower-lav' : v === 1 ? 'jf-flower-pink' : 'jf-flower-white';
+    const altClass = v === 0 ? 'jf-flower-white' : v === 1 ? 'jf-flower-lav' : 'jf-flower-pink';
+    return (
+      <g transform={tf} className="jf-wildflowers">
+        {/* Tiny grass blades */}
+        <path d="M-7 4 Q-9 -1 -11 -3 M-6 4 Q-5 -2 -4 -4 M7 3 Q9 -1 11 -2" className="jf-grass-tuft" />
+        {/* Blossom 1 */}
+        <g transform="translate(-5, 0)">
+          <circle cx="-2.1" cy="0" r="1.8" className={petalClass} />
+          <circle cx="2.1" cy="0" r="1.8" className={petalClass} />
+          <circle cx="0" cy="-2" r="1.8" className={petalClass} />
+          <circle cx="0" cy="2" r="1.8" className={petalClass} />
+          <circle cx="0" cy="0" r="1.2" className="jf-flower-core" />
+        </g>
+        {/* Blossom 2 */}
+        <g transform="translate(6, 2) scale(0.85)">
+          <circle cx="-2" cy="0" r="1.7" className={altClass} />
+          <circle cx="2" cy="0" r="1.7" className={altClass} />
+          <circle cx="0" cy="-2" r="1.7" className={altClass} />
+          <circle cx="0" cy="2" r="1.7" className={altClass} />
+          <circle cx="0" cy="0" r="1.1" className="jf-flower-core" />
+        </g>
+        {/* Blossom 3 */}
+        <g transform="translate(1, -4) scale(0.72)">
+          <circle cx="-2" cy="0" r="1.7" className={petalClass} />
+          <circle cx="2" cy="0" r="1.7" className={petalClass} />
+          <circle cx="0" cy="-2" r="1.7" className={petalClass} />
+          <circle cx="0" cy="2" r="1.7" className={petalClass} />
+          <circle cx="0" cy="0" r="1.1" className="jf-flower-core" />
+        </g>
+      </g>
+    );
+  }
+
+  if (prop.kind === 'butterfly') {
+    const wingClass = v === 0 ? 'jf-bf-coral' : v === 1 ? 'jf-bf-sky' : 'jf-bf-gold';
+    return (
+      <g transform={tf} className="jf-butterfly">
+        <g className="jf-bf-flutter">
+          <ellipse cx="-3.5" cy="-2" rx="4.2" ry="3" transform="rotate(-24 -3.5 -2)" className={wingClass} />
+          <ellipse cx="3.5" cy="-2" rx="4.2" ry="3" transform="rotate(24 3.5 -2)" className={wingClass} />
+          <ellipse cx="-2.6" cy="2" rx="2.8" ry="2.1" transform="rotate(18 -2.6 2)" className={wingClass} />
+          <ellipse cx="2.6" cy="2" rx="2.8" ry="2.1" transform="rotate(-18 2.6 2)" className={wingClass} />
+          <line x1="0" y1="-3" x2="0" y2="3" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" />
+        </g>
       </g>
     );
   }
@@ -94,12 +350,14 @@ function FloraProp({ prop }: { prop: BankProp }) {
   if (prop.kind === 'reeds') {
     return (
       <g transform={tf} className="jf-prop jf-reeds">
-        <ellipse cx="0" cy="7" rx="12" ry="3.5" className="jf-water-foam" />
+        <ellipse cx="0" cy="7" rx="13" ry="3.8" className="jf-water-foam" />
         <g className="jf-sway" style={{ transformOrigin: '0px 6px' }}>
-          <path d="M-5 6 Q-9 -7 -12 -14" className="jf-reed-stem" />
-          <path d="M0 6 Q0 -9 2 -17" className="jf-reed-stem" />
-          <path d="M5 6 Q9 -5 12 -11" className="jf-reed-stem" />
-          <ellipse cx="2" cy="-14" rx="2.1" ry="4.5" className="jf-reed-tip" />
+          <path d="M-6 6 Q-10 -8 -13 -16" className="jf-reed-stem" />
+          <path d="M-1 6 Q-2 -11 0 -20" className="jf-reed-stem" />
+          <path d="M4 6 Q8 -7 11 -14" className="jf-reed-stem" />
+          <path d="M8 6 Q13 -3 15 -8" className="jf-reed-stem" />
+          <ellipse cx="0" cy="-16" rx="2.3" ry="5" className="jf-reed-tip" />
+          <ellipse cx="10.5" cy="-11" rx="2" ry="4.2" className="jf-reed-tip" />
         </g>
       </g>
     );
@@ -108,39 +366,93 @@ function FloraProp({ prop }: { prop: BankProp }) {
   // Mossy river stone
   return (
     <g transform={tf} className="jf-prop jf-rock">
-      <ellipse cx="0" cy="6" rx="15" ry="4.5" className="jf-cast-shadow" />
-      <path d="M-13 5 C-13 -4, -5 -8, 3 -7 C11 -6, 14 0, 12 5 Z" className="jf-stone" />
-      <path d="M-7 -4 C-2 -6, 5 -5, 8 -2" className="jf-stone-moss" />
+      <ellipse cx="0" cy="6.5" rx="16" ry="4.8" className="jf-cast-shadow" />
+      <path d="M-14 5 C-14 -5, -5 -9, 3 -8 C12 -7, 15 0, 13 5 Z" className="jf-stone" />
+      <path d="M-8 -4 C-3 -7, 4 -6, 8 -3" className="jf-stone-hi" />
+      <path d="M-9 -2 C-4 -5, 5 -4, 9 -1" className="jf-stone-moss" />
+      <ellipse cx="11" cy="4.5" rx="4.5" ry="2.8" className="jf-stone" />
     </g>
   );
 }
 
+/** Builds scalloped canopy depth silhouettes flanking the left & right edges of the forest clearing. */
+function buildCanopySilhouette(
+  side: 'left' | 'right',
+  width: number,
+  height: number,
+  reach: number,
+  step: number,
+  phase: number,
+): string {
+  const edgeX = side === 'left' ? -8 : width + 8;
+  const dir = side === 'left' ? 1 : -1;
+  let d = `M ${edgeX} -12`;
+  let prevX = edgeX + dir * reach;
+  let prevY = -12;
+  d += ` L ${Math.round(prevX)} -12`;
+  for (let y = step, i = 0; y <= height + step; y += step, i++) {
+    const bulge = Math.sin(i * 1.45 + phase) * (reach * 0.28) + Math.cos(i * 0.72 + phase) * (reach * 0.14);
+    const nx = Math.round(edgeX + dir * Math.max(10, reach + bulge));
+    const midY = Math.round((prevY + y) / 2);
+    const crownBump = Math.round(Math.max(prevX, nx) * (side === 'left' ? 1 : 0) + Math.min(prevX, nx) * (side === 'right' ? 1 : 0) + dir * (reach * 0.22));
+    d += ` Q ${crownBump} ${midY}, ${nx} ${Math.min(height + 16, y)}`;
+    prevX = nx;
+    prevY = y;
+  }
+  d += ` L ${edgeX} ${height + 16} Z`;
+  return d;
+}
+
 /**
  * Полноценное природное окружение первого модуля «Кто такой слон»:
- * тропический лес с извилистой рекой, береговыми полянами, камнями перехода,
- * дневными солнечными лучами в светлой теме и лунными бликами со светлячками в тёмной.
+ * сказочный тропический лес с извилистой рекой, кувшинками, арочными мостиками,
+ * ягодными кустами, грибами, полевыми цветами, солнечными лучами днём и светлячками ночью.
  */
-export function JungleScene({ nodes, seps, width, height }: JungleSceneProps) {
+export function JungleScene({ courseSlug, nodes, seps, units, width, height }: JungleSceneProps) {
   const uid = useId().replace(/:/g, '');
   const compact = width <= 520;
-  const riverHalfWidth = compact ? 20 : 25;
+  const riverHalfWidth = compact ? 20 : 26;
+  const slug = courseSlug ?? JUNGLE_COURSE_SLUG;
 
   const scene = useMemo(() => {
-    if (!nodes.length || width <= 0 || height <= 0) return null;
-    const riverPts = computeRiverPoints(nodes, width, height);
-    const riverPath = buildSmoothSvgPath(riverPts, 0.45);
-    const { leftBankPath, rightBankPath } = buildBankPolygons(riverPts, width, height, riverHalfWidth);
-    const crossings = findRiverCrossings(nodes);
-    const props = buildJungleProps(nodes, seps, width);
-    const fireflies = buildFireflies(nodes, width);
-    return { riverPath, leftBankPath, rightBankPath, crossings, props, fireflies };
-  }, [nodes, seps, width, height, riverHalfWidth]);
+    const base = buildRiverScene({
+      courseSlug: slug,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    if (!base) return null;
+    const canopyFarL = buildCanopySilhouette('left', width, height, compact ? 52 : 128, 72, 0.4);
+    const canopyFarR = buildCanopySilhouette('right', width, height, compact ? 52 : 128, 72, 1.9);
+    const canopyMidL = buildCanopySilhouette('left', width, height, compact ? 32 : 76, 58, 2.3);
+    const canopyMidR = buildCanopySilhouette('right', width, height, compact ? 32 : 76, 58, 0.9);
+    const canopyNearL = buildCanopySilhouette('left', width, height, compact ? 16 : 38, 46, 1.1);
+    const canopyNearR = buildCanopySilhouette('right', width, height, compact ? 16 : 38, 46, 3.0);
+    return {
+      ...base,
+      canopyFarL,
+      canopyFarR,
+      canopyMidL,
+      canopyMidR,
+      canopyNearL,
+      canopyNearR,
+    };
+  }, [slug, nodes, seps, width, height, riverHalfWidth, compact]);
 
   if (!scene) return null;
 
   const first = nodes[0]!;
   const bolusRockX = first.x + (compact ? 72 : 84);
   const bolusRockY = first.y - 31;
+
+  const grassProps = scene.props.filter((p) => p.kind === 'grassPatch');
+  const floraProps = scene.props.filter((p) => p.kind !== 'grassPatch');
+
+  // Top & bottom subtle edge fade stops calibrated in fixed px ratio so content isn't washed out
+  const vStopTop = Math.min(4, Math.round((34 / Math.max(height, 1)) * 1000) / 10);
+  const vStopBot = Math.max(95.5, 100 - Math.min(4.5, Math.round((48 / Math.max(height, 1)) * 1000) / 10));
 
   return (
     <div className="jungle-backdrop" aria-hidden="true">
@@ -159,51 +471,83 @@ export function JungleScene({ nodes, seps, width, height }: JungleSceneProps) {
           </linearGradient>
           <linearGradient id={`${uid}-left-bank`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="var(--jf-bank-deep)" />
-            <stop offset="100%" stopColor="var(--jf-bank)" />
+            <stop offset="68%" stopColor="var(--jf-bank)" />
+            <stop offset="100%" stopColor="var(--jf-bank-hi)" />
           </linearGradient>
           <linearGradient id={`${uid}-right-bank`} x1="1" y1="0" x2="0" y2="0">
             <stop offset="0%" stopColor="var(--jf-bank-deep)" />
-            <stop offset="100%" stopColor="var(--jf-bank)" />
+            <stop offset="68%" stopColor="var(--jf-bank)" />
+            <stop offset="100%" stopColor="var(--jf-bank-hi)" />
           </linearGradient>
-          <linearGradient id={`${uid}-sunbeam`} x1="0" y1="0" x2="0.4" y2="1">
-            <stop offset="0%" stopColor="var(--jf-beam)" stopOpacity="0.45" />
+          <radialGradient id={`${uid}-clearing`}>
+            <stop offset="0%" stopColor="var(--jf-clearing)" stopOpacity="0.92" />
+            <stop offset="72%" stopColor="var(--jf-clearing)" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="var(--jf-clearing)" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`${uid}-sunbeam`} x1="0" y1="0" x2="0.45" y2="1">
+            <stop offset="0%" stopColor="var(--jf-beam)" stopOpacity="0.54" />
+            <stop offset="65%" stopColor="var(--jf-beam)" stopOpacity="0.22" />
             <stop offset="100%" stopColor="var(--jf-beam)" stopOpacity="0" />
           </linearGradient>
+          <radialGradient id={`${uid}-sunmote`}>
+            <stop offset="0%" stopColor="#fffbeb" stopOpacity="0.98" />
+            <stop offset="48%" stopColor="#fde68a" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#fde68a" stopOpacity="0" />
+          </radialGradient>
           <radialGradient id={`${uid}-moon`}>
-            <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.16" />
-            <stop offset="55%" stopColor="#7dd3fc" stopOpacity="0.06" />
-            <stop offset="100%" stopColor="#7dd3fc" stopOpacity="0" />
+            <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.22" />
+            <stop offset="55%" stopColor="#38bdf8" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
           </radialGradient>
           <radialGradient id={`${uid}-firefly`}>
-            <stop offset="0%" stopColor="#fef08a" stopOpacity="1" />
-            <stop offset="45%" stopColor="#fde047" stopOpacity="0.55" />
+            <stop offset="0%" stopColor="#fef9c3" stopOpacity="1" />
+            <stop offset="35%" stopColor="#fde047" stopOpacity="0.65" />
             <stop offset="100%" stopColor="#fde047" stopOpacity="0" />
           </radialGradient>
+          <radialGradient id={`${uid}-sky-glow`} cx="50%" cy="6%" r="52%">
+            <stop offset="0%" stopColor="var(--jf-sky-glow)" stopOpacity="0.42" />
+            <stop offset="55%" stopColor="var(--jf-sky-glow)" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="var(--jf-sky-glow)" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`${uid}-vignette`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="var(--jf-canopy-sil)" stopOpacity="0.34" />
+            <stop offset="9%" stopColor="var(--jf-canopy-sil)" stopOpacity="0" />
+            <stop offset="91%" stopColor="var(--jf-canopy-sil)" stopOpacity="0" />
+            <stop offset="100%" stopColor="var(--jf-canopy-sil)" stopOpacity="0.34" />
+          </linearGradient>
           <linearGradient id={`${uid}-vfade`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--bg)" stopOpacity="1" />
-            <stop offset="4.5%" stopColor="var(--bg)" stopOpacity="0" />
-            <stop offset="95.5%" stopColor="var(--bg)" stopOpacity="0" />
-            <stop offset="100%" stopColor="var(--bg)" stopOpacity="1" />
+            <stop offset="0%" stopColor="var(--bg)" stopOpacity="0.92" />
+            <stop offset={`${vStopTop}%`} stopColor="var(--bg)" stopOpacity="0" />
+            <stop offset={`${vStopBot}%`} stopColor="var(--bg)" stopOpacity="0" />
+            <stop offset="100%" stopColor="var(--bg)" stopOpacity="0.96" />
           </linearGradient>
           {!compact && (
             <linearGradient id={`${uid}-hfade`} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="var(--bg)" stopOpacity="0.95" />
-              <stop offset="4%" stopColor="var(--bg)" stopOpacity="0" />
-              <stop offset="96%" stopColor="var(--bg)" stopOpacity="0" />
-              <stop offset="100%" stopColor="var(--bg)" stopOpacity="0.95" />
+              <stop offset="0%" stopColor="var(--bg)" stopOpacity="0.88" />
+              <stop offset="3.5%" stopColor="var(--bg)" stopOpacity="0" />
+              <stop offset="96.5%" stopColor="var(--bg)" stopOpacity="0" />
+              <stop offset="100%" stopColor="var(--bg)" stopOpacity="0.88" />
             </linearGradient>
           )}
+          {units?.map((u, idx) => (
+            <linearGradient key={u.id} id={`${uid}-utint-${idx}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={u.color} stopOpacity="0" />
+              <stop offset="14%" stopColor={u.color} stopOpacity="1" />
+              <stop offset="86%" stopColor={u.color} stopOpacity="1" />
+              <stop offset="100%" stopColor={u.color} stopOpacity="0" />
+            </linearGradient>
+          ))}
         </defs>
 
-        {/* Лесная подложка */}
+        {/* Base forest floor */}
         <rect x="0" y="0" width={width} height={height} fill="var(--jf-canopy-bg)" rx={compact ? 0 : 28} />
 
-        {/* Вода реки (нижний слой под берегами) */}
+        {/* River channel drawn underneath the scalloped grass banks */}
         <path
           d={scene.riverPath}
           fill="none"
           stroke="var(--jf-shore)"
-          strokeWidth={riverHalfWidth * 2 + 16}
+          strokeWidth={riverHalfWidth * 2 + 18}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -211,110 +555,188 @@ export function JungleScene({ nodes, seps, width, height }: JungleSceneProps) {
           d={scene.riverPath}
           fill="none"
           stroke={`url(#${uid}-river)`}
-          strokeWidth={riverHalfWidth * 2}
+          strokeWidth={riverHalfWidth * 2 + 14}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
 
-        {/* Течение и блики поверх воды */}
-        <path d={scene.riverPath} fill="none" className="jf-river-flow" strokeWidth={riverHalfWidth * 0.55} />
-        <path d={scene.riverPath} fill="none" className="jf-river-glint" strokeWidth={2.2} />
-
-        {/* Оба лесных берега с мягким землянисто-песчаным обрезом у кромки воды */}
-        <path d={scene.leftBankPath} fill={`url(#${uid}-left-bank)`} />
-        <path d={scene.rightBankPath} fill={`url(#${uid}-right-bank)`} />
-        <path
-          d={scene.riverPath}
-          fill="none"
-          stroke="var(--jf-shore-line)"
-          strokeWidth={riverHalfWidth * 2 + 4}
-          strokeLinecap="round"
-          opacity="0.55"
-        />
-        <path
-          d={scene.riverPath}
-          fill="none"
-          stroke={`url(#${uid}-river)`}
-          strokeWidth={riverHalfWidth * 2 - 2}
-          strokeLinecap="round"
-        />
-
-        {/* Внутренний поток и мягкие блики на воде (солнечные днём / лунные ночью) */}
+        {/* Flowing central river stream & shimmering light ripples */}
         <path
           d={scene.riverPath}
           fill="none"
           stroke="var(--jf-river-stream)"
-          strokeWidth={compact ? 16 : 22}
+          strokeWidth={compact ? 14 : 19}
           strokeLinecap="round"
-          opacity="0.6"
+          opacity="0.72"
+        />
+        <path
+          d={scene.riverPath}
+          fill="none"
+          className="jf-river-flow"
+          strokeWidth={riverHalfWidth * 0.45}
         />
         <path
           d={scene.riverPath}
           fill="none"
           stroke="var(--jf-river-glint)"
-          strokeWidth={3}
+          strokeWidth={2.8}
           strokeLinecap="round"
-          strokeDasharray="18 26"
+          strokeDasharray="22 28"
           className="jf-ripple"
         />
         <path
           d={scene.riverPath}
           fill="none"
           stroke="var(--jf-river-glint)"
-          strokeWidth={2}
+          strokeWidth={1.8}
           strokeLinecap="round"
-          strokeDasharray="10 34"
+          strokeDasharray="11 36"
           className="jf-ripple jf-ripple-slow"
         />
 
-        {/* Естественные береговые поляны и террасы под узлами и персонажами */}
+        {/* Shoreline foam hugging the scalloped grass banks (outer half clipped by banks below) */}
+        <path
+          d={scene.banks.leftShorePath}
+          fill="none"
+          stroke="var(--jf-water-foam)"
+          strokeWidth="8"
+          strokeLinecap="round"
+        />
+        <path
+          d={scene.banks.rightShorePath}
+          fill="none"
+          stroke="var(--jf-water-foam)"
+          strokeWidth="8"
+          strokeLinecap="round"
+        />
+
+        {/* Rich multi-layer riverbank grass clipped cleanly along the shoreline */}
+        <path d={scene.banks.leftBankPath} fill={`url(#${uid}-left-bank)`} />
+        <path d={scene.banks.rightBankPath} fill={`url(#${uid}-right-bank)`} />
+
+        {/* Soft grassy shoreline rim */}
+        <path
+          d={scene.banks.leftShorePath}
+          fill="none"
+          stroke="var(--jf-shore-line)"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <path
+          d={scene.banks.rightShorePath}
+          fill="none"
+          stroke="var(--jf-shore-line)"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+
+        {/* 3-layer forest depth silhouettes flanking the clearing (far lighter -> mid -> near deeper) */}
+        <path d={scene.canopyFarL} fill="var(--jf-canopy-sil)" opacity="0.24" />
+        <path d={scene.canopyFarR} fill="var(--jf-canopy-sil)" opacity="0.24" />
+        <path d={scene.canopyMidL} fill="var(--jf-canopy-sil)" opacity="0.44" />
+        <path d={scene.canopyMidR} fill="var(--jf-canopy-sil)" opacity="0.44" />
+        <path d={scene.canopyNearL} fill="var(--jf-canopy-sil)" opacity="0.7" />
+        <path d={scene.canopyNearR} fill="var(--jf-canopy-sil)" opacity="0.7" />
+
+        {/* Warm sky-through-canopy clearing illumination & lateral depth vignette */}
+        <ellipse cx={Math.round(width * 0.5)} cy={Math.min(180, Math.round(height * 0.12))} rx={Math.round(width * 0.44)} ry="220" fill={`url(#${uid}-sky-glow)`} />
+        <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-vignette)`} />
+
+        {/* Soft feathered vertical unit tint bands inside continuous module scene */}
+        {units && units.length > 0 && (
+          <g className="jf-unit-tints">
+            {units.map((u, idx) => (
+              <rect
+                key={u.id}
+                x="0"
+                y={u.yStart}
+                width={width}
+                height={Math.max(0, u.yEnd - u.yStart)}
+                fill={`url(#${uid}-utint-${idx})`}
+                className="jf-unit-tint"
+              />
+            ))}
+          </g>
+        )}
+
+        {/* Floating water lilies & river pebbles */}
+        {scene.riverFeatures.map((rf, idx) => (
+          <RiverFeatureArt key={`rf-${idx}`} feature={rf} />
+        ))}
+
+        {/* Soft mossy meadow clearings under nodes and companion elephants */}
         {nodes.map((n) => {
-          const padRx = compact ? 48 : 54;
-          const padRy = compact ? 24 : 26;
-          const castOffset = n.castSide === 'left' ? (compact ? -128 : -148) : (compact ? 128 : 148);
+          const padRx = compact ? 52 : 58;
+          const padRy = compact ? 27 : 30;
+          const castOffset = n.castSide === 'left' ? (compact ? -124 : -144) : (compact ? 124 : 144);
           return (
             <g key={`clr-${n.id}`}>
-              {/* Площадка уровня */}
-              <ellipse cx={n.x} cy={n.y + 12} rx={padRx} ry={padRy} className="jf-clearing-rim" />
-              <ellipse cx={n.x} cy={n.y + 9} rx={padRx - 4} ry={padRy - 3} className="jf-clearing" />
-              <ellipse cx={n.x - 10} cy={n.y + 5} rx={padRx * 0.45} ry={padRy * 0.38} className="jf-clearing-hi" />
-              {/* Поляна для слона-спутника на противоположном берегу */}
+              <ellipse cx={n.x} cy={n.y + 10} rx={padRx} ry={padRy} fill={`url(#${uid}-clearing)`} />
               {n.hasCast && n.castSide && (
-                <g>
-                  <ellipse cx={n.x + castOffset} cy={n.y + 24} rx={compact ? 46 : 52} ry={compact ? 16 : 18} className="jf-clearing-rim" />
-                  <ellipse cx={n.x + castOffset} cy={n.y + 21} rx={compact ? 42 : 48} ry={compact ? 13 : 15} className="jf-clearing" />
-                </g>
+                <ellipse
+                  cx={n.x + castOffset}
+                  cy={n.y + 20}
+                  rx={compact ? 48 : 56}
+                  ry={compact ? 18 : 21}
+                  fill={`url(#${uid}-clearing)`}
+                />
               )}
             </g>
           );
         })}
 
-        {/* Камень-выступ у старта Болюса */}
+        {/* Bolus starting rock outcrop */}
         <g transform={`translate(${bolusRockX}, ${bolusRockY})`}>
-          <ellipse cx="0" cy="4" rx="22" ry="8" className="jf-clearing-rim" />
+          <ellipse cx="0" cy="4.5" rx="22" ry="7.5" className="jf-cast-shadow" />
           <path d="M-19 2 C-18 -8, -8 -12, 2 -11 C13 -10, 20 -3, 18 3 Z" className="jf-stone" />
           <path d="M-11 -7 C-4 -9, 6 -8, 12 -4" className="jf-stone-moss" />
         </g>
 
-        {/* Каменные/бревенчатые переходы через реку между уровнями */}
-        {scene.crossings.map((c, idx) => (
-          <CrossingFords key={`cross-${idx}`} crossing={c} />
+        {/* Meadow grass texture and clover patches */}
+        {grassProps.map((prop, idx) => (
+          <FloraProp key={`grass-${idx}`} prop={prop} />
         ))}
 
-        {/* Деревья, папоротники, кустарники, камни и камыши */}
-        {scene.props.map((prop, idx) => (
+        {/* Arched wooden bridges across the river between opposite-bank nodes */}
+        {scene.crossings.map((c, idx) => (
+          <CrossingBridge key={`cross-${idx}`} crossing={c} compact={compact} />
+        ))}
+
+        {/* Foreground trees, berry bushes, ferns, toadstools, wildflowers, reeds & butterflies */}
+        {floraProps.map((prop, idx) => (
           <FloraProp key={`prop-${idx}`} prop={prop} />
         ))}
 
-        {/* Дневные солнечные лучи (светлая тема) */}
+        {/* Daytime golden volumetric sunbeams & drifting sunlit pollen motes */}
         <g className="jf-sunbeams">
-          <polygon points={`0,0 ${Math.round(width * 0.34)},0 ${Math.round(width * 0.62)},${Math.min(height, 440)} ${Math.round(width * 0.16)},${Math.min(height, 440)}`} fill={`url(#${uid}-sunbeam)`} />
-          <polygon points={`${Math.round(width * 0.56)},0 ${Math.round(width * 0.86)},0 ${width},${Math.min(height, 560)} ${Math.round(width * 0.68)},${Math.min(height, 560)}`} fill={`url(#${uid}-sunbeam)`} />
+          <polygon
+            points={`0,0 ${Math.round(width * 0.32)},0 ${Math.round(width * 0.64)},${Math.min(height, 460)} ${Math.round(width * 0.14)},${Math.min(height, 460)}`}
+            fill={`url(#${uid}-sunbeam)`}
+          />
+          <polygon
+            points={`${Math.round(width * 0.54)},0 ${Math.round(width * 0.88)},0 ${width},${Math.min(height, 580)} ${Math.round(width * 0.64)},${Math.min(height, 580)}`}
+            fill={`url(#${uid}-sunbeam)`}
+          />
+          {scene.fireflies.filter((_, i) => i % 2 === 0).map((f, idx) => (
+            <circle
+              key={`sm-${idx}`}
+              cx={f.x}
+              cy={f.y}
+              r={f.r * 3.2}
+              fill={`url(#${uid}-sunmote)`}
+              className="jf-sunmote"
+              style={{ animationDelay: `${f.delay}s`, animationDuration: `${f.duration + 1.4}s` }}
+            />
+          ))}
         </g>
 
-        {/* Ночное лунное сияние и редкие светлячки (тёмная тема) */}
+        {/* Nighttime moonlight shafts, cool mist & glowing fireflies */}
         <g className="jf-moonwash">
-          <ellipse cx={Math.round(width * 0.5)} cy={Math.min(270, Math.round(height * 0.16))} rx={Math.round(width * 0.48)} ry="230" fill={`url(#${uid}-moon)`} />
+          <polygon
+            points={`${Math.round(width * 0.56)},0 ${Math.round(width * 0.96)},0 ${Math.round(width * 0.62)},${Math.min(height, 520)} ${Math.round(width * 0.2)},${Math.min(height, 520)}`}
+            fill={`url(#${uid}-moon)`}
+          />
+          <ellipse cx={Math.round(width * 0.5)} cy={Math.min(260, Math.round(height * 0.18))} rx={Math.round(width * 0.48)} ry="230" fill={`url(#${uid}-moon)`} />
           <ellipse cx={Math.round(width * 0.52)} cy={Math.round(height * 0.58)} rx={Math.round(width * 0.44)} ry="240" fill={`url(#${uid}-moon)`} />
         </g>
         <g className="jf-fireflies">
@@ -327,13 +749,13 @@ export function JungleScene({ nodes, seps, width, height }: JungleSceneProps) {
                 animationDuration: `${f.duration}s`,
               }}
             >
-              <circle cx={f.x} cy={f.y} r={f.r * 5.2} fill={`url(#${uid}-firefly)`} />
-              <circle cx={f.x} cy={f.y} r={f.r} fill="#fef9c3" />
+              <circle cx={f.x} cy={f.y} r={f.warm ? f.r * 5.8 : f.r * 3.8} fill={`url(#${uid}-firefly)`} />
+              <circle cx={f.x} cy={f.y} r={f.r * 0.9} fill="#fefce8" />
             </g>
           ))}
         </g>
 
-        {/* Мягкое растворение краёв сцены в фон приложения */}
+        {/* Soft edge fade into application canvas */}
         <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-vfade)`} />
         {!compact && <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-hfade)`} />}
       </svg>

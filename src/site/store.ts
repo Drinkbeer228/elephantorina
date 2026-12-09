@@ -133,17 +133,29 @@ export function recordAnswer(p: Progress, exId: string, course: string, ok: bool
   return { ...p, ...touch(p, now), ex: { ...p.ex, [exId]: { c: course, n: (prev?.n ?? 0) + 1, ok: (prev?.ok ?? 0) + (ok ? 1 : 0), last: ok, box, at: now.toISOString() } } };
 }
 
+export const LESSON_PASS_PCT = 40;
+
 export function completeLesson(p: Progress, lessonId: string, course: string, percent: number, now = new Date(), perfect = false, comboBonus = 0): Progress {
   const prev = p.lessons[lessonId];
-  const gain = lessonXp(!!prev?.done, perfect, comboBonus);
+  const passed = percent >= LESSON_PASS_PCT;
+  const gain = passed ? lessonXp(!!prev?.done, perfect, comboBonus) : 0;
   const t = touch(p, now);
   const k = dayKey(now);
+  const prevBest = prev?.best ?? 0;
   const out: Progress = {
     ...p, ...t,
     xp: (p.xp ?? 0) + gain,
     xpByDay: { ...(p.xpByDay ?? {}), [k]: (p.xpByDay?.[k] ?? 0) + gain },
     last: { lesson: lessonId, course },
-    lessons: { ...p.lessons, [lessonId]: { done: true, best: Math.max(prev?.best ?? 0, percent), n: (prev?.n ?? 0) + 1, at: now.toISOString() } },
+    lessons: {
+      ...p.lessons,
+      [lessonId]: {
+        done: !!prev?.done || passed,
+        best: passed ? Math.max(prevBest, percent) : prevBest,
+        n: (prev?.n ?? 0) + 1,
+        at: now.toISOString(),
+      },
+    },
   };
   return applyStreakFreezeMilestone(out, now);
 }

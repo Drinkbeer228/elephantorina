@@ -6,7 +6,7 @@ import { TRAINERS, TRAINER_PROGRESS_KEY, createTrainerSession, getCompletionVerd
 import { TRAINER_DRAWINGS, TrainerDiagram } from '../ui/TrainerIllustrations';
 import { Confetti, StarBurst } from './fx';
 import { useT } from './i18n';
-import { IconBolt, Mascot } from './icons';
+import { IconBolt, Mascot, Stars5 } from './icons';
 import { href } from './logic';
 import { ReviewBlock } from './Pages';
 import { playBad, playFinish, playOk, playTap } from './sound';
@@ -136,7 +136,7 @@ function Runner({ trainerId }: { trainerId: string }) {
           <Mascot pose={perfect ? 'congrats' : 'joy'} size={112} anim={perfect ? 'cheer' : 'enter'} />
           <h2>{t('practice.result', { n: sum.score })}</h2>
           <div className="endstats">
-            <div className={`es acc${perfect ? ' full' : ''}`}><b>{t('end.acc')}</b><span>{sum.score}%</span></div>
+            <div className={`es acc${perfect ? ' full' : ''}`}><b>{t('end.acc')}</b><span><Stars5 value={sum.score / 20} size={18} /></span></div>
             <div className="es xp"><b>{t('practice.eyebrow')}</b><span><IconBolt size={18} />{sum.correct}/{sum.total}</span></div>
           </div>
           <p>{t('practice.score', { ok: sum.correct, total: sum.total })}</p>

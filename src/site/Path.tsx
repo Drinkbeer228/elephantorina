@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { shownStatus } from '../content-model/status';
 import type { Term } from '../content-model/types';
@@ -20,10 +20,12 @@ import {
   module1WaveOffset,
   type JungleNodeSpot,
   type JungleSepSpot,
+  type JungleUnitBand,
 } from './jungleLayout';
 import { JungleScene } from './JungleScene';
 import { PathCharacter } from './PathCharacters';
 import { planPathCast, tagOnRightForNode } from './pathCast';
+import { clearedSeen, PATH_OBSTACLES, type ObstacleKind } from './pathObstacles';
 import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
 import { GOALS, goalOf } from './gamify';
 import { courseColor, unitProgress, openCourses } from './header';
@@ -92,6 +94,57 @@ function buildPathNodes(course: SiteCourse, p: P, shut: boolean): NodeInfo[] {
   return out;
 }
 
+/** Прогресс пройденного урока: 0–5 звёзд вместо сухого процента (процент остаётся в подсказке). */
+const Stars = ({ best }: { best: number }) => {
+  const n = Math.min(5, Math.max(0, Math.round(best / 20)));
+  return (
+    <span className="node-stars" title={`${best}%`} aria-label={`${best}%`}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <span key={i} className={i <= n ? 'on' : ''}><IconStar size={12} /></span>
+      ))}
+    </span>
+  );
+};
+
+/** Препятствие на тропе, расчищающееся при завершении предшествующего урока (один раз за сессию). */
+function PathObstacle({ id, kind, cleared, animateOnce, offset }: { id: string; kind: ObstacleKind; cleared: boolean; animateOnce: boolean; offset: number }) {
+  const animate = cleared && animateOnce;
+  useEffect(() => {
+    if (animate) clearedSeen.add(id);
+    else if (!cleared) clearedSeen.delete(id);
+  }, [animate, cleared, id]);
+  if (cleared && !animate) return null;
+  return (
+    <div className={`path-obstacle${animate ? ' cleared' : ''}`} data-kind={kind} aria-hidden="true" style={{ left: offset }}>
+      {kind === 'log' ? (
+        <svg viewBox="0 0 110 46" width="110" height="46">
+          <ellipse cx="55" cy="39" rx="46" ry="5.5" fill="rgba(16,46,24,.26)" />
+          <path d="M19 25 Q11 21 6 27 Q12 29 14 35 Q19 31 24 34 Z" fill="#6f4324" stroke="#24363d" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M16 20 C35 16, 72 18, 92 22 L90 34 C70 31, 35 30, 17 33 Z" fill="#91623d" stroke="#24363d" strokeWidth="1.7" strokeLinejoin="round" />
+          <ellipse cx="91" cy="28" rx="4" ry="6" fill="#cfa06e" stroke="#24363d" strokeWidth="1.5" />
+          <path d="M28 24 Q46 22 62 25 M42 29 Q60 28 78 30" fill="none" stroke="#634025" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M40 19 L34 11 L40 10 L46 18 Z" fill="#825634" stroke="#24363d" strokeWidth="1.4" strokeLinejoin="round" />
+          <ellipse cx="52" cy="18" rx="11" ry="3.2" fill="#5aa864" stroke="#24363d" strokeWidth="1.2" />
+          <ellipse cx="32" cy="9" rx="5.5" ry="3.5" transform="rotate(-24 32 9)" fill="#48a356" stroke="#24363d" strokeWidth="1.2" />
+          <ellipse cx="42" cy="8" rx="5" ry="3" transform="rotate(20 42 8)" fill="#6ec565" stroke="#24363d" strokeWidth="1.2" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 110 46" width="110" height="46">
+          <ellipse cx="55" cy="39" rx="42" ry="5.5" fill="rgba(16,46,24,.26)" />
+          <path d="M18 36 C16 23, 27 16, 39 18 C48 20, 50 28, 48 36 Z" fill="#8998a6" stroke="#24363d" strokeWidth="1.7" strokeLinejoin="round" />
+          <path d="M25 22 C30 19, 36 19, 40 22" fill="none" stroke="#cfd8e0" strokeWidth="2" strokeLinecap="round" />
+          <path d="M62 36 C60 24, 70 18, 81 19 C91 21, 93 29, 90 36 Z" fill="#7c8b99" stroke="#24363d" strokeWidth="1.7" strokeLinejoin="round" />
+          <path d="M69 23 C74 20, 80 21, 84 24" fill="none" stroke="#cfd8e0" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M36 37 C34 20, 46 11, 58 12 C70 13, 76 23, 73 37 Z" fill="#9aa8b4" stroke="#24363d" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M45 17 C51 14, 59 14, 64 18" fill="none" stroke="#dce4eb" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M46 15 C52 12, 60 13, 65 17" fill="none" stroke="#5aa864" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M24 37 Q21 31 18 29 M26 37 Q27 31 29 29 M82 37 Q84 31 87 29" fill="none" stroke="#48a356" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )}
+    </div>
+  );
+}
+
 /** Экран «Путь»: раздел курса за разделом, круглые узлы уроков, слонёнок, нажатие открывает карточку урока. */
 export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const { t, lang } = useT();
@@ -106,6 +159,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const [activeUnitId, setActiveUnitId] = useState<string>('');
   const [picking, setPicking] = useState(false);
+  const [seenOnEnter] = useState(() => new Set(clearedSeen));
 
   useEffect(() => { setActiveUnitId(''); setOpen(null); }, [chosen]);
   useEffect(() => { if (open) window.setTimeout(() => document.getElementById(`pop-${open}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, [open]);
@@ -169,15 +223,18 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     height: number;
     nodes: JungleNodeSpot[];
     seps: JungleSepSpot[];
-  }>({ width: 0, height: 0, nodes: [], seps: [] });
+    units: JungleUnitBand[];
+  }>({ width: 0, height: 0, nodes: [], seps: [], units: [] });
 
   useLayoutEffect(() => {
     if (!isJungle || !readyCourse) {
-      setJungleMetrics((prev) => (prev.width === 0 && prev.height === 0 && prev.nodes.length === 0 ? prev : { width: 0, height: 0, nodes: [], seps: [] }));
+      setJungleMetrics((prev) => (prev.width === 0 && prev.height === 0 && prev.nodes.length === 0 ? prev : { width: 0, height: 0, nodes: [], seps: [], units: [] }));
       return;
     }
     const wrap = jungleWrapRef.current;
     if (!wrap) return;
+
+    const courseIdx = Math.max(0, man.state === 'ready' ? man.value.courses.findIndex((x) => x.slug === readyCourse.slug) : 0);
 
     const nodeMeta = new Map<string, Omit<JungleNodeSpot, 'x' | 'y'>>();
     readyCourse.units.forEach((_, ui) => {
@@ -199,6 +256,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     });
 
     const sepMeta = new Map<string, Omit<JungleSepSpot, 'y'>>();
+    const unitColorMap = new Map<string, string>();
     readyCourse.units.forEach((u, ui) => {
       const sepCast = castPlans[ui]?.separator;
       sepMeta.set(u.id, {
@@ -206,6 +264,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         hasCast: Boolean(sepCast),
         castSide: sepCast?.side,
       });
+      unitColorMap.set(u.id, courseColor(courseIdx + ui));
     });
 
     const measure = () => {
@@ -241,12 +300,26 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         });
       });
 
+      const measuredUnits: JungleUnitBand[] = [];
+      wrap.querySelectorAll<HTMLElement>('section.unit[id]').forEach((el) => {
+        const id = el.id;
+        const color = unitColorMap.get(id);
+        if (!color) return;
+        const r = el.getBoundingClientRect();
+        const yStart = Math.round((r.top - wrapRect.top) * 10) / 10;
+        const yEnd = Math.round((r.bottom - wrapRect.top) * 10) / 10;
+        if (yEnd > yStart) {
+          measuredUnits.push({ id, yStart, yEnd, color });
+        }
+      });
+
       setJungleMetrics((prev) => {
         if (
           prev.width === width &&
           prev.height === height &&
           prev.nodes.length === measuredNodes.length &&
           prev.seps.length === measuredSeps.length &&
+          prev.units.length === measuredUnits.length &&
           prev.nodes.every(
             (pn, idx) =>
               pn.id === measuredNodes[idx]?.id &&
@@ -255,11 +328,18 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
               pn.done === measuredNodes[idx]?.done &&
               pn.hasCast === measuredNodes[idx]?.hasCast,
           ) &&
-          prev.seps.every((ps, idx) => ps.id === measuredSeps[idx]?.id && ps.y === measuredSeps[idx]?.y)
+          prev.seps.every((ps, idx) => ps.id === measuredSeps[idx]?.id && ps.y === measuredSeps[idx]?.y) &&
+          prev.units.every(
+            (pu, idx) =>
+              pu.id === measuredUnits[idx]?.id &&
+              pu.yStart === measuredUnits[idx]?.yStart &&
+              pu.yEnd === measuredUnits[idx]?.yEnd &&
+              pu.color === measuredUnits[idx]?.color,
+          )
         ) {
           return prev;
         }
-        return { width, height, nodes: measuredNodes, seps: measuredSeps };
+        return { width, height, nodes: measuredNodes, seps: measuredSeps, units: measuredUnits };
       });
     };
 
@@ -275,7 +355,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       alive = false;
       window.removeEventListener('resize', measure);
     };
-  }, [isJungle, readyCourse, nodes, castPlans, lang]);
+  }, [isJungle, readyCourse, man.state, man.state === 'ready' ? man.value.courses : null, nodes, castPlans, lang]);
 
   useEffect(() => {
     if (!readyCourse) return;
@@ -403,8 +483,10 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       <div ref={isJungle ? jungleWrapRef : undefined} className={isJungle ? 'jungle-scene' : undefined}>
         {isJungle && (
           <JungleScene
+            courseSlug={course.slug}
             nodes={jungleMetrics.nodes}
             seps={jungleMetrics.seps}
+            units={jungleMetrics.units}
             width={jungleMetrics.width}
             height={jungleMetrics.height}
           />
@@ -415,14 +497,17 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           const color = courseColor(moduleN - 1 + ui);
           const plan = castPlans[ui]!;
           const PAD_TOP = 20;
-          const NODE_H = 76;
+          const NODE_H = 78;
           const NODE_GAP = 20;
           const CUR_EXTRA = 46;
+          const OBS_FLOW_H = 34; // height 46px - 12px vertical margin
           let accY = PAD_TOP;
           const trailPts = mine.map((n, i) => {
             if (current?.id === n.id) accY += CUR_EXTRA;
             const y = accY + NODE_H / 2;
             accY += NODE_H + NODE_GAP;
+            const obs = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
+            if (obs && (!p.lessons[n.id]?.done || !seenOnEnter.has(n.id))) accY += OBS_FLOW_H + NODE_GAP;
             return { x: 200 + offsetAt(before + i), y, done: n.done };
           });
           const trailH = Math.max(120, accY - NODE_GAP + 20);
@@ -475,86 +560,93 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                   const isBolusStartHere = bolusPlacement.anchorId === BOLUS_START_ID;
                   const isBolusNodeHere = bolusPlacement.onNode && bolusPlacement.anchorId === n.id;
                   const isBolusJumpingHere = Boolean(jumpState && isBolusNodeHere);
+                  const obstacle = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
+                  const obsOffset = obstacle
+                    ? Math.round((off + (i + 1 < mine.length ? offsetAt(before + i + 1) : off)) / 2)
+                    : 0;
+                  const showStars = !n.locked && n.done && (n.kind === 'lesson' || n.kind === 'review') && !!rec?.done;
                   return (
-                    <div
-                      key={n.id}
-                      data-jungle-node={isJungle ? n.id : undefined}
-                      data-bank={isJungle ? (off >= 0 ? 'right' : 'left') : undefined}
-                      data-node-state={n.done ? 'done' : n.locked ? 'locked' : isCur ? 'current' : 'open'}
-                      className={`nodebox${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}`}
-                      style={{ left: off }}
-                    >
-                      {nodeCast && (
-                        <span className={`cast-slot side-${nodeCast.side === 'left' ? 'l' : 'r'}${isOpen ? ' dimmed' : ''}`} aria-hidden="true">
-                          <PathCharacter role={nodeCast.role} side={nodeCast.side} attitude={nodeCast.attitude} variant="node" phase={before + i} />
-                        </span>
-                      )}
-                      <button
-                        type="button"
-                        className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}${n.locked ? ' lock' : ''}`}
-                        onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
-                        tabIndex={-1}
-                        aria-hidden="true"
+                    <Fragment key={n.id}>
+                      <div
+                        data-jungle-node={isJungle ? n.id : undefined}
+                        data-bank={isJungle ? (off >= 0 ? 'right' : 'left') : undefined}
+                        data-node-state={n.done ? 'done' : n.locked ? 'locked' : isCur ? 'current' : 'open'}
+                        className={`nodebox${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}`}
+                        style={{ left: off }}
                       >
-                        <span className="node-tag-title">{title}</span>
-                        {(rec?.done || isBolusNodeHere) && (
-                          <span className="node-tag-meta tabnum">
-                            {rec?.done ? `${rec.best}%` : null}
-                            {isBolusNodeHere && <span className="node-tag-here">{rec?.done ? ' · ' : ''}{t('modules.here')}</span>}
+                        {nodeCast && (
+                          <span className={`cast-slot side-${nodeCast.side === 'left' ? 'l' : 'r'}${isOpen ? ' dimmed' : ''}`} aria-hidden="true">
+                            <PathCharacter role={nodeCast.role} side={nodeCast.side} attitude={nodeCast.attitude} variant="node" phase={before + i} />
                           </span>
                         )}
-                      </button>
-                      {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
-                      {isCur && <span className="ring"><i /></span>}
-                      <button className={`node ${nodeKindClass}`} aria-label={n.locked ? t('path.lockedAria', { title }) : isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
-                        {n.kind === 'chest' ? <IconChest open={n.done} /> : n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : n.locked ? <IconLock /> : lessonIcon(n.lesson!)}
-                      </button>
-                      {isFirstNode && (
-                        <span className="bolus-spot bolus-spot-start" data-bolus-start="1" aria-hidden="true">
-                          {isBolusStartHere && (
-                            <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={BOLUS_START_ID}>
-                              <Bolus jumping={false} />
-                            </span>
-                          )}
-                        </span>
-                      )}
-                      {(n.kind === 'lesson' || n.kind === 'review') && (
-                        <span className="bolus-spot bolus-spot-node" data-bolus-node={n.id} aria-hidden="true">
+                        <button
+                          type="button"
+                          className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}${n.locked ? ' lock' : ''}`}
+                          onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
+                          tabIndex={-1}
+                          aria-hidden="true"
+                        >
+                          <span className="node-tag-title">{title}</span>
                           {isBolusNodeHere && (
-                            <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={n.id}>
-                              <Bolus jumping={Boolean(jumpState)} />
+                            <span className="node-tag-meta tabnum">
+                              <span className="node-tag-here">{t('modules.here')}</span>
                             </span>
                           )}
-                        </span>
-                      )}
-                      {isOpen && (
-                        <div className={`pop${n.locked ? ' locked' : ''}`} id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
-                          <h3 {...(ruNode ? { lang: 'ru' } : {})}>{title}</h3>
-                          {n.kind === 'chest' ? (
-                            <>
-                              <p className="sub">{n.done ? t('path.chestOpened') : n.locked ? t('path.chestLocked') : t('path.chestReady')}</p>
-                              {!n.done && <button type="button" className={`btn${n.locked ? ' locked-btn' : ''}`} disabled={n.locked} onClick={() => updateProgress((x) => openChest(x, u.id))}>{n.locked ? t('path.lockedBtn') : t('path.chestOpen', { n: CHEST_XP })}</button>}
-                            </>
-                          ) : n.locked ? (
-                            <>
-                              <p className="sub">{t('path.locked')}</p>
-                              <button type="button" className="btn locked-btn" disabled>{t('path.lockedBtn')}</button>
-                            </>
-                          ) : (
-                            <>
-                              <p className="sub">
-                                {n.kind === 'review'
-                                  ? t('path.reviewOf', { n: doneExercises(u, p) })
-                                  : rec?.done
-                                    ? t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal, best: rec.best })
-                                    : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
-                              </p>
-                              <a className="btn" href={go}>{rec?.done ? t('path.againXp', { n: REPEAT_XP }) : t('path.startXp', { n: LESSON_XP })}</a>
-                            </>
-                          )}
-                        </div>
-                      )}
-                    </div>
+                        </button>
+                        {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
+                        {isCur && <span className="ring"><i /></span>}
+                        <button className={`node ${nodeKindClass}`} aria-label={n.locked ? t('path.lockedAria', { title }) : isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
+                          {n.kind === 'chest' ? <IconChest open={n.done} /> : n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : n.locked ? <IconLock /> : lessonIcon(n.lesson!)}
+                        </button>
+                        {showStars && <Stars best={rec.best} />}
+                        {isFirstNode && (
+                          <span className="bolus-spot bolus-spot-start" data-bolus-start="1" aria-hidden="true">
+                            {isBolusStartHere && (
+                              <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={BOLUS_START_ID}>
+                                <Bolus jumping={false} />
+                              </span>
+                            )}
+                          </span>
+                        )}
+                        {(n.kind === 'lesson' || n.kind === 'review') && (
+                          <span className="bolus-spot bolus-spot-node" data-bolus-node={n.id} aria-hidden="true">
+                            {isBolusNodeHere && (
+                              <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={n.id}>
+                                <Bolus jumping={Boolean(jumpState)} />
+                              </span>
+                            )}
+                          </span>
+                        )}
+                        {isOpen && (
+                          <div className={`pop${n.locked ? ' locked' : ''}`} id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
+                            <h3 {...(ruNode ? { lang: 'ru' } : {})}>{title}</h3>
+                            {n.kind === 'chest' ? (
+                              <>
+                                <p className="sub">{n.done ? t('path.chestOpened') : n.locked ? t('path.chestLocked') : t('path.chestReady')}</p>
+                                {!n.done && <button type="button" className={`btn${n.locked ? ' locked-btn' : ''}`} disabled={n.locked} onClick={() => updateProgress((x) => openChest(x, u.id))}>{n.locked ? t('path.lockedBtn') : t('path.chestOpen', { n: CHEST_XP })}</button>}
+                              </>
+                            ) : n.locked ? (
+                              <>
+                                <p className="sub">{t('path.locked')}</p>
+                                <button type="button" className="btn locked-btn" disabled>{t('path.lockedBtn')}</button>
+                              </>
+                            ) : (
+                              <>
+                                <p className="sub">
+                                  {n.kind === 'review'
+                                    ? t('path.reviewOf', { n: doneExercises(u, p) })
+                                    : rec?.done
+                                      ? t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal, best: rec.best })
+                                      : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
+                                </p>
+                                <a className="btn" href={go}>{rec?.done ? t('path.againXp', { n: REPEAT_XP }) : t('path.startXp', { n: LESSON_XP })}</a>
+                              </>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                      {obstacle && <PathObstacle id={n.id} kind={obstacle} cleared={!!p.lessons[n.id]?.done} animateOnce={!seenOnEnter.has(n.id)} offset={obsOffset} />}
+                    </Fragment>
                   );
                 })}
               </div>

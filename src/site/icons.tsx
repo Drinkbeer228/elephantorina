@@ -110,3 +110,16 @@ export const IconChest = ({ size = 64, open = false }: { size?: number; open?: b
     <circle cx="32" cy="30" r="2.4" fill="#8a5200" /><rect x="30.8" y="30" width="2.4" height="5" fill="#8a5200" />
   </svg>
 );
+
+/** Ряд из пяти звёзд: value 0–5. Заполненные — золотые, пустые приглушены. */
+export const Stars5 = ({ value, size = 18 }: { value: number; size?: number }) => {
+  const n = Math.min(5, Math.max(0, Math.round(value)));
+  return (
+    <span className="stars5" title={`${n}/5`} aria-label={`${n} из 5`}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <span key={i} className={i <= n ? 'on' : ''}><IconStar size={size} /></span>
+      ))}
+    </span>
+  );
+};
+

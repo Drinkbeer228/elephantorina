@@ -66,14 +66,40 @@ export interface RiverCrossing {
   y: number;
   angleDeg: number;
   done: boolean;
+  fromBank: CastSide;
+  toBank: CastSide;
 }
 
+export type BankPropKind =
+  | 'tree'
+  | 'berryBush'
+  | 'fern'
+  | 'rock'
+  | 'bush'
+  | 'reeds'
+  | 'mushrooms'
+  | 'wildflowers'
+  | 'butterfly'
+  | 'grassPatch';
+
 export interface BankProp {
-  kind: 'tree' | 'fern' | 'rock' | 'bush' | 'reeds';
+  kind: BankPropKind;
   x: number;
   y: number;
   scale: number;
   flip?: boolean;
+  variant?: number;
+  hasBird?: boolean;
+}
+
+export interface RiverFeature {
+  kind: 'lilypad' | 'pebble';
+  x: number;
+  y: number;
+  scale: number;
+  rotation: number;
+  hasFlower?: boolean;
+  paired?: boolean;
 }
 
 export interface FireflySpot {
@@ -82,9 +108,42 @@ export interface FireflySpot {
   r: number;
   delay: number;
   duration: number;
+  warm?: boolean;
 }
 
-/** Computes meandering river centerline points threaded cleanly between banks and cast clearings. */
+export interface BankEdges {
+  leftBankPath: string;
+  rightBankPath: string;
+  leftShorePath: string;
+  rightShorePath: string;
+  leftEdgePts: Point2D[];
+  rightEdgePts: Point2D[];
+}
+
+export interface JungleUnitBand {
+  id: string;
+  yStart: number;
+  yEnd: number;
+  color: string;
+}
+
+export interface RiverSceneData {
+  riverPts: Point2D[];
+  riverPath: string;
+  banks: BankEdges;
+  crossings: RiverCrossing[];
+  props: BankProp[];
+  riverFeatures: RiverFeature[];
+  fireflies: FireflySpot[];
+}
+
+/** Deterministic pseudo-random helper in [0, 1) from integer seed. */
+function hash01(seed: number): number {
+  const s = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return s - Math.floor(s);
+}
+
+/** Computes meandering river centerline points that arc cleanly around every node clearing. */
 export function computeRiverPoints(
   nodes: readonly JungleNodeSpot[],
   width: number,
@@ -93,26 +152,44 @@ export function computeRiverPoints(
   if (!nodes.length || width <= 0 || height <= 0) return [];
   const midX = width / 2;
   const isCompact = width <= 520;
-  const riverGapHalf = isCompact ? 28 : 38;
-  const noCastShift = isCompact ? 16 : 24;
+  const riverHalf = isCompact ? 20 : 26;
+  const nodePad = isCompact ? 39 : 41;
+  // Minimum distance from river center to node center so the shoreline rim never touches a node circle
+  const clearDist = nodePad + riverHalf + (isCompact ? 7 : 14);
+  const castMinGap = isCompact ? 38 + 24 : 38 + 34;
 
   const anchorX = (n: JungleNodeSpot): number => {
     if (n.bank === 'right') {
       if (n.hasCast && n.castSide === 'left') {
-        return n.x - 38 - riverGapHalf;
+        return clamp(n.x - castMinGap, 44, n.x - 62);
       }
-      return Math.min(n.x - 70, midX - noCastShift);
+      return Math.min(n.x - clearDist, midX - (isCompact ? 20 : 28));
     }
     if (n.hasCast && n.castSide === 'right') {
-      return n.x + 38 + riverGapHalf;
+      return clamp(n.x + castMinGap, n.x + 62, width - 44);
     }
-    return Math.max(n.x + 70, midX + noCastShift);
+    return Math.max(n.x + clearDist, midX + (isCompact ? 20 : 28));
+  };
+
+  // Push any intermediate point out of adjacent node exclusion zones so angled curves never clip node rims
+  const repelFromNode = (x: number, y: number, node: JungleNodeSpot): number => {
+    const dy = Math.abs(y - node.y);
+    if (dy >= 48) return x;
+    const req = node.hasCast ? Math.min(clearDist, castMinGap) : clearDist;
+    const minDx = req * Math.sqrt(Math.max(0.2, 1 - (dy / 52) ** 2));
+    if (node.bank === 'right' && x > node.x - minDx) {
+      return Math.min(x, node.x - minDx);
+    }
+    if (node.bank === 'left' && x < node.x + minDx) {
+      return Math.max(x, node.x + minDx);
+    }
+    return x;
   };
 
   const pts: Point2D[] = [];
   const first = nodes[0]!;
-  const firstRx = anchorX(first);
-  pts.push({ x: Math.max(48, firstRx - 22), y: -12 });
+  const firstRx = clamp(anchorX(first), 44, width - 44);
+  pts.push({ x: clamp(firstRx - 14, 44, width - 44), y: -16 });
 
   for (let i = 0; i < nodes.length; i++) {
     const cur = nodes[i]!;
@@ -122,22 +199,74 @@ export function computeRiverPoints(
     const next = nodes[i + 1];
     if (next) {
       const nextRx = clamp(anchorX(next), 42, width - 42);
-      const midY = (cur.y + next.y) / 2;
+      const spanY = next.y - cur.y;
       if (cur.bank !== next.bank) {
-        // Gentle S-inflection across the river ford
-        pts.push({ x: (rx + nextRx) / 2, y: midY });
+        // Two-point phase-shifted sin bridge: holds the curve on cur's river channel past the node circle, then arcs across midY
+        const pA_y = cur.y + spanY * 0.34;
+        const pB_y = cur.y + spanY * 0.66;
+        const pA_x = repelFromNode(
+          rx + (nextRx - rx) * 0.18 + Math.sin((i + 0.4) * Math.PI) * 6,
+          pA_y,
+          cur,
+        );
+        const pB_x = repelFromNode(
+          rx + (nextRx - rx) * 0.82 + Math.sin((i + 1.4) * Math.PI) * 6,
+          pB_y,
+          next,
+        );
+        pts.push({ x: clamp(pA_x, 40, width - 40), y: r(pA_y) });
+        pts.push({ x: clamp((rx + nextRx) / 2, 42, width - 42), y: r((cur.y + next.y) / 2) });
+        pts.push({ x: clamp(pB_x, 40, width - 40), y: r(pB_y) });
       } else {
-        // Subtle natural river bend between same-bank clearings
-        const bend = cur.bank === 'right' ? -14 : 14;
-        pts.push({ x: clamp((rx + nextRx) / 2 + bend, 40, width - 40), y: midY });
+        // Gentle sin bend away from same-bank nodes so the river breathes naturally
+        const dir = cur.bank === 'right' ? -1 : 1;
+        const bend = dir * (isCompact ? 14 : 20);
+        const midY = (cur.y + next.y) / 2;
+        const midXPt = repelFromNode(repelFromNode((rx + nextRx) / 2 + bend, midY, cur), midY, next);
+        pts.push({ x: clamp(midXPt, 40, width - 40), y: r(midY) });
       }
     }
   }
 
   const last = nodes[nodes.length - 1]!;
   const lastRx = clamp(anchorX(last), 42, width - 42);
-  pts.push({ x: clamp(lastRx - 18, 42, width - 42), y: height + 16 });
+  pts.push({ x: clamp(lastRx + (last.bank === 'right' ? -14 : 14), 42, width - 42), y: height + 18 });
   return pts;
+}
+
+/** Samples a smooth Catmull-Rom curve into dense points for river collision & organic shorelines. */
+function samplePolyline(points: readonly Point2D[], subdivisions = 5): Point2D[] {
+  if (points.length < 2) return [...points];
+  const out: Point2D[] = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[Math.max(0, i - 1)]!;
+    const p1 = points[i]!;
+    const p2 = points[i + 1]!;
+    const p3 = points[Math.min(points.length - 1, i + 2)]!;
+    const tension = 0.45;
+    const cp1x = p1.x + ((p2.x - p0.x) * tension) / 3;
+    const cp1y = p1.y + ((p2.y - p0.y) * tension) / 3;
+    const cp2x = p2.x - ((p3.x - p1.x) * tension) / 3;
+    const cp2y = p2.y - ((p3.y - p1.y) * tension) / 3;
+
+    for (let s = 0; s < subdivisions; s++) {
+      const t = s / subdivisions;
+      const mt = 1 - t;
+      const x =
+        mt * mt * mt * p1.x +
+        3 * mt * mt * t * cp1x +
+        3 * mt * t * t * cp2x +
+        t * t * t * p2.x;
+      const y =
+        mt * mt * mt * p1.y +
+        3 * mt * mt * t * cp1y +
+        3 * mt * t * t * cp2y +
+        t * t * t * p2.y;
+      out.push({ x, y });
+    }
+  }
+  out.push(points[points.length - 1]!);
+  return out;
 }
 
 /** Converts ordered 2D points into a smooth SVG cubic-bezier polyline via Catmull-Rom tangents. */
@@ -162,45 +291,67 @@ export function buildSmoothSvgPath(points: readonly Point2D[], tension = 0.45): 
   return d;
 }
 
-/** Builds closed left and right riverbank polygons tracing the river curve with organic shore margin. */
+/** Builds closed left and right riverbank polygons with organic scalloped shoreline undulations. */
 export function buildBankPolygons(
   riverPts: readonly Point2D[],
   width: number,
   height: number,
   riverHalfWidth: number,
-): { leftBankPath: string; rightBankPath: string } {
+): BankEdges {
   if (riverPts.length < 2) {
-    return { leftBankPath: '', rightBankPath: '' };
+    return {
+      leftBankPath: '',
+      rightBankPath: '',
+      leftShorePath: '',
+      rightShorePath: '',
+      leftEdgePts: [],
+      rightEdgePts: [],
+    };
   }
 
+  const dense = samplePolyline(riverPts, 4);
   const leftEdge: Point2D[] = [];
   const rightEdge: Point2D[] = [];
 
-  for (let i = 0; i < riverPts.length; i++) {
-    const prev = riverPts[Math.max(0, i - 1)]!;
-    const next = riverPts[Math.min(riverPts.length - 1, i + 1)]!;
+  for (let i = 0; i < dense.length; i++) {
+    const prev = dense[Math.max(0, i - 1)]!;
+    const next = dense[Math.min(dense.length - 1, i + 1)]!;
     const dx = next.x - prev.x;
     const dy = next.y - prev.y;
     const len = Math.hypot(dx, dy) || 1;
-    // Left normal relative to downward flow: (-dy/len, dx/len) -> when flowing down (dy > 0), x is negative
+    // Left normal relative to downward flow: (-dy/len, dx/len)
     const nx = -dy / len;
     const ny = dx / len;
-    const p = riverPts[i]!;
-    leftEdge.push({ x: p.x + nx * riverHalfWidth, y: p.y + ny * riverHalfWidth });
-    rightEdge.push({ x: p.x - nx * riverHalfWidth, y: p.y - ny * riverHalfWidth });
+    const p = dense[i]!;
+    // Organic shoreline scallop modulation so river width breathes naturally
+    const wModL = Math.sin(p.y * 0.036 + 0.6) * 4.2 + Math.cos(p.y * 0.085) * 2.0;
+    const wModR = Math.cos(p.y * 0.033 + 1.4) * 4.2 + Math.sin(p.y * 0.078) * 2.0;
+
+    leftEdge.push({ x: p.x + nx * (riverHalfWidth + wModL), y: p.y + ny * (riverHalfWidth + wModL) });
+    rightEdge.push({ x: p.x - nx * (riverHalfWidth + wModR), y: p.y - ny * (riverHalfWidth + wModR) });
   }
 
   const leftCurve = buildSmoothSvgPath(leftEdge, 0.42);
-  const leftBankPath = `${leftCurve} L -20 ${r(height + 20)} L -20 -20 Z`;
+  const leftBankPath = `${leftCurve} L -24 ${r(height + 24)} L -24 -24 Z`;
 
   const rightCurve = buildSmoothSvgPath(rightEdge, 0.42);
-  const rightBankPath = `${rightCurve} L ${r(width + 20)} ${r(height + 20)} L ${r(width + 20)} -20 Z`;
+  const rightBankPath = `${rightCurve} L ${r(width + 24)} ${r(height + 24)} L ${r(width + 24)} -24 Z`;
 
-  return { leftBankPath, rightBankPath };
+  return {
+    leftBankPath,
+    rightBankPath,
+    leftShorePath: leftCurve,
+    rightShorePath: rightCurve,
+    leftEdgePts: leftEdge,
+    rightEdgePts: rightEdge,
+  };
 }
 
-/** Locates natural stone/log river crossings where consecutive nodes switch banks. */
-export function findRiverCrossings(nodes: readonly JungleNodeSpot[]): RiverCrossing[] {
+/** Locates wooden footbridge crossings where consecutive nodes switch banks, aligned with the river curve. */
+export function findRiverCrossings(
+  nodes: readonly JungleNodeSpot[],
+  riverPts?: readonly Point2D[],
+): RiverCrossing[] {
   const out: RiverCrossing[] = [];
   for (let i = 0; i < nodes.length - 1; i++) {
     const a = nodes[i]!;
@@ -208,114 +359,499 @@ export function findRiverCrossings(nodes: readonly JungleNodeSpot[]): RiverCross
     if (a.bank !== b.bank) {
       const dx = b.x - a.x;
       const dy = b.y - a.y;
+      const midY = (a.y + b.y) / 2;
+      let crossX = (a.x + b.x) / 2;
+      if (riverPts && riverPts.length >= 2) {
+        for (let k = 0; k < riverPts.length - 1; k++) {
+          const p = riverPts[k]!;
+          const q = riverPts[k + 1]!;
+          if ((p.y <= midY && q.y >= midY) || (q.y <= midY && p.y >= midY)) {
+            const span = q.y - p.y || 1;
+            const t = (midY - p.y) / span;
+            crossX = r(p.x + (q.x - p.x) * t);
+            break;
+          }
+        }
+      }
       const angleDeg = Math.round((Math.atan2(dy, dx) * 180) / Math.PI);
       out.push({
-        x: (a.x + b.x) / 2,
-        y: (a.y + b.y) / 2,
+        x: crossX,
+        y: midY,
         angleDeg,
         done: a.done && b.done,
+        fromBank: a.bank,
+        toBank: b.bank,
       });
     }
   }
   return out;
 }
 
-/** Places non-overlapping trees, ferns, river rocks, and reeds along clearings & cast spots. */
+/** Computes minimum distance from (x, y) to the river centerline. */
+function distanceToRiver(x: number, y: number, riverDense: readonly Point2D[]): number {
+  let best = Infinity;
+  for (let i = 0; i < riverDense.length; i++) {
+    const p = riverDense[i]!;
+    const dy = Math.abs(p.y - y);
+    if (dy > 64) continue;
+    const d = Math.hypot(p.x - x, p.y - y);
+    if (d < best) best = d;
+  }
+  return best;
+}
+
+/** Checks whether a candidate terrestrial prop coordinate avoids nodes, cast elephants, tags, bridges, and river water. */
+function isPropClear(
+  x: number,
+  y: number,
+  radius: number,
+  nodes: readonly JungleNodeSpot[],
+  seps: readonly JungleSepSpot[],
+  crossings: readonly RiverCrossing[],
+  riverDense: readonly Point2D[],
+  riverHalfWidth: number,
+  width: number,
+  allowEdgeBleed = false,
+): boolean {
+  const compact = width <= 520;
+  const minX = allowEdgeBleed ? -6 : 10;
+  const maxX = allowEdgeBleed ? width + 6 : width - 10;
+  if (x < minX || x > maxX) return false;
+  if (distanceToRiver(x, y, riverDense) < riverHalfWidth + radius * 0.65 + 4) return false;
+
+  for (const n of nodes) {
+    // Node circle + clearing
+    if (Math.hypot(x - n.x, y - n.y) < 42 + radius) return false;
+    // Companion elephant slot
+    if (n.hasCast && n.castSide) {
+      const castX = n.castSide === 'left' ? n.x - (compact ? 114 : 138) : n.x + (compact ? 114 : 138);
+      if (Math.hypot(x - castX, y - n.y) < 44 + radius) return false;
+    }
+    // Desktop node tag box on dry bank side
+    if (!compact) {
+      const tagRight = n.hasCast && n.castSide ? n.castSide === 'left' : n.bank === 'right';
+      const tagCenterX = tagRight ? n.x + 124 : n.x - 124;
+      if (Math.abs(x - tagCenterX) < 76 + radius * 0.45 && Math.abs(y - n.y) < 25 + radius * 0.45) {
+        return false;
+      }
+    }
+  }
+
+  for (const sep of seps) {
+    if (Math.abs(x - width / 2) < (compact ? 108 : 148) + radius * 0.4 && Math.abs(y - sep.y) < 28 + radius * 0.4) {
+      return false;
+    }
+    if (sep.hasCast && sep.castSide) {
+      const sepCastX = sep.castSide === 'left' ? (compact ? 58 : 74) : width - (compact ? 58 : 74);
+      if (Math.hypot(x - sepCastX, y - (sep.y - 10)) < 44 + radius) return false;
+    }
+  }
+
+  for (const c of crossings) {
+    if (Math.hypot(x - c.x, y - c.y) < 38 + radius) return false;
+  }
+
+  return true;
+}
+
+/** Places non-overlapping storybook trees, berry bushes, ferns, toadstools, grass texture patches, wildflowers, and butterflies. */
 export function buildJungleProps(
   nodes: readonly JungleNodeSpot[],
   seps: readonly JungleSepSpot[],
   width: number,
+  height = 0,
 ): BankProp[] {
   if (!nodes.length || width <= 0) return [];
   const compact = width <= 520;
-  const edgePad = compact ? 18 : 42;
+  const riverHalfWidth = compact ? 20 : 26;
+  const maxY = height > 0 ? height : nodes[nodes.length - 1]!.y + 120;
+  const riverPts = computeRiverPoints(nodes, width, maxY);
+  const riverDense = samplePolyline(riverPts, 5);
+  const crossings = findRiverCrossings(nodes);
   const props: BankProp[] = [];
+  const placed: Array<{ x: number; y: number; r: number }> = [];
 
-  nodes.forEach((n, idx) => {
-    // On desktop, place tall outer trees vertically offset in the gap between tags, or far out on the bank
-    const tagRowOffset = compact ? 0 : (idx % 2 === 0 ? 44 : -46);
-    const outerX = n.bank === 'right'
-      ? Math.min(width - edgePad, n.x + (compact ? 74 : 210))
-      : Math.max(edgePad, n.x - (compact ? 74 : 210));
-    if (idx === 0 && compact) {
-      props.push({ kind: 'fern', x: Math.min(width - edgePad, n.x + 86), y: n.y + 30, scale: 0.74, flip: false });
-    } else if (idx % 3 === 0) {
-      props.push({ kind: 'tree', x: outerX, y: n.y + (compact ? -10 : tagRowOffset), scale: compact ? 0.76 : 0.96, flip: n.bank === 'left' });
-    } else if (idx % 3 === 1) {
-      props.push({ kind: 'fern', x: outerX, y: n.y + (compact ? 8 : 36), scale: compact ? 0.78 : 0.94, flip: n.bank === 'left' });
+  const tryPlace = (
+    prop: BankProp,
+    radius: number,
+    checkPlaced = true,
+    allowEdgeBleed = false,
+  ): boolean => {
+    if (!isPropClear(prop.x, prop.y, radius, nodes, seps, crossings, riverDense, riverHalfWidth, width, allowEdgeBleed)) {
+      return false;
+    }
+    if (checkPlaced) {
+      for (const p of placed) {
+        if (Math.hypot(prop.x - p.x, prop.y - p.y) < p.r + radius) return false;
+      }
+    }
+    placed.push({ x: prop.x, y: prop.y, r: radius });
+    props.push(prop);
+    return true;
+  };
+
+  // 1. Subtle mossy grass & fern ground-texture patches across both meadow wings (behind props)
+  const grassStep = compact ? 92 : 84;
+  for (let row = 0, y = 36; y < maxY - 24; row++, y += grassStep) {
+    const gxL = compact ? 22 + hash01(row * 5 + 1) * 44 : 46 + hash01(row * 5 + 1) * 145;
+    const gxR = width - (compact ? 22 + hash01(row * 5 + 2) * 44 : 46 + hash01(row * 5 + 2) * 145);
+    if (distanceToRiver(gxL, y, riverDense) > riverHalfWidth + 24) {
+      props.push({ kind: 'grassPatch', x: r(gxL), y: r(y), scale: compact ? 0.85 : 1.05, variant: row % 3 });
+    }
+    if (distanceToRiver(gxR, y + 20, riverDense) > riverHalfWidth + 24) {
+      props.push({ kind: 'grassPatch', x: r(gxR), y: r(y + 20), scale: compact ? 0.85 : 1.05, flip: true, variant: (row + 1) % 3 });
+    }
+  }
+
+  // 2. Lush full-sized storybook trees, berry bushes & big ferns framing the outer forest edges
+  const treeStep = compact ? 132 : 124;
+  for (let row = 0, y = 54; y < maxY - 30; row++, y += treeStep) {
+    const jitterL = (hash01(row * 7 + 1) - 0.5) * 24;
+    const jitterR = (hash01(row * 7 + 2) - 0.5) * 24;
+    const leftTreeX = compact ? 22 + hash01(row * 11 + 3) * 16 : 38 + hash01(row * 11 + 3) * 38;
+    const rightTreeX = width - (compact ? 22 + hash01(row * 11 + 4) * 16 : 38 + hash01(row * 11 + 4) * 38);
+    const treeScale = compact ? 0.96 : 1.32;
+    const shrubScale = compact ? 0.94 : 1.24;
+
+    if (row % 2 === 0) {
+      tryPlace(
+        {
+          kind: 'tree',
+          x: r(leftTreeX),
+          y: r(y + jitterL),
+          scale: treeScale,
+          flip: false,
+          variant: row % 3,
+          hasBird: row % 4 === 0,
+        },
+        compact ? 20 : 28,
+        true,
+        true,
+      );
+      tryPlace(
+        {
+          kind: 'berryBush',
+          x: r(rightTreeX),
+          y: r(y + jitterR + 18),
+          scale: shrubScale,
+          flip: true,
+          variant: row % 2,
+        },
+        compact ? 16 : 22,
+        true,
+        true,
+      );
     } else {
-      props.push({ kind: 'bush', x: outerX, y: n.y + (compact ? 4 : -38), scale: compact ? 0.78 : 0.9, flip: n.bank === 'right' });
+      tryPlace(
+        {
+          kind: 'tree',
+          x: r(rightTreeX),
+          y: r(y + jitterR),
+          scale: treeScale,
+          flip: true,
+          variant: row % 3,
+          hasBird: row % 4 === 1,
+        },
+        compact ? 20 : 28,
+        true,
+        true,
+      );
+      tryPlace(
+        {
+          kind: 'fern',
+          x: r(leftTreeX + (compact ? 4 : 16)),
+          y: r(y + jitterL + 14),
+          scale: compact ? 0.98 : 1.28,
+          flip: false,
+          variant: row % 2,
+        },
+        compact ? 15 : 20,
+        true,
+        true,
+      );
+    }
+  }
+
+  // 3. Per-node meadow details: lush shrubs, ferns, toadstool clusters, reeds, mossy rocks, wildflowers & butterflies
+  nodes.forEach((n, idx) => {
+    const outerSide = n.bank === 'right' ? 1 : -1;
+    const outerX = clamp(
+      n.x + outerSide * (compact ? 74 : 238),
+      compact ? 22 : 42,
+      width - (compact ? 22 : 42),
+    );
+
+    if (idx % 3 === 0) {
+      tryPlace(
+        { kind: 'berryBush', x: r(outerX), y: r(n.y + (compact ? 16 : -44)), scale: compact ? 0.92 : 1.16, flip: outerSide > 0, variant: idx % 2 },
+        18,
+      );
+    } else if (idx % 3 === 1) {
+      tryPlace(
+        { kind: 'fern', x: r(outerX), y: r(n.y + (compact ? 14 : 44)), scale: compact ? 0.96 : 1.2, flip: outerSide < 0, variant: idx % 2 },
+        16,
+      );
+    } else {
+      tryPlace(
+        { kind: 'bush', x: r(outerX), y: r(n.y + (compact ? -14 : -42)), scale: compact ? 0.92 : 1.15, flip: outerSide > 0, variant: idx % 2 },
+        17,
+      );
     }
 
-    // Companion scenery beside cast elephants
+    // Toadstool mushrooms tucked near outer trees & mossy clearings
+    const mushX = clamp(n.x + outerSide * (compact ? 64 : 246), 24, width - 24);
+    const mushY = n.y + (idx % 2 === 0 ? 44 : -44);
+    if (!tryPlace({ kind: 'mushrooms', x: r(mushX), y: r(mushY), scale: compact ? 0.92 : 1.12, flip: idx % 2 === 1, variant: idx % 2 }, 11)) {
+      const edgeMushX = outerSide > 0 ? width - (compact ? 28 : 54) : (compact ? 28 : 54);
+      tryPlace({ kind: 'mushrooms', x: r(edgeMushX), y: r(n.y + 42), scale: compact ? 0.9 : 1.08, flip: outerSide > 0, variant: idx % 2 }, 10);
+    }
+
+    // Shoreline reeds and mossy river stones strictly on dry water-facing bank edge
+    const shoreSide = n.bank === 'right' ? -1 : 1;
+    const shoreX = n.x + shoreSide * (compact ? 48 : 56);
+    tryPlace(
+      { kind: idx % 2 === 0 ? 'reeds' : 'rock', x: r(shoreX), y: r(n.y + 18), scale: compact ? 0.88 : 1.06, flip: shoreSide < 0 },
+      10,
+    );
+
+    // Companion elephant wildflowers & butterfly (clear of river and cast hitbox)
     if (n.hasCast && n.castSide) {
-      const castOuterX =
-        n.castSide === 'left'
-          ? Math.max(edgePad + 4, n.x - (compact ? 156 : 205))
-          : Math.min(width - edgePad - 4, n.x + (compact ? 156 : 205));
-      if (!compact) {
-        props.push({
-          kind: idx % 2 === 0 ? 'tree' : 'bush',
-          x: castOuterX,
-          y: n.y - 8,
-          scale: 0.9,
+      const castX = n.castSide === 'left' ? n.x - (compact ? 114 : 138) : n.x + (compact ? 114 : 138);
+      const outerCastDir = n.castSide === 'left' ? -1 : 1;
+      tryPlace(
+        {
+          kind: 'wildflowers',
+          x: r(clamp(castX + outerCastDir * (compact ? 38 : 44), 22, width - 22)),
+          y: r(n.y + 30),
+          scale: compact ? 0.9 : 1.05,
+          variant: idx % 3,
+        },
+        5,
+        false,
+      );
+      tryPlace(
+        {
+          kind: 'butterfly',
+          x: r(clamp(castX + outerCastDir * (compact ? 32 : 38), 22, width - 22)),
+          y: r(n.y - 40),
+          scale: compact ? 0.9 : 1.05,
           flip: n.castSide === 'right',
-        });
-      }
-      // Subtle river reeds/stone near shoreline between elephant and water
-      const shoreRockX = n.castSide === 'left' ? n.x - (compact ? 54 : 70) : n.x + (compact ? 54 : 70);
-      props.push({ kind: 'reeds', x: shoreRockX, y: n.y + 18, scale: compact ? 0.76 : 0.9 });
-    } else {
-      // River pebbles/reeds on water-facing margin of node clearing
-      const edgeSideX = n.bank === 'right' ? n.x - (compact ? 50 : 62) : n.x + (compact ? 50 : 62);
-      props.push({ kind: idx % 2 === 0 ? 'rock' : 'reeds', x: edgeSideX, y: n.y + 14, scale: compact ? 0.76 : 0.88, flip: n.bank === 'left' });
+          variant: idx % 3,
+        },
+        5,
+        false,
+      );
+    } else if (idx % 2 === 1 || idx % 3 === 0) {
+      // Fluttering butterflies near meadow flowers and bushes
+      tryPlace(
+        {
+          kind: 'butterfly',
+          x: r(clamp(n.x + outerSide * (compact ? 56 : 196), 22, width - 22)),
+          y: r(n.y - 42),
+          scale: compact ? 0.88 : 1.04,
+          flip: outerSide < 0,
+          variant: idx % 3,
+        },
+        5,
+        false,
+      );
+    }
+
+    // Wildflower clusters framing the outer dry side of node clearings (never in river!)
+    const flowerX = clamp(n.x + outerSide * (compact ? 38 : 44), 18, width - 18);
+    if (distanceToRiver(flowerX, n.y + 24, riverDense) > riverHalfWidth + 10) {
+      props.push({
+        kind: 'wildflowers',
+        x: r(flowerX),
+        y: r(n.y + 24),
+        scale: compact ? 0.88 : 1.02,
+        variant: (idx + 1) % 3,
+      });
     }
   });
 
-  // Flanking trees/bushes near unit separators so divisions feel embedded in forest clearings
+  // 4. Bridge approach wildflowers & reeds
+  crossings.forEach((c, ci) => {
+    const dir = c.fromBank === 'right' ? 1 : -1;
+    const fx = clamp(c.x + dir * (compact ? 42 : 54), 20, width - 20);
+    if (distanceToRiver(fx, c.y + 14, riverDense) > riverHalfWidth + 8) {
+      props.push({
+        kind: 'wildflowers',
+        x: r(fx),
+        y: r(c.y + 14),
+        scale: compact ? 0.9 : 1.04,
+        variant: (ci + 2) % 3,
+      });
+    }
+    const rx = clamp(c.x - dir * (compact ? 30 : 38), 20, width - 20);
+    if (distanceToRiver(rx, c.y - 22, riverDense) > riverHalfWidth + 6) {
+      props.push({
+        kind: 'reeds',
+        x: r(rx),
+        y: r(c.y - 22),
+        scale: compact ? 0.84 : 1.0,
+        flip: dir > 0,
+      });
+    }
+  });
+
+  // 5. Flanking trees & ferns around unit separators
   seps.forEach((sep, si) => {
-    const leftX = compact ? 28 : 72;
-    const rightX = width - (compact ? 28 : 72);
+    const leftX = compact ? 30 : 74;
+    const rightX = width - (compact ? 30 : 74);
     if (sep.castSide !== 'left') {
-      props.push({ kind: si % 2 === 0 ? 'fern' : 'bush', x: leftX, y: sep.y + 18, scale: compact ? 0.76 : 0.95 });
+      tryPlace({ kind: si % 2 === 0 ? 'fern' : 'berryBush', x: leftX, y: sep.y + 20, scale: compact ? 0.92 : 1.14 }, 15);
     }
     if (sep.castSide !== 'right') {
-      props.push({ kind: si % 2 === 0 ? 'tree' : 'fern', x: rightX, y: sep.y + 16, scale: compact ? 0.74 : 0.92, flip: true });
+      tryPlace({ kind: si % 2 === 0 ? 'tree' : 'fern', x: rightX, y: sep.y + 16, scale: compact ? 0.92 : 1.24, flip: true }, 18);
     }
   });
 
   return props;
 }
 
-/** Deterministic night fireflies scattered gently near clearings and riverbank foliage. */
+/** Builds floating lily pads (with pink water-lily blossoms) and river stones inside calm river bends. */
+export function buildRiverFeatures(
+  nodes: readonly JungleNodeSpot[],
+  width: number,
+  height: number,
+): RiverFeature[] {
+  if (!nodes.length || width <= 0 || height <= 0) return [];
+  const compact = width <= 520;
+  const riverPts = computeRiverPoints(nodes, width, height);
+  const crossings = findRiverCrossings(nodes);
+  const features: RiverFeature[] = [];
+
+  for (let i = 0; i < riverPts.length - 1; i++) {
+    const a = riverPts[i]!;
+    const b = riverPts[i + 1]!;
+    const cx = (a.x + b.x) / 2;
+    const cy = (a.y + b.y) / 2;
+    if (cy < 28 || cy > height - 28) continue;
+
+    // Skip spots too close to wooden bridges
+    if (crossings.some((cr) => Math.hypot(cx - cr.x, cy - cr.y) < 44)) continue;
+
+    const jitterX = (hash01(i * 13 + 5) - 0.5) * (compact ? 14 : 22);
+    if (i % 3 === 0) {
+      features.push({
+        kind: 'lilypad',
+        x: r(cx + jitterX),
+        y: r(cy),
+        scale: compact ? 0.9 : 1.08,
+        rotation: Math.round((hash01(i * 19) - 0.5) * 90),
+        hasFlower: i % 6 === 0,
+        paired: i % 6 === 0,
+      });
+    } else if (i % 3 === 1) {
+      features.push({
+        kind: 'pebble',
+        x: r(cx + (i % 2 === 0 ? -1 : 1) * (compact ? 10 : 14)),
+        y: r(cy + 6),
+        scale: compact ? 0.85 : 1.02,
+        rotation: 0,
+      });
+    }
+  }
+
+  return features;
+}
+
+/** Deterministic night fireflies & warm golden glow motes scattered richly across forest canopy & riverbank. */
 export function buildFireflies(nodes: readonly JungleNodeSpot[], width: number): FireflySpot[] {
   if (!nodes.length || width <= 0) return [];
   const compact = width <= 520;
-  const spread = compact ? 92 : 148;
+  const spread = compact ? 105 : 220;
   const out: FireflySpot[] = [];
 
   nodes.forEach((n, idx) => {
-    if (idx % 2 === 0) {
+    out.push({
+      x: clamp(n.x + (idx % 2 === 0 ? -spread : spread) * 0.65, 20, width - 20),
+      y: n.y - 26 + (idx % 3) * 14,
+      r: 2.6 + (idx % 2) * 0.9,
+      delay: Number(((idx * 1.15) % 5.5).toFixed(2)),
+      duration: 4.4 + (idx % 3) * 0.9,
+      warm: true,
+    });
+    out.push({
+      x: clamp(n.x + (idx % 2 === 0 ? spread : -spread) * 0.82, 18, width - 18),
+      y: n.y + 18 + ((idx + 1) % 3) * 12,
+      r: 2.1 + (idx % 3) * 0.4,
+      delay: Number(((idx * 1.9 + 0.5) % 5.1).toFixed(2)),
+      duration: 5.0 + (idx % 2) * 0.7,
+      warm: true,
+    });
+    if (idx % 2 === 1) {
       out.push({
-        x: clamp(n.x + (idx % 4 === 0 ? -spread : spread) * 0.75, 22, width - 22),
-        y: n.y - 24 + (idx % 3) * 14,
-        r: 2.3 + (idx % 2) * 0.7,
-        delay: Number(((idx * 1.15) % 5.5).toFixed(2)),
-        duration: 4.6 + (idx % 3) * 0.9,
-      });
-    }
-    if (idx % 3 === 1) {
-      out.push({
-        x: clamp(width / 2 + (n.bank === 'right' ? -46 : 46), 24, width - 24),
-        y: n.y + 22,
+        x: clamp(width / 2 + (n.bank === 'right' ? -44 : 44), 22, width - 22),
+        y: n.y + 24,
         r: 1.9,
         delay: Number(((idx * 1.7 + 0.8) % 6.2).toFixed(2)),
-        duration: 5.4 + (idx % 2) * 0.8,
+        duration: 5.2 + (idx % 2) * 0.8,
+        warm: idx % 3 !== 0,
+      });
+    }
+    if (idx % 2 === 0) {
+      out.push({
+        x: clamp(n.x + (idx % 4 === 0 ? 52 : -52), 20, width - 20),
+        y: n.y + 48,
+        r: 1.5,
+        delay: Number(((idx * 2.1 + 0.4) % 5.8).toFixed(2)),
+        duration: 5.8,
+        warm: false,
       });
     }
   });
 
   return out;
+}
+
+const riverSceneCache = new Map<string, { key: string; scene: RiverSceneData }>();
+
+export function clearRiverSceneCache(): void {
+  riverSceneCache.clear();
+}
+
+/**
+ * Computes and caches the continuous jungle & river scene across all units of a course.
+ * Cache is keyed by courseSlug and invalidates cleanly if layout dimensions or node coordinates change.
+ */
+export function buildRiverScene(params: {
+  courseSlug: string;
+  nodes: readonly JungleNodeSpot[];
+  seps: readonly JungleSepSpot[];
+  width: number;
+  height: number;
+  riverHalfWidth: number;
+}): RiverSceneData | null {
+  const { courseSlug, nodes, seps, width, height, riverHalfWidth } = params;
+  if (!nodes.length || width <= 0 || height <= 0) return null;
+
+  const sig = `${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.y}`).join(';')}`;
+  const hit = riverSceneCache.get(courseSlug);
+  if (hit && hit.key === sig) {
+    return hit.scene;
+  }
+
+  const riverPts = computeRiverPoints(nodes, width, height);
+  const riverPath = buildSmoothSvgPath(riverPts, 0.45);
+  const banks = buildBankPolygons(riverPts, width, height, riverHalfWidth);
+  const crossings = findRiverCrossings(nodes, riverPts);
+  const props = buildJungleProps(nodes, seps, width, height);
+  const riverFeatures = buildRiverFeatures(nodes, width, height);
+  const fireflies = buildFireflies(nodes, width);
+
+  const scene: RiverSceneData = {
+    riverPts,
+    riverPath,
+    banks,
+    crossings,
+    props,
+    riverFeatures,
+    fireflies,
+  };
+  riverSceneCache.set(courseSlug, { key: sig, scene });
+  return scene;
 }
 
 function clamp(v: number, lo: number, hi: number): number {
@@ -325,3 +861,4 @@ function clamp(v: number, lo: number, hi: number): number {
 function r(v: number): number {
   return Math.round(v * 10) / 10;
 }
+

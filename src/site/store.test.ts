@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ALL_QUESTS_BONUS_XP, COMBO_BONUS, LESSON_XP, PERFECT_BONUS, QUEST_XP_REWARD, REPEAT_PERFECT_BONUS, REPEAT_XP,
+  ALL_QUESTS_BONUS_XP, COMBO_BONUS, LESSON_PASS_PCT, LESSON_XP, PERFECT_BONUS, QUEST_XP_REWARD, REPEAT_PERFECT_BONUS, REPEAT_XP,
   claimQuestRewards, completeLesson, completeReviewSession, dayKey, dueForReview, emptyProgress,
   lessonXp, migrateLegacy, mistakeCount, parseProgress, recordAnswer, streak, visitLesson,
 } from './store';
@@ -32,6 +32,11 @@ test('ошибка сбрасывает коробку; пройденный у�
   assert.equal(p.lessons['lsn:x'].best, 60);
   assert.equal(p.lessons['lsn:x'].n, 2);
   assert.deepEqual(p.last, { lesson: 'lsn:x', course: 'c' });
+
+  const fail = completeLesson(emptyProgress(), 'lsn:fail', 'c', LESSON_PASS_PCT - 1, T0);
+  assert.equal(fail.lessons['lsn:fail'].done, false);
+  assert.equal(fail.lessons['lsn:fail'].best, 0);
+  assert.equal(fail.xp ?? 0, 0);
 });
 
 test('повреждённое хранилище не ломает сайт', () => {

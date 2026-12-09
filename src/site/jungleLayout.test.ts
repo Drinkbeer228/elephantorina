@@ -4,7 +4,10 @@ import {
   buildBankPolygons,
   buildFireflies,
   buildJungleProps,
+  buildRiverFeatures,
+  buildRiverScene,
   buildSmoothSvgPath,
+  clearRiverSceneCache,
   computeRiverPoints,
   findRiverCrossings,
   module1TagOnRight,
@@ -12,12 +15,12 @@ import {
   type JungleNodeSpot,
 } from './jungleLayout';
 
-function sampleNodes(): JungleNodeSpot[] {
+function sampleNodes(midX = 344): JungleNodeSpot[] {
   return [
-    { id: 'n0', x: 344 + module1WaveOffset(0), y: 90, bank: 'right', kind: 'lesson', done: true, hasCast: true, castSide: 'left' },
-    { id: 'n1', x: 344 + module1WaveOffset(1), y: 186, bank: 'right', kind: 'chest', done: false, hasCast: false },
-    { id: 'n2', x: 344 + module1WaveOffset(2), y: 282, bank: 'left', kind: 'lesson', done: false, hasCast: false },
-    { id: 'n3', x: 344 + module1WaveOffset(4), y: 470, bank: 'left', kind: 'lesson', done: false, hasCast: true, castSide: 'right' },
+    { id: 'n0', x: midX + module1WaveOffset(0), y: 90, bank: 'right', kind: 'lesson', done: true, hasCast: true, castSide: 'left' },
+    { id: 'n1', x: midX + module1WaveOffset(1), y: 186, bank: 'right', kind: 'chest', done: false, hasCast: false },
+    { id: 'n2', x: midX + module1WaveOffset(2), y: 282, bank: 'left', kind: 'lesson', done: false, hasCast: false },
+    { id: 'n3', x: midX + module1WaveOffset(4), y: 470, bank: 'left', kind: 'lesson', done: false, hasCast: true, castSide: 'right' },
   ];
 }
 
@@ -36,46 +39,134 @@ describe('jungleLayout', () => {
     assert.equal(module1TagOnRight(62, undefined), true);
   });
 
-  it('threads the winding river strictly between nodes and adjacent bank cast characters', () => {
+  it('threads the winding river strictly between nodes and adjacent bank cast characters without clipping node circles', () => {
     const nodes = sampleNodes();
     const pts = computeRiverPoints(nodes, 688, 600);
     assert.ok(pts.length >= nodes.length + 2);
 
-    // At n0 (Right Bank, researcher on left): river x must stay strictly left of node left edge (x - 38)
     const p0 = pts.find((p) => p.y === 90)!;
     assert.ok(p0.x < nodes[0]!.x - 38, `River at n0 (${p0.x}) should pass left of node0 (${nodes[0]!.x - 38})`);
 
-    // At n3 (Left Bank, dogFriend on right): river x must stay strictly right of node right edge (x + 38)
     const p3 = pts.find((p) => p.y === 470)!;
     assert.ok(p3.x > nodes[3]!.x + 38, `River at n3 (${p3.x}) should pass right of node3 (${nodes[3]!.x + 38})`);
+
+    const mobNodes = sampleNodes(195);
+    const mobPts = computeRiverPoints(mobNodes, 390, 600);
+    for (const n of mobNodes) {
+      if (n.hasCast) continue;
+      const np = mobPts.find((p) => p.y === n.y)!;
+      assert.ok(Math.abs(np.x - n.x) >= 66, `Mobile river (${np.x}) too close to node ${n.id} (${n.x})`);
+    }
   });
 
-  it('builds valid smooth SVG curves, bank polygons, and river crossings between opposite banks', () => {
+  it('builds organic scalloped bank polygons, shoreline strokes, and river crossings', () => {
     const nodes = sampleNodes();
     const pts = computeRiverPoints(nodes, 688, 600);
     const riverD = buildSmoothSvgPath(pts);
     assert.ok(riverD.startsWith('M ') && riverD.includes(' C '));
 
-    const banks = buildBankPolygons(pts, 688, 600, 32);
+    const banks = buildBankPolygons(pts, 688, 600, 25);
     assert.ok(banks.leftBankPath.endsWith('Z'));
     assert.ok(banks.rightBankPath.endsWith('Z'));
+    assert.ok(banks.leftShorePath.startsWith('M '));
+    assert.ok(banks.rightShorePath.startsWith('M '));
+    assert.ok(banks.leftEdgePts.length > pts.length);
 
     const crossings = findRiverCrossings(nodes);
     assert.equal(crossings.length, 1);
     assert.equal(crossings[0]!.y, (186 + 282) / 2);
+    assert.equal(crossings[0]!.fromBank, 'right');
+    assert.equal(crossings[0]!.toBank, 'left');
   });
 
-  it('places props and night fireflies cleanly within both desktop and mobile viewports', () => {
-    const mobileNodes: JungleNodeSpot[] = [
-      { id: 'm0', x: 195 + module1WaveOffset(0), y: 90, bank: 'right', kind: 'lesson', done: true, hasCast: true, castSide: 'left' },
-      { id: 'm1', x: 195 + module1WaveOffset(2), y: 270, bank: 'left', kind: 'lesson', done: false, hasCast: false },
-    ];
-    const props = buildJungleProps(mobileNodes, [{ id: 'u2', y: 180, hasCast: true, castSide: 'right' }], 390);
-    const fireflies = buildFireflies(mobileNodes, 390);
-    assert.ok(props.length >= 4);
-    assert.ok(fireflies.length >= 2);
-    for (const f of fireflies) {
-      assert.ok(f.x >= 20 && f.x <= 370);
+  it('places diverse botanical props clear of node centers and within viewport bounds', () => {
+    const nodes = sampleNodes(344);
+    const props = buildJungleProps(nodes, [{ id: 'u2', y: 376, hasCast: false }], 688, 600);
+    const kinds = new Set(props.map((p) => p.kind));
+    assert.ok(kinds.has('tree'));
+    assert.ok(kinds.has('berryBush'));
+    assert.ok(kinds.has('fern'));
+    assert.ok(kinds.has('mushrooms'));
+    assert.ok(kinds.has('wildflowers'));
+    assert.ok(kinds.has('butterfly'));
+    assert.ok(kinds.has('grassPatch'));
+
+    // Large foreground props must never overlap node button centers
+    for (const p of props) {
+      assert.ok(p.x >= 0 && p.x <= 688);
+      if (p.kind === 'tree' || p.kind === 'berryBush' || p.kind === 'fern' || p.kind === 'bush') {
+        for (const n of nodes) {
+          assert.ok(Math.hypot(p.x - n.x, p.y - n.y) >= 48, `Prop ${p.kind} at (${p.x},${p.y}) overlaps node ${n.id}`);
+        }
+      }
     }
   });
+
+  it('places river lily pads and pebbles away from bridges and within both desktop and mobile viewports', () => {
+    const mobileNodes = sampleNodes(195);
+    const features = buildRiverFeatures(mobileNodes, 390, 600);
+    const crossings = findRiverCrossings(mobileNodes);
+    assert.ok(features.length >= 1);
+    for (const f of features) {
+      assert.ok(f.x > 20 && f.x < 370);
+      for (const c of crossings) {
+        assert.ok(Math.hypot(f.x - c.x, f.y - c.y) >= 42);
+      }
+    }
+
+    const props = buildJungleProps(mobileNodes, [{ id: 'u2', y: 376, hasCast: true, castSide: 'right' }], 390, 600);
+    const fireflies = buildFireflies(mobileNodes, 390);
+    assert.ok(props.length >= 8);
+    assert.ok(fireflies.length >= 4);
+    for (const f of fireflies) {
+      assert.ok(f.x >= 18 && f.x <= 372);
+    }
+  });
+
+  it('builds a continuous multi-unit river scene and caches it by courseSlug until layout changes', () => {
+    clearRiverSceneCache();
+    const multiUnitNodes: JungleNodeSpot[] = [
+      { id: 'u1-a', x: 390, y: 90, bank: 'right', kind: 'lesson', done: true, hasCast: true, castSide: 'left' },
+      { id: 'u1-b', x: 296, y: 210, bank: 'left', kind: 'review', done: true, hasCast: false },
+      { id: 'u2-a', x: 394, y: 410, bank: 'right', kind: 'lesson', done: false, hasCast: true, castSide: 'left' },
+      { id: 'u2-b', x: 298, y: 540, bank: 'left', kind: 'lesson', done: false, hasCast: false },
+    ];
+    const seps = [{ id: 'u2', y: 310, hasCast: false }];
+
+    const sceneA = buildRiverScene({
+      courseSlug: 'who-is-the-elephant',
+      nodes: multiUnitNodes,
+      seps,
+      width: 688,
+      height: 700,
+      riverHalfWidth: 26,
+    });
+    assert.ok(sceneA);
+    assert.equal(sceneA.crossings.length, 3);
+    assert.ok(sceneA.crossings.some((c) => c.y === (210 + 410) / 2));
+
+    // Repeated call with identical courseSlug + geometry returns exact cached scene reference
+    const sceneB = buildRiverScene({
+      courseSlug: 'who-is-the-elephant',
+      nodes: multiUnitNodes,
+      seps,
+      width: 688,
+      height: 700,
+      riverHalfWidth: 26,
+    });
+    assert.strictEqual(sceneB, sceneA);
+
+    // Geometry/height change invalidates cache cleanly
+    const sceneResized = buildRiverScene({
+      courseSlug: 'who-is-the-elephant',
+      nodes: multiUnitNodes,
+      seps,
+      width: 688,
+      height: 760,
+      riverHalfWidth: 26,
+    });
+    assert.ok(sceneResized);
+    assert.notStrictEqual(sceneResized, sceneA);
+  });
 });
+

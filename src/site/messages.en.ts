@@ -122,6 +122,7 @@ export const en: Record<Key, Msg> = {
   'end.clean': 'No mistakes.',
   'end.read': 'Material read.',
   'end.next': 'Next lesson',
+  'end.toMap': 'Back to map',
   'end.repeat': 'Review mistakes',
   'evid.noSource': 'No source given: this question comes from the old app’s general quiz.',
   'evid.unverified': 'References are not checked. Base article:',

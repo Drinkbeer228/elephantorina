@@ -10,10 +10,10 @@ import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, loc
 import { Markup } from './md';
 import { playBad, playFinish, playFlip, playOk, playTap } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
-import { COMBO_BONUS, claimQuestRewards, completeLesson, completeReviewSession, dayKey, dueForReview, lessonXp, recordAnswer, streak, articleOpen, visitLesson } from './store';
+import { COMBO_BONUS, LESSON_PASS_PCT, claimQuestRewards, completeLesson, completeReviewSession, dayKey, dueForReview, lessonXp, recordAnswer, streak, articleOpen, visitLesson } from './store';
 import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Confetti, StarBurst } from './fx';
-import { IconBolt, IconCheck, IconCross, IconNotes, Mascot } from './icons';
+import { IconBolt, IconCheck, IconCross, IconNotes, Mascot, Stars5 } from './icons';
 import { GoalBar, RankCard, StreakCard } from './Gamify';
 import { goalOf, quests, xpToday } from './gamify';
 import { REVIEW_PREFIX } from './Path';
@@ -204,7 +204,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
     const comboBonus = peakRun >= 5 ? COMBO_BONUS : 0;
     const now = new Date();
     const alreadyDone = !!getProgress().lessons[lesson.id]?.done;
-    const lessonGain = lessonXp(alreadyDone, perfect, comboBonus);
+    const lessonGain = pct >= LESSON_PASS_PCT ? lessonXp(alreadyDone, perfect, comboBonus) : 0;
     setGain(lessonGain);
     let claimedXp = 0;
     let claimedFreezes = 0;
@@ -317,8 +317,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
     const ok = results.filter((r) => r.ok).length;
     const wrong = results.length - ok;
     const perfect = !wrong && results.length > 0;
-    const flat = course.units.flatMap((u) => u.lessons);
-    const nextLesson = review ? undefined : flat[flat.findIndex((l) => l.id === lesson.id) + 1];
     const totalXpShown = gain + info.questXp;
     return (
       <main className="page lessonpad">
@@ -329,7 +327,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
           {results.length > 0 && (
             <div className="endstats">
               <div className="es xp"><b>{t('end.xp')}</b><span><IconBolt size={20} />+{totalXpShown}</span></div>
-              <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span>{Math.round((ok / results.length) * 100)}%</span></div>
+              <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span><Stars5 value={(ok / results.length) * 5} size={18} /></span></div>
             </div>
           )}
           <div className="endpills">
@@ -355,11 +353,12 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
           {!review && <p className="mut small">{t(`status.hint.${lesson.status}` as const)}</p>}
         </div>
         <div className="checkbar ok"><div className="in">
-          <div className="row" style={{ justifyContent: 'center' }}>
-            {wrong > 0 && <a className="btn alt" href={href.reviewSession}>{t('end.repeat')}</a>}
-            <a className="btn alt" href={href.course(course.slug, unitId)}>{t('lesson.openCourse')}</a>
-          </div>
-          <a className="go" style={{ textAlign: 'center' }} href={nextLesson ? href.lesson(course.slug, nextLesson.id) : href.course(course.slug)}>{nextLesson ? t('end.next') : t('lesson.continue')}</a>
+          {wrong > 0 && (
+            <div className="row" style={{ justifyContent: 'center' }}>
+              <a className="btn alt" href={href.reviewSession}>{t('end.repeat')}</a>
+            </div>
+          )}
+          <a className="go" style={{ textAlign: 'center' }} href={href.course(course.slug)}>{t('end.toMap')}</a>
         </div></div>
       </main>
     );
@@ -884,7 +883,7 @@ function ReviewRunner({
           <h1>{perfect ? t('review.endPerfect') : t('review.endTitle')}</h1>
           <div className="endstats">
             <div className="es xp"><b>{t('end.xp')}</b><span><IconBolt size={20} />+{totalXpShown}</span></div>
-            <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span>{Math.round((ok / Math.max(1, results.length)) * 100)}%</span></div>
+            <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span><Stars5 value={(ok / Math.max(1, results.length)) * 5} size={18} /></span></div>
           </div>
           <div className="endpills">
             {bestRun >= 3 && <span className="endpill">{t('end.combo', { n: bestRun })}</span>}
