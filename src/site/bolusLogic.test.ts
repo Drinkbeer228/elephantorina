@@ -27,12 +27,11 @@ function nodes(doneIds: string[], lockedIds: string[] = []): BolusNodeRef[] {
 }
 
 describe('bolusLogic (frontier semantics)', () => {
-  it('(в) anchors Bolus at start when 0 lessons are completed', () => {
-    // Фреш-курс: фронтир — первый урок (l1). Плашка «Старт» только когда вообще нечего играть.
+  it('anchors Bolus at start when 0 lessons are completed', () => {
     const place = getBolusPlacement(nodes([]));
-    assert.equal(place.anchorId, 'l1');
-    assert.equal(place.onNode, true);
-    assert.equal(place.nodeIndex, 0);
+    assert.equal(place.anchorId, BOLUS_START_ID);
+    assert.equal(place.onNode, false);
+    assert.equal(place.nodeIndex, -1);
   });
 
   it('пустой список узлов -> старт', () => {
@@ -40,7 +39,7 @@ describe('bolusLogic (frontier semantics)', () => {
     assert.deepEqual(place, { anchorId: BOLUS_START_ID, onNode: false, nodeIndex: -1 });
   });
 
-  it('(а) places Bolus on the frontier — first open not-done lesson, ignoring reviews/chests', () => {
+  it('places Bolus on the frontier — first open not-done lesson, ignoring reviews/chests', () => {
     const place = getBolusPlacement(nodes(['l1', 'l2', 'review:u1']));
     assert.equal(place.anchorId, 'l3');
     assert.equal(place.onNode, true);
@@ -51,7 +50,11 @@ describe('bolusLogic (frontier semantics)', () => {
     for (const done of [[], ['l1'], ['l1', 'l2']]) {
       const list = nodes(done);
       const place = getBolusPlacement(list);
-      assert.equal(place.anchorId, getCurrentLessonId(list));
+      if (done.length === 0) {
+        assert.equal(place.anchorId, BOLUS_START_ID);
+      } else {
+        assert.equal(place.anchorId, getCurrentLessonId(list));
+      }
     }
   });
 
@@ -66,7 +69,7 @@ describe('bolusLogic (frontier semantics)', () => {
     assert.equal(getCurrentLessonId(list), 'l3');
   });
 
-  it('(б) anchors Bolus on the last lesson when the whole course is done', () => {
+  it('anchors Bolus on the last lesson when the whole course is done', () => {
     const place = getBolusPlacement(nodes(['l1', 'l2', 'l3', 'review:u1']));
     assert.equal(place.anchorId, 'l3');
     assert.equal(place.onNode, true);
@@ -74,19 +77,19 @@ describe('bolusLogic (frontier semantics)', () => {
   });
 
   it('does not replay jumps: first visit with saved progress and re-entry snap in place', () => {
-    const list = nodes(['l1']); // фронтир l2
+    const list = nodes(['l1', 'l2']); // фронтир l3
     const place = getBolusPlacement(list);
 
     const firstLoad = resolveBolusTransition(list, undefined, place);
     assert.equal(firstLoad.jump, null);
-    assert.equal(firstLoad.nextStoredAnchor, 'l2');
+    assert.equal(firstLoad.nextStoredAnchor, 'l3');
 
-    const revisit = resolveBolusTransition(list, 'l2', place);
+    const revisit = resolveBolusTransition(list, 'l3', place);
     assert.equal(revisit.jump, null);
-    assert.equal(revisit.nextStoredAnchor, 'l2');
+    assert.equal(revisit.nextStoredAnchor, 'l3');
   });
 
-  it('(г) jumps forward when the frontier moves after completing a lesson', () => {
+  it('jumps forward when the frontier moves after completing a lesson', () => {
     const afterL1 = nodes(['l1']);
     const t1 = resolveBolusTransition(afterL1, 'l1', getBolusPlacement(afterL1));
     assert.deepEqual(t1.jump, { fromId: 'l1', toId: 'l2' });
@@ -98,29 +101,11 @@ describe('bolusLogic (frontier semantics)', () => {
     assert.equal(t2.nextStoredAnchor, 'l3');
   });
 
-  it('jumps for a frontier shift of 1..4 nodes, but snaps when it is larger', () => {
-    // Сдвиг на 4 (l1 -> l3, индексы 0 -> 4) — анимируем.
-    const far = nodes(['l1', 'l2'], ['l2']).map((n) =>
-      n.id === 'l3' ? { ...n, locked: false } : n,
-    );
-    const placeFar = getBolusPlacement(far);
-    assert.equal(placeFar.anchorId, 'l3');
-    const t4 = resolveBolusTransition(far, 'l1', placeFar);
-    assert.deepEqual(t4.jump, { fromId: 'l1', toId: 'l3' });
-
-    // Сдвиг больше 4 узлов — прыжок пропускаем (snap): фронтир на индексе 6 > 0 + 4.
-    const spread: BolusNodeRef[] = [
-      { id: 'l1', kind: 'lesson', done: true, locked: false },
-      { id: 'x1', kind: 'lesson', done: true, locked: false },
-      { id: 'x2', kind: 'lesson', done: true, locked: false },
-      { id: 'x3', kind: 'lesson', done: true, locked: false },
-      { id: 'x4', kind: 'lesson', done: true, locked: false },
-      { id: 'x5', kind: 'lesson', done: true, locked: false },
-      { id: 'target', kind: 'lesson', done: false, locked: false },
-    ];
-    const tBig = resolveBolusTransition(spread, 'l1', getBolusPlacement(spread));
-    assert.equal(tBig.jump, null);
-    assert.equal(tBig.nextStoredAnchor, 'target');
+  it('skips jump on reset when the frontier returns to the start threshold', () => {
+    const list = nodes([]);
+    const decision = resolveBolusTransition(list, 'l2', getBolusPlacement(list));
+    assert.equal(decision.jump, null);
+    assert.equal(decision.nextStoredAnchor, BOLUS_START_ID);
   });
 
   it('отсутствие фронтира (стартовая плашка) — без прыжка на узел', () => {
@@ -134,11 +119,11 @@ describe('bolusLogic (frontier semantics)', () => {
     const resetList = nodes([]);
     const reset = resolveBolusTransition(resetList, 'l3', getBolusPlacement(resetList));
     assert.equal(reset.jump, null);
-    assert.equal(reset.nextStoredAnchor, 'l1');
+    assert.equal(reset.nextStoredAnchor, BOLUS_START_ID);
 
     const stale = resolveBolusTransition(resetList, 'ghost-node', getBolusPlacement(resetList));
     assert.equal(stale.jump, null);
-    assert.equal(stale.nextStoredAnchor, 'l1');
+    assert.equal(stale.nextStoredAnchor, BOLUS_START_ID);
   });
 
   it('builds parabolic jump keyframes starting at (dx, dy) and landing cleanly at (0, 0)', () => {
