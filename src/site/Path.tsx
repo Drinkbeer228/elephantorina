@@ -15,9 +15,10 @@ import {
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { IconArrowLeft, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot } from './icons';
 import {
-  JUNGLE_COURSE_SLUG,
+  biomeForCourse,
   module1TagOnRight,
   module1WaveOffset,
+  savannaWaveOffset,
   type JungleNodeSpot,
   type JungleSepSpot,
   type JungleUnitBand,
@@ -200,7 +201,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   }, [c.state, chosen]);
 
   const readyCourse = c.state === 'ready' && man.state === 'ready' ? c.value : null;
-  const isJungle = readyCourse?.slug === JUNGLE_COURSE_SLUG;
+  const biome = biomeForCourse(readyCourse?.slug);
+  const hasBiomeScene = biome !== null;
   const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p, shut) : []), [readyCourse, p, shut]);
   const bolusPlacement = useMemo(() => getBolusPlacement(nodes), [nodes]);
   const currentLessonId = useMemo(() => getCurrentLessonId(nodes), [nodes]);
@@ -211,12 +213,18 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       readyCourse.units.map((u, ui) => {
         const mine = nodes.filter((n) => n.unitIndex === ui);
         const currentNodeIndex = mine.findIndex((n) => n.id === currentLessonId);
-        const waveOffsets = mine.map((_, i) => (isJungle ? module1WaveOffset(castCursor + i) : waveOffset(castCursor + i)));
+        const waveOffsets = mine.map((_, i) =>
+          biome === 'savanna'
+            ? savannaWaveOffset(castCursor + i)
+            : biome === 'jungle'
+              ? module1WaveOffset(castCursor + i)
+              : waveOffset(castCursor + i),
+        );
         castCursor += mine.length;
         return { id: u.id, nodeCount: mine.length, currentNodeIndex, waveOffsets };
       }),
     );
-  }, [readyCourse, nodes, currentLessonId, isJungle]);
+  }, [readyCourse, nodes, currentLessonId, biome]);
 
   const [jungleMetrics, setJungleMetrics] = useState<{
     width: number;
@@ -227,7 +235,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   }>({ width: 0, height: 0, nodes: [], seps: [], units: [] });
 
   useLayoutEffect(() => {
-    if (!isJungle || !readyCourse) {
+    if (!hasBiomeScene || !readyCourse) {
       setJungleMetrics((prev) => (prev.width === 0 && prev.height === 0 && prev.nodes.length === 0 ? prev : { width: 0, height: 0, nodes: [], seps: [], units: [] }));
       return;
     }
@@ -242,7 +250,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       const before = nodes.filter((n) => n.unitIndex < ui).length;
       const plan = castPlans[ui];
       mine.forEach((n, i) => {
-        const off = module1WaveOffset(before + i);
+        const off = biome === 'savanna' ? savannaWaveOffset(before + i) : module1WaveOffset(before + i);
         const slot = plan?.nodes[i];
         nodeMeta.set(n.id, {
           id: n.id,
@@ -355,7 +363,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       alive = false;
       window.removeEventListener('resize', measure);
     };
-  }, [isJungle, readyCourse, man.state, man.state === 'ready' ? man.value.courses : null, nodes, castPlans, lang]);
+  }, [hasBiomeScene, biome, readyCourse, man.state, man.state === 'ready' ? man.value.courses : null, nodes, castPlans, lang]);
 
   useEffect(() => {
     if (!readyCourse) return;
@@ -450,7 +458,14 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const activeUnit = course.units[Math.max(0, activeUi)] ?? course.units[0]!;
   const activeColor = courseColor(moduleN - 1 + Math.max(0, activeUi));
   const activeUt = locUnitTitle(activeUnit, ov);
-  const offsetAt = (n: number) => (isJungle ? module1WaveOffset(n) : waveOffset(n));
+  const courseBiome = biomeForCourse(course.slug);
+  const hasCourseBiome = courseBiome !== null;
+  const offsetAt = (n: number) =>
+    courseBiome === 'savanna'
+      ? savannaWaveOffset(n)
+      : courseBiome === 'jungle'
+        ? module1WaveOffset(n)
+        : waveOffset(n);
 
 
 
@@ -480,10 +495,11 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         )}
       </div>
       {picking && <ModulePicker courses={man.value.courses} current={course.slug} onClose={() => setPicking(false)} />}
-      <div ref={isJungle ? jungleWrapRef : undefined} className={isJungle ? 'jungle-scene' : undefined}>
-        {isJungle && (
+      <div ref={hasCourseBiome ? jungleWrapRef : undefined} className={hasCourseBiome ? 'jungle-scene' : undefined} data-biome={courseBiome ?? undefined}>
+        {hasCourseBiome && (
           <JungleScene
             courseSlug={course.slug}
+            biome={courseBiome!}
             nodes={jungleMetrics.nodes}
             seps={jungleMetrics.seps}
             units={jungleMetrics.units}
@@ -514,7 +530,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           return (
             <section key={u.id} id={u.id} className="unit" style={{ ['--unit' as string]: color }}>
               {ui > 0 && (
-                <div className={`unit-sep${plan.separator ? ' has-cast' : ''}`} data-jungle-sep={isJungle ? u.id : undefined}>
+                <div className={`unit-sep${plan.separator ? ' has-cast' : ''}`} data-jungle-sep={hasCourseBiome ? u.id : undefined}>
                   {plan.separator && (
                     <span className={`unit-sep-cast side-${plan.separator.side}`} aria-hidden="true">
                       <PathCharacter
@@ -522,6 +538,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                         side={plan.separator.side}
                         attitude={plan.separator.attitude}
                         variant="separator"
+                        biome={courseBiome ?? 'jungle'}
                         phase={ui * 5 + 1}
                       />
                     </span>
@@ -554,7 +571,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                   const ruNode = false;
                   const go = href.lesson(course.slug, n.id);
                   const rec = p.lessons[n.id];
-                  const tagOnRight = isJungle ? module1TagOnRight(off, nodeCast) : tagOnRightForNode(off, nodeCast);
+                  const tagOnRight = hasCourseBiome ? module1TagOnRight(off, nodeCast) : tagOnRightForNode(off, nodeCast);
                   const nodeKindClass = n.kind === 'chest' ? `chest${n.done ? ' opened' : n.locked ? ' locked' : ' ready'}` : n.kind === 'review' ? (n.locked ? 'review locked' : 'review') : n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo';
                   const isFirstNode = before + i === 0;
                   const isBolusStartHere = bolusPlacement.anchorId === BOLUS_START_ID;
@@ -568,15 +585,15 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                   return (
                     <Fragment key={n.id}>
                       <div
-                        data-jungle-node={isJungle ? n.id : undefined}
-                        data-bank={isJungle ? (off >= 0 ? 'right' : 'left') : undefined}
+                        data-jungle-node={hasCourseBiome ? n.id : undefined}
+                        data-bank={hasCourseBiome ? (off >= 0 ? 'right' : 'left') : undefined}
                         data-node-state={n.done ? 'done' : n.locked ? 'locked' : isCur ? 'current' : 'open'}
                         className={`nodebox${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}`}
                         style={{ left: off }}
                       >
                         {nodeCast && (
                           <span className={`cast-slot side-${nodeCast.side === 'left' ? 'l' : 'r'}${isOpen ? ' dimmed' : ''}`} aria-hidden="true">
-                            <PathCharacter role={nodeCast.role} side={nodeCast.side} attitude={nodeCast.attitude} variant="node" phase={before + i} />
+                            <PathCharacter role={nodeCast.role} side={nodeCast.side} attitude={nodeCast.attitude} variant="node" biome={courseBiome ?? 'jungle'} phase={before + i} />
                           </span>
                         )}
                         <button
@@ -657,7 +674,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       {next && nm ? (
         <section className="next-module has-cast">
           <span className="next-module-peek" aria-hidden="true">
-            <PathCharacter role="observer" side="right" attitude="peek" variant="end" phase={9} />
+            <PathCharacter role="observer" side="right" attitude="peek" variant="end" biome={courseBiome ?? 'jungle'} phase={9} />
           </span>
           <span className="next-module-tag">{t('path.next')}</span>
           <h2>{t('modules.n', { n: moduleN + 1 })}</h2>
@@ -666,7 +683,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         </section>
       ) : (
         <div className="path-end center">
-          <PathCharacter role="reader" side="left" attitude="sit" variant="end" phase={11} />
+          <PathCharacter role="reader" side="left" attitude="sit" variant="end" biome={courseBiome ?? 'jungle'} phase={11} />
           <p className="mut small">{t('path.end')}</p>
         </div>
       )}

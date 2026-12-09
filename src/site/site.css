@@ -1377,3 +1377,119 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .stars5>span.on{opacity:1}
 .es .stars5,.es .stars5>span{padding:0}
 
+/* ── Саванна и пески для второго модуля («Слоноведение») ── */
+.jungle-scene[data-biome="savanna"]{
+  --jf-canopy-bg:#e8c477;--jf-bank-deep:#d49f50;--jf-bank:#e7bf72;--jf-bank-hi:#f2d48f;
+  --jf-shore:#c8985f;--jf-shore-earth:#aa7b48;--jf-shore-line:#6e492a;
+  --jf-river-top:#47a9d4;--jf-river-mid:#70c9eb;--jf-river-bot:#58b8e0;
+  --jf-river-stream:#a6e6fa;--jf-river-glint:rgba(255,255,255,.88);
+  --jf-water-foam:rgba(244,252,255,.76);--jf-water-shadow:rgba(44,68,84,.2);
+  --jf-clearing:#faecad;--jf-clearing-rim:rgba(255,244,186,.72);--jf-cast-shadow:rgba(112,68,26,.18);
+  --jf-canopy-deep:#c78e46;--jf-canopy-mid:#d9a659;--jf-canopy-sil:#a46732;--jf-sky-glow:#fff7cc;
+  --jf-trail:#f59e0b;--jf-trail-done:#fbbf24;--jf-beam:#fff6bd;
+
+  --sf-stroke:#3b2517;
+  --sf-cast-shadow:rgba(108,65,24,.18);
+  --sf-cliff-wall:#c87144;--sf-cliff-top:#e8b780;--sf-cliff-spire:#b85a32;
+  --sf-cliff-rim:rgba(255,232,196,.62);--sf-cliff-crack:rgba(76,34,16,.56);
+  --sf-trunk:#8c5e3a;--sf-baobab:#99775c;--sf-baobab-hi:#b89476;--sf-trunk-crack:rgba(58,34,18,.48);
+  --sf-leaf-dark:#62983d;--sf-leaf-mid:#82b64f;--sf-leaf-light:#a3d166;--sf-leaf-vein:rgba(46,72,26,.36);
+  --sf-lizard:#b69756;--sf-lizard-spot:#7a5b28;
+  --sf-grass:#9d7b38;--sf-berry-ochre:#e5933a;--sf-twig:#694629;
+  --sf-crack:rgba(128,84,42,.38);--sf-hollow:rgba(176,124,62,.32);--sf-hollow-rim:rgba(122,78,36,.32);
+  --sf-stone:#b5a795;--sf-stone-alt:#9d8f7d;--sf-stone-hi:#e2d8ca;
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"]{
+  --jf-canopy-bg:#15120e;--jf-bank-deep:#1a1510;--jf-bank:#292118;--jf-bank-hi:#392d20;
+  --jf-shore:#3d2c1e;--jf-shore-earth:#281b11;--jf-shore-line:#735338;
+  --jf-river-top:#154d73;--jf-river-mid:#206a99;--jf-river-bot:#175782;
+  --jf-river-stream:#5fc5f0;--jf-river-glint:rgba(218,244,255,.76);
+  --jf-water-foam:rgba(186,228,252,.44);--jf-water-shadow:rgba(6,18,30,.44);
+  --jf-clearing:#453722;--jf-clearing-rim:rgba(178,142,84,.42);--jf-cast-shadow:rgba(8,5,2,.42);
+  --jf-canopy-deep:#130f0c;--jf-canopy-mid:#211912;--jf-canopy-sil:#0b0806;--jf-sky-glow:#7dd3fc;
+  --jf-trail:#eab308;--jf-trail-done:#fbbf24;--jf-beam:transparent;
+
+  --sf-stroke:#16100b;
+  --sf-cast-shadow:rgba(8,5,2,.42);
+  --sf-cliff-wall:#763e26;--sf-cliff-top:#9a6c47;--sf-cliff-spire:#69331e;
+  --sf-cliff-rim:rgba(218,176,132,.36);--sf-cliff-crack:rgba(22,10,5,.56);
+  --sf-trunk:#5d3e28;--sf-baobab:#69503e;--sf-baobab-hi:#856953;--sf-trunk-crack:rgba(20,12,6,.54);
+  --sf-leaf-dark:#28482a;--sf-leaf-mid:#3b653b;--sf-leaf-light:#51844c;--sf-leaf-vein:rgba(14,26,14,.48);
+  --sf-lizard:#806a3f;--sf-lizard-spot:#4f3d1f;
+  --sf-grass:#7e6535;--sf-berry-ochre:#c97b2c;--sf-twig:#573b24;
+  --sf-crack:rgba(16,10,5,.48);--sf-hollow:rgba(18,13,8,.38);--sf-hollow-rim:rgba(92,68,42,.38);
+  --sf-stone:#6b655c;--sf-stone-alt:#59534b;--sf-stone-hi:#9a9183;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"]{
+    --jf-canopy-bg:#15120e;--jf-bank-deep:#1a1510;--jf-bank:#292118;--jf-bank-hi:#392d20;
+    --jf-shore:#3d2c1e;--jf-shore-earth:#281b11;--jf-shore-line:#735338;
+    --jf-river-top:#154d73;--jf-river-mid:#206a99;--jf-river-bot:#175782;
+    --jf-river-stream:#5fc5f0;--jf-river-glint:rgba(218,244,255,.76);
+    --jf-water-foam:rgba(186,228,252,.44);--jf-water-shadow:rgba(6,18,30,.44);
+    --jf-clearing:#453722;--jf-clearing-rim:rgba(178,142,84,.42);--jf-cast-shadow:rgba(8,5,2,.42);
+    --jf-canopy-deep:#130f0c;--jf-canopy-mid:#211912;--jf-canopy-sil:#0b0806;--jf-sky-glow:#7dd3fc;
+    --jf-trail:#eab308;--jf-trail-done:#fbbf24;--jf-beam:transparent;
+
+    --sf-stroke:#16100b;
+    --sf-cast-shadow:rgba(8,5,2,.42);
+    --sf-cliff-wall:#763e26;--sf-cliff-top:#9a6c47;--sf-cliff-spire:#69331e;
+    --sf-cliff-rim:rgba(218,176,132,.36);--sf-cliff-crack:rgba(22,10,5,.56);
+    --sf-trunk:#5d3e28;--sf-baobab:#69503e;--sf-baobab-hi:#856953;--sf-trunk-crack:rgba(20,12,6,.54);
+    --sf-leaf-dark:#28482a;--sf-leaf-mid:#3b653b;--sf-leaf-light:#51844c;--sf-leaf-vein:rgba(14,26,14,.48);
+    --sf-lizard:#806a3f;--sf-lizard-spot:#4f3d1f;
+    --sf-grass:#7e6535;--sf-berry-ochre:#c97b2c;--sf-twig:#573b24;
+    --sf-crack:rgba(16,10,5,.48);--sf-hollow:rgba(18,13,8,.38);--sf-hollow-rim:rgba(92,68,42,.38);
+    --sf-stone:#6b655c;--sf-stone-alt:#59534b;--sf-stone-hi:#9a9183;
+  }
+}
+
+.jungle-scene[data-biome="savanna"] .jf-unit-tint{opacity:.09}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .jf-unit-tint{opacity:.11}
+@media (prefers-color-scheme:dark){[data-theme="auto"] .jungle-scene[data-biome="savanna"] .jf-unit-tint{opacity:.11}}
+
+.sf-cast-shadow{fill:var(--sf-cast-shadow)}
+.sf-ford-stone{fill:var(--sf-stone);stroke:var(--sf-stroke);stroke-width:1.65;stroke-linejoin:round}
+.sf-ford-stone-alt{fill:var(--sf-stone-alt);stroke:var(--sf-stroke);stroke-width:1.55;stroke-linejoin:round}
+.sf-stone-hi{fill:none;stroke:var(--sf-stone-hi);stroke-width:1.7;stroke-linecap:round;opacity:.82}
+.sf-ford.done .sf-ford-stone{stroke:var(--sf-stroke)}
+.sf-ford .jf-water-foam{animation:ev1-foam 3.2s ease-in-out infinite}
+
+.sf-sparkle{fill:#ffffff;opacity:.92}
+@keyframes sf-twinkle{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+.sf-water-glint{transform-box:fill-box;transform-origin:center;animation:sf-twinkle 4.2s ease-in-out infinite}
+
+.sf-cliff-wall{fill:var(--sf-cliff-wall);stroke:var(--sf-stroke);stroke-width:1.7;stroke-linejoin:round}
+.sf-cliff-top{fill:var(--sf-cliff-top);stroke:var(--sf-stroke);stroke-width:1.65;stroke-linejoin:round}
+.sf-cliff-spire{fill:var(--sf-cliff-spire);stroke:var(--sf-stroke);stroke-width:1.65;stroke-linejoin:round}
+.sf-cliff-rim{fill:none;stroke:var(--sf-cliff-rim);stroke-width:1.6;stroke-linecap:round}
+.sf-cliff-crack{fill:none;stroke:var(--sf-cliff-crack);stroke-width:1.35;stroke-linecap:round}
+
+.sf-trunk{fill:var(--sf-trunk);stroke:var(--sf-stroke);stroke-width:1.6;stroke-linejoin:round}
+.sf-baobab-trunk{fill:var(--sf-baobab);stroke:var(--sf-stroke);stroke-width:1.65;stroke-linejoin:round}
+.sf-baobab-hi{fill:none;stroke:var(--sf-baobab-hi);stroke-width:1.6;stroke-linecap:round;opacity:.75}
+.sf-trunk-crack{fill:none;stroke:var(--sf-trunk-crack);stroke-width:1.3;stroke-linecap:round}
+
+.sf-leaf-dark{fill:var(--sf-leaf-dark);stroke:var(--sf-stroke);stroke-width:1.55;stroke-linejoin:round}
+.sf-leaf-mid{fill:var(--sf-leaf-mid);stroke:var(--sf-stroke);stroke-width:1.45;stroke-linejoin:round}
+.sf-leaf-light{fill:var(--sf-leaf-light);stroke:var(--sf-stroke);stroke-width:1.25;stroke-linejoin:round}
+.sf-leaf-vein{fill:none;stroke:var(--sf-leaf-vein);stroke-width:1.3;stroke-linecap:round}
+
+.sf-lizard-tail{fill:none;stroke:var(--sf-stroke);stroke-width:2.6;stroke-linecap:round}
+.sf-lizard-limbs{fill:none;stroke:var(--sf-stroke);stroke-width:1.8;stroke-linecap:round}
+.sf-lizard-body{fill:var(--sf-lizard);stroke:var(--sf-stroke);stroke-width:1.5;stroke-linejoin:round}
+.sf-lizard-spot{fill:var(--sf-lizard-spot)}
+
+.sf-berry-ochre{fill:var(--sf-berry-ochre);stroke:var(--sf-stroke);stroke-width:.95}
+.sf-thorn-stem{fill:none;stroke:var(--sf-twig);stroke-width:2.2;stroke-linecap:round}
+.sf-thorn-twig{fill:none;stroke:var(--sf-twig);stroke-width:1.5;stroke-linecap:round}
+.sf-grass-blade{fill:none;stroke:var(--sf-grass);stroke-width:1.65;stroke-linecap:round}
+.sf-crack-line{fill:none;stroke:var(--sf-crack);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.sf-hollow-fill{fill:var(--sf-hollow)}
+.sf-hollow-rim{fill:none;stroke:var(--sf-hollow-rim);stroke-width:1.3;stroke-linecap:round}
+
+@media (prefers-reduced-motion:reduce){
+  .sf-water-glint,.sf-ford .jf-water-foam{animation:none!important}
+}
+
+

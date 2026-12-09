@@ -1,17 +1,21 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  biomeForCourse,
   buildBankPolygons,
   buildFireflies,
   buildJungleProps,
   buildRiverFeatures,
   buildRiverScene,
+  buildSavannaProps,
+  buildSavannaRiverFeatures,
   buildSmoothSvgPath,
   clearRiverSceneCache,
   computeRiverPoints,
   findRiverCrossings,
   module1TagOnRight,
   module1WaveOffset,
+  savannaWaveOffset,
   type JungleNodeSpot,
 } from './jungleLayout';
 
@@ -167,6 +171,70 @@ describe('jungleLayout', () => {
     });
     assert.ok(sceneResized);
     assert.notStrictEqual(sceneResized, sceneA);
+  });
+
+  it('maps course slugs cleanly to biomes and places all Module 2 Savanna nodes on clear left/right banks', () => {
+    assert.equal(biomeForCourse('who-is-the-elephant'), 'jungle');
+    assert.equal(biomeForCourse('slonovedenie'), 'savanna');
+    assert.equal(biomeForCourse('other-course'), null);
+    assert.equal(biomeForCourse(undefined), null);
+
+    for (let i = 0; i < 50; i++) {
+      const off = savannaWaveOffset(i);
+      assert.ok(Math.abs(off) >= 44, `Expected savanna node ${i} to sit on bank clearing, got ${off}`);
+    }
+  });
+
+  it('builds Savanna & Sands biome props with cliffs, acacias, baobabs, lizard rocks, scrub bushes, and zero cacti or jungle props', () => {
+    clearRiverSceneCache();
+    const midX = 344;
+    const savannaNodes: JungleNodeSpot[] = [
+      { id: 'lsn:slon-1-1', x: midX + savannaWaveOffset(0), y: 92, bank: 'right', kind: 'lesson', done: false, hasCast: true, castSide: 'left' },
+      { id: 'lsn:slon-1-2', x: midX + savannaWaveOffset(1), y: 190, bank: 'right', kind: 'lesson', done: false, hasCast: false },
+      { id: 'chest:unit:slon-1', x: midX + savannaWaveOffset(2), y: 288, bank: 'right', kind: 'chest', done: false, hasCast: false },
+      { id: 'lsn:slon-1-3', x: midX + savannaWaveOffset(3), y: 392, bank: 'left', kind: 'lesson', done: false, hasCast: false },
+      { id: 'lsn:slon-1-4', x: midX + savannaWaveOffset(4), y: 492, bank: 'left', kind: 'lesson', done: false, hasCast: false },
+      { id: 'review:unit:slon-1', x: midX + savannaWaveOffset(5), y: 590, bank: 'left', kind: 'review', done: false, hasCast: false },
+    ];
+    const props = buildSavannaProps(savannaNodes, [{ id: 'unit:slon-2', y: 690, hasCast: false }], 688, 760);
+    const kinds = new Set(props.map((p) => p.kind));
+
+    assert.ok(kinds.has('cliff'));
+    assert.ok(kinds.has('acacia'));
+    assert.ok(kinds.has('baobab'));
+    assert.ok(kinds.has('lizardRock'));
+    assert.ok(kinds.has('scrubBush'));
+    assert.ok(kinds.has('dryGrass'));
+    assert.equal(kinds.has('tree'), false);
+    assert.equal(kinds.has('mushrooms'), false);
+    assert.equal(kinds.has('berryBush'), false);
+
+    for (const p of props) {
+      assert.ok(p.x >= 0 && p.x <= 688);
+      if (p.kind !== 'crackedEarth' && p.kind !== 'sandHollow' && p.kind !== 'cliff') {
+        for (const n of savannaNodes) {
+          assert.ok(Math.hypot(p.x - n.x, p.y - n.y) >= 44, `Savanna prop ${p.kind} at (${p.x},${p.y}) overlaps node ${n.id}`);
+        }
+      }
+    }
+
+    const rf = buildSavannaRiverFeatures(savannaNodes, 688, 760);
+    assert.ok(rf.some((f) => f.kind === 'glint'));
+    assert.equal(rf.some((f) => f.kind === 'lilypad'), false);
+
+    const savannaScene = buildRiverScene({
+      courseSlug: 'slonovedenie',
+      biome: 'savanna',
+      nodes: savannaNodes,
+      seps: [],
+      width: 688,
+      height: 760,
+      riverHalfWidth: 21,
+    });
+    assert.ok(savannaScene);
+    assert.equal(savannaScene.crossings.length, 1);
+    assert.equal(savannaScene.crossings[0]!.fromBank, 'right');
+    assert.equal(savannaScene.crossings[0]!.toBank, 'left');
   });
 });
 

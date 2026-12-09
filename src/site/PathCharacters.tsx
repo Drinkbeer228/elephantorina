@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import type { PathBiome } from './jungleLayout';
 import type { CastAttitude, CastSide, PathRole } from './pathCast';
 
 export interface PathCharacterProps {
@@ -6,6 +7,7 @@ export interface PathCharacterProps {
   side: CastSide;
   attitude: CastAttitude;
   variant?: 'node' | 'separator' | 'end';
+  biome?: PathBiome;
   /** Optional index seed so duplicate roles on long paths animate out of phase. */
   phase?: number;
 }
@@ -36,9 +38,10 @@ function Shadow({ cx = 64, cy = 114, rx = 38 }: { cx?: number; cy?: number; rx?:
   return <ellipse className="pc-shadow" cx={cx} cy={cy} rx={rx} ry="6.5" fill="rgba(15,23,42,.12)" />;
 }
 
-function GroundTuft({ x, y }: { x: number; y: number }) {
+function GroundTuft({ x, y, biome = 'jungle' }: { x: number; y: number; biome?: PathBiome }) {
+  const stroke = biome === 'savanna' ? '#9e8944' : '#5ea873';
   return (
-    <g className="pc-tuft" style={pivot(x, y)} stroke="#5ea873" strokeWidth="2.1" strokeLinecap="round" fill="none" opacity="0.9">
+    <g className="pc-tuft" style={pivot(x, y)} stroke={stroke} strokeWidth="2.1" strokeLinecap="round" fill="none" opacity="0.9">
       <path d={`M${x} ${y} Q${x - 3} ${y - 6} ${x - 6} ${y - 8}`} />
       <path d={`M${x} ${y} Q${x + 1} ${y - 7} ${x + 3} ${y - 10}`} />
       <path d={`M${x} ${y} Q${x + 5} ${y - 5} ${x + 8} ${y - 6}`} />
@@ -155,7 +158,67 @@ function HeadBase({
   );
 }
 
-function ResearcherArt() {
+function ResearcherArt({ biome = 'jungle' }: { biome?: PathBiome }) {
+  if (biome === 'savanna') {
+    return (
+      <svg className="pc-svg" viewBox="0 0 132 124" width={104} height={98} fill="none" aria-hidden="true">
+        <Shadow cx={60} cy={115} rx={37} />
+        <GroundTuft x={22} y={113} biome="savanna" />
+
+        {/* Tail */}
+        <g className="pc-tail" style={pivot(30, 85)}>
+          <path d="M30 85 Q21 89 19 98" stroke={OUTLINE} strokeWidth="2.4" strokeLinecap="round" />
+          <ellipse cx="18" cy="100" rx="3" ry="4" fill={SKIN_DARK} stroke={OUTLINE} strokeWidth="2" />
+        </g>
+
+        {/* Legs */}
+        <path d="M40 88 L40 110 C40 114, 52 114, 52 110 L52 90" fill={SKIN} stroke={OUTLINE} strokeWidth="2.4" strokeLinejoin="round" />
+        <path d="M62 88 L62 110 C62 114, 74 114, 74 110 L74 88" fill={SKIN} stroke={OUTLINE} strokeWidth="2.4" strokeLinejoin="round" />
+
+        {/* Upper body with khaki safari vest & hanging binoculars */}
+        <g className="pc-torso" style={pivot(56, 94)}>
+          <path d="M30 78 C29 58, 43 49, 59 50 C74 51, 83 63, 81 82 C79 95, 67 98, 53 98 C39 98, 31 90, 30 78 Z" fill={SKIN} stroke={OUTLINE} strokeWidth="2.4" />
+          <path d="M42 54 C54 51, 69 54, 77 65 L75 91 C63 94, 49 94, 39 89 Z" fill="#cbb282" stroke={OUTLINE} strokeWidth="2.2" strokeLinejoin="round" />
+          {/* Vest pocket & neck cord */}
+          <path d="M49 55 L54 70 M68 56 L62 70" stroke="#475569" strokeWidth="2" strokeLinecap="round" />
+
+          {/* Twin-barrel safari binoculars resting cleanly on chest */}
+          <g transform="translate(49, 67)">
+            <rect x="0" y="1" width="7.5" height="14" rx="2.5" fill="#4f6375" stroke={OUTLINE} strokeWidth="1.9" />
+            <rect x="8.5" y="1" width="7.5" height="14" rx="2.5" fill="#4f6375" stroke={OUTLINE} strokeWidth="1.9" />
+            <rect x="1" y="12" width="5.5" height="3.2" rx="1" fill="#334155" />
+            <rect x="9.5" y="12" width="5.5" height="3.2" rx="1" fill="#334155" />
+            <line x1="6" y1="6" x2="10" y2="6" stroke={OUTLINE} strokeWidth="2" />
+          </g>
+
+          <HeadBase
+            cx={61}
+            cy={43}
+            glasses
+            trunkD="M77 49 C90 52, 95 60, 91 67 C88 71, 82 68, 84 63 C86 59, 82 55, 74 53 Z"
+            headExtra={
+              <g>
+                {/* Classic safari pith helmet with ribbed dome & rounded brim */}
+                <path d="M43 29 C46 15, 73 15, 77 28 Z" fill="#d3bd8d" stroke={OUTLINE} strokeWidth="2.2" strokeLinejoin="round" />
+                <path d="M44 26 Q60 28 76 26" stroke="#8c6d3f" strokeWidth="2.8" fill="none" />
+                <ellipse cx="60" cy="20.5" rx="4.5" ry="2.2" fill="#e5d4aa" stroke={OUTLINE} strokeWidth="1.6" />
+                <path d="M38 29 Q62 23 86 30 Q64 34 38 29 Z" fill="#e3cf9f" stroke={OUTLINE} strokeWidth="2" strokeLinejoin="round" />
+              </g>
+            }
+            trunkExtra={
+              /* Water canteen / flask held cleanly in curled trunk */
+              <g transform="translate(88, 56) rotate(-8)">
+                <rect x="4" y="-3" width="4.5" height="4" rx="1" fill="#6b4c2b" stroke={OUTLINE} strokeWidth="1.6" />
+                <ellipse cx="6.2" cy="7.5" rx="6.5" ry="7.5" fill="#9c794a" stroke={OUTLINE} strokeWidth="2" />
+                <ellipse cx="6.2" cy="7.5" rx="3.4" ry="4.2" fill="#b48f5c" stroke="#70512a" strokeWidth="1.3" />
+              </g>
+            }
+          />
+        </g>
+      </svg>
+    );
+  }
+
   return (
     <svg className="pc-svg" viewBox="0 0 132 124" width={104} height={98} fill="none" aria-hidden="true">
       <Shadow cx={60} cy={115} rx={37} />
@@ -329,12 +392,12 @@ function MechanicArt() {
   );
 }
 
-function GardenerArt({ attitude }: { attitude: CastAttitude }) {
+function GardenerArt({ attitude, biome = 'jungle' }: { attitude: CastAttitude; biome?: PathBiome }) {
   const sitting = attitude === 'sit' || attitude === 'peek';
   return (
     <svg className="pc-svg" viewBox="0 0 132 124" width={104} height={98} fill="none" aria-hidden="true">
       <Shadow cx={63} cy={115} rx={40} />
-      <GroundTuft x={92} y={113} />
+      <GroundTuft x={92} y={113} biome={biome} />
 
       {sitting ? (
         <>
@@ -480,12 +543,12 @@ function TravelerArt({ attitude }: { attitude: CastAttitude }) {
   );
 }
 
-function DogFriendArt() {
+function DogFriendArt({ biome = 'jungle' }: { biome?: PathBiome }) {
   return (
     <svg className="pc-svg" viewBox="0 0 144 124" width={116} height={100} fill="none" aria-hidden="true">
       <Shadow cx={72} cy={115} rx={52} />
-      <GroundTuft x={16} y={113} />
-      <GroundTuft x={126} y={113} />
+      <GroundTuft x={16} y={113} biome={biome} />
+      <GroundTuft x={126} y={113} biome={biome} />
 
       <g className="pc-tail" style={pivot(25, 84)}>
         <path d="M25 84 Q16 89 16 97" stroke={OUTLINE} strokeWidth="2.3" strokeLinecap="round" />
@@ -584,7 +647,7 @@ function ReaderArt({ attitude }: { attitude: CastAttitude }) {
   );
 }
 
-function ObserverArt({ attitude }: { attitude: CastAttitude }) {
+function ObserverArt({ attitude, biome = 'jungle' }: { attitude: CastAttitude; biome?: PathBiome }) {
   if (attitude === 'peek') {
     return (
       <svg className="pc-svg pc-svg-peek" viewBox="0 0 128 84" width={104} height={68} fill="none" aria-hidden="true">
@@ -614,7 +677,7 @@ function ObserverArt({ attitude }: { attitude: CastAttitude }) {
   return (
     <svg className="pc-svg" viewBox="0 0 132 124" width={104} height={98} fill="none" aria-hidden="true">
       <Shadow cx={61} cy={115} rx={38} />
-      <GroundTuft x={24} y={113} />
+      <GroundTuft x={24} y={113} biome={biome} />
       <path d="M40 88 L40 110 C40 114, 52 114, 52 110 L52 90" fill={SKIN} stroke={OUTLINE} strokeWidth="2.4" />
       <path d="M62 88 L62 110 C62 114, 74 114, 74 110 L74 88" fill={SKIN} stroke={OUTLINE} strokeWidth="2.4" />
       <g className="pc-torso" style={pivot(58, 94)}>
@@ -639,28 +702,28 @@ function ObserverArt({ attitude }: { attitude: CastAttitude }) {
   );
 }
 
-function CharacterArtwork({ role, attitude }: { role: PathRole; attitude: CastAttitude }) {
+function CharacterArtwork({ role, attitude, biome }: { role: PathRole; attitude: CastAttitude; biome: PathBiome }) {
   switch (role) {
     case 'researcher':
-      return <ResearcherArt />;
+      return <ResearcherArt biome={biome} />;
     case 'doctor':
       return <DoctorArt />;
     case 'mechanic':
       return <MechanicArt />;
     case 'gardener':
-      return <GardenerArt attitude={attitude} />;
+      return <GardenerArt attitude={attitude} biome={biome} />;
     case 'traveler':
       return <TravelerArt attitude={attitude} />;
     case 'dogFriend':
-      return <DogFriendArt />;
+      return <DogFriendArt biome={biome} />;
     case 'reader':
       return <ReaderArt attitude={attitude} />;
     case 'observer':
-      return <ObserverArt attitude={attitude} />;
+      return <ObserverArt attitude={attitude} biome={biome} />;
   }
 }
 
-export function PathCharacter({ role, side, attitude, variant = 'node', phase = 0 }: PathCharacterProps) {
+export function PathCharacter({ role, side, attitude, variant = 'node', biome = 'jungle', phase = 0 }: PathCharacterProps) {
   const faceInward = side === 'right';
   const baseOffset = ROLE_OFFSETS[role] + (phase % 7) * 1.15;
   const delay = -(baseOffset % 9.5).toFixed(2);
@@ -679,7 +742,7 @@ export function PathCharacter({ role, side, attitude, variant = 'node', phase = 
       aria-hidden="true"
     >
       <span className="path-cast-inner">
-        <CharacterArtwork role={role} attitude={attitude} />
+        <CharacterArtwork role={role} attitude={attitude} biome={biome} />
       </span>
     </span>
   );

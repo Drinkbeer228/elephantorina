@@ -1,6 +1,15 @@
 import type { CastSide, NodeCastSlot } from './pathCast';
 
+export type PathBiome = 'jungle' | 'savanna';
+
 export const JUNGLE_COURSE_SLUG = 'who-is-the-elephant';
+export const SAVANNA_COURSE_SLUG = 'slonovedenie';
+
+export function biomeForCourse(slug: string | undefined): PathBiome | null {
+  if (slug === JUNGLE_COURSE_SLUG) return 'jungle';
+  if (slug === SAVANNA_COURSE_SLUG) return 'savanna';
+  return null;
+}
 
 /**
  * Alternates Module 1 levels cleanly between Left Bank and Right Bank clearings
@@ -30,6 +39,35 @@ export function module1WaveOffset(globalIndex: number): number {
     return MODULE_1_BANK_OFFSETS[globalIndex]!;
   }
   return Math.round(Math.sin((globalIndex * Math.PI) / 3) * 60);
+}
+
+/**
+ * Module 2 («Слоноведение» — Саванна и пески): alternates nodes cleanly between
+ * Right and Left dry sand banks. Unit 1 starts on Right Bank (Safari explorer across
+ * the creek on Left), crosses via Stone Ford after chest, and continues down the savanna.
+ */
+const SAVANNA_WAVE_PATTERN: readonly number[] = [
+  48,  // 0: Right Bank (current star lesson; safari elephant on Left across creek)
+  58,  // 1: Right Bank clearing
+  48,  // 2: Right Bank chest -> Stone Ford crossing to Left Bank
+  -50, // 3: Left Bank locked node
+  -58, // 4: Left Bank
+  -46, // 5: Left Bank review trophy -> Stone Ford crossing back Right
+  46,  // 6: Right Bank
+  56,  // 7: Right Bank
+  -48, // 8: Left Bank
+  -56, // 9: Left Bank
+  48,  // 10: Right Bank
+  -46, // 11: Left Bank
+];
+
+export function savannaWaveOffset(globalIndex: number): number {
+  const safe = Math.max(0, Math.trunc(globalIndex));
+  if (safe < SAVANNA_WAVE_PATTERN.length) {
+    return SAVANNA_WAVE_PATTERN[safe]!;
+  }
+  const tail = [48, 56, -50, -58, -46, 46, 56, 48, -48, -56] as const;
+  return tail[(safe - SAVANNA_WAVE_PATTERN.length) % tail.length]!;
 }
 
 /** Keeps desktop node labels on the dry bank side opposite the river and cast. */
@@ -80,7 +118,17 @@ export type BankPropKind =
   | 'mushrooms'
   | 'wildflowers'
   | 'butterfly'
-  | 'grassPatch';
+  | 'grassPatch'
+  | 'acacia'
+  | 'baobab'
+  | 'cliff'
+  | 'lizardRock'
+  | 'dryGrass'
+  | 'scrubBush'
+  | 'thornBush'
+  | 'crackedEarth'
+  | 'sandHollow'
+  | 'sandStone';
 
 export interface BankProp {
   kind: BankPropKind;
@@ -93,7 +141,7 @@ export interface BankProp {
 }
 
 export interface RiverFeature {
-  kind: 'lilypad' | 'pebble';
+  kind: 'lilypad' | 'pebble' | 'glint';
   x: number;
   y: number;
   scale: number;
@@ -148,14 +196,15 @@ export function computeRiverPoints(
   nodes: readonly JungleNodeSpot[],
   width: number,
   height: number,
+  biome: PathBiome = 'jungle',
 ): Point2D[] {
   if (!nodes.length || width <= 0 || height <= 0) return [];
   const midX = width / 2;
   const isCompact = width <= 520;
-  const riverHalf = isCompact ? 20 : 26;
+  const riverHalf = biome === 'savanna' ? (isCompact ? 17 : 21) : isCompact ? 20 : 26;
   const nodePad = isCompact ? 39 : 41;
   // Minimum distance from river center to node center so the shoreline rim never touches a node circle
-  const clearDist = nodePad + riverHalf + (isCompact ? 7 : 14);
+  const clearDist = nodePad + riverHalf + (isCompact ? 6 : 12);
   const castMinGap = isCompact ? 38 + 24 : 38 + 34;
 
   const anchorX = (n: JungleNodeSpot): number => {
@@ -297,6 +346,7 @@ export function buildBankPolygons(
   width: number,
   height: number,
   riverHalfWidth: number,
+  biome: PathBiome = 'jungle',
 ): BankEdges {
   if (riverPts.length < 2) {
     return {
@@ -312,6 +362,8 @@ export function buildBankPolygons(
   const dense = samplePolyline(riverPts, 4);
   const leftEdge: Point2D[] = [];
   const rightEdge: Point2D[] = [];
+  const modAmp = biome === 'savanna' ? 1.3 : 4.2;
+  const modSub = biome === 'savanna' ? 0.6 : 2.0;
 
   for (let i = 0; i < dense.length; i++) {
     const prev = dense[Math.max(0, i - 1)]!;
@@ -323,9 +375,9 @@ export function buildBankPolygons(
     const nx = -dy / len;
     const ny = dx / len;
     const p = dense[i]!;
-    // Organic shoreline scallop modulation so river width breathes naturally
-    const wModL = Math.sin(p.y * 0.036 + 0.6) * 4.2 + Math.cos(p.y * 0.085) * 2.0;
-    const wModR = Math.cos(p.y * 0.033 + 1.4) * 4.2 + Math.sin(p.y * 0.078) * 2.0;
+    // Organic shoreline modulation (gentler in savanna so sloped clay embankment stays balanced)
+    const wModL = Math.sin(p.y * 0.036 + 0.6) * modAmp + Math.cos(p.y * 0.085) * modSub;
+    const wModR = Math.cos(p.y * 0.033 + 1.4) * modAmp + Math.sin(p.y * 0.078) * modSub;
 
     leftEdge.push({ x: p.x + nx * (riverHalfWidth + wModL), y: p.y + ny * (riverHalfWidth + wModL) });
     rightEdge.push({ x: p.x - nx * (riverHalfWidth + wModR), y: p.y - ny * (riverHalfWidth + wModR) });
@@ -806,6 +858,344 @@ export function buildFireflies(nodes: readonly JungleNodeSpot[], width: number):
   return out;
 }
 
+/**
+ * Places sunlit Savanna & Sands biome props cleanly away from node circles, labels,
+ * cast elephants, stone fords, and the winding creek: terracotta canyon bluffs along edges,
+ * umbrella acacias, bulbous baobabs, basking lizard rocks, golden dry grass tufts,
+ * leafy African scrub bushes, thorn shrubs, cracked dry clay, and sand stones.
+ * Never places wooden log decks on sand or North American cacti.
+ */
+export function buildSavannaProps(
+  nodes: readonly JungleNodeSpot[],
+  seps: readonly JungleSepSpot[],
+  width: number,
+  height = 0,
+): BankProp[] {
+  if (!nodes.length || width <= 0) return [];
+  const compact = width <= 520;
+  const riverHalfWidth = compact ? 17 : 21;
+  const maxY = height > 0 ? height : nodes[nodes.length - 1]!.y + 120;
+  const riverPts = computeRiverPoints(nodes, width, maxY, 'savanna');
+  const riverDense = samplePolyline(riverPts, 5);
+  const crossings = findRiverCrossings(nodes, riverPts);
+  const props: BankProp[] = [];
+  const placed: Array<{ x: number; y: number; r: number }> = [];
+
+  const tryPlace = (
+    prop: BankProp,
+    radius: number,
+    checkPlaced = true,
+    allowEdgeBleed = false,
+  ): boolean => {
+    if (!isPropClear(prop.x, prop.y, radius, nodes, seps, crossings, riverDense, riverHalfWidth, width, allowEdgeBleed)) {
+      return false;
+    }
+    if (checkPlaced) {
+      for (const p of placed) {
+        if (Math.hypot(prop.x - p.x, prop.y - p.y) < p.r + radius) return false;
+      }
+    }
+    placed.push({ x: prop.x, y: prop.y, r: radius });
+    props.push(prop);
+    return true;
+  };
+
+  // 1. Subtle ground-level dry clay cracks & shallow ochre sand hollows (safe under clearings/props)
+  const texStep = compact ? 115 : 102;
+  for (let row = 0, y = 52; y < maxY - 30; row++, y += texStep) {
+    const lx = compact ? 42 + hash01(row * 9 + 1) * 64 : 84 + hash01(row * 9 + 1) * 140;
+    const rx = width - (compact ? 42 + hash01(row * 9 + 2) * 64 : 84 + hash01(row * 9 + 2) * 140);
+    if (
+      distanceToRiver(lx, y, riverDense) > riverHalfWidth + 18 &&
+      nodes.every((n) => Math.hypot(lx - n.x, y - n.y) > 48)
+    ) {
+      props.push({
+        kind: row % 2 === 0 ? 'crackedEarth' : 'sandHollow',
+        x: r(lx),
+        y: r(y),
+        scale: compact ? 0.88 : 1.06,
+        flip: row % 3 === 1,
+        variant: row % 2,
+      });
+    }
+    if (
+      distanceToRiver(rx, y + 28, riverDense) > riverHalfWidth + 18 &&
+      nodes.every((n) => Math.hypot(rx - n.x, y + 28 - n.y) > 48)
+    ) {
+      props.push({
+        kind: row % 2 === 0 ? 'sandHollow' : 'crackedEarth',
+        x: r(rx),
+        y: r(y + 28),
+        scale: compact ? 0.88 : 1.06,
+        flip: row % 2 === 0,
+        variant: (row + 1) % 2,
+      });
+    }
+  }
+
+  // 2. Terracotta mesa cliffs anchoring outer left & right margins (placed first so trees never overlap cliffs)
+  const cliffStep = compact ? 198 : 184;
+  for (let row = 0, y = 46; y < maxY - 40; row++, y += cliffStep) {
+    const onRight = row % 2 === 0;
+    const cx = onRight ? width : 0;
+    const cy = r(y + (hash01(row * 17 + 3) - 0.5) * 26);
+    const cliffRadius = compact ? 22 : 34;
+    const clearMargin = compact ? 38 : 66;
+    const clearOfNodes = nodes.every((n) => Math.abs(n.y - cy) > 64 || Math.abs(n.x - cx) > clearMargin + cliffRadius);
+    const clearOfCast = nodes.every((n) => {
+      if (!n.hasCast || !n.castSide) return true;
+      const castX = n.castSide === 'left' ? n.x - (compact ? 114 : 138) : n.x + (compact ? 114 : 138);
+      return Math.abs(n.y - cy) > 64 || Math.abs(castX - cx) > (compact ? 42 : 68);
+    });
+    if (clearOfNodes && clearOfCast) {
+      placed.push({ x: onRight ? width - 20 : 20, y: cy, r: compact ? 34 : 52 });
+      props.push({
+        kind: 'cliff',
+        x: cx,
+        y: cy,
+        scale: compact ? 0.88 : 1.18,
+        flip: onRight,
+        variant: row % 2, // 0: terraced bluff with rock spire pinnacle, 1: upper layered canyon wall
+      });
+    }
+  }
+
+  // 3. Alternating Acacia & Baobab silhouette rhythm framing both savanna flats
+  const treeStep = compact ? 156 : 142;
+  for (let row = 0, y = 52; y < maxY - 34; row++, y += treeStep) {
+    const jitterL = (hash01(row * 13 + 1) - 0.5) * 22;
+    const jitterR = (hash01(row * 13 + 2) - 0.5) * 22;
+    const leftX = compact ? 28 + hash01(row * 11 + 5) * 24 : 52 + hash01(row * 11 + 5) * 62;
+    const rightX = width - (compact ? 28 + hash01(row * 11 + 6) * 24 : 52 + hash01(row * 11 + 6) * 62);
+    const treeScale = compact ? 0.94 : 1.24;
+
+    if (row % 2 === 0) {
+      tryPlace(
+        {
+          kind: row % 4 === 0 ? 'acacia' : 'baobab',
+          x: r(leftX),
+          y: r(y + jitterL),
+          scale: treeScale,
+          flip: false,
+          variant: row % 2,
+        },
+        compact ? 22 : 30,
+        true,
+        true,
+      );
+      tryPlace(
+        {
+          kind: row % 4 === 0 ? 'baobab' : 'acacia',
+          x: r(rightX),
+          y: r(y + jitterR + 48),
+          scale: treeScale,
+          flip: true,
+          variant: (row + 1) % 2,
+        },
+        compact ? 22 : 30,
+        true,
+        true,
+      );
+    } else {
+      tryPlace(
+        {
+          kind: 'acacia',
+          x: r(rightX),
+          y: r(y + jitterR),
+          scale: treeScale,
+          flip: true,
+          variant: row % 2,
+        },
+        compact ? 22 : 30,
+        true,
+        true,
+      );
+      tryPlace(
+        {
+          kind: 'scrubBush',
+          x: r(leftX + (compact ? 6 : 22)),
+          y: r(y + jitterL + 28),
+          scale: compact ? 0.92 : 1.15,
+          flip: false,
+          variant: row % 2,
+        },
+        compact ? 14 : 18,
+        true,
+        true,
+      );
+    }
+  }
+
+  // 4. Per-node basking lizard rocks, golden dry grass tufts, African scrub bushes & thorn shrubs
+  nodes.forEach((n, idx) => {
+    const outerSide = n.bank === 'right' ? 1 : -1;
+    const outerX = clamp(
+      n.x + outerSide * (compact ? 74 : 230),
+      compact ? 24 : 46,
+      width - (compact ? 24 : 46),
+    );
+
+    if (idx % 3 === 0) {
+      // Lizard sunning on warm sandstone rock near clearing (signature detail from reference)
+      tryPlace(
+        {
+          kind: 'lizardRock',
+          x: r(clamp(n.x + outerSide * (compact ? 58 : 172), 26, width - 26)),
+          y: r(n.y + 44),
+          scale: compact ? 0.94 : 1.08,
+          flip: outerSide < 0,
+        },
+        14,
+      );
+    } else if (idx % 3 === 1) {
+      tryPlace(
+        {
+          kind: 'scrubBush',
+          x: r(outerX),
+          y: r(n.y + (compact ? 18 : 42)),
+          scale: compact ? 0.92 : 1.14,
+          flip: outerSide > 0,
+          variant: idx % 2,
+        },
+        15,
+      );
+    } else {
+      tryPlace(
+        {
+          kind: 'thornBush',
+          x: r(outerX),
+          y: r(n.y - (compact ? 16 : 36)),
+          scale: compact ? 0.9 : 1.1,
+          flip: outerSide < 0,
+          variant: idx % 2,
+        },
+        14,
+      );
+    }
+
+    // Golden dry savanna grass tufts on sand banks
+    const grassX = clamp(n.x + outerSide * (compact ? 42 : 52), 22, width - 22);
+    tryPlace(
+      {
+        kind: 'dryGrass',
+        x: r(grassX),
+        y: r(n.y + 26),
+        scale: compact ? 0.92 : 1.06,
+        flip: idx % 2 === 1,
+        variant: idx % 3,
+      },
+      9,
+    );
+
+    // Opposite-bank pebble / dry grass beside creek rim
+    const shoreSide = n.bank === 'right' ? -1 : 1;
+    const shoreX = clamp(n.x + shoreSide * (compact ? 46 : 54), 22, width - 22);
+    tryPlace(
+      {
+        kind: idx % 2 === 0 ? 'dryGrass' : 'sandStone',
+        x: r(shoreX),
+        y: r(n.y + 18),
+        scale: compact ? 0.86 : 1.0,
+        flip: shoreSide < 0,
+        variant: idx % 2,
+      },
+      8,
+    );
+
+    // Subtle tiny wildflowers beside cleared/active sand mound
+    const edgeGrassX = clamp(outerSide > 0 ? width - (compact ? 32 : 58) : (compact ? 32 : 58), 20, width - 20);
+    if (idx % 2 === 0) {
+      tryPlace(
+        {
+          kind: idx % 4 === 0 ? 'scrubBush' : 'dryGrass',
+          x: r(edgeGrassX),
+          y: r(n.y + 42),
+          scale: compact ? 0.9 : 1.08,
+          flip: outerSide > 0,
+          variant: idx % 2,
+        },
+        11,
+      );
+    }
+  });
+
+  // 5. Scrub & grass near stone ford approaches and unit separators
+  crossings.forEach((c, ci) => {
+    const dir = c.fromBank === 'right' ? 1 : -1;
+    const fx = clamp(c.x + dir * (compact ? 44 : 56), 20, width - 20);
+    if (distanceToRiver(fx, c.y + 14, riverDense) > riverHalfWidth + 8) {
+      props.push({
+        kind: 'dryGrass',
+        x: r(fx),
+        y: r(c.y + 14),
+        scale: compact ? 0.9 : 1.04,
+        variant: ci % 3,
+      });
+    }
+  });
+
+  seps.forEach((sep, si) => {
+    const leftX = compact ? 34 : 78;
+    const rightX = width - (compact ? 34 : 78);
+    if (sep.castSide !== 'left') {
+      tryPlace({ kind: si % 2 === 0 ? 'dryGrass' : 'scrubBush', x: leftX, y: sep.y + 22, scale: compact ? 0.9 : 1.1 }, 13);
+    }
+    if (sep.castSide !== 'right') {
+      tryPlace({ kind: si % 2 === 0 ? 'acacia' : 'thornBush', x: rightX, y: sep.y + 20, scale: compact ? 0.88 : 1.14, flip: true }, 16);
+    }
+  });
+
+  // 6. Anchor bottom-right corner with an African scrub bush / dry savanna grass (explicitly never cacti)
+  const tailY = Math.max(80, maxY - 48);
+  const brX = width - (compact ? 46 : 74);
+  if (!tryPlace({ kind: 'scrubBush', x: r(brX), y: r(tailY), scale: compact ? 0.96 : 1.12, flip: true, variant: 0 }, 12)) {
+    props.push({ kind: 'dryGrass', x: r(brX), y: r(tailY), scale: compact ? 0.95 : 1.1, variant: 0 });
+  }
+
+  return props;
+}
+
+/** Builds desert creek pebbles and crystalline water-glint sparkles (no tropical lilypads). */
+export function buildSavannaRiverFeatures(
+  nodes: readonly JungleNodeSpot[],
+  width: number,
+  height: number,
+): RiverFeature[] {
+  if (!nodes.length || width <= 0 || height <= 0) return [];
+  const compact = width <= 520;
+  const riverPts = computeRiverPoints(nodes, width, height, 'savanna');
+  const crossings = findRiverCrossings(nodes, riverPts);
+  const features: RiverFeature[] = [];
+
+  for (let i = 0; i < riverPts.length - 1; i++) {
+    const a = riverPts[i]!;
+    const b = riverPts[i + 1]!;
+    const cx = (a.x + b.x) / 2;
+    const cy = (a.y + b.y) / 2;
+    if (cy < 28 || cy > height - 28) continue;
+    if (crossings.some((cr) => Math.hypot(cx - cr.x, cy - cr.y) < 42)) continue;
+
+    if (i % 3 === 0) {
+      features.push({
+        kind: 'glint',
+        x: r(cx + (hash01(i * 11 + 2) - 0.5) * (compact ? 8 : 12)),
+        y: r(cy),
+        scale: compact ? 0.88 : 1.0,
+        rotation: 0,
+      });
+    } else if (i % 3 === 1) {
+      features.push({
+        kind: 'pebble',
+        x: r(cx + (i % 2 === 0 ? -1 : 1) * (compact ? 9 : 13)),
+        y: r(cy + 6),
+        scale: compact ? 0.8 : 0.95,
+        rotation: 0,
+      });
+    }
+  }
+  return features;
+}
+
 const riverSceneCache = new Map<string, { key: string; scene: RiverSceneData }>();
 
 export function clearRiverSceneCache(): void {
@@ -813,32 +1203,39 @@ export function clearRiverSceneCache(): void {
 }
 
 /**
- * Computes and caches the continuous jungle & river scene across all units of a course.
- * Cache is keyed by courseSlug and invalidates cleanly if layout dimensions or node coordinates change.
+ * Computes and caches the continuous biome & river scene across all units of a course.
+ * Cache is keyed by courseSlug and invalidates cleanly if biome, dimensions, or node coordinates change.
  */
 export function buildRiverScene(params: {
   courseSlug: string;
+  biome?: PathBiome;
   nodes: readonly JungleNodeSpot[];
   seps: readonly JungleSepSpot[];
   width: number;
   height: number;
   riverHalfWidth: number;
 }): RiverSceneData | null {
-  const { courseSlug, nodes, seps, width, height, riverHalfWidth } = params;
+  const { courseSlug, biome = 'jungle', nodes, seps, width, height, riverHalfWidth } = params;
   if (!nodes.length || width <= 0 || height <= 0) return null;
 
-  const sig = `${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.y}`).join(';')}`;
+  const sig = `${biome}|${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.y}`).join(';')}`;
   const hit = riverSceneCache.get(courseSlug);
   if (hit && hit.key === sig) {
     return hit.scene;
   }
 
-  const riverPts = computeRiverPoints(nodes, width, height);
+  const riverPts = computeRiverPoints(nodes, width, height, biome);
   const riverPath = buildSmoothSvgPath(riverPts, 0.45);
-  const banks = buildBankPolygons(riverPts, width, height, riverHalfWidth);
+  const banks = buildBankPolygons(riverPts, width, height, riverHalfWidth, biome);
   const crossings = findRiverCrossings(nodes, riverPts);
-  const props = buildJungleProps(nodes, seps, width, height);
-  const riverFeatures = buildRiverFeatures(nodes, width, height);
+  const props =
+    biome === 'savanna'
+      ? buildSavannaProps(nodes, seps, width, height)
+      : buildJungleProps(nodes, seps, width, height);
+  const riverFeatures =
+    biome === 'savanna'
+      ? buildSavannaRiverFeatures(nodes, width, height)
+      : buildRiverFeatures(nodes, width, height);
   const fireflies = buildFireflies(nodes, width);
 
   const scene: RiverSceneData = {
@@ -861,4 +1258,5 @@ function clamp(v: number, lo: number, hi: number): number {
 function r(v: number): number {
   return Math.round(v * 10) / 10;
 }
+
 

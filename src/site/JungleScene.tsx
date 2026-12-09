@@ -6,12 +6,15 @@ import {
   type JungleNodeSpot,
   type JungleSepSpot,
   type JungleUnitBand,
+  type PathBiome,
   type RiverCrossing,
   type RiverFeature,
 } from './jungleLayout';
+import { SavannaPropArt, SavannaRiverFeatureArt, StoneFordCrossing } from './SavannaArt';
 
 export interface JungleSceneProps {
   courseSlug?: string;
+  biome?: PathBiome;
   nodes: readonly JungleNodeSpot[];
   seps: readonly JungleSepSpot[];
   units?: readonly JungleUnitBand[];
@@ -408,15 +411,17 @@ function buildCanopySilhouette(
  * сказочный тропический лес с извилистой рекой, кувшинками, арочными мостиками,
  * ягодными кустами, грибами, полевыми цветами, солнечными лучами днём и светлячками ночью.
  */
-export function JungleScene({ courseSlug, nodes, seps, units, width, height }: JungleSceneProps) {
+export function JungleScene({ courseSlug, biome = 'jungle', nodes, seps, units, width, height }: JungleSceneProps) {
   const uid = useId().replace(/:/g, '');
   const compact = width <= 520;
-  const riverHalfWidth = compact ? 20 : 26;
+  const isSavanna = biome === 'savanna';
+  const riverHalfWidth = isSavanna ? (compact ? 17 : 21) : compact ? 20 : 26;
   const slug = courseSlug ?? JUNGLE_COURSE_SLUG;
 
   const scene = useMemo(() => {
     const base = buildRiverScene({
       courseSlug: slug,
+      biome,
       nodes,
       seps,
       width,
@@ -424,6 +429,17 @@ export function JungleScene({ courseSlug, nodes, seps, units, width, height }: J
       riverHalfWidth,
     });
     if (!base) return null;
+    if (isSavanna) {
+      return {
+        ...base,
+        canopyFarL: '',
+        canopyFarR: '',
+        canopyMidL: '',
+        canopyMidR: '',
+        canopyNearL: '',
+        canopyNearR: '',
+      };
+    }
     const canopyFarL = buildCanopySilhouette('left', width, height, compact ? 52 : 128, 72, 0.4);
     const canopyFarR = buildCanopySilhouette('right', width, height, compact ? 52 : 128, 72, 1.9);
     const canopyMidL = buildCanopySilhouette('left', width, height, compact ? 32 : 76, 58, 2.3);
@@ -439,7 +455,7 @@ export function JungleScene({ courseSlug, nodes, seps, units, width, height }: J
       canopyNearL,
       canopyNearR,
     };
-  }, [slug, nodes, seps, width, height, riverHalfWidth, compact]);
+  }, [slug, biome, isSavanna, nodes, seps, width, height, riverHalfWidth, compact]);
 
   if (!scene) return null;
 
@@ -447,8 +463,19 @@ export function JungleScene({ courseSlug, nodes, seps, units, width, height }: J
   const bolusRockX = first.x + (compact ? 72 : 84);
   const bolusRockY = first.y - 31;
 
-  const grassProps = scene.props.filter((p) => p.kind === 'grassPatch');
-  const floraProps = scene.props.filter((p) => p.kind !== 'grassPatch');
+  const grassProps = isSavanna
+    ? scene.props.filter((p) => p.kind === 'crackedEarth' || p.kind === 'sandHollow' || p.kind === 'sandStone')
+    : scene.props.filter((p) => p.kind === 'grassPatch');
+  const cliffProps = isSavanna ? scene.props.filter((p) => p.kind === 'cliff') : [];
+  const floraProps = isSavanna
+    ? scene.props.filter(
+        (p) =>
+          p.kind !== 'crackedEarth' &&
+          p.kind !== 'sandHollow' &&
+          p.kind !== 'sandStone' &&
+          p.kind !== 'cliff',
+      )
+    : scene.props.filter((p) => p.kind !== 'grassPatch');
 
   // Top & bottom subtle edge fade stops calibrated in fixed px ratio so content isn't washed out
   const vStopTop = Math.min(4, Math.round((34 / Math.max(height, 1)) * 1000) / 10);
@@ -510,10 +537,10 @@ export function JungleScene({ courseSlug, nodes, seps, units, width, height }: J
             <stop offset="100%" stopColor="var(--jf-sky-glow)" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={`${uid}-vignette`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="var(--jf-canopy-sil)" stopOpacity="0.34" />
+            <stop offset="0%" stopColor="var(--jf-canopy-sil)" stopOpacity={isSavanna ? '0.2' : '0.34'} />
             <stop offset="9%" stopColor="var(--jf-canopy-sil)" stopOpacity="0" />
             <stop offset="91%" stopColor="var(--jf-canopy-sil)" stopOpacity="0" />
-            <stop offset="100%" stopColor="var(--jf-canopy-sil)" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="var(--jf-canopy-sil)" stopOpacity={isSavanna ? '0.2' : '0.34'} />
           </linearGradient>
           <linearGradient id={`${uid}-vfade`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="var(--bg)" stopOpacity="0.92" />
@@ -539,33 +566,72 @@ export function JungleScene({ courseSlug, nodes, seps, units, width, height }: J
           ))}
         </defs>
 
-        {/* Base forest floor */}
+        {/* Base biome floor */}
         <rect x="0" y="0" width={width} height={height} fill="var(--jf-canopy-bg)" rx={compact ? 0 : 28} />
 
-        {/* River channel drawn underneath the scalloped grass banks */}
-        <path
-          d={scene.riverPath}
-          fill="none"
-          stroke="var(--jf-shore)"
-          strokeWidth={riverHalfWidth * 2 + 18}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d={scene.riverPath}
-          fill="none"
-          stroke={`url(#${uid}-river)`}
-          strokeWidth={riverHalfWidth * 2 + 14}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        {/* Water channel drawn underneath scalloped banks */}
+        {isSavanna ? (
+          <>
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke="var(--jf-shore)"
+              strokeWidth={riverHalfWidth * 2 + 12}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke="var(--jf-shore-earth)"
+              strokeWidth={riverHalfWidth * 2 - 4}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke="var(--jf-water-foam)"
+              strokeWidth={riverHalfWidth * 2 - 9}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke={`url(#${uid}-river)`}
+              strokeWidth={riverHalfWidth * 2 - 12}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </>
+        ) : (
+          <>
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke="var(--jf-shore)"
+              strokeWidth={riverHalfWidth * 2 + 18}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke={`url(#${uid}-river)`}
+              strokeWidth={riverHalfWidth * 2 + 14}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </>
+        )}
 
-        {/* Flowing central river stream & shimmering light ripples */}
+        {/* Flowing central stream & shimmering light ripples */}
         <path
           d={scene.riverPath}
           fill="none"
           stroke="var(--jf-river-stream)"
-          strokeWidth={compact ? 14 : 19}
+          strokeWidth={isSavanna ? (compact ? 9 : 12) : compact ? 14 : 19}
           strokeLinecap="round"
           opacity="0.72"
         />
@@ -573,13 +639,13 @@ export function JungleScene({ courseSlug, nodes, seps, units, width, height }: J
           d={scene.riverPath}
           fill="none"
           className="jf-river-flow"
-          strokeWidth={riverHalfWidth * 0.45}
+          strokeWidth={riverHalfWidth * (isSavanna ? 0.34 : 0.45)}
         />
         <path
           d={scene.riverPath}
           fill="none"
           stroke="var(--jf-river-glint)"
-          strokeWidth={2.8}
+          strokeWidth={isSavanna ? 2.2 : 2.8}
           strokeLinecap="round"
           strokeDasharray="22 28"
           className="jf-ripple"
@@ -588,57 +654,65 @@ export function JungleScene({ courseSlug, nodes, seps, units, width, height }: J
           d={scene.riverPath}
           fill="none"
           stroke="var(--jf-river-glint)"
-          strokeWidth={1.8}
+          strokeWidth={1.6}
           strokeLinecap="round"
           strokeDasharray="11 36"
           className="jf-ripple jf-ripple-slow"
         />
 
-        {/* Shoreline foam hugging the scalloped grass banks (outer half clipped by banks below) */}
-        <path
-          d={scene.banks.leftShorePath}
-          fill="none"
-          stroke="var(--jf-water-foam)"
-          strokeWidth="8"
-          strokeLinecap="round"
-        />
-        <path
-          d={scene.banks.rightShorePath}
-          fill="none"
-          stroke="var(--jf-water-foam)"
-          strokeWidth="8"
-          strokeLinecap="round"
-        />
+        {/* Shoreline foam hugging jungle scalloped grass banks */}
+        {!isSavanna && (
+          <>
+            <path
+              d={scene.banks.leftShorePath}
+              fill="none"
+              stroke="var(--jf-water-foam)"
+              strokeWidth="8"
+              strokeLinecap="round"
+            />
+            <path
+              d={scene.banks.rightShorePath}
+              fill="none"
+              stroke="var(--jf-water-foam)"
+              strokeWidth="8"
+              strokeLinecap="round"
+            />
+          </>
+        )}
 
-        {/* Rich multi-layer riverbank grass clipped cleanly along the shoreline */}
+        {/* Left & right terrain plains clipped cleanly along the creek/river rim */}
         <path d={scene.banks.leftBankPath} fill={`url(#${uid}-left-bank)`} />
         <path d={scene.banks.rightBankPath} fill={`url(#${uid}-right-bank)`} />
 
-        {/* Soft grassy shoreline rim */}
+        {/* Crisp shoreline / bluff embankment rim */}
         <path
           d={scene.banks.leftShorePath}
           fill="none"
           stroke="var(--jf-shore-line)"
-          strokeWidth="2.2"
+          strokeWidth={isSavanna ? '1.7' : '2.2'}
           strokeLinecap="round"
         />
         <path
           d={scene.banks.rightShorePath}
           fill="none"
           stroke="var(--jf-shore-line)"
-          strokeWidth="2.2"
+          strokeWidth={isSavanna ? '1.7' : '2.2'}
           strokeLinecap="round"
         />
 
-        {/* 3-layer forest depth silhouettes flanking the clearing (far lighter -> mid -> near deeper) */}
-        <path d={scene.canopyFarL} fill="var(--jf-canopy-sil)" opacity="0.24" />
-        <path d={scene.canopyFarR} fill="var(--jf-canopy-sil)" opacity="0.24" />
-        <path d={scene.canopyMidL} fill="var(--jf-canopy-sil)" opacity="0.44" />
-        <path d={scene.canopyMidR} fill="var(--jf-canopy-sil)" opacity="0.44" />
-        <path d={scene.canopyNearL} fill="var(--jf-canopy-sil)" opacity="0.7" />
-        <path d={scene.canopyNearR} fill="var(--jf-canopy-sil)" opacity="0.7" />
+        {/* 3-layer forest depth silhouettes flanking the jungle clearing (skipped in open savanna) */}
+        {!isSavanna && (
+          <>
+            <path d={scene.canopyFarL} fill="var(--jf-canopy-sil)" opacity="0.24" />
+            <path d={scene.canopyFarR} fill="var(--jf-canopy-sil)" opacity="0.24" />
+            <path d={scene.canopyMidL} fill="var(--jf-canopy-sil)" opacity="0.44" />
+            <path d={scene.canopyMidR} fill="var(--jf-canopy-sil)" opacity="0.44" />
+            <path d={scene.canopyNearL} fill="var(--jf-canopy-sil)" opacity="0.7" />
+            <path d={scene.canopyNearR} fill="var(--jf-canopy-sil)" opacity="0.7" />
+          </>
+        )}
 
-        {/* Warm sky-through-canopy clearing illumination & lateral depth vignette */}
+        {/* Warm sunlight / sky glow & lateral vignette */}
         <ellipse cx={Math.round(width * 0.5)} cy={Math.min(180, Math.round(height * 0.12))} rx={Math.round(width * 0.44)} ry="220" fill={`url(#${uid}-sky-glow)`} />
         <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-vignette)`} />
 
@@ -659,12 +733,24 @@ export function JungleScene({ courseSlug, nodes, seps, units, width, height }: J
           </g>
         )}
 
-        {/* Floating water lilies & river pebbles */}
-        {scene.riverFeatures.map((rf, idx) => (
-          <RiverFeatureArt key={`rf-${idx}`} feature={rf} />
-        ))}
+        {/* Ground texture patches (grass meadows in jungle / dry cracks & sand hollows in savanna) */}
+        {isSavanna &&
+          grassProps.map((prop, idx) => <SavannaPropArt key={`sground-${idx}`} prop={prop} />)}
 
-        {/* Soft mossy meadow clearings under nodes and companion elephants */}
+        {/* Terraced terracotta canyon bluffs along savanna margins */}
+        {isSavanna &&
+          cliffProps.map((prop, idx) => <SavannaPropArt key={`scliff-${idx}`} prop={prop} />)}
+
+        {/* Water features (lily pads & pebbles in jungle; sparkling creek ripples & pebbles in savanna) */}
+        {scene.riverFeatures.map((rf, idx) =>
+          isSavanna ? (
+            <SavannaRiverFeatureArt key={`rf-${idx}`} feature={rf} />
+          ) : (
+            <RiverFeatureArt key={`rf-${idx}`} feature={rf} />
+          ),
+        )}
+
+        {/* Soft sunlit clearings under nodes and companion elephants */}
         {nodes.map((n) => {
           const padRx = compact ? 52 : 58;
           const padRy = compact ? 27 : 30;
@@ -687,27 +773,34 @@ export function JungleScene({ courseSlug, nodes, seps, units, width, height }: J
 
         {/* Bolus starting rock outcrop */}
         <g transform={`translate(${bolusRockX}, ${bolusRockY})`}>
-          <ellipse cx="0" cy="4.5" rx="22" ry="7.5" className="jf-cast-shadow" />
-          <path d="M-19 2 C-18 -8, -8 -12, 2 -11 C13 -10, 20 -3, 18 3 Z" className="jf-stone" />
-          <path d="M-11 -7 C-4 -9, 6 -8, 12 -4" className="jf-stone-moss" />
+          <ellipse cx="0" cy="4.5" rx="22" ry="7.5" className={isSavanna ? 'sf-cast-shadow' : 'jf-cast-shadow'} />
+          <path d="M-19 2 C-18 -8, -8 -12, 2 -11 C13 -10, 20 -3, 18 3 Z" className={isSavanna ? 'sf-ford-stone' : 'jf-stone'} />
+          {!isSavanna && <path d="M-11 -7 C-4 -9, 6 -8, 12 -4" className="jf-stone-moss" />}
+          {isSavanna && <path d="M-10 -6.5 C-3 -8.5, 6 -7.5, 11 -3.5" className="sf-stone-hi" />}
         </g>
 
-        {/* Meadow grass texture and clover patches */}
-        {grassProps.map((prop, idx) => (
-          <FloraProp key={`grass-${idx}`} prop={prop} />
-        ))}
+        {/* Jungle meadow grass patches */}
+        {!isSavanna && grassProps.map((prop, idx) => <FloraProp key={`grass-${idx}`} prop={prop} />)}
 
-        {/* Arched wooden bridges across the river between opposite-bank nodes */}
-        {scene.crossings.map((c, idx) => (
-          <CrossingBridge key={`cross-${idx}`} crossing={c} compact={compact} />
-        ))}
+        {/* Stream crossings (stone ford in savanna — strictly over water, never log decks — or arched timber bridge in jungle) */}
+        {scene.crossings.map((c, idx) =>
+          isSavanna ? (
+            <StoneFordCrossing key={`cross-${idx}`} crossing={c} compact={compact} />
+          ) : (
+            <CrossingBridge key={`cross-${idx}`} crossing={c} compact={compact} />
+          ),
+        )}
 
-        {/* Foreground trees, berry bushes, ferns, toadstools, wildflowers, reeds & butterflies */}
-        {floraProps.map((prop, idx) => (
-          <FloraProp key={`prop-${idx}`} prop={prop} />
-        ))}
+        {/* Foreground biome flora & wildlife */}
+        {floraProps.map((prop, idx) =>
+          isSavanna ? (
+            <SavannaPropArt key={`sprop-${idx}`} prop={prop} />
+          ) : (
+            <FloraProp key={`prop-${idx}`} prop={prop} />
+          ),
+        )}
 
-        {/* Daytime golden volumetric sunbeams & drifting sunlit pollen motes */}
+        {/* Daytime golden sunbeams & drifting sunlit motes */}
         <g className="jf-sunbeams">
           <polygon
             points={`0,0 ${Math.round(width * 0.32)},0 ${Math.round(width * 0.64)},${Math.min(height, 460)} ${Math.round(width * 0.14)},${Math.min(height, 460)}`}
