@@ -5,29 +5,39 @@ export interface BolusNodeRef {
   id: string;
   kind: 'lesson' | 'review' | 'chest';
   done: boolean;
+  locked?: boolean;
 }
 
 export interface BolusPlacement {
-  /** Node ID where Bolus is anchored, or BOLUS_START_ID when 0 lessons are completed. */
+  /** Node ID where Bolus is anchored, or BOLUS_START_ID when nothing is unlocked yet. */
   anchorId: string;
-  /** True when at least one lesson is completed and Bolus stands directly on a completed level node. */
-  onCompletedNode: boolean;
-  /** Flat index of the completed node in the course node list (-1 when at start). */
+  /** True when anchored on a real level node (not the start threshold). */
+  onNode: boolean;
+  /** Flat index of the anchored node in the course node list (-1 when at start). */
   nodeIndex: number;
 }
 
 /**
- * Finds the furthest completed lesson node along the course path.
- * When no lessons are done yet, anchors Bolus at the start threshold of the route.
+ * Anchors Bolus at the frontier: the first unlocked not-yet-done lesson —
+ * the furthest level the player has actually reached. Fully completed course
+ * anchors at the last lesson; zero progress — at the start threshold.
  */
 export function getBolusPlacement(nodes: readonly BolusNodeRef[]): BolusPlacement {
+  // Фронтир: первый открытый непройденный урок — здесь игрок сейчас.
+  for (let i = 0; i < nodes.length; i++) {
+    const n = nodes[i]!;
+    if (n.kind === 'lesson' && !n.done && !n.locked) {
+      return { anchorId: n.id, onNode: true, nodeIndex: i };
+    }
+  }
+  // Курс пройден целиком: стоим на последнем уроке.
   for (let i = nodes.length - 1; i >= 0; i--) {
     const n = nodes[i]!;
     if (n.kind === 'lesson' && n.done) {
-      return { anchorId: n.id, onCompletedNode: true, nodeIndex: i };
+      return { anchorId: n.id, onNode: true, nodeIndex: i };
     }
   }
-  return { anchorId: BOLUS_START_ID, onCompletedNode: false, nodeIndex: -1 };
+  return { anchorId: BOLUS_START_ID, onNode: false, nodeIndex: -1 };
 }
 
 /**
@@ -90,8 +100,8 @@ export function resolveBolusTransition(
     return { jump: null, nextStoredAnchor: targetId };
   }
 
-  // Only jump forward to a newly completed level node within normal progression distance.
-  if (!placement.onCompletedNode) {
+  // Only jump between real frontier nodes (never from/to the start threshold itself).
+  if (!placement.onNode) {
     return { jump: null, nextStoredAnchor: targetId };
   }
 
