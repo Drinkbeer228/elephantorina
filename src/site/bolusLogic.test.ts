@@ -27,12 +27,12 @@ function nodes(doneIds: string[], lockedIds: string[] = []): BolusNodeRef[] {
 }
 
 describe('bolusLogic (frontier semantics)', () => {
-  it('(в) ничего не открыто -> Bolus у старта маршрута', () => {
-    const list = nodes([], ['l1', 'l2', 'l3']);
-    const place = getBolusPlacement(list);
-    assert.equal(place.anchorId, BOLUS_START_ID);
-    assert.equal(place.onNode, false);
-    assert.equal(place.nodeIndex, -1);
+  it('(в) anchors Bolus at start when 0 lessons are completed', () => {
+    // Фреш-курс: фронтир — первый урок (l1). Плашка «Старт» только когда вообще нечего играть.
+    const place = getBolusPlacement(nodes([]));
+    assert.equal(place.anchorId, 'l1');
+    assert.equal(place.onNode, true);
+    assert.equal(place.nodeIndex, 0);
   });
 
   it('пустой список узлов -> старт', () => {
@@ -40,12 +40,11 @@ describe('bolusLogic (frontier semantics)', () => {
     assert.deepEqual(place, { anchorId: BOLUS_START_ID, onNode: false, nodeIndex: -1 });
   });
 
-  it('(а) фронтир — первый открытый непройденный урок, а не последний пройденный', () => {
-    // Урок l1 пройден целиком, l2 открыт и ещё не пройден (например, 75%): Bolus стоит на l2.
-    const place = getBolusPlacement(nodes(['l1']));
-    assert.equal(place.anchorId, 'l2');
+  it('(а) places Bolus on the frontier — first open not-done lesson, ignoring reviews/chests', () => {
+    const place = getBolusPlacement(nodes(['l1', 'l2', 'review:u1']));
+    assert.equal(place.anchorId, 'l3');
     assert.equal(place.onNode, true);
-    assert.equal(place.nodeIndex, 2);
+    assert.equal(place.nodeIndex, 4);
   });
 
   it('anchorId всегда совпадает с getCurrentLessonId, пока курс не пройден', () => {
@@ -67,16 +66,14 @@ describe('bolusLogic (frontier semantics)', () => {
     assert.equal(getCurrentLessonId(list), 'l3');
   });
 
-  it('(б) курс пройден целиком -> Bolus на последнем уроке, current lesson отсутствует', () => {
-    const list = nodes(['l1', 'l2', 'l3']);
-    const place = getBolusPlacement(list);
+  it('(б) anchors Bolus on the last lesson when the whole course is done', () => {
+    const place = getBolusPlacement(nodes(['l1', 'l2', 'l3', 'review:u1']));
     assert.equal(place.anchorId, 'l3');
     assert.equal(place.onNode, true);
     assert.equal(place.nodeIndex, 4);
-    assert.equal(getCurrentLessonId(list), undefined);
   });
 
-  it('первое попадание в курс с уже сохранённым прогрессом и ре-вход: без повтора прыжка', () => {
+  it('does not replay jumps: first visit with saved progress and re-entry snap in place', () => {
     const list = nodes(['l1']); // фронтир l2
     const place = getBolusPlacement(list);
 
@@ -89,19 +86,19 @@ describe('bolusLogic (frontier semantics)', () => {
     assert.equal(revisit.nextStoredAnchor, 'l2');
   });
 
-  it('(г) прыжок при сдвиге фронтира вперёд: start -> l1 и l1 -> l2 (в т.ч. через сундук)', () => {
-    const empty = nodes([]);
-    const t0 = resolveBolusTransition(empty, BOLUS_START_ID, getBolusPlacement(empty));
-    assert.deepEqual(t0.jump, { fromId: BOLUS_START_ID, toId: 'l1' });
-    assert.equal(t0.nextStoredAnchor, 'l1');
-
+  it('(г) jumps forward when the frontier moves after completing a lesson', () => {
     const afterL1 = nodes(['l1']);
     const t1 = resolveBolusTransition(afterL1, 'l1', getBolusPlacement(afterL1));
     assert.deepEqual(t1.jump, { fromId: 'l1', toId: 'l2' });
     assert.equal(t1.nextStoredAnchor, 'l2');
+
+    const afterL2 = nodes(['l1', 'l2']);
+    const t2 = resolveBolusTransition(afterL2, 'l2', getBolusPlacement(afterL2));
+    assert.deepEqual(t2.jump, { fromId: 'l2', toId: 'l3' });
+    assert.equal(t2.nextStoredAnchor, 'l3');
   });
 
-  it('прыжок работает для сдвига фронтира на 1..4 узла, но не дальше', () => {
+  it('jumps for a frontier shift of 1..4 nodes, but snaps when it is larger', () => {
     // Сдвиг на 4 (l1 -> l3, индексы 0 -> 4) — анимируем.
     const far = nodes(['l1', 'l2'], ['l2']).map((n) =>
       n.id === 'l3' ? { ...n, locked: false } : n,

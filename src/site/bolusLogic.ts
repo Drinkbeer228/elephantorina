@@ -5,24 +5,22 @@ export interface BolusNodeRef {
   id: string;
   kind: 'lesson' | 'review' | 'chest';
   done: boolean;
-  /** Закрытые узлы не могут быть фронтиром (точкой стояния Болюса). */
   locked?: boolean;
 }
 
 export interface BolusPlacement {
-  /** Node ID where Bolus stands, or BOLUS_START_ID at the route start (nothing unlocked yet). */
+  /** Node ID where Bolus is anchored, or BOLUS_START_ID when nothing is unlocked yet. */
   anchorId: string;
-  /** True when Bolus is anchored on a real level node (false only for the start threshold). */
+  /** True when anchored on a real level node (not the start threshold). */
   onNode: boolean;
   /** Flat index of the anchored node in the course node list (-1 when at start). */
   nodeIndex: number;
 }
 
 /**
- * Болюс стоит на фронтире пути — первом открытом непройденном уроке (там, где игрок сейчас).
- * Так якорь Болюса всегда совпадает с getCurrentLessonId: кольцо, свечение и плашка «Старт»
- * живут на одном узле. Если курс пройден целиком — стоим на последнем уроке;
- * если ничего не открыто — у старта маршрута.
+ * Anchors Bolus at the frontier: the first unlocked not-yet-done lesson —
+ * the furthest level the player has actually reached. Fully completed course
+ * anchors at the last lesson; zero progress — at the start threshold.
  */
 export function getBolusPlacement(nodes: readonly BolusNodeRef[]): BolusPlacement {
   // Фронтир: первый открытый непройденный урок — здесь игрок сейчас.
