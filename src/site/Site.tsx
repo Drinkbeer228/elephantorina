@@ -4,7 +4,7 @@ import { About, Glossary, ArticlePage, GuidebookPage, Library, PathPage, Profile
 import { LessonPage, ReviewSession } from './LessonPage';
 import { IconLeague, IconLibrary, IconPath, IconPractice, IconProfile, IconQuests, LogoSlonovet } from './icons';
 import { useT, type Key } from './i18n';
-import { href, legacySearchToHash } from './logic';
+import { href, legacySearchToHash, type Route } from './logic';
 import { useRoute } from './state';
 import { SoundButton, StatsBar, ThemeButton } from './TopBar';
 import { LangSwitch, Loading } from './ui';
@@ -12,6 +12,19 @@ import { loadManifest, useAsync } from './data';
 import { startFriendsSync } from './friends';
 
 const Practice = lazy(() => import('./Practice').then((m) => ({ default: m.Practice })));
+
+function routeKey(r: Route): string {
+  switch (r.page) {
+    case 'course': return `course:${r.slug}`;
+    case 'guide': return `guide:${r.course}:${r.unit}`;
+    case 'lesson': return `lesson:${r.course}:${r.id}`;
+    case 'library': return `library:${r.source ?? ''}:${r.all ? 'all' : 'cur'}`;
+    case 'article': return `article:${r.id}`;
+    case 'practice': return `practice:${r.id ?? ''}`;
+    case 'book': return `book:${r.id}`;
+    default: return r.page;
+  }
+}
 
 function BookRedirect({ id }: { id: string }) {
   const man = useAsync(loadManifest, []);
@@ -64,7 +77,10 @@ export function Site() {
     case 'book': page = <BookRedirect id={route.id} />; break;
     default: page = <PathPage />;
   }
-  if (route.page === 'lesson' || route.page === 'review-session') return <div className="lessonview">{page}</div>;
+  const pageKey = routeKey(route);
+  if (route.page === 'lesson' || route.page === 'review-session') {
+    return <div className="lessonview"><div className="page-fade" key={pageKey}>{page}</div></div>;
+  }
   const showRail = RAIL_PAGES.has(route.page);
   const wide = !showRail;
   return (
@@ -94,7 +110,9 @@ export function Site() {
       </nav>
       <div className="main">
         <StatsBar wide={wide} />
-        <div className={`content${wide ? ' wide' : ''}`}>{page}</div>
+        <div className={`content${wide ? ' wide' : ''}`}>
+          <div className="page-fade" key={pageKey}>{page}</div>
+        </div>
       </div>
       {showRail && <Rail />}
     </div>

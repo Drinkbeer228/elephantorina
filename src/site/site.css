@@ -59,6 +59,10 @@ h3{font-size:16px;margin:.8em 0 .3em}
   .statsbar-mobile-tools .soundbtn{padding:4px 5px}
 }
 .content{width:100%;max-width:560px;margin:0 auto;flex:1;padding-bottom:96px}
+@keyframes page-fade-in{from{opacity:0}to{opacity:1}}
+.page-fade{animation:page-fade-in 220ms ease-out both}
+.lessonview>.page-fade{flex:1;display:flex;flex-direction:column}
+@media(prefers-reduced-motion:reduce){.page-fade{animation:none!important}}
 .brand-side{display:none;align-items:center;color:var(--green);padding:4px 14px 16px;text-decoration:none;transition:opacity .14s}
 .brand-side:hover{opacity:.86}
 @media(min-width:900px){
@@ -215,6 +219,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.row.tight{gap:6px;margin:4px 0}
 .btn,.go{display:inline-block;padding:12px 20px;border:0;border-bottom:4px solid var(--green-d);border-radius:14px;background:var(--green);color:#fff;font-weight:800;text-decoration:none;text-transform:uppercase;letter-spacing:.04em;font-size:15px}
 .btn.alt{background:var(--surface);color:var(--green2);border:1.5px solid var(--line);border-bottom-width:4px}
+.btn.ghost{background:transparent;color:var(--green2);border:1.5px solid color-mix(in srgb,var(--green2) 40%,transparent);border-bottom-width:1.5px;transition:background-color .14s,border-color .14s}
+.btn.ghost:hover{background:color-mix(in srgb,var(--green2) 10%,transparent);border-color:var(--green2)}
+.end-retry{display:block;width:100%;margin-top:8px;padding:11px 18px;text-align:center}
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:660px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -657,8 +664,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .path .node.review.locked{filter:grayscale(.55);opacity:.55}
 @keyframes chest-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-7px)}90%{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.path .node.chest.ready{animation:none}.banner{transition:none}}
-.to-top{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom));z-index:14;display:flex;justify-content:flex-end;height:0;padding-right:14px}
-.to-top button{transform:translateY(-52px);width:52px;height:52px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--blue);font-size:24px;font-weight:900;cursor:pointer}
+.to-top{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom));z-index:14;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:10px;height:0;padding-right:14px;pointer-events:none}
+.to-top button{pointer-events:auto;flex:none;width:52px;height:52px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--blue);font-size:24px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px var(--shadow)}
+.to-top button.to-bolus-btn{color:var(--green2)}
 @media(min-width:900px){.to-top{bottom:24px}}
 
 /* Игра «Кто это?» */
@@ -708,12 +716,15 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .find-hint{position:absolute;width:50%;height:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(240,180,40,.45),rgba(240,180,40,0))}
 .find-hintbtn{margin-right:auto;padding:0 14px}
 
-/* Карточка следующего модуля в конце пути */
-.next-module{margin:24px 14px 90px;padding:24px 20px;text-align:center;border:2px solid var(--line);border-radius:18px}
-.next-module-tag{display:inline-block;padding:3px 12px;border-radius:8px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
-.next-module h2{margin:14px 0 6px;color:var(--mut)}
-.next-module p{margin:0 0 18px;color:var(--mut)}
-.next-module .btn{display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--blue);border-color:color-mix(in srgb,var(--blue) 75%,#000);color:#fff;text-transform:uppercase}
+/* Кнопка перехода к следующему модулю (плавающая pill под полосой перехода) */
+.biome-transition-spacer{position:relative;z-index:2;pointer-events:none}
+.next-module-cta{position:relative;z-index:4;display:flex;justify-content:center;padding:0 16px;margin:24px auto 64px}
+.next-module-cta.in-transition{margin:-74px auto 68px}
+.next-module-pill{display:inline-flex;align-items:center;justify-content:center;min-width:min(280px,90vw);padding:14px 34px;border-radius:999px;background:var(--blue);border:0;border-bottom:4px solid var(--blue-d);color:#fff;font-weight:900;font-size:15.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 26px var(--shadow);transition:transform .12s ease,filter .12s ease}
+@media(max-width:640px){.next-module-pill{min-width:min(200px,calc(100% - 132px));max-width:calc(100% - 128px);padding:13px 24px}}
+.next-module-pill:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.next-module-pill:active{transform:translateY(2px);border-bottom-width:2px}
+@media(prefers-reduced-motion:reduce){.next-module-pill{transition:none}}
 .player{margin:10px 0 14px}.player-top{display:flex;align-items:center;gap:12px}.player-face{flex:none;object-fit:contain;border:1.5px solid var(--line);border-radius:50%;background:var(--surface)}
 .player-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.player-name input{width:100%;font:inherit;font-weight:800;font-size:18px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 .player-avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:10px}.player-avatars button{padding:3px;border:2px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;line-height:0}.player-avatars button.on{border-color:var(--blue)}.player-avatars img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
@@ -755,9 +766,6 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .unit-sep-cast .path-cast-sit .pc-svg{width:96px}
 .unit-sep-cast .path-cast-peek{transform:translateY(4px)}
 
-.next-module.has-cast{position:relative;margin-top:52px}
-.next-module-peek{position:absolute;top:-54px;right:20px;pointer-events:none;z-index:2}
-.next-module-peek .pc-svg{width:96px}
 .path-end{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 16px 36px}
 .path-end .pc-svg{width:98px}
 
@@ -884,8 +892,6 @@ h3{font-size:16px;margin:.8em 0 .3em}
   .unit-sep-cast.side-left{left:12px}
   .unit-sep-cast.side-right{right:12px}
   .unit-sep-cast .pc-svg{width:84px}
-  .next-module-peek{right:14px;top:-48px}
-  .next-module-peek .pc-svg{width:84px}
 }
 @media(prefers-reduced-motion:reduce){
   .path-cast,.path-cast *,.bolus-fig,.bolus-fig *{animation:none!important;transition:none!important}
@@ -995,18 +1001,17 @@ h3{font-size:16px;margin:.8em 0 .3em}
 
 .jungle-backdrop{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:26px}
 .jungle-svg{display:block;width:100%;height:100%}
+.path-cross-trail{position:absolute;top:0;left:0;pointer-events:none;z-index:0}
 .jf-unit-tint{opacity:.12}
 [data-theme="dark"] .jf-unit-tint{opacity:.14}
 @media (prefers-color-scheme:dark){[data-theme="auto"] .jf-unit-tint{opacity:.14}}
 .jungle-scene .unit{z-index:1}
-.jungle-scene .unit-sep{justify-content:center;padding:24px 16px 8px}
+.jungle-scene > .unit .path{padding-top:10px;padding-bottom:10px}
+.jungle-scene > .unit:first-of-type .path{padding-top:58px}
+.jungle-scene > .unit:last-of-type .path{padding-bottom:46px}
+.jungle-scene .unit-sep{height:76px;padding:0;margin:0;pointer-events:none}
+.jungle-scene .unit-sep.has-ford{height:114px}
 .jungle-scene .unit-sep::before,.jungle-scene .unit-sep::after{display:none}
-.jungle-scene .unit-sep h2{
-  background:color-mix(in srgb,var(--surface) 95%,transparent);
-  color:var(--ink);padding:8px 20px;border-radius:16px;
-  border:1.5px solid color-mix(in srgb,var(--line) 85%,transparent);
-  box-shadow:0 6px 18px rgba(0,0,0,.22);
-}
 .jungle-scene .node.chest.locked{filter:grayscale(.72) brightness(.9);opacity:1}
 .jungle-scene .node.todo.locked,.jungle-scene .node.locked{filter:saturate(.65) brightness(.94)}
 .jungle-scene .trail-seg{stroke:var(--jf-trail);stroke-width:4.5;stroke-dasharray:8 10;opacity:.92}
@@ -1376,6 +1381,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .stars5>span{display:inline-flex;align-items:center;opacity:.22}
 .stars5>span.on{opacity:1}
 .es .stars5,.es .stars5>span{padding:0}
+.pop .stars5{vertical-align:-2px;gap:2px}
+.pop .stars5>span{opacity:.4;color:#fff}
+.pop .stars5>span.on{opacity:1;color:#ffd84d;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
 
 /* ── Саванна и пески для второго модуля («Слоноведение») ── */
 .jungle-scene[data-biome="savanna"]{
@@ -1491,5 +1499,158 @@ h3{font-size:16px;margin:.8em 0 .3em}
 @media (prefers-reduced-motion:reduce){
   .sf-water-glint,.sf-ford .jf-water-foam{animation:none!important}
 }
+
+/* ── Бесшовная граница смены биомов (Модуль A → Модуль B) ── */
+.jungle-scene[data-next-biome="savanna"]{
+  --jf-next-canopy-bg:#e8c477;--jf-next-bank-deep:#d49f50;--jf-next-bank:#e7bf72;--jf-next-bank-hi:#f2d48f;
+  --jf-next-shore:#c8985f;--jf-next-shore-earth:#aa7b48;--jf-next-shore-line:#6e492a;
+  --jf-next-river-top:#47a9d4;--jf-next-river-mid:#70c9eb;--jf-next-river-bot:#58b8e0;
+  --jf-next-river-stream:#a6e6fa;--jf-next-river-glint:rgba(255,255,255,.88);
+  --jf-next-water-foam:rgba(244,252,255,.76);--jf-next-water-shadow:rgba(44,68,84,.2);
+  --jf-next-canopy-sil:#a46732;
+
+  --sf-stroke:#3b2517;
+  --sf-cast-shadow:rgba(108,65,24,.18);
+  --sf-cliff-wall:#c87144;--sf-cliff-top:#e8b780;--sf-cliff-spire:#b85a32;
+  --sf-cliff-rim:rgba(255,232,196,.62);--sf-cliff-crack:rgba(76,34,16,.56);
+  --sf-trunk:#8c5e3a;--sf-baobab:#99775c;--sf-baobab-hi:#b89476;--sf-trunk-crack:rgba(58,34,18,.48);
+  --sf-leaf-dark:#62983d;--sf-leaf-mid:#82b64f;--sf-leaf-light:#a3d166;--sf-leaf-vein:rgba(46,72,26,.36);
+  --sf-lizard:#b69756;--sf-lizard-spot:#7a5b28;
+  --sf-grass:#9d7b38;--sf-berry-ochre:#e5933a;--sf-twig:#694629;
+  --sf-crack:rgba(128,84,42,.38);--sf-hollow:rgba(176,124,62,.32);--sf-hollow-rim:rgba(122,78,36,.32);
+  --sf-stone:#b5a795;--sf-stone-alt:#9d8f7d;--sf-stone-hi:#e2d8ca;
+}
+[data-theme="dark"] .jungle-scene[data-next-biome="savanna"]{
+  --jf-next-canopy-bg:#15120e;--jf-next-bank-deep:#1a1510;--jf-next-bank:#292118;--jf-next-bank-hi:#392d20;
+  --jf-next-shore:#3d2c1e;--jf-next-shore-earth:#281b11;--jf-next-shore-line:#735338;
+  --jf-next-river-top:#154d73;--jf-next-river-mid:#206a99;--jf-next-river-bot:#175782;
+  --jf-next-river-stream:#5fc5f0;--jf-next-river-glint:rgba(218,244,255,.76);
+  --jf-next-water-foam:rgba(186,228,252,.44);--jf-next-water-shadow:rgba(6,18,30,.44);
+  --jf-next-canopy-sil:#0b0806;
+
+  --sf-stroke:#16100b;
+  --sf-cast-shadow:rgba(8,5,2,.42);
+  --sf-cliff-wall:#763e26;--sf-cliff-top:#9a6c47;--sf-cliff-spire:#69331e;
+  --sf-cliff-rim:rgba(218,176,132,.36);--sf-cliff-crack:rgba(22,10,5,.56);
+  --sf-trunk:#5d3e28;--sf-baobab:#69503e;--sf-baobab-hi:#856953;--sf-trunk-crack:rgba(20,12,6,.54);
+  --sf-leaf-dark:#28482a;--sf-leaf-mid:#3b653b;--sf-leaf-light:#51844c;--sf-leaf-vein:rgba(14,26,14,.48);
+  --sf-lizard:#806a3f;--sf-lizard-spot:#4f3d1f;
+  --sf-grass:#7e6535;--sf-berry-ochre:#c97b2c;--sf-twig:#573b24;
+  --sf-crack:rgba(16,10,5,.48);--sf-hollow:rgba(18,13,8,.38);--sf-hollow-rim:rgba(92,68,42,.38);
+  --sf-stone:#6b655c;--sf-stone-alt:#59534b;--sf-stone-hi:#9a9183;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-next-biome="savanna"]{
+    --jf-next-canopy-bg:#15120e;--jf-next-bank-deep:#1a1510;--jf-next-bank:#292118;--jf-next-bank-hi:#392d20;
+    --jf-next-shore:#3d2c1e;--jf-next-shore-earth:#281b11;--jf-next-shore-line:#735338;
+    --jf-next-river-top:#154d73;--jf-next-river-mid:#206a99;--jf-next-river-bot:#175782;
+    --jf-next-river-stream:#5fc5f0;--jf-next-river-glint:rgba(218,244,255,.76);
+    --jf-next-water-foam:rgba(186,228,252,.44);--jf-next-water-shadow:rgba(6,18,30,.44);
+    --jf-next-canopy-sil:#0b0806;
+
+    --sf-stroke:#16100b;
+    --sf-cast-shadow:rgba(8,5,2,.42);
+    --sf-cliff-wall:#763e26;--sf-cliff-top:#9a6c47;--sf-cliff-spire:#69331e;
+    --sf-cliff-rim:rgba(218,176,132,.36);--sf-cliff-crack:rgba(22,10,5,.56);
+    --sf-trunk:#5d3e28;--sf-baobab:#69503e;--sf-baobab-hi:#856953;--sf-trunk-crack:rgba(20,12,6,.54);
+    --sf-leaf-dark:#28482a;--sf-leaf-mid:#3b653b;--sf-leaf-light:#51844c;--sf-leaf-vein:rgba(14,26,14,.48);
+    --sf-lizard:#806a3f;--sf-lizard-spot:#4f3d1f;
+    --sf-grass:#7e6535;--sf-berry-ochre:#c97b2c;--sf-twig:#573b24;
+    --sf-crack:rgba(16,10,5,.48);--sf-hollow:rgba(18,13,8,.38);--sf-hollow-rim:rgba(92,68,42,.38);
+    --sf-stone:#6b655c;--sf-stone-alt:#59534b;--sf-stone-hi:#9a9183;
+  }
+}
+
+.jungle-scene[data-next-biome="jungle"]{
+  --jf-next-canopy-bg:#2b6b42;--jf-next-bank-deep:#2b6b42;--jf-next-bank:#479c52;--jf-next-bank-hi:#68bc64;
+  --jf-next-shore:#3fc2eb;--jf-next-shore-earth:rgba(72,158,84,.25);--jf-next-shore-line:rgba(154,224,122,.78);
+  --jf-next-river-top:#1a9cd4;--jf-next-river-mid:#35bee9;--jf-next-river-bot:#26aad9;
+  --jf-next-river-stream:#7be1fc;--jf-next-river-glint:rgba(255,255,255,.82);
+  --jf-next-water-foam:rgba(240,253,255,.64);--jf-next-water-shadow:rgba(14,72,102,.24);
+  --jf-next-canopy-sil:#184229;
+}
+[data-theme="dark"] .jungle-scene[data-next-biome="jungle"]{
+  --jf-next-canopy-bg:#102420;--jf-next-bank-deep:#122a23;--jf-next-bank:#1f4b38;--jf-next-bank-hi:#296045;
+  --jf-next-shore:#186c99;--jf-next-shore-earth:rgba(14,42,32,.35);--jf-next-shore-line:rgba(58,132,96,.72);
+  --jf-next-river-top:#1775a8;--jf-next-river-mid:#279ed4;--jf-next-river-bot:#1c83b8;
+  --jf-next-river-stream:#60d4f7;--jf-next-river-glint:rgba(219,244,255,.72);
+  --jf-next-water-foam:rgba(186,230,253,.44);--jf-next-water-shadow:rgba(7,34,54,.38);
+  --jf-next-canopy-sil:#081612;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-next-biome="jungle"]{
+    --jf-next-canopy-bg:#102420;--jf-next-bank-deep:#122a23;--jf-next-bank:#1f4b38;--jf-next-bank-hi:#296045;
+    --jf-next-shore:#186c99;--jf-next-shore-earth:rgba(14,42,32,.35);--jf-next-shore-line:rgba(58,132,96,.72);
+    --jf-next-river-top:#1775a8;--jf-next-river-mid:#279ed4;--jf-next-river-bot:#1c83b8;
+    --jf-next-river-stream:#60d4f7;--jf-next-river-glint:rgba(219,244,255,.72);
+    --jf-next-water-foam:rgba(186,230,253,.44);--jf-next-water-shadow:rgba(7,34,54,.38);
+    --jf-next-canopy-sil:#081612;
+  }
+}
+
+/* Деревянный указатель следующего модуля внутри сцены */
+.ev-signpost{
+  --sign-post:#9c6b43;--sign-wood:#d9a66c;--sign-hi:rgba(255,244,220,.65);
+  --sign-stroke:#462b19;--sign-grain:rgba(92,54,26,.42);--sign-nail:#5a3b24;
+  --sign-kicker:#6b3e1b;--sign-title:#3b2210;--sign-grass:#9d7b38;
+}
+[data-theme="dark"] .ev-signpost{
+  --sign-post:#5f3f27;--sign-wood:#7e5739;--sign-hi:rgba(245,212,174,.28);
+  --sign-stroke:#1a1009;--sign-grain:rgba(28,15,7,.52);--sign-nail:#d4b48c;
+  --sign-kicker:#f5d5a7;--sign-title:#fff7eb;--sign-grass:#7e6535;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .ev-signpost{
+    --sign-post:#5f3f27;--sign-wood:#7e5739;--sign-hi:rgba(245,212,174,.28);
+    --sign-stroke:#1a1009;--sign-grain:rgba(28,15,7,.52);--sign-nail:#d4b48c;
+    --sign-kicker:#f5d5a7;--sign-title:#fff7eb;--sign-grass:#7e6535;
+  }
+}
+.ev-sign-post{fill:var(--sign-post);stroke:var(--sign-stroke);stroke-width:1.6}
+.ev-sign-wood{fill:var(--sign-wood);stroke:var(--sign-stroke);stroke-width:1.7;stroke-linejoin:round}
+.ev-sign-hi{fill:none;stroke:var(--sign-hi);stroke-width:1.6;stroke-linecap:round}
+.ev-sign-grain{fill:none;stroke:var(--sign-grain);stroke-width:1.25;stroke-linecap:round}
+.ev-sign-nail{fill:var(--sign-nail)}
+.ev-sign-kicker{fill:var(--sign-kicker);font-weight:900;letter-spacing:.07em}
+.ev-sign-title{fill:var(--sign-title);font-weight:800}
+.ev-sign-grass{fill:none;stroke:var(--sign-grass);stroke-width:1.65;stroke-linecap:round}
+
+/* Табличка-указатель раздела в сцене (палитра из существующих --jf-* переменных) */
+.jf-unit-sign{
+  --jf-sign-wood:color-mix(in srgb,var(--jf-bridge-cap) 62%,var(--jf-mush-stem));
+  --jf-sign-hi:color-mix(in srgb,var(--jf-mush-stem) 62%,var(--jf-bridge-cap));
+  --jf-sign-post:var(--jf-trunk);
+  --jf-sign-ink:color-mix(in srgb,var(--jf-trunk-ring) 70%,var(--jf-flora-stroke));
+  --jf-sign-kicker:var(--jf-trunk-ring);
+  --jf-sign-grain:var(--jf-trunk-ring);
+  --jf-sign-nail:var(--jf-flora-stroke);
+  --jf-sign-shadow:var(--jf-cast-shadow);
+}
+.jf-unit-sign--savanna{
+  --jf-sign-post:color-mix(in srgb,var(--jf-stone-hi) 46%,var(--jf-bridge-cap));
+  --jf-sign-pebble:color-mix(in srgb,var(--jf-stone) 58%,var(--jf-bridge-cap));
+  --jf-sign-pebble-alt:color-mix(in srgb,var(--jf-stone) 44%,var(--jf-trunk));
+  --jf-sign-pebble-hi:var(--jf-stone-hi);
+}
+.jf-unit-sign-shadow{fill:var(--jf-sign-shadow)}
+.jf-unit-sign-post{fill:var(--jf-sign-post);stroke:var(--jf-flora-stroke);stroke-width:1.45;stroke-linejoin:round}
+.jf-unit-sign-grain{fill:none;stroke:var(--jf-sign-grain);stroke-width:1.15;stroke-linecap:round;opacity:.55}
+.jf-unit-sign-crack{fill:none;stroke:var(--jf-sign-grain);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.jf-unit-sign-wood{fill:var(--jf-sign-wood);stroke:var(--jf-flora-stroke);stroke-width:1.5;stroke-linejoin:round}
+.jf-unit-sign-hi{stroke:var(--jf-sign-hi);stroke-width:1.35;stroke-linecap:round;opacity:.72}
+.jf-unit-sign-plank-grain{fill:none;stroke:var(--jf-sign-grain);stroke-width:1.05;stroke-linecap:round;opacity:.34}
+.jf-unit-sign-nail{fill:var(--jf-sign-nail)}
+.jf-unit-sign-kicker{
+  fill:var(--jf-sign-kicker);font-weight:900;letter-spacing:.06em;
+  text-shadow:0 .6px 0 color-mix(in srgb,var(--jf-sign-hi) 45%,transparent);
+}
+.jf-unit-sign-title{
+  fill:var(--jf-sign-ink);font-weight:800;
+  text-shadow:0 .6px 0 color-mix(in srgb,var(--jf-sign-hi) 45%,transparent);
+}
+.jf-unit-sign-pebble{fill:var(--jf-sign-pebble);stroke:var(--jf-flora-stroke);stroke-width:1.25;stroke-linejoin:round}
+.jf-unit-sign-pebble-alt{fill:var(--jf-sign-pebble-alt);stroke:var(--jf-flora-stroke);stroke-width:1.2;stroke-linejoin:round}
+.jf-unit-sign-pebble-hi{fill:none;stroke:var(--jf-sign-pebble-hi);stroke-width:1.15;stroke-linecap:round;opacity:.72}
+
 
 

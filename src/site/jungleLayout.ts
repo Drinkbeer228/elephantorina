@@ -90,8 +90,14 @@ export interface JungleNodeSpot {
 export interface JungleSepSpot {
   id: string;
   y: number;
+  x?: number;
+  crossingY?: number;
   hasCast: boolean;
   castSide?: CastSide;
+  kicker?: string;
+  title?: string;
+  prevDone?: boolean;
+  nextDone?: boolean;
 }
 
 export interface Point2D {
@@ -122,6 +128,7 @@ export type BankPropKind =
   | 'acacia'
   | 'baobab'
   | 'cliff'
+  | 'termiteMound'
   | 'lizardRock'
   | 'dryGrass'
   | 'scrubBush'
@@ -138,6 +145,8 @@ export interface BankProp {
   flip?: boolean;
   variant?: number;
   hasBird?: boolean;
+  biome?: PathBiome;
+  opacity?: number;
 }
 
 export interface RiverFeature {
@@ -148,6 +157,7 @@ export interface RiverFeature {
   rotation: number;
   hasFlower?: boolean;
   paired?: boolean;
+  biome?: PathBiome;
 }
 
 export interface FireflySpot {
@@ -175,6 +185,14 @@ export interface JungleUnitBand {
   color: string;
 }
 
+export const BIOME_TRANSITION_HEIGHT = 420;
+
+export interface TransitionSignSpot {
+  x: number;
+  y: number;
+  pointRight: boolean;
+}
+
 export interface RiverSceneData {
   riverPts: Point2D[];
   riverPath: string;
@@ -183,6 +201,8 @@ export interface RiverSceneData {
   props: BankProp[];
   riverFeatures: RiverFeature[];
   fireflies: FireflySpot[];
+  signpost?: TransitionSignSpot;
+  transitionStartY?: number;
 }
 
 /** Deterministic pseudo-random helper in [0, 1) from integer seed. */
@@ -197,6 +217,8 @@ export function computeRiverPoints(
   width: number,
   height: number,
   biome: PathBiome = 'jungle',
+  transitionStartY?: number,
+  seps?: readonly JungleSepSpot[],
 ): Point2D[] {
   if (!nodes.length || width <= 0 || height <= 0) return [];
   const midX = width / 2;
@@ -249,23 +271,43 @@ export function computeRiverPoints(
     if (next) {
       const nextRx = clamp(anchorX(next), 42, width - 42);
       const spanY = next.y - cur.y;
+      const midSep = seps?.find((s) => s.y > cur.y && s.y < next.y);
       if (cur.bank !== next.bank) {
-        // Two-point phase-shifted sin bridge: holds the curve on cur's river channel past the node circle, then arcs across midY
-        const pA_y = cur.y + spanY * 0.34;
-        const pB_y = cur.y + spanY * 0.66;
-        const pA_x = repelFromNode(
-          rx + (nextRx - rx) * 0.18 + Math.sin((i + 0.4) * Math.PI) * 6,
-          pA_y,
-          cur,
-        );
-        const pB_x = repelFromNode(
-          rx + (nextRx - rx) * 0.82 + Math.sin((i + 1.4) * Math.PI) * 6,
-          pB_y,
-          next,
-        );
-        pts.push({ x: clamp(pA_x, 40, width - 40), y: r(pA_y) });
-        pts.push({ x: clamp((rx + nextRx) / 2, 42, width - 42), y: r((cur.y + next.y) / 2) });
-        pts.push({ x: clamp(pB_x, 40, width - 40), y: r(pB_y) });
+        if (midSep?.crossingY !== undefined && midSep.crossingY > cur.y + 40 && midSep.crossingY < next.y - 30) {
+          // Hold the river clear of the unit signpost plank on cur's bank, then arc cleanly across the delayed crossing
+          const crossY = midSep.crossingY;
+          const signX = midSep.x ?? cur.x;
+          const signClear = (isCompact ? 76 : 80) + riverHalf + (isCompact ? 6 : 10);
+          const holdX =
+            cur.bank === 'left'
+              ? Math.max(rx, signX + signClear)
+              : Math.min(rx, signX - signClear);
+          const safeHoldX = clamp(r(holdX), 36, width - 36);
+          const pS_y = Math.max(cur.y + 18, midSep.y);
+          const pA_y = Math.max(pS_y + 16, midSep.y + 24);
+          const pB_y = Math.min(next.y - 22, crossY + (next.y - crossY) * 0.56);
+          pts.push({ x: safeHoldX, y: r(pS_y) });
+          pts.push({ x: safeHoldX, y: r(pA_y) });
+          pts.push({ x: clamp((safeHoldX + nextRx) / 2, 42, width - 42), y: r(crossY) });
+          pts.push({ x: clamp(nextRx, 40, width - 40), y: r(pB_y) });
+        } else {
+          // Two-point phase-shifted sin bridge: holds the curve on cur's river channel past the node circle, then arcs across midY
+          const pA_y = cur.y + spanY * 0.34;
+          const pB_y = cur.y + spanY * 0.66;
+          const pA_x = repelFromNode(
+            rx + (nextRx - rx) * 0.18 + Math.sin((i + 0.4) * Math.PI) * 6,
+            pA_y,
+            cur,
+          );
+          const pB_x = repelFromNode(
+            rx + (nextRx - rx) * 0.82 + Math.sin((i + 1.4) * Math.PI) * 6,
+            pB_y,
+            next,
+          );
+          pts.push({ x: clamp(pA_x, 40, width - 40), y: r(pA_y) });
+          pts.push({ x: clamp((rx + nextRx) / 2, 42, width - 42), y: r((cur.y + next.y) / 2) });
+          pts.push({ x: clamp(pB_x, 40, width - 40), y: r(pB_y) });
+        }
       } else {
         // Gentle sin bend away from same-bank nodes so the river breathes naturally
         const dir = cur.bank === 'right' ? -1 : 1;
@@ -279,7 +321,19 @@ export function computeRiverPoints(
 
   const last = nodes[nodes.length - 1]!;
   const lastRx = clamp(anchorX(last), 42, width - 42);
-  pts.push({ x: clamp(lastRx + (last.bank === 'right' ? -14 : 14), 42, width - 42), y: height + 18 });
+  if (transitionStartY !== undefined && height - transitionStartY >= 120) {
+    const startY = Math.max(last.y + 44, transitionStartY);
+    const span = Math.max(80, height - startY);
+    const bias = last.bank === 'right' ? -1 : 1;
+    const x1 = clamp(lastRx + bias * (isCompact ? 16 : 22), 52, width - 52);
+    const x2 = clamp(midX + bias * (isCompact ? -10 : -14), 52, width - 52);
+    const x3 = clamp(midX + bias * (isCompact ? 12 : 18), 52, width - 52);
+    pts.push({ x: r(x1), y: r(startY + span * 0.18) });
+    pts.push({ x: r(x2), y: r(startY + span * 0.56) });
+    pts.push({ x: r(x3), y: height + 18 });
+  } else {
+    pts.push({ x: clamp(lastRx + (last.bank === 'right' ? -14 : 14), 42, width - 42), y: height + 18 });
+  }
   return pts;
 }
 
@@ -403,6 +457,7 @@ export function buildBankPolygons(
 export function findRiverCrossings(
   nodes: readonly JungleNodeSpot[],
   riverPts?: readonly Point2D[],
+  seps?: readonly JungleSepSpot[],
 ): RiverCrossing[] {
   const out: RiverCrossing[] = [];
   for (let i = 0; i < nodes.length - 1; i++) {
@@ -411,7 +466,8 @@ export function findRiverCrossings(
     if (a.bank !== b.bank) {
       const dx = b.x - a.x;
       const dy = b.y - a.y;
-      const midY = (a.y + b.y) / 2;
+      const midSep = seps?.find((s) => s.y > a.y && s.y < b.y);
+      const midY = midSep?.crossingY !== undefined ? midSep.crossingY : (a.y + b.y) / 2;
       let crossX = (a.x + b.x) / 2;
       if (riverPts && riverPts.length >= 2) {
         for (let k = 0; k < riverPts.length - 1; k++) {
@@ -490,7 +546,8 @@ function isPropClear(
   }
 
   for (const sep of seps) {
-    if (Math.abs(x - width / 2) < (compact ? 108 : 148) + radius * 0.4 && Math.abs(y - sep.y) < 28 + radius * 0.4) {
+    const sx = sep.x ?? width / 2;
+    if (Math.abs(x - sx) < (compact ? 88 : 96) + radius * 0.45 && y >= sep.y - 38 - radius * 0.45 && y <= sep.y + 44 + radius * 0.45) {
       return false;
     }
     if (sep.hasCast && sep.castSide) {
@@ -517,9 +574,9 @@ export function buildJungleProps(
   const compact = width <= 520;
   const riverHalfWidth = compact ? 20 : 26;
   const maxY = height > 0 ? height : nodes[nodes.length - 1]!.y + 120;
-  const riverPts = computeRiverPoints(nodes, width, maxY);
+  const riverPts = computeRiverPoints(nodes, width, maxY, 'jungle', undefined, seps);
   const riverDense = samplePolyline(riverPts, 5);
-  const crossings = findRiverCrossings(nodes);
+  const crossings = findRiverCrossings(nodes, riverPts, seps);
   const props: BankProp[] = [];
   const placed: Array<{ x: number; y: number; r: number }> = [];
 
@@ -767,11 +824,12 @@ export function buildRiverFeatures(
   nodes: readonly JungleNodeSpot[],
   width: number,
   height: number,
+  riverPtsOverride?: readonly Point2D[],
 ): RiverFeature[] {
   if (!nodes.length || width <= 0 || height <= 0) return [];
   const compact = width <= 520;
-  const riverPts = computeRiverPoints(nodes, width, height);
-  const crossings = findRiverCrossings(nodes);
+  const riverPts = riverPtsOverride ?? computeRiverPoints(nodes, width, height);
+  const crossings = findRiverCrossings(nodes, riverPts);
   const features: RiverFeature[] = [];
 
   for (let i = 0; i < riverPts.length - 1; i++) {
@@ -875,9 +933,9 @@ export function buildSavannaProps(
   const compact = width <= 520;
   const riverHalfWidth = compact ? 17 : 21;
   const maxY = height > 0 ? height : nodes[nodes.length - 1]!.y + 120;
-  const riverPts = computeRiverPoints(nodes, width, maxY, 'savanna');
+  const riverPts = computeRiverPoints(nodes, width, maxY, 'savanna', undefined, seps);
   const riverDense = samplePolyline(riverPts, 5);
-  const crossings = findRiverCrossings(nodes, riverPts);
+  const crossings = findRiverCrossings(nodes, riverPts, seps);
   const props: BankProp[] = [];
   const placed: Array<{ x: number; y: number; r: number }> = [];
 
@@ -1160,10 +1218,11 @@ export function buildSavannaRiverFeatures(
   nodes: readonly JungleNodeSpot[],
   width: number,
   height: number,
+  riverPtsOverride?: readonly Point2D[],
 ): RiverFeature[] {
   if (!nodes.length || width <= 0 || height <= 0) return [];
   const compact = width <= 520;
-  const riverPts = computeRiverPoints(nodes, width, height, 'savanna');
+  const riverPts = riverPtsOverride ?? computeRiverPoints(nodes, width, height, 'savanna');
   const crossings = findRiverCrossings(nodes, riverPts);
   const features: RiverFeature[] = [];
 
@@ -1196,6 +1255,144 @@ export function buildSavannaRiverFeatures(
   return features;
 }
 
+/** Samples the river centerline X coordinate at vertical position y. */
+function sampleRiverXAtY(riverPts: readonly Point2D[], y: number, fallbackX: number): number {
+  for (let i = 0; i < riverPts.length - 1; i++) {
+    const a = riverPts[i]!;
+    const b = riverPts[i + 1]!;
+    if ((a.y <= y && b.y >= y) || (b.y <= y && a.y >= y)) {
+      const span = b.y - a.y || 1;
+      const t = (y - a.y) / span;
+      return r(a.x + (b.x - a.x) * t);
+    }
+  }
+  return fallbackX;
+}
+
+/** Computes signpost spot on the clear riverbank along the biome boundary strip. */
+export function computeTransitionSignSpot(
+  riverPts: readonly Point2D[],
+  width: number,
+  transitionStartY: number,
+  transitionHeight: number,
+  riverHalfWidth: number,
+): TransitionSignSpot {
+  const compact = width <= 520;
+  const y = r(transitionStartY + Math.min(118, transitionHeight * 0.28));
+  const riverX = sampleRiverXAtY(riverPts, y, width / 2);
+  const placeOnRight = riverX <= width * 0.54;
+  const xOffset = riverHalfWidth + (compact ? 64 : 88);
+  const rawX = placeOnRight ? riverX + xOffset : riverX - xOffset;
+  const x = r(
+    placeOnRight
+      ? clamp(rawX, width * 0.54, width - (compact ? 74 : 104))
+      : clamp(rawX, compact ? 74 : 104, width * 0.46),
+  );
+  return { x, y, pointRight: placeOnRight };
+}
+
+/** Builds incoming next-biome flora & props fading in cleanly across the transition strip. */
+function buildTransitionIncomingProps(params: {
+  nextBiome: PathBiome;
+  startY: number;
+  endY: number;
+  width: number;
+  riverDense: readonly Point2D[];
+  riverHalfWidth: number;
+  nodes: readonly JungleNodeSpot[];
+  signpost: TransitionSignSpot;
+  existingProps: readonly BankProp[];
+}): BankProp[] {
+  const { nextBiome, startY, endY, width, riverDense, riverHalfWidth, nodes, signpost, existingProps } = params;
+  const span = Math.max(120, endY - startY);
+  const compact = width <= 520;
+  const out: BankProp[] = [];
+  const placed: Array<{ x: number; y: number; r: number }> = existingProps
+    .filter((p) => p.y >= startY - 40 && p.kind !== 'grassPatch' && p.kind !== 'crackedEarth' && p.kind !== 'sandHollow')
+    .map((p) => ({ x: p.x, y: p.y, r: 16 }));
+
+  const opacityAtY = (y: number): number => {
+    const t = clamp((y - (startY + 24)) / (span * 0.44), 0.28, 1);
+    return Math.round(t * 100) / 100;
+  };
+
+  const canPlace = (x: number, y: number, radius: number, allowEdgeBleed = false): boolean => {
+    const minX = allowEdgeBleed ? -6 : 16;
+    const maxX = allowEdgeBleed ? width + 6 : width - 16;
+    if (x < minX || x > maxX || y < startY + 18 || y > endY - 18) return false;
+    if (distanceToRiver(x, y, riverDense) < riverHalfWidth + radius * 0.7 + 8) return false;
+    if (Math.abs(x - signpost.x) < (compact ? 66 : 82) + radius && Math.abs(y - signpost.y) < 44 + radius) return false;
+    if (Math.abs(x - width / 2) < 118 + radius && y > endY - 72) return false;
+    for (const n of nodes) {
+      if (Math.hypot(x - n.x, y - n.y) < 46 + radius) return false;
+    }
+    for (const p of placed) {
+      if (Math.hypot(x - p.x, y - p.y) < p.r + radius) return false;
+    }
+    return true;
+  };
+
+  const tryAdd = (prop: BankProp, radius: number, allowEdgeBleed = false) => {
+    if (!canPlace(prop.x, prop.y, radius, allowEdgeBleed)) return false;
+    placed.push({ x: prop.x, y: prop.y, r: radius });
+    out.push({ ...prop, biome: nextBiome, opacity: prop.opacity ?? opacityAtY(prop.y) });
+    return true;
+  };
+
+  if (nextBiome === 'savanna') {
+    // Ground texture details in lower transition sands
+    const groundRows = [startY + span * 0.38, startY + span * 0.64, startY + span * 0.84];
+    groundRows.forEach((gy, gi) => {
+      const y = r(gy);
+      const lx = r(compact ? 42 + (gi % 2) * 34 : 92 + (gi % 2) * 76);
+      const rx = r(width - (compact ? 42 + ((gi + 1) % 2) * 34 : 92 + ((gi + 1) % 2) * 76));
+      const op = opacityAtY(y);
+      if (distanceToRiver(lx, y, riverDense) > riverHalfWidth + 20) {
+        out.push({ kind: gi % 2 === 0 ? 'sandHollow' : 'crackedEarth', x: lx, y, scale: compact ? 0.88 : 1.04, biome: 'savanna', opacity: op, variant: gi % 2 });
+      }
+      if (distanceToRiver(rx, y + 16, riverDense) > riverHalfWidth + 20) {
+        out.push({ kind: gi % 2 === 0 ? 'crackedEarth' : 'sandHollow', x: rx, y: r(y + 16), scale: compact ? 0.88 : 1.04, flip: true, biome: 'savanna', opacity: op, variant: (gi + 1) % 2 });
+      }
+    });
+
+    // Edge sandstone cliffs anchoring savanna emergence
+    tryAdd({ kind: 'cliff', x: width, y: r(startY + span * 0.42), scale: compact ? 0.84 : 1.1, flip: true, variant: 0 }, compact ? 24 : 34, true);
+    tryAdd({ kind: 'cliff', x: 0, y: r(startY + span * 0.72), scale: compact ? 0.86 : 1.12, flip: false, variant: 1 }, compact ? 24 : 34, true);
+
+    // Umbrella acacias, baobabs, and sculpted termite mounds fading in across the transition strip
+    const candidates: Array<{ prop: BankProp; radius: number; edge?: boolean }> = [
+      { prop: { kind: 'acacia', x: r(compact ? 58 : 138), y: r(startY + span * 0.24), scale: compact ? 0.9 : 1.18, variant: 0 }, radius: compact ? 22 : 28 },
+      { prop: { kind: 'termiteMound', x: r(width - (compact ? 52 : 124)), y: r(startY + span * 0.56), scale: compact ? 0.92 : 1.12, flip: true, variant: 0 }, radius: compact ? 18 : 24 },
+      { prop: { kind: 'acacia', x: r(width - (compact ? 64 : 156)), y: r(startY + span * 0.74), scale: compact ? 0.94 : 1.22, flip: true, variant: 1 }, radius: compact ? 22 : 28 },
+      { prop: { kind: 'baobab', x: r(compact ? 66 : 158), y: r(startY + span * 0.62), scale: compact ? 0.9 : 1.14, variant: 1 }, radius: compact ? 22 : 28 },
+      { prop: { kind: 'termiteMound', x: r(compact ? 74 : 196), y: r(startY + span * 0.86), scale: compact ? 0.88 : 1.05, variant: 1 }, radius: compact ? 16 : 22 },
+      { prop: { kind: 'lizardRock', x: r(width - (compact ? 56 : 184)), y: r(startY + span * 0.36), scale: compact ? 0.9 : 1.06, flip: true }, radius: 14 },
+      { prop: { kind: 'scrubBush', x: r(compact ? 38 : 82), y: r(startY + span * 0.44), scale: compact ? 0.88 : 1.08, variant: 0 }, radius: 14, edge: true },
+      { prop: { kind: 'scrubBush', x: r(width - (compact ? 40 : 88)), y: r(startY + span * 0.86), scale: compact ? 0.9 : 1.1, flip: true, variant: 1 }, radius: 14, edge: true },
+      { prop: { kind: 'dryGrass', x: r(compact ? 94 : 238), y: r(startY + span * 0.34), scale: compact ? 0.9 : 1.05, variant: 0 }, radius: 8 },
+      { prop: { kind: 'dryGrass', x: r(width - (compact ? 86 : 224)), y: r(startY + span * 0.64), scale: compact ? 0.92 : 1.08, flip: true, variant: 1 }, radius: 8 },
+      { prop: { kind: 'sandStone', x: r(signpost.x + (signpost.pointRight ? -38 : 38)), y: r(startY + span * 0.50), scale: compact ? 0.86 : 1.0 }, radius: 8 },
+      { prop: { kind: 'dryGrass', x: r(compact ? 48 : 112), y: r(startY + span * 0.80), scale: compact ? 0.9 : 1.04, variant: 2 }, radius: 8 },
+    ];
+    for (const c of candidates) {
+      tryAdd(c.prop, c.radius, c.edge);
+    }
+  } else {
+    const candidates: Array<{ prop: BankProp; radius: number; edge?: boolean }> = [
+      { prop: { kind: 'tree', x: r(compact ? 48 : 118), y: r(startY + span * 0.48), scale: compact ? 0.92 : 1.24, hasBird: true }, radius: compact ? 20 : 28, edge: true },
+      { prop: { kind: 'berryBush', x: r(width - (compact ? 48 : 118)), y: r(startY + span * 0.44), scale: compact ? 0.9 : 1.18, flip: true }, radius: 18, edge: true },
+      { prop: { kind: 'fern', x: r(compact ? 64 : 186), y: r(startY + span * 0.72), scale: compact ? 0.92 : 1.2 }, radius: 15 },
+      { prop: { kind: 'mushrooms', x: r(width - (compact ? 64 : 168)), y: r(startY + span * 0.68), scale: compact ? 0.9 : 1.1 }, radius: 10 },
+      { prop: { kind: 'wildflowers', x: r(compact ? 88 : 228), y: r(startY + span * 0.82), scale: 1, variant: 1 }, radius: 6 },
+    ];
+    for (const c of candidates) {
+      tryAdd(c.prop, c.radius, c.edge);
+    }
+  }
+
+  return out;
+}
+
 const riverSceneCache = new Map<string, { key: string; scene: RiverSceneData }>();
 
 export function clearRiverSceneCache(): void {
@@ -1209,34 +1406,118 @@ export function clearRiverSceneCache(): void {
 export function buildRiverScene(params: {
   courseSlug: string;
   biome?: PathBiome;
+  nextBiome?: PathBiome | null;
+  transitionHeight?: number;
   nodes: readonly JungleNodeSpot[];
   seps: readonly JungleSepSpot[];
   width: number;
   height: number;
   riverHalfWidth: number;
 }): RiverSceneData | null {
-  const { courseSlug, biome = 'jungle', nodes, seps, width, height, riverHalfWidth } = params;
+  const {
+    courseSlug,
+    biome = 'jungle',
+    nextBiome = null,
+    transitionHeight = 0,
+    nodes,
+    seps,
+    width,
+    height,
+    riverHalfWidth,
+  } = params;
   if (!nodes.length || width <= 0 || height <= 0) return null;
 
-  const sig = `${biome}|${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.y}`).join(';')}`;
+  const hasTransition = Boolean(nextBiome && nextBiome !== biome && transitionHeight > 0);
+  const lastNodeY = nodes[nodes.length - 1]!.y;
+  const effTransH = hasTransition ? Math.min(transitionHeight, Math.max(0, height - lastNodeY - 40)) : 0;
+  const transitionStartY = hasTransition && effTransH >= 120 ? height - effTransH : undefined;
+
+  const sig = `${biome}->${nextBiome ?? ''}:${effTransH}|${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.x ?? ''},${s.y},${s.crossingY ?? ''}`).join(';')}`;
   const hit = riverSceneCache.get(courseSlug);
   if (hit && hit.key === sig) {
     return hit.scene;
   }
 
-  const riverPts = computeRiverPoints(nodes, width, height, biome);
+  const riverPts = computeRiverPoints(nodes, width, height, biome, transitionStartY, seps);
   const riverPath = buildSmoothSvgPath(riverPts, 0.45);
   const banks = buildBankPolygons(riverPts, width, height, riverHalfWidth, biome);
-  const crossings = findRiverCrossings(nodes, riverPts);
-  const props =
-    biome === 'savanna'
-      ? buildSavannaProps(nodes, seps, width, height)
-      : buildJungleProps(nodes, seps, width, height);
-  const riverFeatures =
-    biome === 'savanna'
-      ? buildSavannaRiverFeatures(nodes, width, height)
-      : buildRiverFeatures(nodes, width, height);
+  const crossings = findRiverCrossings(nodes, riverPts, seps);
+
+  let props: BankProp[];
+  let signpost: TransitionSignSpot | undefined;
+  let riverFeatures: RiverFeature[];
+
+  if (transitionStartY !== undefined && nextBiome) {
+    const fadeCutoff = transitionStartY + Math.round(effTransH * 0.42);
+    const baseProps =
+      biome === 'savanna'
+        ? buildSavannaProps(nodes, seps, width, fadeCutoff)
+        : buildJungleProps(nodes, seps, width, fadeCutoff);
+    const fadedBase: BankProp[] = baseProps
+      .filter((p) => p.y <= fadeCutoff)
+      .map((p) => {
+        if (p.y <= transitionStartY - 18) return { ...p, biome };
+        const span = Math.max(1, fadeCutoff - (transitionStartY - 18));
+        const op = clamp(1 - ((p.y - (transitionStartY - 18)) / span) * 0.85, 0.15, 1);
+        return { ...p, biome, opacity: Math.round(op * 100) / 100 };
+      });
+
+    signpost = computeTransitionSignSpot(riverPts, width, transitionStartY, effTransH, riverHalfWidth);
+    const riverDense = samplePolyline(riverPts, 5);
+    const incomingProps = buildTransitionIncomingProps({
+      nextBiome,
+      startY: transitionStartY,
+      endY: height,
+      width,
+      riverDense,
+      riverHalfWidth,
+      nodes,
+      signpost,
+      existingProps: fadedBase,
+    });
+    props = [...fadedBase, ...incomingProps];
+
+    const primaryRf =
+      biome === 'savanna'
+        ? buildSavannaRiverFeatures(nodes, width, height, riverPts)
+        : buildRiverFeatures(nodes, width, height, riverPts);
+    const nextRf =
+      nextBiome === 'savanna'
+        ? buildSavannaRiverFeatures(nodes, width, height, riverPts)
+        : buildRiverFeatures(nodes, width, height, riverPts);
+    riverFeatures = [
+      ...primaryRf.filter((rf) => rf.y < transitionStartY + 36).map((rf) => ({ ...rf, biome })),
+      ...nextRf.filter((rf) => rf.y >= transitionStartY + 36).map((rf) => ({ ...rf, biome: nextBiome })),
+    ];
+  } else {
+    props = (
+      biome === 'savanna'
+        ? buildSavannaProps(nodes, seps, width, height)
+        : buildJungleProps(nodes, seps, width, height)
+    ).map((p) => ({ ...p, biome }));
+    riverFeatures = (
+      biome === 'savanna'
+        ? buildSavannaRiverFeatures(nodes, width, height, riverPts)
+        : buildRiverFeatures(nodes, width, height, riverPts)
+    ).map((rf) => ({ ...rf, biome }));
+  }
+
   const fireflies = buildFireflies(nodes, width);
+  if (transitionStartY !== undefined) {
+    const tSpan = Math.max(120, height - transitionStartY);
+    const ratios = [0.22, 0.48, 0.68, 0.84];
+    ratios.forEach((ratio, idx) => {
+      const side = idx % 2 === 0 ? 0.24 : 0.76;
+      fireflies.push({
+        x: clamp(Math.round(width * side + (idx - 1.5) * 18), 22, width - 22),
+        y: r(transitionStartY + tSpan * ratio),
+        r: 2.0 + (idx % 2) * 0.6,
+        delay: Number(((idx * 1.3 + 0.6) % 5.4).toFixed(2)),
+        duration: 4.8 + (idx % 2) * 0.8,
+        warm: idx % 2 === 0,
+      });
+    });
+  }
 
   const scene: RiverSceneData = {
     riverPts,
@@ -1246,6 +1527,7 @@ export function buildRiverScene(params: {
     props,
     riverFeatures,
     fireflies,
+    ...(signpost ? { signpost, transitionStartY } : {}),
   };
   riverSceneCache.set(courseSlug, { key: sig, scene });
   return scene;
@@ -1258,5 +1540,206 @@ function clamp(v: number, lo: number, hi: number): number {
 function r(v: number): number {
   return Math.round(v * 10) / 10;
 }
+
+function lerpPt(a: Point2D, b: Point2D, t: number): Point2D {
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+}
+
+/** Evaluates a cubic Bezier curve at parameter t in [0, 1]. */
+export function cubicBezierPoint(p0: Point2D, p1: Point2D, p2: Point2D, p3: Point2D, t: number): Point2D {
+  const mt = 1 - t;
+  const mt2 = mt * mt;
+  const t2 = t * t;
+  return {
+    x: mt2 * mt * p0.x + 3 * mt2 * t * p1.x + 3 * mt * t2 * p2.x + t2 * t * p3.x,
+    y: mt2 * mt * p0.y + 3 * mt2 * t * p1.y + 3 * mt * t2 * p2.y + t2 * t * p3.y,
+  };
+}
+
+/** Exact De Casteljau subdivision of a cubic Bezier at t in [0, 1]. */
+export function splitCubicBezier(
+  p0: Point2D,
+  p1: Point2D,
+  p2: Point2D,
+  p3: Point2D,
+  t: number,
+): { left: [Point2D, Point2D, Point2D, Point2D]; right: [Point2D, Point2D, Point2D, Point2D] } {
+  const p01 = lerpPt(p0, p1, t);
+  const p12 = lerpPt(p1, p2, t);
+  const p23 = lerpPt(p2, p3, t);
+  const p012 = lerpPt(p01, p12, t);
+  const p123 = lerpPt(p12, p23, t);
+  const p0123 = lerpPt(p012, p123, t);
+  return {
+    left: [p0, p01, p012, p0123],
+    right: [p0123, p123, p23, p3],
+  };
+}
+
+function cubicToSvg([a, b, c, d]: readonly [Point2D, Point2D, Point2D, Point2D]): string {
+  return `M ${r(a.x)} ${r(a.y)} C ${r(b.x)} ${r(b.y)}, ${r(c.x)} ${r(c.y)}, ${r(d.x)} ${r(d.y)}`;
+}
+
+/**
+ * Computes the trail-aligned position (and optional delayed crossing Y when switching banks)
+ * for a unit wooden signpost between prevNode and nextNode.
+ */
+export function computeUnitSignpostSpot(
+  prevNode: Pick<JungleNodeSpot, 'x' | 'y' | 'bank'>,
+  nextNode: Pick<JungleNodeSpot, 'x' | 'y' | 'bank'>,
+  sepRect?: { yTop: number; yBot: number },
+  sceneWidth?: number,
+): { x: number; y: number; crossingY?: number } {
+  if (prevNode.bank !== nextNode.bank) {
+    const bankInset = sceneWidth !== undefined && sceneWidth <= 520 ? 12 : 18;
+    const rawX = prevNode.bank === 'left' ? prevNode.x - bankInset : prevNode.x + bankInset;
+    const x = sceneWidth !== undefined ? clamp(r(rawX), 86, sceneWidth - 86) : r(rawX);
+    const y = sepRect ? r(sepRect.yTop + 36) : r(prevNode.y + Math.min(82, (nextNode.y - prevNode.y) * 0.38));
+    const crossingY = sepRect ? r(sepRect.yBot - 22) : r(prevNode.y + (nextNode.y - prevNode.y) * 0.68);
+    return { x, y, crossingY };
+  }
+
+  const targetY = sepRect ? (sepRect.yTop + sepRect.yBot) / 2 : (prevNode.y + nextNode.y) / 2;
+  const midY = (prevNode.y + nextNode.y) / 2;
+  const p0: Point2D = { x: prevNode.x, y: prevNode.y };
+  const p1: Point2D = { x: prevNode.x, y: midY };
+  const p2: Point2D = { x: nextNode.x, y: midY };
+  const p3: Point2D = { x: nextNode.x, y: nextNode.y };
+
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 18; i++) {
+    const mid = (lo + hi) / 2;
+    if (cubicBezierPoint(p0, p1, p2, p3, mid).y < targetY) lo = mid;
+    else hi = mid;
+  }
+  const pt = cubicBezierPoint(p0, p1, p2, p3, (lo + hi) / 2);
+  return { x: r(pt.x), y: r(pt.y) };
+}
+
+/**
+ * Builds the upper and lower trail SVG paths across a unit boundary so the trail
+ * stops cleanly just before the wooden signpost plank and resumes just below its post base.
+ */
+export function buildBoundaryTrailSegments(
+  prevNode: Pick<JungleNodeSpot, 'x' | 'y' | 'bank'>,
+  nextNode: Pick<JungleNodeSpot, 'x' | 'y' | 'bank'>,
+  sign: { x: number; y: number; crossingY?: number },
+  crossingX?: number,
+): { beforePath: string; afterPath: string } {
+  const TOP_GAP = 25;
+  const BOT_GAP = 36;
+  const HALF_W = 80;
+
+  if (prevNode.bank !== nextNode.bank) {
+    const yEnter = sign.y - TOP_GAP;
+    const yExit = sign.y + BOT_GAP;
+    const mid1 = (prevNode.y + yEnter) / 2;
+    const beforePath =
+      yEnter > prevNode.y + 8
+        ? `M ${r(prevNode.x)} ${r(prevNode.y)} C ${r(prevNode.x)} ${r(mid1)}, ${r(sign.x)} ${r(mid1)}, ${r(sign.x)} ${r(yEnter)}`
+        : '';
+
+    const crossY = sign.crossingY ?? (yExit + nextNode.y) / 2;
+    const cx = crossingX ?? (prevNode.x + nextNode.x) / 2;
+    const dx = nextNode.x - sign.x;
+    const dy = nextNode.y - yExit;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const d1 = Math.hypot(cx - sign.x, crossY - yExit) * 0.34;
+    const d2 = Math.hypot(nextNode.x - cx, nextNode.y - crossY) * 0.34;
+
+    const p1: Point2D = { x: sign.x, y: yExit + (crossY - yExit) * 0.45 };
+    const p2: Point2D = { x: cx - ux * d1, y: crossY - uy * d1 };
+    const ford: Point2D = { x: cx, y: crossY };
+    const q1: Point2D = { x: cx + ux * d2, y: crossY + uy * d2 };
+    const q2: Point2D = { x: nextNode.x, y: crossY + (nextNode.y - crossY) * 0.55 };
+
+    const afterPath =
+      nextNode.y > yExit + 12
+        ? `M ${r(sign.x)} ${r(yExit)} C ${r(p1.x)} ${r(p1.y)}, ${r(p2.x)} ${r(p2.y)}, ${r(ford.x)} ${r(ford.y)} C ${r(q1.x)} ${r(q1.y)}, ${r(q2.x)} ${r(q2.y)}, ${r(nextNode.x)} ${r(nextNode.y)}`
+        : '';
+    return { beforePath, afterPath };
+  }
+
+  const midY = (prevNode.y + nextNode.y) / 2;
+  const p0: Point2D = { x: prevNode.x, y: prevNode.y };
+  const p1: Point2D = { x: prevNode.x, y: midY };
+  const p2: Point2D = { x: nextNode.x, y: midY };
+  const p3: Point2D = { x: nextNode.x, y: nextNode.y };
+
+  const inSignBox = (pt: Point2D) =>
+    Math.abs(pt.x - sign.x) <= HALF_W && pt.y >= sign.y - TOP_GAP && pt.y <= sign.y + BOT_GAP;
+
+  const STEPS = 320;
+  let tEnter = -1;
+  let tExit = -1;
+  for (let i = 0; i <= STEPS; i++) {
+    const t = i / STEPS;
+    if (inSignBox(cubicBezierPoint(p0, p1, p2, p3, t))) {
+      if (tEnter < 0) tEnter = t;
+      tExit = t;
+    }
+  }
+
+  if (tEnter < 0) {
+    return { beforePath: cubicToSvg([p0, p1, p2, p3]), afterPath: '' };
+  }
+
+  const beforePath = tEnter > 0.02 ? cubicToSvg(splitCubicBezier(p0, p1, p2, p3, tEnter).left) : '';
+  const afterPath = tExit < 0.98 ? cubicToSvg(splitCubicBezier(p0, p1, p2, p3, tExit).right) : '';
+  return { beforePath, afterPath };
+}
+
+/** Splits a section title into balanced lines fitting inside a 140-156px wooden plank. */
+export function wrapUnitSignLines(title: string, maxCharsPerLine = 22): string[] {
+  const clean = title.trim().replace(/\s+/g, ' ');
+  if (!clean) return [];
+  if (clean.length <= maxCharsPerLine) return [clean];
+
+  const words = clean.split(' ');
+  if (words.length === 1) return [clean];
+
+  let bestSplit = 1;
+  let bestMax = Infinity;
+  let bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' ');
+    const b = words.slice(i).join(' ');
+    const mx = Math.max(a.length, b.length);
+    const diff = Math.abs(a.length - b.length);
+    if (mx < bestMax || (mx === bestMax && diff < bestDiff)) {
+      bestMax = mx;
+      bestDiff = diff;
+      bestSplit = i;
+    }
+  }
+  if (bestMax <= maxCharsPerLine) {
+    return [words.slice(0, bestSplit).join(' '), words.slice(bestSplit).join(' ')];
+  }
+
+  const lines: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    if (!cur) {
+      cur = w;
+    } else if (cur.length + 1 + w.length <= maxCharsPerLine) {
+      cur += ` ${w}`;
+    } else {
+      lines.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > 3) {
+    const head = lines.slice(0, 2);
+    head.push(lines.slice(2).join(' '));
+    return head;
+  }
+  return lines;
+}
+
+
 
 

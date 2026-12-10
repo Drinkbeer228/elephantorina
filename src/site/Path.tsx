@@ -13,9 +13,14 @@ import {
   saveBolusAnchors,
 } from './bolusLogic';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
-import { IconArrowLeft, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot } from './icons';
+import { IconArrowLeft, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
 import {
   biomeForCourse,
+  BIOME_TRANSITION_HEIGHT,
+  buildBoundaryTrailSegments,
+  computeRiverPoints,
+  computeUnitSignpostSpot,
+  findRiverCrossings,
   module1TagOnRight,
   module1WaveOffset,
   savannaWaveOffset,
@@ -179,6 +184,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   }, [c.state, chosen, unit]);
 
   const [scrolled, setScrolled] = useState(false);
+  const [bolusOffscreen, setBolusOffscreen] = useState(false);
   const [jumpState, setJumpState] = useState<{ fromId: string; toId: string; key: string } | null>(null);
   const pathRootRef = useRef<HTMLDivElement | null>(null);
   const jungleWrapRef = useRef<HTMLDivElement | null>(null);
@@ -206,6 +212,48 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p, shut) : []), [readyCourse, p, shut]);
   const bolusPlacement = useMemo(() => getBolusPlacement(nodes), [nodes]);
   const currentLessonId = useMemo(() => getCurrentLessonId(nodes), [nodes]);
+
+  useEffect(() => {
+    if (!readyCourse) {
+      setBolusOffscreen(false);
+      return;
+    }
+    const root = pathRootRef.current;
+    if (!root || typeof IntersectionObserver === 'undefined') {
+      setBolusOffscreen(false);
+      return;
+    }
+    const anchorSelector = bolusPlacement.onNode
+      ? `[data-bolus-node="${CSS.escape(bolusPlacement.anchorId)}"]`
+      : '[data-bolus-start="1"]';
+    const anchor = root.querySelector<HTMLElement>(anchorSelector);
+    const target = anchor?.querySelector<HTMLElement>('.bolus-fig') ?? anchor;
+    if (!target) {
+      setBolusOffscreen(false);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setBolusOffscreen(!entry.isIntersecting);
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [readyCourse, chosen, bolusPlacement.onNode, bolusPlacement.anchorId]);
+
+  const scrollToBolus = () => {
+    const root = pathRootRef.current;
+    if (!root) return;
+    const selector = bolusPlacement.onNode
+      ? `[data-bolus-node="${CSS.escape(bolusPlacement.anchorId)}"]`
+      : '[data-bolus-start="1"]';
+    const target = root.querySelector<HTMLElement>(selector);
+    if (!target) return;
+    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  };
   const castPlans = useMemo(() => {
     if (!readyCourse) return [];
     let castCursor = 0;
@@ -265,12 +313,17 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
     const sepMeta = new Map<string, Omit<JungleSepSpot, 'y'>>();
     const unitColorMap = new Map<string, string>();
+    const ov = ovr.state === 'ready' ? ovr.value : null;
     readyCourse.units.forEach((u, ui) => {
-      const sepCast = castPlans[ui]?.separator;
+      const prevMine = ui > 0 ? nodes.filter((n) => n.unitIndex === ui - 1) : [];
+      const nextMine = nodes.filter((n) => n.unitIndex === ui);
       sepMeta.set(u.id, {
         id: u.id,
-        hasCast: Boolean(sepCast),
-        castSide: sepCast?.side,
+        hasCast: false,
+        kicker: `${t('path.section', { n: ui + 1 })}:`,
+        title: locUnitTitle(u, ov).text,
+        prevDone: prevMine[prevMine.length - 1]?.done,
+        nextDone: nextMine[0]?.done,
       });
       unitColorMap.set(u.id, courseColor(courseIdx + ui));
     });
@@ -295,16 +348,32 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         });
       });
 
+      const nodeById = new Map(measuredNodes.map((mn) => [mn.id, mn]));
       const measuredSeps: JungleSepSpot[] = [];
       wrap.querySelectorAll<HTMLElement>('[data-jungle-sep]').forEach((el) => {
         const id = el.dataset.jungleSep;
         if (!id) return;
         const meta = sepMeta.get(id);
         if (!meta) return;
+        const ui = readyCourse.units.findIndex((u) => u.id === id);
+        const prevMine = ui > 0 ? nodes.filter((n) => n.unitIndex === ui - 1) : [];
+        const nextMine = ui >= 0 ? nodes.filter((n) => n.unitIndex === ui) : [];
+        const prevSpot = prevMine.length ? nodeById.get(prevMine[prevMine.length - 1]!.id) : undefined;
+        const nextSpot = nextMine.length ? nodeById.get(nextMine[0]!.id) : undefined;
         const r = el.getBoundingClientRect();
+        const sepRect = {
+          yTop: Math.round((r.top - wrapRect.top) * 10) / 10,
+          yBot: Math.round((r.bottom - wrapRect.top) * 10) / 10,
+        };
+        const spot =
+          prevSpot && nextSpot
+            ? computeUnitSignpostSpot(prevSpot, nextSpot, sepRect, width)
+            : { x: Math.round((width / 2) * 10) / 10, y: Math.round(((sepRect.yTop + sepRect.yBot) / 2) * 10) / 10 };
         measuredSeps.push({
           ...meta,
-          y: Math.round((r.top - wrapRect.top + r.height / 2) * 10) / 10,
+          x: spot.x,
+          y: spot.y,
+          ...(spot.crossingY !== undefined ? { crossingY: spot.crossingY } : {}),
         });
       });
 
@@ -336,7 +405,15 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
               pn.done === measuredNodes[idx]?.done &&
               pn.hasCast === measuredNodes[idx]?.hasCast,
           ) &&
-          prev.seps.every((ps, idx) => ps.id === measuredSeps[idx]?.id && ps.y === measuredSeps[idx]?.y) &&
+          prev.seps.every(
+            (ps, idx) =>
+              ps.id === measuredSeps[idx]?.id &&
+              ps.x === measuredSeps[idx]?.x &&
+              ps.y === measuredSeps[idx]?.y &&
+              ps.crossingY === measuredSeps[idx]?.crossingY &&
+              ps.title === measuredSeps[idx]?.title &&
+              ps.kicker === measuredSeps[idx]?.kicker,
+          ) &&
           prev.units.every(
             (pu, idx) =>
               pu.id === measuredUnits[idx]?.id &&
@@ -363,7 +440,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       alive = false;
       window.removeEventListener('resize', measure);
     };
-  }, [hasBiomeScene, biome, readyCourse, man.state, man.state === 'ready' ? man.value.courses : null, nodes, castPlans, lang]);
+  }, [hasBiomeScene, biome, readyCourse, man.state, man.state === 'ready' ? man.value.courses : null, nodes, castPlans, lang, ovr.state, ovr.state === 'ready' ? ovr.value : null]);
 
   useEffect(() => {
     if (!readyCourse) return;
@@ -436,6 +513,41 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     };
   }, [jumpState]);
 
+  const crossTrailSegments = useMemo(() => {
+    if (!hasBiomeScene || jungleMetrics.width <= 0 || jungleMetrics.height <= 0 || jungleMetrics.nodes.length < 2) {
+      return [];
+    }
+    const { width, height, nodes: mNodes, seps: mSeps } = jungleMetrics;
+    const riverPts = computeRiverPoints(mNodes, width, height, biome ?? 'jungle', undefined, mSeps);
+    const crossings = findRiverCrossings(mNodes, riverPts, mSeps);
+    const segs: Array<{ key: string; d: string; done: boolean }> = [];
+    for (let i = 0; i < mNodes.length - 1; i++) {
+      const a = mNodes[i]!;
+      const b = mNodes[i + 1]!;
+      const pairDone = a.done && b.done;
+      const midSep = mSeps.find((s) => s.y > a.y && s.y < b.y);
+      if (midSep && midSep.x !== undefined) {
+        const cr = crossings.find((c) => c.y > a.y && c.y < b.y);
+        const { beforePath, afterPath } = buildBoundaryTrailSegments(
+          a,
+          b,
+          { x: midSep.x, y: midSep.y, crossingY: midSep.crossingY },
+          cr?.x,
+        );
+        if (beforePath) segs.push({ key: `${a.id}->${b.id}:pre`, d: beforePath, done: pairDone });
+        if (afterPath) segs.push({ key: `${a.id}->${b.id}:post`, d: afterPath, done: pairDone });
+      } else {
+        const midY = (a.y + b.y) / 2;
+        segs.push({
+          key: `${a.id}->${b.id}`,
+          d: `M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`,
+          done: pairDone,
+        });
+      }
+    }
+    return segs;
+  }, [hasBiomeScene, biome, jungleMetrics]);
+
   if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
   if (c.state === 'error') return <Page><ErrorBox message={c.message} /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
@@ -460,6 +572,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const activeUt = locUnitTitle(activeUnit, ov);
   const courseBiome = biomeForCourse(course.slug);
   const hasCourseBiome = courseBiome !== null;
+  const nextBiome = next ? biomeForCourse(next.slug) : null;
+  const hasBiomeTransition = Boolean(hasCourseBiome && next && nm && nextBiome && nextBiome !== courseBiome);
   const offsetAt = (n: number) =>
     courseBiome === 'savanna'
       ? savannaWaveOffset(n)
@@ -495,17 +609,39 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         )}
       </div>
       {picking && <ModulePicker courses={man.value.courses} current={course.slug} onClose={() => setPicking(false)} />}
-      <div ref={hasCourseBiome ? jungleWrapRef : undefined} className={hasCourseBiome ? 'jungle-scene' : undefined} data-biome={courseBiome ?? undefined}>
+      <div
+        ref={hasCourseBiome ? jungleWrapRef : undefined}
+        className={hasCourseBiome ? 'jungle-scene' : undefined}
+        data-biome={courseBiome ?? undefined}
+        data-next-biome={hasBiomeTransition ? nextBiome! : undefined}
+      >
         {hasCourseBiome && (
           <JungleScene
             courseSlug={course.slug}
             biome={courseBiome!}
+            nextBiome={hasBiomeTransition ? nextBiome : null}
+            transitionHeight={hasBiomeTransition ? BIOME_TRANSITION_HEIGHT : 0}
+            nextModuleKicker={nm ? t('modules.n', { n: moduleN + 1 }) : undefined}
+            nextModuleTitle={nm?.text.title}
             nodes={jungleMetrics.nodes}
             seps={jungleMetrics.seps}
             units={jungleMetrics.units}
             width={jungleMetrics.width}
             height={jungleMetrics.height}
           />
+        )}
+        {hasCourseBiome && crossTrailSegments.length > 0 && (
+          <svg
+            className="path-cross-trail"
+            viewBox={`0 0 ${jungleMetrics.width} ${jungleMetrics.height}`}
+            width={jungleMetrics.width}
+            height={jungleMetrics.height}
+            aria-hidden="true"
+          >
+            {crossTrailSegments.map((seg) => (
+              <path key={seg.key} d={seg.d} className={seg.done ? 'trail-seg done' : 'trail-seg'} />
+            ))}
+          </svg>
         )}
         {course.units.map((u, ui) => {
           const mine = nodes.filter((n) => n.unitIndex === ui);
@@ -527,11 +663,20 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             return { x: 200 + offsetAt(before + i), y, done: n.done };
           });
           const trailH = Math.max(120, accY - NODE_GAP + 20);
+          const boundaryHasFord =
+            hasCourseBiome &&
+            ui > 0 &&
+            before > 0 &&
+            mine.length > 0 &&
+            (offsetAt(before - 1) >= 0) !== (offsetAt(before) >= 0);
           return (
             <section key={u.id} id={u.id} className="unit" style={{ ['--unit' as string]: color }}>
               {ui > 0 && (
-                <div className={`unit-sep${plan.separator ? ' has-cast' : ''}`} data-jungle-sep={hasCourseBiome ? u.id : undefined}>
-                  {plan.separator && (
+                <div
+                  className={`unit-sep${!hasCourseBiome && plan.separator ? ' has-cast' : ''}${boundaryHasFord ? ' has-ford' : ''}`}
+                  data-jungle-sep={hasCourseBiome ? u.id : undefined}
+                >
+                  {!hasCourseBiome && plan.separator && (
                     <span className={`unit-sep-cast side-${plan.separator.side}`} aria-hidden="true">
                       <PathCharacter
                         role={plan.separator.role}
@@ -543,11 +688,16 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                       />
                     </span>
                   )}
-                  <h2 {...(lang !== 'ru' && !locUnitTitle(u, ov).translated ? { lang: 'ru' } : {})}>{locUnitTitle(u, ov).text}</h2>
+                  <h2
+                    className={hasCourseBiome ? 'sr-only' : undefined}
+                    {...(lang !== 'ru' && !locUnitTitle(u, ov).translated ? { lang: 'ru' } : {})}
+                  >
+                    {locUnitTitle(u, ov).text}
+                  </h2>
                 </div>
               )}
               <div className="path">
-                {trailPts.length > 1 && (
+                {!hasCourseBiome && trailPts.length > 1 && (
                   <svg className="path-trail" viewBox={`0 0 400 ${trailH}`} width={400} height={trailH} aria-hidden="true">
                     {trailPts.slice(0, -1).map((a, idx) => {
                       const b = trailPts[idx + 1]!;
@@ -653,7 +803,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                                   {n.kind === 'review'
                                     ? t('path.reviewOf', { n: doneExercises(u, p) })
                                     : rec?.done
-                                      ? t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal, best: rec.best })
+                                      ? <>{t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal })} · <Stars5 value={rec.best / 20} size={13} /></>
                                       : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
                                 </p>
                                 <a className="btn" href={go}>{rec?.done ? t('path.againXp', { n: REPEAT_XP }) : t('path.startXp', { n: LESSON_XP })}</a>
@@ -670,26 +820,59 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             </section>
           );
         })}
+        {hasBiomeTransition && (
+          <div
+            className="biome-transition-spacer"
+            style={{ height: BIOME_TRANSITION_HEIGHT }}
+            aria-hidden="true"
+          />
+        )}
       </div>
       {next && nm ? (
-        <section className="next-module has-cast">
-          <span className="next-module-peek" aria-hidden="true">
-            <PathCharacter role="observer" side="right" attitude="peek" variant="end" biome={courseBiome ?? 'jungle'} phase={9} />
-          </span>
-          <span className="next-module-tag">{t('path.next')}</span>
-          <h2>{t('modules.n', { n: moduleN + 1 })}</h2>
-          <p {...(lang !== 'ru' && !nm.translated ? { lang: 'ru' } : {})}>{nm.text.title}</p>
-          <a className="btn" href={href.course(next.slug)} onClick={() => window.scrollTo(0, 0)}>{t('path.next')}</a>
-        </section>
+        <div className={`next-module-cta${hasBiomeTransition ? ' in-transition' : ''}`}>
+          <a className="btn next-module-pill" href={href.course(next.slug)} onClick={() => window.scrollTo(0, 0)}>{t('path.next')}</a>
+        </div>
       ) : (
         <div className="path-end center">
           <PathCharacter role="reader" side="left" attitude="sit" variant="end" biome={courseBiome ?? 'jungle'} phase={11} />
           <p className="mut small">{t('path.end')}</p>
         </div>
       )}
-      {scrolled && (
+      {(bolusOffscreen || scrolled) && (
         <div className="to-top">
-          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label={t('path.toTop')} title={t('path.toTop')}>↑</button>
+          {bolusOffscreen && (
+            <button
+              type="button"
+              className="to-bolus-btn"
+              onClick={scrollToBolus}
+              aria-label={t('path.toBolus')}
+              title={t('path.toBolus')}
+            >
+              <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+                <path d="M14 6.5 C13.5 3.6, 10.6 2.2, 8.8 3.6 C10.4 5.2, 12 5.6, 14 6.5 Z" fill="#2bb673" stroke="#2c3a47" strokeWidth="1" strokeLinejoin="round" />
+                <path d="M14 6.5 C14.5 3.6, 17.4 2.2, 19.2 3.6 C17.6 5.2, 16 5.6, 14 6.5 Z" fill="#4ade80" stroke="#2c3a47" strokeWidth="1" strokeLinejoin="round" />
+                <path d="M14 5.8 L14 8.2" stroke="#2c3a47" strokeWidth="1.5" strokeLinecap="round" />
+                <ellipse cx="14" cy="16.5" rx="7.6" ry="8.4" fill="#a8a093" stroke="#2c3a47" strokeWidth="1.7" />
+                <ellipse cx="12.2" cy="12.2" rx="3.2" ry="1.8" fill="#bfb7aa" opacity="0.7" />
+                <circle cx="11.5" cy="14.8" r="1.25" fill="#1e293b" />
+                <circle cx="16.5" cy="14.8" r="1.25" fill="#1e293b" />
+                <path d="M11.6 18.6 Q14 20.6 16.4 18.6" fill="none" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </button>
+          )}
+          {scrolled && (
+            <button
+              type="button"
+              onClick={() => {
+                const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+              }}
+              aria-label={t('path.toTop')}
+              title={t('path.toTop')}
+            >
+              ↑
+            </button>
+          )}
         </div>
       )}
     </div>

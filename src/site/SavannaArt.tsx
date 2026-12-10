@@ -64,12 +64,42 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
   const sy = prop.scale;
   const tf = `translate(${prop.x}, ${prop.y}) scale(${sx}, ${sy})`;
   const v = prop.variant ?? 0;
+  const op = prop.opacity !== undefined && prop.opacity < 1 ? prop.opacity : undefined;
+
+  if (prop.kind === 'termiteMound') {
+    return (
+      <g transform={tf} opacity={op} className="sf-prop sf-termite">
+        <ellipse cx="0" cy="18" rx="22" ry="6" className="sf-cast-shadow" />
+        {/* Side shoulder buttress */}
+        <path
+          d="M-19 16 C-18 6, -13 -3, -9 -4 C-5 -3, -3 6, -2 16 Z"
+          className="sf-cliff-wall"
+        />
+        {/* Tall sculpted cathedral clay chimney */}
+        <path
+          d="M-12 17 C-12 4, -8 -16, -2 -26 C2 -28, 6 -21, 9 -7 C13 -10, 17 -4, 18 16 C10 19, -4 19, -12 17 Z"
+          className="sf-cliff-spire"
+        />
+        {/* Sunlit clay crest & weathered fissures */}
+        <path
+          d="M-5 15 C-5 2, -3 -12, -1 -22 C2 -18, 4 -5, 4 15 Z"
+          className="sf-cliff-top"
+        />
+        <path
+          d="M-7 4 L-6 14 M1 -12 L1 12 M8 1 L9 14 M-13 6 L-12 14"
+          className="sf-cliff-crack"
+        />
+        {/* Tiny savanna grass tufts around the mound base */}
+        <path d="M-21 17 Q-23 11 -26 8 M16 17 Q19 11 22 9 M14 17 Q15 10 16 7" className="sf-grass-blade" />
+      </g>
+    );
+  }
 
   if (prop.kind === 'cliff') {
     if (v === 1) {
       // Stepped terracotta canyon wall framing the outer margin
       return (
-        <g transform={tf} className="sf-prop sf-cliff">
+        <g transform={tf} opacity={op} className="sf-prop sf-cliff">
           <path d="M-8 56 L42 52 L56 34 L48 16 L-8 10 Z" className="sf-cast-shadow" />
           {/* Lower faceted sandstone shelf */}
           <path
@@ -89,7 +119,7 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
 
     // Terraced sandstone canyon bluff with vertical strata & rocky pinnacle
     return (
-      <g transform={tf} className="sf-prop sf-cliff">
+      <g transform={tf} opacity={op} className="sf-prop sf-cliff">
         <path d="M-8 54 L46 50 L62 32 L54 14 L-8 8 Z" className="sf-cast-shadow" />
         {/* Faceted vertical canyon wall */}
         <path
@@ -115,7 +145,7 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
 
   if (prop.kind === 'acacia') {
     return (
-      <g transform={tf} className="sf-prop sf-acacia">
+      <g transform={tf} opacity={op} className="sf-prop sf-acacia">
         {/* Soft flat ground cast shadow */}
         <ellipse cx="0" cy="24" rx="34" ry="8" className="sf-cast-shadow" />
         {/* Crooked multi-fork savannah trunk */}
@@ -143,7 +173,7 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
 
   if (prop.kind === 'baobab') {
     return (
-      <g transform={tf} className="sf-prop sf-baobab">
+      <g transform={tf} opacity={op} className="sf-prop sf-baobab">
         <ellipse cx="0" cy="28" rx="28" ry="7.5" className="sf-cast-shadow" />
         {/* Swollen bottle-shaped grey-brown baobab trunk with flared roots and 3 gnarled limbs */}
         <path
@@ -176,7 +206,7 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
 
   if (prop.kind === 'lizardRock') {
     return (
-      <g transform={tf} className="sf-prop sf-lizard">
+      <g transform={tf} opacity={op} className="sf-prop sf-lizard">
         <ellipse cx="0" cy="8.5" rx="22" ry="5.5" className="sf-cast-shadow" />
         {/* Warm desert sandstone slab */}
         <path d="M-20 7 C-21 -1, -11 -6, 2 -5 C15 -4, 21 1, 19 7 Z" className="sf-ford-stone" />
@@ -203,7 +233,7 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
 
   if (prop.kind === 'scrubBush') {
     return (
-      <g transform={tf} className="sf-prop sf-scrub">
+      <g transform={tf} opacity={op} className="sf-prop sf-scrub">
         <ellipse cx="0" cy="9" rx="18" ry="4.6" className="sf-cast-shadow" />
         {/* Layer 1: dark olive scrub shadow */}
         <path
@@ -228,7 +258,7 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
 
   if (prop.kind === 'thornBush') {
     return (
-      <g transform={tf} className="sf-prop sf-thorn">
+      <g transform={tf} opacity={op} className="sf-prop sf-thorn">
         <ellipse cx="0" cy="8" rx="15" ry="4" className="sf-cast-shadow" />
         <path d="M0 7 L-2 -2 M0 7 L2 -1" className="sf-thorn-stem" />
         <path d="M-1 2 Q-9 -4 -14 -9 M-6 -2 L-11 0 M1 1 Q9 -5 14 -10 M6 -3 L11 -1 M0 -1 L-4 -12 M0 -2 L5 -12" className="sf-thorn-twig" />
@@ -242,7 +272,7 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
   if (prop.kind === 'dryGrass') {
     const blades = v === 0 ? 5 : 4;
     return (
-      <g transform={tf} className="sf-dry-grass">
+      <g transform={tf} opacity={op} className="sf-dry-grass">
         <ellipse cx="0" cy="5.5" rx="11" ry="2.6" className="sf-cast-shadow" />
         <path
           d={
@@ -258,7 +288,7 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
 
   if (prop.kind === 'crackedEarth') {
     return (
-      <g transform={tf} className="sf-cracked-earth">
+      <g transform={tf} opacity={op} className="sf-cracked-earth">
         <path
           d="M-18 -2 L-6 1 L5 -4 L16 2 M-6 1 L-10 10 L-19 13 M-6 1 L3 9 L12 11 M5 -4 L8 -11 M-11 -9 L-6 1"
           className="sf-crack-line"
@@ -269,7 +299,7 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
 
   if (prop.kind === 'sandHollow') {
     return (
-      <g transform={tf} className="sf-sand-hollow">
+      <g transform={tf} opacity={op} className="sf-sand-hollow">
         <ellipse cx="0" cy="0" rx="22" ry="7.5" className="sf-hollow-fill" />
         <path d="M-13 -2 Q0 -5.5 14 -1.5" className="sf-hollow-rim" />
       </g>
@@ -278,7 +308,7 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
 
   // Smooth sand stone with tiny dry blade
   return (
-    <g transform={tf} className="sf-sand-stone">
+    <g transform={tf} opacity={op} className="sf-sand-stone">
       <ellipse cx="0" cy="4.2" rx="9" ry="3" className="sf-cast-shadow" />
       <path d="M-8 3 C-8 -2, -2 -4, 3 -3 C8 -2, 9 1, 7 3.5 Z" className="sf-ford-stone" />
       <path d="M-4 -1.8 C-1 -2.6, 3 -2.2, 5 -0.8" className="sf-stone-hi" />

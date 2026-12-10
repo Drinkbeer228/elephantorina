@@ -92,6 +92,7 @@ function reviewLesson(unit: SiteCourse['units'][number], day: string): SiteLesso
 
 export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lessonId: string }) {
   const { lang } = useT();
+  const [retryKey, setRetryKey] = useState(0);
   // Курс, которого нет в каталоге (скрыт: нет доступных уроков), не грузим: файла нет, и вместо ошибки показываем «урок не найден».
   const course = useAsync(async () => ((await loadManifest()).courses.some((c) => c.slug === courseSlug) ? loadCourse(courseSlug) : null), [courseSlug]);
   const manifest = useAsync(loadManifest, []);
@@ -110,7 +111,7 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
     const { open, next } = unlockedLessons(course.value, (id) => !!progress.lessons[id]?.done);
     if (!open.has(lesson.id)) return <LockedLesson slug={courseSlug} next={next} />;
   }
-  return <Runner key={`${lesson.id}:${lang}`} course={course.value} lesson={lesson} unitId={unit.id} manifest={manifest.value} ov={overlay.state === 'ready' ? overlay.value : null} lang={lang} review={isReview} />;
+  return <Runner key={`${lesson.id}:${lang}:${retryKey}`} course={course.value} lesson={lesson} unitId={unit.id} manifest={manifest.value} ov={overlay.state === 'ready' ? overlay.value : null} lang={lang} review={isReview} onRetry={() => setRetryKey((k) => k + 1)} />;
 }
 
 function LockedLesson({ slug, next }: { slug: string; next?: string }) {
@@ -136,7 +137,7 @@ interface FinishInfo {
   questFreezes: number;
 }
 
-function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course: SiteCourse; lesson: SiteLesson; unitId: string; manifest: Manifest; ov: CourseOverlay | null; lang: Lang; review: boolean }) {
+function Runner({ course, lesson, unitId, manifest, ov, lang, review, onRetry }: { course: SiteCourse; lesson: SiteLesson; unitId: string; manifest: Manifest; ov: CourseOverlay | null; lang: Lang; review: boolean; onRetry: () => void }) {
   const { t, tp } = useT();
   const progress = useProgress();
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
@@ -359,6 +360,20 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review }: { course
             </div>
           )}
           <a className="go" style={{ textAlign: 'center' }} href={href.course(course.slug)}>{t('end.toMap')}</a>
+          {wrong > 0 && (
+            <a
+              className="btn ghost end-retry"
+              href={href.lesson(course.slug, lesson.id)}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                playTap();
+                onRetry();
+              }}
+            >
+              {t('end.retry')}
+            </a>
+          )}
         </div></div>
       </main>
     );
@@ -707,6 +722,7 @@ function PairsStep({
 /** Живая тренировка ошибок и интервальных повторений со всех пройденных уроков. */
 export function ReviewSession() {
   const { t, lang } = useT();
+  const [retryKey, setRetryKey] = useState(0);
   const progress = useProgress();
   const shown = useAsync(loadShown, []);
   const manifest = useAsync(loadManifest, []);
@@ -753,17 +769,19 @@ export function ReviewSession() {
     );
   }
 
-  return <ReviewRunner key={`${lang}:${sessionIds.join(',')}`} initialItems={items} manifest={manifest.value} lang={lang} />;
+  return <ReviewRunner key={`${lang}:${sessionIds.join(',')}:${retryKey}`} initialItems={items} manifest={manifest.value} lang={lang} onRetry={() => setRetryKey((k) => k + 1)} />;
 }
 
 function ReviewRunner({
   initialItems,
   manifest,
   lang,
+  onRetry,
 }: {
   initialItems: { courseSlug: string; item: Item }[];
   manifest: Manifest;
   lang: Lang;
+  onRetry: () => void;
 }) {
   const { t, tp } = useT();
   const progress = useProgress();
@@ -907,6 +925,20 @@ function ReviewRunner({
             <button className="go" type="button" onClick={() => window.location.reload()}>{t('review.again')}</button>
           ) : (
             <a className="go" style={{ textAlign: 'center' }} href={href.home}>{t('back.home')}</a>
+          )}
+          {wrong > 0 && (
+            <a
+              className="btn ghost end-retry"
+              href={href.reviewSession}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                playTap();
+                onRetry();
+              }}
+            >
+              {t('end.retry')}
+            </a>
           )}
         </div></div>
       </main>
