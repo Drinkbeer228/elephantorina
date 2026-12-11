@@ -12524,6 +12524,1728 @@
         "Кочевой поиск самок в мусте — нормальная стратегия самцов, а не последствие травмы.",
         "Речь идёт именно о долговременной потере семейной принадлежности после гибели взрослых, а не о минутной разлуке у воды."
       ]
+    },
+    {
+      "id": "ex:slon-7-5-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 1, табл. 1.4 (с. 11): Shortening of the neck — skull and tusks became large and heavy, neck reduced for mechanical leverage; fusion of upper lip and nose into proboscis",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 2 (Shoshani): в позднем развитии плода нос и верхняя губа сливаются в хобот (Fischer & Trautmann 1987)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/proboscidea-paleontology-and-trunk-evolution"
+      },
+      "type": "single_choice",
+      "prompt": "Почему по мере увеличения размеров тела у древних хоботных шея укоротилась, а не вытянулась до земли?",
+      "options": [
+        "Массивный череп с бивнями потребовал короткой шеи как более выгодного рычага, а до земли стал дотягиваться сросшийся нос с верхней губой",
+        "Удлинение шеи невозможно у плацентарных млекопитающих с семью шейными позвонками, поэтому эволюция пошла по пути роста черепа",
+        "Длинная шея мешала бы работе глоточного мешка при плавании и не позволяла слонам переплывать широкие реки",
+        "Шея укоротилась из-за перехода предков слонов к ночному образу жизни и защите от хищников в густых лесах"
+      ],
+      "correct_index": 0,
+      "explanation": "Тяжёлый череп с крупными бивнями было механически выгоднее удерживать на короткой шее, а функцию сбора пищи и воды с земли взял на себя вытянувшийся хобот.",
+      "option_notes": [
+        null,
+        "Число позвонков не мешает удлинению (как у жирафа); у хоботных шея сократилась именно из-за нагрузки от черепа и бивней.",
+        "Укорочение шеи связано с механикой рычага на суше, а не с плаванием.",
+        "В источниках нет связи укорочения шеи с ночной активностью."
+      ]
+    },
+    {
+      "id": "ex:slon-7-5-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. Proboscidea: elevated external naris, dorsal contact between premaxillae and frontal bones, ascending process for mesethmoid cartilage, large infraorbital canals",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/proboscidea-paleontology-and-trunk-evolution"
+      },
+      "type": "single_choice",
+      "prompt": "По каким костным признакам черепа палеонтологи определяют, что у вымершего хоботного был развитый хобот?",
+      "options": [
+        "По приподнятому носовому отверстию, контакту предчелюстных костей с лобными, отростку для хряща и крупным подглазничным каналам",
+        "По наличию удлинённой носовой кости, доходящей до самого кончика морды и служащей опорой для мышц хобота",
+        "По полному срастанию всех шейных позвонков в единую кость и одновременному исчезновению верхних бивней",
+        "По сохранению сплошной костной перегородки, проходящей внутри самого хобота почти до его кончика"
+      ],
+      "correct_index": 0,
+      "explanation": "Именно смещённое вверх и назад носовое отверстие, контакт предчелюстных и лобных костей, крепление мезэтмоидного хряща и крупные подглазничные каналы для нервов и сосудов выдают развитый хобот.",
+      "option_notes": [
+        null,
+        "Напротив, носовые кости при появлении хобота укорачиваются и смещаются назад.",
+        "Шейные позвонки не срастаются в единую кость, а бивни при развитии хобота сохраняются.",
+        "Внутри хобота нет костей."
+      ]
+    },
+    {
+      "id": "ex:slon-7-5-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. 2 (Phosphatherium): no evidence for a trunk, large infraorbital foramina indicate powerful musculature for mobile, prehensile lips; гл. 3 (Moeritherium): unlikely to have supported a trunk, prehensile upper lip",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/proboscidea-paleontology-and-trunk-evolution"
+      },
+      "type": "single_choice",
+      "prompt": "Что говорят ископаемые черепа ранних хоботных — фосфатерия и меритерия — о наличии у них хобота?",
+      "options": [
+        "Настоящего хобота у них ещё не было, но строение морды указывает на подвижную верхнюю губу",
+        "У обоих уже был полноценный хобот до земли",
+        "У меритерия был длинный хобот, а у более поздних палеомастодонтов он исчез",
+        "Их хобот опирался на длинные нижние резцы вместо мышц"
+      ],
+      "correct_index": 0,
+      "explanation": "У раннеэоценового фосфатерия и полуводного меритерия носовое отверстие не было отведено высоко назад, поэтому у них предполагают лишь подвижную хватательную верхнюю губу.",
+      "option_notes": [
+        null,
+        "Ранние эоценовые и раннеолигоценовые формы ещё не обладали длинным хоботом.",
+        "У палеомастодонтов ноздри, наоборот, впервые заметно сместились назад.",
+        "Нижние резцы у меритерия служили для скусывания водной растительности, а не опорой для хобота."
+      ]
+    },
+    {
+      "id": "ex:slon-7-5-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/miall-1878-anatomy",
+          "basis": "full_text",
+          "evidence_note": "Muscles of the Proboscis: insectivorous snout derives form from nasal cartilage, whereas elephant proboscis consists wholly of muscular and membranous tissue, cartilages serve only as valves",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/proboscidea-paleontology-and-trunk-evolution"
+      },
+      "type": "single_choice",
+      "prompt": "Чем анатомия хобота слона принципиально отличается от длинного носа прыгунчиков (Macroscelides)?",
+      "options": [
+        "Хобот слона состоит из мышц и соединительной ткани без опорного хряща по длине, а носовые хрящи работают лишь как клапаны у черепа",
+        "У слона внутри хобота проходит гибкий непрерывный хрящевой стержень от лба до самого кончика для опоры при поднятии тяжестей",
+        "Хобот слона не имеет внутренних носовых каналов для воздуха и используется животным исключительно для хватания ветвей",
+        "Движения хобота слона обеспечиваются резким изменением давления крови, нагнетаемой в обширные костные пазухи черепа"
+      ],
+      "correct_index": 0,
+      "explanation": "У насекомоядных вроде прыгунчиков форму вытянутого носа задаёт длинный носовой хрящ, тогда как у слона хрящи находятся только у входа в костные ноздри и служат клапанами.",
+      "option_notes": [
+        null,
+        "Напротив, длинного опорного хряща по всей длине хобота у слона нет.",
+        "Внутри хобота проходят два носовых канала для дыхания и втягивания воды.",
+        "Хобот работает за счёт плотной сети продольных, радиальных и поперечных мышечных пучков."
+      ]
+    },
+    {
+      "id": "ex:slon-7-5-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 2 (The Proboscis): Cuvier (1849) estimated ~40,000 muscles; histological count on E. maximus 'Iki' gave ~150,000 muscle fascicles, four times Cuvier's estimate",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/proboscidea-paleontology-and-trunk-evolution"
+      },
+      "type": "single_choice",
+      "prompt": "Как современные гистологические подсчёты уточнили оценку Жоржа Кювье (около 40 000 мышц в хоботе)?",
+      "options": [
+        "Подсчёт на азиатском слоне Ики выявил около 150 000 мышечных пучков — почти в четыре раза больше",
+        "Под микроскопом в хоботе азиатского слона нашли только 400 крупных отдельных мышц",
+        "Выяснилось, что у африканского слона в хоботе полностью отсутствуют поперечные мышцы",
+        "Первоначальная оценка Кювье в сорок тысяч мышц оказалась завышенной ровно в десять раз"
+      ],
+      "correct_index": 0,
+      "explanation": "Детальное исследование хобота слона Ики показало, что единицы, описанные ранее как «мышцы», являются мышечными пучками (фасцикулами), и их общее число составляет около 150 000.",
+      "option_notes": [
+        null,
+        "Фактический подсчёт дал значительно большую, а не меньшую цифру.",
+        "Поперечные и радиальные глубокие мышцы присутствуют у обоих современных видов слонов.",
+        "Напротив, гистология дала оценку почти в 4 раза выше прежней."
+      ]
+    },
+    {
+      "id": "ex:slon-7-5-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. Proboscidea: deinotheres believed to have had a shorter trunk evolved in convergence, with no ascending process of premaxillae in the nasal fossa",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/proboscidea-paleontology-and-trunk-evolution"
+      },
+      "type": "single_choice",
+      "prompt": "Что считают палеонтологи о хоботе вымерших дейнотериев (Deinotheriidae)?",
+      "options": [
+        "Он, вероятно, развился независимо (конвергентно), был короче слоновьего и не оставлял отростка предчелюстной кости в носовой полости",
+        "Дейнотерии были прямыми предками современных африканских слонов и обладали таким же длинным мускульным хоботом",
+        "У дейнотериев, судя по строению черепа, не было даже подвижной верхней губы, не говоря уже о коротком хоботе",
+        "Их хобот был заметно длиннее, чем у шерстистых мамонтов, из-за огромных загнутых вверх верхних бивней"
+      ],
+      "correct_index": 0,
+      "explanation": "Хотя в старых реконструкциях дейнотериям рисовали длинный хобот, отсутствие восходящего отростка предчелюстной кости и особенности черепа указывают на более короткий, конвергентно возникший хобот.",
+      "option_notes": [
+        null,
+        "Дейнотерии — боковая ветвь ранних хоботных (близкая к баритериям), а не предки слонов.",
+        "Смещённые назад носовые кости у дейнотериев всё же говорят о наличии короткого хобота.",
+        "У дейнотериев вообще не было верхних бивней — только загнутые вниз нижние."
+      ]
+    },
+    {
+      "id": "ex:slon-7-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 9 (Tobien, с. 81): constant 3 loph(id)s in intermediate molars, max 4 in M3, no hypsodonty, minor amount of cement (a few mm); гл. 18 (Todd & Roth, с. 194): elephantid lamellae packed with cementum in U-shaped valleys",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+      },
+      "type": "single_choice",
+      "prompt": "Как различаются коренные зубы настоящих мастодонтов (Mammutidae) и слоновых (Elephantidae)?",
+      "options": [
+        "У мастодонтов низкокоронковые зубы с тремя острыми гребнями почти без цемента, а у слоновых — высокие зубы из плоских пластин, залитых цементом",
+        "У мастодонтов коронки насчитывали до 30 пластин с толстым слоем цемента, а у слоновых — только 3 поперечных гребня",
+        "Зубы настоящих мастодонтов вообще не имели твёрдой эмали и полностью состояли только из мягкого дентина и пульпы",
+        "Обе группы хоботных сохраняли совершенно одинаковые низкокоронковые зигодонтные зубы с широкими открытыми долинами"
+      ],
+      "correct_index": 0,
+      "explanation": "Мастодонты сохраняли консервативные низкокоронковые зигодонтные зубы (3 гребня на промежуточных молярах, без цемента), тогда как у слоновых развились высокие коронки со множеством пластин и цементом.",
+      "option_notes": [
+        null,
+        "До 30 пластин на М3 развилось у шерстистого мамонта (семейство Elephantidae), а не у мастодонтов.",
+        "Эмаль на зубах мастодонтов присутствовала, образуя острые режущие гребни.",
+        "У слоновых долины между пластинами заполнены цементом и не являются открытыми зигодонтными долинами."
+      ]
+    },
+    {
+      "id": "ex:slon-7-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. 4 (Mammutida): orthal compression in Phase I, lingual grinding in Phase II; гл. 5 (Elephantidae): fore-aft horizontal (proal) shearing mastication",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+      },
+      "type": "single_choice",
+      "prompt": "Чем механика жевания у мастодонтов отличалась от жевания настоящих слонов?",
+      "options": [
+        "Мастодонты сжимали пищу вертикально и перетирали её боковым движением, а слоны сдвигают нижнюю челюсть горизонтально вперёд",
+        "Мастодонты срезали жёсткую траву сдвигом челюсти вперёд, а настоящие слоны перетирают пищу только вбок",
+        "Обе группы хоботных совершали строго вертикальные дробящие удары зубами без какого-либо горизонтального смещения",
+        "Настоящие слоны вообще не пережёвывают растительную пищу зубами, полагаясь только на желудочное брожение"
+      ],
+      "correct_index": 0,
+      "explanation": "В первой фазе укуса мастодонты сжимали корм вертикально, а во второй перетирали вбок; у слоновых жевание перестроилось в мощный горизонтальный сдвиг вперёд (проальное срезание).",
+      "option_notes": [
+        null,
+        "Здесь направления движений перепутаны местами.",
+        "У обеих групп есть выраженная горизонтальная фаза (боковая у мастодонтов, продольная вперёд у слоновых).",
+        "Слоны тщательно измельчают пищу коренными зубами, а брожение идёт в слепой и ободочной кишке."
+      ]
+    },
+    {
+      "id": "ex:slon-7-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 18 (Todd & Roth, с. 194): U-shaped valleys maintain shearing function through most of tooth height; differential wear of enamel, dentine, cementum creates parallel cutting edges",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+      },
+      "type": "single_choice",
+      "prompt": "Какое преимущество даёт слоновым сочетание эмали, дентина и цемента с U-образными долинами между пластинами?",
+      "options": [
+        "Неравномерный износ слоёв постоянно поддерживает острые режущие гребни почти на всю высоту зуба",
+        "Толстый слой цемента делает жевательную поверхность мягкой, чтобы не травмировать дёсны",
+        "Глубокие U-образные долины позволяют коренным зубам расти непрерывно всю жизнь, как бивни",
+        "Такая сложная пластинчатая структура нужна исключительно для разгрызания твёрдых лесных орехов"
+      ],
+      "correct_index": 0,
+      "explanation": "Разная твёрдость эмали, дентина и цемента оставляет эмалевые петли выступающими над поверхностью, а параллельные U-образные долины сохраняют режущий рельеф на протяжении почти всего износа коронки.",
+      "option_notes": [
+        null,
+        "Цемент фиксирует пластины в единый блок и участвует в формировании режущего рельефа, а не смягчает укус.",
+        "Коренные зубы слоновых имеют конечный рост и сменяются по мере износа.",
+        "Пластинчатые зубы специализированы прежде всего для срезания абразивных злаков, а не орехов."
+      ]
+    },
+    {
+      "id": "ex:slon-7-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. 5 (с. 149): higher and anteroposteriorly shortened crania, loss of lower tusks, vertically aligned temporalis muscle",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 18 (с. 194): jaw brought into nearly perfect balance, constant occlusal force throughout forward power stroke (Maglio 1972)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем в эволюции слоновых череп стал высоким и укороченным, а нижняя челюсть лишилась бивней?",
+      "options": [
+        "Чтобы сдвинуть центр тяжести челюсти назад под вертикальную височную мышцу и уравновесить её при сдвиге вперёд",
+        "Чтобы освободить дополнительное место в черепе для увеличения объёма мозга вдвое за миллион лет",
+        "Чтобы уменьшить лобовое сопротивление при нырянии и добыче водных растений на дне озёр",
+        "Чтобы максимально увеличить ширину нижней челюсти для мощного бокового перетирания ветвей"
+      ],
+      "correct_index": 0,
+      "explanation": "Укорочение нижней челюсти и подъём свода черепа расположили волокна височной мышцы вертикально над венечным отростком и центром тяжести челюсти, обеспечив ровное усилие при проальном срезании.",
+      "option_notes": [
+        null,
+        "Высота черепа слоновых связана с пневматизацией костей и креплением мышц, а не с резким удвоением мозга.",
+        "Слоновые — сугубо наземные животные.",
+        "Боковое перетирание как раз сменилось продольным сдвигом вперёд."
+      ]
+    },
+    {
+      "id": "ex:slon-7-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 1, табл. 1.4 (с. 11): Forward or horizontal displacement of cheek teeth present in all known Neogene proboscideans, from mammutid through elephantid species",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+      },
+      "type": "single_choice",
+      "prompt": "Какой общий признак смены зубов объединяет мастодонтов (Mammutidae) и слоновых (Elephantidae)?",
+      "options": [
+        "Горизонтальное смещение щёчных зубов сзади вперёд по принципу медленного конвейера",
+        "Одновременная вертикальная смена всех молочных зубов на постоянные в ранней молодости",
+        "Полное отсутствие молочных зубов у новорождённых детёнышей",
+        "Сохранение всех шести пар коренных зубов в рабочем ряду одновременно"
+      ],
+      "correct_index": 0,
+      "explanation": "Горизонтальное смещение щёчных зубов — ключевое общее свойство всех неогеновых хоботных от мастодонтов до современных слонов.",
+      "option_notes": [
+        null,
+        "Вертикальная одновременная смена характерна для более древних эоценовых/олигоценовых форм, но не для мастодонтов и слоновых.",
+        "Молочные премоляры закладываются и функционируют в начале жизни.",
+        "В каждом квадранте челюсти одновременно работают не более 1–2 зубов, а не все 6."
+      ]
+    },
+    {
+      "id": "ex:slon-7-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. 1 и 5: expansion of C4 grasses in late Miocene Africa drove competition and evolution of elephantid grazing adaptations; Mammutidae remained conservative forest browsers",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+      },
+      "type": "single_choice",
+      "prompt": "Какой экологический сдвиг в позднем миоцене подтолкнул эволюцию пластинчатых зубов у предков слоновых?",
+      "options": [
+        "Распространение жёстких злаков в открытых ландшафтах, тогда как мастодонты оставались лесными потребителями ветвей",
+        "Полное и быстрое исчезновение всех цветковых растений в тропических лесах Старого Света",
+        "Вынужденный переход ранних слоновых к питанию исключительно рыбой и пресноводными моллюсками",
+        "Резкое глобальное потепление, превратившее всю сушу континентов в сплошные вязкие болота"
+      ],
+      "correct_index": 0,
+      "explanation": "Расширение открытых травянистых пространств с абразивными злаками С4 в позднем миоцене создало отбор на высококоронковые пластинчатые зубы, в то время как мастодонты сохранили лесную диету из ветвей и листвы.",
+      "option_notes": [
+        null,
+        "Цветковые растения не исчезали; изменилось соотношение лесов и открытых травянистых саванн.",
+        "Слоновые всегда оставались растительноядными.",
+        "Напротив, поздний неоген характеризовался нарастающей аридизацией и открытием ландшафтов."
+      ]
+    },
+    {
+      "id": "ex:slon-7-7-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 4, Box 4.1 (стр. 41) и Box 15.1 (стр. 239): fecal genotyping is vulnerable to allelic dropout; modified multi-tubes approach with PCR replicates",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "С какой технической проблемой сталкиваются генетики при выделении ДНК слонов из навоза и как её решают?",
+      "options": [
+        "ДНК полностью разрушается за секунды, поэтому пробы берут только под общим наркозом",
+        "Из-за малого числа копий возникает выпадение аллеля, поэтому делают повторные ПЦР",
+        "Растительная ДНК сливается с хромосомами слона, и её удаляют центрифугированием",
+        "Митохондриальная ДНК отсутствует в навозе, поэтому читают только Y-хромосому"
+      ],
+      "correct_index": 1,
+      "explanation": "В навозе мало целевой ДНК и она фрагментирована, из-за чего гетерозигота может выглядеть как гомозигота (allelic dropout). Надёжный генотип подтверждают серией повторных ПЦР-реакций.",
+      "option_notes": [
+        "Неинвазивный метод как раз позволяет изучать слонов без отлова и наркоза.",
+        null,
+        "ДНК растений и бактерий просто отсекают видоспецифичными праймерами.",
+        "Именно контрольный регион мтДНК (D-петлю) успешно амплифицируют из навоза."
+      ]
+    },
+    {
+      "id": "ex:slon-7-7-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. 7 (Loxodonta cyclotis): unidirectional hybridization of forest/hybrid females to savanna males dilutes forest nuclear alleles while retaining forest mtDNA",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. Proboscidea: cytonuclear dissociations — L. africana bulls recurrently backcrossing with female hybrids (e.g. at Garamba)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Почему у части внешне типичных саванных слонов находят митохондриальную ДНК лесных слонов?",
+      "options": [
+        "Из-за случайного загрязнения всех лабораторных проб ДНК лесных слонов",
+        "Потому что саванные и лесные слоны на самом деле полностью идентичны по ядерной ДНК",
+        "Из-за многократных скрещиваний гибридных самок с саванными самцами",
+        "Потому что митохондрии у слонов передаются исключительно от отца к сыну"
+      ],
+      "correct_index": 2,
+      "explanation": "При повторных обратных скрещиваниях лесных или гибридных самок с саванными самцами доля лесных ядерных генов размывается почти до нуля, но материнская мтДНК передаётся без изменений.",
+      "option_notes": [
+        "Цитоядерная диссоциация — реальный биологический феномен, подтверждённый по всей Африке.",
+        "По ядерным генам саванные и лесные слоны чётко разделены.",
+        null,
+        "У млекопитающих и слонов мтДНК наследуется строго по материнской линии."
+      ]
+    },
+    {
+      "id": "ex:slon-7-7-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. Proboscidea: Loxodonta pumilio populations are not thought to form a distinctive clade on morphological or molecular grounds (Debruyne et al. 2003b)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Что показали молекулярно-генетические исследования в отношении так называемого «карликового слона» (Loxodonta pumilio)?",
+      "options": [
+        "Он оказался самым древним отдельным видом, отделившимся от предков 10 млн лет назад",
+        "Он не образует отдельной генетической ветви и относится к обычным лесным слонам",
+        "Он представляет собой прямой гибрид африканского саванного и азиатского слонов",
+        "Он оказался одичавшей популяцией азиатских слонов, завезённой в Конго"
+      ],
+      "correct_index": 1,
+      "explanation": "Ни морфологические, ни молекулярные данные не выделяют L. pumilio в самостоятельную кладу — это локальные мелкие особи лесного слона (L. cyclotis).",
+      "option_notes": [
+        "Самостоятельность L. pumilio как отдельного вида была опровергнута.",
+        null,
+        "Единственный известный гибрид Loxodonta и Elephas родился в зоопарке Честера («Мотти»).",
+        "Азиатские слоны в дикой природе в Центральной Африке не обитают."
+      ]
+    },
+    {
+      "id": "ex:slon-7-7-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 4 (стр. 43–46): FST = 0.001 (p > 0.9) at 11 microsatellite loci; lack of nuclear differentiation due to male-mediated gene flow",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Почему слоны Килиманджаро и Амбосели почти не отличаются по ядерной ДНК (FST = 0,001), несмотря на разницу в размерах тела?",
+      "options": [
+        "Потому что самцы перемещаются между группами и переносят гены, а внешность зависит от среды",
+        "Потому что обе группы были искусственно завезены из одного национального парка ЮАР",
+        "Потому что у слонов вообще не бывает мутаций в ядерных микросателлитных локусах",
+        "Потому что молодые самки ежегодно переходят жить с горных лесов в саванну"
+      ],
+      "correct_index": 0,
+      "explanation": "Расселение самцов обеспечивает мощный поток ядерных генов между Килиманджаро и Амбосели, а меньший рост горных слонов связан с условиями среды и доступностью минералов, а не с генетической изоляцией.",
+      "option_notes": [
+        null,
+        "Обе популяции — коренные для Восточной Африки.",
+        "Микросателлиты как раз отличаются высокой частотой мутаций.",
+        "Самки саванных слонов обычно филопатричны и остаются в родных семьях."
+      ]
+    },
+    {
+      "id": "ex:slon-7-7-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 4 (стр. 43–46): KIL3 identical to KG2 in Kruger NP (~2,000 km away); repeated cycles of allopatry in refugia (~2.8 Ma cooling) followed by admixture",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Чем исследователи объясняют находку идентичного материнского гаплотипа (KIL3 / KG2) у слонов Килиманджаро и парка Крюгера в 2000 км друг от друга?",
+      "options": [
+        "Ежегодными сезонными миграциями семейных групп на расстояние более 2000 км",
+        "Повторяющимися климатическими циклами сжатия в рефугиумы и последующего расселения",
+        "Переносом митохондриальной ДНК кровососущими насекомыми между стадами",
+        "Тем, что все африканские слоны имеют абсолютно одинаковую последовательность D-петли"
+      ],
+      "correct_index": 1,
+      "explanation": "Климатические колебания после похолодания ~2,8 млн лет назад сменялись периодами изоляции в убежищах и последующего расширения ареалов с перемешиванием древних линий.",
+      "option_notes": [
+        "Материнские семьи слонов не совершают регулярных миграций на 2000 км.",
+        null,
+        "мтДНК передаётся только от матери потомству, а не переносчиками.",
+        "В одном только Амбосели и Килиманджаро выявлено несколько разных гаплотипов."
+      ]
+    },
+    {
+      "id": "ex:slon-7-7-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. 6 (Elephas maximus): divisible into three subspecies, with genetic variation suggesting two major clades with extensive past gene flow (Fernando et al. 2000)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Как соотносятся традиционные подвиды азиатского слона (Elephas maximus) и данные его митохондриальной генетики?",
+      "options": [
+        "Трём морфологическим подвидам строго соответствуют три полностью изолированные клады",
+        "При трёх описанных подвидах генетика выявляет две крупные клады со следами обмена генами",
+        "У азиатских слонов отсутствует какая-либо генетическая изменчивость по всему ареалу",
+        "Генетика полностью объединяет азиатского слона с африканским лесным в один подвид"
+      ],
+      "correct_index": 1,
+      "explanation": "Хотя традиционно выделяют три подвида E. maximus, генетические данные указывают на две основные клады, между которыми в прошлом происходил активный поток генов.",
+      "option_notes": [
+        "Генетические клады не совпадают один к одному с тремя морфологическими подвидами.",
+        null,
+        "Напротив, внутри E. maximus выявлены чётко различающиеся линии.",
+        "Elephas и Loxodonta — разные роды, разошедшиеся миллионы лет назад."
+      ]
+    },
+    {
+      "id": "ex:slon-8-3-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. 7: demise of Palaeoloxodon / E. recki complex during late Pleistocene mega-droughts; survival of L. africana and L. cyclotis due to dietary plasticity as mixed feeders/browsers",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/climate-change-and-range-shift-projections"
+      },
+      "type": "single_choice",
+      "prompt": "Почему современные африканские слоны пережили плейстоценовые мега-засухи, когда вымерли слоны группы Elephas recki / Palaeoloxodon?",
+      "options": [
+        "Они впадали в зимнюю спячку на несколько месяцев в период засухи",
+        "Они обладали пищевой пластичностью и могли переключаться на веточный корм",
+        "Они питались исключительно жёсткими степными злаками (C4-растениями)",
+        "Они мигрировали в Арктику и переждали потепление среди ледников"
+      ],
+      "correct_index": 1,
+      "explanation": "Специализированные пастбищные слоны (гипергразеры) оказались уязвимы при деградации травяных саванн, а предки L. africana и L. cyclotis выжили за счёт гибкого смешанного питания.",
+      "option_notes": [
+        "Слоны не впадают в спячку и нуждаются в корме и воде ежедневно.",
+        null,
+        "Именно узкая специализация на C4-злаках погубила группу Elephas recki.",
+        "Loxodonta оставались в Африке на протяжении всей своей эволюции."
+      ]
+    },
+    {
+      "id": "ex:slon-8-3-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-1988-memories",
+          "basis": "full_text",
+          "evidence_note": "стр. 241–242: conception rate fell from 29% (1974) and 8% (1975) to 0% (1976); no births for 16 months from July 1977 to Nov 1978",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/climate-change-and-range-shift-projections"
+      },
+      "type": "single_choice",
+      "prompt": "Как экстремальная засуха 1976 года в Амбосели повлияла на размножение самок слонов?",
+      "options": [
+        "Число зачатий выросло вдвое, чтобы компенсировать гибель взрослых",
+        "Зачатия упали до 0%, а потом 16 месяцев подряд не было ни одного рождения",
+        "Самки продолжали беременеть как обычно, но рассасывали плод на 10-м месяце",
+        "Размножение остановилось на десять лет во всём восточноафриканском регионе"
+      ],
+      "correct_index": 1,
+      "explanation": "При истощении жировых запасов у самок прекращались эстральные циклы: в 1976 году не произошло ни одного зачатия, что вызвало 16-месячный провал в рождаемости.",
+      "option_notes": [
+        "Подъём рождаемости («бэби-бум») начался только после окончания засухи и прихода дождей в 1977 году.",
+        null,
+        "Синтия Мосс прямо отмечает, что слоны не рассасывают плод, а перестают входить в эструс.",
+        "Уже через два месяца после дождей конца 1976 года самки начали снова приходить в эструс."
+      ]
+    },
+    {
+      "id": "ex:slon-8-3-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 6 (стр. 102–103): drought-impacted calves remained smaller for age for at least 10 years, with delayed age at first reproduction in females and later first musth in males",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/climate-change-and-range-shift-projections"
+      },
+      "type": "single_choice",
+      "prompt": "Какие долгосрочные последствия испытывают телята слонов, пережившие засуху в первые два года жизни?",
+      "options": [
+        "Они догоняют сверстников по росту уже к концу первого сезона дождей",
+        "Они остаются мельче сверстников минимум 10 лет и позже вступают в размножение",
+        "Они навсегда теряют способность мигрировать за пределы болот",
+        "Они вступают в первый муст и рожают потомство вдвое раньше нормы"
+      ],
+      "correct_index": 1,
+      "explanation": "30-летние данные по Амбосели показали, что нехватка молока и корма в первые два года жизни тормозит рост минимум на 10 лет и отодвигает возраст первых родов и первого муста.",
+      "option_notes": [
+        "Отставание в росте сохраняется как минимум первые 10 лет жизни.",
+        null,
+        "Миграционная способность сохраняется, но физическое развитие и зрелость задерживаются.",
+        "Напротив, половое созревание и первый муст наступают позже."
+      ]
+    },
+    {
+      "id": "ex:slon-8-3-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 2 (Box 2.1, стр. 19–20): Western & Van Praet (1973) showed rise in water table elevated saline solution into root zone, causing physiological drought; elephants were a catalyst",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-1988-memories",
+          "basis": "full_text",
+          "evidence_note": "стр. 308–309: over 90% of mature Acacia xanthophloea died due to salinity and rising water table",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/climate-change-and-range-shift-projections"
+      },
+      "type": "single_choice",
+      "prompt": "Что, согласно исследованиям в Амбосели, стало главной причиной гибели более 90% зрелых жёлтых акаций в бассейне парка?",
+      "options": [
+        "Массовые лесные пожары, вызванные молниями в сухой сезон",
+        "Подъём солёных грунтовых вод в зону корней, вызвавший «физиологическую засуху»",
+        "Завоз чужеродного жука-короеда с сельскохозяйственных плантаций Кении",
+        "Исключительно вытаптывание молодых побегов крупными стадами буйволов"
+      ],
+      "correct_index": 1,
+      "explanation": "Увеличение стока с Килиманджаро подняло уровень солёных грунтовых вод к корням деревьев, что нарушило их водный обмен; слоны лишь ускоряли гибель уже ослабевших акаций.",
+      "option_notes": [
+        "Главный фактор гибели старых акаций — гидрологический (засоление), а не пожары.",
+        null,
+        "Причина носит абиотический (гидрология и солёность), а не энтомологический характер.",
+        "Влияние травоядных было катализатором, но не первопричиной гибели старых деревьев."
+      ]
+    },
+    {
+      "id": "ex:slon-8-3-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 4 (стр. 48): protecting Kilimanjaro–Amboseli corridor maintains genetic exchange and capacity to find food in the face of a changing climate",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/climate-change-and-range-shift-projections"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем природоохранные планы настаивают на сохранении открытых коридоров (например, между Килиманджаро и Амбосели) при изменении климата?",
+      "options": [
+        "Чтобы полностью отделить горные популяции от равнинных и не допускать смешения",
+        "Чтобы слоны могли находить корм в засухи и поддерживать обмен генами между стадами",
+        "Чтобы полностью вытеснить слонов из национальных парков на земли земледельцев",
+        "Чтобы остановить естественное движение грунтовых вод и засоление саванны"
+      ],
+      "correct_index": 1,
+      "explanation": "Открытые коридоры позволяют стадам гибко смещаться вслед за дождями и ресурсами при климатических сдвигах и защищают малые группы от инбридинга.",
+      "option_notes": [
+        "Изоляция, наоборот, ведёт к «воронке вымирания» из-за инбридинга.",
+        null,
+        "Коридоры снижают конфликты, направляя перемещения в обход посевов.",
+        "Миграционные коридоры животных не управляют уровнем грунтовых вод."
+      ]
+    },
+    {
+      "id": "ex:slon-8-3-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "гл. 1: Wen Huanran argued climate cooling was prime cause of elephant retreat in China; Elvin emphasized human deforestation and agriculture",
+          "verified": true
+        },
+        {
+          "source_id": "src:conservation/elvin-2004-retreat",
+          "basis": "full_text",
+          "evidence_note": "гл. 2: even in warmer periods (700–200 BCE) elephant population barely recovered north due to protracted war with human farmers",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/conservation/climate-change-and-range-shift-projections"
+      },
+      "type": "single_choice",
+      "prompt": "В чём главное расхождение между Вэнь Хуаньжанем и Марком Элвином о причинах отступления диких слонов в Китае на юг?",
+      "options": [
+        "Вэнь отрицает сам факт существования слонов в Китае, а Элвин признаёт только Юньнань",
+        "Вэнь считает главной причиной похолодание климата, а Элвин — вырубку лесов и земледелие",
+        "Вэнь винит только охоту ради бивней, а Элвин — исключительно вулканические зимы",
+        "Оба автора считают, что слонов из северного Китая вытеснили африканские виды"
+      ],
+      "correct_index": 1,
+      "explanation": "Оба исследователя признают роль и климата, и человека, но Вэнь ставит на первое место общее похолодание за 7000 лет, а Элвин — «войну с земледелием», не дававшую слонам вернуться даже в тёплые эпохи.",
+      "option_notes": [
+        "Вэнь Хуаньжань как раз нанёс на карту 90 точек с находками слонов по всему Китаю.",
+        null,
+        "Оба автора рассматривают сочетание климатического сдвига и антропогенного давления.",
+        "В Китае обитал азиатский слон (Elephas maximus), без конкуренции с африканскими."
+      ]
+    },
+    {
+      "id": "ex:slon-9-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-1988-memories",
+          "basis": "full_text",
+          "evidence_note": "стр. 291: conjunction of the ivory trade and slavery — traders captured men and women to carry tusks to the coast and then sold the people into slavery",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 21: exploitation reached peaks during 18th–19th centuries in association with the traffic in human slaves",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-ivory-trade-and-exploitation"
+      },
+      "type": "single_choice",
+      "prompt": "Каким образом торговля слоновой костью в Восточной Африке XIX века была связана с работорговлей?",
+      "options": [
+        "Караваны захватывали людей для переноски бивней к побережью, а затем продавали их в рабство",
+        "Рабов нанимали только для охраны национальных парков от европейских охотников",
+        "Торговцы костью полностью выкупали и освобождали всех невольников вдоль караванных путей",
+        "Слонов использовали вместо кораблей для перевозки людей через пустыню Сахара"
+      ],
+      "correct_index": 0,
+      "explanation": "Две торговли подпитывали друг друга: захваченные люди служили носильщиками тяжёлых бивней до побережья, после чего их продавали как рабов.",
+      "option_notes": [
+        null,
+        "Напротив, работорговля и добыча бивней усиливали друг друга.",
+        "Торговцы не освобождали невольников, а продавали их на побережье.",
+        "Речь шла о пеших караванах в Восточной Африке, а не о переходах через Сахару."
+      ]
+    },
+    {
+      "id": "ex:slon-9-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/elvin-2004-retreat",
+          "basis": "full_text",
+          "evidence_note": "доклад из Чжанчжоу (конец XII в.): пока чиновники требовали бивни и ноги в налог, крестьяне терпели урон; когда бивни разрешили оставлять себе, их стали убивать",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-ivory-trade-and-exploitation"
+      },
+      "type": "single_choice",
+      "prompt": "Почему в Китае XII века (округ Чжанчжоу) отмена налога на бивни привела к росту охоты на слонов?",
+      "options": [
+        "Крестьяне раньше не трогали слонов из-за сдачи бивней чиновникам, а с разрешением оставлять кость продажа окупала риск",
+        "Чиновники раздали всем горным деревням бесплатные арбалеты и обязали каждого жителя убить по слону",
+        "Слоны после отмены налога перестали выходить в леса и начали постоянно жить внутри городских стен",
+        "Власти ввели прямой запрет на выращивание зерна и заставили крестьян перейти на торговлю костью"
+      ],
+      "correct_index": 0,
+      "explanation": "Самой по себе защиты полей было недостаточно, чтобы рисковать при охоте: решающим стимулом стала возможность продавать добытые бивни с выгодой для себя.",
+      "option_notes": [
+        null,
+        "В источнике речь идёт именно о возвращении бивней охотникам, а не о раздаче оружия.",
+        "Набеги на поселения происходили из-за вырубки лесов, а не из-за налоговой реформы.",
+        "Крестьяне по-прежнему жили земледелием, а кость стала дополнительным доходом."
+      ]
+    },
+    {
+      "id": "ex:slon-9-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-1988-memories",
+          "basis": "full_text",
+          "evidence_note": "стр. 295–296: mean tusk weight imported into Japan dropped from 35.8 pounds in 1979 to 21.3 pounds in 1982; 70,000 elephants slaughtered for 800+ tons",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 32: major drop in mean tusk weight reflected destruction of the males and older females",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-ivory-trade-and-exploitation"
+      },
+      "type": "single_choice",
+      "prompt": "О чём свидетельствовало падение среднего веса бивня, ввозимого в Японию, с 35,8 фунта (1979) до 21,3 фунта (1982)?",
+      "options": [
+        "О том, что слоны в Африке массово сбросили старые тяжёлые бивни из-за засухи и болезни",
+        "О том, что браконьеры выбили старых самцов и матриархов и переключились на молодых слонов",
+        "О том, что японские резчики отказались от крупных бивней и сами просили присылать мелкие",
+        "О том, что таможня начала взвешивать только один бивень из пары вместо обоих сразу"
+      ],
+      "correct_index": 1,
+      "explanation": "Бивни растут всю жизнь, поэтому крупные экземпляры принадлежат старым слонам. Когда их выбивают, поставщикам приходится убивать всё больше молодых животных с лёгкими бивнями.",
+      "option_notes": [
+        "Бивни не сбрасываются, как рога у оленей, а растут пожизненно.",
+        null,
+        "Напротив, японские мастера ценили крупные бивни дороже за фунт.",
+        "Снижение веса зафиксировано для одного бивня в учётных данных IUCN."
+      ]
+    },
+    {
+      "id": "ex:slon-9-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 36, стр. 482–483: limited legal trade facilitates laundering of illegal ivory; unregulated domestic markets are principal drivers of poaching",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Concerns that legal trade would stimulate markets and provide a cover for laundering of illicit ivory led to MIKE",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-ivory-trade-and-exploitation"
+      },
+      "type": "single_choice",
+      "prompt": "Почему сторонники полного запрета торговли костью возражают даже против ограниченных легальных продаж запасов?",
+      "options": [
+        "Из-за того, что старые запасы со временем теряют прочность и не подходят для резьбы",
+        "Из-за того, что легальные продажи и слабый надзор облегчают отмывание нелегальной кости",
+        "Из-за того, что африканские страны вообще не имеют права собирать бивни павших слонов",
+        "Из-за того, что CITES полностью запрещает использование любых синтетических заменителей"
+      ],
+      "correct_index": 1,
+      "explanation": "Наличие легального канала и слабо контролируемых внутренних рынков позволяет маскировать («отмывать») браконьерские бивни под законные запасы и стимулирует спрос.",
+      "option_notes": [
+        "Возражения связаны с рынками и браконьерством, а не с качеством кости.",
+        null,
+        "Государства собирают бивни естественно умерших слонов, но спорят о праве их продавать.",
+        "Напротив, отказ от кости сопровождается переходом на другие материалы."
+      ]
+    },
+    {
+      "id": "ex:slon-9-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 36, стр. 480: In Periyar Tiger Reserve, adult male:female sex ratio changed from 1:6 to 1:122 (1969–1989)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-ivory-trade-and-exploitation"
+      },
+      "type": "single_choice",
+      "prompt": "К какому демографическому последствию привело браконьерство ради бивней в южноиндийском заповеднике Перияр в 1969–1989 годах?",
+      "options": [
+        "К резкому смещению соотношения полов у взрослых слонов от 1:6 к 1:122 в пользу самок",
+        "К полному исчезновению всех самок при сохранении прежнего числа крупных самцов",
+        "К выравниванию численности самцов и самок ровно 1:1 из-за отстрела старых коров",
+        "К появлению бивней у всех новорождённых самок азиатского слона в следующем поколении"
+      ],
+      "correct_index": 0,
+      "explanation": "У азиатских слонов бивни бывают только у самцов, поэтому браконьеры избирательно выбивали именно самцов-бивненосцев, вызвав крайний перекос полов.",
+      "option_notes": [
+        null,
+        "Выбивали именно самцов, так как у самок азиатских слонов бивней обычно нет.",
+        "Перекос, напротив, усилился в двадцать раз (с 1:6 до 1:122).",
+        "Селективное давление ведёт к увеличению доли безбивневых самцов (махна), а не бивневых самок."
+      ]
+    },
+    {
+      "id": "ex:slon-9-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "гл. 2 (Arthaśāstra): kill anyone slaying an elephant; someone bringing the ivory of an elephant that has perished naturally should be given a reward in coined money",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-ivory-trade-and-exploitation"
+      },
+      "type": "single_choice",
+      "prompt": "Как древнеиндийский трактат «Артхашастра» совмещал охрану диких слонов с потребностью в слоновой кости?",
+      "options": [
+        "Запрещал иметь любую кость даже во дворце и сжигал все найденные в лесу бивни",
+        "Предписывал казнить за убийство слона, но платил награду за бивни слонов, умерших естественно",
+        "Разрешал охотиться ради бивней только на старых самок, оставляя всех самцов для армии",
+        "Обязывал лесных жителей спиливать бивни у живых диких слонов каждые два года"
+      ],
+      "correct_index": 1,
+      "explanation": "Закон жёстко карал убийство живого слона, но поощрял сбор бивней от естественно погибших животных денежной наградой.",
+      "option_notes": [
+        "Бивни от естественно погибших слонов ценились и принимались за вознаграждение.",
+        null,
+        "У азиатских самок бивней обычно нет, а убийство слона в лесу каралось смертью.",
+        "Подпиливание кончиков бивней применялось позже у ручных рабочих слонов, а не у диких."
+      ]
+    },
+    {
+      "id": "ex:slon-9-7-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "гл. 3: caturaṅga-bala — army of four parts: foot soldier, horse, chariot, and elephant",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/war-elephants-history-tactics-and-veterinary"
+      },
+      "type": "single_choice",
+      "prompt": "Какие четыре рода войск входили в древнеиндийскую «четвероногую» армию (чатуранга)?",
+      "options": [
+        "Пехота, конница, боевые верблюды и осадные башни",
+        "Пехота, конница, колесницы и боевые слоны",
+        "Лучники, гребной флот, колесницы и обозные быки",
+        "Слоны, тяжёлая пехота, сапёры и артиллерия"
+      ],
+      "correct_index": 1,
+      "explanation": "После изобретения боевого слона около 1000 г. до н.э. к трём прежним родам войск (пехота, конница, колесницы) добавили слонов, образовав четырёхчастную чатурангу.",
+      "option_notes": [
+        "Верблюдов использовали в безводных районах, но в классическую чатурангу они не входили.",
+        null,
+        "Флот и быки относились к снабжению, а не к четырём боевым «ногам» армии.",
+        "Артиллерия появилась на полторы тысячи лет позже."
+      ]
+    },
+    {
+      "id": "ex:slon-9-7-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "гл. 2: War elephants were sometimes given wine before battles to promote the desired combativeness of musth by artificial means",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/war-elephants-history-tactics-and-veterinary"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем боевым слонам в древности и средневековье нередко давали вино перед сражением?",
+      "options": [
+        "Чтобы искусственно вызвать ярость и агрессию, сходную с состоянием муста",
+        "Чтобы усыпить слона и бесшумно переправить его через глубокую реку",
+        "Чтобы полностью остановить кровотечение из ран от вражеских стрел",
+        "Чтобы слон перестал различать запахи лошадей и не пугался конницы"
+      ],
+      "correct_index": 0,
+      "explanation": "Самец в мусте был самым грозным бойцом, но не всегда находился в этой фазе в день битвы, поэтому агрессивность стимулировали вином или специальными снадобьями.",
+      "option_notes": [
+        null,
+        "Напротив, от слона требовались неистовый напор и боевое возбуждение.",
+        "Вино не останавливает кровотечение — его давали до боя как стимулятор.",
+        "Слон пугал чужую конницу своим видом и запахом, а не наоборот."
+      ]
+    },
+    {
+      "id": "ex:slon-9-7-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "гл. 2 и 6: early epic warriors rode bareback; Goukowsky suggests the tower (howdah) was invented in Hellenistic kingdoms because riders had difficulty keeping their seat",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/war-elephants-history-tactics-and-veterinary"
+      },
+      "type": "single_choice",
+      "prompt": "Что показывают ранние индийские эпосы и скульптура Санчи о посадке воинов на боевых слонах?",
+      "options": [
+        "Воины с самого начала сидели в высоких деревянных башнях (хаудах) по десять человек",
+        "Ранние воины ездили без башни и седла, держась коленями, а башня появилась позже",
+        "На спине слона никогда не ездил человек: воины шли только пешком позади него",
+        "Первые башни делали из литой бронзы ещё в ведийскую эпоху около 1400 года до н.э."
+      ],
+      "correct_index": 1,
+      "explanation": "Вопреки распространённому мифу, в ранней Индии воины сражались без хауды, а боевая башня появилась позже (вероятно, у эллинистических правителей для неумелых всадников).",
+      "option_notes": [
+        "Наличие хауды с самого начала — ошибочное допущение в части литературы.",
+        null,
+        "На слоне сидел погонщик и воины-метатели, державшиеся за ременную сбрую.",
+        "В 1400 г. до н.э. ещё не было даже самого боевого слона."
+      ]
+    },
+    {
+      "id": "ex:slon-9-7-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "гл. 2 и 6 (Polybius at Raphia): tusks interlocked, push head-to-head until strongest pushes aside the other's trunk and gores him in the flank",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/war-elephants-history-tactics-and-veterinary"
+      },
+      "type": "single_choice",
+      "prompt": "Как, по свидетельству Полибия о битве при Рафии, сражались друг с другом боевые слоны противоборствующих армий?",
+      "options": [
+        "Они сцеплялись бивнями, толкались лбами, отводили чужой хобот и кололи соперника в бок",
+        "Они останавливались в ста метрах друг от друга и перебрасывались камнями с помощью хобота",
+        "Они всегда поворачивались хвостами и отступали, избегая любого столкновения",
+        "Они ложились на бок перед строем пехоты, образуя живой щит от вражеских стрел"
+      ],
+      "correct_index": 0,
+      "explanation": "Схватка боевых слонов точно воспроизводила природное поведение диких самцов в мусте: лобовое давление с переплетением бивней и последующий удар в фланг развернувшегося противника.",
+      "option_notes": [
+        null,
+        "В источнике описано именно прямое лобовое столкновение, а не метание камней.",
+        "При Рафии отступили более слабые африканские слоны Птолемея, но схватка велась именно лоб в лоб.",
+        "Слоны не использовались как неподвижные лежачие щиты."
+      ]
+    },
+    {
+      "id": "ex:slon-9-7-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "гл. 7, стр. 294–295: elephants trained to gunfire and carried gaj-nal cannon, but as cannon and musketry grew in power and accuracy, elephant became easy target",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "basis": "full_text",
+          "evidence_note": "стр. xliv: timidity at the sound of fire arms suffices to show elephant is out of place in any draught Battery brought to the front",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/war-elephants-history-tactics-and-veterinary"
+      },
+      "type": "single_choice",
+      "prompt": "Почему появление пороха не сразу вытеснило боевых слонов, но в итоге положило конец их боевому применению?",
+      "options": [
+        "Слонов сперва приучали к выстрелам и ставили на них пушки, но точные ружья и орудия сделали их мишенью",
+        "Слоны мгновенно вымерли от дыма первого же порохового залпа в середине XVI века",
+        "Металлическая броня на хауде оказалась настолько тяжёлой, что слоны не могли встать с земли",
+        "Индийские правители сами запретили слонов сразу после изобретения фитильного ружья"
+      ],
+      "correct_index": 0,
+      "explanation": "До начала XVIII века слонов ещё приучали к шуму огня, вооружали лёгкими пушками гадж-нал и защищали бронелистами, но рост точности артиллерии сделал их слишком уязвимыми.",
+      "option_notes": [
+        null,
+        "Слоны продолжали участвовать в сражениях с огнестрельным оружием ещё два столетия.",
+        "Бронированные хауды ('imāri) реально применялись, проблема была в убойной силе ядер и пуль.",
+        "Правители долго продолжали ездить на слонах в бою, пока Надир-шах не высмеял эту практику как превращение полководца в мишень."
+      ]
+    },
+    {
+      "id": "ex:slon-9-7-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "basis": "full_text",
+          "evidence_note": "стр. 54–62, xliv: ulceration of forehead from ankus, sore back/galls (Bengal Commissariat Code Para 1785: not to be used on the march), abscess in the foot",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 1, стр. 4: Kadol Etha (161–137 B.C.) treated for wounds from molten metal; Hastiayurveda and Gajasastra",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/war-elephants-history-tactics-and-veterinary"
+      },
+      "type": "single_choice",
+      "prompt": "Какое правило действовало в XIX веке для армейских слонов с натёртостями спины (galls) от вьючных подушек?",
+      "options": [
+        "На них нагружали вдвое больший вес, чтобы прижать рану и остановить кровь",
+        "Их запрещалось использовать на марше, заменяя каждый вьюк тремя верблюдами или повозками",
+        "Их немедленно отпускали в дикий лес без лечения на три месяца",
+        "Им вырывали все коренные зубы, чтобы снизить общий вес тела животного"
+      ],
+      "correct_index": 1,
+      "explanation": "По Бенгальскому интендантскому кодексу (параграф 1785), слонов с натёртостями спины запрещалось ставить в поход: их груз перекладывали на трёх верблюдов или повозку с волами.",
+      "option_notes": [
+        "При натёртостях спины требовалось немедленно снять вьючную подушку и груз.",
+        null,
+        "Животных оставляли в лагере на лечении с промыванием и защитой ран от пыли.",
+        "Зубы не имеют никакого отношения к натёртостям спины."
+      ]
+    },
+    {
+      "id": "ex:slon-9-8-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "Trautmann (2015): to avoid the substantial dietary expenses of those first twenty years, young elephants were left in the wild and captured when they were ripe for work.",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Fowler & Mikota (2006), гл. 2 (стр. 15) и гл. 37: elephants in human service remain trained wild animals... historically, captive populations have never been self-sustaining.",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-anthropology-and-cultural-domestication"
+      },
+      "type": "single_choice",
+      "prompt": "Почему в Азии исторически предпочитали ловить диких слонов, а не разводить их в неволе как домашний скот?",
+      "options": [
+        "Потому что азиатские слоны биологически не способны размножаться в неволе",
+        "Кормить слонёнка около двадцати лет до рабочей силы было экономически невыгодно",
+        "Потому что законы всех древних царств запрещали содержание самок",
+        "Потому что рождённые в неволе слонята не имели хобота и бивней"
+      ],
+      "correct_index": 1,
+      "explanation": "Содержание молодого слона первые двадцать лет до достижения рабочего возраста требовало огромных затрат на корма, поэтому дешевле было поймать в лесу уже взрослое животное.",
+      "option_notes": [
+        "Слоны способны размножаться в неволе, но из-за тяжёлой работы и стресса темп рождаемости не покрывал убыль.",
+        null,
+        "Напротив, в лесозаготовках и на службе самок часто ценили за более спокойный нрав.",
+        "Все слонята рождаются с нормальной анатомией вида."
+      ]
+    },
+    {
+      "id": "ex:slon-9-8-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "Trautmann (2015): Toke Gale puts the rate at 12.4 per cent... Khyne U Mar puts the mortality rate for kheddah capture much higher, at 30.1... both were banned by the Myanmar government in 1985.",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-anthropology-and-cultural-domestication"
+      },
+      "type": "single_choice",
+      "prompt": "Почему правительство Мьянмы в 1985 году запретило традиционный отлов слонов загоном «кхедда» и арканом «мела-шикар»?",
+      "options": [
+        "Из-за высокой смертности пойманных слонов (от 12,4% до 30,1% по разным оценкам)",
+        "Из-за полного исчезновения лесов и перехода всей страны на транспортные вертолёты",
+        "Потому что ручные слоны отказались участвовать в загоне диких сородичей",
+        "Потому что все дикие слоны в стране к этому моменту были одомашнены"
+      ],
+      "correct_index": 0,
+      "explanation": "Загон в тесный частокол и жёсткая фиксация приводили к тяжёлым травмам и высокой гибели животных, поэтому от них отказались в пользу химической иммобилизации дротиками.",
+      "option_notes": [
+        null,
+        "Лесозаготовки с участием слонов в Мьянме продолжились, изменился именно способ их отлова.",
+        "Обученные слоны (кунки) активно использовались в операциях по отлову.",
+        "В лесах Мьянмы сохранялись тысячи диких слонов."
+      ]
+    },
+    {
+      "id": "ex:slon-9-8-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Fowler & Mikota (2006), гл. 2 (стр. 18) и гл. 35 (стр. 454): Elephant Training Centers in Sumatra... neither the intended uses nor anticipated revenues have been realized... many do not survive.",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "The Amboseli Elephants (2011): The so-called Tuli Debacle in 1998 in which 30 calves were abducted from their families... lasting trauma and abnormal behavior.",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-anthropology-and-cultural-domestication"
+      },
+      "type": "single_choice",
+      "prompt": "Что показали индонезийские центры обучения (ETC) и дело Тули 1998 года о попытках решать конфликты или пополнять неволю отловом?",
+      "options": [
+        "Отлов быстро окупается и полностью снимает конфликты слонов с фермерами",
+        "Отлов приносит высокую смертность, травмы, убытки и долгую психологическую травму",
+        "Пойманные в природе африканские телята забывают семью уже через три дня",
+        "Все конфликтные слоны после обучения стали патрулировать заповедники с прибылью"
+      ],
+      "correct_index": 1,
+      "explanation": "Центры на Суматре оказались убыточными и переполненными травмированными животными, а отрыв африканских телят от семей в деле Тули вызывал долгую психологическую травму и вспышки агрессии.",
+      "option_notes": [
+        "Ожидаемых доходов индонезийские центры не принесли и стали тяжёлым бременем для бюджета.",
+        null,
+        "Напротив, разлука с семьёй вызывает длительную депрессию, нарушения развития и агрессию.",
+        "Лишь небольшое число слонов удалось задействовать в патрулировании парков."
+      ]
+    },
+    {
+      "id": "ex:slon-9-8-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Fowler & Mikota (2006), гл. 2 (стр. 20): After the initial breaking in period, it usually takes another 6 months for the elephant to accept the mahout riding on its neck and to respond to about 30 basic commands.",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-anthropology-and-cultural-domestication"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько времени в среднем занимала базовая подготовка слона после начального приручения, чтобы он слушался махаута на шее?",
+      "options": [
+        "Около одной недели интенсивных занятий без участия ручных слонов",
+        "Около шести месяцев для усвоения примерно тридцати базовых команд",
+        "Ровно пять лет в полной изоляции без выхода на пастбище и купание",
+        "Не более двух дней, поскольку слоны от рождения знают команды"
+      ],
+      "correct_index": 1,
+      "explanation": "После начальной фазы «ломки» обычно требовалось около шести месяцев на освоение ~30 базовых команд, а подготовка к сложной работе в лесу занимала ещё 2–3 года.",
+      "option_notes": [
+        "За неделю проходила лишь первичная стадия подчинения и знакомства с основным погонщиком.",
+        null,
+        "Наоборот, после первых дней слона водили купаться в сопровождении двух обученных слонов.",
+        "Команды формируются длительным обучением и повторением."
+      ]
+    },
+    {
+      "id": "ex:slon-9-8-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Fowler & Mikota (2006), гл. 5 (стр. 52–53): Protected contact... protective barriers and careful positioning... food as a primary reinforcement vs Free contact... ankus.",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "basis": "full_text",
+          "evidence_note": "Steel (1885), стр. xlii–xliii: Mahouts make their elephants' comfort and convenience subservient to their own... mis-appropriation of food... cruel goading.",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-anthropology-and-cultural-domestication"
+      },
+      "type": "single_choice",
+      "prompt": "Чем «защищённый контакт» в современных зоопарках отличается от традиционного «свободного контакта»?",
+      "options": [
+        "В защищённом контакте человек и слон разделены барьером, а обучение идёт за еду",
+        "В защищённом контакте персонал никогда не подходит к вольеру и не лечит ноги",
+        "В защищённом контакте багор (анкус) заменяют на длинные железные копья",
+        "В защищённом контакте слонов приучают к работе с помощью лишения воды и сна"
+      ],
+      "correct_index": 0,
+      "explanation": "При защищённом контакте кипер и слон не находятся в одном пространстве без преграды, а нужные для осмотра движения (например, подача ноги) подкрепляются пищевым вознаграждением.",
+      "option_notes": [
+        null,
+        "Стратегия «без контакта вообще» признана неприемлемой, так как не позволяет безопасно осматривать и лечить слона.",
+        "В защищённом контакте отказываются от физического доминирования багром в общем пространстве.",
+        "Лишение воды и сна — метод традиционной жёсткой «ломки», запрещённый современными стандартами."
+      ]
+    },
+    {
+      "id": "ex:slon-9-8-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Fowler & Mikota (2006), гл. 2 (стр. 18), гл. 8 (стр. 87), гл. 35 (стр. 453): Laws were enacted to protect Thailand's remaining forests in 1989, resulting in loss of employment for 70%... Traditional mahoutship is in crisis.",
+          "verified": true
+        },
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "Trautmann (2015): half the timber elephants and their mahouts were thrown out of work suddenly by legislation banning logging. They became begging elephants in the cities.",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/culture/historical-anthropology-and-cultural-domestication"
+      },
+      "type": "single_choice",
+      "prompt": "К каким последствиям привёл запрет лесозаготовок в Таиланде (1989) и упадок традиционной системы махаутов?",
+      "options": [
+        "Все бывшие рабочие слоны были успешно выпущены в национальные парки без потерь",
+        "70% рабочих слонов потеряли работу, многие ушли в города, а навыки стали исчезать",
+        "Зарплаты махаутов выросли в десять раз и привлекли тысячи молодых учеников",
+        "Дикие популяции Таиланда за пять лет выросли до ста тысяч голов"
+      ],
+      "correct_index": 1,
+      "explanation": "Внезапный запрет вырубки оставил 70% лесозаготовительных слонов без работы, вынудив погонщиков уходить в города с плохими условиями содержания, в то время как молодые люди перестали перенимать профессию.",
+      "option_notes": [
+        "Выпуск взрослых рабочих слонов, привыкших к людям, в природу часто невозможен из-за конфликтов и потери навыков.",
+        null,
+        "Напротив, низкий доход и тяжесть труда отпугивают молодёжь, разрушая преемственность от отца к сыну.",
+        "Численность слонов в стране, наоборот, резко сократилась по сравнению с XIX веком."
+      ]
     }
   ],
   "terms": [

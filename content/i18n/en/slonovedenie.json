@@ -9215,6 +9215,1224 @@
           "The term refers to long-term loss of a stable family unit, not brief play separation."
         ]
       }
+    },
+    {
+      "id": "lsn:slon-7-5",
+      "src_hash": "3d95ae9f21f2",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "How the Trunk Evolved",
+        "cards": [
+          {
+            "heading": "Why a Giant Needed a 'Third Hand'",
+            "body": "The earliest proboscideans, such as Eritherium and Phosphatherium (weighing 10–15 kg, about the size of a dog), lived around 60–55 million years ago and had neither a trunk nor long tusks. As their descendants grew into giants over 4 meters tall at the shoulder, the head with massive tusks became too heavy and the neck shortened for better mechanical leverage. Because a short neck could not reach the ground, the upper lip and nose fused and elongated into a mobile trunk—the same fusion seen in late fetal development."
+          },
+          {
+            "heading": "How Skulls Reveal an Ancient Trunk",
+            "body": "Soft tissues rarely fossilize, so paleontologists infer the presence of a trunk from cranial landmarks. A well-developed proboscis is indicated by an elevated single external nasal opening, contact between the premaxillae and frontal bones, an ascending premaxillary process supporting the nasal cartilage, and enlarged infraorbital canals on both sides of the face. Phosphatherium and the semi-aquatic Moeritherium lacked a trunk, having only muscular mobile lips. Numidotherium likely had a short, tapir-like proboscis, while in Palaeomastodon and Phiomia the nares had already retracted."
+          },
+          {
+            "heading": "Not Cartilage, but a Muscular Hydrostat",
+            "body": "Unlike the elongated snout of certain insectivores (such as elephant shrews, Macroscelides), which is supported by a long nasal cartilage, the elephant trunk contains no bones and consists of muscular and connective tissue. In elephants, nasal cartilages remain only as valves at the entrance to the bony nares. In 1849, French anatomist Georges Cuvier estimated about 40,000 muscles in the trunk. However, detailed histological counts on an Asian elephant named Iki revealed roughly 150,000 muscle fascicles—nearly four times Cuvier's estimate."
+          },
+          {
+            "heading": "Fascicle Architecture and Convergence in Deinotheres",
+            "body": "Trunk muscles form a complex three-dimensional network: superficial longitudinal bundles raise and lower the organ, while deep radiating and transverse muscles surround two nasal passages. Near the skull, these passages curve and expand into distensible pouches that hold water in the external trunk, and can be sealed by muscles and cartilage at the skull entrance. Trunk evolution coincided with hyoid modifications for pharyngeal water storage and infrasonic communication. Extinct deinotheres likely evolved a shorter trunk independently, lacking the characteristic premaxillary process."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-5-01",
+      "src_hash": "5dddbd93a924",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did the neck of early proboscideans shorten rather than lengthen to the ground as body size increased?",
+        "options": [
+          "A massive skull with tusks required a short neck for mechanical leverage, while the fused nose and upper lip elongated to reach the ground",
+          "Neck elongation is impossible in placental mammals with seven cervical vertebrae, so evolution favored skull enlargement",
+          "A long neck would have blocked the pharyngeal pouch while swimming and prevented elephants from crossing wide rivers",
+          "The neck shortened due to a shift toward nocturnal activity and hiding from predators in dense forests"
+        ],
+        "explanation": "Supporting a heavy head with large tusks was mechanically more efficient on a short neck, leaving the elongated trunk to gather food and water from the ground.",
+        "option_notes": [
+          null,
+          "Seven cervical vertebrae do not prevent elongation (as seen in giraffes); proboscideans shortened the neck for leverage.",
+          "Neck shortening reflects terrestrial biomechanics rather than swimming.",
+          "The sources make no link between neck length and nocturnal habits."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-5-02",
+      "src_hash": "72254ce79853",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which cranial features tell paleontologists that an extinct proboscidean possessed a well-developed trunk?",
+        "options": [
+          "An elevated nasal opening, premaxilla-frontal contact, a process for nasal cartilage, and large infraorbital canals",
+          "An elongated nasal bone extending all the way to the tip of the snout to support the trunk musculature",
+          "Complete fusion of all cervical vertebrae into a single bone alongside the total loss of upper tusks",
+          "A continuous internal bony septum running inside the trunk itself nearly all the way to its tip"
+        ],
+        "explanation": "A retracted and elevated external naris, premaxilla-to-frontal contact, an ascending process for the mesethmoid cartilage, and enlarged infraorbital canals for nerves and vessels indicate a true trunk.",
+        "option_notes": [
+          null,
+          "In fact, nasal bones shorten and retract as a trunk evolves.",
+          "Cervical vertebrae remain separate, and tusks co-evolved alongside the trunk.",
+          "There are no bones inside an elephant's trunk."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-5-03",
+      "src_hash": "dc680869d7b1",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do fossil skulls of early proboscideans—Phosphatherium and Moeritherium—reveal about their trunks?",
+        "options": [
+          "They did not yet have a true trunk, though their facial anatomy points to a mobile upper lip",
+          "Both already possessed a full-length trunk reaching the ground",
+          "Moeritherium had a long trunk that later disappeared in Palaeomastodon",
+          "Their trunks rested on elongated lower incisors instead of muscles"
+        ],
+        "explanation": "In early Eocene Phosphatherium and semi-aquatic Moeritherium, the nasal opening was not elevated posteriorly, indicating only a prehensile, muscular upper lip.",
+        "option_notes": [
+          null,
+          "Early Eocene and early Oligocene forms had not yet evolved a long proboscis.",
+          "By contrast, Palaeomastodon shows clear retraction of the nasal aperture.",
+          "Moeritherium's lower incisors were used to crop aquatic vegetation, not to support a trunk."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-5-04",
+      "src_hash": "4fc0dca40909",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the internal anatomy of an elephant's trunk fundamentally differ from the long snout of elephant shrews (Macroscelides)?",
+        "options": [
+          "An elephant's trunk is made of muscle and connective tissue without a full-length supporting cartilage, and cartilages act only as valves at the skull",
+          "Elephants have a flexible continuous cartilaginous rod running from the forehead to the trunk tip to support heavy lifting",
+          "The elephant trunk lacks internal nasal passages for air and is used by the animal solely for grasping branches",
+          "Trunk movements are driven by rapid shifts in blood pressure pumped into large bony sinuses of the skull"
+        ],
+        "explanation": "In long-snouted insectivores like elephant shrews, a well-developed nasal cartilage gives the snout its form, whereas in elephants cartilages act only as valves at the bony nares.",
+        "option_notes": [
+          null,
+          "Elephants lack an internal supporting cartilage rod along the trunk.",
+          "Two nasal passages run through the trunk for breathing and holding water.",
+          "Movement is powered by a dense network of longitudinal, radiating, and transverse muscle fascicles."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-5-05",
+      "src_hash": "7d9d0f695483",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did modern histological counts refine Georges Cuvier's estimate of about 40,000 muscles in the trunk?",
+        "options": [
+          "Counts in an Asian elephant named Iki found about 150 000 muscle fascicles—nearly four times higher",
+          "Microscopy revealed only 400 large distinct muscles in the Asian elephant's trunk",
+          "African elephants were found to completely lack transverse muscles in their trunks",
+          "Cuvier's original estimate of forty thousand muscles turned out to be ten times too high"
+        ],
+        "explanation": "Histological examination of the trunk of Asian elephant Iki showed that Cuvier's 'muscles' are muscle fascicles totaling roughly 150 000.",
+        "option_notes": [
+          null,
+          "Actual counts were much higher, not lower.",
+          "Both living elephant species possess radiating and transverse deep trunk muscles.",
+          "The histological count was nearly four times higher than Cuvier's figure."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-5-06",
+      "src_hash": "581ca3159688",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do paleontologists infer about the trunk of extinct deinotheres (Deinotheriidae)?",
+        "options": [
+          "It likely evolved convergently, was shorter than an elephant's trunk, and lacked the ascending premaxillary process in the nasal cavity",
+          "Deinotheres were direct ancestors of modern African elephants and possessed an equally long muscular trunk",
+          "Judging by skull anatomy, deinotheres lacked even a mobile upper lip, let alone a short proboscis",
+          "Their trunk was noticeably longer than a woolly mammoth's due to huge upward-curving upper tusks"
+        ],
+        "explanation": "While older depictions showed a long trunk, the absence of an ascending premaxillary process suggests deinotheres independently evolved a shorter proboscis.",
+        "option_notes": [
+          null,
+          "Deinotheres were an early side branch related to barytheres, not elephant ancestors.",
+          "Retracted nasal bones in deinotheres still point to a short proboscis.",
+          "Deinotheres lacked upper tusks altogether, having only downward-curved lower tusks."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-7-6",
+      "src_hash": "e673a0275d27",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Mastodons vs. True Elephants",
+        "cards": [
+          {
+            "heading": "Two Great Branches: Forest Browsers and Grassland Grazers",
+            "body": "In the late Oligocene (around 28–27 million years ago), two major branches of derived proboscideans diverged in Africa: mastodons (Mammutida: Eozygodon, Zygolophodon, Mammut) and Elephantida, which gave rise to gomphotheres, stegodonts, and true elephants (Elephantidae). Mastodons remained conservative forest browsers feeding on twigs and foliage, whereas elephant ancestors—arising via Miocene tetralophodonts—shifted toward tough grasses in open habitats during the late Miocene. The last true mastodons (Mammut americanum) went extinct around 10,000 years ago."
+          },
+          {
+            "heading": "Zygodont Crests vs. Cement-Bound Plates",
+            "body": "The clearest difference lies in the molars. Mastodon molars are low-crowned (brachydont), virtually lack cementum, and invariably carry three transverse ridges on intermediate molars (up to four on M3). These sharp, yoke-like (zygodont) crests are separated by wide open valleys. In elephantids, paired cusps compressed into flat enamel-dentine plates (lamellae) embedded in cementum inside U-shaped valleys. High-crowned molars with dozens of plates (up to 30 in the woolly mammoth) functioned like multi-bladed shears almost until completely worn down."
+          },
+          {
+            "heading": "Bite Biomechanics: Lateral Grinding vs. Forward Shearing",
+            "body": "Different tooth shapes reflect distinct chewing mechanics. Mastodons compressed food vertically during the first phase of the bite and then slid the lower jaw laterally to grind branches and bark between the crests. Elephantids reorganized mastication into a horizontal forward stroke (proal shearing): as wear exposes hard enamel loops around softer dentine and cementum, upper and lower ridges glide past one another like scissor blades, efficiently slicing tough grasses rich in abrasive silica."
+          },
+          {
+            "heading": "Tall Skull, Short Jaw, and a Shared Conveyor Belt",
+            "body": "To power the forward shearing stroke, the elephantid cranium shortened anteroposteriorly and grew very tall. Lower tusks were lost and the mandible shortened, shifting its center of gravity back directly beneath the vertical fibers of the temporalis muscle and turning the jaw into a balanced lever with even occlusal pressure. Yet both mastodons and true elephants share horizontal tooth displacement—a slow conveyor-belt system where worn front teeth are pushed forward and shed as new ones erupt from behind."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-6-01",
+      "src_hash": "37c8c2012422",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the molar teeth of true mastodons (Mammutidae) differ from those of true elephants (Elephantidae)?",
+        "options": [
+          "Mastodons have low-crowned teeth with three sharp crests and almost no cementum, whereas elephantids have high-crowned teeth made of flat plates bound by cementum",
+          "Mastodon crowns evolved up to 30 flat plates packed with thick cementum, whereas elephantids kept only 3 sharp transverse crests",
+          "True mastodon molars lacked hard enamel altogether and consisted solely of softer dentine and pulp",
+          "Both proboscidean groups retained identical low-crowned zygodont molars separated by wide open valleys"
+        ],
+        "explanation": "Mastodons retained conservative low-crowned zygodont molars (3 ridges on intermediate molars, lacking cementum), whereas elephantids evolved tall crowns packed with lamellae and cementum.",
+        "option_notes": [
+          null,
+          "Up to 30 plates on M3 evolved in the woolly mammoth (Elephantidae), not in mastodons.",
+          "Mastodon teeth had enamel forming sharp shearing crests.",
+          "In elephantids, valleys between plates are filled with cementum rather than remaining open."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-6-02",
+      "src_hash": "06eb0c28d70b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did mastodon chewing mechanics differ from those of true elephants?",
+        "options": [
+          "Mastodons compressed food vertically and ground it laterally, whereas elephants slide the lower jaw horizontally forward",
+          "Mastodons sheared tough grass with a forward jaw stroke, whereas true elephants grind food only sideways",
+          "Both proboscidean groups used strictly vertical crushing strokes without any horizontal jaw movement",
+          "True elephants do not chew plant food with their teeth at all, relying solely on stomach fermentation"
+        ],
+        "explanation": "Mastodons combined vertical compression in Phase I with lateral grinding in Phase II, whereas elephantids shifted to horizontal forward (proal) shearing.",
+        "option_notes": [
+          null,
+          "The chewing directions are reversed in this option.",
+          "Both groups feature an important horizontal component (lateral in mastodons, forward in elephants).",
+          "Elephants thoroughly comminute food with their molars; fermentation takes place in the cecum and colon."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-6-03",
+      "src_hash": "1b7666c625e2",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What advantage does the combination of enamel, dentine, cementum, and U-shaped valleys give elephantid molars?",
+        "options": [
+          "Differential wear keeps sharp cutting ridges exposed throughout almost the entire height of the crown",
+          "A thick layer of cementum softens the chewing surface so it does not injure the gums",
+          "Deep U-shaped valleys allow molars to grow continuously throughout life like tusks",
+          "This complex lamellar structure is useful exclusively for cracking hard forest nuts"
+        ],
+        "explanation": "Because enamel, dentine, and cementum wear at different rates, sharp enamel loops stay raised in relief, and U-shaped valleys preserve shearing efficiency down through the crown.",
+        "option_notes": [
+          null,
+          "Cementum binds the plates into a solid block and contributes to the cutting surface rather than softening the bite.",
+          "Elephantid molars have determinate growth and are replaced sequentially.",
+          "Lamellar molars are specialized for slicing abrasive grasses rather than cracking nuts."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-6-04",
+      "src_hash": "8dd6b7f975fd",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did the elephantid skull become tall and shortened while the lower jaw lost its tusks?",
+        "options": [
+          "To shift the jaw's center of gravity back beneath the vertical temporalis muscle and balance the jaw during the forward shearing stroke",
+          "To free up extra space inside the cranial vault for doubling total brain volume within a single million years",
+          "To reduce drag while diving and feeding on aquatic plants along lake bottoms",
+          "To maximize the width of the lower jaw for powerful sideways grinding of branches"
+        ],
+        "explanation": "Shortening the mandible and raising the cranial vault aligned the temporalis fibers vertically over the coronoid process and jaw center of gravity, maintaining steady force during proal shearing.",
+        "option_notes": [
+          null,
+          "Cranial height is related to bone pneumatization and muscle leverage rather than sudden brain doubling.",
+          "Elephantids are strictly terrestrial.",
+          "Sideways grinding was replaced by forward horizontal shearing."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-6-05",
+      "src_hash": "975fade07bd7",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What tooth-replacement feature unites mastodons (Mammutidae) and true elephants (Elephantidae)?",
+        "options": [
+          "Horizontal displacement of cheek teeth from back to front like a slow conveyor belt",
+          "Simultaneous vertical replacement of all milk teeth by permanent teeth in early youth",
+          "Complete absence of deciduous teeth in newborn calves",
+          "Keeping all six cheek teeth in wear simultaneously in each jaw quadrant"
+        ],
+        "explanation": "Horizontal tooth displacement is a defining shared trait of Neogene proboscideans from mastodons to living elephants.",
+        "option_notes": [
+          null,
+          "Vertical simultaneous replacement characterized earlier Paleogene forms, not mastodons or elephantids.",
+          "Deciduous premolars erupt and function early in life.",
+          "At most one or two cheek teeth per quadrant are in wear at any given time."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-6-06",
+      "src_hash": "5e3599346410",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What ecological shift in the late Miocene drove the evolution of plated molars in elephant ancestors?",
+        "options": [
+          "The expansion of tough grasses in open landscapes, while mastodons remained forest browsers",
+          "The complete and rapid disappearance of all flowering plants across Old World tropical forests",
+          "A forced shift in early elephantid diets toward feeding exclusively on fish and freshwater mollusks",
+          "Rapid global warming that turned all continental landmasses into continuous miry swamps"
+        ],
+        "explanation": "The spread of open grasslands with abrasive C4 grasses in the late Miocene favored high-crowned lamellar teeth, whereas mastodons kept a forest browsing diet.",
+        "option_notes": [
+          null,
+          "Flowering plants did not disappear; the balance shifted from closed forests to open savannas.",
+          "Elephantids remained strictly herbivorous.",
+          "On the contrary, the late Neogene saw increasing aridification and open habitats."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-7-7",
+      "src_hash": "0b53b13f5c85",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Population Genetic Maps",
+        "cards": [
+          {
+            "heading": "DNA from Dung: How Wild Herds Are Studied",
+            "body": "Collecting blood or tissue from thousands of wild elephants is dangerous and costly, so geneticists extract DNA from fresh dung. Such samples contain little template DNA, fragmented into short pieces and mixed with bacterial and plant DNA. The main pitfall here is allelic dropout, where only one variant of a gene amplifies in a heterozygote. To avoid error, each sample is tested across multiple replicate PCR reactions. Researchers read two types of markers: nuclear microsatellites inherited from both parents, and the mitochondrial DNA control region (D-loop), inherited strictly through the maternal line."
+          },
+          {
+            "heading": "Savanna and Forest Elephants: The Hybridization Puzzle",
+            "body": "In nuclear DNA, African savanna and forest elephants are two deeply separated species. Mitochondrial DNA, however, shows a tangled picture: forest maternal lineages appear in savanna populations such as Garamba. This pattern is called cytonuclear dissociation. It arose through unidirectional hybridization: forest or hybrid females mated with large savanna bulls. Over many generations of backcrossing, the nuclear genome became overwhelmingly savanna-like while the maternal mtDNA persisted. Genetics also refuted a separate pygmy elephant (Loxodonta pumilio) — these are simply small forest elephants."
+          },
+          {
+            "heading": "Amboseli and Kilimanjaro: One Population or Two?",
+            "body": "Elephants on the slopes of Mount Kilimanjaro are smaller, with narrower heads and smaller ears than Amboseli basin elephants, and were long thought to be isolated. Genetic analysis revealed a different picture: across 11 nuclear microsatellites, the differentiation index (FST) is 0.001, statistically indistinguishable from zero. Elephants actively exchange genes via males leaving natal families to mate in neighboring groups. Meanwhile, Kilimanjaro females carry maternal haplotype KIL3, identical to KG2 in Kruger National Park, South Africa, roughly 2,000 km south."
+          },
+          {
+            "heading": "Asian Elephants and Footprints of Ancient Climate",
+            "body": "Disjunct maternal haplotype distributions, like that between Kilimanjaro and South Africa, are explained by climate cycles: around 2.8 million years ago Africa cooled, and forests and savannas repeatedly shrank into isolated refugia and reconnected, mixing lineages. In the Asian elephant (Elephas maximus), three morphological subspecies are recognized, yet genetics reveals two major maternal clades with extensive past gene flow, while Borneo elephants proved native to the island. Locally, poaching—as in Zimbabwe—disrupts matrilines, causing orphaned females to join unrelated families."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-7-01",
+      "src_hash": "8f314d74ee9e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What technical problem do geneticists face when extracting elephant DNA from dung, and how do they solve it?",
+        "options": [
+          "DNA degrades completely in seconds, so samples are only taken under general anesthesia",
+          "Low DNA copy numbers cause allelic dropout, so multiple replicate PCRs are performed",
+          "Plant DNA fuses with elephant chromosomes and must be removed by centrifugation",
+          "Mitochondrial DNA is absent from dung, so only the Y chromosome can be sequenced"
+        ],
+        "explanation": "Dung contains low quantities of degraded target DNA, which can make a heterozygote appear homozygous (allelic dropout). Reliable genotypes are confirmed using multiple PCR replicates.",
+        "option_notes": [
+          "Non-invasive sampling specifically allows studying elephants without capture or anesthesia.",
+          null,
+          "Plant and bacterial DNA are excluded using species-specific primers.",
+          "The mtDNA control region (D-loop) is routinely amplified from dung."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-7-02",
+      "src_hash": "2a5d685efd3f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do some morphologically typical savanna elephants carry forest elephant mitochondrial DNA?",
+        "options": [
+          "Because of accidental contamination of all lab samples with forest elephant DNA",
+          "Because savanna and forest elephants are actually completely identical in nuclear DNA",
+          "Because of repeated backcrosses between hybrid females and savanna males",
+          "Because elephant mitochondria are inherited exclusively from father to son"
+        ],
+        "explanation": "Repeated backcrossing of forest or hybrid females with savanna bulls dilutes forest nuclear alleles almost completely, while the maternally inherited mtDNA haplotype remains intact.",
+        "option_notes": [
+          "Cytonuclear dissociation is a real biological phenomenon documented across Africa.",
+          "Nuclear genomes clearly separate savanna and forest elephants.",
+          null,
+          "In elephants, as in other mammals, mtDNA is inherited strictly through the mother."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-7-03",
+      "src_hash": "c6524c86aa21",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did molecular genetic studies reveal about the so-called pygmy elephant (Loxodonta pumilio)?",
+        "options": [
+          "It proved to be the oldest separate species, diverging from ancestors 10 million years ago",
+          "It does not form a distinct genetic clade and belongs to ordinary forest elephants",
+          "It represents a direct hybrid between African savanna and Asian elephants",
+          "It turned out to be a feral population of Asian elephants introduced into the Congo"
+        ],
+        "explanation": "Neither morphological nor molecular data support L. pumilio as a distinct clade; these are simply small-bodied forest elephants (L. cyclotis).",
+        "option_notes": [
+          "Its status as a separate species was refuted.",
+          null,
+          "The only known Loxodonta–Elephas hybrid was born at Chester Zoo ('Motty').",
+          "Asian elephants do not occur in the wild in Central Africa."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-7-04",
+      "src_hash": "ddb74072ca0b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do Kilimanjaro and Amboseli elephants show almost no nuclear DNA differentiation (FST = 0.001) despite body size differences?",
+        "options": [
+          "Because males move between groups to spread genes while body size reflects habitat",
+          "Because both groups were artificially introduced from the same South African reserve",
+          "Because elephants never accumulate mutations in nuclear microsatellite loci",
+          "Because young females migrate annually from mountain forests to the savanna"
+        ],
+        "explanation": "Male-mediated dispersal drives strong nuclear gene flow between Kilimanjaro and Amboseli, while smaller mountain body size reflects environmental and mineral differences rather than genetic isolation.",
+        "option_notes": [
+          null,
+          "Both populations are native to East Africa.",
+          "Microsatellites are actually highly mutable loci.",
+          "Savanna elephant females are typically philopatric and remain in natal families."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-7-05",
+      "src_hash": "53bc2b3a2d0b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do researchers explain finding an identical maternal haplotype (KIL3 / KG2) on Kilimanjaro and in Kruger Park 2,000 km away?",
+        "options": [
+          "Annual seasonal migrations of family groups over distances exceeding 2000 km",
+          "Repeated climate cycles of contraction into refugia followed by range expansion",
+          "Transfer of mitochondrial DNA between herds by blood-sucking insects",
+          "Every African elephant having the exact same D-loop sequence across the continent"
+        ],
+        "explanation": "Climatic fluctuations following cooling around 2.8 million years ago drove repeated cycles of isolation in refugia and subsequent expansion with admixture.",
+        "option_notes": [
+          "Elephant family units do not make regular 2,000 km migrations.",
+          null,
+          "mtDNA is passed only from mother to offspring, not by vectors.",
+          "Amboseli and Kilimanjaro alone harbor multiple distinct haplotypes."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-7-06",
+      "src_hash": "107c53d2015a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do traditional subspecies of the Asian elephant (Elephas maximus) compare with mitochondrial genetic data?",
+        "options": [
+          "Three morphological subspecies strictly match three completely isolated clades",
+          "Despite three described subspecies, genetics reveals two main clades with past gene flow",
+          "Asian elephants lack any genetic variation across their entire geographic range",
+          "Genetics merges the Asian elephant and the African forest elephant into one subspecies"
+        ],
+        "explanation": "Although three subspecies of E. maximus are traditionally recognized, genetic variation points to two major clades that experienced extensive gene flow in the past.",
+        "option_notes": [
+          "Genetic clades do not map one-to-one onto the three morphological subspecies.",
+          null,
+          "On the contrary, distinct evolutionary lineages exist within E. maximus.",
+          "Elephas and Loxodonta are distinct genera separated by millions of years."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-8-3",
+      "src_hash": "a26572228ca7",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Climate and Range Shifts",
+        "cards": [
+          {
+            "heading": "Lesson from the Past: Droughts and Grazing Specialists",
+            "body": "During the middle and late Pleistocene, Africa was dominated by large grazing elephants of the Elephas recki (and early Palaeoloxodon) complex and Loxodonta atlantica, specialized on tough grasses. When climate shifted toward drier, colder regimes and intense mega-droughts recurred, these grazing specialists vanished. Modern savanna (L. africana) and forest (L. cyclotis) elephants survived through dietary plasticity—their ability to switch to browse and mixed feeding. Today, however, anthropogenic climate change coincides with land fragmentation and blocked dispersal routes."
+          },
+          {
+            "heading": "Droughts in Amboseli: The Cost of a Bad Year",
+            "body": "Rainfall in Amboseli is unpredictable: in the 1976 drought, conception rates among available females dropped from 29% in 1974 to 0%, and not a single calf was born for 16 months from July 1977 onward. In 1976 alone, at least 78 elephants died, including over 33% of first-year calves. Calves that survived early drought remained smaller than peers for at least 10 years, and females and males delayed first reproduction and first musth. Adult deaths from human-elephant conflict also spike in drought years."
+          },
+          {
+            "heading": "Why Acacias Died and Why Corridors Matter",
+            "body": "Over 90% of mature yellow-barked acacias (Acacia xanthophloea) died in the Amboseli basin. Elephants were long blamed exclusively, yet research showed the primary driver was a rising saline water table fed by Kilimanjaro ('physiological drought' at the roots), with elephants acting only as a catalyst. Droughts and failing rains force herds beyond park boundaries in search of forage and water. Protecting migration corridors—such as between Kilimanjaro's forests and Amboseli's swamps—is therefore critical for elephant survival under shifting climates."
+          },
+          {
+            "heading": "China Over 7,000 Years: Climate vs. the Plow",
+            "body": "China offers a long-term historical record of range shift: 7,000 years ago wild Asian elephants ranged north to 40°N, whereas today only pockets survive in southern Yunnan (~25°N). Biogeographer Wen Huanran argued that gradual climate cooling was the primary cause, amplified by humans, since elephants are cold-sensitive and need shade. Historian Mark Elvin, while acknowledging climate, showed that a 'three-thousand-year war' of farming and deforestation proved decisive, preventing elephants from recolonizing the north even during warmer periods."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-3-01",
+      "src_hash": "cd409757f699",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did modern African elephants survive the Pleistocene mega-droughts that wiped out the Elephas recki / Palaeoloxodon group?",
+        "options": [
+          "They entered winter hibernation for several months during severe droughts",
+          "They had dietary plasticity and could switch to woody browse",
+          "They fed exclusively on tough open-savanna C4 grasses",
+          "They migrated to the Arctic and waited out warming among glaciers"
+        ],
+        "explanation": "Committed grazing specialists were vulnerable when grasslands degraded, whereas the ancestors of L. africana and L. cyclotis survived through flexible mixed feeding.",
+        "option_notes": [
+          "Elephants do not hibernate and require food and water daily.",
+          null,
+          "Narrow specialization on C4 grasses made the Elephas recki complex vulnerable.",
+          "Loxodonta remained in Africa throughout its evolutionary history."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-3-02",
+      "src_hash": "777c30f4d547",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the severe 1976 drought in Amboseli affect female elephant reproduction?",
+        "options": [
+          "Conception rates doubled to compensate for elevated adult mortality",
+          "Conceptions dropped to 0%, followed by 16 consecutive months with zero births",
+          "Females kept conceiving normally but reabsorbed fetuses at month 10",
+          "Breeding halted for ten years across the entire East African region"
+        ],
+        "explanation": "Once body fat reserves fell below a critical threshold, females stopped cycling: zero conceptions occurred in 1976, causing a 16-month birth gap.",
+        "option_notes": [
+          "The post-drought baby boom began only after the rains returned in late 1976 and 1977.",
+          null,
+          "Cynthia Moss specifically notes that elephants do not reabsorb fetuses; they stop entering estrus.",
+          "Females resumed cycling within two months after the drought broke."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-3-03",
+      "src_hash": "a1810569b69e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What long-term effects do elephant calves experience if they survive drought in their first two years of life?",
+        "options": [
+          "They catch up in size with peers by the end of the very first rainy season",
+          "They remain smaller than peers for at least 10 years and mature later",
+          "They permanently lose the ability to migrate outside swamp margins",
+          "They enter first musth and give birth twice as early as normal peers"
+        ],
+        "explanation": "30 years of Amboseli data showed that early-life food and milk shortages stunt growth for at least 10 years and delay first reproduction and first musth.",
+        "option_notes": [
+          "Growth faltering persists for at least the first 10 years of life.",
+          null,
+          "Migratory ability remains, while physical growth and maturation are delayed.",
+          "On the contrary, sexual maturity and first musth occur later."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-3-04",
+      "src_hash": "f59d0c9bddfe",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Amboseli research, what was the primary driver behind the death of over 90% of mature yellow-barked acacias?",
+        "options": [
+          "Massive wildfires ignited by lightning strikes during the dry season",
+          "A rising saline water table in the root zone causing physiological drought",
+          "An introduced bark beetle arriving from Kenyan agricultural plantations",
+          "Exclusively trampling of young seedlings by large herds of buffalo"
+        ],
+        "explanation": "Increased outflow from Kilimanjaro raised saline groundwater into the root zone, disrupting tree osmosis; elephants merely accelerated the collapse of already dying trees.",
+        "option_notes": [
+          "The primary driver of mature acacia death was hydrological (salinity), not fire.",
+          null,
+          "The primary cause was abiotic (water table and salinity), not insect pests.",
+          "Herbivory acted as a catalyst rather than the root cause of mature tree death."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-3-05",
+      "src_hash": "f964deaa205f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do conservation plans emphasize keeping corridors (such as between Kilimanjaro and Amboseli) open under climate change?",
+        "options": [
+          "To completely separate mountain populations from plains herds and prevent mixing",
+          "To let elephants locate food in droughts and maintain gene flow between herds",
+          "To push elephants permanently out of national parks onto agricultural land",
+          "To halt natural groundwater movement and soil salinization in the savanna"
+        ],
+        "explanation": "Open corridors allow herds to track shifting rainfall and forage during climate extremes while protecting small populations from inbreeding.",
+        "option_notes": [
+          "Isolation instead pushes small populations into extinction vortices via inbreeding.",
+          null,
+          "Corridors reduce conflict by guiding movement away from croplands.",
+          "Wildlife migration corridors do not control groundwater levels."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-3-06",
+      "src_hash": "37a079cd2ac9",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the main disagreement between Wen Huanran and Mark Elvin over the southward retreat of wild elephants in China?",
+        "options": [
+          "Wen denies elephants ever lived in China, while Elvin recognizes only Yunnan",
+          "Wen sees climate cooling as the primary cause, while Elvin emphasizes farming and deforestation",
+          "Wen blames ivory hunting alone, while Elvin blames solely volcanic winters",
+          "Both authors argue that African species drove elephants out of northern China"
+        ],
+        "explanation": "Both scholars recognize climate and human pressure, but Wen ranks 7000 years of cooling first, whereas Elvin highlights the 'war' of agriculture that blocked northern recovery even in warmer eras.",
+        "option_notes": [
+          "Wen Huanran mapped 90 elephant sites and historical records across China.",
+          null,
+          "Both authors examine the interplay of climate change and human land use.",
+          "China's elephants were Asian elephants (Elephas maximus), not displaced by African species."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-9-6",
+      "src_hash": "29c74841f2ea",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "History of Ivory",
+        "cards": [
+          {
+            "heading": "Ancient Demand and the Link to the Slave Trade",
+            "body": "An elephant tusk is a modified incisor tooth for which elephants have been hunted for millennia. About a thousand years ago, ivory hunting wiped out the elephants of North Africa, the same population used by Hannibal. In twelfth-century China, farmers in Zhangzhou endured elephant crop raids while officials demanded tusks as tax, yet began hunting elephants once allowed to keep the ivory. In nineteenth-century East Africa, the ivory trade merged with slavery: caravans captured people to carry tusks to the coast and sold them into slavery, while roughly 848–1,000 tons of ivory went to Europe annually."
+          },
+          {
+            "heading": "The 1970s–1980s Price Boom and Shrinking Tusks",
+            "body": "Until the 1960s, raw ivory prices stayed near $2.45 per pound, but rose to nearly $14 by 1973, $35 by 1978, and over $50 per pound in the 1980s (with Japan becoming the largest importer at 523 tons in 1983). Poachers first target bulls and older matriarchs with the heaviest tusks, then shift to younger elephants. Consequently, the mean weight of tusks imported into Japan fell from 35.8 pounds in 1979 to 21.3 pounds in 1982, and meeting an annual demand of 825 tons required killing at least 70,000 tusked elephants."
+          },
+          {
+            "heading": "The 1989 CITES Ban and One-Off Sales",
+            "body": "Asian elephants were placed on CITES Appendix I in 1975, and in 1989 the convention enacted an international ban on African elephant ivory trade. Poaching fell sharply, yet in 1997 populations in Botswana, Namibia, and Zimbabwe (followed by South Africa in 2000) were down-listed to Appendix II. One-off stockpile sales to Japan and China took place in 1999 and 2008. To track illegal trade and killing, CITES launched ETIS and MIKE, as legal sales and poorly regulated domestic markets facilitate laundering poached ivory."
+          },
+          {
+            "heading": "Sex-Ratio Skew in Asia and Legal Alternatives",
+            "body": "In Asian elephants, tusks grow only in some males and rarely in females. Selective ivory poaching therefore rapidly skews sex ratios: in southern India's Periyar Reserve over twenty years (1969–1989), the adult male-to-female ratio shifted from 1:6 to 1:122. Removing mature bulls and older matriarchs impoverishes genetic diversity and disrupts the transfer of social knowledge to younger animals. Notably, the ancient Indian Arthaśāstra already prescribed the death penalty for killing an elephant, while rewarding anyone who brought in ivory from an elephant that died naturally."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-6-01",
+      "src_hash": "96d1cd352cb7",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How was the ivory trade in nineteenth-century East Africa linked to the slave trade?",
+        "options": [
+          "Caravans captured people to carry tusks to the coast and then sold them into slavery",
+          "Enslaved people were hired solely to guard national parks against European hunters",
+          "Ivory traders bought out and freed all captives along the caravan routes",
+          "Elephants were used instead of ships to transport people across the Sahara Desert"
+        ],
+        "explanation": "The two trades fed on each other: captured people were forced to haul heavy tusks to the coast and were then sold as slaves.",
+        "option_notes": [
+          null,
+          "On the contrary, the slave trade and ivory hunting reinforced each other.",
+          "Traders did not free captives; they sold them on the coast.",
+          "These were overland caravans in East Africa, not crossings of the Sahara."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-6-02",
+      "src_hash": "7f31e677b6dc",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did repealing the tusk tax in twelfth-century China (Zhangzhou) increase elephant hunting?",
+        "options": [
+          "Farmers previously avoided killing elephants when officials took the tusks, whereas keeping the ivory made hunting profitable",
+          "Officials handed out free crossbows to every mountain village and ordered each resident to kill an elephant",
+          "After the tax repeal, elephants left the forests and began living permanently inside city walls",
+          "Authorities banned grain farming and forced peasants to switch entirely to trading ivory"
+        ],
+        "explanation": "Crop protection alone did not justify the danger of hunting; the decisive incentive was the cash income from keeping and selling the tusks.",
+        "option_notes": [
+          null,
+          "The source refers to returning tusks to hunters, not distributing weapons.",
+          "Intrusions into settlements resulted from forest clearing, not tax policy.",
+          "Peasants still relied on farming, with ivory serving as extra income."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-6-03",
+      "src_hash": "8aaf344fe1e7",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the drop in mean tusk weight imported into Japan from 35.8 pounds (1979) to 21.3 pounds (1982) indicate?",
+        "options": [
+          "That African elephants shed their old heavy tusks en masse due to drought and disease",
+          "That poachers had killed off older bulls and matriarchs and moved on to young elephants",
+          "That Japanese carvers rejected large tusks and specifically requested smaller ones",
+          "That customs began weighing only one tusk per pair instead of both together"
+        ],
+        "explanation": "Tusks grow throughout life, so the heaviest belong to older animals. Once those are wiped out, suppliers must kill increasing numbers of young elephants with smaller tusks.",
+        "option_notes": [
+          "Tusks are never shed like deer antlers; they grow continuously throughout life.",
+          null,
+          "On the contrary, Japanese carvers paid more per pound for large tusks.",
+          "The weight decline was recorded per tusk in IUCN trade monitoring data."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-6-04",
+      "src_hash": "e10b7f2e3288",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do advocates of a total ivory ban oppose even limited legal sales of stockpiled tusks?",
+        "options": [
+          "Because old stockpiles lose strength over time and are unsuitable for carving",
+          "Because legal sales and weak oversight make it easier to launder illegal ivory",
+          "Because African nations have no legal right to collect tusks from naturally dead elephants",
+          "Because CITES completely prohibits the use of any synthetic substitutes"
+        ],
+        "explanation": "A legal channel combined with poorly regulated domestic markets allows poached ivory to be disguised as legal stock and stimulates demand.",
+        "option_notes": [
+          "Objections concern market dynamics and poaching, not ivory quality.",
+          null,
+          "States collect tusks from natural deaths, but debate whether they should be sold.",
+          "On the contrary, moving away from ivory involved switching to alternative materials."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-6-05",
+      "src_hash": "185dde7eb51b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What demographic consequence did ivory poaching have in India's Periyar Reserve between 1969 and 1989?",
+        "options": [
+          "A drastic skew in the adult sex ratio from 1:6 to 1:122 in favor of females",
+          "The complete disappearance of all females while large bulls remained unchanged",
+          "An exact 1:1 balance between males and females due to culling old cows",
+          "The growth of tusks in all newborn Asian elephant females in the next generation"
+        ],
+        "explanation": "Because only males carry tusks among Asian elephants, poachers selectively targeted tuskers, causing an extreme female-biased sex ratio.",
+        "option_notes": [
+          null,
+          "Males were targeted because female Asian elephants normally lack tusks.",
+          "The skew worsened twentyfold, from 1:6 to 1:122.",
+          "Selective poaching increases the proportion of tuskless males (makhnas), not tusked females."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-6-06",
+      "src_hash": "094ab997e894",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the ancient Indian Arthaśāstra balance elephant protection with the demand for ivory?",
+        "options": [
+          "It banned owning any ivory even at court and burned all tusks found in the forest",
+          "It ordered execution for killing an elephant, but paid a reward for tusks from natural deaths",
+          "It allowed ivory hunting of old females only, sparing all bulls for the army",
+          "It required forest dwellers to saw the tusks off living wild elephants every two years"
+        ],
+        "explanation": "The law punished killing a living elephant with death, while rewarding the collection of ivory from elephants that perished naturally.",
+        "option_notes": [
+          "Ivory from naturally dead elephants was valued and rewarded.",
+          null,
+          "Asian females usually lack tusks, and killing any elephant carried the death penalty.",
+          "Tipping tusks was practiced much later on captive working elephants, not wild ones."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-9-7",
+      "src_hash": "47c523f209e4",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "War Elephants",
+        "cards": [
+          {
+            "heading": "Invention of the War Elephant and the Fourfold Army",
+            "body": "Capturing and training adult wild bulls for warfare arose in northern India around 1000 BCE (in the early Vedic period around 1400 BCE, armies relied on chariots, cavalry, and foot soldiers). Adding elephants turned the army into a 'four-legged' force (caturaṅga): infantry, cavalry, chariots, and elephants. The ideal war elephant was a large, heavily tusked bull in his prime (about age 40 in the Arthaśāstra or 60 in the epics) and in musth—a state of heightened sexual ardor and aggression. To induce battle fury, elephants were often given wine."
+          },
+          {
+            "heading": "Control, the Howdah, and Elephant Combat",
+            "body": "In early Indian armies, warriors rode bareback without a saddle, gripping the surcingle with their knees; the tower (howdah) appeared later in Hellenistic kingdoms to keep Greek riders from falling at speed. Sitting on the neck, the mahout restrained an enraged elephant with a double-pointed iron hook (aṅkuśa). In battle, elephants cleared paths, battered fortifications, and fought opposing elephants head-to-head, trying to force aside the rival's trunk and gore his flank (as at the Battle of Raphia). In China (e.g., 506 BCE in Chu with torches tied to tails), war elephants never became regular forces."
+          },
+          {
+            "heading": "Vulnerability and Decline of the War Elephant",
+            "body": "The war elephant remained a two-edged weapon: a frightened or wounded animal could turn back and trample its own ranks. At the Hydaspes, Alexander's infantry attacked Porus's elephants with long sarissas and special swords and axes aimed at their legs, while Romans widely deployed iron caltrops against them. In the gunpowder era, elephants were trained to endure gunfire and even carried light cannons (gaj-nal), with armored howdahs. Yet more accurate artillery and muskets turned the giant into an easy target, and by the nineteenth century it was relegated to transport."
+          },
+          {
+            "heading": "Veterinary Care of War and Army Elephants",
+            "body": "Maintaining royal and military elephants required specialist physicians early on: over 2,000 years ago, Asia produced treatises such as the Hastiāyurveda and Gajaśāstra, and one of the earliest recorded patients was the war elephant Kadol Etha (161–137 BCE), treated for burns from molten metal. In the nineteenth century, military veterinarian John Henry Steel documented common campaign ailments of army elephants: forehead ulcers from the ankus, back galls from pack pads (such animals were barred from marching), sole cracks and abscesses, and panic at the sound of gunfire."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-7-01",
+      "src_hash": "6541990576c8",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which four branches made up the ancient Indian 'four-legged' army (caturaṅga)?",
+        "options": [
+          "Infantry, cavalry, war camels, and siege towers",
+          "Infantry, cavalry, chariots, and war elephants",
+          "Archers, oared fleets, chariots, and supply oxen",
+          "Elephants, heavy infantry, sappers, and artillery"
+        ],
+        "explanation": "After the war elephant was invented around 1000 BCE, elephants were added to the earlier threefold force (foot, horse, chariots) to form the fourfold caturaṅga.",
+        "option_notes": [
+          "Camels were used in arid terrain, but were not part of the classical caturaṅga.",
+          null,
+          "Boats and oxen handled logistics rather than the four combat limbs.",
+          "Artillery appeared over a millennium and a half later."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-7-02",
+      "src_hash": "9c65a7e1c0d4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why were war elephants in ancient and medieval times often given wine before battle?",
+        "options": [
+          "To artificially induce fury and combativeness similar to musth",
+          "To put the elephant to sleep and ferry it silently across a deep river",
+          "To completely stop bleeding from wounds inflicted by enemy arrows",
+          "To keep the elephant from smelling horses and panicking near cavalry"
+        ],
+        "explanation": "A bull in musth was the fiercest fighter, but was not always in that state on battle day, so aggression was stimulated with wine or drugs.",
+        "option_notes": [
+          null,
+          "On the contrary, the elephant needed fierce drive and battle excitement.",
+          "Wine does not stop bleeding; it was administered before battle as a stimulant.",
+          "Elephants terrified enemy horses with their sight and smell, not the reverse."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-7-03",
+      "src_hash": "c5f443e05f66",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do early Indian epics and the Sanchi sculptures reveal about how warriors rode war elephants?",
+        "options": [
+          "From the start, warriors sat ten at a time inside tall wooden towers (howdahs)",
+          "Early warriors rode bareback gripping with their knees, and the tower appeared later",
+          "No human ever rode on the elephant's back; fighters only walked behind it on foot",
+          "The first towers were cast from bronze as early as the Vedic era around 1400 BCE"
+        ],
+        "explanation": "Contrary to a common misconception, early Indian elephant warriors fought without a howdah; the tower was introduced later, likely by Hellenistic rulers for less skilled riders.",
+        "option_notes": [
+          "Assuming the howdah existed from the beginning is a scholarly misconception.",
+          null,
+          "A driver and javelin or bow fighters rode astride the elephant using a harness.",
+          "Around 1400 BCE, the war elephant itself had not yet been invented."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-7-04",
+      "src_hash": "1cda2d33257e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Polybius's account of the Battle of Raphia, how did opposing war elephants fight each other?",
+        "options": [
+          "They interlocked tusks, pushed head-to-head, forced the rival's trunk aside, and gored his flank",
+          "They stopped a hundred meters apart and hurled stones at each other with their trunks",
+          "They always turned tail and retreated, avoiding any direct physical collision",
+          "They lay down on their sides in front of the infantry as a living shield against arrows"
+        ],
+        "explanation": "Combat between war elephants mirrored the natural fighting of wild bulls in musth: a head-to-head shoving match with interlocked tusks followed by goring the turned rival's flank.",
+        "option_notes": [
+          null,
+          "The source describes direct head-to-head pushing, not stone throwing.",
+          "At Raphia, Ptolemy's weaker African elephants fled, yet the combat style was head-to-head shoving.",
+          "Elephants were not used as immobile lying shields."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-7-05",
+      "src_hash": "be4b89d4dbb2",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did gunpowder not immediately end the use of war elephants, yet ultimately make them obsolete?",
+        "options": [
+          "Elephants were first trained to gunfire and carried cannons, but accurate guns made them targets",
+          "Elephants instantly died out from the smoke of the very first gunpowder volley in the mid-sixteenth century",
+          "Metal armor on the howdah was so heavy that elephants could no longer stand up from the ground",
+          "Indian rulers voluntarily banned elephants immediately after matchlock muskets were invented"
+        ],
+        "explanation": "Until the early eighteenth century, elephants were trained to withstand gunfire, fitted with light gaj-nal cannons, and armored, but improved artillery and musket accuracy made them too vulnerable.",
+        "option_notes": [
+          null,
+          "Elephants continued serving alongside firearms for two more centuries.",
+          "Armored howdahs ('imāri) were actually used; the fatal flaw was vulnerability to cannon and musket fire.",
+          "Commanders long rode elephants into battle until figures like Nādir Shāh mocked it as making oneself a target."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-7-06",
+      "src_hash": "ec94de6c06c3",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What rule applied in the nineteenth century to army elephants suffering from back galls caused by pack pads?",
+        "options": [
+          "They were loaded with twice the weight to press the wound closed and stop bleeding",
+          "They were barred from marching, with each load transferred to three camels or bullock carts",
+          "They were immediately released into the wild forest without treatment for three months",
+          "All of their molar teeth were extracted in order to reduce the animal's total body weight"
+        ],
+        "explanation": "Under Bengal Commissariat Code (Para. 1785), elephants with back galls could not be used on the march and had to be replaced by three camels or a bullock cart.",
+        "option_notes": [
+          "Back galls required immediately removing the pad and load.",
+          null,
+          "Sick elephants were kept in camp for dressing and protection from dust and dirt.",
+          "Molar teeth have nothing to do with saddle or pad galls."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-9-8",
+      "src_hash": "6399b3ccc8bd",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Capture and the Mahout Crisis",
+        "cards": [
+          {
+            "heading": "Taming Without Domestication",
+            "body": "Unlike horses or cattle, elephants almost never underwent centuries of selective breeding and never became a truly domestic species. British courts in colonial India officially recognized them as wild animals that ceased to be human property once they returned to the forest. Feeding a calf for roughly twenty years before it could work was too expensive, so rulers preferred capturing full-grown individuals from the wild. Even in Myanmar's timber camps, where females are released to forage at night, heavy labor slows birth rates and herds historically relied on wild restocking."
+          },
+          {
+            "heading": "Five Capture Methods and Their Cost",
+            "body": "Asia developed five main capture methods: driving herds into a log stockade (kheddah), lassoing from trained elephants (mela-shikar), luring solitary bulls with trained females, concealed pitfalls, and modern chemical darting. Stockade drives caused severe injuries and high mortality: depending on the estimate, 12.4% to 30.1% of captured elephants in Myanmar died or were rejected, prompting a 1985 ban in favor of darting. Relocating problem elephants to Indonesian training centers or capturing African calves, such as the 1998 Tuli case, likewise caused losses and lasting trauma."
+          },
+          {
+            "heading": "From Breaking In and the Ankus to Barriers",
+            "body": "Traditional taming began with strict restraint: an elephant's front and rear legs were tied while food, water, and sleep were restricted until resistance faded, after which its future handler—the mahout—offered food and comfort. Over six months, the elephant learned to carry a rider on its neck and obey roughly thirty basic commands. While skilled mahouts knew foot care and herbal remedies, nineteenth-century veterinarian John Steel criticized neglect, feed theft, and harsh handling. Modern zoos increasingly replace direct 'free contact' with protected barriers and food rewards."
+          },
+          {
+            "heading": "The Crisis of the Mahout Profession",
+            "body": "For centuries, mahout knowledge passed from father to son, but this tradition is now breaking down. Mechanization and logging bans destroyed the traditional economy: Thailand's 1989 forest-protection law left 70% of its timber elephants unemployed, pushing many handlers and animals onto city streets without forest forage or veterinary care. Meanwhile, young people avoid a demanding, dangerous trade with low pay. Early twenty-first-century estimates count around 15,000–16,000 captive elephants in Asia—about one-third of the species—making structured staff training vital for their welfare."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-8-01",
+      "src_hash": "fe3512ad9532",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did Asian societies historically prefer capturing wild elephants rather than breeding them in captivity like livestock?",
+        "options": [
+          "Because Asian elephants are biologically incapable of reproducing in captivity",
+          "Feeding a calf for about twenty years before it could work was economically unprofitable",
+          "Because the laws of all ancient kingdoms prohibited keeping female elephants",
+          "Because captive-born calves were born without trunks and tusks"
+        ],
+        "explanation": "Raising a young elephant for twenty years before it reached working age required huge feeding costs, making it far cheaper to capture an adult animal from the forest.",
+        "option_notes": [
+          "Elephants can breed in captivity, though heavy work and stress kept birth rates below replacement.",
+          null,
+          "In timber work and public service, females were often preferred for their calmer temperament.",
+          "All calves are born with the normal anatomy of the species."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-8-02",
+      "src_hash": "482f24cb1fcd",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did the government of Myanmar ban traditional 'kheddah' stockade drives and 'mela-shikar' lassoing in 1985?",
+        "options": [
+          "Due to high mortality among captured elephants (12.4% to 30.1% across estimates)",
+          "Because forests vanished completely and the country switched entirely to transport helicopters",
+          "Because trained elephants refused to participate in driving wild herds",
+          "Because all wild elephants in the country had already been domesticated by then"
+        ],
+        "explanation": "Crowding wild herds into narrow stockades and forceful restraint caused severe injuries and high death rates, leading authorities to switch to chemical immobilization by dart gun.",
+        "option_notes": [
+          null,
+          "Timber logging with elephants continued in Myanmar; only the capture method changed.",
+          "Trained elephants (koonkies) were routinely used to assist in capture operations.",
+          "Thousands of wild elephants still remained in Myanmar's forests."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-8-03",
+      "src_hash": "a08391b4fa3f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Indonesia's Elephant Training Centers (ETCs) and the 1998 Tuli case reveal about solving conflicts or stocking captivity via wild capture?",
+        "options": [
+          "Capture quickly pays for itself and completely ends elephant conflicts with farmers",
+          "Capture brings high mortality, injuries, financial losses, and lasting psychological trauma",
+          "Wild-caught African calves forget their families within just three days",
+          "All problem elephants became profitable national-park patrol animals after training"
+        ],
+        "explanation": "Sumatran centers proved costly and left many elephants injured, while separating African calves from their families in the Tuli case caused lasting trauma and heightened aggression.",
+        "option_notes": [
+          "The Indonesian centers failed to generate expected revenues and became an expensive burden.",
+          null,
+          "On the contrary, separation from family causes prolonged depression, developmental issues, and aggression.",
+          "Only a small number of elephants were ever used for park patrols."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-8-04",
+      "src_hash": "fc2d4b307c77",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long did basic training typically take after initial breaking-in for an elephant to accept a mahout on its neck?",
+        "options": [
+          "About one week of intensive sessions without the help of trained elephants",
+          "About six months to learn roughly thirty basic commands",
+          "Exactly five years in total isolation without pasture or bathing",
+          "No more than two days, since elephants know commands from birth"
+        ],
+        "explanation": "After the initial breaking-in phase, it usually took about six months to learn ~30 basic commands, while specialized forestry training took another 2–3 years.",
+        "option_notes": [
+          "The first few days or week covered only initial submission and bonding with the main handler.",
+          null,
+          "In fact, newly tamed elephants were taken to bathe escorted by two trained elephants.",
+          "Commands require prolonged training and repetition."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-8-05",
+      "src_hash": "4c4cafa1ef65",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does 'protected contact' in modern zoos differ from traditional 'free contact'?",
+        "options": [
+          "In protected contact, handler and elephant are separated by a barrier and trained with food",
+          "In protected contact, staff never approach the enclosure and never trim feet",
+          "In protected contact, the ankus is replaced with long iron spears",
+          "In protected contact, elephants are trained by withholding water and sleep"
+        ],
+        "explanation": "In protected contact, keepers and elephants do not share the same space without a barrier, and behaviors needed for husbandry (such as foot presentation) are reinforced with food.",
+        "option_notes": [
+          null,
+          "A strict 'no contact' approach is considered unacceptable because it prevents safe medical care.",
+          "Protected contact avoids physical dominance with a guide hook inside a shared space.",
+          "Withholding water and sleep is part of traditional breaking-in, banned by modern zoo standards."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-8-06",
+      "src_hash": "3a9d132caa09",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What were the consequences of Thailand's 1989 logging ban and the decline of the traditional mahout system?",
+        "options": [
+          "All former working elephants were successfully released into national parks without losses",
+          "70% of logging elephants lost work, many moved to cities, and traditional skills began vanishing",
+          "Mahout salaries rose tenfold and attracted thousands of young apprentices",
+          "Thailand's wild elephant population grew to one hundred thousand within five years"
+        ],
+        "explanation": "The sudden logging ban left 70% of timber elephants unemployed, forcing handlers onto city streets with poor conditions while younger generations abandoned the trade.",
+        "option_notes": [
+          "Releasing habituated adult working elephants into the wild often fails due to human conflict and lost foraging skills.",
+          null,
+          "On the contrary, low pay and harsh work deter young people, breaking father-to-son transmission.",
+          "Elephant numbers in Thailand had actually dropped sharply compared to the 19th century."
+        ]
+      }
     }
   ]
 }

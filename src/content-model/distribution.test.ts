@@ -51,7 +51,7 @@ test('«Слоноведение» и его уроки редакционно �
     'lsn:veterinary/chemical-immobilization-and-anesthesia-3',
   ]);
   for (const c of set.courses) {
-    // «Слоноведение» сверено целиком после слияния с пилотом (все 46 уроков), остальные курсы ждут своей очереди.
+    // «Слоноведение» сверено целиком после слияния с пилотом (все 53 урока), остальные курсы ждут своей очереди.
     const expected = c.id === 'crs:slonovedenie' ? 'verified' : 'draft';
     assert.equal(c.review.status, expected, c.id);
     assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === (vetChecked.has(l.id) ? 'verified' : expected))), c.id);
