@@ -1,22 +1,17 @@
 import { Atlas } from './Atlas';
 import { FindGame } from './FindGame';
 import { LottieScene } from './LottieScene';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { TRAINERS, TRAINER_PROGRESS_KEY, createTrainerSession, getCompletionVerdict, getTrainer, goToTrainerCase, loadTrainerRecords, selectTrainerOption, summarizeTrainer, type TrainerSession } from '../practice/trainers';
 import { TRAINER_DRAWINGS, TrainerDiagram } from '../ui/TrainerIllustrations';
 import { Confetti, StarBurst } from './fx';
-import { useT, type Key } from './i18n';
-import { IconCheck, IconBolt, Mascot, Stars5 } from './icons';
-import { href, unlockedLessons } from './logic';
+import { useT } from './i18n';
+import { IconBolt, Mascot, Stars5 } from './icons';
+import { href } from './logic';
+import { ReviewBlock } from './Pages';
 import { playBad, playFinish, playOk, playTap } from './sound';
-import { Page, Progress, StatusBadge, ErrorBox, Loading } from './ui';
+import { Page, Progress, StatusBadge } from './ui';
 import { WhoGame } from './WhoGame';
-import { loadCourse, loadLangCourse, loadManifest, useAsync } from './data';
-import { toItem, type Item } from './LessonPage';
-import { useProgress, updateProgress } from './state';
-import { recordAnswer } from './store';
-import type { Exercise } from '../content-model/types';
-import type { CourseOverlay } from '../content-model/siteData';
 
 function saveScore(id: string, score: number): void {
   try {
@@ -35,7 +30,6 @@ export function Practice({ id }: { id?: string }) {
   if (id === 'who') return <WhoGame />;
   if (id === 'atlas') return <Atlas />;
   if (id === 'find') return <FindGame />;
-  if (id === 'random') return <RandomPracticeView />;
   return <PracticeList id={id} t={t} tp={tp} />;
 }
 
@@ -45,14 +39,8 @@ function PracticeList({ id, t, tp }: { id?: string } & Pick<ReturnType<typeof us
     const rec = loadTrainerRecords();
     return (
       <Page title={t('nav.practice')} hideTitleOn="all">
+        <ReviewBlock />
         <div className="practice-intro-row">
-          <h2 style={{ flex: 1, margin: 0 }}>{t('practice.randomTitle')}</h2>
-        </div>
-        <a className="who-card" href={href.practice('random')}>
-          <img src={`${import.meta.env.BASE_URL}img/practice/savanna-front.jpg`} alt="" width={800} height={597} />
-          <span><b>{t('practice.randomTitle')}</b><span className="small mut">{t('practice.randomSub')}</span></span>
-        </a>
-        <div className="practice-intro-row mt-6">
           <h2 style={{ flex: 1, margin: 0 }}>{t('practice.games')}</h2>
           <LottieScene src="anim/owl.json" size={100} />
         </div>
@@ -86,177 +74,6 @@ function PracticeList({ id, t, tp }: { id?: string } & Pick<ReturnType<typeof us
     );
   }
   return <Runner key={trainer.id} trainerId={trainer.id} />;
-}
-
-function RandomPracticeView() {
-  const { t, lang } = useT();
-  const progress = useProgress();
-  const manifest = useAsync(loadManifest, []);
-  const [retryKey, setRetryKey] = useState(0);
-
-  const coursesAsync = useAsync(
-    async () => {
-      const m = await loadManifest();
-      return Promise.all(m.courses.map(async (c) => ({ slug: c.slug, c: await loadCourse(c.slug), ov: await loadLangCourse(lang, c.slug) })));
-    },
-    [lang]
-  );
-
-  if (manifest.state === 'loading' || coursesAsync.state === 'loading') {
-    return <Page title={t('practice.randomTitle')}><Loading /></Page>;
-  }
-  if (manifest.state === 'error') return <Page title={t('practice.randomTitle')}><ErrorBox message={manifest.message} /></Page>;
-  if (coursesAsync.state === 'error') return <Page title={t('practice.randomTitle')}><ErrorBox message={coursesAsync.message} /></Page>;
-
-  const pool: { courseSlug: string; ex: Exercise; ov: CourseOverlay | null }[] = [];
-  for (const { slug, c, ov } of coursesAsync.value) {
-    const { open } = unlockedLessons(c, (id) => !!progress.lessons[id]?.done);
-    for (const u of c.units) {
-      for (const l of u.lessons) {
-        if (open.has(l.id)) {
-          for (const e of l.exercises) {
-            pool.push({ courseSlug: slug, ex: e, ov });
-          }
-        }
-      }
-    }
-  }
-
-  const shuffled = useMemo(() => {
-    const arr = [...pool];
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j]!, arr[i]!];
-    }
-    return arr.slice(0, 10).map((x) => ({
-      courseSlug: x.courseSlug,
-      item: toItem(x.ex, progress.ex[x.ex.id]?.n ?? 0, x.ov),
-    }));
-  }, [retryKey, coursesAsync.value]);
-
-  if (!shuffled.length) {
-    return (
-      <Page title={t('practice.randomTitle')} back={{ to: href.practice(), label: t('practice.back') }}>
-        <div className="state">{t('practice.randomEmpty')}</div>
-        <div className="center"><a className="btn" href={href.home}>{t('back.home')}</a></div>
-      </Page>
-    );
-  }
-
-  return <RandomRunner key={retryKey} initialItems={shuffled} lang={lang} onRetry={() => setRetryKey((k) => k + 1)} />;
-}
-
-function RandomRunner({
-  initialItems,
-  lang,
-  onRetry,
-}: {
-  initialItems: { courseSlug: string; item: Item }[];
-  lang: string;
-  onRetry: () => void;
-}) {
-  const { t } = useT();
-  const [idx, setIdx] = useState(0);
-  const [pick, setPick] = useState<number | null>(null);
-  const [checked, setChecked] = useState(false);
-  const [results, setResults] = useState<{ ok: boolean }[]>([]);
-  const [finished, setFinished] = useState(false);
-  const entry = initialItems[idx];
-  const ruShown = lang !== 'ru';
-
-  const finish = (rs: { ok: boolean }[]) => {
-    playFinish(rs.every((r) => r.ok) && rs.length > 0);
-    setFinished(true);
-  };
-
-  const next = () => {
-    setPick(null);
-    setChecked(false);
-    if (idx + 1 >= initialItems.length) finish(results);
-    else setIdx(idx + 1);
-  };
-
-  const answer = (ok: boolean) => {
-    if (!entry) return;
-    setChecked(true);
-    if (ok) playOk(); else playBad();
-    setResults((r) => [...r, { ok }]);
-    updateProgress((p) => recordAnswer(p, entry.item.exId ?? entry.item.key, entry.courseSlug, ok));
-  };
-
-  if (finished) {
-    const ok = results.filter((r) => r.ok).length;
-    const total = results.length;
-    const pct = total ? Math.round((ok / total) * 100) : 0;
-    const perfect = ok === total && total > 0;
-    return (
-      <Page title={t('practice.randomTitle')} back={{ to: href.practice(), label: t('practice.back') }}>
-        <div className="end step-anim">
-          {perfect && <Confetti />}
-          <Mascot pose={perfect ? 'congrats' : 'joy'} size={118} anim={perfect ? 'cheer' : 'enter'} />
-          <h1>{perfect ? t('review.endPerfect' as Key) : t('review.endTitle' as Key)}</h1>
-          <div className="endstats">
-            <div className="es acc"><b>{t('end.acc')}</b><span><Stars5 value={(ok / Math.max(1, total)) * 5} size={18} /></span></div>
-          </div>
-          <p>{t('end.result', { ok, total })} ({pct}%)</p>
-          <p className="mut small">{t('practice.randomDone' as Key)}</p>
-        </div>
-        <div className="checkbar ok"><div className="in checkrow">
-          <button className="go" type="button" onClick={onRetry}>{t('practice.again')}</button>
-          <a className="btn alt" href={href.practice()}>{t('practice.back')}</a>
-        </div></div>
-      </Page>
-    );
-  }
-
-  if (!entry) return null;
-  const it = entry.item;
-  const correct = pick !== null && it.opts[pick].correct;
-  const check = () => { if (pick !== null) answer(it.opts[pick].correct); };
-  const skip = () => answer(false);
-
-  return (
-    <main className={`lessonpad${checked ? ' checked' : ''}`}>
-      <div className="lbar">
-        <a className="x" href={href.practice()} aria-label={t('lesson.close')}>✕</a>
-        <div className="prog"><i style={{ width: `${((idx + 1) / initialItems.length) * 100}%` }} /></div>
-        <span className="mut small tabnum">{idx + 1}/{initialItems.length}</span>
-      </div>
-      <div className="lesson step-anim">
-        <div className="kind">{t('practice.randomTitle')} · <StatusBadge status={it.status} small /></div>
-        <div {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
-          {it.kind === 'case' && <h2>{it.title}</h2>}
-          <div className="q">{it.prompt}</div>
-          <div role="radiogroup" aria-label={t('lesson.options')}>
-            {it.opts.map((o, i) => {
-              const cls = checked ? (o.correct ? 'ok' : pick === i ? 'bad' : '') : pick === i ? 'sel' : '';
-              return (
-                <button key={i} role="radio" aria-checked={pick === i} className={`opt ${cls}`} disabled={checked} onClick={() => { playTap(); setPick(i); }}>
-                  <span className="opt-row">
-                    <span className="opt-key" aria-hidden="true">{i + 1}</span>
-                    <span className="opt-txt">{o.text}</span>
-                  </span>
-                  {checked && (pick === i || o.correct) && o.note && <span className="onote">{o.note}</span>}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        {!checked && <p className="mut small kb-hint">{t('lesson.kbHint')}</p>}
-      </div>
-      {!checked ? (
-        <div className="checkbar"><div className="in checkrow"><button className="btn alt skip" onClick={skip}>{t('lesson.skip')}</button><button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button></div></div>
-      ) : (
-        <div className="checkbar ok"><div className="in checkbar-feedback">
-          <div className="verdict">
-            <span className="verdict-circle" aria-hidden="true"><StarBurst /><IconCheck size={32} /></span>
-            <div className="verdict-body"><div className="verdict-title">{correct ? t('lesson.correct') : t('lesson.wrong')}</div></div>
-          </div>
-          <button className="go checkbar-next" type="button" onClick={() => { playTap(); next(); }}>{idx + 1 >= initialItems.length ? t('lesson.finish') : t('lesson.continue')}</button>
-        </div></div>
-      )}
-    </main>
-  );
 }
 
 function Runner({ trainerId }: { trainerId: string }) {

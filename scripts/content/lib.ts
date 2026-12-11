@@ -32,12 +32,11 @@ export function loadContent(dir = CONTENT): ContentSet {
   }
   const banks = jsonFiles(join(dir, 'bank'))
     .sort()
-    .filter((p) => !relative(dir, p).replace(/\\/g, '/').startsWith('bank/pilot/'))
     .map((p) => ({ path: relative(dir, p).replace(/\\/g, '/'), file: read<BankFile>(p) }));
   const translations: NonNullable<ContentSet['translations']> = [];
   try {
     for (const lang of readdirSync(join(dir, 'i18n'))) {
-      for (const f of readdirSync(join(dir, 'i18n', lang)).filter((n) => n.endsWith('.json') && n !== 'who-is-the-elephant.json').sort()) {
+      for (const f of readdirSync(join(dir, 'i18n', lang)).filter((n) => n.endsWith('.json')).sort()) {
         translations.push({ path: `i18n/${lang}/${f}`, file: read<TranslationFile>(join(dir, 'i18n', lang, f)) });
       }
     }

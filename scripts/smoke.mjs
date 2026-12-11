@@ -95,20 +95,6 @@ await page.keyboard.press('Escape');
 ok((await page.locator('.mpick').count()) === 0, 'модули: Escape закрывает список');
 
 // Все уроки всех курсов.
-for (const c of manifest.courses) {
-  const course = await page.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
-  const lessonIds = course.units.flatMap((u) => u.lessons.map((l) => l.id));
-  await page.evaluate((ids) => {
-    const p = JSON.parse(localStorage.getItem('slonolingo.progress.v1') || '{"v":1,"migrated":true,"ex":{},"lessons":{}}');
-    for (const id of ids) {
-      p.lessons[id] = { done: true, best: 100, n: 1, at: new Date().toISOString() };
-    }
-    localStorage.setItem('slonolingo.progress.v1', JSON.stringify(p));
-  }, lessonIds);
-}
-await page.reload();
-await page.waitForSelector('.node');
-
 let lessons = 0, steps = 0, badges = 0;
 for (const c of manifest.courses) {
   const course = await page.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
@@ -179,14 +165,14 @@ ok(await page.locator('.libitem >> nth=0').isVisible(), 'библиотека: �
   const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ru-RU' });
   const f = await fresh.newPage();
   f.on('pageerror', (e) => errors.push(e.message));
-  const [book, sec] = Object.entries(manifest.legacyBooks).find(([, s]) => s.course === 'veterinary' && s.n === 1);
+  const [book, sec] = Object.entries(manifest.legacyBooks).find(([, s]) => s.course === 'anatomy' && s.n === 1);
   await goto(f, BASE + '#/library/book/' + book);
   await f.waitForSelector('.lockbox');
   ok((await f.locator('.article').count()) === 0 && (await f.textContent('.lockbox')).includes('Пройдите раздел 1'), 'замок: прямая ссылка не пускает в статью');
   // Все уроки раздела, кроме последнего, отмечаем пройденными, последний проходим по-настоящему.
   await f.evaluate((ids) => localStorage.setItem('slonolingo.progress.v1', JSON.stringify({ v: 1, migrated: true, ex: {}, lessons: Object.fromEntries(ids.map((id) => [id, { done: true, best: 100, n: 1, at: new Date().toISOString() }])) })), sec.lessons.slice(0, -1));
   await f.reload();
-  await goto(f, lessonUrl('veterinary', sec.lessons[0]));
+  await goto(f, lessonUrl('anatomy', sec.lessons[0]));
   const src = f.locator('.cardfoot .srclink').first();
   await src.waitFor();
   const url = f.url();
@@ -197,7 +183,7 @@ ok(await page.locator('.libitem >> nth=0').isVisible(), 'библиотека: �
   // Новая вкладка: из недопройденного урока выходить не нужно.
   const g = await fresh.newPage();
   g.on('pageerror', (e) => errors.push(e.message));
-  await goto(g, lessonUrl('veterinary', sec.lessons.at(-1)));
+  await goto(g, lessonUrl('anatomy', sec.lessons.at(-1)));
   await runLesson(g);
   ok((await g.textContent('.newarticle')).includes('Открылась статья'), 'конец раздела: «Открылась статья»');
   await g.click('.newarticle');
