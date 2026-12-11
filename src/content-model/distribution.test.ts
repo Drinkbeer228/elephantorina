@@ -49,6 +49,8 @@ test('«Слоноведение» и его уроки редакционно �
     'lsn:veterinary/chemical-immobilization-and-anesthesia-1',
     'lsn:veterinary/chemical-immobilization-and-anesthesia-2',
     'lsn:veterinary/chemical-immobilization-and-anesthesia-3',
+    'lsn:vet-anesthesia-1',
+    'lsn:vet-position-2',
   ]);
   for (const c of set.courses) {
     // «Слоноведение» сверено целиком после слияния с пилотом (все 53 урока), остальные курсы ждут своей очереди.

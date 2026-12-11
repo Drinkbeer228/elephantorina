@@ -2122,6 +2122,354 @@
         "definition": "Loop-mediated isothermal DNA amplification that gives a qualitative result within 60 minutes right at the enclosure."
       },
       "src_hash": "b311a7dcdcdb"
+    },
+    {
+      "id": "lsn:vet-anesthesia-1",
+      "src_hash": "02c64ff8970b",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Anesthesia: Field Immobilization Protocol",
+        "cards": [
+          {
+            "heading": "Preparation, Fasting, and Etorphine Dosages",
+            "body": "Before elective anesthesia in captivity, food is withheld for 24–48 hours and water for 12–24 hours to reduce intestinal bulk, bloat risk, and pressure on the diaphragm; EAZA guidelines (2020) stress quiet surroundings, an emergency plan, and early venous cannulation. Etorphine (M99) is the primary agent: a calm captive elephant needs only 5–6 mg intramuscularly (sometimes 6 mg plus 2 mg intravenously), whereas free-ranging females (3,000–3,500 kg) receive 10–12 mg by dart and large bulls up to 20 mg (0.0015–0.004 mg/kg)."
+          },
+          {
+            "heading": "Adjuvants: Azaperone, Xylazine, and Butorphanol",
+            "body": "Opioids elevate blood pressure and can trigger fatal pulmonary edema with pink froth from the trunk ('pink foam syndrome'), especially after helicopter pursuit and stress. To lower blood pressure, azaperone (0.024–0.038 mg/kg in Asian and 0.056–0.107 mg/kg in African elephants) is combined with etorphine. The alpha-2 agonist xylazine (0.04–0.08 mg/kg for sedation and 0.10–0.20 mg/kg for immobilization) improves muscle relaxation and reduces the opioid dose. Butorphanol (0.01–0.03 mg/kg) is paired with xylazine, detomidine, or azaperone for standing sedation."
+          },
+          {
+            "heading": "No Sternal Recumbency, the 15–20 Minute Limit, and Prolonged Anesthesia",
+            "body": "Elephants lack a free pleural space—connective tissue fills it, so inspiration depends on diaphragmatic flattening. An anesthetized elephant must never remain in sternal recumbency: heavy abdominal viscera compress the diaphragm and rapidly arrest breathing. An elephant that falls sternally must be rolled onto its side by 6–10 people within 15–20 minutes. In lateral recumbency with a patent airway, 100% oxygen, and blood gas monitoring, elephants have been safely maintained under etorphine for up to 3 hours and 40 minutes (Fowler & Hart, 1973)."
+          },
+          {
+            "heading": "Antagonist Reversal and Preventing Renarcotization",
+            "body": "Opioid anesthesia is reversed with naltrexone at 50–100 mg per 1 mg of opioid (often 25% intravenously and 75% intramuscularly) or diprenorphine (M50-50, double the etorphine dose; about 0.0083 mg/kg). Naltrexone acts longer and more reliably prevents renarcotization after supplemental doses or injection into fat. In Leung's (2021) case, naltrexone and atipamezole enabled the cow to stand within two minutes. For accidental human etorphine exposure, naloxone (0.4 mg/ml, 1 ml IV every 2–4 minutes) is administered immediately."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-anesthesia-1-01",
+      "src_hash": "304981d46947",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do typical induction doses of etorphine (M99) differ between a calm captive elephant and a free-ranging wild elephant?",
+        "options": [
+          "A calm captive elephant needs 5–6 mg, whereas wild females receive 10–12 mg by dart (large bulls up to 20 mg)",
+          "Captive elephants require 25–30 mg IM due to tolerance, whereas wild elephants need only 2–3 mg by dart",
+          "Both groups receive an identical fixed 1 mg dose regardless of body mass or stress level",
+          "Wild elephants are never given etorphine and are immobilized solely with oral diazepam in feed"
+        ],
+        "explanation": "A conditioned elephant in a calm setting avoids pursuit stress, so 5–6 mg of etorphine suffices, whereas field immobilization requires 10–12 mg (up to 20 mg for large bulls) for rapid, safe induction.",
+        "option_notes": [
+          null,
+          "In fact, wild and excited elephants require higher doses for rapid induction without prolonged pursuit.",
+          "Dosage depends on both body mass (0.0015–0.004 mg/kg) and temperament or field conditions.",
+          "Etorphine remains the primary drug for dart immobilization of free-ranging elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-anesthesia-1-02",
+      "src_hash": "3f0fa5d9f792",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are captive elephants fasted from food for 24–48 hours and water for 12–24 hours before elective general anesthesia?",
+        "options": [
+          "To reduce intestinal bulk, bloat risk, regurgitation, and pressure on the diaphragm",
+          "To completely shut down blood flow in auricular veins and prevent bleeding during cannulation",
+          "To raise body temperature above 40 °C and speed up absorption of inhaled isoflurane",
+          "To induce deep sleep without using any sedative drugs or opioid analgesics"
+        ],
+        "explanation": "Reducing ingesta volume and fermentation limits intestinal tympany, lowers the risk of gastric rupture on falling or regurgitation, and relieves mechanical pressure on the diaphragm during recumbency.",
+        "option_notes": [
+          null,
+          "On the contrary, prolonged water deprivation can contribute to hypovolemia, and ear veins are needed for IV access.",
+          "Hyperthermia above 40–41 °C is life-threatening and sharply increases oxygen demand.",
+          "Preanesthetic fasting is preparation only and does not replace anesthetic drugs."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-anesthesia-1-03",
+      "src_hash": "5bd8acf2b0f0",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is azaperone added to etorphine during field immobilization of wild elephants?",
+        "options": [
+          "To lower high arterial blood pressure and help prevent pulmonary edema ('pink foam syndrome')",
+          "To immediately reverse the opioid and get the elephant standing within two minutes",
+          "To seal the trunk's nasal passages and block dust from entering the trachea during sleep",
+          "To stimulate uterine contractions and speed up placental expulsion during surgery"
+        ],
+        "explanation": "Opioids combined with capture stress can trigger severe hypertension and pulmonary edema with pink froth from the trunk; the vasodilator azaperone counteracts this blood pressure spike.",
+        "option_notes": [
+          null,
+          "Opioid reversal requires naltrexone or diprenorphine; azaperone is a short-acting tranquilizer.",
+          "Azaperone acts on vascular tone and the CNS, not on nasal valve cartilages.",
+          "That is the effect of oxytocin, not the neuroleptic azaperone."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-anesthesia-1-04",
+      "src_hash": "51433d7452c1",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What roles do xylazine and butorphanol play in elephant sedation and immobilization protocols?",
+        "options": [
+          "Xylazine improves muscle relaxation and lowers the opioid dose; butorphanol pairs with sedatives for standing sedation",
+          "Both drugs are used solely to completely reverse naltrexone and wake up staff after accidental exposure",
+          "Xylazine raises blood pressure to 260 mmHg, while butorphanol is used exclusively for gastric lavage",
+          "They completely replace oxygen supplementation and ventilation during multi-hour abdominal surgery"
+        ],
+        "explanation": "The alpha-2 agonist xylazine (0.04–0.20 mg/kg) enhances muscle relaxation and potentiates opioids, while butorphanol (0.01–0.03 mg/kg) combined with xylazine, detomidine, or azaperone provides standing sedation and analgesia.",
+        "option_notes": [
+          null,
+          "Alpha-2 agonists are reversed with atipamezole, yohimbine, or tolazoline.",
+          "On the contrary, alpha-2 agonists lower blood pressure and can cause hypotension or bradycardia.",
+          "Both drugs can depress respiration and do not eliminate the need for oxygenation monitoring."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-anesthesia-1-05",
+      "src_hash": "1b640c2732c3",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the critical time limits for sternal recumbency and for safe lateral recumbency with oxygen support?",
+        "options": [
+          "Roll from sternal to lateral within 15–20 minutes; lateral recumbency with oxygen was maintained up to 3 h 40 min",
+          "An elephant can safely stay sternal for 2 hours, while lateral recumbency must never exceed 10 minutes",
+          "Roll off the sternum only after surgery ends, and keep the elephant lateral for no more than 30 minutes",
+          "Body position under anesthesia has no effect on breathing because elephants have a free pleural space"
+        ],
+        "explanation": "In sternal recumbency abdominal viscera compress the diaphragm, so the elephant must be rolled onto its side within 15–20 minutes; in lateral recumbency with a patent airway and 100% oxygen, Fowler & Hart (1973) safely maintained anesthesia for up to 3 h 40 min.",
+        "option_notes": [
+          null,
+          "On the contrary, sternal recumbency becomes life-threatening within 15–20 minutes.",
+          "Waiting until surgery ends in sternal recumbency can cause fatal asphyxiation.",
+          "Elephants lack a free pleural space and depend almost entirely on diaphragmatic movement."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-anesthesia-1-06",
+      "src_hash": "d8ab65652c3f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what ratio to the opioid dose is naltrexone given, and why is it preferred over diprenorphine (M50-50)?",
+        "options": [
+          "50–100 mg naltrexone per 1 mg opioid; it lasts longer and prevents renarcotization more reliably",
+          "0.5 mg naltrexone per 1 mg opioid; it lasts only 3 minutes and always requires repeat dosing",
+          "1 mg naltrexone per 100 mg opioid; it is given exclusively as an oral powder mixed with hay",
+          "Equal doses to etorphine; diprenorphine is banned in all mammals due to instant cardiac arrest"
+        ],
+        "explanation": "Naltrexone is dosed at 50–100 mg per 1 mg of opioid (often 25% IV and 75% IM); its longer duration protects against renarcotization when opioids are redosed or absorbed slowly from fat.",
+        "option_notes": [
+          null,
+          "Short duration is characteristic of naloxone and to some extent diprenorphine, not naltrexone.",
+          "The ratio is 50–100 mg per 1 mg of opioid (e.g., 1–1.2 g for 10–12 mg etorphine), given parenterally.",
+          "Diprenorphine (M50-50) is effective at double the etorphine dose, though naltrexone offers better protection against recycling."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-position-2",
+      "src_hash": "e6601d3dc7db",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Body Position: Lateral Recumbency and Its Cost",
+        "cards": [
+          {
+            "heading": "Hemodynamics in Lateral Recumbency: Table 9.7 Data",
+            "body": "Even in an unsedated healthy elephant, moving from standing to left lateral recumbency noticeably alters circulation (Fowler & Mikota, 2006, Table 9.7). Heart rate rises from 39.8 ± 0.8 to 46.3 ± 1.9 beats/min (and doubles in some studies). Systolic blood pressure increases from 179 ± 3 to 188 ± 10 mmHg, diastolic from 119 ± 3 to 135 ± 7 mmHg, and mean arterial pressure (MAP) from 145 ± 3 to 162 ± 7 mmHg. Meanwhile, arterial PaO₂ drops from 96.2 ± 1.6 to 90.3 ± 3.0 mmHg."
+          },
+          {
+            "heading": "Recumbent Hypoxemia, SpO₂ Thresholds, and PEEP",
+            "body": "Under etorphine in lateral recumbency, hypoventilation and ventilation-perfusion (V/Q) mismatch develop rapidly: PaO₂ falls to 40–60 mmHg, and elephant hemoglobin desaturates steeply below PaO₂ = 60 mmHg (SpO₂ = 93%). Oxygen insufflation via the trunk often fails, making orotracheal intubation and IPPV necessary. When hypoxemia persists despite IPPV (PaO₂ = 49 mmHg, SpO₂ = 86–89%), adding positive end-expiratory pressure (PEEP 5–10 cm H₂O) per Leung (2021) raises SpO₂ to 97%, but requires blood pressure monitoring due to hypotension risk (MAP fell from 132 to 70 mmHg)."
+          },
+          {
+            "heading": "Radial Paralysis and Nerve Compression",
+            "body": "During prolonged lateral recumbency (especially over one hour), massive body weight presses on bony prominences of the head, tuber coxa, brachial plexus, and the radial nerve of the dependent forelimb. Impaired perfusion and perineural edema can cause radial paralysis: immediately upon standing or within minutes, the elephant cannot extend the affected forelimb forward to bear weight. Pulling the lower forelimb forward, padding, and placing bolsters between the legs reduce risk, though thick muscles and skin protect the nerve better than in horses."
+          },
+          {
+            "heading": "Waterbed Support and Soft-Tissue Protection",
+            "body": "For elective recumbent anesthesia, a custom polyvinyl-geotextile waterbed measuring 3.36 × 4.27 m (or 2.5 × 3.1 m in another report) and 38 cm thick when fully inflated provides ideal support. It fills using standard household water pressure even beneath an adult elephant's weight, while straw sacks, foam pads, or inner tubes cushion the head, tusks, and spaces between limbs. For foot surgery, a sturdy 60–76 cm tall table supports the upper limb to relieve pressure on the lower leg."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-position-2-01",
+      "src_hash": "f8ec85beb0b3",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do cardiovascular and blood-gas values (Table 9.7) change in an unsedated elephant moving from standing to left lateral recumbency?",
+        "options": [
+          "Heart rate and MAP rise (39.8→46.3/min; MAP 145→162 mmHg), while PaO₂ drops (96.2→90.3 mmHg)",
+          "Heart rate halves to 18 beats/min, MAP falls to 60 mmHg, and PaO₂ rises to 120 mmHg",
+          "Heart rate and blood pressure stay unchanged, while PaO₂ plunges below 20 mmHg in 30 seconds",
+          "Heart rate stays at 40 beats/min, but systolic pressure drops from 179 to 90 mmHg due to relaxation"
+        ],
+        "explanation": "According to Table 9.7 (Fowler & Mikota, 2006), even without drugs, left lateral recumbency increases heart rate and arterial blood pressure while moderately lowering PaO₂ from 96.2 to 90.3 mmHg.",
+        "option_notes": [
+          null,
+          "On the contrary, circulatory workload increases in lateral recumbency (both HR and BP rise), while oxygenation decreases.",
+          "PaO₂ in an unsedated recumbent elephant declines moderately (by ~6 mmHg), not to a critical 20 mmHg.",
+          "Systolic pressure rises from 179 ± 3 to 188 ± 10 mmHg in lateral recumbency."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-position-2-02",
+      "src_hash": "2395a13be258",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Below what PaO₂ and SpO₂ threshold does elephant hemoglobin begin to desaturate rapidly during anesthesia?",
+        "options": [
+          "Below PaO₂ = 60 mmHg and SpO₂ = 93% (severe hypoxemia reaches PaO₂ = 40–60 mmHg)",
+          "Below PaO₂ = 150 mmHg and SpO₂ = 99%, so normal resting PaO₂ is considered above 200 mmHg",
+          "Only below PaO₂ = 25 mmHg and SpO₂ = 50% due to extremely high hemoglobin oxygen affinity",
+          "There is no desaturation threshold because elephant red blood cells never release oxygen below 100 mmHg"
+        ],
+        "explanation": "According to West (2014), despite elephant hemoglobin's higher oxygen affinity (P50 = 23–24 mmHg), rapid desaturation begins below 60 mmHg (SpO₂ = 93%), making SpO₂ < 93% an indicator of hypoxemia.",
+        "option_notes": [
+          null,
+          "Normal standing PaO₂ on room air is about 96 mmHg, not 200 mmHg.",
+          "Waiting until SpO₂ drops to 50% is dangerous; desaturation accelerates sharply below 93% (60 mmHg).",
+          "Elephant hemoglobin delivers oxygen to tissues, and the steep part of the dissociation curve begins around 60 mmHg."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-position-2-03",
+      "src_hash": "d06a2072014e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What clinical effect and hemodynamic risk were seen when applying PEEP (5–10 cm H₂O) for hypoxemia in Leung's (2021) case?",
+        "options": [
+          "PEEP raised SpO₂ from 86–89% to 97%, but lowered mean arterial pressure (MAP fell from 132 to 70 mmHg)",
+          "PEEP left blood oxygen unchanged while causing an immediate MAP spike above 250 mmHg",
+          "PEEP completely stopped the heart for five minutes and required withholding naltrexone before surgery",
+          "PEEP lowered SpO₂ to 60%, yet completely eliminated the need for intubation and oxygen supply"
+        ],
+        "explanation": "Positive end-expiratory pressure (5–10 cm H₂O) recruited collapsed alveoli and corrected hypoxemia (SpO₂ reached 97%), but reduced venous return and dropped MAP to 70 mmHg, requiring continuous blood pressure monitoring.",
+        "option_notes": [
+          null,
+          "On the contrary, PEEP improved oxygenation while decreasing rather than increasing arterial pressure.",
+          "Cardiac arrest did not occur, though hypotension required caution and discontinuing PEEP before recovery.",
+          "PEEP was delivered via an endotracheal tube during IPPV and raised rather than lowered SpO₂."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-position-2-04",
+      "src_hash": "58cf97ceec96",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does radial nerve paralysis present after prolonged lateral recumbency, and how is its risk minimized?",
+        "options": [
+          "The elephant cannot extend the lower forelimb forward to bear weight; pulling the limb forward and padding help",
+          "The trunk tip goes completely flaccid and ear flapping stops; oiling the trunk prevents it",
+          "The elephant loses vision in the lower eye and circles; atropine eye drops prevent it",
+          "Paralysis affects only the tail and hind feet; keeping the elephant sternal throughout surgery prevents it"
+        ],
+        "explanation": "Compression of the radial nerve or brachial plexus in the dependent leg prevents forward extension and weight-bearing; pulling the lower forelimb forward, padding, and placing bolsters between legs reduce pressure.",
+        "option_notes": [
+          null,
+          "Trunk weakness reflects cranial neuropathy or flaccid trunk syndrome, not radial nerve injury.",
+          "Vision loss involves ocular or cranial nerve trauma rather than radial nerve paralysis.",
+          "Keeping an anesthetized elephant in sternal recumbency is forbidden due to fatal diaphragmatic compression."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-position-2-05",
+      "src_hash": "d3095eaa7c90",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the specifications of the custom waterbed used for elephant surgery in Fowler & Mikota (Chapter 10)?",
+        "options": [
+          "3.36 × 4.27 m and 38 cm thick polyvinyl geotextile; fills with standard water pressure under the elephant's weight",
+          "A thin 1 × 1.5 m rubber mat 3 cm thick inflated solely with compressed oxygen from a cylinder",
+          "A rigid wooden platform with steel chains that prevents any flexing beneath the animal's body",
+          "A 5 cm foam pad placed exclusively under the tail base for oscillometric blood pressure cuffs"
+        ],
+        "explanation": "The custom waterbed (3.36 × 4.27 m, 38 cm thick, 4 hose ports) distributes pressure evenly over bony prominences and the brachial plexus and fills via standard culinary water pressure even under an adult elephant.",
+        "option_notes": [
+          null,
+          "A 1 × 1.5 m mat cannot support an adult elephant's body, and the surgical bed is filled with water, not oxygen.",
+          "A rigid surface without cushioning worsens muscle ischemia and nerve compression.",
+          "The waterbed supports the entire torso, while extra pads and bolsters cushion the head and limbs."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-position-2-06",
+      "src_hash": "b05e9dfbf911",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are orotracheal intubation and IPPV preferred over simple trunk oxygen insufflation for hypoxemia under anesthesia?",
+        "options": [
+          "Oxygen insufflation via the trunk usually fails to prevent hypoxemia, whereas intubation and IPPV recruit alveoli",
+          "Air cannot reach the lungs through the trunk at all in either awake or anesthetized elephants",
+          "Delivering oxygen into the trunk immediately triggers 'pink foam syndrome' even without opioids",
+          "Intubation completely eliminates the need to monitor heart rate, blood pressure, and blood gases"
+        ],
+        "explanation": "As noted by Leung (2021) and West (2014), trunk oxygen insufflation often fails to correct hypoxemia caused by hypoventilation and V/Q mismatch, whereas intubation with IPPV (and PEEP if needed) restores gas exchange.",
+        "option_notes": [
+          null,
+          "Normally 70–80% of inhaled air passes through the trunk, but passive trunk insufflation is often insufficient under recumbent anesthesia.",
+          "Pink foam syndrome results from opioid-induced hypertension and pulmonary edema, not oxygen.",
+          "Monitoring heart rate, blood pressure, SpO₂, and EtCO₂ remains essential throughout anesthesia."
+        ]
+      }
     }
   ]
 }
