@@ -10013,19 +10013,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 24 (стр. 317): The heart is often described as having a bifid apex... paired anterior vena cavae... no os cordis is present",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "стр. 19: The shape of the heart is unique to elephants and sirenians; it has a bifid (double-pointed) apex",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10058,19 +10058,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 7 (табл. 7.2), гл. 9 (табл. 9.7), гл. 24 (стр. 317): пульс и артериальное давление повышаются в боковом положении",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/west-2014-ch51",
           "basis": "full_text",
           "evidence_note": "гл. 51: the heart rate more than doubles in awake elephants lying in lateral recumbency (Honeyman et al. 1992)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10103,19 +10103,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 25: It is the largest mammalian RBC... The RBC count is lower than in other mammals because of the large cell size",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
           "evidence_note": "гл. 53: Elephants have the largest red blood cell (RBC) of all mammals... somewhat lower cell counts",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10126,10 +10126,10 @@
       "type": "single_choice",
       "prompt": "Как эритроциты слона отличаются от эритроцитов других млекопитающих?",
       "options": [
-        "Они самые мелкие и многочисленные среди всех млекопитающих",
-        "Они содержат клеточное ядро на протяжении всей жизни",
-        "Они не переносят кислород без помощи миоглобина",
-        "Они самые крупные по объёму среди млекопитающих, поэтому их меньше в единице объёма крови"
+        "Они самые мелкие среди млекопитающих, поэтому их число в крови рекордно велико",
+        "Они сохраняют крупное клеточное ядро на протяжении всей жизни зрелой клетки",
+        "Они не способны переносить кислород без участия белка миоглобина в плазме",
+        "Они самые крупные среди млекопитающих, поэтому их концентрация в крови ниже"
       ],
       "correct_index": 3,
       "explanation": "Эритроциты слона — безъядерные диски, но они самые крупные среди млекопитающих (MCV около 122–130 фл), из-за чего их концентрация в крови ниже, чем у других зверей.",
@@ -10148,19 +10148,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 8 и гл. 20: swaying... compressing the digital cushion in the foot, which acts as a peripheral pump to force blood up the leg",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
-          "evidence_note": "гл. 53: shifting weight from one leg to another... movement of blood from the periphery to the heart",
-          "verified": false
+          "evidence_note": "гл. 53: гидравлика стопы, венозные сплетения и клапаны как вспомогательный венозный насос (то же явление, что в гл. 8/20 Fowler & Mikota)",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10171,10 +10171,10 @@
       "type": "single_choice",
       "prompt": "Какую полезную физиологическую роль играет привычка стоящего слона покачиваться и переступать с ноги на ногу?",
       "options": [
-        "Ускоряет переваривание пищи в желудке",
-        "Сжимает подушку стопы и помогает выталкивать венозную кровь вверх по ногам к сердцу",
-        "Снижает артериальное давление перед сном",
-        "Заменяет работу лёгких при задержке дыхания"
+        "Ускоряет перемешивание и переваривание грубой растительной пищи в желудке",
+        "Сжимает подушку стопы и помогает выталкивать венозную кровь вверх к сердцу",
+        "Снижает артериальное давление и замедляет пульс животного перед ночным сном",
+        "Заменяет работу лёгких при длительной задержке дыхания во время плавания"
       ],
       "correct_index": 1,
       "explanation": "При переносе веса жировая подушка стопы сжимается, сдавливает вены и работает как периферический насос, преодолевая застой крови в длинных конечностях.",
@@ -10192,20 +10192,20 @@
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
-          "evidence_note": "гл. 24 (стр. 316): typical mammalian heart is about 0.6%... it is only about 0.5% of the elephant's body weight",
-          "verified": false
+          "evidence_note": "гл. 24 (стр. 317): typical mammalian heart is about 0.6%... it is only about 0.5% of the elephant's body weight",
+          "verified": true
         },
         {
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "стр. 19: In relative terms, however, it weighs approximately 0.5 per cent of the total body weight",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10237,20 +10237,20 @@
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
-          "evidence_note": "гл. 21 (стр. 295) и гл. 25 (стр. 332): Elephant blood has the highest affinity for oxygen... low mass specific metabolic rate",
-          "verified": false
+          "evidence_note": "гл. 21 (стр. 295) и гл. 25 (стр. 329): Elephant blood has the highest affinity for oxygen... low mass specific metabolic rate",
+          "verified": true
         },
         {
           "source_id": "src:vet/west-2014-ch51",
           "basis": "full_text",
           "evidence_note": "гл. 51: elephant hemoglobin binds oxygen with somewhat higher affinity than other species (P50 = 23-24 mmHg)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10283,13 +10283,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 21, стр. 291; гл. 32: elephants are not obligate nasal breathers; 70–80% of breathing occurs through the trunk",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10322,19 +10322,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 21, стр. 293–294: PSCT is slick, gelatinous, allows movement and sliding, functionally equivalent to a pleural space",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/steel-1885-manual",
           "basis": "full_text",
           "evidence_note": "гл. V: absence of pleura, lungs firmly adherent to chest walls",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10345,10 +10345,10 @@
       "type": "single_choice",
       "prompt": "Как современные исследования оценивают соединительную ткань, заполняющую плевральное пространство слона?",
       "options": [
-        "Как жёсткие рубцовые спайки, полностью обездвиживающие лёгкие",
-        "Как податливую скользкую ткань, которая позволяет лёгким сдвигаться и работает как обычная плевра",
-        "Как костную перегородку, заменяющую диафрагму",
-        "Как воздушную подушку, накапливающую запас кислорода для ныряния"
+        "Как жёсткие рубцовые спайки, которые полностью обездвиживают лёгкие у грудной стенки",
+        "Как податливую скользкую ткань, позволяющую лёгким сдвигаться подобно обычной плевре",
+        "Как прочную костную перегородку, полностью заменяющую мышечную диафрагму при вдохе",
+        "Как воздушную подушку, накапливающую дополнительный запас кислорода для ныряния"
       ],
       "correct_index": 1,
       "explanation": "В отличие от выводов авторов XIX века, современная анатомия показала, что плевральная соединительная ткань у слона скользкая, податливая и функционально заменяет плевральную полость.",
@@ -10367,13 +10367,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 21, стр. 294–295: negative pressures of ~200 cm water when drinking or snorkeling (vs 30–40 cm in other mammals)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10384,10 +10384,10 @@
       "type": "single_choice",
       "prompt": "От какого риска защищает слона утолщённая плевра с соединительной тканью при питье и плавании под водой?",
       "options": [
-        "От переохлаждения лёгких в холодной речной воде",
-        "От попадания воды напрямую в кровь через стенки трахеи",
-        "От разрыва и отёка сосудов при огромном отрицательном давлении около 200 см водного столба",
-        "От переломов рёбер при беге по пересечённой местности"
+        "От быстрого переохлаждения лёгких при погружении в холодную речную воду",
+        "От попадания вдыхаемой воды напрямую в кровь через тонкие стенки трахеи",
+        "От разрыва и отёка сосудов при отрицательном давлении около 200 см вод. ст.",
+        "От переломов рёбер при быстром беге по неровной пересечённой местности"
       ],
       "correct_index": 2,
       "explanation": "При втягивании воды вверх по хоботу или дыхании под водой через хобот возникает перепад давления около 200 см вод. ст. — плотная соединительная ткань поддерживает сосуды плевры и не даёт им лопнуть.",
@@ -10406,19 +10406,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 9, стр. 112; гл. 21, стр. 292: sternal recumbency compromises respiration because abdominal viscera press on diaphragm",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/west-2014-ch51",
           "basis": "full_text",
           "evidence_note": "гл. 51: elephant found in sternal position must be rolled onto its side by 6–10 people",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10451,19 +10451,19 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 9–10: hyoid apparatus has 5 bones instead of 9, attached by muscles/ligaments, allowing laryngeal mobility and pharyngeal pouch resonance",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "гл. Proboscidea: pharyngeal pouch stores ~4.5 L water and acts as low-frequency resonator",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10474,10 +10474,10 @@
       "type": "single_choice",
       "prompt": "Какая особенность подъязычного аппарата помогает слону издавать мощные инфразвуковые сигналы?",
       "options": [
-        "В нём 12 жёстко сросшихся костей, усиливающих высокочастотный визг",
-        "Он состоит из пяти костей и подвешен к черепу на мышцах и связках, позволяя гортани свободно двигаться",
-        "Он жёстко припаян к нижней челюсти и не меняет форму",
-        "Внутри подъязычных костей расположены воздушные мешки, как у лягушек"
+        "В нём 12 жёстко сросшихся костей, усиливающих высокочастотный звуковой сигнал",
+        "Пять костей на мышцах и связках позволяют гортани свободно опускаться и двигаться",
+        "Он неподвижно припаян к нижней челюсти и совершенно не меняет свою форму",
+        "Внутри самих подъязычных костей расположены воздушные мешки, как у лягушек"
       ],
       "correct_index": 1,
       "explanation": "Подвижный подъязычный аппарат из пяти костей на мышечно-связочном подвесе позволяет опускать гортань и изменять объём глоточного мешка и всего 2,5-метрового голосового тракта.",
@@ -10496,19 +10496,19 @@
           "source_id": "src:vet/west-2014-ch51",
           "basis": "full_text",
           "evidence_note": "гл. 51, Fig. 51.4: thick vocal folds occlude entrance; blind intubation guided to dorsal aspect of glottis",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 9, стр. 113–114: blind intubation using equine stomach tube as guide",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10519,10 +10519,10 @@
       "type": "single_choice",
       "prompt": "Почему при интубации слона под наркозом трубку вводят вслепую по проводнику и направляют к верхнему краю голосовой щели?",
       "options": [
-        "Потому что у слона вообще нет голосовых складок и трубка упирается в пищевод",
-        "Потому что проход между зубами узкий, путь до гортани длинный, а толстые голосовые складки почти перекрывают вход в трахею",
-        "Потому что надгортанник слона состоит из твёрдой кости и ломает ларингоскоп",
-        "Потому что трахея слона открывается прямо в ноздри хобота, минуя рот"
+        "Потому что у слона полностью отсутствуют голосовые складки и трубка сразу уходит в пищевод",
+        "Из-за узкого прохода между зубами, длинного пути к гортани и толстых голосовых складок у входа",
+        "Потому что надгортанник слона состоит из плотной твёрдой кости и ломает обычный ларингоскоп",
+        "Потому что трахея слона открывается напрямую в носовые каналы хобота, минуя ротовую полость"
       ],
       "correct_index": 1,
       "explanation": "Путь от рта до гортани у взрослого слона достигает 80–100 см между узкими рядами зубов, а толстые голосовые складки в покое смыкаются и тоньше всего именно сверху (дорсально).",
@@ -10541,13 +10541,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 18, с. 253–254: отсутствие обычных потовых желёз на теле; межпальцевые эккринные железы у азиатских слонов (Lamps et al., 2001) увлажняют кожу у ногтей и кутикул",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10580,19 +10580,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 18, с. 253: от 1,8 мм на медиальной поверхности уха до 3,2 см на спине; гл. 10: 2,5–3,8 см",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "кожа на ногах, лбу, хоботе и спине достигает 30–40 мм",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10603,10 +10603,10 @@
       "type": "single_choice",
       "prompt": "Какова толщина кожи слона на разных участках тела?",
       "options": [
-        "От 1,8 мм внутри уха до 2,5–3,2 см (по ряду оценок до 4 см) на спине и ногах",
-        "Одинакова по всему телу и составляет ровно 5 см",
-        "Не превышает 3 мм даже на спине из-за отсутствия дермы",
-        "Достигает 10 см на животе и 0,2 мм на спине"
+        "От 1,8 мм внутри уха до 2,5–3,2 см (и до 4 см по ряду оценок) на спине и ногах",
+        "Практически одинакова по всему телу животного и везде составляет ровно 5 см",
+        "Не превышает 3 мм даже на спине из-за полного отсутствия коллагеновой дермы",
+        "Достигает 10 см на нижней части живота и уменьшается до 0,2 мм на спине"
       ],
       "correct_index": 0,
       "explanation": "Кожа слона крайне неравномерна по толщине: она очень тонкая на внутренней стороне ушей и вокруг рта, но достигает 2,5–3,2 см (и до 4 см по другим оценкам) на спине, голове и ногах.",
@@ -10625,13 +10625,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 17, с. 245–246: обязательная гетеротермия, «тепловой накопитель» (heat sink), снижение температуры тела до 33–34 °C к раннему утру",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10664,13 +10664,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 17, с. 245: взмахи ушами добавляют 13–20% площади теплоотдачи у африканского слона и 7–10% у азиатского; обычно начинают махать около 25 °C",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10702,20 +10702,20 @@
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
-          "evidence_note": "гл. 17, с. 245: гипотеза Lillywhite & Stein (1987) об удержании воды морщинами vs неопубликованные термографические данные Langman (2005)",
-          "verified": false
+          "evidence_note": "гл. 17, с. 245: данные Langman (2005) о термографии морщин; Lillywhite & Stein (1987) приведены в списке литературы главы",
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Wright & Luck (1984): потеря воды через кожу 0,23 л/м²/ч (~2,5 л/ч для слона 1200 кг)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10726,10 +10726,10 @@
       "type": "single_choice",
       "prompt": "В чём заключается расхождение между гипотезой о морщинах кожи слона и более поздними термографическими исследованиями?",
       "options": [
-        "Одна гипотеза объясняет морщины удержанием воды для испарительного охлаждения, но термография не подтвердила постоянную теплоотдачу за счёт этого рельефа",
-        "Термография показала, что морщины полностью блокируют любое испарение воды с кожи",
-        "Ранние авторы считали, что морщины нужны для плавания, а термография доказала их роль в слухе",
-        "Расхождений нет: все исследования единогласно считают морщины заменой потовых желёз"
+        "Гипотеза связывает морщины с удержанием воды, но термография не подтвердила постоянную теплоотдачу от них",
+        "Термография показала, что глубокие морщины кожи полностью блокируют любое испарение влаги в жаркую погоду",
+        "Ранние авторы считали морщины органом для плавания, а термография доказала их главную роль в приёме звуков",
+        "Расхождений нет: все исследования единогласно считают глубокие морщины прямой заменой потовых желёз"
       ],
       "correct_index": 0,
       "explanation": "Более ранние работы предполагали, что глубокие складки кожи удерживают воду и усиливают испарительное охлаждение, однако поздние термографические наблюдения не подтвердили постоянную теплоотдачу за счёт этого рельефа.",
@@ -10748,13 +10748,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 17, с. 246: подъём температуры тела на 1 °C повышает потребность в O2 на 10%; при 41 °C дыхание не обеспечивает достаточный уровень O2",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10765,10 +10765,10 @@
       "type": "single_choice",
       "prompt": "Почему сильный перегрев (гипертермия) быстро становится смертельно опасным для слона?",
       "options": [
-        "Каждый лишний 1 °C повышает потребность в кислороде на 10%, а при 41 °C дыхание уже не способно снабжать тело кислородом",
-        "При 38 °C кожа слона моментально трескается и теряет всю кровь",
-        "При перегреве у слона полностью останавливается сердце на несколько минут",
-        "Слон начинает непрерывно потеть всем телом и погибает от потери соли за 10 минут"
+        "+1 °C повышает потребность в кислороде на 10%, и при 41 °C дыхание уже не обеспечивает ткани",
+        "При подъёме температуры до 38 °C кожа слона моментально трескается и теряет всю кровь",
+        "При небольшом перегреве у слона полностью останавливается сердце на несколько минут",
+        "Слон начинает непрерывно потеть всем телом и быстро погибает от потери соли за 10 минут"
       ],
       "correct_index": 0,
       "explanation": "При повышении температуры тела на 1 °C потребность организма в кислороде растёт на 10%, и к отметке 41 °C дыхательная система больше не может обеспечивать ткани кислородом.",
@@ -10787,19 +10787,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 22, с. 302: Elephants are hindgut fermenters... cecal volume 90 ± 10 l; colonic volume 329 ± 30 l",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
           "evidence_note": "гл. 53: Microbial fermentation of feed begins in the small intestine, peaks in the cecum, and continues in the colon",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10832,19 +10832,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 6, с. 59: Digestibility in elephants is found to be in the range of 40–60%, with estimates as low as 22–32% for DM in foods consumed by wild African elephants",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:conservation/trautmann-2015-kings",
           "basis": "full_text",
           "evidence_note": "some 44 per cent of what is eaten passes through and out (отмечается низкая эффективность переваривания)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10877,13 +10877,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 6, с. 60 и гл. 22, с. 302: Asian elephants retain food longer in the digestive tract relative to body size and achieve higher digestibility coefficients compared to African elephants",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10915,14 +10915,14 @@
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
-          "evidence_note": "гл. 12, с. 168: 11 species of the genus Triplumaria... aid in the utilization of cellulose; None are known to be pathogenic; гл. 11, с. 153: Piromyces mae and Piromyces dumbonica",
-          "verified": false
+          "evidence_note": "гл. 12, с. 167–168: Triplumaria (11 видов) помогают переваривать целлюлозу, не патогенны; гл. 11, с. 149: Piromyces mae и Piromyces dumbonica",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10955,13 +10955,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 6, с. 60: Browse may indeed be a critical substrate for meeting the maximum energy potential through fermentation in elephants",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -10972,10 +10972,10 @@
       "type": "single_choice",
       "prompt": "Почему, согласно анализу летучих жирных кислот, веточный корм важен для микробиома слонов в дополнение к сену?",
       "options": [
-        "Он полностью останавливает образование газов в слепой кишке",
-        "Он сбраживается быстрее и помогает достичь максимального энергетического потенциала",
-        "Он заменяет воду, позволяя слонам обходиться без питья неделями",
-        "Он содержит готовые желчные спирты, отсутствующие у слонов"
+        "Он полностью останавливает образование газов при брожении в слепой кишке",
+        "Он сбраживается быстрее и помогает достичь максимума энергии от корма",
+        "Он заменяет свободную воду, позволяя слонам обходиться без питья неделями",
+        "Он содержит готовые желчные спирты, которые не вырабатываются у слонов"
       ],
       "correct_index": 1,
       "explanation": "Соотношение летучих жирных кислот у диких слонов выше, чем на одном злаковом сене в неволе, поскольку веточный корм и кора ферментируются быстрее при коротком времени транзита.",
@@ -10994,19 +10994,19 @@
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
           "evidence_note": "гл. 53: bile alcohols lose a sulfate conjugate... renders them insoluble... predispose elephants to cholelith formation",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Introduction, с. 4: presence of bile alcohols instead of acids may make elephants more susceptible to bacterial invasion and cholelith formation",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11017,10 +11017,10 @@
       "type": "single_choice",
       "prompt": "К какому риску предрасполагает синтез C27-желчных спиртов вместо желчных кислот у слонов?",
       "options": [
-        "К образованию камней в желчных протоках из-за потери растворимости при контакте с бактериями",
-        "К полному прекращению всасывания клетчатки в слепой кишке",
-        "К разрыву желчного пузыря при длительном голодании",
-        "К невозможности переваривать белки в тонкой кишке"
+        "К образованию камней в протоках из-за потери растворимости при контакте с бактериями",
+        "К полному прекращению расщепления и всасывания клетчатки в слепой кишке животного",
+        "К разрыву переполненного желчного пузыря при длительном вынужденном голодании",
+        "К полной невозможности переваривать белки пищи в тонкой кишке и желудке"
       ],
       "correct_index": 0,
       "explanation": "При связывании с бактериями желчные спирты теряют сульфатный конъюгат, становятся нерастворимыми в мембранах и задерживаются в протоках, что способствует образованию камней (холелитов).",

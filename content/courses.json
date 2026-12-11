@@ -238,6 +238,46 @@
         {
           "source_id": "src:lahdenpera-2016",
           "role": "required"
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "role": "required"
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "role": "required"
+        },
+        {
+          "source_id": "src:vet/west-2014-ch51",
+          "role": "required"
+        },
+        {
+          "source_id": "src:vet/miall-1878-anatomy",
+          "role": "required"
+        },
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "role": "required"
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "role": "required"
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "role": "required"
+        },
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "role": "required"
+        },
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "role": "required"
+        },
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "role": "required"
         }
       ],
       "units": [
@@ -1269,8 +1309,11 @@
               "interleave": true,
               "title": "Сердце и кровообращение",
               "review": {
-                "status": "draft",
-                "notes": "собран из загруженных источников (Fowler & Mikota 2006, Fowler's ZAWM, West 2014, Shoshani 1996, Kingdon 2013, Amboseli 2011, Miall & Greenwood 1878); локальный банк content/bank/ в блокноте отсутствует"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+                "reviewed_at": "2026-12-11",
+                "notes": "собран из загруженных источников (Fowler & Mikota 2006, Fowler's ZAWM, West 2014, Shoshani 1996, Kingdon 2013, Amboseli 2011, Miall & Greenwood 1878); локальный банк content/bank/ в блокноте отсутствует. факты сверены по первоисточникам, 2026-12-11"
               },
               "intro_cards": [
                 {
@@ -1351,8 +1394,11 @@
               "interleave": true,
               "title": "Дыхание, плевра, глоточный мешок",
               "review": {
-                "status": "draft",
-                "notes": "локальный банк content/bank/ отсутствует в блокноте; урок собран из загруженных источников по теме anatomy/respiratory-system-and-vocal-tract"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+                "reviewed_at": "2026-12-11",
+                "notes": "локальный банк content/bank/ отсутствует в блокноте; урок собран из загруженных источников по теме anatomy/respiratory-system-and-vocal-tract. факты сверены по первоисточникам, 2026-12-11"
               },
               "intro_cards": [
                 {
@@ -1434,8 +1480,11 @@
               "interleave": true,
               "title": "Кожа и физика терморегуляции",
               "review": {
-                "status": "draft",
-                "notes": "собран из загруженных источников (локальный банк content/bank/ отсутствует): anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+                "reviewed_at": "2026-12-11",
+                "notes": "собран из загруженных источников (локальный банк content/bank/ отсутствует): anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics. факты сверены по первоисточникам, 2026-12-11"
               },
               "intro_cards": [
                 {
@@ -1829,8 +1878,11 @@
               "interleave": true,
               "title": "Микробиом и брожение",
               "review": {
-                "status": "draft",
-                "notes": "собран из загруженных источников (локальная папка content/bank/ в блокноте отсутствует): anatomy/microbiome-and-hindgut-fermentation"
+                "status": "verified",
+                "level": "editorial",
+                "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+                "reviewed_at": "2026-12-11",
+                "notes": "собран из загруженных источников (локальная папка content/bank/ в блокноте отсутствует): anatomy/microbiome-and-hindgut-fermentation. факты сверены по первоисточникам, 2026-12-11"
               },
               "intro_cards": [
                 {
@@ -3784,7 +3836,7 @@
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "Claude Sonnet 5.5 и NotebookLM: повторная сверка после слияния с пилотом (не экспертная рецензия)",
         "reviewed_at": "2026-12-11",

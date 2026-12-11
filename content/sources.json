@@ -3221,12 +3221,18 @@
     {
       "id": "src:vet/fowler-zawm-ch53",
       "kind": "book",
-      "title": "Fowler's Zoo and Wild Animal Medicine — глава «Proboscidea» (слоны)",
+      "title": "Fowler's Zoo and Wild Animal Medicine, Volume 8 — глава 53 «Proboscidea»",
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "checked_via": "ТРЕБУЕТ УТОЧНЕНИЯ ИЗДАНИЯ",
+      "bibliography_status": "verified",
+      "checked_via": "ScienceDirect/Elsevier: оглавление тома, глава 53 = Proboscidea",
       "checked_at": "2026-12-11",
-      "citation": "Fowler's Zoo and Wild Animal Medicine. Глава «Proboscidea» (слоны). Издание и год требуют уточнения на этапе ветеринарной сверки."
+      "authors": [
+        "Miller R. E.",
+        "Fowler M. E."
+      ],
+      "year": 2015,
+      "citation": "Miller R. E., Fowler M. E. (eds.) (2015). Fowler's Zoo and Wild Animal Medicine, Volume 8. Elsevier/Saunders. Глава 53 «Proboscidea».",
+      "isbn": "9781455773978"
     },
     {
       "id": "src:vet/west-2014-ch51",
