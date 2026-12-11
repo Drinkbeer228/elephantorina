@@ -9,12 +9,15 @@ import { buildLangData, buildSiteData } from '../../src/content-model/siteData';
 import { validateTranslations } from '../../src/content-model/i18n';
 import { validateContent } from '../../src/content-model/validate';
 import { ROOT, loadContent } from './lib';
+import { checkAliases } from './aliases-check';
 
 const set = loadContent();
 const errors = validateContent(set).filter((x) => x.severity === 'error');
 if (errors.length) throw new Error(`В содержимом ${errors.length} ошибок, первая: ${errors[0].where}: ${errors[0].message}`);
 const terr = validateTranslations(set, (set.translations ?? []).map((t) => t.file)).filter((x) => x.severity === 'error');
 if (terr.length) throw new Error(`В переводах ${terr.length} ошибок, первая: ${terr[0].where}: ${terr[0].message}`);
+const aliasErrors = checkAliases(set, false).errors;
+if (aliasErrors.length) throw new Error(`В карте id ${aliasErrors.length} ошибок, первая: ${aliasErrors[0]}`);
 const raw = { ...buildSiteData(set, 'tmp'), i18n: buildLangData(set) };
 const articles = join(ROOT, 'content', 'articles');
 const articleHash = createHash('sha1');

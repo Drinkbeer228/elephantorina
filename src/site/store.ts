@@ -4,6 +4,9 @@
  * Чистые функции: состояние на входе, новое состояние на выходе.
  */
 import type { Player } from './player';
+import { ALIASES } from './aliases';
+import { normalizeProgress } from './progressAliases';
+import type { ResolvedAliases } from '../content-model/aliases';
 
 export const PROGRESS_KEY = 'slonolingo.progress.v1';
 export const LEGACY_PROGRESS_KEY = 'elephantorina.progress.v2';
@@ -48,15 +51,19 @@ export interface Progress {
   player?: Player;
   /** Прежний прогресс старого приложения уже перенесён. */
   migrated?: boolean;
+  /** Ревизия карты совместимости id (content/id-aliases.json), по которой прогресс нормализован последний раз. Справочное поле: нормализация идемпотентна и от него не зависит. */
+  aliasRev?: number;
+  /** Архив исходных записей, влитых в другие id или удалённых картой: чтобы слияние можно было пересчитать. Пишется, только если ключа ещё нет. */
+  retired?: { lessons?: Record<string, LessonRecord>; ex?: Record<string, ExRecord>; chests?: string[]; bolus?: Record<string, string> };
 }
 
 export const emptyProgress = (): Progress => ({ v: 1, lessons: {}, ex: {} });
 
-export function parseProgress(raw: string | null): Progress {
+export function parseProgress(raw: string | null, aliases: ResolvedAliases = ALIASES): Progress {
   if (!raw) return emptyProgress();
   try {
     const x = JSON.parse(raw);
-    if (x && x.v === 1 && typeof x.lessons === 'object' && typeof x.ex === 'object') return { ...emptyProgress(), ...x };
+    if (x && x.v === 1 && typeof x.lessons === 'object' && typeof x.ex === 'object') return normalizeProgress({ ...emptyProgress(), ...x }, aliases);
   } catch {
     /* повреждённые данные: начинаем заново */
   }
