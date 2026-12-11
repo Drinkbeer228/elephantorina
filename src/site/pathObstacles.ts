@@ -5,10 +5,9 @@ export const PATH_OBSTACLES = {
   'lsn:who-2-kin': 'rocks',
   'lsn:who-3-trunk': 'log',
   'lsn:who-4-suction': 'rocks',
-  'l1.1.1': 'log',
-  'l1.1.2': 'rocks',
-  'l1.2.1': 'log',
-  'l1.2.2': 'rocks',
+  'lsn:who-5-diet': 'log',
+  'lsn:who-6-family': 'rocks',
+  'lsn:who-7-life': 'log',
 } as const;
 
 export type ObstacleKind = (typeof PATH_OBSTACLES)[keyof typeof PATH_OBSTACLES];
