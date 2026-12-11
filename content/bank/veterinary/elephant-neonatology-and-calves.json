@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/veterinary/elephant-neonatology-and-calves",
+  "exercises": [
+    {
+      "id": "ex:step-3-15-1-4",
+      "legacy_ids": [
+        "step-3-15-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/elephant-neonatology-and-calves",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-15-1"
+      },
+      "type": "single_choice",
+      "prompt": "В течение какого времени критично получить первое молозиво новорожденным слоненком?",
+      "options": [
+        "В первые 1–2 часа",
+        "В первые 6–12 часов",
+        "В первые 24 часа",
+        "В первые 48 часов"
+      ],
+      "correct_index": 1,
+      "explanation": "Необходимость получения первого молозива в первые 6–12 часов критична для формирования пассивного колострального иммунитета (IgG). После этого периода кишечник теряет способность поглощать иммуноглобулины.",
+      "option_notes": [
+        "Неверно! 1–2 часа — это идеальное время, но не критический дедлайн. Кишечник сохраняет способность поглощать IgG до 6–12 часов.",
+        null,
+        "Неверно! 24 часа — это уже поздно. После 12 часов кишечник теряет способность поглощать иммуноглобулины, и слонёнок остаётся беззащитным перед инфекциями.",
+        "Неверно! 48 часа — это критически поздно. К этому времени окно для формирования пассивного иммунитета уже закрыто, и слонёнок уязвим для бактеремии и EEHV."
+      ]
+    },
+    {
+      "id": "ex:step-3-15-1-6",
+      "legacy_ids": [
+        "step-3-15-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/elephant-neonatology-and-calves",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-15-1"
+      },
+      "type": "case_decision",
+      "title": "Слонёнок-сирота",
+      "subject": {
+        "name": "Новорожденный азиатский слонёнок",
+        "age": 0,
+        "role": "Сирота, масса 95 кг, возраст 8 часов"
+      },
+      "situation": "Мать погибла при родах. Слонёнок 8 часов от роду, масса 95 кг. Не получал молозива. В наличии есть цельное коровье молоко, безлактозное детское питание и кокосовое масло. Ваши действия?",
+      "options": [
+        {
+          "text": "Напоить цельным коровьим молоком — оно питательное и доступное",
+          "correct": false,
+          "feedback": "КАТАСТРОФИЧЕСКАЯ ОШИБКА! Цельное коровье молоко содержит высокую концентрацию лактозы и казеина, вызывающих лавинообразный осмотический понос, некротический энтерит и гибель от септического шока в течение 48–72 часов. Это абсолютное противопоказание."
+        },
+        {
+          "text": "Приготовить Artificial Milk Formula: безлактозное детское питание + рисовый отвар + кокосовое масло + пробиотики + лактаза. Кормить каждые 1.5–2 часа подогретым до +37 °C",
+          "correct": true,
+          "feedback": "ВЕРНО! Вы применяете специализированный заменитель молока слонихи: безлактозная база предотвращает осмотический понос, кокосовое масло обеспечивает МСТ-жиры, пробиотики и лактаза поддерживают пищеварение. Режим кормления каждые 1.5–2 часа соответствует физиологической потребности (10–15% массы тела в сутки)."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-15-1-5#0",
+      "legacy_ids": [
+        "step-3-15-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/elephant-neonatology-and-calves",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-15-1"
+      },
+      "term": "Омфалофлебит",
+      "definition": "Пупочный сепсис — восходящее инфицирование культи пуповины. Профилактика: обработка 5% йодом или 0.5% хлоргексидином."
+    },
+    {
+      "id": "tm:step-3-15-1-5#1",
+      "legacy_ids": [
+        "step-3-15-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/elephant-neonatology-and-calves",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-15-1"
+      },
+      "term": "Колострум (Молозиво)",
+      "definition": "Первое молоко, богатое IgG. Критично получить в первые 6–12 часов для формирования пассивного иммунитета."
+    },
+    {
+      "id": "tm:step-3-15-1-5#2",
+      "legacy_ids": [
+        "step-3-15-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/elephant-neonatology-and-calves",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-15-1"
+      },
+      "term": "Allomothering",
+      "definition": "Забота о молодняке молодыми самками-алломатерями (3–9 лет). Снижает кортизол и повышает выживаемость."
+    },
+    {
+      "id": "tm:step-3-15-1-5#3",
+      "legacy_ids": [
+        "step-3-15-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/elephant-neonatology-and-calves",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-15-1"
+      },
+      "term": "Artificial Milk Formula",
+      "definition": "Заменитель молока: безлактозная база + кокосовое масло (МСТ-жиры) + пробиотики + лактаза. Кормление каждые 1.5–2 часа."
+    }
+  ]
+}

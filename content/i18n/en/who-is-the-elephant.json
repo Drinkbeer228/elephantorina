@@ -1,0 +1,1634 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "crs:who-is-the-elephant",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "course",
+        "title": "Who Is an Elephant?",
+        "subtitle": "Species, body, life and conservation: an introduction"
+      },
+      "src_hash": "cfd6c574a7cc"
+    },
+    {
+      "id": "unit:who-u1",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Species and kinship"
+      },
+      "src_hash": "697371e12e2f"
+    },
+    {
+      "id": "unit:who-u2",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Trunk and feeding"
+      },
+      "src_hash": "347b96fc0e16"
+    },
+    {
+      "id": "unit:who-u3",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Family and life"
+      },
+      "src_hash": "f1cf80a503ec"
+    },
+    {
+      "id": "unit:who-u4",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Conservation"
+      },
+      "src_hash": "7f0e79355c60"
+    },
+    {
+      "id": "lsn:who-1-species",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Three species, not one elephant",
+        "cards": [
+          {
+            "heading": "How many species?",
+            "body": "Three species of elephant live today: the Asian elephant, the African savanna elephant and the African forest elephant. African elephants were long treated as one species. The IUCN Red List assessed the two African species separately only in March 2021."
+          },
+          {
+            "heading": "Why two African species?",
+            "body": "A 2010 comparison of nuclear DNA showed that forest and savanna elephants differ about as much as Asian elephants and mammoths do. This is the main argument for treating them as separate species."
+          },
+          {
+            "heading": "Not a single number",
+            "body": "The time when the ancestors of forest and savanna elephants diverged is estimated as a range, 2.6–5.6 million years ago. The limits depend on how the first split between African and Eurasian elephants is dated from fossils."
+          }
+        ]
+      },
+      "src_hash": "8ea495974d12"
+    },
+    {
+      "id": "ex:who-1-species-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many species of elephant live on Earth today?",
+        "options": [
+          "Two: Asian and African",
+          "Four: two species each in Asia and Africa",
+          "One species with several subspecies",
+          "Three: Asian and two African"
+        ],
+        "explanation": "The Asian elephant, the African savanna elephant and the African forest elephant. The IUCN assessed the two African species separately in 2021, relying on new genetic data.",
+        "option_notes": [
+          "This is how it used to be counted, until African elephants were split into two species.",
+          "There are not two species in Asia: the Asian elephant is a single species.",
+          "Genetics showed deep differences between the species.",
+          null
+        ]
+      },
+      "src_hash": "e390c982fec1"
+    },
+    {
+      "id": "ex:who-1-species-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In the 2010 study, the difference between forest and savanna elephants was likened to which other difference?",
+        "options": [
+          "The difference between two subspecies of the Asian elephant",
+          "The difference between Asian elephants and mammoths",
+          "The difference between African elephants and mastodons",
+          "The difference between males and females of savanna elephants"
+        ],
+        "explanation": "Nuclear DNA showed that forest and savanna elephants diverged about as long ago as (or earlier than) Asian elephants and mammoths.",
+        "option_notes": [
+          "There were no Asian elephant subspecies in this comparison.",
+          null,
+          "The mastodon was an outgroup, not a measure of difference.",
+          "The sex of the animals was not part of such a comparison."
+        ]
+      },
+      "src_hash": "8bda65ca57a2"
+    },
+    {
+      "id": "ex:who-1-species-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is known about when the ancestors of forest and savanna elephants diverged?",
+        "options": [
+          "The estimate is a single number: exactly 2.6 million years ago",
+          "They diverged less than half a million years ago",
+          "The estimate is a range, about 2.6–5.6 million years ago",
+          "The time of divergence could not be determined"
+        ],
+        "explanation": "The 2010 study gives a range of 2.6–5.6 million years. It depends on the date assumed from fossils for the split between African and Eurasian elephants. Mitochondrial DNA sometimes looks “younger”, but nuclear DNA shows a deep split.",
+        "option_notes": [
+          "2.6 is the lower bound of a range, not the only value.",
+          "That is what some mitochondrial DNA data look like, but nuclear DNA shows a much older split.",
+          null,
+          "The authors gave an estimate with limits."
+        ]
+      },
+      "src_hash": "1356e96704b6"
+    },
+    {
+      "id": "ex:who-1-species-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the IUCN Red List assess African elephants before March 2021?",
+        "options": [
+          "As two species, both Vulnerable",
+          "As one species, Vulnerable",
+          "As one species, Critically Endangered",
+          "As two species: savanna Vulnerable, forest Endangered"
+        ],
+        "explanation": "Before the update of 25 March 2021, African elephants were treated as one species with the status Vulnerable. After the separate assessment, the forest elephant became Critically Endangered and the savanna elephant Endangered.",
+        "option_notes": [
+          "The two species were assessed separately for the first time only in 2021.",
+          null,
+          "The forest elephant received that status in 2021; the combined assessment was milder.",
+          "There were no separate assessments before 2021."
+        ]
+      },
+      "src_hash": "73cff2776101"
+    },
+    {
+      "id": "ex:who-1-species-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What conclusion about forest and savanna elephants did the authors of the 2018 genome comparison draw?",
+        "options": [
+          "Their ancestors were almost completely isolated for about half a million years, which supports protecting them separately",
+          "Their ancestors never interbred, so there were no hybrids in the history of elephants",
+          "They interbreed so often that they cannot be considered different species",
+          "Their genomes hardly differ; the differences are only in appearance and size"
+        ],
+        "explanation": "The authors found almost complete isolation of the ancestors of forest and savanna elephants for about 500 thousand years and consider this a compelling argument for conserving them as separate species.",
+        "option_notes": [
+          null,
+          "Interbreeding did occur in the history of elephants; it is described for other lineages.",
+          "Quite the opposite: the authors write about almost complete isolation of the ancestors.",
+          "The differences are visible at the level of the genomes too."
+        ]
+      },
+      "src_hash": "316383073c7e"
+    },
+    {
+      "id": "ex:who-1-species-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "An out-of-date reference",
+        "situation": "A 2015 textbook says: “The African elephant is one species, status Vulnerable.” You are writing a note for beginners. What do you do?",
+        "options": [
+          {
+            "text": "I note that the information is out of date: since 2021 African elephants are assessed as two species",
+            "feedback": "Correct. In 2021 the IUCN split the assessment: the forest elephant is Critically Endangered, the savanna elephant Endangered."
+          },
+          {
+            "text": "I leave it as it is: after the textbook came out, the assessment of this species was not reviewed or changed",
+            "feedback": "The status did change: the IUCN revised the assessment after new genetic data."
+          },
+          {
+            "text": "I write “three species of elephant in Africa”: savanna, forest and desert",
+            "feedback": "There are two African species; the third elephant species is the Asian elephant."
+          }
+        ]
+      },
+      "src_hash": "c9edf59e8757"
+    },
+    {
+      "id": "tm:who-muscular-hydrostat",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Muscular hydrostat",
+        "definition": "An organ made of muscle without bones or joints: it moves by redistributing volume, like an elephant’s trunk."
+      },
+      "src_hash": "f9bcc3767387"
+    },
+    {
+      "id": "tm:who-pseudo-joint",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Pseudo-joint",
+        "definition": "A part of a soft organ that bends and acts like a hinge although there is no real joint there."
+      },
+      "src_hash": "d7a773e7ccbc"
+    },
+    {
+      "id": "tm:who-suction",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Suction feeding",
+        "definition": "A way of picking up food with a stream of air: the elephant draws small food items into the trunk."
+      },
+      "src_hash": "715be2cd960b"
+    },
+    {
+      "id": "tm:who-outgroup",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Outgroup",
+        "definition": "A related lineage taken for comparison to determine which differences are older."
+      },
+      "src_hash": "96f306dcd326"
+    },
+    {
+      "id": "tm:who-hybridization",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Hybridization",
+        "definition": "Interbreeding between different species or lineages."
+      },
+      "src_hash": "a64a4e3f01f3"
+    },
+    {
+      "id": "tm:who-fission-fusion",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Fission–fusion",
+        "definition": "A social system in which the main groups temporarily split up and then come together again."
+      },
+      "src_hash": "19135e4946e0"
+    },
+    {
+      "id": "tm:who-matrilineal",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Matrilineal",
+        "definition": "Organised along the maternal line: the group consists of related females and their young."
+      },
+      "src_hash": "71ecc0c9645b"
+    },
+    {
+      "id": "tm:who-megaherbivore",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Megaherbivore",
+        "definition": "A plant-eating animal whose adults weigh more than 1000 kg."
+      },
+      "src_hash": "3064fa7cfdbe"
+    },
+    {
+      "id": "tm:who-hindgut",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Hindgut fermentation",
+        "definition": "A way of digesting in which plant food is processed in the large intestine."
+      },
+      "src_hash": "5e1022830a4c"
+    },
+    {
+      "id": "tm:who-inter-birth-interval",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Inter-birth interval",
+        "definition": "The time between the births of two calves of the same female."
+      },
+      "src_hash": "3b93d4fb3d17"
+    },
+    {
+      "id": "tm:who-red-list",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "term",
+        "term": "IUCN Red List",
+        "definition": "An international list of species assessed by their risk of extinction."
+      },
+      "src_hash": "272e367291e7"
+    },
+    {
+      "id": "lsn:who-2-kin",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Kin and ancestors",
+        "cards": [
+          {
+            "heading": "Closest relative of the mammoth",
+            "body": "According to nuclear DNA, the closest living relative of the mammoth is the Asian elephant, not the African elephant. African elephants split off from the common ancestor earlier."
+          },
+          {
+            "heading": "Elephants interbred",
+            "body": "A 2018 comparison of 14 genomes showed that hybridization was a recurring feature of elephant history. The family tree cannot be drawn as a simple tree without crossings."
+          },
+          {
+            "heading": "A mastodon for comparison",
+            "body": "The American mastodon is an extinct relative of elephants. Its DNA is used as an outgroup: it is needed to work out which differences between elephants and mammoths are older."
+          }
+        ]
+      },
+      "src_hash": "107d0dd8c11a"
+    },
+    {
+      "id": "ex:who-2-kin-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who is the closest living relative of the mammoth?",
+        "options": [
+          "African savanna elephant",
+          "Asian elephant",
+          "African forest elephant",
+          "The three species are equally distant from it"
+        ],
+        "explanation": "In the nuclear genome the Asian elephant turned out to be the closest living relative of the mammoth; this confirmed earlier mitochondrial DNA data.",
+        "option_notes": [
+          "African elephants split off from the common ancestor earlier.",
+          null,
+          "The forest elephant is also an African lineage.",
+          "The Asian elephant is closer than the others."
+        ]
+      },
+      "src_hash": "44cf3188bc90"
+    },
+    {
+      "id": "ex:who-2-kin-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the 2018 comparison of 14 genomes show about how elephants evolved?",
+        "options": [
+          "Species repeatedly interbred, rather than only branching like a tree",
+          "Each species evolved separately and did not exchange genes with others",
+          "All modern elephants descended directly from a single mammoth species",
+          "Hybridization was a rare exception and did not influence evolution"
+        ],
+        "explanation": "Elephant evolution used to be described with simple “trees”. The new genomes showed recurring hybridization between species; isolation played a role alongside it.",
+        "option_notes": [
+          null,
+          "The study found repeated hybridization.",
+          "Mammoths and elephants are related lineages, not ancestor and descendant.",
+          "The authors call hybridization a recurring feature."
+        ]
+      },
+      "src_hash": "8ef4fb05d8db"
+    },
+    {
+      "id": "ex:who-2-kin-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which lineages made up the genome of the straight-tusked elephant, according to the 2018 data?",
+        "options": [
+          "Two lineages: one related to the forest elephant and one related to the Asian elephant",
+          "One lineage: it descended entirely from the forest elephant and its ancestors",
+          "Three lineages: related to the ancestors of African elephants, to the forest elephant and to the mammoth",
+          "Four lineages, and among them also a lineage of the American mastodon"
+        ],
+        "explanation": "Most of the straight-tusked elephant’s ancestry comes from a lineage related to the ancestor of African elephants; there are also notable contributions from lineages related to the forest elephant and the mammoth.",
+        "option_notes": [
+          "The Asian lineage is not named among the three components.",
+          "It was earlier considered a sister group of forest elephants, but the data showed three components.",
+          null,
+          "The mastodon is not named among the components."
+        ]
+      },
+      "src_hash": "fa8251eb904b"
+    },
+    {
+      "id": "ex:who-2-kin-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is the American mastodon needed in a comparison of elephants and mammoths?",
+        "options": [
+          "As an outgroup: an extinct related lineage for comparison",
+          "As the common ancestor of all modern elephants and mammoths together",
+          "As the closest relative of the Asian elephant among extinct lineages",
+          "As an example of a hybrid between forest and savanna elephants in the past"
+        ],
+        "explanation": "The mastodon serves as an outgroup: it is used to determine which differences between elephants and mammoths arose later.",
+        "option_notes": [
+          null,
+          "Studies call it an extinct relative, not an ancestor.",
+          "The closest relative of the Asian elephant is the mammoth.",
+          "The mastodon is not a hybrid of these species."
+        ]
+      },
+      "src_hash": "d18be4ee78a6"
+    },
+    {
+      "id": "ex:who-2-kin-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What data support the 2010 conclusion that forest and savanna elephants diverged long ago?",
+        "options": [
+          "Mitochondrial DNA read in many individuals",
+          "The structure of skulls and tusks in museum specimens",
+          "Nuclear DNA: about 375 regions of the genome",
+          "Recordings of elephant voices from two regions"
+        ],
+        "explanation": "In 2010 about 40 thousand base pairs of nuclear DNA were read in 375 regions. These data showed a deep split, whereas mitochondrial DNA, just one locus, suggested a recent common origin of haplogroups.",
+        "option_notes": [
+          "Mitochondrial DNA in places showed a recent common origin.",
+          "The skull structure was discussed earlier, but this conclusion is based on DNA.",
+          null,
+          "Voices were not analysed in this work."
+        ]
+      },
+      "src_hash": "113e7041d346"
+    },
+    {
+      "id": "ex:who-2-kin-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "A caption at an exhibition",
+        "situation": "Under a mammoth skeleton the caption reads: “A relative of African elephants.” You are asked to clarify it. What do you write?",
+        "options": [
+          {
+            "text": "I clarify: the closest living relative of the mammoth is the Asian elephant, not the African one",
+            "feedback": "Correct: according to nuclear DNA, the Asian elephant is the closest living relative of the mammoth."
+          },
+          {
+            "text": "I write that the mammoth is a direct ancestor of the African forest elephant and its kin",
+            "feedback": "That is wrong: the mammoth and elephants are related lineages."
+          },
+          {
+            "text": "I keep the caption: the mammoth is equally close to all three modern elephant species",
+            "feedback": "The Asian elephant is closer: the African ones split off earlier."
+          }
+        ]
+      },
+      "src_hash": "d7c84c97bb35"
+    },
+    {
+      "id": "lsn:who-3-trunk",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The trunk: an organ without bones",
+        "cards": [
+          {
+            "heading": "Muscular hydrostat",
+            "body": "The elephant’s trunk is a muscular hydrostat: it bends and stretches through muscles alone, without bones or joints. Such an organ has an almost endless number of ways to move."
+          },
+          {
+            "heading": "Complex from simple",
+            "body": "The trunk’s complex movements are built from a finite set of basic movements. Elephants can also form “pseudo-joints”: bends that work like a hinge."
+          },
+          {
+            "heading": "Like a human hand",
+            "body": "The speed of the trunk tip depends on the curvature of its path according to the same power law as when a person draws by hand."
+          }
+        ]
+      },
+      "src_hash": "0e3d116675bc"
+    },
+    {
+      "id": "ex:who-3-trunk-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What type of organ is an elephant’s trunk classed as?",
+        "options": [
+          "A bone-and-joint lever, with the trunk moving like a leg on joints",
+          "A cartilage tube with one main muscle running inside it",
+          "An air sac that the elephant inflates with air from its lungs",
+          "A muscular hydrostat: an organ that moves by muscles without bones"
+        ],
+        "explanation": "The trunk is described as a muscular hydrostat: it consists of muscles and has no bones. That is why it has an enormous number of degrees of freedom.",
+        "option_notes": [
+          "There is no skeleton in the trunk.",
+          "The trunk is controlled by many muscles.",
+          "The trunk is a dense muscular organ, not an inflatable one.",
+          null
+        ]
+      },
+      "src_hash": "020bedac290e"
+    },
+    {
+      "id": "ex:who-3-trunk-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the 2021 recordings, what are the trunk’s complex movements made of?",
+        "options": [
+          "A limited set of simple basic movements",
+          "Unique movements, none of which repeats",
+          "One movement that the elephant simply speeds up",
+          "Movements of individual bony segments of the trunk"
+        ],
+        "explanation": "The researchers identified a finite set of basic movements, or “primitives”. The elephant combines them, and complex behaviour results.",
+        "option_notes": [
+          null,
+          "The researchers found repeating basic movements.",
+          "There are several basic movements.",
+          "There are no bony segments in the trunk."
+        ]
+      },
+      "src_hash": "8b6556486c8f"
+    },
+    {
+      "id": "ex:who-3-trunk-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do the movement of a trunk tip and of a human hand drawing have in common?",
+        "options": [
+          "Both move along straight lines without changing direction",
+          "Both are controlled by the same nerve coming from the centre of the brain",
+          "Both consist of the same number of muscles and tendons in each segment",
+          "Both follow one power law linking speed to the curvature of the path"
+        ],
+        "explanation": "The speed of the trunk tip follows a power law of path curvature, just as in a human hand when drawing.",
+        "option_notes": [
+          "The trunk’s paths are curved.",
+          "One nerve is not mentioned in the study.",
+          "Their structure is different.",
+          null
+        ]
+      },
+      "src_hash": "977992799ad1"
+    },
+    {
+      "id": "ex:who-3-trunk-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the “pseudo-joints” of the trunk?",
+        "options": [
+          "Real joints between small bones at the tip of the trunk",
+          "Cartilage inserts under the skin along its whole length",
+          "Parts of the trunk that the elephant cannot bend in any direction",
+          "Places where the trunk bends and acts as a hinge, without bones"
+        ],
+        "explanation": "For point-to-point movement the trunk can form “pseudo-joints”: parts where it bends and acts like a joint.",
+        "option_notes": [
+          "There are no bones in the trunk.",
+          "Cartilage along the whole length is not described.",
+          "These are the very parts that do bend.",
+          null
+        ]
+      },
+      "src_hash": "f10965ca909d"
+    },
+    {
+      "id": "ex:who-3-trunk-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do the makers of soft robots want to copy from the trunk?",
+        "options": [
+          "A rigid frame of bone and cartilage that withstands any load",
+          "A set of interchangeable fingers at the end, like a robot hand",
+          "A motor hidden inside the bones of the trunk",
+          "The compliance, flexibility and strength of a manipulator without joints"
+        ],
+        "explanation": "The authors write about “soft” manipulators without hinges that reproduce the compliance, flexibility and strength of the trunk.",
+        "option_notes": [
+          "The trunk is a soft structure.",
+          "There are no interchangeable fingers.",
+          "There are no bones.",
+          null
+        ]
+      },
+      "src_hash": "acd99bda41b1"
+    },
+    {
+      "id": "ex:who-3-trunk-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "An imprecise explanation",
+        "situation": "A student wrote in their notes: “An elephant’s trunk is moved by joints, like an arm.” What do you tell them?",
+        "options": [
+          {
+            "text": "I correct it: the trunk is a muscular hydrostat; it moves by muscles, without bony joints",
+            "feedback": "Correct. Bends that resemble a joint are “pseudo-joints”, but there are no real joints."
+          },
+          {
+            "text": "I agree: inside the trunk there is a chain of small bones, as in a finger",
+            "feedback": "There are no bones in the trunk."
+          },
+          {
+            "text": "I say that the trunk is a stiff tube that bends as a whole, not in one place",
+            "feedback": "The trunk is flexible; it bends where needed."
+          }
+        ]
+      },
+      "src_hash": "b0e319b059dc"
+    },
+    {
+      "id": "lsn:who-4-suction",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The trunk as a suction device",
+        "cards": [
+          {
+            "heading": "Heavy yet dexterous",
+            "body": "The trunk weighs more than 100 kg, yet elephants mostly eat light plant food. How do they pick up small objects?"
+          },
+          {
+            "heading": "Suction",
+            "body": "Recordings at Zoo Atlanta showed that elephants can grab food by sucking in air. It was previously thought that only fish could do this."
+          },
+          {
+            "heading": "Faster than a sneeze",
+            "body": "According to the authors’ estimate, air is drawn in at more than 150 m/s, almost 30 times faster than a human sneeze. The nostrils widen noticeably as they do so."
+          }
+        ]
+      },
+      "src_hash": "3316e13b9573"
+    },
+    {
+      "id": "ex:who-4-suction-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much does an elephant’s trunk weigh?",
+        "options": [
+          "Less than 20 kg",
+          "More than 100 kg",
+          "About 40 kg",
+          "Between 50 and 80 kg"
+        ],
+        "explanation": "The trunk weighs more than 100 kg, yet the elephant copes with small and fragile food.",
+        "option_notes": [
+          "The trunk is much heavier.",
+          null,
+          "That is too little.",
+          "The trunk is heavier still."
+        ]
+      },
+      "src_hash": "11fbb5516e06"
+    },
+    {
+      "id": "ex:who-4-suction-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the recordings at Zoo Atlanta newly show?",
+        "options": [
+          "Elephants pick up small food with a finger-like tip, as if with a hand",
+          "Elephants scoop food into the trunk like a ladle",
+          "Elephants can pick up food by suction, like fish",
+          "Elephants pick up food with the tongue, extending it far out of the mouth"
+        ],
+        "explanation": "The authors showed that an elephant uses suction to grab food: such behaviour was previously attributed only to fish.",
+        "option_notes": [
+          "The finger-like tip does work, but the main discovery is different.",
+          "A ladle is not mentioned in the study.",
+          null,
+          "The tongue is not involved in this discovery."
+        ]
+      },
+      "src_hash": "195283218450"
+    },
+    {
+      "id": "ex:who-4-suction-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what speed can an elephant draw in air, according to the authors’ estimate?",
+        "options": [
+          "About 15 m/s, like a light breeze on a warm day by the sea",
+          "About 50 m/s, like an express train on an open stretch",
+          "About 150 km/h, like an accelerating racing car",
+          "More than 150 m/s, almost 30 times faster than a human sneeze"
+        ],
+        "explanation": "The estimate is more than 150 m/s, almost 30 times faster than a sneeze. This lets the elephant “vacuum up” small objects.",
+        "option_notes": [
+          "That is much less.",
+          "The estimate is higher.",
+          "This confuses the units: 150 m/s is 540 km/h.",
+          null
+        ]
+      },
+      "src_hash": "01f3d906aeb7"
+    },
+    {
+      "id": "ex:who-4-suction-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happens to an elephant’s nostrils during suction, according to ultrasound?",
+        "options": [
+          "They narrow so that air leaves the trunk faster",
+          "They widen and increase the volume of the nasal cavity",
+          "They do not change: all the work happens inside the trunk itself",
+          "They close with a membrane so that air does not enter the trunk"
+        ],
+        "explanation": "Ultrasound images showed that the nostrils widen noticeably and the volume of the nasal cavity grows.",
+        "option_notes": [
+          "On inhalation the nostrils widen.",
+          null,
+          "Ultrasound showed changes.",
+          "No membranes are described."
+        ]
+      },
+      "src_hash": "e3763206b93d"
+    },
+    {
+      "id": "ex:who-4-suction-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What food did elephants pick up by suction in the experiments?",
+        "options": [
+          "Whole apples, watermelons and large pumpkins",
+          "Thick branches and bark from tall trees",
+          "Rutabaga cubes and fragile tortilla chips",
+          "Water and juice: elephants cannot suck up solid food"
+        ],
+        "explanation": "In the experiments elephants “vacuumed up” rutabaga cubes and fragile tortilla chips without breaking them.",
+        "option_notes": [
+          "Large fruit is not mentioned in the experiment.",
+          "An elephant breaks branches rather than sucking them up.",
+          null,
+          "They sucked up both solid cubes and fragile chips."
+        ]
+      },
+      "src_hash": "5891cda334ef"
+    },
+    {
+      "id": "ex:who-4-suction-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "The elephant takes a chip",
+        "situation": "A zoo visitor says: “The elephant picked up a chip with the finger at the tip of its trunk.” What do you add?",
+        "options": [
+          {
+            "text": "I add that elephants can also suck up small, fragile food with a stream of air",
+            "feedback": "Correct: suction is a separate way of grasping."
+          },
+          {
+            "text": "I add that elephants do not use the trunk at all when eating small food",
+            "feedback": "They do use it: the trunk is the main organ for picking up food."
+          },
+          {
+            "text": "I add that suction is available to fish, and elephants are not capable of it",
+            "feedback": "Elephants can do it too; observations and calculations showed this."
+          }
+        ]
+      },
+      "src_hash": "f6dafa6eb788"
+    },
+    {
+      "id": "lsn:who-5-diet",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A giant on a plant diet",
+        "cards": [
+          {
+            "heading": "Megaherbivore",
+            "body": "The Asian elephant is one of the few surviving megaherbivores: plant-eating animals whose adults weigh more than 1000 kg."
+          },
+          {
+            "heading": "Hindgut",
+            "body": "Elephants ferment their food in the hindgut and digest it comparatively poorly, so they eat a lot: up to 14–19 hours a day and up to 150 kg of fresh weight."
+          },
+          {
+            "heading": "A varied diet",
+            "body": "Elephants eat many different plants; the share of browse and grass changes with the season and the place. In one area of southern India the share of browse fell from 70% in the dry season to 45% in the wet season."
+          }
+        ]
+      },
+      "src_hash": "1aa4eb982d58"
+    },
+    {
+      "id": "ex:who-5-diet-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does an elephant need so much food?",
+        "options": [
+          "It digests food in four stomach chambers, as ruminants do",
+          "It cannot chew and therefore swallows food whole, without chewing",
+          "It ferments food in the hindgut and digests it comparatively poorly",
+          "It spends almost all its energy on keeping its body warm in cold weather"
+        ],
+        "explanation": "Elephants are “hindgut fermenters” with relatively low digestive efficiency, so they need large amounts of food.",
+        "option_notes": [
+          "Elephants ferment in the hindgut, not in stomach chambers.",
+          "Elephants chew.",
+          null,
+          "Elephants live in a warm climate and need to cool down."
+        ]
+      },
+      "src_hash": "a5be9e9747ff"
+    },
+    {
+      "id": "ex:who-5-diet-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much time a day can an elephant spend feeding?",
+        "options": [
+          "Up to 2–3 hours",
+          "Up to 14–19 hours",
+          "Up to 6–8 hours",
+          "Up to 22–23 hours"
+        ],
+        "explanation": "The IUCN states that elephants may feed for 14–19 hours a day.",
+        "option_notes": [
+          "That is too little.",
+          null,
+          "That is also too little.",
+          "Not that much: an elephant needs rest too."
+        ]
+      },
+      "src_hash": "0ad0b39777e9"
+    },
+    {
+      "id": "ex:who-5-diet-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much food (fresh weight) can an elephant eat in a day?",
+        "options": [
+          "Up to 15 kg",
+          "Up to 40 kg",
+          "Up to 150 kg",
+          "Up to 600 kg"
+        ],
+        "explanation": "The IUCN assessment says that during 14–19 hours of feeding an elephant may consume up to 150 kg of fresh weight.",
+        "option_notes": [
+          "That is too little.",
+          "That is also noticeably too little.",
+          null,
+          "That is more than the assessment states."
+        ]
+      },
+      "src_hash": "c059a49cc643"
+    },
+    {
+      "id": "ex:who-5-diet-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does the diet of Asian elephants consist of?",
+        "options": [
+          "Of many different plants: the share of browse and grass depends on the season and the place",
+          "Of one or two plant species at any time of year",
+          "Entirely of tree bark, which they strip off with their tusks and chew all year round",
+          "Of fruit and leaves of tall trees that the trunk can reach"
+        ],
+        "explanation": "Elephants are generalists: in one area of southern India browse made up 70% of the diet in the dry season and 45% in the wet season; in another area grass made up 84% of the annual diet.",
+        "option_notes": [
+          null,
+          "Elephants eat many plant species.",
+          "Bark is only part of the diet.",
+          "Elephants eat both grass and browse."
+        ]
+      },
+      "src_hash": "1f6670d169de"
+    },
+    {
+      "id": "ex:who-5-diet-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which plants do elephants prefer, according to the IUCN assessment?",
+        "options": [
+          "Monocots, for example grasses",
+          "Conifers, for example spruce and pine",
+          "Dicot herbs with bright flowers",
+          "Algae and mosses on river banks"
+        ],
+        "explanation": "Elephants apparently prefer monocot plants (grasses and relatives); in Bornean elephants a fondness for grasses is especially noticeable.",
+        "option_notes": [
+          null,
+          "Conifers are not named in this list.",
+          "The preferences are different.",
+          "Algae and mosses are not a main food."
+        ]
+      },
+      "src_hash": "b6b129b1bfbd"
+    },
+    {
+      "id": "ex:who-5-diet-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "An inaccurate reference",
+        "situation": "A reference says: “The elephant is a herbivore: it eats 30 kg of hay a day, and its diet is the same in summer and winter.” What is inaccurate here?",
+        "options": [
+          {
+            "text": "Elephants eat much more, and the shares of browse and grass change with the season",
+            "feedback": "Correct. Up to 150 kg of fresh weight a day, and the diet depends on the season and the place."
+          },
+          {
+            "text": "Elephants eat less, about 10 kg, but the diet is the same all year round",
+            "feedback": "Elephants eat considerably more."
+          },
+          {
+            "text": "Elephants do not eat grass: their diet consists entirely of branches and bark",
+            "feedback": "Grass is an important part of the diet."
+          }
+        ]
+      },
+      "src_hash": "09269ff33243"
+    },
+    {
+      "id": "lsn:who-6-family",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Family and the matriarch",
+        "cards": [
+          {
+            "heading": "Family groups",
+            "body": "Among Asian elephants society is built around females: adult females with their young form related groups. Adult males mostly keep to themselves."
+          },
+          {
+            "heading": "Splitting and merging",
+            "body": "The main groups of elephants temporarily split up and come together again within hours or days. According to data from Kenya, when a group of African savanna elephants splits, the females stay with their closest maternal relatives."
+          },
+          {
+            "heading": "The older female knows more",
+            "body": "Playback experiments showed that the oldest female’s ability to tell companions apart affects the knowledge of the whole group. Such groups may breed more successfully."
+          }
+        ]
+      },
+      "src_hash": "2c3de198eb11"
+    },
+    {
+      "id": "ex:who-6-family-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is Asian elephant society organised, according to the IUCN?",
+        "options": [
+          "Groups of related females with young; adult males are mostly solitary",
+          "Mixed groups of males and females; old males become the leaders",
+          "Solitary females who gather only to mate; males raise the calves",
+          "Large herds; the strongest adult male is considered the leader"
+        ],
+        "explanation": "The IUCN describes matrilineal communities: adult females with their young; adult males are mostly solitary.",
+        "option_notes": [
+          null,
+          "Groups of females are described.",
+          "Females live in related groups.",
+          "Groups are built around females."
+        ]
+      },
+      "src_hash": "4013fd16dd9e"
+    },
+    {
+      "id": "ex:who-6-family-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does “fission–fusion” of groups mean in elephants?",
+        "options": [
+          "Once a year the whole group changes its membership entirely and stays so until the next year",
+          "Males and females move every day from one family group to another",
+          "A group splits permanently into two parts at the moment a calf is born",
+          "Groups temporarily split up and then come together again within hours or days"
+        ],
+        "explanation": "Elephant societies are called “fission–fusion”: the main groups may split up or merge with others temporarily, within hours or days.",
+        "option_notes": [
+          "Changes happen much more often.",
+          "Males do not live in groups of females.",
+          "The birth of a calf does not split a group.",
+          null
+        ]
+      },
+      "src_hash": "432e8599e05e"
+    },
+    {
+      "id": "ex:who-6-family-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "With whom do adult female African savanna elephants stay when a group temporarily splits?",
+        "options": [
+          "With young males that grew up in the same group",
+          "With any neighbours who happen to be near that day",
+          "With the female who stands nearest to the water that day",
+          "With their closest relatives on the maternal side"
+        ],
+        "explanation": "Genetic relatedness predicts how a group splits: adult females stay with first-degree relatives on the maternal side.",
+        "option_notes": [
+          "Males do not take part in such groups.",
+          "The choice is determined by kinship.",
+          "Position near water plays no role.",
+          null
+        ]
+      },
+      "src_hash": "c00ee6c9a815"
+    },
+    {
+      "id": "ex:who-6-family-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which groups are more likely to merge, according to the study in Kenya?",
+        "options": [
+          "Those whose lead females are the same age",
+          "Those whose oldest females are related",
+          "Those with the same number of calves",
+          "Those that feed on the same slope"
+        ],
+        "explanation": "Groups merged more often when their oldest females were relatives. Ties between groups persist for decades, even after the original relatives have died.",
+        "option_notes": [
+          "The ages of females in different groups are not necessarily the same.",
+          null,
+          "The number of calves does not matter.",
+          "The feeding place does not determine merging."
+        ]
+      },
+      "src_hash": "5fb4e9d50e10"
+    },
+    {
+      "id": "ex:who-6-family-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the playback experiments with African elephants (2001) show?",
+        "options": [
+          "The group’s knowledge did not depend on the age of any of the females",
+          "The ability of the oldest female to tell companions apart affects the knowledge of the whole group",
+          "The group with the youngest lead female told companions apart best",
+          "Only adult males can tell companions apart by voice, not females"
+        ],
+        "explanation": "The oldest individual’s ability for social discrimination affects the knowledge of the whole group; such groups may breed more successfully.",
+        "option_notes": [
+          "The authors found an influence of the oldest individual.",
+          null,
+          "Quite the opposite: it was the oldest individual that mattered.",
+          "There are no males in groups of females, and it was females who discriminated."
+        ]
+      },
+      "src_hash": "20ad94a670b2"
+    },
+    {
+      "id": "ex:who-6-family-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "The consequences of hunting",
+        "situation": "Hunters more often take the largest and oldest females. What consequences for groups do the authors of the 2001 study suggest?",
+        "options": [
+          {
+            "text": "The group loses a bearer of social knowledge, and this may weaken the population",
+            "feedback": "Correct: the authors warn of serious consequences of losing older individuals."
+          },
+          {
+            "text": "The group becomes stronger because there is room for younger females",
+            "feedback": "The authors say the opposite."
+          },
+          {
+            "text": "Nothing changes: elephants receive social knowledge through genes at birth",
+            "feedback": "Social knowledge accumulates with experience."
+          }
+        ]
+      },
+      "src_hash": "2eb0138d7a0d"
+    },
+    {
+      "id": "lsn:who-7-life",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A long life and rare births",
+        "cards": [
+          {
+            "heading": "A long life",
+            "body": "Asian elephants live 60–70 years. Males mature at 10–15 years; females can give birth as early as 11, but in the wild most do so at 13–16."
+          },
+          {
+            "heading": "Rare births",
+            "body": "Because of the long pregnancy and birth, at least four to five years pass between the arrivals of calves, and six or more at high density."
+          },
+          {
+            "heading": "Grandmothers help",
+            "body": "Among semi-captive working elephants in Myanmar, grandcalves of young mothers died 8 times less often if the grandmother lived nearby."
+          }
+        ]
+      },
+      "src_hash": "e9f1671cd1c6"
+    },
+    {
+      "id": "ex:who-7-life-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many years does an Asian elephant live?",
+        "options": [
+          "15–20 years",
+          "60–70 years",
+          "30–35 years",
+          "100–120 years"
+        ],
+        "explanation": "The lifespan of Asian elephants is estimated at 60–70 years.",
+        "option_notes": [
+          "That is too little.",
+          null,
+          "That is also too little.",
+          "That is too much."
+        ]
+      },
+      "src_hash": "f8783fe7985a"
+    },
+    {
+      "id": "ex:who-7-life-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what age do most females in the wild first give birth?",
+        "options": [
+          "At 4–6 years",
+          "At 20–25 years",
+          "At 13–16 years",
+          "At 30–35 years"
+        ],
+        "explanation": "Females are able to give birth from the age of 11, but most in the wild do so at 13–16.",
+        "option_notes": [
+          "A female is far too young.",
+          "Females give birth earlier.",
+          null,
+          "That is too late."
+        ]
+      },
+      "src_hash": "5ae2ed07f5af"
+    },
+    {
+      "id": "ex:who-7-life-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the minimum interval between births in elephants?",
+        "options": [
+          "About six to seven months",
+          "About four to five years",
+          "About one to two years",
+          "About eight to ten years"
+        ],
+        "explanation": "Because of the long pregnancy and birth, the minimum interval is about 4–5 years; at high density it lengthens to six years or more.",
+        "option_notes": [
+          "Too fast: pregnancy lasts much longer.",
+          null,
+          "That is shorter than the minimum interval.",
+          "That is too long for a minimum interval."
+        ]
+      },
+      "src_hash": "0fd86ff87fdf"
+    },
+    {
+      "id": "ex:who-7-life-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was found in Myanmar for the grandcalves of young mothers?",
+        "options": [
+          "The risk of death did not depend on where the grandmother lived",
+          "The risk of death was 8 times higher if the grandmother lived nearby",
+          "The calf’s risk of death was 8 times lower if the grandmother lived nearby",
+          "The risk was halved, but this effect was found in grandcalves of older mothers"
+        ],
+        "explanation": "For grandcalves of mothers younger than 20 years, the risk of death was 8 times lower if the grandmother lived nearby.",
+        "option_notes": [
+          "A dependence was found.",
+          "The effect was in the opposite direction.",
+          null,
+          "The finding concerned young mothers."
+        ]
+      },
+      "src_hash": "cd0796f03bc7"
+    },
+    {
+      "id": "ex:who-7-life-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did a grandmother living nearby affect the intervals between her daughter’s births?",
+        "options": [
+          "It lengthened them by about a year",
+          "It had no effect on them",
+          "It shortened them to a few weeks",
+          "It shortened them by about a year"
+        ],
+        "explanation": "With resident grandmothers, daughters gave birth at intervals about a year shorter.",
+        "option_notes": [
+          "The effect was in the opposite direction.",
+          "An effect was found.",
+          "That is far too strong a shortening.",
+          null
+        ]
+      },
+      "src_hash": "f01cefb0989a"
+    },
+    {
+      "id": "ex:who-7-life-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Why a population does not grow",
+        "situation": "There are few females in a forest, and young animals die more often than usual. Why might numbers fail to recover for a long time?",
+        "options": [
+          {
+            "text": "Births are rare, once every 4–5 years, and when young die the population gradually declines",
+            "feedback": "Correct: this is how the IUCN describes it."
+          },
+          {
+            "text": "Elephants breed so fast that the herd will recover its numbers within a couple of years",
+            "feedback": "Elephants give birth rarely; recovery is slow."
+          },
+          {
+            "text": "Grandmothers in the group hinder their daughters’ breeding, so the group does not grow quickly",
+            "feedback": "Quite the opposite: a grandmother nearby shortened the intervals between births."
+          }
+        ]
+      },
+      "src_hash": "d51b13234b0e"
+    },
+    {
+      "id": "lsn:who-8-redlist",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Red List: three species, three assessments",
+        "cards": [
+          {
+            "heading": "Three assessments",
+            "body": "Since 2021 the forest elephant is Critically Endangered and the savanna elephant is Endangered. The Asian elephant is Endangered; its Sumatran subspecies is Critically Endangered."
+          },
+          {
+            "heading": "How far numbers have fallen",
+            "body": "The number of forest elephants fell by more than 86% in 31 years, and of savanna elephants by at least 60% in 50 years. Poaching peaked in 2011."
+          },
+          {
+            "heading": "Not only tusks",
+            "body": "For Asian elephants the threats are the loss and fragmentation of habitat, conflict with people and poaching: they are killed not only for tusks but also for skin and meat."
+          }
+        ]
+      },
+      "src_hash": "4c8a42381691"
+    },
+    {
+      "id": "ex:who-8-redlist-01",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What status did the African forest elephant receive in 2021?",
+        "options": [
+          "Critically Endangered",
+          "Vulnerable",
+          "Least Concern",
+          "Endangered"
+        ],
+        "explanation": "The forest elephant was assessed as Critically Endangered: over several decades its numbers fell because of killing for ivory and loss of habitat.",
+        "option_notes": [
+          null,
+          "That is the Vulnerable status that the single species had until 2021.",
+          "It is assessed more strictly.",
+          "That is the status of the savanna elephant."
+        ]
+      },
+      "src_hash": "127e9144a5a1"
+    },
+    {
+      "id": "ex:who-8-redlist-02",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What status did the African savanna elephant receive in 2021?",
+        "options": [
+          "Endangered",
+          "Critically Endangered",
+          "Extinct in the Wild",
+          "Relatively safe"
+        ],
+        "explanation": "The savanna elephant was assessed as Endangered; the assessment dates from 2020 and was published in 2021.",
+        "option_notes": [
+          null,
+          "That is the status of the forest elephant.",
+          "There is no such category for this species: elephants live in the wild.",
+          "That kind of category applies to species at low risk, while the savanna elephant is threatened."
+        ]
+      },
+      "src_hash": "479b6438c257"
+    },
+    {
+      "id": "ex:who-8-redlist-03",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "By how much did forest elephant numbers fall, according to the IUCN?",
+        "options": [
+          "By more than 86% in 31 years",
+          "By less than 10% in 31 years",
+          "By less than 30% in 50 years",
+          "By at least 60% in 50 years"
+        ],
+        "explanation": "There are more than 86% fewer forest elephants over 31 years; savanna elephants have declined by at least 60% in 50 years.",
+        "option_notes": [
+          null,
+          "The fall is considerably larger.",
+          "That is too little.",
+          "That is how the decline of savanna elephants was assessed; for forest elephants it is larger."
+        ]
+      },
+      "src_hash": "b5617209c3ab"
+    },
+    {
+      "id": "ex:who-8-redlist-04",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long has the Asian elephant had the status “Endangered”?",
+        "options": [
+          "Since 2021, together with the assessment of African elephants",
+          "Since 2008; before that it was “Vulnerable”",
+          "The status changed at every assessment since 1986: sometimes Vulnerable, sometimes Endangered",
+          "At least since 1986, and the assessment has hardly changed"
+        ],
+        "explanation": "The Asian elephant was assessed as Endangered as early as 1986, and again in 1988, 1990, 1994, 1996, 2008 and 2019 (published in 2020).",
+        "option_notes": [
+          "Assessments of “Endangered” go back much further.",
+          "That category existed earlier; in 2008 the assessment stayed the same.",
+          "In all assessments since 1986 the category was the same.",
+          null
+        ]
+      },
+      "src_hash": "cb218c594c17"
+    },
+    {
+      "id": "ex:who-8-redlist-05",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does the IUCN name as the main challenges to conserving Asian elephants?",
+        "options": [
+          "First of all attacks by lions and tigers on calves and young elephants in forests and savannas",
+          "First of all a lack of drinking water in all the places where elephants live",
+          "First of all the loss and fragmentation of habitat, conflict with people and poaching",
+          "First of all competition with other large hoofed animals for grass and water"
+        ],
+        "explanation": "The IUCN assessment names the loss and fragmentation of habitat, conflict between elephants and people, and also poaching and illegal trade.",
+        "option_notes": [
+          "Predators are not named in the list.",
+          "Water is an important factor but not the main one in the list.",
+          null,
+          "Competition with hoofed animals is not named in the list."
+        ]
+      },
+      "src_hash": "f577c59a3ef2"
+    },
+    {
+      "id": "ex:who-8-redlist-06",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "case",
+        "title": "An out-of-date conservation reference",
+        "situation": "A summary says: “Poaching does not threaten Asian elephants: the females have no tusks.” What needs correcting?",
+        "options": [
+          {
+            "text": "Poaching threatens Asian elephants too: they are killed not only for tusks",
+            "feedback": "Correct: the IUCN names poaching as a threat to some populations."
+          },
+          {
+            "text": "Asian elephants are killed mainly for the tusks of males, and the threat remains small",
+            "feedback": "They are killed for other products as well."
+          },
+          {
+            "text": "Poaching is dangerous only in Africa; in Asia elephants are rarely killed",
+            "feedback": "It exists in Asia too."
+          }
+        ]
+      },
+      "src_hash": "dec726e903b2"
+    }
+  ]
+}

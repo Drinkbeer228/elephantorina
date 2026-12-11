@@ -1,0 +1,199 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+  "exercises": [
+    {
+      "id": "ex:step-3-1-2",
+      "legacy_ids": [
+        "step-3-1-2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-1-anatomy/lesson-3-1"
+      },
+      "type": "case_decision",
+      "title": "Обеденная выдача корма",
+      "subject": {
+        "name": "Взрослая азиатская слониха",
+        "age": 18,
+        "role": "Репродуктивное стадо"
+      },
+      "situation": "Обеденный перерыв (13:00). Кипер спешит и предлагает выдать животному оставшуюся с утра сухую овсяную кашу с ячменем, не замачивая её жидким мэшем. Слониха стоит у кормушки, переминается с ноги на ногу.",
+      "options": [
+        {
+          "text": "Выдать сухую овсяную кашу — животное всё равно съест, не пропадать же продукту",
+          "correct": false,
+          "feedback": "КРИТИЧЕСКАЯ ОШИБКА! Сухой крахмал, не прошедший термическую обработку (клейстеризацию), не усвоится в тонком кишечнике и в неизменном виде сбросится в слепую кишку. Это вызовет стремительный лактатный ацидоз (pH < 6.0), гибель целлюлозолитической нормофлоры, пенистую тимпанию (газовые колики) и острый ламинит. Животное может погибнуть в течение 12–24 часов."
+        },
+        {
+          "text": "Категорически отменить зерно, приготовить жидкую пропойку из свекловичного жома и ВТМ (+25°C)",
+          "correct": true,
+          "feedback": "ВЕРНО! Жом и ВТМ содержат растворимую клетчатку (пектины), которая ферментируется в слепой кишке без риска ацидоза. Теплая пропойка (+25°C) поддерживает оптимальную температуру биореактора и стимулирует перистальтику. Вы предотвратили закисление слепой кишки и спасли животное от колик."
+        }
+      ]
+    },
+    {
+      "id": "ex:step-3-10-1-5",
+      "legacy_ids": [
+        "step-3-10-1-5"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-10-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какова рекомендуемая доза флуниксина меглумина для анальгезии при коликах у слонов?",
+      "options": [
+        "0.1–0.2 мг/кг IV",
+        "0.25–0.5 мг/кг IV",
+        "1.0–2.0 мг/кг IV",
+        "5.0–10.0 мг/кг IV"
+      ],
+      "correct_index": 1,
+      "explanation": "Флуниксин меглумин вводится внутривенно в дозе 0.25–0.5 мг/кг IV каждые 12 часов. Это мощный НПВС, который не только обеспечивает анальгезию, но и связывает эндотоксины, предотвращая эндотоксический шок."
+    },
+    {
+      "id": "ex:step-3-10-1-7",
+      "legacy_ids": [
+        "step-3-10-1-7"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-10-1"
+      },
+      "type": "case_decision",
+      "title": "Пенистая тимпания",
+      "subject": {
+        "name": "Взрослая африканская слониха",
+        "age": 30,
+        "role": "Содержание в заповеднике"
+      },
+      "situation": "Утром кипер обнаружил слониху в состоянии сильного беспокойства: она часто встаёт и ложится, бьёт хвостом по флангам, живот объёмно увеличен. При аускультации — угасание перистальтики, при перкуссии флангов — тимпанический звук. Отхождение газов и дефекация прекратились. Ваши действия?",
+      "options": [
+        {
+          "text": "Подождать 2–3 часа — возможно, это временное расстройство, которое пройдёт само",
+          "correct": false,
+          "feedback": "КРИТИЧЕСКАЯ ОШИБКА! Объёмное увеличение живота + тимпанический звук + угасание перистальтики + прекращение флатуленции = пенистая тимпания (газовые колики). Без немедленной терапии разовьётся компрессия диафрагмы, одышка и смерть от асфиксии в течение 6–12 часов."
+        },
+        {
+          "text": "Ввести флуниксин меглумин 0.5 мг/кг IV + бутилскополамин 0.3 мг/кг IM, провести глубокие тёплые клизмы (100 л +37 °C с 1.5 кг Epsom-соли) и обеспечить движение",
+          "correct": true,
+          "feedback": "ВЕРНО! Вы действуете по протоколу терапии колик: анальгезия (флуниксин) + снятие спазма (бутилскополамин) + эвакуация содержимого (глубокие тёплые клизмы с Epsom-солью) + стимуляция перистальтики (движение). Прогноз благоприятный при своевременном начале терапии."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-10-1-6#0",
+      "legacy_ids": [
+        "step-3-10-1-6#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-10-1"
+      },
+      "term": "Флуниксин меглумин",
+      "definition": "НПВС для анальгезии и связывания эндотоксинов. Доза: 0.25–0.5 мг/кг IV каждые 12 часов."
+    },
+    {
+      "id": "tm:step-3-10-1-6#1",
+      "legacy_ids": [
+        "step-3-10-1-6#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-10-1"
+      },
+      "term": "Бутилскополамин",
+      "definition": "Спазмолитик для снятия гипертонуса гладкой мускулатуры кишечника. Доза: 0.2–0.4 мг/кг IV/IM."
+    },
+    {
+      "id": "tm:step-3-10-1-6#2",
+      "legacy_ids": [
+        "step-3-10-1-6#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-10-1"
+      },
+      "term": "Глубокие клизмы",
+      "definition": "Введение 100–150 л тёплого (+37 °C) изотонического раствора с Epsom-солью (1–2 кг) на глубину 1.2–1.5 м для размягчения каловых камней."
+    },
+    {
+      "id": "tm:step-3-10-1-6#3",
+      "legacy_ids": [
+        "step-3-10-1-6#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-10-1"
+      },
+      "term": "FMT (Трансфаунация)",
+      "definition": "Каловая трансплантация: 5–10 кг свежего навоза донора, гомогенизация 1:2, фильтрация, введение 10–20 л ректально на 1.0–1.5 м."
+    }
+  ]
+}

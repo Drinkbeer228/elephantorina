@@ -18,8 +18,8 @@ import { GoalBar, RankCard, StreakCard } from './Gamify';
 import { goalOf, quests, xpToday } from './gamify';
 import { REVIEW_PREFIX } from './Path';
 
-interface Opt { text: string; correct: boolean; note?: string | null }
-interface Item {
+export interface Opt { text: string; correct: boolean; note?: string | null }
+export interface Item {
   key: string; kind: 'choice' | 'case' | 'term'; title?: string; prompt: string; opts: Opt[]; explanation: string; ex?: Exercise; status: ShownStatus; exId?: string; tstatus?: ShownStatus; translated: boolean;
 }
 type Step =
@@ -28,7 +28,7 @@ type Step =
   | { t: 'pairs'; id: string; pairs: TermPair[]; status: ShownStatus; tstatus?: ShownStatus; translated: boolean }
   | { t: 'q'; item: Item; retry?: boolean };
 
-function toItem(e: Exercise, attempt: number, ov: CourseOverlay | null): Item {
+export function toItem(e: Exercise, attempt: number, ov: CourseOverlay | null): Item {
   const status = shownStatus(e.review);
   const loc = locExercise(e, ov);
   const base = { key: e.id, ex: e, status, exId: e.id, tstatus: loc.tstatus, translated: loc.translated };

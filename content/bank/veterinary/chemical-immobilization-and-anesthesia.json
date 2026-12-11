@@ -1,0 +1,312 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+  "exercises": [
+    {
+      "id": "ex:step-3-7-1-3",
+      "legacy_ids": [
+        "step-3-7-1-3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-7-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какова рекомендуемая дозировка эторфина (M99) для химической иммобилизации дикого слона?",
+      "options": [
+        "0.5–1.0 мг/т",
+        "2.0–3.0 мг/т",
+        "5.0–7.0 мг/т",
+        "10.0–15.0 мг/т"
+      ],
+      "correct_index": 1,
+      "explanation": "Для диких слонов (Free-ranging) дозировка эторфина составляет 2.0–3.0 мг/т массы тела из-за высокого уровня стресса и необходимости быстрой индукции в полевых условиях. Для слонов в неволе доза снижается до 0.5–1.0 мг/т."
+    },
+    {
+      "id": "ex:step-3-7-1-5",
+      "legacy_ids": [
+        "step-3-7-1-5"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-7-1"
+      },
+      "type": "case_decision",
+      "title": "Реверсия анестезии",
+      "subject": {
+        "name": "Взрослый африканский слон",
+        "age": 35,
+        "role": "Дикий самец, отлов для трансплокации"
+      },
+      "situation": "После успешной иммобилизации эторфином слон уложен для ветеринарных манипуляций. Процедура завершена, необходимо поднять животное. У вас есть налтрексон и дипренорфин. Ваши действия?",
+      "options": [
+        {
+          "text": "Ввести дипренорфин, потому что он быстрее всего поднимет животное, и сразу отпустить слона",
+          "correct": false,
+          "feedback": "Рискованно. Дипренорфин сам частично действует на опиоидные рецепторы, поэтому после подъёма возможна повторная седация. Для дикого слона, за которым перестают наблюдать, это опасно."
+        },
+        {
+          "text": "Ввести налтрексон по протоколу ветеринара и наблюдать за слоном после подъёма",
+          "correct": true,
+          "feedback": "Верно. Налтрексон — антагонист опиоидных рецепторов длительного действия: он снимает действие эторфина и снижает риск повторной седации."
+        }
+      ]
+    },
+    {
+      "id": "ex:step-3-8-1-3",
+      "legacy_ids": [
+        "step-3-8-1-3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-8-1"
+      },
+      "type": "single_choice",
+      "prompt": "Каково максимальное безопасное время нахождения взрослого слона в латеральном положении под наркозом?",
+      "options": [
+        "10–15 минут",
+        "30–40 минут",
+        "60–90 минут",
+        "120 минут"
+      ],
+      "correct_index": 1,
+      "explanation": "Максимальное время безопасного нахождения взрослого слона на боку составляет 30–40 минут (критический предел — 60 минут). Нарушение лимита влечёт ишемический компартмент-синдром мышц конечностей и гипостатический отёк лёгких."
+    },
+    {
+      "id": "ex:step-3-8-1-5",
+      "legacy_ids": [
+        "step-3-8-1-5"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-8-1"
+      },
+      "type": "case_decision",
+      "title": "Респираторная депрессия",
+      "subject": {
+        "name": "Взрослая азиатская слониха",
+        "age": 28,
+        "role": "Плановая иммобилизация для ветеринарного осмотра"
+      },
+      "situation": "Слониха уложена на бок после введения эторфина (1.0 мг) и азаперона (12 мг). Через 20 минут мониторинга: SpO₂ 75%, EtCO₂ 70 мм рт. ст., ЧДД 3 вдоха/мин. Ваши действия?",
+      "options": [
+        {
+          "text": "Продолжать наблюдение — это нормальная физиологическая реакция на опиоиды",
+          "correct": false,
+          "feedback": "КРИТИЧЕСКАЯ ОШИБКА! SpO₂ < 80% и EtCO₂ > 65 мм рт. ст. = тяжёлая гипоксия и гиперкапния. Без немедленной реанимации разовьётся ацидоз, аритмия и остановка сердца. Время — критический фактор."
+        },
+        {
+          "text": "Разместить валики под плечевой пояс (наклон 15–20°), ввести катетер в хобот на 1.0–1.2 м, подать O₂ 15–30 л/мин, ввести буторфанол 1.5 мг IV",
+          "correct": true,
+          "feedback": "ВЕРНО! Вы действуете по протоколу реанимации: позиционирование для разгрузки полой вены + высокопоточная оксигенация + частичная реверсия буторфанолом (1.0–2.0 мг на 1 мг эторфина = 1.0–2.0 мг). Через 2–4 минуты ЧДД возрастёт до 6–10 вдохов/мин, SpO₂ >90%."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-7-1-4#0",
+      "legacy_ids": [
+        "step-3-7-1-4#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-7-1"
+      },
+      "term": "Эторфин (M99)",
+      "definition": "Сильный опиоидный препарат, которым ветеринары обездвиживают крупных диких животных, в том числе слонов."
+    },
+    {
+      "id": "tm:step-3-7-1-4#1",
+      "legacy_ids": [
+        "step-3-7-1-4#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-7-1"
+      },
+      "term": "Тиафентанил (A3080)",
+      "definition": "Синтетический опиоидный препарат для обездвиживания диких животных."
+    },
+    {
+      "id": "tm:step-3-7-1-4#2",
+      "legacy_ids": [
+        "step-3-7-1-4#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-7-1"
+      },
+      "term": "Налтрексон",
+      "definition": "Антагонист опиоидных рецепторов: снимает действие опиоидных препаратов."
+    },
+    {
+      "id": "tm:step-3-7-1-4#3",
+      "legacy_ids": [
+        "step-3-7-1-4#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-7-1"
+      },
+      "term": "Азаперон",
+      "definition": "Успокаивающее средство (нейролептик), которое применяют перед наркозом или вместе с ним."
+    },
+    {
+      "id": "tm:step-3-8-1-4#0",
+      "legacy_ids": [
+        "step-3-8-1-4#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-8-1"
+      },
+      "term": "Наклон груди",
+      "definition": "Положение, при котором грудь слона подпирают валиками, чтобы уменьшить давление веса тела."
+    },
+    {
+      "id": "tm:step-3-8-1-4#1",
+      "legacy_ids": [
+        "step-3-8-1-4#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-8-1"
+      },
+      "term": "O₂-инсуффляция",
+      "definition": "Подача кислорода через трубку, введённую в хобот."
+    },
+    {
+      "id": "tm:step-3-8-1-4#2",
+      "legacy_ids": [
+        "step-3-8-1-4#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-8-1"
+      },
+      "term": "Буторфанол",
+      "definition": "Опиоидный препарат смешанного действия: обезболивает и успокаивает."
+    },
+    {
+      "id": "tm:step-3-8-1-4#3",
+      "legacy_ids": [
+        "step-3-8-1-4#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-8-1"
+      },
+      "term": "Доксапрам",
+      "definition": "Средство, которое стимулирует дыхательный центр."
+    }
+  ]
+}

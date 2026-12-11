@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { LeaguePage, QuestsPage, Rail } from './Gamify';
-import { About, Glossary, ArticlePage, GuidebookPage, Library, PathPage, Profile, useLegacyMigration } from './Pages';
+import { About, Glossary, ArticlePage, GuidebookPage, Library, PathPage, Profile, ReviewPage, useLegacyMigration } from './Pages';
 import { LessonPage, ReviewSession } from './LessonPage';
 import { IconLeague, IconLibrary, IconPath, IconPractice, IconProfile, IconQuests, LogoSlonovet } from './icons';
 import { useT, type Key } from './i18n';
@@ -69,7 +69,8 @@ export function Site() {
     case 'article': page = <ArticlePage id={route.id} />; break;
     case 'glossary': page = <Glossary />; break;
     case 'review-session': page = <ReviewSession />; break;
-    case 'review': case 'practice': page = <Suspense fallback={<Loading />}><Practice id={route.page === 'practice' ? route.id : undefined} /></Suspense>; break;
+    case 'review': page = <ReviewPage />; break;
+    case 'practice': page = <Suspense fallback={<Loading />}><Practice id={route.id} /></Suspense>; break;
     case 'profile': page = <Profile />; break;
     case 'quests': page = <QuestsPage />; break;
     case 'league': page = <LeaguePage />; break;

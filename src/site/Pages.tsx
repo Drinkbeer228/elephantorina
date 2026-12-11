@@ -214,57 +214,147 @@ export function About() {
   );
 }
 
-/** Ошибки и повторение: верхний блок раздела «Практика». */
-export function ReviewBlock() {
+export function ReviewPage() {
   const { t, tp, lang } = useT();
   const p = useProgress();
   const shown = useAsync(loadShown, []);
-  // Повторяем только то, что сейчас идёт в тест; записи о скрытых заданиях хранятся, но в список и счётчик не входят.
   const due = dueForReview(p).filter((id) => shown.state === 'ready' && shown.value.has(id));
-  const slugs = [...new Set(due.map((id) => p.ex[id].c).filter(Boolean))];
+  const slugs = [...new Set(due.map((id) => p.ex[id]?.c).filter(Boolean))];
   const courses = useAsync(async () => Promise.all(slugs.map(async (s) => ({ c: await loadCourse(s), ov: await loadLangCourse(lang, s) }))), [slugs.join('|'), lang]);
-  if (shown.state === 'loading' || courses.state === 'loading') return <Loading />;
-  if (shown.state === 'error') return <ErrorBox message={shown.message} />;
-  if (courses.state === 'error') return <ErrorBox message={courses.message} />;
+
+  if (shown.state === 'loading' || courses.state === 'loading') {
+    return <Page title={t('review.title')}><Loading /></Page>;
+  }
+  if (shown.state === 'error') return <Page title={t('review.title')}><ErrorBox message={shown.message} /></Page>;
+  if (courses.state === 'error') return <Page title={t('review.title')}><ErrorBox message={courses.message} /></Page>;
+
   const info = new Map<string, { course: string; lesson: string; lessonTitle: string; title: string; ru: boolean }>();
-  for (const { c, ov } of courses.value) for (const u of c.units) for (const l of u.lessons) {
-    const lti = displayLessonTitle(l, ov, Math.max(0, u.lessons.findIndex((x) => x.id === l.id)), lang, t).text;
-    for (const e of l.exercises) {
-      const le = locExercise(e, ov);
-      info.set(e.id, { course: c.slug, lesson: l.id, lessonTitle: lti, title: le.text.kind === 'choice' ? le.text.prompt : le.text.title, ru: lang !== 'ru' && !le.translated });
+  for (const { c, ov } of courses.value) {
+    for (const u of c.units) {
+      for (const l of u.lessons) {
+        const lti = displayLessonTitle(l, ov, Math.max(0, u.lessons.findIndex((x) => x.id === l.id)), lang, t).text;
+        for (const e of l.exercises) {
+          const le = locExercise(e, ov);
+          info.set(e.id, {
+            course: c.slug,
+            lesson: l.id,
+            lessonTitle: lti,
+            title: le.text.kind === 'choice' ? le.text.prompt : le.text.title,
+            ru: lang !== 'ru' && !le.translated,
+          });
+        }
+      }
     }
   }
+
   const known = due.filter((id) => info.has(id));
   const sessionCount = Math.min(known.length, 10);
+  const totalMistakes = mistakeCount(p, shown.state === 'ready' ? shown.value : undefined);
+
+  const exEntries = Object.entries(p.ex);
+  const totalTracked = exEntries.length;
+  const totalAttempts = exEntries.reduce((acc, [, r]) => acc + r.n, 0);
+  const totalCorrect = exEntries.reduce((acc, [, r]) => acc + r.ok, 0);
+  const accuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 100;
+
+  const hardest = exEntries
+    .filter(([, r]) => !r.last || r.ok < r.n)
+    .sort((a, b) => (b[1].n - b[1].ok) - (a[1].n - a[1].ok))
+    .slice(0, 5);
+
   const row = (id: string) => {
-    const i = info.get(id)!;
+    const i = info.get(id);
+    if (!i) return null;
+    const rec = p.ex[id];
     return (
       <a key={id} className="rv" href={href.lesson(i.course, i.lesson)}>
-        <span className={`dot ${p.ex[id].last ? 'w' : 'e'}`} aria-label={p.ex[id].last ? t('review.refresh') : t('review.mistake')} />
-        <span><b {...(i.ru ? { lang: 'ru' } : {})}>{i.title}</b><span className="small mut"> — {i.lessonTitle}</span></span>
+        <span className={`dot ${rec?.last ? 'w' : 'e'}`} aria-label={rec?.last ? t('review.refresh') : t('review.mistake')} />
+        <span>
+          <b {...(i.ru ? { lang: 'ru' } : {})}>{i.title}</b>
+          <span className="small mut"> — {i.lessonTitle} ({t('review.boxLabel', { n: rec?.box ?? 0 })})</span>
+        </span>
       </a>
     );
   };
-  const rest = known.slice(3, 30);
+
   return (
-    <section>
-      <h2>{t('review.title')}</h2>
-      <p className="mut">{t('review.intro')}</p>
-      <p><b>{known.length}</b> {tp('pending', known.length)}. {t('review.total', { n: mistakeCount(p, shown.value) })}</p>
+    <Page title={t('review.title')} hideTitleOn="all">
+      <div className="eyebrow">{t('review.pageEyebrow')}</div>
+      <h1 className="h1 mt-2">{t('review.title')}</h1>
+      <p className="lead mt-2 max-w-[600px]">{t('review.intro')}</p>
+
+      <div className="card p-5 mt-6 grid gap-3 sm:grid-cols-3">
+        <div>
+          <div className="eyebrow">{t('review.dueQueue')}</div>
+          <div className="serif text-[28px] font-semibold mt-1 num" style={{ color: 'var(--terra)' }}>{known.length}</div>
+          <div className="small mut mt-1">{tp('pending', known.length)}</div>
+        </div>
+        <div>
+          <div className="eyebrow">{t('review.mistakesInMemory')}</div>
+          <div className="serif text-[28px] font-semibold mt-1 num">{totalMistakes}</div>
+          <div className="small mut mt-1">{t('review.totalOnReview')}</div>
+        </div>
+        <div>
+          <div className="eyebrow">{t('review.accuracy')}</div>
+          <div className="serif text-[28px] font-semibold mt-1 num" style={{ color: 'var(--sage)' }}>{accuracy}%</div>
+          <div className="small mut mt-1">{t('review.attemptsCount', { n: totalAttempts })}</div>
+        </div>
+      </div>
+
       {known.length > 0 && (
-        <div className="row">
-          <a className="go" style={{ textAlign: 'center' }} href={href.reviewSession}>{t('review.startBtn', { n: sessionCount })}</a>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a className="btn primary" href={href.reviewSession}>
+            {t('review.startBtn', { n: sessionCount })}
+          </a>
         </div>
       )}
-      {known.length === 0 && <div className="state">{t('review.empty')}</div>}
-      {known.slice(0, 3).map(row)}
-      {rest.length > 0 && (
-        <details>
-          <summary>{t('review.more', { n: rest.length })}</summary>
-          {rest.map(row)}
-          <p className="small mut">{t('review.hint')}</p>
-        </details>
-      )}
-    </section>
+
+      <section className="mt-10">
+        <h2 className="h2 mb-3">{t('review.queueTitle')}</h2>
+        {known.length === 0 ? (
+          <div className="state">{t('review.empty')}</div>
+        ) : (
+          <div className="cards-grid">
+            {known.map(row)}
+          </div>
+        )}
+      </section>
+
+      <section className="mt-10">
+        <h2 className="h2 mb-3">{t('review.statsSectionTitle')}</h2>
+        <div className="card p-5 grid gap-4">
+          <div className="grid sm:grid-cols-2 gap-4 text-[14.5px]">
+            <div><strong>{t('review.totalTracked', { n: totalTracked })}</strong></div>
+            <div><strong>{t('review.totalAttempts', { n: totalAttempts, correct: totalCorrect })}</strong></div>
+          </div>
+          <p className="small mut m-0">
+            {t('review.rulesHint')}
+          </p>
+          {hardest.length > 0 && (
+            <div>
+              <div className="font-semibold text-[14.5px] mb-2">{t('review.needsAttention')}</div>
+              <div className="grid gap-2">
+                {hardest.map(([id, r]) => {
+                  const it = info.get(id);
+                  return (
+                    <div key={id} className="card-soft p-3 text-[14px] flex items-center justify-between gap-3">
+                      <div>
+                        <div className="font-medium">{it?.title ?? id}</div>
+                        <div className="small mut">{it?.lessonTitle ?? r.c}</div>
+                      </div>
+                      <div className="num small text-right shrink-0">
+                        {t('review.errorsCount', { n: r.n - r.ok, total: r.n })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </Page>
   );
 }
+
+
