@@ -15,17 +15,17 @@ const lessons = course.units.flatMap((u) => u.lessons);
 const exOf = new Map(real.banks.flatMap((b) => b.file.exercises).map((e) => [e.id, e]));
 const legacy = real.banks.filter((b) => b.path.startsWith('bank/veterinary/') && !b.path.endsWith('_curated.json')).flatMap((b) => b.file.exercises);
 
-test('курс: все исходные задания на месте, с прежними id, каждое ровно в одном уроке', () => {
-  assert.equal(legacy.length, 20);
-  for (const e of legacy) {
-    assert.equal(lessons.filter((l) => l.exercise_ids.includes(e.id)).length, 1, e.id);
-    assert.ok(e.legacy_ids.length > 0, `${e.id}: потерян прежний id`);
-  }
+test('курс: 8 уроков нового модуля; прежние уроки и их задания сняты, старых id нет в активных списках', () => {
+  assert.equal(lessons.length, 8);
+  assert.ok(lessons.every((l) => !l.id.startsWith('lsn:veterinary/')));
+  assert.equal(legacy.length, 0);
+  assert.equal(lessons.flatMap((l) => l.exercise_ids).length, 48);
+  assert.equal(course.review.status, 'verified');
 });
 
 test('курс: задания со сверенными источниками; проверенными объявлены только сверенные уроки; цитаты дословны', () => {
   const shown = lessons.flatMap((l) => taughtExercises(l, exOf).map((e) => e.id)).filter((id) => !id.startsWith(MINI)); // «мини-версия» проверяется в mini.test.ts
-  assert.equal(shown.length, 84);
+  assert.equal(shown.length, 48);
   for (const id of shown) {
     const e = exOf.get(id)!;
     assert.equal(e.review.status === 'verified', /^ex:vet-(xyl|etor|immob|anesthesia|position|colic|orphans|eehv)-/.test(id), id);

@@ -18,13 +18,13 @@ test('в content/ нет ошибок проверки', () => {
   assert.deepEqual(errors.slice(0, 5), []);
 });
 
-test('перенесено всё: 284 ручных вопроса и случая, 16 без книги, 198 терминов', () => {
+test('перенесено всё: 264 ручных вопроса и случая, 16 без книги, 157 терминов', () => {
   const ex = allExercises(set);
   const tm = allTerms(set);
   const unassigned = set.banks.find((b) => b.path === 'bank/_unassigned.json')!.file.exercises;
   assert.equal(unassigned.length, 16);
-  assert.equal(ex.filter((x) => !x.id.startsWith('ex:who-') && !x.id.startsWith('ex:anat-') && !x.id.startsWith('ex:ethol-') && !x.id.startsWith('ex:cult-') && !x.id.startsWith('ex:cons-') && !x.id.startsWith('ex:eco-') && !x.id.startsWith('ex:cogn-') && !x.id.startsWith('ex:tax-') && !x.id.startsWith('ex:vet-') && !x.id.startsWith('ex:gen-') && !x.id.startsWith('ex:pal-') && !x.id.startsWith('ex:una-') && !x.id.startsWith('ex:mini-') && !x.id.startsWith('ex:slon-')).length - unassigned.length, 284);
-  assert.equal(tm.filter((x) => !x.id.startsWith('tm:who-')).length, 198);
+  assert.equal(ex.filter((x) => !x.id.startsWith('ex:who-') && !x.id.startsWith('ex:anat-') && !x.id.startsWith('ex:ethol-') && !x.id.startsWith('ex:cult-') && !x.id.startsWith('ex:cons-') && !x.id.startsWith('ex:eco-') && !x.id.startsWith('ex:cogn-') && !x.id.startsWith('ex:tax-') && !x.id.startsWith('ex:vet-') && !x.id.startsWith('ex:gen-') && !x.id.startsWith('ex:pal-') && !x.id.startsWith('ex:una-') && !x.id.startsWith('ex:mini-') && !x.id.startsWith('ex:slon-')).length - unassigned.length, 264);
+  assert.equal(tm.filter((x) => !x.id.startsWith('tm:who-')).length, 157);
   assert.equal(set.sources.filter((x) => x.id.startsWith('src:elephantology/')).length, 63);
 });
 
@@ -55,7 +55,7 @@ test('прежние id вопросов на термины (`term:<id>`) ве�
 
 test('перенесённое из старого банка — только черновики и в публикацию не попадает', () => {
   const old = [...allExercises(set), ...allTerms(set)].filter((x) => !x.id.startsWith('ex:who-') && !x.id.startsWith('ex:anat-') && !x.id.startsWith('ex:ethol-') && !x.id.startsWith('ex:cult-') && !x.id.startsWith('ex:cons-') && !x.id.startsWith('ex:eco-') && !x.id.startsWith('ex:cogn-') && !x.id.startsWith('ex:tax-') && !x.id.startsWith('ex:vet-') && !x.id.startsWith('ex:gen-') && !x.id.startsWith('ex:pal-') && !x.id.startsWith('ex:una-') && !x.id.startsWith('ex:mini-') && !x.id.startsWith('ex:slon-') && !x.id.startsWith('tm:who-'));
-  assert.equal(old.length, 300 + 198);
+  assert.equal(old.length, 280 + 157);
   assert.ok(old.every((x) => !isVerified(x)));
   const b = buildBundle(set);
   // Опубликовано «Слоноведение» (все 36 уроков, включая материалы бывшего пилота) и проверенные уроки ветеринарии.

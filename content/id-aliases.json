@@ -1,6 +1,6 @@
 {
   "schema": "slonolingo.aliases/1",
-  "rev": 1,
+  "rev": 2,
   "entries": [
     {
       "from": "crs:who-is-the-elephant",
@@ -131,6 +131,678 @@
       "course": "slonovedenie",
       "rev": 1,
       "note": "Дубль ex:slon-4-1-04 (деление и слияние семьи)"
+    },
+    {
+      "from": "lsn:veterinary/chemical-immobilization-and-anesthesia-1",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/chemical-immobilization-and-anesthesia-2",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/chemical-immobilization-and-anesthesia-3",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/chemical-immobilization-and-anesthesia-terms",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/clinical-podiatry-and-foot-care-1",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/clinical-podiatry-and-foot-care-2",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/clinical-podiatry-and-foot-care-3",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/clinical-podiatry-and-foot-care-terms",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/clinical-welfare-and-protected-contact-1",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/clinical-welfare-and-protected-contact-2",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/clinical-welfare-and-protected-contact-terms",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-1",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-2",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-3",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-4",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-5",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-6",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-7",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-8",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-9",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/eehv-endotheliotropic-herpesvirus-protocols-terms",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/elephant-neonatology-and-calves-1",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/elephant-neonatology-and-calves-terms",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/gastrointestinal-physiology-and-colic-1",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "lsn:veterinary/gastrointestinal-physiology-and-colic-terms",
+      "to": null,
+      "kind": "lesson",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:mini-colic-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:mini-colic-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:mini-colic-03",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:mini-neo-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:mini-neo-03",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-1-1-3",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-1-2",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-10-1-5",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-10-1-7",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-12-1-4",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-12-1-6",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-15-1-4",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-15-1-6",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-2-1-3",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-21-1-4",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-21-1-6",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-3-1-3",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-4-1-4",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-4-1-6",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-6-1-4",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-6-1-6",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-7-1-3",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-7-1-5",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-8-1-3",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:step-3-8-1-5",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-antibody-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-antibody-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-clubb-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-clubb-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-clubb-03",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-ct-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-ct-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-ct-03",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-detect-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-detect-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-detect-03",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-detect-04",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-etor-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-etor-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-immob-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-immob-03",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-lame-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-lame-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-myanmar-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-pathogen-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-pathogen-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-pathogen-03",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-richman-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-richman-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-richman-03",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-tropism-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-tropism-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-vaccine-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-vaccine-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-xyl-01",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-xyl-02",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "ex:vet-xyl-03",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 2,
+      "note": "Снято при публикации курса «Ветеринария»: заменено модулем V1–V8"
+    },
+    {
+      "from": "unit:veterinary/clinical-podiatry-and-foot-care",
+      "to": null,
+      "kind": "unit",
+      "type": "delete",
+      "rev": 2,
+      "note": "Раздел снят при публикации курса «Ветеринария»: заменён модулем V1–V8"
+    },
+    {
+      "from": "unit:veterinary/clinical-welfare-and-protected-contact",
+      "to": null,
+      "kind": "unit",
+      "type": "delete",
+      "rev": 2,
+      "note": "Раздел снят при публикации курса «Ветеринария»: заменён модулем V1–V8"
     }
   ]
 }

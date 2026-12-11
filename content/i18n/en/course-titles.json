@@ -542,30 +542,6 @@
       "src_hash": "a2eca35f6ab8"
     },
     {
-      "id": "unit:veterinary/clinical-podiatry-and-foot-care",
-      "review": {
-        "status": "draft",
-        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
-      },
-      "text": {
-        "kind": "unit",
-        "title": "Clinical podiatry and foot care"
-      },
-      "src_hash": "6671a7d2cd31"
-    },
-    {
-      "id": "unit:veterinary/clinical-welfare-and-protected-contact",
-      "review": {
-        "status": "draft",
-        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
-      },
-      "text": {
-        "kind": "unit",
-        "title": "Clinical welfare and protected contact"
-      },
-      "src_hash": "d1071ff50889"
-    },
-    {
       "id": "unit:veterinary/eehv-endotheliotropic-herpesvirus-protocols",
       "review": {
         "status": "draft",

@@ -257,10 +257,10 @@ test('18. сборка: цель есть в контенте, источник 
   const grown = file([...ok.entries, E({ from: 'lsn:gone2', to: 'lsn:new-x', kind: 'lesson', type: 'rename' })], 2);
   assert.deepEqual(validateAliases(grown, LIVE, ok), []);
   assert.ok(validateAliases({ ...grown, rev: 1 }, LIVE, ok).some((m) => /ревизия не выросла/.test(m)));
-  // настоящая карта проекта (rev 1) согласована с настоящим контентом и корректно переносит прогресс пилота
+  // настоящая карта проекта (rev 2) согласована с настоящим контентом и корректно переносит прогресс пилота
   assert.deepEqual(checkAliases(loadContent(), false).errors, []);
   const realMap = resolveAliases(loadAliasFile());
-  assert.equal(realMap.rev, 1);
+  assert.equal(realMap.rev, 2);
   const realPilot = prog({
     course: 'who-is-the-elephant',
     last: { lesson: 'lsn:who-1-species', course: 'who-is-the-elephant' },
