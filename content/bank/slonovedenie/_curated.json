@@ -10004,6 +10004,1032 @@
           "feedback": "Оно есть и в Азии."
         }
       ]
+    },
+    {
+      "id": "ex:slon-2-8-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 24 (стр. 317): The heart is often described as having a bifid apex... paired anterior vena cavae... no os cordis is present",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "стр. 19: The shape of the heart is unique to elephants and sirenians; it has a bifid (double-pointed) apex",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/cardiovascular-system-and-hemodynamics"
+      },
+      "type": "single_choice",
+      "prompt": "Какая особенность строения сердца характерна для слонов и родственных им сирен?",
+      "options": [
+        "Раздвоенная верхушка сердца из-за разделения желудочков",
+        "Наличие крупной сердечной кости в перегородке",
+        "Единственная передняя полая вена, как у большинства копытных",
+        "Относительная масса сердца около 2% от веса тела"
+      ],
+      "correct_index": 0,
+      "explanation": "У слонов и сирен верхушка сердца раздвоена — левый и правый желудочки разделены на конце. Сердечной кости у слонов нет, а кровь спереди поступает по двум полым венам.",
+      "option_notes": [
+        null,
+        "Сердечная кость (os cordis) в сердце слона отсутствует.",
+        "У слонов две передние (краниальные) полые вены вместо одной.",
+        "Масса сердца составляет около 0,5% массы тела, а не 2%."
+      ]
+    },
+    {
+      "id": "ex:slon-2-8-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 7 (табл. 7.2), гл. 9 (табл. 9.7), гл. 24 (стр. 317): пульс и артериальное давление повышаются в боковом положении",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/west-2014-ch51",
+          "basis": "full_text",
+          "evidence_note": "гл. 51: the heart rate more than doubles in awake elephants lying in lateral recumbency (Honeyman et al. 1992)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/cardiovascular-system-and-hemodynamics"
+      },
+      "type": "single_choice",
+      "prompt": "Что происходит с частотой сердечных сокращений и давлением слона, когда он ложится на бок?",
+      "options": [
+        "Пульс и артериальное давление снижаются",
+        "Пульс остаётся прежним, а давление падает вдвое",
+        "Пульс учащается, а артериальное давление возрастает",
+        "Сердце полностью переходит на аритмичный режим"
+      ],
+      "correct_index": 2,
+      "explanation": "В боковом положении нагрузка на кровообращение возрастает, поэтому частота сердечных сокращений увеличивается, а среднее артериальное давление повышается (примерно со 145 до 162–180 мм рт. ст.).",
+      "option_notes": [
+        "Оба показателя в боковом положении растут, а не падают.",
+        "Изменяются оба показателя в сторону увеличения.",
+        null,
+        "Синусовая аритмия встречается у слонов в норме, но положение на боку вызывает именно учащение пульса и рост давления."
+      ]
+    },
+    {
+      "id": "ex:slon-2-8-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 25: It is the largest mammalian RBC... The RBC count is lower than in other mammals because of the large cell size",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: Elephants have the largest red blood cell (RBC) of all mammals... somewhat lower cell counts",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/cardiovascular-system-and-hemodynamics"
+      },
+      "type": "single_choice",
+      "prompt": "Как эритроциты слона отличаются от эритроцитов других млекопитающих?",
+      "options": [
+        "Они самые мелкие и многочисленные среди всех млекопитающих",
+        "Они содержат клеточное ядро на протяжении всей жизни",
+        "Они не переносят кислород без помощи миоглобина",
+        "Они самые крупные по объёму среди млекопитающих, поэтому их меньше в единице объёма крови"
+      ],
+      "correct_index": 3,
+      "explanation": "Эритроциты слона — безъядерные диски, но они самые крупные среди млекопитающих (MCV около 122–130 фл), из-за чего их концентрация в крови ниже, чем у других зверей.",
+      "option_notes": [
+        "Напротив, эритроциты слона самые крупные, а их число в единице объёма ниже.",
+        "Как и у других млекопитающих, зрелые эритроциты слона не имеют ядра.",
+        "Кислород в крови переносит гемоглобин внутри эритроцитов.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-8-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 8 и гл. 20: swaying... compressing the digital cushion in the foot, which acts as a peripheral pump to force blood up the leg",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: shifting weight from one leg to another... movement of blood from the periphery to the heart",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/cardiovascular-system-and-hemodynamics"
+      },
+      "type": "single_choice",
+      "prompt": "Какую полезную физиологическую роль играет привычка стоящего слона покачиваться и переступать с ноги на ногу?",
+      "options": [
+        "Ускоряет переваривание пищи в желудке",
+        "Сжимает подушку стопы и помогает выталкивать венозную кровь вверх по ногам к сердцу",
+        "Снижает артериальное давление перед сном",
+        "Заменяет работу лёгких при задержке дыхания"
+      ],
+      "correct_index": 1,
+      "explanation": "При переносе веса жировая подушка стопы сжимается, сдавливает вены и работает как периферический насос, преодолевая застой крови в длинных конечностях.",
+      "option_notes": [
+        "Переступание связано с венозным возвратом крови, а не с пищеварением.",
+        null,
+        "Задача движения — возврат венозной крови к сердцу, а не снижение давления.",
+        "Это механизм кровообращения, а не дыхания."
+      ]
+    },
+    {
+      "id": "ex:slon-2-8-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 24 (стр. 316): typical mammalian heart is about 0.6%... it is only about 0.5% of the elephant's body weight",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "стр. 19: In relative terms, however, it weighs approximately 0.5 per cent of the total body weight",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/cardiovascular-system-and-hemodynamics"
+      },
+      "type": "single_choice",
+      "prompt": "Какова примерная относительная масса сердца слона по сравнению с типичным показателем млекопитающих (0,6%)?",
+      "options": [
+        "Около 0,5% массы тела",
+        "Около 1,5% массы тела",
+        "Около 3,5% массы тела",
+        "Ровно 0,1% массы тела"
+      ],
+      "correct_index": 0,
+      "explanation": "Несмотря на огромный абсолютный вес (12–21 кг, иногда до 28 кг), сердце слона относительно невелико и составляет около 0,5% от общей массы тела.",
+      "option_notes": [
+        null,
+        "Сердце слона относительно меньше, а не больше среднего показателя млекопитающих.",
+        "3,5% массы тела — это примерный объём всей крови, а не масса сердца.",
+        "Относительная масса сердца составляет около 0,5%, а не 0,1%."
+      ]
+    },
+    {
+      "id": "ex:slon-2-8-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 21 (стр. 295) и гл. 25 (стр. 332): Elephant blood has the highest affinity for oxygen... low mass specific metabolic rate",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/west-2014-ch51",
+          "basis": "full_text",
+          "evidence_note": "гл. 51: elephant hemoglobin binds oxygen with somewhat higher affinity than other species (P50 = 23-24 mmHg)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/cardiovascular-system-and-hemodynamics"
+      },
+      "type": "single_choice",
+      "prompt": "Какая особенность гемоглобина слона помогает ему эффективно насыщать кровь кислородом в лёгких?",
+      "options": [
+        "Очень низкое сродство к кислороду для мгновенной отдачи в мышцах",
+        "Полная невосприимчивость к угарному газу",
+        "Высокое сродство к кислороду, соответствующее медленному обмену веществ",
+        "Способность менять объём крови в два раза при беге"
+      ],
+      "correct_index": 2,
+      "explanation": "Гемоглобин слона очень прочно связывает кислород (низкое P50), что облегчает его захват в лёгких и хорошо подходит для низкого удельного уровня обмена веществ у гигантского животного.",
+      "option_notes": [
+        "Сродство к кислороду у гемоглобина слона, наоборот, повышенное.",
+        "Напротив, миоглобин и гемоглобин слона обладают повышенным сродством и к угарному газу.",
+        null,
+        "У слонов не описано резкого сокращения селезёнки для выброса эритроцитов, как у лошадей."
+      ]
+    },
+    {
+      "id": "ex:slon-2-9-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 21, стр. 291; гл. 32: elephants are not obligate nasal breathers; 70–80% of breathing occurs through the trunk",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/respiratory-system-and-vocal-tract"
+      },
+      "type": "single_choice",
+      "prompt": "Может ли слон дышать через рот, если его хобот перекрыт?",
+      "options": [
+        "Да, через хобот проходит 70–80% воздуха, но слон способен свободно дышать и через рот",
+        "Нет, слон — строго носовой дыхатель и задохнётся при перекрытии хобота",
+        "Да, но только через глоточный мешок, который открывается наружу",
+        "Нет, потому что каналы хобота не соединяются с глоткой"
+      ],
+      "correct_index": 0,
+      "explanation": "Хотя основная часть воздуха (70–80%) в норме проходит через хобот, слон не является строго носовым дыхателем и может дышать ртом.",
+      "option_notes": [
+        null,
+        "Слон не относится к строгим носовым дыхателям и способен дышать через рот.",
+        "Глоточный мешок расположен внутри глотки между языком и надгортанником, он не выходит наружу.",
+        "Оба носовых канала хобота открываются в носоглотку и далее в глотку."
+      ]
+    },
+    {
+      "id": "ex:slon-2-9-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 21, стр. 293–294: PSCT is slick, gelatinous, allows movement and sliding, functionally equivalent to a pleural space",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "basis": "full_text",
+          "evidence_note": "гл. V: absence of pleura, lungs firmly adherent to chest walls",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/respiratory-system-and-vocal-tract"
+      },
+      "type": "single_choice",
+      "prompt": "Как современные исследования оценивают соединительную ткань, заполняющую плевральное пространство слона?",
+      "options": [
+        "Как жёсткие рубцовые спайки, полностью обездвиживающие лёгкие",
+        "Как податливую скользкую ткань, которая позволяет лёгким сдвигаться и работает как обычная плевра",
+        "Как костную перегородку, заменяющую диафрагму",
+        "Как воздушную подушку, накапливающую запас кислорода для ныряния"
+      ],
+      "correct_index": 1,
+      "explanation": "В отличие от выводов авторов XIX века, современная анатомия показала, что плевральная соединительная ткань у слона скользкая, податливая и функционально заменяет плевральную полость.",
+      "option_notes": [
+        "Представление о жёстких спайках было ошибкой старых анатомов (например, Стила в 1885 году).",
+        null,
+        "Диафрагма у слона есть, и именно она обеспечивает основное движение воздуха при вдохе.",
+        "Эта ткань состоит из коллагеновых волокон, а не из воздуха."
+      ]
+    },
+    {
+      "id": "ex:slon-2-9-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 21, стр. 294–295: negative pressures of ~200 cm water when drinking or snorkeling (vs 30–40 cm in other mammals)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/respiratory-system-and-vocal-tract"
+      },
+      "type": "single_choice",
+      "prompt": "От какого риска защищает слона утолщённая плевра с соединительной тканью при питье и плавании под водой?",
+      "options": [
+        "От переохлаждения лёгких в холодной речной воде",
+        "От попадания воды напрямую в кровь через стенки трахеи",
+        "От разрыва и отёка сосудов при огромном отрицательном давлении около 200 см водного столба",
+        "От переломов рёбер при беге по пересечённой местности"
+      ],
+      "correct_index": 2,
+      "explanation": "При втягивании воды вверх по хоботу или дыхании под водой через хобот возникает перепад давления около 200 см вод. ст. — плотная соединительная ткань поддерживает сосуды плевры и не даёт им лопнуть.",
+      "option_notes": [
+        "Для согревания воздуха служит длинный хобот, а не плевральная ткань.",
+        "Воду от попадания в дыхательные пути удерживают хрящи и мышцы у входа в череп.",
+        null,
+        "Механическую защиту от ударов обеспечивают кожа и грудная клетка, а плевра работает с давлением при дыхании."
+      ]
+    },
+    {
+      "id": "ex:slon-2-9-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 9, стр. 112; гл. 21, стр. 292: sternal recumbency compromises respiration because abdominal viscera press on diaphragm",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/west-2014-ch51",
+          "basis": "full_text",
+          "evidence_note": "гл. 51: elephant found in sternal position must be rolled onto its side by 6–10 people",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/respiratory-system-and-vocal-tract"
+      },
+      "type": "single_choice",
+      "prompt": "Почему слона под наркозом нельзя оставлять лежать на животе (грудине)?",
+      "options": [
+        "В этой позе слон не может шевелить ушами и мгновенно перегревается",
+        "Тяжёлые органы брюшной полости сдвигаются вперёд, зажимают диафрагму и мешают вдоху",
+        "Глоточный мешок перекрывает кровоток в сонных артериях",
+        "У слона в этой позе полностью останавливается сердце"
+      ],
+      "correct_index": 1,
+      "explanation": "Поскольку грудная клетка слона малоподвижна, вдох почти полностью зависит от диафрагмы; на животе под наркозом масса кишечника давит на неё и вызывает тяжёлую нехватку кислорода.",
+      "option_notes": [
+        "Терморегуляция под наркозом действительно снижается, но главная угроза позы на животе — удушье.",
+        null,
+        "Глоточный мешок не перекрывает сонные артерии.",
+        "Сердце при этом продолжает биться, главная проблема — механическое сдавление диафрагмы."
+      ]
+    },
+    {
+      "id": "ex:slon-2-9-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 9–10: hyoid apparatus has 5 bones instead of 9, attached by muscles/ligaments, allowing laryngeal mobility and pharyngeal pouch resonance",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. Proboscidea: pharyngeal pouch stores ~4.5 L water and acts as low-frequency resonator",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/respiratory-system-and-vocal-tract"
+      },
+      "type": "single_choice",
+      "prompt": "Какая особенность подъязычного аппарата помогает слону издавать мощные инфразвуковые сигналы?",
+      "options": [
+        "В нём 12 жёстко сросшихся костей, усиливающих высокочастотный визг",
+        "Он состоит из пяти костей и подвешен к черепу на мышцах и связках, позволяя гортани свободно двигаться",
+        "Он жёстко припаян к нижней челюсти и не меняет форму",
+        "Внутри подъязычных костей расположены воздушные мешки, как у лягушек"
+      ],
+      "correct_index": 1,
+      "explanation": "Подвижный подъязычный аппарат из пяти костей на мышечно-связочном подвесе позволяет опускать гортань и изменять объём глоточного мешка и всего 2,5-метрового голосового тракта.",
+      "option_notes": [
+        "Напротив, костей меньше (пять вместо девяти), и они не срастаются жёстко с черепом.",
+        null,
+        "Жёсткое крепление ограничило бы резонанс низких частот.",
+        "Резонатором служит мягкотканный глоточный мешок, а не полости внутри костей."
+      ]
+    },
+    {
+      "id": "ex:slon-2-9-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/west-2014-ch51",
+          "basis": "full_text",
+          "evidence_note": "гл. 51, Fig. 51.4: thick vocal folds occlude entrance; blind intubation guided to dorsal aspect of glottis",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 9, стр. 113–114: blind intubation using equine stomach tube as guide",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/respiratory-system-and-vocal-tract"
+      },
+      "type": "single_choice",
+      "prompt": "Почему при интубации слона под наркозом трубку вводят вслепую по проводнику и направляют к верхнему краю голосовой щели?",
+      "options": [
+        "Потому что у слона вообще нет голосовых складок и трубка упирается в пищевод",
+        "Потому что проход между зубами узкий, путь до гортани длинный, а толстые голосовые складки почти перекрывают вход в трахею",
+        "Потому что надгортанник слона состоит из твёрдой кости и ломает ларингоскоп",
+        "Потому что трахея слона открывается прямо в ноздри хобота, минуя рот"
+      ],
+      "correct_index": 1,
+      "explanation": "Путь от рта до гортани у взрослого слона достигает 80–100 см между узкими рядами зубов, а толстые голосовые складки в покое смыкаются и тоньше всего именно сверху (дорсально).",
+      "option_notes": [
+        "Голосовые складки у слона есть и достигают 7–7,5 см в длину.",
+        null,
+        "Надгортанник у слона мягкий, мясистый и не содержит даже хряща.",
+        "Носовые каналы и ротовая полость сходятся в глотке перед входом в гортань и трахею."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 18, с. 253–254: отсутствие обычных потовых желёз на теле; межпальцевые эккринные железы у азиатских слонов (Lamps et al., 2001) увлажняют кожу у ногтей и кутикул",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "Где у слонов достоверно обнаружены эккринные потовые железы?",
+      "options": [
+        "Только на стопах — в межпальцевых промежутках у основания ногтей",
+        "Равномерно по всей коже спины и боков, как у человека",
+        "На внутренней поверхности ушных раковин для охлаждения крови",
+        "Вдоль всей длины хобота на его задней поверхности"
+      ],
+      "correct_index": 0,
+      "explanation": "Обычных потовых желёз на теле у слонов нет: эккринные железы описаны только в межпальцевой области стоп (у основания ногтей) у азиатских слонов.",
+      "option_notes": [
+        null,
+        "У слонов отсутствуют потовые железы на коже туловища.",
+        "Уши охлаждают кровь за счёт густой сети сосудов, конвекции и излучения, а не за счёт пота.",
+        "На хоботе нет эккринных потовых желёз для терморегуляции."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 18, с. 253: от 1,8 мм на медиальной поверхности уха до 3,2 см на спине; гл. 10: 2,5–3,8 см",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "кожа на ногах, лбу, хоботе и спине достигает 30–40 мм",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "Какова толщина кожи слона на разных участках тела?",
+      "options": [
+        "От 1,8 мм внутри уха до 2,5–3,2 см (по ряду оценок до 4 см) на спине и ногах",
+        "Одинакова по всему телу и составляет ровно 5 см",
+        "Не превышает 3 мм даже на спине из-за отсутствия дермы",
+        "Достигает 10 см на животе и 0,2 мм на спине"
+      ],
+      "correct_index": 0,
+      "explanation": "Кожа слона крайне неравномерна по толщине: она очень тонкая на внутренней стороне ушей и вокруг рта, но достигает 2,5–3,2 см (и до 4 см по другим оценкам) на спине, голове и ногах.",
+      "option_notes": [
+        null,
+        "Толщина кожи сильно варьирует в зависимости от части тела.",
+        "У слонов хорошо развитая толстая коллагеновая дерма.",
+        "Наиболее толстая кожа находится на спине, голове и ногах, а не на животе."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17, с. 245–246: обязательная гетеротермия, «тепловой накопитель» (heat sink), снижение температуры тела до 33–34 °C к раннему утру",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "Как работает механизм «теплового накопителя» у слона в течение суток?",
+      "options": [
+        "Днём слон запасает тепло в массе тела, а ночью отдаёт его излучением, охлаждаясь к утру до 33–34 °C",
+        "Ночью слон повышает температуру тела до 41 °C, чтобы согреться перед рассветом",
+        "Днём слон полностью останавливает кровоток в коже, чтобы не нагреваться",
+        "Слон сбрасывает весь лишний жар исключительно через быстрое дыхание с открытым ртом"
+      ],
+      "correct_index": 0,
+      "explanation": "Используя большую тепловую инерцию тела (обязательную гетеротермию), слон днём допускает рост температуры тела, а ночью сбрасывает накопленное тепло излучением, охлаждаясь к утру до 33–34 °C.",
+      "option_notes": [
+        null,
+        "Температура 41 °C — критическая гипертермия, при которой дыхание не справляется с кислородным запросом.",
+        "В жару сосуды кожи, наоборот, расширяются для отдачи тепла.",
+        "Слоны не используют учащённое дыхание (пантинг) как основной способ охлаждения, в отличие от хищников."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17, с. 245: взмахи ушами добавляют 13–20% площади теплоотдачи у африканского слона и 7–10% у азиатского; обычно начинают махать около 25 °C",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "Насколько взмахи ушами увеличивают площадь радиационной теплоотдачи у африканских и азиатских слонов?",
+      "options": [
+        "На 13–20% у африканского слона и на 7–10% у азиатского",
+        "На 50–60% у африканского слона и на 40% у азиатского",
+        "Одинаково у обоих видов — ровно на 25%",
+        "Увеличивают теплоотдачу только у азиатского слона, а у африканского служат лишь для слуха"
+      ],
+      "correct_index": 0,
+      "explanation": "У африканского слона уши значительно крупнее, поэтому при взмахах они добавляют 13–20% площади для теплоотдачи, тогда как у азиатского — лишь 7–10%.",
+      "option_notes": [
+        null,
+        "Такой большой прибавки площади уши не дают.",
+        "Площадь ушей у двух видов заметно различается.",
+        "Оба вида используют уши для терморегуляции, но вклад у африканского слона выше."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17, с. 245: гипотеза Lillywhite & Stein (1987) об удержании воды морщинами vs неопубликованные термографические данные Langman (2005)",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Wright & Luck (1984): потеря воды через кожу 0,23 л/м²/ч (~2,5 л/ч для слона 1200 кг)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "В чём заключается расхождение между гипотезой о морщинах кожи слона и более поздними термографическими исследованиями?",
+      "options": [
+        "Одна гипотеза объясняет морщины удержанием воды для испарительного охлаждения, но термография не подтвердила постоянную теплоотдачу за счёт этого рельефа",
+        "Термография показала, что морщины полностью блокируют любое испарение воды с кожи",
+        "Ранние авторы считали, что морщины нужны для плавания, а термография доказала их роль в слухе",
+        "Расхождений нет: все исследования единогласно считают морщины заменой потовых желёз"
+      ],
+      "correct_index": 0,
+      "explanation": "Более ранние работы предполагали, что глубокие складки кожи удерживают воду и усиливают испарительное охлаждение, однако поздние термографические наблюдения не подтвердили постоянную теплоотдачу за счёт этого рельефа.",
+      "option_notes": [
+        null,
+        "Испарение воды через кожу (трансэпидермальная потеря) существует и оценивалась до ~2,5 л/ч у слона массой 1200 кг.",
+        "Морщины кожи не связаны с плаванием или слухом.",
+        "В литературе прямо зафиксировано расхождение между гипотезой об удержании воды и термографическими данными."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17, с. 246: подъём температуры тела на 1 °C повышает потребность в O2 на 10%; при 41 °C дыхание не обеспечивает достаточный уровень O2",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "Почему сильный перегрев (гипертермия) быстро становится смертельно опасным для слона?",
+      "options": [
+        "Каждый лишний 1 °C повышает потребность в кислороде на 10%, а при 41 °C дыхание уже не способно снабжать тело кислородом",
+        "При 38 °C кожа слона моментально трескается и теряет всю кровь",
+        "При перегреве у слона полностью останавливается сердце на несколько минут",
+        "Слон начинает непрерывно потеть всем телом и погибает от потери соли за 10 минут"
+      ],
+      "correct_index": 0,
+      "explanation": "При повышении температуры тела на 1 °C потребность организма в кислороде растёт на 10%, и к отметке 41 °C дыхательная система больше не может обеспечивать ткани кислородом.",
+      "option_notes": [
+        null,
+        "Сухая кожа может трескаться, но это не мгновенное смертельное осложнение гипертермии.",
+        "Гипертермия вызывает тахикардию и коллапс, а не мгновенную остановку сердца при лёгком нагреве.",
+        "У слонов нет потовых желёз на поверхности тела."
+      ]
+    },
+    {
+      "id": "ex:slon-3-4-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 22, с. 302: Elephants are hindgut fermenters... cecal volume 90 ± 10 l; colonic volume 329 ± 30 l",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: Microbial fermentation of feed begins in the small intestine, peaks in the cecum, and continues in the colon",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/microbiome-and-hindgut-fermentation"
+      },
+      "type": "single_choice",
+      "prompt": "В каких отделах пищеварительного тракта слона происходит основное микробное брожение клетчатки?",
+      "options": [
+        "В слепой и ободочной кишке (заднекишечное брожение)",
+        "В многокамерном желудке по типу рубца жвачных животных",
+        "Исключительно в глоточном мешке перед проглатыванием пищи",
+        "Только в двенадцатиперстной кишке под действием желчи"
+      ],
+      "correct_index": 0,
+      "explanation": "Слон — животное с однокамерным желудком и заднекишечным брожением: ферментация достигает пика в слепой кишке (около 90 л) и продолжается в ободочной кишке (около 329 л).",
+      "option_notes": [
+        null,
+        "У слона простой однокамерный желудок, а не многокамерный, как у жвачных.",
+        "Глоточный мешок служит резервуаром для воды и не является камерой для брожения.",
+        "В двенадцатиперстной кишке брожение лишь начинается на минимальном уровне, основной объём ферментации идёт в толстом отделе."
+      ]
+    },
+    {
+      "id": "ex:slon-3-4-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 6, с. 59: Digestibility in elephants is found to be in the range of 40–60%, with estimates as low as 22–32% for DM in foods consumed by wild African elephants",
+          "verified": false
+        },
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "some 44 per cent of what is eaten passes through and out (отмечается низкая эффективность переваривания)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/microbiome-and-hindgut-fermentation"
+      },
+      "type": "single_choice",
+      "prompt": "Какая доля сухого вещества корма обычно усваивается у слонов из-за быстрого прохождения пищи по кишечнику?",
+      "options": [
+        "Около 85–95%, почти без непереваренных остатков",
+        "Около 40–60% в неволе и 22–32% на диких кормах",
+        "Не более 5–10%, остальное выходит в исходном виде",
+        "Около 75–80% вне зависимости от вида корма"
+      ],
+      "correct_index": 1,
+      "explanation": "Из-за короткого времени транзита (21–55 часов) переваримость сухого вещества у слонов ниже, чем у лошадей: 40–60% на рационах в неволе и 22–32% на грубых природных кормах.",
+      "option_notes": [
+        "Такой высокой переваримости у слонов нет даже на лучших рационах.",
+        null,
+        "При столь низкой переваримости слон не смог бы покрывать энергетические потребности.",
+        "Переваримость сильно зависит от доли клетчатки и обычно не превышает 60% (кроме единичных опытов со свежими пальмовыми листьями)."
+      ]
+    },
+    {
+      "id": "ex:slon-3-4-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 6, с. 60 и гл. 22, с. 302: Asian elephants retain food longer in the digestive tract relative to body size and achieve higher digestibility coefficients compared to African elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/microbiome-and-hindgut-fermentation"
+      },
+      "type": "single_choice",
+      "prompt": "Какое различие в скорости транзита и переваримости выявлено между азиатскими и африканскими слонами на сходных рационах?",
+      "options": [
+        "Азиатские слоны удерживают пищу дольше и переваривают её эффективнее",
+        "Африканские слоны удерживают пищу вдвое дольше азиатских",
+        "Оба вида имеют абсолютно одинаковое время транзита независимо от рациона",
+        "Африканские слоны переваривают сено на 30% лучше азиатских"
+      ],
+      "correct_index": 0,
+      "explanation": "При кормлении одинаковым сеном тимофеевки среднее время удержания у азиатских слонов составляет около 26,6 часа против 22,8 часа у африканских, что даёт азиатским слонам более высокий коэффициент переваримости.",
+      "option_notes": [
+        null,
+        "Напротив, именно африканские слоны пропускают корм быстрее.",
+        "Испытания зафиксировали устойчивую межвидовую разницу в скорости транзита.",
+        "Более высокая переваримость отмечена именно у азиатских слонов."
+      ]
+    },
+    {
+      "id": "ex:slon-3-4-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 12, с. 168: 11 species of the genus Triplumaria... aid in the utilization of cellulose; None are known to be pathogenic; гл. 11, с. 153: Piromyces mae and Piromyces dumbonica",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/microbiome-and-hindgut-fermentation"
+      },
+      "type": "single_choice",
+      "prompt": "Какую роль в кишечнике слонов играют специфические инфузории рода Triplumaria?",
+      "options": [
+        "Вызывают тяжёлый язвенный колит и требуют обязательной дегельминтизации",
+        "Помогают расщеплять целлюлозу и не являются патогенными",
+        "Разрушают эритроциты в крови во время жары",
+        "Синтезируют желчные кислоты вместо печени"
+      ],
+      "correct_index": 1,
+      "explanation": "Уникальные для слонов кишечные инфузории рода Triplumaria (11 описанных видов) являются безвредными симбионтами, помогающими переваривать растительную клетчатку.",
+      "option_notes": [
+        "Источники прямо указывают, что ни один из этих видов не известен как патогенный.",
+        null,
+        "Это кишечные симбионты, а не кровяные паразиты.",
+        "Желчные спирты синтезирует печень, а не кишечные простейшие."
+      ]
+    },
+    {
+      "id": "ex:slon-3-4-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 6, с. 60: Browse may indeed be a critical substrate for meeting the maximum energy potential through fermentation in elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/microbiome-and-hindgut-fermentation"
+      },
+      "type": "single_choice",
+      "prompt": "Почему, согласно анализу летучих жирных кислот, веточный корм важен для микробиома слонов в дополнение к сену?",
+      "options": [
+        "Он полностью останавливает образование газов в слепой кишке",
+        "Он сбраживается быстрее и помогает достичь максимального энергетического потенциала",
+        "Он заменяет воду, позволяя слонам обходиться без питья неделями",
+        "Он содержит готовые желчные спирты, отсутствующие у слонов"
+      ],
+      "correct_index": 1,
+      "explanation": "Соотношение летучих жирных кислот у диких слонов выше, чем на одном злаковом сене в неволе, поскольку веточный корм и кора ферментируются быстрее при коротком времени транзита.",
+      "option_notes": [
+        "Брожение всегда сопровождается газообразованием, а веточный корм именно ускоряет ферментацию.",
+        null,
+        "Слоны остаются облигатными потребителями воды и не могут обходиться без питья неделями.",
+        "Желчные спирты вырабатываются собственной печенью слона."
+      ]
+    },
+    {
+      "id": "ex:slon-3-4-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: bile alcohols lose a sulfate conjugate... renders them insoluble... predispose elephants to cholelith formation",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Introduction, с. 4: presence of bile alcohols instead of acids may make elephants more susceptible to bacterial invasion and cholelith formation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/anatomy/microbiome-and-hindgut-fermentation"
+      },
+      "type": "single_choice",
+      "prompt": "К какому риску предрасполагает синтез C27-желчных спиртов вместо желчных кислот у слонов?",
+      "options": [
+        "К образованию камней в желчных протоках из-за потери растворимости при контакте с бактериями",
+        "К полному прекращению всасывания клетчатки в слепой кишке",
+        "К разрыву желчного пузыря при длительном голодании",
+        "К невозможности переваривать белки в тонкой кишке"
+      ],
+      "correct_index": 0,
+      "explanation": "При связывании с бактериями желчные спирты теряют сульфатный конъюгат, становятся нерастворимыми в мембранах и задерживаются в протоках, что способствует образованию камней (холелитов).",
+      "option_notes": [
+        null,
+        "Клетчатку в слепой кишке сбраживают микроорганизмы, а не желчь.",
+        "У слонов вообще нет желчного пузыря.",
+        "Расщепление белков обеспечивается ферментами желудка и поджелудочной железы."
+      ]
     }
   ],
   "terms": [

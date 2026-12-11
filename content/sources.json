@@ -3201,6 +3201,631 @@
       "citation": "West J. B. (2001). Snorkel breathing in the elephant explains the unique anatomy of its pleura. Respiration Physiology, 126(1), 1–8. https://doi.org/10.1016/s0034-5687(01)00203-1",
       "checked_via": "PubMed: выходные данные и аннотация",
       "checked_at": "2026-12-07"
+    },
+    {
+      "id": "src:vet/fowler-mikota-2006-bms",
+      "kind": "book",
+      "title": "Biology, Medicine, and Surgery of Elephants",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "ISBN сверен с каталогом издательства",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Fowler M. E.",
+        "Mikota S. K."
+      ],
+      "year": 2006,
+      "citation": "Fowler M. E., Mikota S. K. (eds.) (2006). Biology, Medicine, and Surgery of Elephants. Blackwell Publishing, Ames.",
+      "isbn": "9780813806761"
+    },
+    {
+      "id": "src:vet/fowler-zawm-ch53",
+      "kind": "book",
+      "title": "Fowler's Zoo and Wild Animal Medicine — глава «Proboscidea» (слоны)",
+      "rights": "unknown",
+      "bibliography_status": "unverified",
+      "checked_via": "ТРЕБУЕТ УТОЧНЕНИЯ ИЗДАНИЯ",
+      "checked_at": "2026-12-11",
+      "citation": "Fowler's Zoo and Wild Animal Medicine. Глава «Proboscidea» (слоны). Издание и год требуют уточнения на этапе ветеринарной сверки."
+    },
+    {
+      "id": "src:vet/west-2014-ch51",
+      "kind": "book",
+      "title": "Zoo Animal and Wildlife Immobilization and Anesthesia, 2nd ed. — гл. 51 «Elephants»",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "ISBN сверен с каталогом Wiley",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "West G.",
+        "Heard D.",
+        "Caulkett N."
+      ],
+      "year": 2014,
+      "citation": "West G., Heard D., Caulkett N. (eds.) (2014). Zoo Animal and Wildlife Immobilization and Anesthesia, 2nd ed. Wiley. Глава 51 «Elephants».",
+      "isbn": "9781118304016"
+    },
+    {
+      "id": "src:vet/steel-1885-manual",
+      "kind": "book",
+      "title": "A Manual of the Diseases of the Elephant and of His Management and Uses",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "карточка издания на archive.org; дублирует src:slonovedenie/manual-diseases-elephant",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Steel J. H."
+      ],
+      "year": 1885,
+      "citation": "Steel J. H. (1885). A Manual of the Diseases of the Elephant and of His Management and Uses. Lawrence Asylum Press, Madras.",
+      "url": "https://archive.org/details/cu31924000918486"
+    },
+    {
+      "id": "src:evolution/shoshani-1996-proboscidea",
+      "kind": "book",
+      "title": "The Proboscidea: Evolution and Palaeoecology of Elephants and Their Relatives",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "Open Library; дублирует src:slonovedenie/proboscidea-evolution-book",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Shoshani J.",
+        "Tassy P."
+      ],
+      "year": 1996,
+      "citation": "Shoshani J., Tassy P. (eds.) (1996). The Proboscidea: Evolution and Palaeoecology of Elephants and Their Relatives. Oxford University Press.",
+      "isbn": "9780198546528"
+    },
+    {
+      "id": "src:evolution/kingdon-2013-proboscidea",
+      "kind": "book",
+      "title": "Mammals of Africa, Vol. I — глава Proboscidea",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "ISBN сверен с каталогом Bloomsbury (том I в комплекте Volumes I–VI, этот ISBN используется в цитировании тома)",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Kingdon J."
+      ],
+      "year": 2013,
+      "citation": "Kingdon J., Happold D., Butynski T., Hoffmann M., Happold M., Kalina J. (eds.) (2013). Mammals of Africa. Volume I. Bloomsbury. Глава «Proboscidea».",
+      "isbn": "9781408122570"
+    },
+    {
+      "id": "src:ethology/moss-2011-amboseli",
+      "kind": "book",
+      "title": "The Amboseli Elephants: A Long-Term Perspective on a Long-Lived Mammal",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref; дублирует src:slonovedenie/amboseli-elephants",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Moss C. J.",
+        "Croze H.",
+        "Lee P. C."
+      ],
+      "year": 2011,
+      "citation": "Moss C. J., Croze H., Lee P. C. (eds.) (2011). The Amboseli Elephants. University of Chicago Press.",
+      "isbn": "9780226542263"
+    },
+    {
+      "id": "src:vet/miall-1878-anatomy",
+      "kind": "book",
+      "title": "The Anatomy of the Indian Elephant",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "Internet Archive: полный скан издания Macmillan 1878; также выходил как статья J Anat Physiol 1878;13(Pt 1):17–50 (PMID 17231231)",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Miall L. C.",
+        "Greenwood F."
+      ],
+      "year": 1878,
+      "citation": "Miall L. C., Greenwood F. (1878). The Anatomy of the Indian Elephant. Macmillan and Co., London.",
+      "url": "https://archive.org/details/anatomyofindiane00mial"
+    },
+    {
+      "id": "src:evolution/sanders-2023-fossil",
+      "kind": "book",
+      "title": "Evolution and Fossil Record of African Proboscidea",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref; дублирует src:slonovedenie/proboscidea-preview",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Sanders W. J."
+      ],
+      "year": 2023,
+      "citation": "Sanders W. J. (2023). Evolution and Fossil Record of African Proboscidea. CRC Press.",
+      "doi": "10.1201/b20016"
+    },
+    {
+      "id": "src:conservation/trautmann-2015-kings",
+      "kind": "book",
+      "title": "Elephants and Kings: An Environmental History",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "Open Library; дублирует src:slonovedenie/elephants-and-kings",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Trautmann T. R."
+      ],
+      "year": 2015,
+      "citation": "Trautmann T. R. (2015). Elephants and Kings: An Environmental History. University of Chicago Press.",
+      "isbn": "9780226264226"
+    },
+    {
+      "id": "src:ethology/moss-1988-memories",
+      "kind": "book",
+      "title": "Elephant Memories: Thirteen Years in the Life of an Elephant Family",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "веб-поиск ISBN; дублирует src:slonovedenie/moss-elephant-memories",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Moss C."
+      ],
+      "year": 1988,
+      "citation": "Moss C. (1988). Elephant Memories: Thirteen Years in the Life of an Elephant Family. Fawcett Columbine, New York.",
+      "isbn": "9780449903629"
+    },
+    {
+      "id": "src:conservation/elvin-2004-retreat",
+      "kind": "book",
+      "title": "The Retreat of the Elephants: An Environmental History of China",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "Open Library",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Elvin M."
+      ],
+      "year": 2004,
+      "citation": "Elvin M. (2004). The Retreat of the Elephants: An Environmental History of China. Yale University Press.",
+      "isbn": "9780300119930"
+    },
+    {
+      "id": "src:ethology/pardo-2024-names",
+      "kind": "paper",
+      "title": "African elephants address one another with individually specific name-like calls",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Pardo M. A."
+      ],
+      "year": 2024,
+      "citation": "Pardo M. A. et al. (2024). African elephants address one another with individually specific name-like calls. Nature Ecology & Evolution 8(7): 1353–1364.",
+      "doi": "10.1038/s41559-024-02420-w"
+    },
+    {
+      "id": "src:ethology/pardo-2024-rumbles",
+      "kind": "paper",
+      "title": "Female African elephant rumbles differ between populations and sympatric social groups",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Pardo M. A."
+      ],
+      "year": 2024,
+      "citation": "Pardo M. A. et al. (2024). Female African elephant rumbles differ between populations and sympatric social groups. Royal Society Open Science 11(9): 241264.",
+      "doi": "10.1098/rsos.241264"
+    },
+    {
+      "id": "src:ethology/oconnell-2024-departures",
+      "kind": "paper",
+      "title": "The use of vocal coordination in male African elephant group departures: evidence of active leadership and consensus",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "O'Connell-Rodwell C."
+      ],
+      "year": 2024,
+      "citation": "O'Connell-Rodwell C. et al. (2024). The use of vocal coordination in male African elephant group departures. PeerJ 12: e17767.",
+      "doi": "10.7717/peerj.17767"
+    },
+    {
+      "id": "src:ethology/bates-2025-culture",
+      "kind": "paper",
+      "title": "Knowledge transmission, culture and the consequences of social disruption in wild elephants",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Bates L. A."
+      ],
+      "year": 2025,
+      "citation": "Bates L. A. et al. (2025). Knowledge transmission, culture and the consequences of social disruption in wild elephants. Philosophical Transactions of the Royal Society B 380(1925): 20240132.",
+      "doi": "10.1098/rstb.2024.0132"
+    },
+    {
+      "id": "src:ethology/shannon-2013-culling",
+      "kind": "paper",
+      "title": "Effects of social disruption in elephants persist decades after culling",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Shannon G."
+      ],
+      "year": 2013,
+      "citation": "Shannon G. et al. (2013). Effects of social disruption in elephants persist decades after culling. Frontiers in Zoology 10: 62.",
+      "doi": "10.1186/1742-9994-10-62"
+    },
+    {
+      "id": "src:ethology/mccomb-2011-leadership",
+      "kind": "paper",
+      "title": "Leadership in elephants: the adaptive value of age",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "McComb K."
+      ],
+      "year": 2011,
+      "citation": "McComb K. et al. (2011). Leadership in elephants: the adaptive value of age. Proceedings of the Royal Society B 278: 3270–3276.",
+      "doi": "10.1098/rspb.2011.0168"
+    },
+    {
+      "id": "src:ethology/goldenberg-2017-orphans",
+      "kind": "paper",
+      "title": "Orphaned female elephant social bonds reflect lack of access to mature adults",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Goldenberg S. Z.",
+        "Wittemyer G."
+      ],
+      "year": 2017,
+      "citation": "Goldenberg S. Z., Wittemyer G. (2017). Orphaned female elephant social bonds reflect lack of access to mature adults. Scientific Reports 7: 14408.",
+      "doi": "10.1038/s41598-017-14712-2"
+    },
+    {
+      "id": "src:ethology/lahdenpera-2016-grandmother",
+      "kind": "paper",
+      "title": "Nearby grandmother enhances calf survival and reproduction in Asian elephants",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Lahdenperä M.",
+        "Mar K. U.",
+        "Lummaa V."
+      ],
+      "year": 2016,
+      "citation": "Lahdenperä M., Mar K. U., Lummaa V. (2016). Nearby grandmother enhances calf survival and reproduction in Asian elephants. Scientific Reports 6: 27213.",
+      "doi": "10.1038/srep27213"
+    },
+    {
+      "id": "src:evolution/rohland-2007-mitogenomics",
+      "kind": "paper",
+      "title": "Proboscidean Mitogenomics: Chronology and Mode of Elephant Evolution Using Mastodon as Outgroup",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Rohland N."
+      ],
+      "year": 2007,
+      "citation": "Rohland N. et al. (2007). Proboscidean Mitogenomics: Chronology and Mode of Elephant Evolution Using Mastodon as Outgroup. PLoS Biology 5(9): e224.",
+      "doi": "10.1371/journal.pbio.0050224"
+    },
+    {
+      "id": "src:evolution/rohland-2010-speciation",
+      "kind": "paper",
+      "title": "Genomic DNA sequences from mastodon and woolly mammoth reveal deep speciation of forest and savanna elephants",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Rohland N."
+      ],
+      "year": 2010,
+      "citation": "Rohland N. et al. (2010). Genomic DNA sequences from mastodon and woolly mammoth reveal deep speciation of forest and savanna elephants. PLoS Biology 8(12): e1000564.",
+      "doi": "10.1371/journal.pbio.1000564"
+    },
+    {
+      "id": "src:evolution/palkopoulou-2018-genomic",
+      "kind": "paper",
+      "title": "A comprehensive genomic history of extinct and living elephants",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Palkopoulou E."
+      ],
+      "year": 2018,
+      "citation": "Palkopoulou E. et al. (2018). A comprehensive genomic history of extinct and living elephants. PNAS 115(11): E2566–E2574.",
+      "doi": "10.1073/pnas.1720554114"
+    },
+    {
+      "id": "src:evolution/pecnerova-2026-connectivity",
+      "kind": "paper",
+      "title": "The genomic impact of population connectivity and decline in Africa's elephants",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Pečnerová P."
+      ],
+      "year": 2026,
+      "citation": "Pečnerová P. et al. (2026). The genomic impact of connectivity and decline in Africa's elephants. Nature Communications 17: 3223.",
+      "doi": "10.1038/s41467-026-71262-w"
+    },
+    {
+      "id": "src:evolution/tollis-2021-defenses",
+      "kind": "paper",
+      "title": "Elephant Genomes Reveal Accelerated Evolution in Mechanisms Underlying Disease Defenses",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Tollis M."
+      ],
+      "year": 2021,
+      "citation": "Tollis M. et al. (2021). Elephant Genomes Reveal Accelerated Evolution in Mechanisms Underlying Disease Defenses. Molecular Biology and Evolution 38(9): 3606–3620.",
+      "doi": "10.1093/molbev/msab127"
+    },
+    {
+      "id": "src:evolution/kappelhof-2025-asian",
+      "kind": "paper",
+      "title": "Genomics Reveals Distinct Evolutionary Lineages in Asian Elephants",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Kappelhof T."
+      ],
+      "year": 2025,
+      "citation": "Kappelhof T. et al. (2025). Genomics Reveals Distinct Evolutionary Lineages in Asian Elephants. Ecology and Evolution 15(8): e72019.",
+      "doi": "10.1002/ece3.72019"
+    },
+    {
+      "id": "src:conservation/poole-2022-gorongosa",
+      "kind": "paper",
+      "title": "The Gorongosa elephants through war and recovery: Tusklessness, population size, structure and reproductive parameters",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Poole J. H.",
+        "Granli P."
+      ],
+      "year": 2022,
+      "citation": "Poole J. H., Granli P. (2022). The Gorongosa elephants through war and recovery. Pachyderm 63: 38–54.",
+      "doi": "10.69649/pachyderm.v63i.483"
+    },
+    {
+      "id": "src:conservation/branco-2020-hec",
+      "kind": "paper",
+      "title": "An experimental test of community-based strategies for mitigating human–wildlife conflict around protected areas",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Branco P. S."
+      ],
+      "year": 2019,
+      "citation": "Branco P. S. et al. (2019). An experimental test of community-based strategies for mitigating human–wildlife conflict around protected areas. Conservation Letters 13(1): e12679.",
+      "doi": "10.1111/conl.12679"
+    },
+    {
+      "id": "src:conservation/stalmans-2019-gorongosa",
+      "kind": "paper",
+      "title": "War-induced collapse and asymmetric recovery of large-mammal populations in Gorongosa National Park, Mozambique",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Stalmans M."
+      ],
+      "year": 2019,
+      "citation": "Stalmans M. et al. (2019). War-induced collapse and asymmetric recovery of large-mammal populations in Gorongosa National Park, Mozambique. PLoS ONE 14(3): e0212864.",
+      "doi": "10.1371/journal.pone.0212864"
+    },
+    {
+      "id": "src:conservation/goncalves-2026-barriers",
+      "kind": "paper",
+      "title": "Elephant barrier behaviors in response to conflict mitigation fences",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Gonçalves D.",
+        "Smith R. J.",
+        "O'Neill H. M. K."
+      ],
+      "year": 2026,
+      "citation": "Gonçalves D., Smith R. J., O'Neill H. M. K. (2026). Elephant barrier behaviors in response to conflict mitigation fences. Conservation Biology 40(2): e70258.",
+      "doi": "10.1111/cobi.70258"
+    },
+    {
+      "id": "src:conservation/wall-2024-mara",
+      "kind": "paper",
+      "title": "Land use drives differential resource selection by African elephants in the Greater Mara Ecosystem, Kenya",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Wall J."
+      ],
+      "year": 2024,
+      "citation": "Wall J. et al. (2024). Land use drives differential resource selection by African elephants in the Greater Mara Ecosystem, Kenya. Movement Ecology 12: 11.",
+      "doi": "10.1186/s40462-023-00436-8"
+    },
+    {
+      "id": "src:conservation/nyumba-2020-mara",
+      "kind": "paper",
+      "title": "Assessing impacts of human-elephant conflict on human wellbeing around Maasai Mara National Reserve",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Nyumba T. O.",
+        "Emenye E. S.",
+        "Leader-Williams N."
+      ],
+      "year": 2020,
+      "citation": "Nyumba T. O., Emenye E. S., Leader-Williams N. (2020). Assessing impacts of human-elephant conflict on human wellbeing. PLoS ONE 15(9): e0239545.",
+      "doi": "10.1371/journal.pone.0239545"
+    },
+    {
+      "id": "src:conservation/shaffer-2019-hec",
+      "kind": "paper",
+      "title": "Human-Elephant Conflict: A Review of Current Management Strategies and Future Directions",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Shaffer L. J."
+      ],
+      "year": 2019,
+      "citation": "Shaffer L. J. et al. (2019). Human-Elephant Conflict: A Review of Current Management Strategies and Future Directions. Frontiers in Ecology and Evolution 6: 235.",
+      "doi": "10.3389/fevo.2018.00235"
+    },
+    {
+      "id": "src:vet/karikalan-2025-eehv",
+      "kind": "paper",
+      "title": "Elephant endotheliotropic herpesvirus haemorrhagic disease of Asian elephants: An updated mini review",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "выпуск журнала IAVP (DOI не подтверждён)",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Karikalan M."
+      ],
+      "year": 2025,
+      "citation": "Karikalan M. (2025). Elephant endotheliotropic herpesvirus haemorrhagic disease of Asian elephants: An updated mini review. Indian Journal of Veterinary Pathology 49(4): 285–293.",
+      "url": "https://www.iavp.org/DOWNLOADS/IJVP_49_Dec_2025.pdf"
+    },
+    {
+      "id": "src:vet/alkausar-2024-eehv",
+      "kind": "paper",
+      "title": "Elephant Endotheliotropic Herpesvirus Infection in Asian Elephants (Elephas maximus): A Review",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Alkausar"
+      ],
+      "year": 2024,
+      "citation": "Alkausar et al. (2024). Elephant Endotheliotropic Herpesvirus Infection in Asian Elephants (Elephas maximus): A Review. Biosfer 9(1).",
+      "doi": "10.23969/biosfer.v9i1.15403"
+    },
+    {
+      "id": "src:vet/leung-2021-peep",
+      "kind": "paper",
+      "title": "A simple method to provide positive end expiratory pressure to treat hypoxaemia in an anaesthetised Asian Elephant (Elephas maximus)",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Leung V."
+      ],
+      "year": 2021,
+      "citation": "Leung V. et al. (2021). A simple method to provide positive end expiratory pressure to treat hypoxaemia in an anaesthetised Asian Elephant. Journal of the South African Veterinary Association 92: a2118.",
+      "doi": "10.4102/jsava.v92i0.2118"
+    },
+    {
+      "id": "src:vet/teodoro-2023-sand",
+      "kind": "paper",
+      "title": "Colonic sand impaction with cecal rupture and peritonitis in an adult African savanna elephant, and review of noninfectious causes of gastrointestinal disease in elephants",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Teodoro R."
+      ],
+      "year": 2023,
+      "citation": "Teodoro R. et al. (2023). Colonic sand impaction with cecal rupture and peritonitis in an adult African savanna elephant. Journal of Veterinary Diagnostic Investigation 35(1): 47–52.",
+      "doi": "10.1177/10406387221130024"
+    },
+    {
+      "id": "src:vet/takehana-2020-orphan",
+      "kind": "paper",
+      "title": "Anthropometric and blood data on a hand-reared captive Asian elephant (Elephas maximus) calf: A retrospective case report",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "Crossref",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Takehana K."
+      ],
+      "year": 2020,
+      "citation": "Takehana K. et al. (2020). Anthropometric and blood data on a hand-reared captive Asian elephant (Elephas maximus) calf. Journal of Veterinary Medical Science 82(7): 943–947.",
+      "doi": "10.1292/jvms.19-0666"
+    },
+    {
+      "id": "src:guide/woah-2021-eehv",
+      "kind": "book",
+      "title": "WOAH — Elephant endotheliotropic herpesviruses (EEHV) (Technical Disease Card)",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "официальный сайт WOAH",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "WOAH"
+      ],
+      "year": 2021,
+      "citation": "WOAH (2021). Elephant endotheliotropic herpesviruses (EEHV) (Infection with). Technical Disease Card, World Organisation for Animal Health.",
+      "url": "https://www.woah.org/app/uploads/2021/03/elephant-endotheliotropic-herpesviruses-eehvinfection-with.pdf"
+    },
+    {
+      "id": "src:guide/eaza-2020-bpg",
+      "kind": "book",
+      "title": "EAZA Best Practice Guidelines for Elephants (2nd ed.)",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "официальный сайт EAZA",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Bolechová J."
+      ],
+      "year": 2020,
+      "citation": "Bolechová J. et al. (eds.) (2020). EAZA Best Practice Guidelines for Elephants, 2nd ed. European Association of Zoos and Aquaria.",
+      "url": "https://media.eaza.net/uploads/Elephant_TAG_BPG_2020_6956205c9a.pdf"
+    },
+    {
+      "id": "src:guide/eci-2024-orphans",
+      "kind": "book",
+      "title": "Hand-raising Orphan Asian Elephants (гайд)",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "официальный сайт Elephant Care International",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Elephant Care International"
+      ],
+      "year": 2024,
+      "citation": "Elephant Care International (2024). Hand-raising Orphan Asian Elephants. Руководство, elephantcare.org.",
+      "url": "https://www.elephantcare.org/raisingorphanelephants"
     }
   ]
 }

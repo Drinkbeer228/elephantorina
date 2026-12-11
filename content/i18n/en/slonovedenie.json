@@ -7475,6 +7475,702 @@
         ]
       },
       "src_hash": "dec726e903b2"
+    },
+    {
+      "id": "lsn:slon-2-8",
+      "src_hash": "0ecc22a79d01",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Heart and Circulation",
+        "cards": [
+          {
+            "heading": "Unusual Heart Shape and Size",
+            "body": "An elephant's heart is globoid and weighs 12 to 21 kg (up to 28 kg in some reports), which is about 0.5% of total body weight—slightly less than the typical mammalian 0.6%. Its main anatomical peculiarity is a bifid (double-pointed) apex, where the left and right ventricles separate at the tip (as in manatees and dugongs). Unlike many other mammals, the elephant heart has no cartilaginous or bony support (os cordis), and blood returns from the front of the body through two cranial venae cavae instead of one."
+          },
+          {
+            "heading": "Heart Rate, Blood Pressure, and Posture",
+            "body": "At rest in a standing position, an elephant's heart rate is about 25–35 beats per minute (24–50 bpm across sources, averaging around 35 bpm). When an elephant lies in lateral recumbency, the heart beats noticeably faster: one study recorded an average rise from 39.8 to 46.3 bpm, while clinical reference tables list 30–50 and up to 72–98 bpm for lateral recumbency. Arterial blood pressure is also high: standing mean arterial pressure averages 145 mm Hg, rising to about 162–180 mm Hg when lying on its side."
+          },
+          {
+            "heading": "Giant Red Blood Cells and Viscous Blood",
+            "body": "Elephant red blood cells (erythrocytes) are the largest of any mammal, with a mean corpuscular volume of 122–130 fL (overall range 81–160 fL, compared to 50 fL in horses). Because each cell is so large, there are fewer of them per unit of blood volume than in other mammals. Elephant hemoglobin also has a very high affinity for oxygen, aiding oxygen loading in the lungs alongside a slow metabolic rate. Elephant blood is highly viscous, has the fastest erythrocyte sedimentation rate among mammals (65–150 mm/hr), and total blood volume in an adult Asian elephant is estimated at roughly 3.5% of body weight."
+          },
+          {
+            "heading": "Why Elephants Shift Weight from Foot to Foot",
+            "body": "A standing elephant is almost constantly swaying and shifting weight from one leg to another. Once often mistaken solely for stereotypic stress in captivity, this behavior also occurs in wild elephants. It acts as an auxiliary pump for circulation: blood flows easily down the long limbs, but returning it upward to the heart is difficult. When an elephant steps down, the digital cushion of the foot compresses, foot circumference above the nails expands by 7–9.7%, and veins are squeezed, pushing blood back up the leg. The ears are also richly vascularized and serve for heat dissipation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-8-01",
+      "src_hash": "23264883a470",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which anatomical feature of the heart is characteristic of elephants and closely related sirenians?",
+        "options": [
+          "A bifid (double-pointed) cardiac apex due to separation of the ventricles",
+          "A large heart bone (os cordis) inside the septum",
+          "A single cranial vena cava, as in most ungulates",
+          "A relative heart weight of about 2% of total body weight"
+        ],
+        "explanation": "In elephants and sirenians, the cardiac apex is bifid because the left and right ventricles separate at the tip. Elephants lack an os cordis, and blood returns from the anterior body via two cranial venae cavae.",
+        "option_notes": [
+          null,
+          "An os cordis is absent in the elephant heart.",
+          "Elephants have paired cranial (anterior) venae cavae instead of one.",
+          "Relative heart weight is about 0.5% of body weight, not 2%."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-8-02",
+      "src_hash": "80a92de076a3",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happens to an elephant's heart rate and blood pressure when it lies down in lateral recumbency?",
+        "options": [
+          "Both heart rate and arterial blood pressure decrease",
+          "Heart rate stays the same while blood pressure drops by half",
+          "Heart rate increases and arterial blood pressure rises",
+          "The heart switches completely to an arrhythmic pattern"
+        ],
+        "explanation": "Lateral recumbency increases cardiovascular demand, so heart rate rises and mean arterial blood pressure increases (from roughly 145 mm Hg to 162–180 mm Hg).",
+        "option_notes": [
+          "Both heart rate and blood pressure increase rather than decrease in lateral recumbency.",
+          "Both values change upward.",
+          null,
+          "Sinus arrhythmia can occur normally in elephants, but recumbency specifically elevates heart rate and blood pressure."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-8-03",
+      "src_hash": "8e76211395c5",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do elephant red blood cells differ from those of other mammals?",
+        "options": [
+          "They are the smallest and most numerous among all mammals",
+          "They retain a cell nucleus throughout life",
+          "They cannot carry oxygen without myoglobin",
+          "They are the largest by volume among mammals, resulting in a lower cell count per unit of blood"
+        ],
+        "explanation": "Elephant red blood cells are nonnucleated biconcave discs, but they are the largest mammalian erythrocytes (MCV around 122–130 fL), so their concentration per unit of blood is lower than in other mammals.",
+        "option_notes": [
+          "On the contrary, elephant erythrocytes are the largest and fewer in number per unit volume.",
+          "Like other mammals, mature elephant red blood cells lack a nucleus.",
+          "Hemoglobin inside red blood cells carries oxygen in the blood.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-8-04",
+      "src_hash": "0b43424c2ea9",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What useful physiological role does swaying and shifting weight from leg to leg play in a standing elephant?",
+        "options": [
+          "It speeds up digestion in the stomach",
+          "It compresses the digital cushion of the foot and helps pump venous blood back up the legs toward the heart",
+          "It lowers arterial blood pressure before sleep",
+          "It replaces lung function during breath-holding"
+        ],
+        "explanation": "As weight is applied, the fatty digital cushion compresses, squeezing the foot veins and acting as a peripheral pump to overcome gravitational blood pooling in the long limbs.",
+        "option_notes": [
+          "Weight shifting aids venous return rather than digestion.",
+          null,
+          "The movement helps return venous blood to the heart rather than lowering blood pressure.",
+          "This is a circulatory mechanism, not a respiratory one."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-8-05",
+      "src_hash": "4db1c659b7d1",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the approximate relative weight of an elephant's heart compared to the typical mammalian value (0.6%)?",
+        "options": [
+          "About 0.5% of body weight",
+          "About 1.5% of body weight",
+          "About 3.5% of body weight",
+          "Exactly 0.1% of body weight"
+        ],
+        "explanation": "Despite its huge absolute weight (12–21 kg, occasionally up to 28 kg), the elephant heart is relatively small at about 0.5% of total body weight.",
+        "option_notes": [
+          null,
+          "The elephant heart is relatively smaller, not larger, than the mammalian average.",
+          "3.5% of body weight is the approximate blood volume, not heart mass.",
+          "Relative heart mass is about 0.5%, not 0.1%."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-8-06",
+      "src_hash": "adc7188a7fdd",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which property of elephant hemoglobin helps it load oxygen efficiently in the lungs?",
+        "options": [
+          "Very low oxygen affinity for instant release in muscles",
+          "Complete immunity to carbon monoxide",
+          "High oxygen affinity matched to a slow metabolic rate",
+          "Ability to double blood volume during running"
+        ],
+        "explanation": "Elephant hemoglobin binds oxygen with high affinity (low P50), facilitating oxygen uptake in the lungs and suiting the low mass-specific metabolic rate of a giant mammal.",
+        "option_notes": [
+          "Elephant hemoglobin actually has heightened affinity for oxygen.",
+          "On the contrary, elephant myoglobin and hemoglobin also have increased affinity for carbon monoxide.",
+          null,
+          "Unlike horses, elephants are unlikely to undergo excitement-induced splenic contraction."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-2-9",
+      "src_hash": "f4e7ed29f5e5",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Respiration, Pleura, and Pharyngeal Pouch",
+        "cards": [
+          {
+            "heading": "The Trunk as an Airway and Breathing Rhythm",
+            "body": "The trunk is formed by a fused upper lip and nose, contains no bones, and is made of muscle and connective tissue. About 70–80% of inhaled air passes through its two separate nasal passages, yet an elephant can also breathe freely through its mouth. At the skull entrance, cartilages and muscles can completely seal the passages to hold drawn water. The long trunk warms cold air to body temperature (around 37 °C) and cools exhaled air. Resting respiratory rate varies across sources: 4–6 or 10–12 breaths per minute in standing elephants (7.3 in one study), and 3–8 or 4–5 breaths per minute while sleeping."
+          },
+          {
+            "heading": "The Mystery of a Cavity-Free Pleura",
+            "body": "In most mammals, the lungs glide inside a sealed pleural cavity containing a thin film of fluid. Elephants lack a free cavity: before birth, it fills with specialized loose, slippery connective tissue joining the lungs to the chest wall and diaphragm. Early authors (such as Steel in 1885) mistook these attachments for rigid adhesions and thought elephants needed little gas exchange. Modern studies show the tissue shears easily and functions like a normal pleura. It protects delicate vessels from rupturing under huge negative pressures (around 200 cm of water versus 30–40 in other mammals) when drawing water 2–3 meters up the trunk or snorkeling underwater."
+          },
+          {
+            "heading": "Why Lying on the Belly Is Dangerous",
+            "body": "An elephant's rib cage is laterally compressed and stiff: Asian elephants have 19–20 pairs of ribs, while African elephants have 20–21. Consequently, inhalation relies mainly on flattening the diaphragm and pushing abdominal organs backward. A healthy elephant sleeps comfortably on its side for 4–5 hours a night, despite a slight drop in blood oxygen pressure. Under anesthesia, however, lying in sternal recumbency (on the belly) is hazardous: heavy intestines shift forward, compress the diaphragm, and rapidly cause severe oxygen deprivation. Therefore, an anesthetized elephant that collapses onto its sternum must be rolled onto its side as quickly as possible by a team of 6–10 people."
+          },
+          {
+            "heading": "The Pharyngeal Pouch and Vocal Apparatus",
+            "body": "Between the base of the tongue and the epiglottis lies a unique pharyngeal pouch. An adult elephant can store about 4.5 liters of water there (other estimates say up to several liters; an 1878 necropsy of a young elephant found under half a liter). In hot weather, the elephant inserts its trunk tip into the mouth, draws out this water, and sprays its body. Its hyoid apparatus has five bones instead of nine and hangs from the skull by muscles and ligaments. This lets the larynx drop freely, reshaping the pouch and the 2.5-meter vocal tract for infrasonic calls. A fleshy, cartilage-free epiglottis and thick vocal folds nearly occlude the trachea, requiring blind intubation over a guide tube."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-9-01",
+      "src_hash": "cbe6201a47a4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Can an elephant breathe through its mouth if its trunk is blocked?",
+        "options": [
+          "Yes; 70–80% of air passes through the trunk, but an elephant can also breathe freely through its mouth",
+          "No; elephants are obligate nasal breathers and will suffocate if the trunk is blocked",
+          "Yes, but only through the pharyngeal pouch opening to the outside",
+          "No, because the trunk passages do not connect to the pharynx"
+        ],
+        "explanation": "Although most air (70–80%) normally moves through the trunk, elephants are not obligate nasal breathers and can breathe through their mouths.",
+        "option_notes": [
+          null,
+          "Elephants are not obligate nasal breathers and are capable of mouth breathing.",
+          "The pharyngeal pouch sits inside the throat between the tongue and epiglottis and does not open externally.",
+          "Both nasal passages of the trunk open into the nasopharynx and pharynx."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-9-02",
+      "src_hash": "393525a55fde",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do modern studies interpret the connective tissue filling an elephant's pleural space?",
+        "options": [
+          "As rigid scar adhesions that completely immobilize the lungs",
+          "As compliant, slippery tissue that allows lung sliding and functions like a normal pleura",
+          "As a bony partition replacing the diaphragm",
+          "As an air cushion storing extra oxygen for diving"
+        ],
+        "explanation": "Contrary to nineteenth-century views, modern anatomy demonstrates that elephant pleural connective tissue is slippery, compliant, and functionally equivalent to a pleural space.",
+        "option_notes": [
+          "The idea of rigid adhesions was a misconception of early anatomists (such as Steel in 1885).",
+          null,
+          "Elephants do have a diaphragm, which drives most of their inspiratory airflow.",
+          "This tissue consists of collagen fibers rather than air pockets."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-9-03",
+      "src_hash": "8e471421352a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What risk does the thickened pleura with connective tissue protect against during drinking and underwater snorkeling?",
+        "options": [
+          "Hypothermia of the lungs in cold river water",
+          "Water entering the bloodstream directly across the tracheal wall",
+          "Rupture and edema of pleural vessels under massive negative pressures around 200 cm of water",
+          "Rib fractures while running over rough terrain"
+        ],
+        "explanation": "Drawing water up the trunk or breathing underwater through it creates pressure differentials near 200 cm of water; dense connective tissue supports pleural capillaries so they do not rupture.",
+        "option_notes": [
+          "The long trunk, not the pleural tissue, warms incoming air.",
+          "Cartilages and muscles at the skull entrance keep water from entering the lower airways.",
+          null,
+          "Skin and the rib cage protect against blunt trauma, whereas pleural tissue handles respiratory pressure loads."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-9-04",
+      "src_hash": "1ab7d8254175",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why must an anesthetized elephant not be left lying on its belly (sternal recumbency)?",
+        "options": [
+          "In that posture it cannot flap its ears and overheats instantly",
+          "Heavy abdominal organs shift forward, compress the diaphragm, and impair inhalation",
+          "The pharyngeal pouch cuts off blood flow in the carotid arteries",
+          "The elephant's heart stops beating completely in that position"
+        ],
+        "explanation": "Because the rib cage is stiff, breathing depends mostly on the diaphragm; in sternal recumbency under anesthesia, intestinal weight presses against it and rapidly causes severe hypoxia.",
+        "option_notes": [
+          "Thermoregulation is reduced under anesthesia, but suffocation from diaphragmatic compression is the immediate danger.",
+          null,
+          "The pharyngeal pouch does not compress the carotid arteries.",
+          "The heart continues to beat; the primary hazard is mechanical restriction of the diaphragm."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-9-05",
+      "src_hash": "ae2d8e8ab576",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which feature of the hyoid apparatus helps elephants produce powerful infrasonic calls?",
+        "options": [
+          "It has 12 rigidly fused bones that amplify high-pitched squeals",
+          "It consists of five bones suspended from the skull by muscles and ligaments, allowing free movement of the larynx",
+          "It is fused firmly to the lower jaw and cannot change shape",
+          "Air sacs sit inside the hyoid bones like in frogs"
+        ],
+        "explanation": "A flexible five-bone hyoid suspended by muscles and ligaments allows the larynx to move downward, altering the volume of the pharyngeal pouch and the 2.5-meter vocal tract.",
+        "option_notes": [
+          "In fact, elephants have fewer hyoid bones (five instead of nine) and lack rigid bony joints to the skull.",
+          null,
+          "Rigid attachment would restrict low-frequency resonance.",
+          "Resonance is modulated by the soft-tissue pharyngeal pouch, not cavities inside bones."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-9-06",
+      "src_hash": "f872804ecd23",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is an endotracheal tube guided blindly over a guide tube toward the dorsal edge of the glottis during elephant intubation?",
+        "options": [
+          "Because elephants lack vocal folds altogether and the tube enters the esophagus",
+          "Because the space between molars is narrow, the path is long, and thick vocal folds nearly occlude the tracheal entrance",
+          "Because the epiglottis is made of solid bone and breaks laryngoscopes",
+          "Because the trachea opens directly into the trunk nostrils, bypassing the mouth"
+        ],
+        "explanation": "The oral path to the larynx reaches 80–100 cm between narrow molar arcades, and thick vocal folds nearly close the airway at rest, being thinnest at the dorsal aspect of the glottis.",
+        "option_notes": [
+          "Elephants do have vocal folds, measuring around 7–7.5 cm in length.",
+          null,
+          "The elephant epiglottis is fleshy and pliable, lacking even cartilage.",
+          "Both nasal passages and the oral cavity meet in the pharynx before the larynx and trachea."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-2-10",
+      "src_hash": "8857ec7d8bc8",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Skin and the Physics of Thermoregulation",
+        "cards": [
+          {
+            "heading": "Thick Yet Highly Sensitive Skin",
+            "body": "The skin makes up about 10% of an elephant's body mass, yet its thickness varies greatly: from 1.8 mm on the inner side of the ear to 2.5–3.2 cm (and up to 4 cm by some estimates) on the back, head, and legs. Instead of simple small papillae, the epidermis and dermis are joined by complex polygonal columns up to 1 cm high, giving the skin exceptional strength. Beneath the skin lies a broad subcutaneous muscle that allows the elephant to ripple its skin and shake off insects. True sweat glands are absent over the body; only interdigital eccrine glands that moisten the skin around the nails have been described in Asian elephants."
+          },
+          {
+            "heading": "Physics of a Giant and the 'Heat Sink'",
+            "body": "Because of its enormous mass, an elephant's surface area is small relative to its volume, making it hard to shed excess heat. Unlike carnivores or ungulates, an elephant does not grow a winter coat or alter its fat insulation seasonally, though it can constrict and dilate skin blood vessels. To avoid spending water on sweating, the elephant operates as a 'heat sink': during the day its body temperature rises above the usual 36–37 °C, and on cool nights heat is radiated into the open sky, allowing body temperature to drop to 33–34 °C by early morning."
+          },
+          {
+            "heading": "Ear Radiators and the Wrinkle Debate",
+            "body": "The thin skin on the back of the ears is laced with a dense network of blood vessels. In African elephants, the ears account for up to 20% of total skin area, and ear flapping (typically at around 25 °C and above) increases radiative heat loss area by 13–20%; Asian elephants have smaller ears that add only 7–10%, making shade especially important for them. At 12.6 °C, about 86% of heat leaves via radiation and convection across the body, while the ears contribute roughly 8%. Scientists debate the role of wrinkles: one hypothesis links them to retaining water for evaporation (up to 2.5 L/h in a 1,200 kg elephant), but later thermographic studies did not confirm constant heat loss from this sculpturing."
+          },
+          {
+            "heading": "Mud, Water, and the Cost of Overheating",
+            "body": "To protect against sun, insects, and overheating, elephants bathe, dust-bathe, wallow in mud, draw water from the pharyngeal pouch, and even toss urine-soaked sand onto themselves. Despite their thick skin, elephants can suffer sunburn—especially on the head when shade is lacking. During heat stress, each 1 °C rise in body temperature increases oxygen demand by 10%, and at 41 °C normal respiration can no longer supply enough oxygen. Overheating is also dangerous under anesthesia, as the elephant immediately loses the ear-flapping reflex."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-01",
+      "src_hash": "6af55efb62e3",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where have eccrine sweat glands been reliably identified in elephants?",
+        "options": [
+          "Only on the feet — in the interdigital spaces at the base of the nails",
+          "Evenly across the skin of the back and flanks, as in humans",
+          "On the inner surface of the ear pinnae to cool the blood",
+          "Along the entire posterior surface of the trunk"
+        ],
+        "explanation": "Elephants lack ordinary sweat glands across the body; eccrine glands have only been described in the interdigital skin of the feet (at the base of the nails) in Asian elephants.",
+        "option_notes": [
+          null,
+          "Elephants have no sweat glands on the skin of the torso.",
+          "The ears cool blood via a dense vascular network, convection, and radiation rather than sweating.",
+          "There are no eccrine sweat glands for thermoregulation along the trunk."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-02",
+      "src_hash": "a652ae5a5866",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How thick is an elephant's skin across different parts of the body?",
+        "options": [
+          "From 1.8 mm on the inner ear to 2.5–3.2 cm (up to 4 cm by some estimates) on the back and legs",
+          "Uniformly 5 cm thick across the entire body",
+          "No thicker than 3 mm even on the back due to the lack of a dermis",
+          "Up to 10 cm on the belly and 0.2 mm on the back"
+        ],
+        "explanation": "Elephant skin thickness varies widely: it is paper-thin on the inner ears and around the mouth, but reaches 2.5–3.2 cm (and up to 4 cm by other estimates) on the back, head, and legs.",
+        "option_notes": [
+          null,
+          "Skin thickness varies markedly depending on the body region.",
+          "Elephants possess a well-developed, thick collagenous dermis.",
+          "The thickest skin is found on the back, head, and legs rather than the belly."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-03",
+      "src_hash": "d2b13be25c85",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the elephant's 'heat sink' mechanism work over a 24-hour cycle?",
+        "options": [
+          "During the day the elephant stores heat in its body mass, and at night it radiates it away, cooling to 33–34 °C by morning",
+          "At night the elephant raises its body temperature to 41 °C to stay warm before dawn",
+          "During the day the elephant completely shuts off blood flow to the skin to avoid heating up",
+          "The elephant dumps all excess heat solely through rapid open-mouth panting"
+        ],
+        "explanation": "Using the large thermal inertia of its body mass (obligatory heterothermy), the elephant allows its body temperature to rise during the day and radiates the stored heat away at night, cooling to 33–34 °C by morning.",
+        "option_notes": [
+          null,
+          "A temperature of 41 °C is critical hyperthermia at which respiration fails to meet oxygen demand.",
+          "In hot weather, skin blood vessels dilate rather than shut off to dissipate heat.",
+          "Unlike carnivores, elephants do not rely on panting as their primary cooling mechanism."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-04",
+      "src_hash": "1b2840ad6621",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "By how much does ear flapping increase radiative heat loss area in African and Asian elephants?",
+        "options": [
+          "By 13–20% in the African elephant and by 7–10% in the Asian elephant",
+          "By 50–60% in the African elephant and by 40% in the Asian elephant",
+          "Equally in both species — by exactly 25%",
+          "It increases heat loss only in the Asian elephant, while in the African elephant ears are solely for hearing"
+        ],
+        "explanation": "African elephants have much larger ears, adding 13–20% to their radiative heat-loss area when flapping, compared with only 7–10% in Asian elephants.",
+        "option_notes": [
+          null,
+          "The ears do not add that large a percentage of surface area.",
+          "Ear size differs substantially between the two species.",
+          "Both species use their ears for thermoregulation, though the African elephant gains more surface area."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-05",
+      "src_hash": "e5ba9417ae66",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the discrepancy between the skin-wrinkle hypothesis and later thermographic studies?",
+        "options": [
+          "One hypothesis links wrinkles to retaining water for evaporative cooling, but thermography did not confirm constant heat loss from this surface sculpturing",
+          "Thermography showed that wrinkles completely block any water evaporation from the skin",
+          "Early authors thought wrinkles were for swimming, whereas thermography proved they aid hearing",
+          "There is no discrepancy: all studies agree wrinkles replace sweat glands"
+        ],
+        "explanation": "Earlier studies proposed that deep skin wrinkles retain water and enhance evaporative cooling, whereas later thermographic data did not support constant heat loss driven by skin sculpturing.",
+        "option_notes": [
+          null,
+          "Transepidermal water loss does occur and was estimated at up to ~2.5 L/h in a 1,200 kg elephant.",
+          "Skin wrinkles are unrelated to swimming or hearing.",
+          "The literature explicitly notes the disagreement between the water-retention hypothesis and thermographic findings."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-06",
+      "src_hash": "6568db7a31f4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does severe overheating (hyperthermia) rapidly become life-threatening for an elephant?",
+        "options": [
+          "Each 1 °C rise increases oxygen demand by 10%, and at 41 °C normal breathing can no longer supply enough oxygen",
+          "At 38 °C the elephant's skin immediately cracks and causes fatal blood loss",
+          "Overheating causes the elephant's heart to stop completely for several minutes",
+          "The elephant sweats continuously over its whole body and dies of salt loss within 10 minutes"
+        ],
+        "explanation": "A 1 °C rise in body temperature increases oxygen demand by 10%, and by 41 °C the respiratory system is no longer able to supply sufficient oxygen to the tissues.",
+        "option_notes": [
+          null,
+          "Dry skin may crack, but it is not an instant fatal complication of hyperthermia.",
+          "Hyperthermia causes tachycardia and collapse rather than immediate cardiac arrest on mild warming.",
+          "Elephants have no sweat glands across their body surface."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-3-4",
+      "src_hash": "c48b17430ef4",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Microbiome and Fermentation",
+        "cards": [
+          {
+            "heading": "Hindgut Fermentation and GI Anatomy",
+            "body": "Elephants have a simple, single-chambered stomach with a volume of about 60 ± 5 liters in adult African elephants and up to 76.6 liters in an Asian female, while total intestinal length reaches 27–35 meters. Unlike ruminants with a rumen, microbial fermentation in elephants occurs mainly in the hindgut: it begins in the small intestine, peaks in the large sacculated cecum (90 ± 10 l), and continues in the massive colon (329 ± 30 l). This digestive design lets them process 100–250 kg of forage daily without foregut blockage."
+          },
+          {
+            "heading": "Transit Rate and Low Digestibility",
+            "body": "Elephants compensate for low forage quality with rapid food throughput. Mean retention time on hay diets in captivity is 21–46 hours in African elephants and 21–55 hours in Asian elephants (for wild elephants in Amboseli, a range of 11–54 hours with an estimated 33 hours is reported). Because of this fast transit, dry matter digestibility is 40–60% in captivity and 22–32% on wild forage (about 44% in general estimates), leaving nearly half the fiber undigested. Asian elephants retain food longer and digest it more efficiently than African elephants."
+          },
+          {
+            "heading": "Microbiome: Ciliates, Fungi, and Fatty Acids",
+            "body": "Symbiotic microorganisms break down plant cellulose in the cecum and colon. Unique, nonpathogenic ciliate protozoa inhabit the elephant gut, including 11 described species of the genus Triplumaria (2 in African elephants and 9 in Asian elephants) and species of Latteuria, alongside anaerobic chytrid fungi (Piromyces mae and Piromyces dumbonica). Microbial fermentation produces volatile fatty acids—the primary energy source. Wild elephant acid profiles indicate that browse and bark ferment faster and more completely than typical zoo grass hay."
+          },
+          {
+            "heading": "Bile Alcohols and Captive Digestive Risks",
+            "body": "Elephants lack a gallbladder, and their liver synthesizes C27 bile alcohols instead of bile acids (a rare trait shared with manatees and hyraxes). When exposed to bacteria, bile alcohols lose their sulfate conjugate, become insoluble, and get trapped in bile ducts, increasing the risk of choleliths. Without adequate coarse fiber, both microbiome and motility suffer: in European zoos, excessive concentrates and ripe fruit cause diarrhea and obesity, while tough palm fronds or banana stems without enough water lead to impaction and colic."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-4-01",
+      "src_hash": "9226f4795d28",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which parts of the elephant digestive tract does the primary microbial fermentation of fiber occur?",
+        "options": [
+          "In the cecum and colon (hindgut fermentation)",
+          "In a multi-chambered stomach similar to a ruminant rumen",
+          "Exclusively in the pharyngeal pouch before swallowing",
+          "Only in the duodenum under the action of bile"
+        ],
+        "explanation": "An elephant has a simple stomach and relies on hindgut fermentation: microbial activity peaks in the cecum (around 90 l) and continues in the colon (around 329 l).",
+        "option_notes": [
+          null,
+          "Elephants have a simple single-chambered stomach, not a multi-chambered ruminant stomach.",
+          "The pharyngeal pouch serves as a water reservoir, not a fermentation chamber.",
+          "Fermentation only starts minimally in the small intestine; the bulk occurs in the hindgut."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-4-02",
+      "src_hash": "dac444519a36",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What proportion of dry matter is typically digested by elephants given their rapid gut transit?",
+        "options": [
+          "About 85–95%, with almost no undigested residue",
+          "About 40–60% in captivity and 22–32% on wild forage",
+          "No more than 5–10%, with the rest passing unchanged",
+          "About 75–80% regardless of forage type"
+        ],
+        "explanation": "Due to fast transit times (21–55 hours), dry matter digestibility in elephants is lower than in horses: 40–60% on captive diets and 22–32% on coarse natural forage.",
+        "option_notes": [
+          "Elephants do not achieve such high digestibility even on optimal diets.",
+          null,
+          "At such low digestibility, an elephant could not meet its energy demands.",
+          "Digestibility depends strongly on fiber content and rarely exceeds 60%."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-4-03",
+      "src_hash": "4488ac2e5361",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What difference in transit rate and digestibility has been observed between Asian and African elephants on similar diets?",
+        "options": [
+          "Asian elephants retain food longer and digest it more efficiently",
+          "African elephants retain food twice as long as Asian elephants",
+          "Both species have identical transit times regardless of diet",
+          "African elephants digest hay 30% better than Asian elephants"
+        ],
+        "explanation": "On identical timothy hay diets, mean retention time is about 26.6 hours in Asian elephants versus 22.8 hours in African elephants, giving Asian elephants higher digestibility coefficients.",
+        "option_notes": [
+          null,
+          "In fact, African elephants pass food more rapidly.",
+          "Feeding trials show consistent interspecific differences in retention time.",
+          "Higher digestibility is recorded in Asian elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-4-04",
+      "src_hash": "2513af7cce0f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What role do specialized ciliates of the genus Triplumaria play in the elephant gut?",
+        "options": [
+          "They cause severe ulcerative colitis and require routine deworming",
+          "They assist in cellulose utilization and are nonpathogenic",
+          "They destroy red blood cells during heat stress",
+          "They synthesize bile acids instead of the liver"
+        ],
+        "explanation": "The elephant-specific intestinal ciliates of the genus Triplumaria (11 described species) are harmless symbionts thought to aid in digesting plant cellulose.",
+        "option_notes": [
+          "Sources explicitly note that none of these species are known to be pathogenic.",
+          null,
+          "They are gut symbionts, not blood parasites.",
+          "Bile alcohols are synthesized by the liver, not by intestinal protozoa."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-4-05",
+      "src_hash": "f7ddf10175ef",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why, according to volatile fatty acid profiles, is browse important for the elephant microbiome alongside hay?",
+        "options": [
+          "It completely stops gas production in the cecum",
+          "It ferments faster and helps achieve maximum energy potential",
+          "It replaces drinking water for weeks at a time",
+          "It supplies ready-made bile alcohols lacking in elephants"
+        ],
+        "explanation": "Volatile fatty acid levels in wild elephants exceed those on grass hay alone because browse and bark ferment faster within the elephant's short gut transit time.",
+        "option_notes": [
+          "Fermentation always produces gas, and browse accelerates fermentation.",
+          null,
+          "Elephants are obligate drinkers and cannot go weeks without water.",
+          "Bile alcohols are produced by the elephant's own liver."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-4-06",
+      "src_hash": "15a9d6ffa626",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What risk is associated with elephants synthesizing C27 bile alcohols instead of bile acids?",
+        "options": [
+          "Bile duct stone formation due to loss of solubility upon bacterial binding",
+          "Complete cessation of fiber absorption in the cecum",
+          "Gallbladder rupture during prolonged fasting",
+          "Inability to digest proteins in the small intestine"
+        ],
+        "explanation": "When bacteria bind to bile alcohols, they lose their sulfate conjugate, become insoluble across lipid membranes, and get trapped in the bile ducts, predisposing elephants to choleliths.",
+        "option_notes": [
+          null,
+          "Fiber in the cecum is fermented by microbes, not by bile.",
+          "Elephants have no gallbladder at all.",
+          "Protein digestion is carried out by gastric and pancreatic enzymes."
+        ]
+      }
     }
   ]
 }
