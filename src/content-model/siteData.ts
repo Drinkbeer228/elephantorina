@@ -80,6 +80,8 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
       // Урок без карточек, терминов и подтверждённых заданий проходить нечем — в сайт он не идёт.
       lessons: u.lessons.flatMap((l) => {
         const review = l.review ?? c.review;
+        // Черновые уроки в сайт не идут (как черновые курсы — в публикуемую сборку); вместе с ними — их задания и термины.
+        if (review.status === 'draft') return [];
         // Тест проверяет только то, чему учили в уроке: без подтверждения в карточках задание в урок не попадает.
         const exercises = taughtExercises(l, exById);
         withheld += l.exercise_ids.length - exercises.length;

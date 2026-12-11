@@ -61,9 +61,9 @@ test('анатомия: теория старого курса сохранен�
 test('анатомия: разделы идут от хобота и кожи к органам; уроков не меньше, чем было; сайт показывает только подтверждённое', () => {
   assert.equal(course.units[0]!.id, 'unit:anatomy/muscular-hydrostat-and-trunk-biomechanics');
   assert.ok(lessons.length > 20);
-  const site = buildSiteData(real, 'v').courses.anatomy!;
-  const onSite = site.units.flatMap((u) => u.lessons);
-  assert.ok(onSite.length >= 14, `уроков на сайте: ${onSite.length}`);
+  // Курс «Анатомия» — черновик: его уроки в сайт не идут (появятся после сверки).
+  const site = buildSiteData(real, 'v').courses.anatomy;
+  const onSite = (site?.units ?? []).flatMap((u) => u.lessons);
   for (const l of onSite) for (const e of l.exercises) assert.ok(!WITHDRAWN.includes(e.id), e.id);
 });
 
