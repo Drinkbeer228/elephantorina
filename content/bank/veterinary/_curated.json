@@ -2395,6 +2395,522 @@
         "ПЦР — диагностический тест для раннего выявления виремии, он не заменяет иммуноглобулины молозива.",
         "Напротив, виремия опережает клинические симптомы минимум на две недели."
       ]
+    },
+    {
+      "id": "ex:vet-eehv-5-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "WOAH EEHV (Aetiology): dsDNA virus, Proboscivirus; EEHV1A, 1B, 4, 5 in Asian species; EEHV2, 6 in African; EEHV3 in Asian and African; inactivated outside host by UV/sunlight",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "Karikalan (2025), с. 286: EEHV-1 is endemic to Asian elephants (not transmitted from African elephants); sporadic rather than epidemic; AT-rich vs GC-rich branches",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-virology-pathogenesis-and-diagnostics-5"
+      },
+      "type": "single_choice",
+      "prompt": "Каково современное представление о происхождении и видовой принадлежности основных типов EEHV у азиатских и африканских слонов?",
+      "options": [
+        "У каждого вида свои природные штаммы (EEHV1/4/5 у азиатских; EEHV2/3/6/7 у африканских), а болезнь спорадична",
+        "Опасный тип EEHV1 возник исключительно у африканских слонов и передаётся азиатским в виде эпидемии",
+        "Существует только один общий штамм вируса, который сохраняется в почве месяцами и заражает через воду",
+        "Все восемь генотипов вируса вызывают смертельную геморрагическую болезнь только у взрослых самцов"
+      ],
+      "correct_index": 0,
+      "explanation": "Геномные и филогенетические исследования опровергли старую гипотезу о заносе EEHV1 от африканских слонов: оба вида слонов миллионы лет коэволюционировали со своими штаммами, и в каждом хозяйстве циркулируют собственные варианты.",
+      "option_notes": [
+        null,
+        "Гипотеза о заносе EEHV1 от африканских слонов опровергнута: EEHV1 обнаружен у диких и лагерных слонов в Индии и Таиланде и эндемичен для азиатских слонов.",
+        "EEHV быстро инактивируется солнечным и УФ-светом вне организма хозяина и требует тесного контакта со слюной или секретом хобота.",
+        "Взрослые слоны обычно являются бессимптомными носителями, а болеют в основном телята и молодые особи."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-5-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "Karikalan (2025), с. 287–288: primary infection after maternal antibodies wane; replication in salivary glands/GI epithelium; spread via monocytes (PECAM-1) to capillary endothelium, DIC and shock",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Long et al. (2016): primary infections not controlled by innate/humoral responses; intranuclear inclusion bodies in vascular endothelial cells of heart, liver, tongue",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-virology-pathogenesis-and-diagnostics-5"
+      },
+      "type": "single_choice",
+      "prompt": "Каков ключевой механизм развития острой геморрагической болезни (EEHV-HD) у молодых слонов?",
+      "options": [
+        "Первичная инфекция после спада материнских антител поражает эндотелий мелких сосудов, вызывая отёки, ДВС-синдром и шок",
+        "Вирус разрушает исключительно нервные клетки головного мозга и вызывает паралич дыхательного центра без кровоизлияний",
+        "Болезнь всегда возникает у старых слонов из-за реактивации вируса и приводит к постепенному фиброзу почек",
+        "Вирус размножается только в эритроцитах крови, вызывая быстрый аутоиммунный гемолиз без поражения сосудистой стенки"
+      ],
+      "correct_index": 0,
+      "explanation": "При первичной встрече со штаммом после угасания материнских антител вирус через моноциты попадает в эндотелий капилляров сердца, печени, языка и ЖКТ, разрушает сосудистую стенку и запускает цитокиновый ответ, ДВС-синдром и шок.",
+      "option_notes": [
+        null,
+        "Главная мишень EEHV — именно эндотелиальные клетки капилляров и мелких сосудов, а не нейроны.",
+        "EEHV-HD связана с первичной инфекцией у молодых телят (1–5 лет), а не с хроническим фиброзом у старых особей.",
+        "Вирус переносится моноцитами (PBMC) и поражает эндотелий сосудов, а не эритроциты."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-5-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "Karikalan (2025), с. 289–290: cell culture propagation ineffective; qPCR of blood and trunk wash; LAMP 100-fold higher detection limit than conventional PCR",
+          "verified": true
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "WOAH EEHV (Diagnosis): whole blood in EDTA, trunk wash, oral swab; qPCR, conventional PCR, LAMP, histopathology (endothelial viral inclusion bodies)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-virology-pathogenesis-and-diagnostics-5"
+      },
+      "type": "single_choice",
+      "prompt": "Почему прижизненная диагностика EEHV опирается на ПЦР цельной крови и LAMP, а не на классическое выделение вируса в культуре клеток?",
+      "options": [
+        "Вирус до сих пор не удаётся стабильно культивировать in vitro, поэтому ДНК выявляют в крови с ЭДТА методом qPCR или LAMP",
+        "Выделение в культуре клеток занимает всего один час, но даёт слишком много ложноположительных реакций из-за бактерий",
+        "Вирус полностью отсутствует в цельной крови при острой болезни, поэтому его ищут только в мочевом осадке",
+        "Классический посев на культуру клеток запрещён правилами WOAH из-за высокой опасности заражения людей"
+      ],
+      "correct_index": 0,
+      "explanation": "Все попытки стабильно размножать EEHV в лабораторных клеточных культурах оказались безуспешными, поэтому подтверждение инфекции строится на выявлении вирусной ДНК в крови (ЭДТА) с помощью qPCR или быстрой реакции LAMP.",
+      "option_notes": [
+        null,
+        "Культивирование EEHV in vitro неэффективно — вирус не поддерживается стабильно в клеточных линиях.",
+        "Напротив, при EEHV-HD вирусная нагрузка в цельной крови достигает миллионов копий/мл.",
+        "Согласно WOAH, EEHV не является зоонозом и не представляет опасности для здоровья человека."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-5-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "EAZA 2020 (с. 226): viremia rises at least 2 weeks before clinical signs (Long et al. 2016) and before shedding; weekly blood PCR & CBC recommended",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-virology-pathogenesis-and-diagnostics-5"
+      },
+      "type": "single_choice",
+      "prompt": "Почему руководство EAZA (2020) требует брать кровь на qPCR у телят минимум раз в неделю, даже если они выглядят здоровыми?",
+      "options": [
+        "Вирусная нагрузка в крови начинает расти минимум за две недели до симптомов и раньше выделения вируса из хобота",
+        "Антитела к вирусу появляются в крови ровно на два часа раньше гибели, поэтому мазки со рта не работают",
+        "Еженедельный забор крови стимулирует выработку эритроцитов и полностью заменяет переливание плазмы",
+        "При еженедельном взятии крови вирус перестаёт проникать в эндотелий сердца и печени"
+      ],
+      "correct_index": 0,
+      "explanation": "Виремия в крови нарастает минимум за две недели до появления первых клинических признаков и до респираторного выделения вируса, что позволяет начать терапию до необратимого поражения сосудов.",
+      "option_notes": [
+        null,
+        "Речь идёт об обнаружении вирусной ДНК (виремии) за две недели до клиники, а не о появлении антител перед смертью.",
+        "Кровь берут в малом объёме (1–2 мл) для раннего скрининга qPCR и ОАК, а не для стимуляции эритропоэза.",
+        "Забор крови сам по себе не блокирует патогенез — он даёт время на раннее начало лечения."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-5-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "Karikalan (2025), с. 288–289: acquired thrombocytopenia due to platelet consumption (bone marrow megakaryocytes unchanged), leukopenia, monocytopenia, elevated SAA/HP and cardiac troponin",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-virology-pathogenesis-and-diagnostics-5"
+      },
+      "type": "single_choice",
+      "prompt": "Какое изменение в общем анализе крови является главным гематологическим маркером EEHV-HD и чем оно вызвано?",
+      "options": [
+        "Приобретённая тромбоцитопения из-за потребления тромбоцитов при повреждении сосудов, наряду с лейко- и моноцитопенией",
+        "Резкий тромбоцитоз (многократный рост тромбоцитов) из-за гиперпродукции мегакариоцитов в костном мозге",
+        "Изолированная эозинофилия без изменения числа тромбоцитов, лейкоцитов и моноцитов",
+        "Полная гибель всех мегакариоцитов костного мозга при нормальном состоянии эндотелия сосудов"
+      ],
+      "correct_index": 0,
+      "explanation": "При EEHV-HD развивается выраженная тромбоцитопения потребления (вместе с моноцитопенией и лейкопенией) из-за активного расхода тромбоцитов на повреждённом эндотелии и ДВС-синдрома, тогда как мегакариоциты в костном мозге сохранны.",
+      "option_notes": [
+        null,
+        "Число тромбоцитов при EEHV-HD резко падает, а не растёт.",
+        "Для виремии и EEHV-HD характерно именно снижение тромбоцитов, лейкоцитов и моноцитов.",
+        "Исследования костного мозга показывают, что количество мегакариоцитов остаётся неизменным."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-5-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "Karikalan (2025), с. 290: in-house ELISA (gB, DNApol) and LIPS (Fuery et al. 2020) differentiate primary infection vs reactivation and assess calf susceptibility",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-virology-pathogenesis-and-diagnostics-5"
+      },
+      "type": "single_choice",
+      "prompt": "Какую задачу в диагностике EEHV решают серологические тесты ELISA и LIPS (иммунопреципитация с люциферазой)?",
+      "options": [
+        "Выявляют антитела к типам EEHV, отличая уязвимых «наивных» телят и первичную инфекцию от реактивации",
+        "Заменяют qPCR для точного подсчёта копий вирусной ДНК в кале и в замороженной печени",
+        "Определяют чувствительность вируса к антибиотикам широкого спектра перед началом лечения",
+        "Мгновенно нейтрализуют вирусную нагрузку в плазме крови в течение первых десяти минут"
+      ],
+      "correct_index": 0,
+      "explanation": "Серологические тесты ELISA (к белкам gB и DNApol) и особенно типоспецифический тест LIPS позволяют определить наличие антител, выявить серонегативных телят в зоне риска и отличить первичную инфекцию от реактивации латентного вируса.",
+      "option_notes": [
+        null,
+        "ELISA и LIPS измеряют антитела в сыворотке, а не вирусную ДНК (для ДНК применяют ПЦР/qPCR).",
+        "Антибиотики не действуют на герпесвирусы и используются только против вторичных бактериальных инфекций.",
+        "Это диагностические лабораторные методы, а не лечебные препараты."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/hsu-2024-seroprevalence",
+          "basis": "full_text",
+          "evidence_note": "UC Davis / Hsu et al. (2024), Table 2 & Conclusions: Asian (N=87) EEHV1A 98%, 1B 67%, 4 68%; African (N=106) EEHV2 100%, 3 98%, 6 99%; sex/herd size no impact; age significant for EEHV4/EEHV3; disease caused by primary infection",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-clinical-and-emergency-therapy-6"
+      },
+      "type": "single_choice",
+      "prompt": "Что показало исследование серопревалентности UC Davis (Hsu et al., 2024) у азиатских и африканских слонов в зоопарках?",
+      "options": [
+        "98–100% животных несут антитела к ключевым типам EEHV, а болезнь вызывает первичное заражение «наивных» телят",
+        "Антитела к EEHV1A встречаются менее чем у 5% взрослых азиатских слонов, а самцы болеют в десять раз чаще самок",
+        "В крупных стадах серопозитивность равна нулю, так как вирус выживает только при одиночном содержании",
+        "Причиной смертельной формы EEHV-HD у телят всегда является реактивация вируса при высокой серопозитивности с рождения"
+      ],
+      "correct_index": 0,
+      "explanation": "По данным UC Davis (Hsu et al., 2024), 98% азиатских слонов имеют антитела к EEHV1A и 98–100% африканских — к EEHV2/3/6, пол и размер стада не влияют на статус, а тяжелая болезнь развивается при первичной инфекции.",
+      "option_notes": [
+        null,
+        "Серопревалентность к EEHV1A составила 98% (85/87), а пол не влиял на серопозитивность ни по одному типу.",
+        "Размер стада статистически не влиял на долю серопозитивных животных.",
+        "Тяжёлую EEHV-HD вызывает именно первичная инфекция у серонегативных телят, а не реактивация."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Houston Zoo EEHV Protocol (2020), Fast Plan & p. 48–49: start treatment if clinical signs, WBC/monocyte/platelet drop (<100,000 poor prognosis), or 5,000–10,000 vge/ml or rapidly rising",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "Karikalan (2025), с. 288: death within 1–5 days, ~85% mortality with clinical signs; tongue cyanosis is late manifestation of DIC",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-clinical-and-emergency-therapy-6"
+      },
+      "type": "single_choice",
+      "prompt": "По каким критериям «Быстрого плана» Houston Zoo (2020) необходимо немедленно начинать лечение EEHV, не дожидаясь цианоза языка?",
+      "options": [
+        "При первых симптомах, падении лейкоцитов, моноцитов или тромбоцитов либо при нагрузке 5000–10 000 vge/мл и её росте",
+        "Только после появления синего языка, язв на нёбе и вирусной нагрузки выше десяти миллионов копий на миллилитр",
+        "Исключительно при подтверждённом двукратном ПЦР-анализе смыва из хобота у полностью здорового взрослого слона",
+        "Лишь после того, как температура в прямой кишке превысит 41 °C и разовьётся необратимая кома"
+      ],
+      "correct_index": 0,
+      "explanation": "Цианоз языка — поздний признак ДВС-синдрома, когда прогноз уже тяжёлый. Поэтому протокол Houston Zoo запускает терапию по триаде: при любых симптомах, снижении показателей ОАК (особенно тромбоцитов <100 000/мкл) или нагрузке 5000–10 000 vge/мл.",
+      "option_notes": [
+        null,
+        "Ожидание явных поздних симптомов вроде цианоза языка резко снижает шансы на выживание; нагрузка >1 000 000 vge/мл имеет крайне плохой прогноз.",
+        "Высокое выделение вируса в смыве из хобота без виремии в крови бывает у здоровых носителей и само по себе не требует интенсивной терапии.",
+        "Лечение начинают до тяжёлых терминальных нарушений — при первых сдвигах ОАК или росте виремии."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "EAZA 2020 (Emergency Care): start rectal fluids (10–20 ml/kg lukewarm water, min 3–4x/day to q2h) to counter vascular shock; IV fluids are hypertonic for Asian elephants and must be followed by rectal water",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Houston Zoo (2020), p. 11: IV fluids are hypertonic for elephants, so rectal fluids must be given after IV fluids to aid redistribution",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-clinical-and-emergency-therapy-6"
+      },
+      "type": "single_choice",
+      "prompt": "Почему ректальная инфузия тёплой воды (10–20 мл/кг) признана терапией первой линии и обязательна даже после внутривенных капельниц?",
+      "options": [
+        "Она борется с сосудистым шоком и восполняет воду, а после гиперосмолярных для слона в/в растворов выравнивает водный баланс",
+        "Вода из прямой кишки мгновенно поступает прямо в слюнные железы и полностью убивает герпесвирус без противовирусных",
+        "Ректальная жидкость заменяет переливание плазмы, так как доставляет в кровь готовые тромбоциты и факторы свёртывания",
+        "Внутривенные кристаллоиды абсолютно не всасываются у слонов, поэтому катетеры в вены никогда не ставят"
+      ],
+      "correct_index": 0,
+      "explanation": "Сосудистый шок — главная причина гибели при EEHV-HD, и ректальная вода быстро стабилизирует объём крови. При этом у азиатских слонов очень низкая осмолярность сыворотки, поэтому в/в кристаллоиды для них гипертоничны и требуют допаивания через кишку.",
+      "option_notes": [
+        null,
+        "Вода всасывается через стенку толстой кишки в кровоток для борьбы с шоком и не оказывает прямого противовирусного действия.",
+        "Тромбоциты и факторы свёртывания можно восполнить только внутривенным переливанием плазмы или цельной крови.",
+        "Внутривенные болюсы кристаллоидов (0,3–4 мл/кг) и плазма применяются активно, но в/в растворы требуют последующей ректальной регидратации."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "EAZA 2020 (Plasma transfusion): fresh plasma preferred over frozen because freezing activates and renders platelets useless in DIC; minor crossmatch and donor qPCR required; 0.5–2 ml/kg/day",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Houston Zoo (2020), p. 16–18: minor crossmatch donor plasma vs recipient RBCs; donor free of EEHV viremia on qPCR; 0.5–2 ml/kg IV",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-clinical-and-emergency-therapy-6"
+      },
+      "type": "single_choice",
+      "prompt": "Каково главное ограничение замороженной плазмы по сравнению со свежей при переливании телёнку с EEHV-HD?",
+      "options": [
+        "При заморозке тромбоциты активируются и становятся бесполезными при ДВС, поэтому свежесобранная плазма предпочтительнее",
+        "Замороженная плазма содержит в десять раз больше эритроцитов и вызывает мгновенный тромбоз ушных вен",
+        "Заморозка при −80 °C полностью разрушает все антитела к EEHV, но сохраняет живые клетки герпесвируса",
+        "Замороженную плазму нельзя вводить внутривенно — её разрешено использовать только ректально вместо воды"
+      ],
+      "correct_index": 0,
+      "explanation": "Замороженную плазму используют в начале для экономии времени, но процесс заморозки активирует тромбоциты и делает их непригодными при ДВС-синдроме. Поэтому при первой возможности переходят на свежесобранную плазму (0,5–2 мл/кг в/в после перекрёстной пробы).",
+      "option_notes": [
+        null,
+        "Плазма отделяется от эритроцитов и не содержит избытка красных кровяных телец.",
+        "Антитела и факторы свёртывания при −80 °C сохраняются, но страдают именно тромбоциты.",
+        "Плазму вводят внутривенно через катетер с фильтром после перекрёстной пробы (minor crossmatch)."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "EAZA 2020 (Antivirals): famciclovir 15 mg/kg PO/rectal TID (not within 1h of rectal fluids); IV ganciclovir 5 mg/kg BID in advanced cases with poor GI absorption; acyclovir 15 mg/kg BID",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Houston Zoo (2020), p. 12–13: famciclovir 15 mg/kg PO/rectal TID; ganciclovir IV only (phlebitis/hematologic toxicity); acyclovir 12–15 mg/kg BID",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-clinical-and-emergency-therapy-6"
+      },
+      "type": "single_choice",
+      "prompt": "Как сочетать ректальный фамцикловир (15 мг/кг) с клизмами и когда переходят на внутривенный ганцикловир (5 мг/кг)?",
+      "options": [
+        "Фамцикловир не вводят в течение часа после клизмы, а на в/в ганцикловир переходят при нарушении всасывания в ЖКТ",
+        "Фамцикловир смешивают прямо с ведром воды для клизмы, а ганцикловир дают только внутрь с бананами",
+        "Оба препарата запрещено вводить при виремии, поэтому их применяют лишь через месяц после выздоровления",
+        "Ганцикловир вводят внутриартериально для быстрого эффекта, а фамцикловир — подкожно в область ушной раковины"
+      ],
+      "correct_index": 0,
+      "explanation": "Чтобы ректальная вода не вымыла препарат и не снизила его всасывание, фамцикловир (15 мг/кг TID) вводят с интервалом не менее часа от клизм; на поздней стадии, когда всасывание в кишечнике падает, применяют медленное в/в введение ганцикловира (5 мг/кг BID).",
+      "option_notes": [
+        null,
+        "Ганцикловир вводят исключительно внутривенно (медленно), а смешивание фамцикловира с большим объёмом клизмы ухудшает всасывание.",
+        "Противовирусные препараты стремятся начать как можно раньше на пике репликации вируса.",
+        "Внутриартериальное введение ганцикловира строго противопоказано из-за риска флебита и токсичности."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Houston Zoo (2020), разд. Critical Care (NSAIDs, азотемия): ceftiofur IV/IM for secondary/clostridial infections; NSAIDs only if hydrated, switch flunixin to low-dose meloxicam 0.03 mg/kg in azotemia; omeprazole 0.7–1.4 mg/kg",
+          "verified": true
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "EAZA 2020 (Emergency Care): ear veins susceptible to vasculitis and pinna sloughing; NSAIDs only in hydrated patients with omeprazole 0.7–1.4 mg/kg",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-clinical-and-emergency-therapy-6"
+      },
+      "type": "single_choice",
+      "prompt": "Какие правила безопасности соблюдают при назначении НПВС и работе с ушной веной у телёнка в интенсивной терапии EEHV-HD?",
+      "options": [
+        "НПВС вводят только гидратированным слонам (при азотемии — низкий мелоксикам) с омепразолом, а вены уха берегут от утечек",
+        "НПВС в максимальных дозах вводят в первую очередь обезвоженным слонам без гастропротекции для снятия отёков",
+        "Раздражающие препараты вводят прямо мимо ушной вены под кожу, чтобы ускорить их всасывание в лимфу",
+        "Ушные вены слонов нечувствительны к васкулиту, поэтому в них можно вводить любые препараты без катетера"
+      ],
+      "correct_index": 0,
+      "explanation": "При отёках и нарушении свёртывания НПВС опасны для почек и ЖКТ, поэтому флуниксин или мелоксикам (0,03 мг/кг при азотемии) дают только на фоне регидратации и под прикрытием омепразола (0,7–1,4 мг/кг); для в/в введений ставят длинный катетер (≥ 6 см), так как утечка вызывает васкулит и некроз ушной раковины.",
+      "option_notes": [
+        null,
+        "У обезвоженных пациентов НПВС резко снижают почечную фильтрацию и усиливают риск язв и кровотечений ЖКТ.",
+        "Периваскулярная утечка раздражающих препаратов в ухо грозит тяжёлым васкулитом и отторжением (некрозом) части ушной раковины.",
+        "Напротив, вены уха очень уязвимы к васкулиту, и доступ в них берегут только для строго внутривенных средств."
+      ]
     }
   ],
   "terms": []

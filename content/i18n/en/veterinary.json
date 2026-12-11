@@ -2818,6 +2818,354 @@
           "On the contrary, viremia precedes clinical signs by at least two weeks."
         ]
       }
+    },
+    {
+      "id": "lsn:vet-eehv-5",
+      "src_hash": "eafd7f3e25ca",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "EEHV: Virus, Pathogenesis, and Diagnostics",
+        "cards": [
+          {
+            "heading": "Taxonomy, Genome, and Species Tropism",
+            "body": "Elephant endotheliotropic herpesvirus (EEHV) is a double-stranded DNA virus in the genus Proboscivirus (subfamily Betaherpesvirinae; a new subfamily Deltaherpesvirinae has been proposed). Its ~180 kb genome (206 kb in EEHV4) splits into an AT-rich branch (EEHV1, 2, 5, 6) and a GC-rich branch (EEHV3, 4, 7). Asian elephants harbor EEHV1A, EEHV1B, EEHV4, and EEHV5, whereas African elephants harbor EEHV2, EEHV3, EEHV6, and EEHV7. Genotyping proved that EEHV1 did not cross over from African elephants and that disease is sporadic, with distinct strains per facility. Outside the host, the virus is rapidly inactivated by UV light and spreads via close contact with saliva and trunk secretions."
+          },
+          {
+            "heading": "Primary Infection and Endothelial Injury",
+            "body": "Adult elephants are asymptomatic carriers, whereas acute hemorrhagic disease (EEHV-HD) strikes calves (peaking at 1–5 years, with risk up to 8–15 years) during primary infection after maternal antibodies wane. The virus initially replicates in salivary glands and gastrointestinal epithelium, then spreads via infected monocytes (involving PECAM-1 adhesion) to capillary and small-vessel endothelium in the heart, liver, tongue, and gut. Direct endothelial damage with intranuclear inclusion bodies and elevated cytokines (IL-6, IL-10, IFN-γ) sharply increase vascular permeability, causing widespread edema, hemorrhage, disseminated intravascular coagulation (DIC), and hypovolemic shock."
+          },
+          {
+            "heading": "Failure of Cell Culture and PCR Diagnostics",
+            "body": "Unlike many viruses, EEHV still cannot be reliably propagated in cell culture in vitro, so standard virus isolation fails. Antemortem diagnosis relies on PCR of whole blood collected in EDTA tubes. Quantitative real-time PCR (qPCR) detects early viremia at least two weeks (and up to 28 days) before clinical signs appear and monitors viral shedding in trunk washes and oral swabs. A rapid alternative for blood testing is loop-mediated isothermal amplification (LAMP), roughly 100-fold more sensitive than conventional PCR. Postmortem confirmation uses PCR of heart, liver, and tongue tissues, immunohistochemistry, and histopathology."
+          },
+          {
+            "heading": "Routine Monitoring, Blood Markers, and Serology",
+            "body": "EAZA guidelines (2020) recommend taking whole blood for qPCR and complete blood counts from at-risk calves at least weekly so therapy can begin before clinical illness. The hallmark hematologic change in EEHV-HD is acquired consumptive thrombocytopenia (while bone marrow megakaryocytes remain normal), accompanied by leukopenia and severe monocytopenia; acute-phase proteins (SAA, haptoglobin) and cardiac troponin also rise. To evaluate immunity and distinguish primary infection from latent virus reactivation, laboratories use ELISA (targeting gB or DNApol) and the luciferase immunoprecipitation system (LIPS) to detect type-specific antibodies."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-5-01",
+      "src_hash": "67fde98fba3b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the current scientific understanding of the origin and host specificity of major EEHV types in Asian and African elephants?",
+        "options": [
+          "Each elephant species carries its own natural strains (EEHV1/4/5 in Asian; EEHV2/3/6/7 in African), and disease is sporadic",
+          "The lethal EEHV1 strain originated solely in African elephants and spreads to Asian elephants in epidemics",
+          "Only one shared virus strain exists, surviving in soil for months and spreading through drinking water",
+          "All eight viral genotypes cause fatal hemorrhagic disease exclusively in mature adult bulls"
+        ],
+        "explanation": "Genomic and phylogenetic studies refuted the earlier hypothesis of cross-species spillover of EEHV1 from African elephants: both elephant species co-evolved with their own strains, and facilities harbor distinct local variants.",
+        "option_notes": [
+          null,
+          "Cross-species origin of EEHV1 was disproved after diverse EEHV1 strains were confirmed in wild and captive elephants across Asia.",
+          "EEHV is rapidly inactivated by sunlight and UV outside the host and requires close contact with saliva or trunk secretions.",
+          "Adult elephants are typically asymptomatic carriers, while calves and juveniles face the highest risk of hemorrhagic disease."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-5-02",
+      "src_hash": "379ddb58cb83",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the key pathogenic mechanism driving acute hemorrhagic disease (EEHV-HD) in young elephants?",
+        "options": [
+          "Primary infection after maternal antibodies wane damages small-vessel endothelium, causing edema, DIC, and shock",
+          "The virus destroys only brain neurons and causes respiratory center paralysis without internal hemorrhage",
+          "Disease always strikes elderly elephants via viral reactivation and leads to gradual kidney fibrosis",
+          "The virus replicates solely inside red blood cells, causing rapid autoimmune hemolysis without vascular injury"
+        ],
+        "explanation": "During primary infection after maternal antibody decline, monocytes carry EEHV to capillary endothelium in the heart, liver, tongue, and gut, causing endothelial injury, cytokine storm, DIC, and hypovolemic shock.",
+        "option_notes": [
+          null,
+          "EEHV specifically targets vascular endothelial cells in capillaries and small vessels rather than neurons.",
+          "EEHV-HD is driven by primary infection in young calves (1–5 years), not chronic fibrosis in aged elephants.",
+          "The virus spreads via infected monocytes (PBMCs) and targets endothelial cells rather than erythrocytes."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-5-03",
+      "src_hash": "188ddc3a3f46",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does antemortem EEHV diagnosis rely on whole-blood PCR and LAMP rather than conventional cell culture isolation?",
+        "options": [
+          "EEHV still cannot be reliably propagated in cell culture in vitro, so viral DNA is detected in EDTA blood via qPCR or LAMP",
+          "Cell culture takes only one hour but produces excessive false positives caused by bacterial contamination",
+          "The virus is completely absent from whole blood during acute disease and is sought only in urine sediment",
+          "Cell culture isolation is banned by WOAH regulations because EEHV poses a severe zoonotic threat to humans"
+        ],
+        "explanation": "Because attempts to propagate EEHV stably in laboratory cell cultures have failed, diagnosis depends on detecting viral DNA in EDTA whole blood using qPCR or rapid LAMP assays.",
+        "option_notes": [
+          null,
+          "EEHV cannot be sustainably grown in cell lines in vitro.",
+          "In fact, whole-blood viral loads reach millions of genome equivalents per milliliter during acute EEHV-HD.",
+          "Per WOAH, EEHV is not zoonotic and poses no public health risk."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-5-04",
+      "src_hash": "017a4bd7b545",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do EAZA guidelines (2020) recommend at least weekly blood qPCR testing in calves even when they appear healthy?",
+        "options": [
+          "Blood viral load begins rising at least two weeks before clinical signs and prior to shedding in trunk washes",
+          "Antibodies appear in blood only two hours before death, making oral swabs completely useless",
+          "Weekly blood sampling stimulates red blood cell production and fully replaces plasma transfusions",
+          "Weekly blood collection physically prevents the virus from entering heart and liver endothelial cells"
+        ],
+        "explanation": "Viremia rises in whole blood at least two weeks before clinical signs and before respiratory shedding, giving veterinarians a window to initiate treatment prior to severe vascular damage.",
+        "option_notes": [
+          null,
+          "Weekly qPCR detects rising viral DNA (viremia) weeks before illness, not antibodies right before death.",
+          "Small diagnostic blood draws (1–2 ml) are for early qPCR and CBC screening, not erythropoiesis stimulation.",
+          "Blood sampling does not block viral entry; it enables early therapeutic intervention."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-5-05",
+      "src_hash": "875571d7a0cb",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which complete blood count change is the primary hematologic hallmark of EEHV-HD, and what drives it?",
+        "options": [
+          "Acquired thrombocytopenia from platelet consumption at damaged endothelium, alongside leukopenia and monocytopenia",
+          "Marked thrombocytosis (excess platelets) caused by overproduction of megakaryocytes in bone marrow",
+          "Isolated eosinophilia with completely unchanged platelet, leukocyte, and monocyte counts",
+          "Total destruction of bone marrow megakaryocytes while vascular endothelial cells remain intact"
+        ],
+        "explanation": "EEHV-HD features marked consumptive thrombocytopenia (with monocytopenia and leukopenia) due to platelet consumption on injured endothelium and DIC, while bone marrow megakaryocyte numbers remain unchanged.",
+        "option_notes": [
+          null,
+          "Platelet counts drop sharply during EEHV-HD rather than increasing.",
+          "EEHV viremia and EEHV-HD are characterized by declines in platelets, WBCs, and monocytes.",
+          "Bone marrow evaluations show that megakaryocyte numbers remain normal."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-5-06",
+      "src_hash": "5b5205b14058",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What diagnostic role do serological ELISA and LIPS (luciferase immunoprecipitation system) assays serve in EEHV management?",
+        "options": [
+          "They detect antibodies to EEHV types, identifying naive calves and distinguishing primary infection from reactivation",
+          "They replace qPCR for quantifying viral DNA copy numbers in feces and frozen liver tissue",
+          "They determine viral susceptibility to broad-spectrum antibiotics before starting therapy",
+          "They immediately neutralize viral load in circulating plasma within ten minutes of sampling"
+        ],
+        "explanation": "ELISA (using gB or DNApol antigens) and type-specific LIPS assays measure serum antibodies to identify seronegative at-risk calves and determine whether illness stemmed from primary infection or reactivation.",
+        "option_notes": [
+          null,
+          "ELISA and LIPS detect antibodies in serum, whereas qPCR quantifies viral DNA.",
+          "Antibiotics do not target herpesviruses and are given only for secondary bacterial infections.",
+          "These are diagnostic laboratory assays, not therapeutic agents."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-eehv-6",
+      "src_hash": "17cd00a7d0ae",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Clinical Presentation and Emergency Therapy of EEHV-HD",
+        "cards": [
+          {
+            "heading": "Seroprevalence (UC Davis) and Nature of Risk",
+            "body": "A UC Davis and Baylor College of Medicine study (Hsu et al., 2024) using LIPS assays showed that nearly all managed elephants encounter EEHV. In Asian elephants (n = 87), seroprevalence was 98% for EEHV1A, 67% for EEHV1B, and 68% for EEHV4; in African elephants (n = 106), it reached 100% for EEHV2, 98% for EEHV3, and 99% for EEHV6. Sex and herd size had no effect, whereas age significantly predicted EEHV4 and EEHV3 serostatus (and wild-born Asian elephants were more often EEHV4-positive). Fatal risk arises during a seronegative calf's primary infection after maternal antibodies wane."
+          },
+          {
+            "heading": "Clinical Signs and the Treatment Decision Triad",
+            "body": "Once clinical signs appear, EEHV-HD kills 69–85% of affected calves within 1–5 days (sometimes within 24 hours; median survival in Thailand was 36 hours). Early signs are nonspecific: lethargy, anorexia, mild colic, tachycardia, altered sleep, and reluctance to train; later signs include head, neck, trunk, and forelimb edema, palatal ulcers, and tongue cyanosis progressing caudally. Under the Houston Zoo protocol (2020), treatment starts immediately based on a triad (CBC, qPCR, clinical status): upon any clinical sign, dropping WBCs, monocytes, or platelets (<100,000/µL indicates poor prognosis), or viral loads of 5,000–10,000 vge/mL or rapidly rising."
+          },
+          {
+            "heading": "Rectal Fluids, IV Therapy, and Plasma Transfusion",
+            "body": "Because vascular shock kills calves, EAZA (2020) and Houston Zoo (2020) urge immediate lukewarm rectal fluids (10–20 mL/kg up to every 2 hours, at least 3–4 times daily) at first suspicion. Procedures use standing sedation (butorphanol 0.045–0.075 mg/kg plus detomidine 0.005–0.022 mg/kg IM) and nasal oxygen (2–4 L/min). A 16–20G IV catheter (≥ 6 cm) is placed in an ear vein while avoiding caustic leakage that causes vasculitis. IV crystalloid boluses (0.3–4 mL/kg) or hetastarch (0.25–0.5 mL/kg) must always be followed by rectal water. After minor crossmatching, PCR-negative donor plasma (0.5–2 mL/kg IV) is transfused: fresh plasma is preferred over frozen plasma, whose platelets are activated and spent."
+          },
+          {
+            "heading": "Antivirals and Adjunctive Supportive Care",
+            "body": "Nucleoside analogs are started as early as possible (though in vitro efficacy remains unproven, and EEHV thymidine kinase shares only ~25% identity with human herpesviruses). Famciclovir (15 mg/kg PO or rectally TID, spaced ≥ 1 hour from rectal fluids) is most common, alongside donor plasma fortified with 30 mg/kg famciclovir 1 hour pre-collection. When GI absorption is compromised, IV ganciclovir (5 mg/kg BID) or acyclovir (12–15 mg/kg BID; 45 mg/kg PO TID reported in Thailand) is used. Adjunctive care includes ceftiofur or penicillin for secondary/clostridial infections, cautious NSAIDs only in hydrated patients (flunixin 0.15–0.5 mg/kg, or meloxicam 0.03 mg/kg if azotemic), omeprazole (0.7–1.4 mg/kg), and vitamins C, E, and B-complex."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-6-01",
+      "src_hash": "4c4065bdbe8b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the UC Davis seroprevalence study (Hsu et al., 2024) reveal about Asian and African elephants in human care?",
+        "options": [
+          "98–100% carry antibodies to key EEHV types, and clinical disease is driven by primary infection in naive calves",
+          "Antibodies to EEHV1A occur in fewer than 5% of adult Asian elephants, and males fall ill ten times more often",
+          "Large herds show zero seropositivity because the virus can only persist when elephants are housed alone",
+          "Fatal EEHV-HD in calves is always triggered by reactivation of latent virus despite high antibody levels from birth"
+        ],
+        "explanation": "UC Davis data (Hsu et al., 2024) showed 98% seroprevalence to EEHV1A in Asian elephants and 98–100% to EEHV2/3/6 in African elephants, with no effect of sex or herd size, confirming primary infection drives disease.",
+        "option_notes": [
+          null,
+          "EEHV1A seroprevalence was 98% (85/87), and sex had no statistically significant effect on seropositivity.",
+          "Herd size had no statistically significant impact on seroprevalence.",
+          "Clinical EEHV-HD is caused by primary infection in seronegative calves rather than recrudescence."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-6-02",
+      "src_hash": "5b9c5b00db7e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Under the Houston Zoo 'Fast Plan' (2020), when must EEHV treatment be started immediately without waiting for tongue cyanosis?",
+        "options": [
+          "At any clinical sign, dropping WBCs, monocytes, or platelets, or viral load of 5000–10 000 vge/mL or rising rapidly",
+          "Only after blue tongue discoloration, palatal ulcers, and viral loads exceeding ten million copies per milliliter appear",
+          "Exclusively when two consecutive trunk washes test PCR-positive in a clinically healthy adult elephant",
+          "Only once rectal temperature exceeds 41 °C and the calf develops irreversible coma"
+        ],
+        "explanation": "Tongue cyanosis is a late sign of DIC carrying a grave prognosis. Houston Zoo's triad triggers therapy immediately upon clinical signs, CBC drops (especially platelets <100 000/µL), or 5000–10 000 vge/mL.",
+        "option_notes": [
+          null,
+          "Waiting for late signs like tongue cyanosis drastically lowers survival, and loads >1,000,000 vge/mL carry an extremely poor prognosis.",
+          "Healthy adult carriers can shed high viral loads in trunk washes without viremia or clinical disease.",
+          "Therapy must begin at the earliest CBC or qPCR viremia shift rather than waiting for terminal shock."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-6-03",
+      "src_hash": "fecbf7b74eb4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is lukewarm rectal fluid therapy (10–20 mL/kg) the first-line treatment and mandatory even after IV fluid boluses?",
+        "options": [
+          "It counters vascular shock and restores fluid, balancing redistribution after IV fluids that are hypertonic for elephants",
+          "Water from the rectum travels straight to the salivary glands and eradicates herpesvirus without antiviral drugs",
+          "Rectal water replaces plasma transfusion by delivering functional platelets and clotting factors directly into blood",
+          "Intravenous crystalloids cannot be absorbed at all by elephants, so IV catheters are never placed in clinical cases"
+        ],
+        "explanation": "Vascular shock drives mortality in EEHV-HD, and rectal water rapidly supports circulating volume. Because Asian elephants have low serum osmolarity, IV crystalloids are hypertonic for them and must be followed by rectal water.",
+        "option_notes": [
+          null,
+          "Rectal water is absorbed across the colon to fight hypovolemic shock; it has no direct antiviral activity.",
+          "Platelets and clotting factors can only be supplied via intravenous plasma or whole-blood transfusion.",
+          "IV crystalloid boluses (0.3–4 mL/kg) and plasma are routinely used, but IV fluids must be followed by rectal fluids."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-6-04",
+      "src_hash": "256ea7b64ec1",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the key limitation of frozen plasma compared with freshly collected plasma when transfusing an EEHV-HD calf?",
+        "options": [
+          "Freezing activates platelets and renders them useless in DIC, making freshly collected plasma strongly preferred",
+          "Frozen plasma contains ten times more red blood cells and causes immediate thrombosis of ear veins",
+          "Storage at −80 °C destroys all EEHV antibodies while keeping live herpesvirus cells fully infectious",
+          "Frozen plasma cannot be given intravenously and is permitted only as a rectal substitute for water"
+        ],
+        "explanation": "Frozen banked plasma can save time early on, but freezing activates and spends platelets so they cannot help in DIC. Freshly collected plasma (0.5–2 mL/kg IV after minor crossmatching) is therefore preferred whenever available.",
+        "option_notes": [
+          null,
+          "Plasma is separated from red blood cells and does not carry excess erythrocytes.",
+          "Antibodies and clotting factors survive −80 °C storage, whereas platelets are specifically inactivated.",
+          "Plasma is administered intravenously via a filtered infusion set after minor crossmatching."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-6-05",
+      "src_hash": "76c81615a837",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is rectal famciclovir (15 mg/kg) timed around rectal fluids, and when is IV ganciclovir (5 mg/kg) selected?",
+        "options": [
+          "Famciclovir is spaced at least one hour from rectal fluids, and IV ganciclovir is chosen when GI absorption drops",
+          "Famciclovir is mixed directly into the rectal water bucket, while ganciclovir is given only orally in bananas",
+          "Both drugs are banned during active viremia and are used solely one month after recovery",
+          "Ganciclovir is injected intra-arterially for speed, while famciclovir is given subcutaneously into the ear pinna"
+        ],
+        "explanation": "Famciclovir (15 mg/kg TID) should not be given rectally within one hour of rectal fluids so it is not flushed out; in advanced stages with poor intestinal absorption, slow IV ganciclovir (5 mg/kg BID) is considered.",
+        "option_notes": [
+          null,
+          "Ganciclovir is given strictly intravenously (slowly), and mixing famciclovir with large fluid boluses impairs uptake.",
+          "Antivirals are initiated as early as possible during viral replication.",
+          "Intra-arterial ganciclovir is strictly avoided due to phlebitis and hematologic toxicity risks."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-6-06",
+      "src_hash": "3ff9197a0d5c",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What safety precautions govern NSAID use and ear-vein access during intensive care of an EEHV-HD calf?",
+        "options": [
+          "NSAIDs are given only if hydrated (low meloxicam in azotemia) with omeprazole, and ear veins are protected from leaks",
+          "Maximum-dose NSAIDs are given first to dehydrated calves without gastroprotection to rapidly clear edema",
+          "Irritating drugs are injected intentionally around the ear vein under the skin to speed lymphatic absorption",
+          "Elephant ear veins resist vasculitis, so any drug can be injected directly without placing an indwelling catheter"
+        ],
+        "explanation": "Because NSAIDs reduce glomerular filtration and affect clotting, flunixin or low-dose meloxicam (0.03 mg/kg if azotemic) is used only in hydrated calves alongside omeprazole (0.7–1.4 mg/kg); long ear-vein catheters (≥ 6 cm) prevent perivascular leaks that cause vasculitis and pinna sloughing.",
+        "option_notes": [
+          null,
+          "In dehydrated calves, NSAIDs worsen renal perfusion and increase GI bleeding risk.",
+          "Perivascular leakage in the ear causes severe vasculitis and sloughing of the ear pinna.",
+          "Ear veins are highly susceptible to vasculitis, so venous access is carefully preserved via secure catheters."
+        ]
+      }
     }
   ]
 }

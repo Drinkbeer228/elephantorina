@@ -3832,6 +3832,61 @@
       "year": 2024,
       "citation": "Elephant Care International (2024). Hand-raising Orphan Asian Elephants. Руководство, elephantcare.org.",
       "url": "https://www.elephantcare.org/raisingorphanelephants"
+    },
+    {
+      "id": "src:vet/long-2016-eehv",
+      "kind": "paper",
+      "title": "Review of Elephant Endotheliotropic Herpesviruses and Acute Hemorrhagic Disease",
+      "rights": "link_only",
+      "bibliography_status": "verified",
+      "checked_via": "PMC4765743",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Long S. Y.",
+        "Latimer E. M.",
+        "Hayward G. S."
+      ],
+      "year": 2016,
+      "citation": "Long S. Y., Latimer E. M., Hayward G. S. (2016). Review of Elephant Endotheliotropic Herpesviruses and Acute Hemorrhagic Disease. ILAR Journal 56(3): 283–296.",
+      "doi": "10.1093/ilar/ilv041",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4765743/"
+    },
+    {
+      "id": "src:vet/houston-zoo-eehv-2020",
+      "kind": "article",
+      "title": "Houston Zoo Asian Elephant EEHV Protocol (February 2020)",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "редакция Feb 2020 импортирована в блокнот проекта; портал рабочей группы EEHV",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Houston Zoo"
+      ],
+      "year": 2020,
+      "citation": "Houston Zoo (2020). Houston Zoo Asian Elephant EEHV Protocol (February 2020).",
+      "url": "https://www.eehvinfo.org"
+    },
+    {
+      "id": "src:vet/hsu-2024-seroprevalence",
+      "kind": "paper",
+      "title": "Seroprevalence of elephant endotheliotropic herpesvirus (EEHV) in Asian and African elephants in human care",
+      "rights": "unknown",
+      "bibliography_status": "verified",
+      "checked_via": "постер UC Davis 2024, полный текст в блокноте проекта; прямого URL нет",
+      "checked_at": "2026-12-11",
+      "authors": [
+        "Hsu A.",
+        "Tan J.",
+        "Peng R.",
+        "Yu J.",
+        "Howard L.",
+        "Molter C.",
+        "Ling P.",
+        "Smiley Evans T."
+      ],
+      "year": 2024,
+      "citation": "Hsu A. et al. (2024). Seroprevalence of elephant endotheliotropic herpesvirus (EEHV) in Asian and African elephants in human care. Постер, UC Davis School of Veterinary Medicine.",
+      "url": "https://www.vetmed.ucdavis.edu"
     }
   ]
 }

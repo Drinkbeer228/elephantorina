@@ -53,6 +53,8 @@ test('«Слоноведение» и его уроки редакционно �
     'lsn:vet-position-2',
     'lsn:vet-colic-3',
     'lsn:vet-orphans-4',
+    'lsn:vet-eehv-5',
+    'lsn:vet-eehv-6',
   ]);
   for (const c of set.courses) {
     // «Слоноведение» сверено целиком после слияния с пилотом (все 53 урока), остальные курсы ждут своей очереди.
