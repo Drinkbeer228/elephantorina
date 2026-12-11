@@ -29,7 +29,6 @@ import {
   type JungleUnitBand,
 } from './jungleLayout';
 import { JungleScene } from './JungleScene';
-import { SavannaDecor } from './SavannaDecor';
 import { PathCharacter } from './PathCharacters';
 import { planPathCast, tagOnRightForNode } from './pathCast';
 import { clearedSeen, PATH_OBSTACLES, type ObstacleKind } from './pathObstacles';
@@ -631,7 +630,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             height={jungleMetrics.height}
           />
         )}
-        {courseBiome === 'savanna' && <SavannaDecor metrics={jungleMetrics} />}
         {hasCourseBiome && crossTrailSegments.length > 0 && (
           <svg
             className="path-cross-trail"
