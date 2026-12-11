@@ -186,10 +186,11 @@ export function validateContent(set: ContentSet): Finding[] {
 
   // Таблица соответствий старых id.
   const mapLegacy = new Map<string, string>();
+  const deleted = new Set((set.aliases ?? []).filter((a) => a.type === 'delete').map((a) => a.from));
   for (const m of set.idMap) {
     if (mapLegacy.has(m.legacy_id)) out.push(f('error', 'idmap_duplicate', 'id-map', `прежний id «${m.legacy_id}» встречается дважды`));
     mapLegacy.set(m.legacy_id, m.new_id);
-    if (m.kind !== 'term_question' && !ids.has(m.new_id)) out.push(f('error', 'idmap_dangling', 'id-map', `«${m.legacy_id}» → «${m.new_id}»: нового id нет в содержимом`));
+    if (m.kind !== 'term_question' && !ids.has(m.new_id) && !deleted.has(m.new_id)) out.push(f('error', 'idmap_dangling', 'id-map', `«${m.legacy_id}» → «${m.new_id}»: нового id нет в содержимом`));
   }
   for (const [legacy, id] of legacySeen) {
     if (mapLegacy.get(legacy) !== id) out.push(f('error', 'idmap_missing', 'id-map', `прежнего id «${legacy}» (→ ${id}) нет в таблице или он ведёт не туда`));

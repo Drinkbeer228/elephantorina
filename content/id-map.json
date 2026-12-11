@@ -1010,6 +1010,72 @@
       "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
     },
     {
+      "legacy_id": "step-3-1-1-3",
+      "new_id": "ex:step-3-1-1-3",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-1-1-4#0",
+      "new_id": "tm:step-3-1-1-4#0",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-1-1-4#1",
+      "new_id": "tm:step-3-1-1-4#1",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-1-1-4#2",
+      "new_id": "tm:step-3-1-1-4#2",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-1-2",
+      "new_id": "ex:step-3-1-2",
+      "kind": "question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-5",
+      "new_id": "ex:step-3-10-1-5",
+      "kind": "question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-6#0",
+      "new_id": "tm:step-3-10-1-6#0",
+      "kind": "term",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-6#1",
+      "new_id": "tm:step-3-10-1-6#1",
+      "kind": "term",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-6#2",
+      "new_id": "tm:step-3-10-1-6#2",
+      "kind": "term",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-6#3",
+      "new_id": "tm:step-3-10-1-6#3",
+      "kind": "term",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-7",
+      "new_id": "ex:step-3-10-1-7",
+      "kind": "question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
       "legacy_id": "step-3-11-1-4",
       "new_id": "ex:step-3-11-1-4",
       "kind": "question",
@@ -1052,6 +1118,48 @@
       "book": "ethogram/musth-ethology-and-endocrinology"
     },
     {
+      "legacy_id": "step-3-12-1-4",
+      "new_id": "ex:step-3-12-1-4",
+      "kind": "question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-5#0",
+      "new_id": "tm:step-3-12-1-5#0",
+      "kind": "term",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-5#1",
+      "new_id": "tm:step-3-12-1-5#1",
+      "kind": "term",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-5#2",
+      "new_id": "tm:step-3-12-1-5#2",
+      "kind": "term",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-5#3",
+      "new_id": "tm:step-3-12-1-5#3",
+      "kind": "term",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-5#4",
+      "new_id": "tm:step-3-12-1-5#4",
+      "kind": "term",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-6",
+      "new_id": "ex:step-3-12-1-6",
+      "kind": "question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
       "legacy_id": "step-3-13-1-3",
       "new_id": "ex:step-3-13-1-3",
       "kind": "question",
@@ -1090,6 +1198,42 @@
       "legacy_id": "step-3-14-1-5",
       "new_id": "ex:step-3-14-1-5",
       "kind": "question"
+    },
+    {
+      "legacy_id": "step-3-15-1-4",
+      "new_id": "ex:step-3-15-1-4",
+      "kind": "question",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-15-1-5#0",
+      "new_id": "tm:step-3-15-1-5#0",
+      "kind": "term",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-15-1-5#1",
+      "new_id": "tm:step-3-15-1-5#1",
+      "kind": "term",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-15-1-5#2",
+      "new_id": "tm:step-3-15-1-5#2",
+      "kind": "term",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-15-1-5#3",
+      "new_id": "tm:step-3-15-1-5#3",
+      "kind": "term",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-15-1-6",
+      "new_id": "ex:step-3-15-1-6",
+      "kind": "question",
+      "book": "veterinary/elephant-neonatology-and-calves"
     },
     {
       "legacy_id": "step-3-16-1-4",
@@ -1224,6 +1368,24 @@
       "book": "anatomy/skeletal-system-cranial-and-dentition"
     },
     {
+      "legacy_id": "step-3-2-1-3",
+      "new_id": "ex:step-3-2-1-3",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-2-1-4#0",
+      "new_id": "tm:step-3-2-1-4#0",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-2-1-4#1",
+      "new_id": "tm:step-3-2-1-4#1",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
       "legacy_id": "step-3-20-1-4",
       "new_id": "ex:step-3-20-1-4",
       "kind": "question",
@@ -1260,6 +1422,102 @@
       "book": "taxonomy/proboscidea-evolution-and-phylogeny"
     },
     {
+      "legacy_id": "step-3-21-1-4",
+      "new_id": "ex:step-3-21-1-4",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-21-1-5#0",
+      "new_id": "tm:step-3-21-1-5#0",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-21-1-5#1",
+      "new_id": "tm:step-3-21-1-5#1",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-21-1-5#2",
+      "new_id": "tm:step-3-21-1-5#2",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-21-1-5#3",
+      "new_id": "tm:step-3-21-1-5#3",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-21-1-6",
+      "new_id": "ex:step-3-21-1-6",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-3-1-3",
+      "new_id": "ex:step-3-3-1-3",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-3-1-4#0",
+      "new_id": "tm:step-3-3-1-4#0",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-3-1-4#1",
+      "new_id": "tm:step-3-3-1-4#1",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-3-1-4#2",
+      "new_id": "tm:step-3-3-1-4#2",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-4",
+      "new_id": "ex:step-3-4-1-4",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-5#0",
+      "new_id": "tm:step-3-4-1-5#0",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-5#1",
+      "new_id": "tm:step-3-4-1-5#1",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-5#2",
+      "new_id": "tm:step-3-4-1-5#2",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-5#3",
+      "new_id": "tm:step-3-4-1-5#3",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-6",
+      "new_id": "ex:step-3-4-1-6",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
       "legacy_id": "step-3-5-1-3",
       "new_id": "ex:step-3-5-1-3",
       "kind": "question",
@@ -1282,6 +1540,114 @@
       "new_id": "tm:step-3-5-1-4#2",
       "kind": "term",
       "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-3-6-1-4",
+      "new_id": "ex:step-3-6-1-4",
+      "kind": "question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-6-1-5#0",
+      "new_id": "tm:step-3-6-1-5#0",
+      "kind": "term",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-6-1-5#1",
+      "new_id": "tm:step-3-6-1-5#1",
+      "kind": "term",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-6-1-5#2",
+      "new_id": "tm:step-3-6-1-5#2",
+      "kind": "term",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-6-1-5#3",
+      "new_id": "tm:step-3-6-1-5#3",
+      "kind": "term",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-6-1-6",
+      "new_id": "ex:step-3-6-1-6",
+      "kind": "question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-7-1-3",
+      "new_id": "ex:step-3-7-1-3",
+      "kind": "question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-7-1-4#0",
+      "new_id": "tm:step-3-7-1-4#0",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-7-1-4#1",
+      "new_id": "tm:step-3-7-1-4#1",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-7-1-4#2",
+      "new_id": "tm:step-3-7-1-4#2",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-7-1-4#3",
+      "new_id": "tm:step-3-7-1-4#3",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-7-1-5",
+      "new_id": "ex:step-3-7-1-5",
+      "kind": "question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-3",
+      "new_id": "ex:step-3-8-1-3",
+      "kind": "question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-4#0",
+      "new_id": "tm:step-3-8-1-4#0",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-4#1",
+      "new_id": "tm:step-3-8-1-4#1",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-4#2",
+      "new_id": "tm:step-3-8-1-4#2",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-4#3",
+      "new_id": "tm:step-3-8-1-4#3",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-5",
+      "new_id": "ex:step-3-8-1-5",
+      "kind": "question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
     },
     {
       "legacy_id": "step-3-9-1-4",
@@ -2434,6 +2800,48 @@
       "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
     },
     {
+      "legacy_id": "term:step-3-1-1-4#0",
+      "new_id": "tm:step-3-1-1-4#0",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-1-1-4#1",
+      "new_id": "tm:step-3-1-1-4#1",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-1-1-4#2",
+      "new_id": "tm:step-3-1-1-4#2",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-10-1-6#0",
+      "new_id": "tm:step-3-10-1-6#0",
+      "kind": "term_question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "term:step-3-10-1-6#1",
+      "new_id": "tm:step-3-10-1-6#1",
+      "kind": "term_question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "term:step-3-10-1-6#2",
+      "new_id": "tm:step-3-10-1-6#2",
+      "kind": "term_question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "term:step-3-10-1-6#3",
+      "new_id": "tm:step-3-10-1-6#3",
+      "kind": "term_question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
       "legacy_id": "term:step-3-11-1-5#0",
       "new_id": "tm:step-3-11-1-5#0",
       "kind": "term_question",
@@ -2464,6 +2872,36 @@
       "book": "ethogram/musth-ethology-and-endocrinology"
     },
     {
+      "legacy_id": "term:step-3-12-1-5#0",
+      "new_id": "tm:step-3-12-1-5#0",
+      "kind": "term_question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "term:step-3-12-1-5#1",
+      "new_id": "tm:step-3-12-1-5#1",
+      "kind": "term_question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "term:step-3-12-1-5#2",
+      "new_id": "tm:step-3-12-1-5#2",
+      "kind": "term_question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "term:step-3-12-1-5#3",
+      "new_id": "tm:step-3-12-1-5#3",
+      "kind": "term_question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "term:step-3-12-1-5#4",
+      "new_id": "tm:step-3-12-1-5#4",
+      "kind": "term_question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
       "legacy_id": "term:step-3-13-1-4#0",
       "new_id": "tm:step-3-13-1-4#0",
       "kind": "term_question",
@@ -2486,6 +2924,30 @@
       "new_id": "tm:step-3-13-1-4#3",
       "kind": "term_question",
       "book": "anatomy/urogenital-system-and-reproductive-anatomy"
+    },
+    {
+      "legacy_id": "term:step-3-15-1-5#0",
+      "new_id": "tm:step-3-15-1-5#0",
+      "kind": "term_question",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "term:step-3-15-1-5#1",
+      "new_id": "tm:step-3-15-1-5#1",
+      "kind": "term_question",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "term:step-3-15-1-5#2",
+      "new_id": "tm:step-3-15-1-5#2",
+      "kind": "term_question",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "term:step-3-15-1-5#3",
+      "new_id": "tm:step-3-15-1-5#3",
+      "kind": "term_question",
+      "book": "veterinary/elephant-neonatology-and-calves"
     },
     {
       "legacy_id": "term:step-3-16-1-5#0",
@@ -2572,6 +3034,18 @@
       "book": "anatomy/skeletal-system-cranial-and-dentition"
     },
     {
+      "legacy_id": "term:step-3-2-1-4#0",
+      "new_id": "tm:step-3-2-1-4#0",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-2-1-4#1",
+      "new_id": "tm:step-3-2-1-4#1",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
       "legacy_id": "term:step-3-20-1-5#0",
       "new_id": "tm:step-3-20-1-5#0",
       "kind": "term_question",
@@ -2596,6 +3070,72 @@
       "book": "taxonomy/proboscidea-evolution-and-phylogeny"
     },
     {
+      "legacy_id": "term:step-3-21-1-5#0",
+      "new_id": "tm:step-3-21-1-5#0",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-21-1-5#1",
+      "new_id": "tm:step-3-21-1-5#1",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-21-1-5#2",
+      "new_id": "tm:step-3-21-1-5#2",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-21-1-5#3",
+      "new_id": "tm:step-3-21-1-5#3",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-3-1-4#0",
+      "new_id": "tm:step-3-3-1-4#0",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-3-1-4#1",
+      "new_id": "tm:step-3-3-1-4#1",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-3-1-4#2",
+      "new_id": "tm:step-3-3-1-4#2",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-4-1-5#0",
+      "new_id": "tm:step-3-4-1-5#0",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-4-1-5#1",
+      "new_id": "tm:step-3-4-1-5#1",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-4-1-5#2",
+      "new_id": "tm:step-3-4-1-5#2",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-4-1-5#3",
+      "new_id": "tm:step-3-4-1-5#3",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
       "legacy_id": "term:step-3-5-1-4#0",
       "new_id": "tm:step-3-5-1-4#0",
       "kind": "term_question",
@@ -2612,6 +3152,78 @@
       "new_id": "tm:step-3-5-1-4#2",
       "kind": "term_question",
       "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-3-6-1-5#0",
+      "new_id": "tm:step-3-6-1-5#0",
+      "kind": "term_question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "term:step-3-6-1-5#1",
+      "new_id": "tm:step-3-6-1-5#1",
+      "kind": "term_question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "term:step-3-6-1-5#2",
+      "new_id": "tm:step-3-6-1-5#2",
+      "kind": "term_question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "term:step-3-6-1-5#3",
+      "new_id": "tm:step-3-6-1-5#3",
+      "kind": "term_question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "term:step-3-7-1-4#0",
+      "new_id": "tm:step-3-7-1-4#0",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-7-1-4#1",
+      "new_id": "tm:step-3-7-1-4#1",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-7-1-4#2",
+      "new_id": "tm:step-3-7-1-4#2",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-7-1-4#3",
+      "new_id": "tm:step-3-7-1-4#3",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-8-1-4#0",
+      "new_id": "tm:step-3-8-1-4#0",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-8-1-4#1",
+      "new_id": "tm:step-3-8-1-4#1",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-8-1-4#2",
+      "new_id": "tm:step-3-8-1-4#2",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-8-1-4#3",
+      "new_id": "tm:step-3-8-1-4#3",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
     },
     {
       "legacy_id": "term:step-3-9-1-5#0",

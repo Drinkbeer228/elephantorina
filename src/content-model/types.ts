@@ -228,4 +228,6 @@ export interface ContentSet {
   banks: { path: string; file: BankFile }[];
   courses: Course[];
   idMap: IdMapEntry[];
+  /** Карта совместимости id (`content/id-aliases.json`): записи delete закрывают «висящие» цели id-map. */
+  aliases?: { from: string; to: string | string[] | null; kind: string; type: string }[];
 }

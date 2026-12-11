@@ -9,13 +9,14 @@ import { CONTENT, ROOT } from './lib';
 export const loadAliasFile = (): AliasFile => JSON.parse(readFileSync(join(CONTENT, 'id-aliases.json'), 'utf8')) as AliasFile;
 
 export function liveIds(set: ContentSet): LiveIds {
-  const live: LiveIds = { course: new Set(), unit: new Set(), lesson: new Set(), exercise: new Set(), exerciseCourse: new Map() };
+  const live: LiveIds = { course: new Set(), unit: new Set(), lesson: new Set(), exercise: new Set(), term: new Set(), exerciseCourse: new Map() };
   for (const c of set.courses) {
     (live.course as Set<string>).add(c.id);
     for (const u of c.units) {
       (live.unit as Set<string>).add(u.id);
       for (const l of u.lessons) {
         (live.lesson as Set<string>).add(l.id);
+        for (const t of l.term_ids ?? []) (live.term as Set<string>).add(t);
         for (const e of l.exercise_ids) { (live.exercise as Set<string>).add(e); (live.exerciseCourse as Map<string, string>).set(e, slugOf(c.id)); }
       }
     }

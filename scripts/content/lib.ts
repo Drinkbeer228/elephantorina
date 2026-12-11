@@ -43,5 +43,11 @@ export function loadContent(dir = CONTENT): ContentSet {
   } catch {
     // переводов пока нет
   }
-  return { sources, banks, courses, idMap, translations };
+  let aliases: ContentSet['aliases'];
+  try {
+    aliases = read<{ entries: NonNullable<ContentSet['aliases']> }>(join(dir, 'id-aliases.json')).entries;
+  } catch {
+    // карты совместимости нет
+  }
+  return { sources, banks, courses, idMap, translations, ...(aliases ? { aliases } : {}) };
 }

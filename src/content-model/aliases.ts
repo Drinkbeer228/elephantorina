@@ -8,7 +8,7 @@
 
 export const ALIASES_SCHEMA = 'slonolingo.aliases/1';
 
-export type AliasKind = 'course' | 'unit' | 'lesson' | 'exercise';
+export type AliasKind = 'course' | 'unit' | 'lesson' | 'exercise' | 'term';
 export type AliasType = 'rename' | 'merge' | 'split' | 'delete';
 /** Что переносить из «пройден» при слиянии: full — ИЛИ по источникам; all — только если пройдены все источники; none — ничего. */
 export type Carry = 'full' | 'all' | 'none';
@@ -51,7 +51,7 @@ export interface ResolvedAliases {
   courseSlug: Map<string, string>;
 }
 
-export const PREFIX: Record<AliasKind, string> = { course: 'crs:', unit: 'unit:', lesson: 'lsn:', exercise: 'ex:' };
+export const PREFIX: Record<AliasKind, string> = { course: 'crs:', unit: 'unit:', lesson: 'lsn:', exercise: 'ex:', term: 'tm:' };
 const KINDS = Object.keys(PREFIX) as AliasKind[];
 const TYPES: AliasType[] = ['rename', 'merge', 'split', 'delete'];
 export const slugOf = (courseId: string): string => courseId.replace(/^crs:/, '');
@@ -90,15 +90,15 @@ export function findCycle(entries: readonly AliasEntry[]): string[] | null {
 export function resolveAliases(file: AliasFile): ResolvedAliases {
   const cycle = findCycle(file.entries);
   if (cycle) throw new Error(`цикл в карте id: ${cycle.join(' → ')}`);
-  const direct: Record<AliasKind, Map<string, AliasEntry>> = { course: new Map(), unit: new Map(), lesson: new Map(), exercise: new Map() };
+  const direct: Record<AliasKind, Map<string, AliasEntry>> = { course: new Map(), unit: new Map(), lesson: new Map(), exercise: new Map(), term: new Map() };
   for (const e of file.entries) if (!direct[e.kind].has(e.from)) direct[e.kind].set(e.from, e);
   const finals = (kind: AliasKind, id: string, course?: string): { id: string; course?: string }[] => {
     const e = direct[kind].get(id);
     if (!e) return [{ id, course }];
     return toList(e.to).flatMap((t) => finals(kind, t, e.course));
   };
-  const byKind: ResolvedAliases['byKind'] = { course: new Map(), unit: new Map(), lesson: new Map(), exercise: new Map() };
-  const sourcesOf: ResolvedAliases['sourcesOf'] = { course: new Map(), unit: new Map(), lesson: new Map(), exercise: new Map() };
+  const byKind: ResolvedAliases['byKind'] = { course: new Map(), unit: new Map(), lesson: new Map(), exercise: new Map(), term: new Map() };
+  const sourcesOf: ResolvedAliases['sourcesOf'] = { course: new Map(), unit: new Map(), lesson: new Map(), exercise: new Map(), term: new Map() };
   const courseSlug = new Map<string, string>();
   for (const kind of KINDS) {
     for (const [from, e] of direct[kind]) {
@@ -119,9 +119,13 @@ export interface LiveIds {
   unit: ReadonlySet<string>;
   lesson: ReadonlySet<string>;
   exercise: ReadonlySet<string>;
+  /** Термины (необязательно: прежние вызовы и тесты их не задают). */
+  term?: ReadonlySet<string>;
   /** id задания → slug курса, где оно лежит. */
   exerciseCourse: ReadonlyMap<string, string>;
 }
+
+const liveHas = (live: LiveIds, kind: AliasKind, id: string): boolean => (live[kind] as ReadonlySet<string> | undefined)?.has(id) ?? false;
 
 /** Правило «только добавлять»: каждая запись прежней ревизии на месте и не изменена (кроме `note`). */
 export function checkAppendOnly(prev: AliasFile, next: AliasFile): string[] {
@@ -164,10 +168,10 @@ export function validateAliases(file: AliasFile, live: LiveIds, prev?: AliasFile
     if (e.carry === 'full' && e.type !== 'rename') out.push(`${where}: carry=full только для rename`);
     if (e.carry === 'all' && e.type !== 'merge') out.push(`${where}: carry=all только для merge`);
     if (e.rev !== undefined && (!Number.isInteger(e.rev) || e.rev > file.rev)) out.push(`${where}: rev записи больше rev карты`);
-    if (live[e.kind].has(e.from)) out.push(`${where}: источник ещё существует в контенте (он должен быть мёртв)`);
+    if (liveHas(live, e.kind, e.from)) out.push(`${where}: источник ещё существует в контенте (он должен быть мёртв)`);
     for (const t of toList(e.to)) {
       if (!t.startsWith(p)) out.push(`${where}: цель «${t}» другого вида (ожидается «${p}…»)`);
-      else if (!live[e.kind].has(t) && !file.entries.some((x) => x.kind === e.kind && x.from === t)) out.push(`${where}: цели «${t}» нет в контенте и в карте`);
+      else if (!liveHas(live, e.kind, t) && !file.entries.some((x) => x.kind === e.kind && x.from === t)) out.push(`${where}: цели «${t}» нет в контенте и в карте`);
     }
     if (e.kind === 'exercise' && e.to !== null) {
       const real = typeof e.to === 'string' ? live.exerciseCourse.get(e.to) : undefined;

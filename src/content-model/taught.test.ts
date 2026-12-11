@@ -197,16 +197,20 @@ test('настоящие данные: в каталоге нет курсов �
 
 // ───────── Старый прогресс ─────────
 
-test('прежний прогресс переносится для всех 280 заданий, в том числе скрытых; счётчик считает только доступные', () => {
+test('прежний прогресс переносится для всех 300 заданий, в том числе скрытых; счётчик считает только доступные', () => {
   const data = buildSiteData(real, 'v');
   const legacy = { questions: Object.fromEntries(real.idMap.filter((m) => m.kind === 'question').map((m) => [m.legacy_id, { ok: false, n: 1, at: '2026-11-01T00:00:00Z' }])) };
-  assert.equal(Object.keys(legacy.questions).length, 280);
+  assert.equal(Object.keys(legacy.questions).length, 300);
   const r = migrateLegacy(emptyProgress(), JSON.stringify(legacy), data.idMap.map, data.idMap.course);
-  assert.equal(r.moved, 280);
-  assert.equal(r.skipped, 0);
-  assert.equal(mistakeCount(r.progress), 280, 'история хранится целиком');
+  // 20 заданий старых уроков «Ветеринарии» сняты (алиас delete): их прежние id остаются в таблице, но на сайте переносить некуда.
+  const gone = new Set((JSON.parse(readFileSync(new URL('../../content/id-aliases.json', import.meta.url), 'utf8')) as { entries: { from: string; type: string }[] }).entries.filter((a) => a.type === 'delete').map((a) => a.from));
+  const retired = real.idMap.filter((m) => m.kind === 'question' && gone.has(m.new_id)).length;
+  assert.equal(retired, 20);
+  assert.equal(r.moved, 300 - retired);
+  assert.equal(r.skipped, retired);
+  assert.equal(mistakeCount(r.progress), 300 - retired, 'история хранится целиком');
   const shown = new Set(data.idMap.shown);
   const visible = mistakeCount(r.progress, shown);
   assert.equal(visible, Object.keys(r.progress.ex).filter((id) => shown.has(id)).length);
-  assert.ok(visible < 280);
+  assert.ok(visible < 300 - retired);
 });
