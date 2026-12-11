@@ -8228,7 +8228,7 @@
     },
     {
       "id": "ex:slon-4-6-02",
-      "src_hash": "de55c00e0240",
+      "src_hash": "7d7e7d84d0b2",
       "review": {
         "status": "draft"
       },
@@ -8237,9 +8237,9 @@
         "prompt": "What exactly does an elephant do during a flehmen response?",
         "options": [
           "Lifts the trunk high in an S-shape to catch wind-borne scents",
-          "Touches urine or secretions with the trunk tip and transfers the sample to the openings of Jacobson's organ on the palate",
-          "Expels air forcefully through the trunk to clear dust from the nostrils",
-          "Draws water from the pharyngeal pouch and sprays it over the ears"
+          "Touches the sample with the trunk tip and transfers it to Jacobson's organ on the palate",
+          "Expels air forcefully through the trunk to clear dry dust from the nostrils",
+          "Draws water from the pharyngeal pouch and sprays it over the heated skin of the ears"
         ],
         "explanation": "During flehmen, the elephant picks up a liquid sample on the trunk tip and places it onto the paired ductal orifices of the vomeronasal organ in the roof of the mouth.",
         "option_notes": [
@@ -8300,7 +8300,7 @@
     },
     {
       "id": "ex:slon-4-6-05",
-      "src_hash": "93d601a52125",
+      "src_hash": "350d018ccf2c",
       "review": {
         "status": "draft"
       },
@@ -8308,10 +8308,10 @@
         "kind": "choice",
         "prompt": "How do female Asian elephants respond to the pheromone frontalin from an adult musth bull's temporal gland?",
         "options": [
-          "All females flee from it regardless of reproductive state",
+          "All females in the group flee from the scent regardless of hormonal state",
           "Preovulatory females are attracted, luteal-phase females are indifferent, and pregnant females avoid it",
-          "Only pregnant females approach the source of frontalin",
-          "Frontalin is secreted only by females during greeting ceremonies"
+          "Only pregnant females try to approach the source of this frontalin",
+          "Frontalin is secreted exclusively by females during greeting ceremonies"
         ],
         "explanation": "Female responses to frontalin depend on their estrous phase: follicular-phase females are attracted, luteal-phase females are indifferent, and pregnant females avoid it.",
         "option_notes": [
@@ -8324,7 +8324,7 @@
     },
     {
       "id": "ex:slon-4-6-06",
-      "src_hash": "72056047384e",
+      "src_hash": "30b827a81974",
       "review": {
         "status": "draft"
       },
@@ -8332,10 +8332,10 @@
         "kind": "choice",
         "prompt": "What did urine-relocation experiments with known females in Amboseli demonstrate?",
         "options": [
-          "Elephants cannot recognize individual urine scents unless they see the female",
-          "Elephants track the locations of at least 17 group females in memory and are surprised when a relative walking behind leaves a scent ahead",
-          "Elephants care only about strangers' urine and ignore samples from their own family",
-          "Urine scent tells elephants only the species, never the individual"
+          "Elephants cannot recognize individual urine scents unless they see the female with their eyes",
+          "Elephants remember the positions of at least 17 females and are surprised when a trailing female's scent is ahead",
+          "Elephants care only about strangers' urine and overlook urine samples from their own family",
+          "From urine scent elephants identify only the animal's species, never a specific individual"
         ],
         "explanation": "Elephants spent longer investigating urine from a relative walking behind them because finding her scent ahead violated their mental map, showing they track at least 17 companions by scent.",
         "option_notes": [
@@ -8600,7 +8600,7 @@
     },
     {
       "id": "ex:slon-4-8-03",
-      "src_hash": "784d139e63c1",
+      "src_hash": "e7fdc96a8043",
       "review": {
         "status": "draft"
       },
@@ -8608,10 +8608,10 @@
         "kind": "choice",
         "prompt": "Whom does a female savanna elephant stay with most closely when a family unit temporarily splits?",
         "options": [
-          "Random females from a neighboring clan",
-          "Young independent bulls",
-          "Her closest maternal kin (mother, daughters, sisters)",
-          "She always leaves to forage completely alone"
+          "With random unrelated females from a neighboring clan",
+          "With young independent bulls from bachelor groups",
+          "With her closest maternal kin: mother, daughters, sisters",
+          "She always leaves to forage completely alone far from the herd"
         ],
         "explanation": "Genetic analysis in Amboseli showed that during temporary family fissions, first-order maternal relatives stay together, reaching a relatedness of 0.39.",
         "option_notes": [
@@ -8624,7 +8624,7 @@
     },
     {
       "id": "ex:slon-4-8-04",
-      "src_hash": "5926146867cd",
+      "src_hash": "6fdb44c8ed89",
       "review": {
         "status": "draft"
       },
@@ -8632,9 +8632,9 @@
         "kind": "choice",
         "prompt": "How does the group size of savanna elephants change between the dry and wet seasons?",
         "options": [
-          "In the wet season herds split into pairs because of mud",
-          "In the dry season elephants split into small families, while in the wet season they gather in large aggregations",
-          "Group size does not depend on season or rainfall",
+          "In the wet season herds split into small pairs because of deep mud",
+          "In the dry season families split up, while in the wet season they gather in large aggregations",
+          "Group size does not depend on season of the year or rainfall at all",
           "In the dry season all families merge into one giant herd near swamps"
         ],
         "explanation": "When food is scarce, elephants split into small families to reduce competition; when rains bring abundant grass, they gather in large aggregations for social interaction and mate choice.",
@@ -8648,7 +8648,7 @@
     },
     {
       "id": "ex:slon-4-8-05",
-      "src_hash": "7e4b6c4a7aeb",
+      "src_hash": "8f4f95375d90",
       "review": {
         "status": "draft"
       },
@@ -8656,10 +8656,10 @@
         "kind": "choice",
         "prompt": "What did the Sengwa elephant population in Zimbabwe reveal after heavy culling in 1978–1986?",
         "options": [
-          "Surviving elephants stopped socializing altogether",
-          "Kinship ties inside all groups grew stronger",
-          "The population rebuilt its original clans within a single year",
-          "Destruction of original families forced surviving females to bond with unrelated elephants"
+          "Surviving elephants stopped socializing completely and began living alone",
+          "Kinship ties inside all surviving groups only grew stronger",
+          "The population completely rebuilt its original clans within one or two years",
+          "Family collapse forced surviving females to bond with unrelated individuals"
         ],
         "explanation": "After culling removed roughly 75% of the population (around 1400 elephants) and wiped out whole families, surviving females formed coordinated partnerships with unrelated females.",
         "option_notes": [
@@ -8672,7 +8672,7 @@
     },
     {
       "id": "ex:slon-4-8-06",
-      "src_hash": "9940190fcfac",
+      "src_hash": "323e8e932253",
       "review": {
         "status": "draft"
       },
@@ -8680,10 +8680,10 @@
         "kind": "choice",
         "prompt": "How do modern studies explain young male elephants leaving their natal family at 8–16 years of age?",
         "options": [
-          "The matriarch forces them out as soon as the next calf is born",
-          "It is a gradual, self-driven process shaped by maturation and seeking peers",
-          "Males leave only if their mother dies",
-          "Males stay in their natal family for life just like females"
+          "The matriarch forcibly expels them right after the next calf is born",
+          "It is a gradual, self-driven departure shaped by maturation and seeking peers",
+          "Males leave their natal group only when their mother dies",
+          "Males remain in their maternal family for life just like females"
         ],
         "explanation": "Long-term Amboseli observations overturned the forced-expulsion idea: young bulls separate gradually as they mature physically and seek out peer males.",
         "option_notes": [
@@ -8726,7 +8726,7 @@
     },
     {
       "id": "ex:slon-4-9-01",
-      "src_hash": "905cc18d7de5",
+      "src_hash": "61f3d402af89",
       "review": {
         "status": "draft"
       },
@@ -8734,10 +8734,10 @@
         "kind": "choice",
         "prompt": "How does a greeting between adult bulls differ from an exuberant family greeting ceremony?",
         "options": [
-          "Bulls never touch each other with their trunks",
-          "Bulls always fight a harsh tusk duel instead of greeting",
+          "Adult bulls never touch each other with their trunks when meeting",
+          "Bulls immediately enter a harsh tusk duel instead of a peaceful greeting",
           "Bulls approach slowly, without loud calls, and place the trunk tip into the partner's mouth",
-          "Bulls always lie down on their sides when meeting"
+          "Bulls always lie down on their sides before a higher-ranking male when meeting"
         ],
         "explanation": "Unlike noisy, excited family reunions with trumpeting and spinning, adult bulls greet one another slowly and calmly, checking scent from the mouth, temporal glands, and genitals.",
         "option_notes": [
@@ -8750,7 +8750,7 @@
     },
     {
       "id": "ex:slon-4-9-02",
-      "src_hash": "0e05f4ec3ad2",
+      "src_hash": "a95bcf5975dd",
       "review": {
         "status": "draft"
       },
@@ -8758,10 +8758,10 @@
         "kind": "choice",
         "prompt": "Which physiological responses accompany intense arousal during a family greeting ceremony?",
         "options": [
-          "Profuse temporal gland secretion, urination, and defecation",
-          "Complete cessation of breathing for several minutes",
-          "A sudden drop in body temperature by ten degrees",
-          "Shedding of skin on the ears"
+          "Profuse temporal gland secretion, as well as urination and defecation",
+          "Complete cessation of breathing and freezing for several minutes",
+          "A sudden drop in body temperature by nearly ten degrees",
+          "Rapid shedding of the outer skin layer on both ears"
         ],
         "explanation": "At peak excitement during a reunion, participants secrete temporin profusely from their temporal glands while also urinating and defecating.",
         "option_notes": [
@@ -8774,7 +8774,7 @@
     },
     {
       "id": "ex:slon-4-9-03",
-      "src_hash": "64b4719dcc23",
+      "src_hash": "4da729fddfb3",
       "review": {
         "status": "draft"
       },
@@ -8782,10 +8782,10 @@
         "kind": "choice",
         "prompt": "What do the mother and other females in the family do with the birth sac and placenta right after a calf is born?",
         "options": [
-          "Walk away immediately, leaving the newborn inside the sac",
-          "Gently tear the birth sac with their tusks and carry, toss, and swing the placenta with their trunks",
-          "Bury the placenta more than two meters deep",
-          "Immediately summon adult bulls to guard the placenta"
+          "Leave immediately to feed, abandoning the newborn calf inside the sac",
+          "Tear the birth sac with tusks and carry, toss, and swing the placenta with trunks",
+          "Bury the entire placenta in the ground more than two meters deep",
+          "Immediately call adult bulls to guard the placenta around the clock"
         ],
         "explanation": "Birth triggers intense excitement in the family (with vocalizations up to 40 minutes); females gently free the calf from the sac with their tusks and inspect, carry, and toss the placenta.",
         "option_notes": [
@@ -8822,7 +8822,7 @@
     },
     {
       "id": "ex:slon-4-9-05",
-      "src_hash": "5a90c24e50e7",
+      "src_hash": "6ed68fb8b9cf",
       "review": {
         "status": "draft"
       },
@@ -8830,10 +8830,10 @@
         "kind": "choice",
         "prompt": "What is 'body-guarding' in elephant behavior?",
         "options": [
-          "Standing over a dead elephant or person and threatening predators or other elephants away",
-          "Protecting only live adult bulls during musth",
-          "Carrying all herd bones to a mythical 'elephant graveyard'",
-          "Guarding mineral licks from antelopes and zebras"
+          "Standing over a dead conspecific or human while driving away predators and elephants",
+          "Protecting only live adult bulls during peak musth",
+          "Carrying all herd bones to a special mythical 'elephant graveyard'",
+          "Round-the-clock guarding of mineral licks from antelopes and zebras"
         ],
         "explanation": "During body-guarding, an elephant stands over a dead conspecific (or person) and drives off predators; for instance, Tonie stayed over her dead calf for four days and kept lionesses away for around 30 hours.",
         "option_notes": [
@@ -9020,7 +9020,7 @@
     },
     {
       "id": "ex:slon-6-3-06",
-      "src_hash": "ba8d8eef43d4",
+      "src_hash": "f03695c3ce9c",
       "review": {
         "status": "draft"
       },
@@ -9028,10 +9028,10 @@
         "kind": "choice",
         "prompt": "Why did mirror mark-test results in elephants differ between the two published studies?",
         "options": [
-          "The earlier study gave only a few days of mirror exposure, whereas in a longer test one of three females touched the mark",
-          "Elephants are completely blind and cannot see reflections",
-          "In the second study the elephants immediately smashed the mirror as a predator",
-          "In both studies all elephants passed the test with 100% accuracy within five minutes"
+          "In the first test the mirror was given for only a few days, while in a longer one a female touched the mark",
+          "Elephants completely lack vision and are unable to see their own reflection",
+          "In the second study elephants immediately smashed the mirror, mistaking it for a dangerous predator",
+          "In both studies all elephants passed the test with full accuracy within the first five minutes"
         ],
         "explanation": "Povinelli (1989) gave elephants only a few days of mirror exposure and they failed the mark test; in Plotnik et al. (2006), with longer exposure, one of three Asian females touched a mark visible only in the mirror.",
         "option_notes": [
@@ -9044,7 +9044,7 @@
     },
     {
       "id": "lsn:slon-6-4",
-      "src_hash": "37dbe55d6027",
+      "src_hash": "b7aae21506da",
       "review": {
         "status": "draft",
         "notes": "EN (NotebookLM)"
@@ -9062,8 +9062,8 @@
             "body": "After heavy adult mortality, family units lose stability. In Amboseli, following poaching and spearing in the 1970s, five families disintegrated: orphaned juveniles became 'floaters' drifting between unrelated groups or struggling on their own. A similar pattern appeared in Sengwa Wildlife Research Area in Zimbabwe, where around 1400 elephants (up to 75% of the population) were culled between 1978 and 1986. Genetic testing revealed that surviving females formed new coordinated pairs, but unlike in Amboseli, these partners were not maternal kin."
           },
           {
-            "heading": "Loss of Mentors and Male Hyperaggression",
-            "body": "In the wild, calves spend years learning from their mothers, older sisters, and mature bulls. When orphaned young males are translocated into reserves without older bulls, social restraint breaks down. These adolescents enter musth—a state of heightened hormones and aggression—abnormally early and display hyperaggressive behavior. In South African reserves including Pilanesberg, orphaned young bulls killed white rhinoceroses. Once mature bulls over 35 were introduced into those parks, the abnormal aggression rapidly stopped."
+            "heading": "Loss of Mentors and Abnormal Male Aggression",
+            "body": "In the wild, calves spend years learning social behavior from their mothers, older sisters, and mature bulls. Separating young elephants from their mothers and all other family members can cause lasting trauma and abnormal behavior, whereas in intact populations older bulls control young males. Translocated orphaned adolescents without older bulls enter musth early and display abnormal aggression; introducing adult bulls restores social control (Slotow et al. 2000)."
           },
           {
             "heading": "Orphanhood, Caregiving Gaps, and Captivity",
@@ -9098,7 +9098,7 @@
     },
     {
       "id": "ex:slon-6-4-02",
-      "src_hash": "4245a8dcbbbe",
+      "src_hash": "0d20d69144ff",
       "review": {
         "status": "draft"
       },
@@ -9106,10 +9106,10 @@
         "kind": "choice",
         "prompt": "What unusual consequence of the 1978–1986 culling did genetic analysis reveal in Sengwa?",
         "options": [
-          "Surviving females formed coordinated pairs and groups with unrelated females (mismatched mtDNA haplotypes)",
+          "Surviving females formed stable pairs and groups with unrelated females (different mtDNA)",
           "All females in Sengwa bonded strictly along paternal lines, ignoring other females",
-          "Females began living completely alone like adult bulls",
-          "The population stopped forming groups altogether within a year of the culls"
+          "Surviving females switched to a completely solitary lifestyle like adult bulls",
+          "The population completely stopped forming groups within a year after the culls"
         ],
         "explanation": "Normally (as in Amboseli) bond groups unite maternal kin sharing mtDNA haplotypes, but after 75% of the Sengwa population was culled, surviving females formed new partnerships with unrelated individuals.",
         "option_notes": [
@@ -9122,25 +9122,25 @@
     },
     {
       "id": "ex:slon-6-4-03",
-      "src_hash": "100255867f51",
+      "src_hash": "7e65e250d9fd",
       "review": {
         "status": "draft"
       },
       "text": {
         "kind": "choice",
-        "prompt": "What caused young elephants to attack white rhinos in South African parks like Pilanesberg, and how was it resolved?",
+        "prompt": "What happens to translocated orphaned adolescents without older bulls, and how is social control restored?",
         "options": [
-          "Lack of older bulls triggered early musth and hyperaggression in orphans; introducing mature bulls ended the attacks",
-          "Rhinos attacked elephant calves first while defending waterholes",
-          "Aggression was caused by protein deficiency and resolved by changing their diet",
-          "Young bulls lacked tusks and therefore could not compete with females"
+          "Without older bulls, orphans enter musth early and show aggression; introducing adult bulls restores control",
+          "The absence of older females causes complete memory loss in young males and refusal to seek water",
+          "Abnormal aggression arises from mineral salt deficiency and disappears after changing the diet",
+          "Young males without a family cannot enter musth until age forty and permanently avoid other elephants"
         ],
-        "explanation": "Translocated orphaned adolescents grew up without hierarchical control from mature bulls, entered premature musth, and killed rhinos; introducing older bulls over 35 restored normal behavior.",
+        "explanation": "Separation from family and lack of hierarchical restraint from older bulls trigger early musth and abnormal aggression in young orphans, while introducing adult bulls restores control.",
         "option_notes": [
           null,
-          "Social deprivation and premature musth in young male elephants drove the abnormal aggression.",
-          "Restoring age hierarchy with mature bulls—not diet—stopped the attacks.",
-          "Tusklessness is unrelated to premature musth and rhino killings."
+          "The issue stems from lacking older bull restraint and early musth, not from forgetting water sources.",
+          "Restoring age hierarchy through adult bulls—not changing the diet—is the decisive factor.",
+          "On the contrary, without older bulls to control them, young orphans enter musth prematurely."
         ]
       }
     },
@@ -9170,7 +9170,7 @@
     },
     {
       "id": "ex:slon-6-4-05",
-      "src_hash": "9b4542bd1a87",
+      "src_hash": "2b78f689a574",
       "review": {
         "status": "draft"
       },
@@ -9178,10 +9178,10 @@
         "kind": "choice",
         "prompt": "What behavioral deficit results when captive females lack allomothering experience (helping care for younger calves)?",
         "options": [
-          "Inexperienced first-time mothers are severely unprepared to care for their own first calf",
-          "Females learn circus tricks much faster",
-          "Females enter musth alongside adult bulls",
-          "Their tusks and molar teeth stop growing"
+          "Inexperienced first-time mothers are unprepared to care for their first calf",
+          "Young females begin mastering complex circus tricks much faster",
+          "Females regularly enter hormonal musth on par with adult bulls",
+          "Their tusk growth and molar tooth progression prematurely stop"
         ],
         "explanation": "In the wild, young females learn maternal skills by helping tend younger calves; without this experience (as in North American zoos where only ~10% of females live with relatives), first-time mothers are unprepared.",
         "option_notes": [
@@ -9194,7 +9194,7 @@
     },
     {
       "id": "ex:slon-6-4-06",
-      "src_hash": "ceb45617702e",
+      "src_hash": "837fc1d8e4ac",
       "review": {
         "status": "draft"
       },
@@ -9202,10 +9202,10 @@
         "kind": "choice",
         "prompt": "Who were the 'floaters' documented in Amboseli after five families disappeared?",
         "options": [
-          "Orphaned juveniles and young females who drifted between unrelated groups or struggled alone after family collapse",
-          "Old matriarchs over 60 who voluntarily walk into the desert to die",
-          "Adult bulls in musth moving from one herd to another",
-          "Calves under one year old temporarily separated during play at waterholes"
+          "Orphaned juveniles and young females who drifted between unrelated groups after family collapse",
+          "Old matriarchs over 60 who voluntarily walk off to die in solitude",
+          "Adult bulls in musth constantly moving from one herd to another",
+          "Calves under one year old temporarily separated from the herd during brief play at waterholes"
         ],
         "explanation": "After heavy adult mortality destroyed five Amboseli families, surviving juveniles lacked a stable family unit and drifted unstably between other groups.",
         "option_notes": [

@@ -11039,13 +11039,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 32, с. 411: у африканского слона 7 медиальных эндотурбиналей (8 пластинок) и 9 пазух; у азиатского — 7 эндотурбиналей и 32 эктотурбинали, число которых растёт с возрастом",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11078,19 +11078,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 4, табл. 4.2 (с. 41) и гл. 32 (с. 412): Flehmen — кончик хобота касается образца и переносит его к протокам вомероназального органа на нёбе",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 8: после касания мочи кончик хобота поднимается и прикладывается к парным отверстиям органа Якобсона на нёбе",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11101,10 +11101,10 @@
       "type": "single_choice",
       "prompt": "Что именно делает слон во время реакции флемена?",
       "options": [
-        "Поднимает хобот высоко вверх буквой S, чтобы поймать ветер",
-        "Касается кончиком хобота мочи или секрета и прикладывает пробу к отверстиям органа Якобсона на нёбе",
-        "Громко выдувает воздух через хобот, чтобы очистить ноздри от пыли",
-        "Всасывает воду из глоточного мешка и поливает ею уши"
+        "Поднимает хобот высоко вверх буквой S, чтобы поймать запах по ветру",
+        "Касается хоботом пробы и переносит её к органу Якобсона на нёбе",
+        "Громко выдувает воздух через хобот, чтобы очистить ноздри от сухой пыли",
+        "Всасывает воду из глоточного мешка и поливает ею разогретую кожу ушей"
       ],
       "correct_index": 1,
       "explanation": "При флемене слон берёт кончиком хобота образец жидкости и переносит его к парным отверстиям протоков вомероназального органа в верхней части рта.",
@@ -11123,13 +11123,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 32, с. 410, 412: кислая слизь хобота и белки OBP освобождают (Z)-7-додецен-1-ил ацетат от альбумина мочи, переносят к рецепторам VNO и связывают избыток",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11162,13 +11162,13 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 4, с. 38 и гл. 32, с. 409: (Z)-7-dodecen-1-yl acetate выделен у азиатских самок перед овуляцией, но отсутствует в моче африканских слонов",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11201,19 +11201,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 32, с. 412–413: у молодых азиатских самцов секрет пахнет как мёд (mellifluous), у взрослых содержит фронталин; фолликулярные самки притягиваются, беременные избегают",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "с. 110: в отличие от азиатских слонов, у африканских слонов самки выделяют секрет височных желёз часто и круглый год",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11224,10 +11224,10 @@
       "type": "single_choice",
       "prompt": "Как самки азиатского слона реагируют на феромон фронталин из височной железы взрослого самца в мусте?",
       "options": [
-        "Все самки любого состояния одинаково убегают от него",
-        "Самки перед овуляцией тянутся к нему, лютеиновая фаза оставляет их равнодушными, а беременные его избегают",
-        "Только беременные самки приближаются к источнику фронталина",
-        "Фронталин выделяется только у самок во время приветственной церемонии"
+        "Все самки в группе независимо от гормонального состояния убегают от запаха",
+        "До овуляции тянутся к нему, в лютеиновую фазу равнодушны, а беременные избегают",
+        "Только беременные самки стремятся приблизиться к источнику этого фронталина",
+        "Фронталин выделяется исключительно самками во время приветственной церемонии"
       ],
       "correct_index": 1,
       "explanation": "Реакция самок на фронталин зависит от их гормональной фазы: самки в фолликулярной фазе притягиваются, в лютеиновой безразличны, а беременные избегают этого феромона.",
@@ -11246,13 +11246,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 11 (Bates et al. 2008a): слоны дольше обследуют мочу родственницы, идущей позади, и отслеживают положение минимум 17 самок группы; также отличают одежду масаи от камба по запаху",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11263,10 +11263,10 @@
       "type": "single_choice",
       "prompt": "Что доказали в Амбосели опыты с перемещением образцов мочи знакомых слоних?",
       "options": [
-        "Слоны не узнают индивидуальный запах мочи, если не видят саму слониху",
-        "Слоны отслеживают в памяти положение не менее 17 самок группы и удивляются, если запах идущей позади родственницы оказывается впереди",
-        "Слонов интересует только моча чужаков, а мочу членов своей семьи они игнорируют",
-        "По запаху мочи слоны могут определить только вид животного, но не конкретную особь"
+        "Слоны не узнают индивидуальный запах мочи, если не видят саму слониху глазами",
+        "Слоны помнят положение минимум 17 самок и удивляются, если запах отставшей оказался впереди",
+        "Слонов интересует только моча чужаков, а образцы мочи своей семьи они не замечают",
+        "По запаху мочи слоны определяют только вид животного, но никогда — конкретную особь"
       ],
       "correct_index": 1,
       "explanation": "Слоны дольше обследовали мочу родственницы, которая шла позади них, потому что её появление впереди нарушало их мысленную карту; это показало, что они помнят расположение минимум 17 сородичей по запаху.",
@@ -11285,13 +11285,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 15 (Archie et al.): kinship has no influence on dominance rank relationships; rank is ordered by age and size",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11324,13 +11324,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 16 (Mutinda et al.): winners came from larger families and in 76.7% of cases from families led by older matriarchs",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11363,19 +11363,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 4: Mock charge vs Real charge (trunk tucked under head, ears close to head, usually silent)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 8 (Poole & Granli): Real-Charge with trunk curled under and usually silent",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11408,19 +11408,19 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "стр. 113: If M22 is in musth and meets M13 not in musth, M13 will back down; musth confers greater dominance",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Social and Reproductive Behaviour: a musth male, whether large or small, ranks above all non-musth males",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11453,13 +11453,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 8 (Poole & Granli), Submission: Head-Low (below shoulder blades), Ear-Flatten, Turn-Away, Back-Toward",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11492,13 +11492,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 8 и 9: Reconciliation within families initiated by a third party (matriarch or close associate); not between adult males",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11531,13 +11531,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 13: шесть уровней общества — мать-детёныш, семья, связная группа, клан, субпопуляция, популяция",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11570,19 +11570,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 4: у азиатских слонов связные группы и кланы не встречаются или редки",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 17: у лесных и азиатских слонов расселяются оба пола и группы мельче",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11615,13 +11615,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 15: родство R=0,39 при >90% времени вместе; R=0,14 в среднем по семье; до 10% семей с иммигрантками",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11632,10 +11632,10 @@
       "type": "single_choice",
       "prompt": "С кем самка саваннового слона держится чаще всего, когда семейная группа временно разделяется?",
       "options": [
-        "Со случайными самками из соседнего клана",
-        "С молодыми независимыми самцами",
-        "С ближайшими родственницами по материнской линии (матерью, дочерьми, сёстрами)",
-        "Всегда уходит кормиться в полном одиночестве"
+        "Со случайными неродственными самками из соседнего клана",
+        "С молодыми независимыми самцами из холостяцких групп",
+        "С ближайшими родственницами по матери: матерью, дочерьми, сёстрами",
+        "Всегда уходит кормиться в полном одиночестве далеко от стада"
       ],
       "correct_index": 2,
       "explanation": "Генетический анализ в Амбосели показал, что при временном распаде семьи вместе остаются ближайшие родственницы первой степени родства (их показатель родства достигает 0,39).",
@@ -11654,19 +11654,19 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 13: в сезон дождей агрегация до 550 особей (май 1981); в сухой сезон дробление",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "сезонное дробление в засуху и слияние при изобилии корма",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11677,10 +11677,10 @@
       "type": "single_choice",
       "prompt": "Как меняется размер групп саванновых слонов при переходе от сухого сезона к сезону дождей?",
       "options": [
-        "В сезон дождей стада дробятся на пары из-за грязи",
-        "В сухой сезон слоны дробятся на мелкие семьи, а в сезон дождей собираются в крупные скопления",
-        "Размер групп не зависит от сезона и осадков",
-        "В сухой сезон все семьи сливаются в одно общее стадо у болот"
+        "В сезон дождей стада дробятся на мелкие пары из-за глубокой грязи",
+        "В сухой сезон семьи дробятся, а в сезон дождей собираются в крупные скопления",
+        "Размер групп совсем не зависит ни от сезона года, ни от осадков",
+        "В сухой сезон все семьи сливаются в одно гигантское стадо у болот"
       ],
       "correct_index": 1,
       "explanation": "Когда корма мало, слоны экономят ресурсы и делятся на мелкие семьи; когда после дождей появляется много травы, они стремятся объединяться в большие стада ради общения и выбора партнёров.",
@@ -11699,13 +11699,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 15: сравнение Амбосели и Сенгвы (отстрел ~1400 слонов в 1978–1986 гг., неродственные связные группы)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11716,10 +11716,10 @@
       "type": "single_choice",
       "prompt": "Что показал пример популяции Сенгвы в Зимбабве после массового отстрела слонов в 1978–1986 годах?",
       "options": [
-        "Уцелевшие слоны полностью перестали общаться друг с другом",
-        "Родственные связи внутри всех групп только укрепились",
-        "Популяция восстановила прежние кланы за один год",
-        "Разрушение прежних семей вынудило выживших самок объединяться с неродственными слонами"
+        "Уцелевшие слоны полностью перестали общаться и стали жить поодиночке",
+        "Родственные связи внутри всех выживших групп только укрепились",
+        "Популяция полностью восстановила прежние кланы за один-два года",
+        "Распад семей вынудил выживших самок объединяться с неродственными особями"
       ],
       "correct_index": 3,
       "explanation": "После того как отстрел унёс около 75% популяции (около 1400 особей) и целые семьи погибли, выжившие самки образовали тесные союзы с неродственными особями без общего материнского гаплотипа.",
@@ -11738,13 +11738,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 17: уход самцов в 8–16 лет — самостоятельный процесс, а не изгнание; поиск сверстников",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11755,10 +11755,10 @@
       "type": "single_choice",
       "prompt": "Как современные исследования объясняют уход молодых самцов из материнской семьи в возрасте 8–16 лет?",
       "options": [
-        "Матриарх изгоняет их сразу после рождения следующего детёныша",
-        "Это постепенный самостоятельный процесс, зависящий от зрелости самца и поиска сверстников",
-        "Самцы уходят только в том случае, если мать умирает",
-        "Самцы остаются в родной семье на всю жизнь, как и самки"
+        "Матриарх насильно изгоняет их сразу после рождения нового детёныша",
+        "Это постепенный самостоятельный уход по мере взросления и поиска сверстников",
+        "Самцы покидают родную группу только тогда, когда их мать умирает",
+        "Самцы остаются в своей материнской семье на всю жизнь, как и самки"
       ],
       "correct_index": 1,
       "explanation": "Наблюдения в Амбосели опровергли старую гипотезу о насильственном изгнании: молодой самец отделяется постепенно по мере физического взросления, ища общения со сверстниками и независимости.",
@@ -11777,13 +11777,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 8: Male-Male-Greeting — медленное приближение, хобот в рот, без бурного вокала",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11794,10 +11794,10 @@
       "type": "single_choice",
       "prompt": "Чем приветствие взрослых самцов отличается от бурной церемонии приветствия в семейной группе самок?",
       "options": [
-        "Самцы никогда не прикасаются друг к другу хоботами",
-        "Самцы всегда вступают в жёсткую дуэль бивнями вместо приветствия",
-        "Самцы приближаются медленно, без громких криков и вкладывают кончик хобота в рот партнёру",
-        "Самцы при встрече обязательно ложатся на бок"
+        "Взрослые самцы при встрече никогда не прикасаются друг к другу хоботами",
+        "Самцы сразу вступают в жёсткую дуэль бивнями вместо мирного приветствия",
+        "Самцы подходят медленно, без громких криков и кладут кончик хобота в рот партнёру",
+        "Самцы при встрече обязательно ложатся на бок перед старшим по рангу"
       ],
       "correct_index": 2,
       "explanation": "В отличие от шумных и бурных семейных встреч с трублением и вращением, взрослые самцы приветствуют друг друга спокойно и медленно, проверяя запах изо рта, височных желёз и гениталий.",
@@ -11816,19 +11816,19 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "стр. 24, 125: greeting ceremony — выделение височных желёз, мочеиспускание, дефекация, щёлканье бивнями",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 8: Greeting-Ceremony — комплекс из Temporin, Urination, Defecation, Tusk-Clicking",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11839,10 +11839,10 @@
       "type": "single_choice",
       "prompt": "Какие физиологические проявления сопровождают сильное возбуждение во время семейной церемонии приветствия?",
       "options": [
-        "Обильное выделение жидкости из височных желёз, мочеиспускание и дефекация",
-        "Полное прекращение дыхания на несколько минут",
-        "Резкое падение температуры тела на десять градусов",
-        "Сбрасывание кожного покрова на ушах"
+        "Обильный секрет височных желёз, а также мочеиспускание и дефекация",
+        "Полное прекращение дыхания и замирание на несколько минут",
+        "Резкое падение температуры тела почти на десять градусов",
+        "Быстрое сбрасывание верхнего слоя кожи на обоих ушах"
       ],
       "correct_index": 0,
       "explanation": "На пике эмоционального возбуждения при встрече у всех участников церемонии обильно текут височные железы (темпорин стекает по щекам и попадает в рот), а также происходят мочеиспускание и дефекация.",
@@ -11861,13 +11861,13 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "роды: освобождение от плодного пузыря бивнями, интерес к плаценте, встаёт за 15 мин, крики до 40 мин",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11878,10 +11878,10 @@
       "type": "single_choice",
       "prompt": "Что делают мать и другие самки семьи с плодным пузырём и плацентой сразу после рождения слонёнка?",
       "options": [
-        "Сразу уходят, оставляя новорождённого в пузыре",
-        "Разрывают плодный пузырь бивнями, а плаценту носят, подбрасывают и раскачивают хоботом",
-        "Закапывают плаценту на глубину более двух метров",
-        "Немедленно вызывают взрослых самцов для охраны плаценты"
+        "Сразу уходят кормиться, оставляя новорождённого слонёнка в пузыре",
+        "Разрывают пузырь бивнями, а плаценту носят, подбрасывают и качают хоботом",
+        "Закапывают всю плаценту в землю на глубину более двух метров",
+        "Немедленно подзывают взрослых самцов для круглосуточной охраны плаценты"
       ],
       "correct_index": 1,
       "explanation": "Роды вызывают сильное возбуждение в семье (с криками до 40 минут): самки аккуратно освобождают детёныша из оболочки бивнями и подолгу исследуют плаценту, нося и подбрасывая её.",
@@ -11900,19 +11900,19 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "стр. 270: распознавание только своих останков; особый интерес к черепу, бивням и нижней челюсти",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "интерес к тушам и костям сородичей и у саванновых, и у лесных слонов",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11945,19 +11945,19 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "стр. 170: случай Тони (1980) — 4 дня у мёртвого детёныша, 30 часов сдерживала львиц",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 8: Body-Guarding, укрывание землёй и ветками",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -11968,10 +11968,10 @@
       "type": "single_choice",
       "prompt": "Что такое «охрана тела» (Body-Guarding) в поведении слонов?",
       "options": [
-        "Стойка над телом погибшего слона или человека с отгоном хищников и других слонов",
-        "Защита только живых взрослых самцов во время муста",
-        "Перенос всех костей стада на мифическое «слоновье кладбище»",
-        "Охрана солонцов от антилоп и зебр"
+        "Стойка над погибшим сородичем или человеком с отгоном хищников и слонов",
+        "Защита только живых взрослых самцов в период острого муста",
+        "Перенос всех костей стада на особое мифическое «слоновье кладбище»",
+        "Круглосуточная охрана минеральных солонцов от антилоп и зебр"
       ],
       "correct_index": 0,
       "explanation": "При «охране тела» слон остаётся у погибшего сородича (или человека) и угрозами не подпускает хищников; например, самка Тони четыре дня стояла над мёртвым детёнышем и около 30 часов не давала львицам его забрать.",
@@ -11990,13 +11990,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 8: Play-Kneel-Down — старший детёныш или крупный самец встаёт на колени, чтобы казаться меньше",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12029,19 +12029,19 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 11 (Byrne & Bates): up to 5.5 kg in Asian elephants and up to 6.5 kg in African savannah elephants; EQ 1.3–2.3",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 265: brain weighed 35 percent of what it would weigh as an adult (vs human 26%, most other mammals 90%)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12074,19 +12074,19 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 11: Von Economo neurons documented in both African and Asian elephants (Hakeem et al. 2009), associated with social awareness and fast decision making",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "глава Proboscidea: Hakeem et al. (2009) documented Von Economo Neurons, associated with social awareness",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12119,19 +12119,19 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 30, p. 395: large frontal and temporal lobes, temporal lobes part of limbic system associated with memory",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "immensity of temporal lobes reflects dominance of olfaction; neurons less densely packed than in primates",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12164,13 +12164,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 11 (Bates et al. 2008a): urine-moving experiments showed elephants track locations of at least 17 female group members",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12203,13 +12203,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 11 (Irie-Sugimoto et al. 2008b): 67–89% accuracy, no disparity or magnitude effects up to 12 items (even 6:5)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12242,19 +12242,19 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 11: Povinelli (1989) failed with few days exposure; Plotnik et al. (2006) reported 1 of 3 females touched mark; vision less dominant than audition/olfaction",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 4, p. 36: Povinelli failed to show mirror self-recognition, though elephants used mirror to find hidden food",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12265,10 +12265,10 @@
       "type": "single_choice",
       "prompt": "Почему результаты зеркального теста с меткой у слонов оказались противоречивыми между двумя исследованиями?",
       "options": [
-        "В раннем опыте зеркало давали лишь на несколько дней, а в более длительном тесте одна из трёх самок узнала метку",
-        "У слонов полностью отсутствует зрение и они не видят отражения",
-        "Во втором опыте слоны сразу разбивали зеркало, считая его хищником",
-        "В обоих опытах слоны прошли тест с 100% точностью уже в первые пять минут"
+        "В первом тесте зеркало давали лишь на пару дней, а в длительном одна самка узнала метку",
+        "У слонов полностью отсутствует зрение и они не способны видеть своё отражение",
+        "Во втором опыте слоны сразу разбивали зеркало, принимая его за опасного хищника",
+        "В обоих опытах все слоны прошли тест с полной точностью за первые пять минут"
       ],
       "correct_index": 0,
       "explanation": "Повинелли (1989) давал слонам доступ к зеркалу лишь несколько дней, и они не прошли тест с меткой; в опыте Плотника и коллег (2006) при более длительном знакомстве одна из трёх азиатских самок коснулась видимой только в зеркале метки.",
@@ -12287,13 +12287,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 21: poaching targets largest tusks (older matriarchs and primary breeding bulls); 25 years later Mikumi-Selous still shows disruption (Gobush et al. 2008)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12326,13 +12326,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 15 (Charif et al. 2005): 1,400 elephants culled in Sengwa (75% of population); surviving females formed coordinated pairs with mismatched mtDNA haplotypes",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12343,9 +12343,9 @@
       "type": "single_choice",
       "prompt": "Какое необычное последствие массового отстрела 1978–1986 годов выявил генетический анализ у слонов заповедника Сенгва?",
       "options": [
-        "Уцелевшие самки образовали устойчивые пары и группы с неродственными самками (с разными гаплотипами мтДНК)",
+        "Уцелевшие самки образовали устойчивые пары и группы с неродственными самками (разная мтДНК)",
         "Все самки в Сенгве объединились строго по отцовской линии, игнорируя других самок",
-        "Самки стали жить исключительно поодиночке, как взрослые самцы",
+        "Уцелевшие самки перешли к полностью одиночному образу жизни, как взрослые самцы",
         "Популяция полностью прекратила образовывать группы уже через год после отстрела"
       ],
       "correct_index": 0,
@@ -12362,22 +12362,16 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
-          "evidence_note": "ch. 35, p. 458: breakdown in social networks can lead to hyperaggression and abnormally early musth cycles (Slotow et al. 2000)",
-          "verified": false
-        },
-        {
-          "source_id": "src:evolution/kingdon-2013-proboscidea",
-          "basis": "full_text",
-          "evidence_note": "orphaned young males introduced to parks displayed intense aggression towards White Rhinos (Slotow et al. 2000, 2001)",
-          "verified": false
+          "evidence_note": "ch. 21: 'separating young elephants from their mothers and all other family members can cause lasting trauma and result in abnormal behavior (Bradshaw et al. 2005; Slotow et al. 2000)'; bibliography: Slotow et al. 2000, 'Older bull elephants control young males', Nature 408: 425–26",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12386,20 +12380,20 @@
         "ref": "content/bank/ethogram/trauma-and-social-learning-breakdown"
       },
       "type": "single_choice",
-      "prompt": "Что стало причиной нападений молодых слонов на белых носорогов в южноафриканских парках вроде Пиланесберга и как проблему решили?",
+      "prompt": "Что происходит с переселёнными подростками-сиротами без старших самцов и как восстанавливают социальный контроль?",
       "options": [
-        "Отсутствие старших быков вызвало ранний муст и гиперагрессию у сирот; завоз взрослых самцов прекратил нападения",
-        "Носороги первыми нападали на слонят, защищая водопои",
-        "Агрессию вызвал недостаток белка в рационе, и её сняли сменой корма",
-        "У молодых слонов не было бивней, из-за чего они не могли конкурировать с самками"
+        "Без старших самцов сироты входят в ранний муст и проявляют агрессию; введение взрослых быков возвращает контроль",
+        "Отсутствие старших самок вызывает у молодых самцов полную потерю памяти и отказ от поиска воды",
+        "Аномальная агрессия возникает из-за нехватки минеральных солей и проходит после смены кормовой базы",
+        "Молодые самцы без семьи не могут вступать в муст до сорока лет и навсегда избегают других слонов"
       ],
       "correct_index": 0,
-      "explanation": "Переселённые подростки-сироты росли без иерархического контроля взрослых быков, входили в преждевременный муст и убивали носорогов; интродукция зрелых самцов старше 35 лет восстановила порядок.",
+      "explanation": "Разлучение с семьёй и отсутствие иерархического сдерживания со стороны старших быков вызывают у молодых сирот ранний муст и аномальную агрессию, а введение взрослых самцов восстанавливает контроль.",
       "option_notes": [
         null,
-        "Именно социальная депривация и ранний муст молодых самцов слонов были причиной аномальной агрессии.",
-        "Решающим фактором оказалось восстановление возрастной иерархии за счёт взрослых быков, а не диета.",
-        "Отсутствие бивней не связано с феноменом преждевременного муста и нападений на носорогов."
+        "Проблема связана с отсутствием контроля со стороны старших быков и ранним мустом, а не с потерей памяти о воде.",
+        "Решающим фактором является восстановление возрастной иерархии за счёт взрослых самцов, а не смена рациона.",
+        "Напротив, без сдерживания со стороны старших быков молодые сироты входят в муст преждевременно."
       ]
     },
     {
@@ -12410,19 +12404,19 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 21: calves orphaned under 2 years almost always die; those losing mothers <10 years old have a shorter lifespan",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "Trista's 10.5-month-old calf died without mother's milk; lactating females rarely tolerate older orphans",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12454,20 +12448,20 @@
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
-          "evidence_note": "ch. 14: without allomothering experience, first-time mothers are unprepared (Clubb & Mason 1998, 2008); ch. 15: only 10% of N. American captive females live with calves/relatives (Fowler & Mikota ch. 4)",
-          "verified": false
+          "evidence_note": "гл. 14: без опыта алломатеринства первородящие самки не готовы к уходу за детёнышем",
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 4, p. 45: only 10% of North American female elephants live with their calves or a female relative",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12478,10 +12472,10 @@
       "type": "single_choice",
       "prompt": "К какому нарушению поведения приводит отсутствие опыта алломатеринства (ухода за младшими детёнышами) у самок в неволе?",
       "options": [
-        "Неопытные первородящие самки оказываются не готовы к уходу за своим первым детёнышем",
-        "Самки начинают быстрее учиться новым цирковым трюкам",
-        "Самки вступают в муст наравне со взрослыми самцами",
-        "У них прекращается рост бивней и коренных зубов"
+        "Неопытные первородящие самки не готовы к уходу за своим первым детёнышем",
+        "Молодые самки начинают намного быстрее осваивать сложные цирковые трюки",
+        "Самки регулярно вступают в гормональный муст наравне со взрослыми самцами",
+        "У них преждевременно прекращается рост бивней и смена коренных зубов"
       ],
       "correct_index": 0,
       "explanation": "В дикой природе молодые самки осваивают материнские навыки, помогая нянчить младших сестёр и братьев; без этого опыта (когда в зоопарках лишь ~10% самок живут с родственницами) первородящие матери не умеют выхаживать телят.",
@@ -12500,13 +12494,13 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 13: in Amboseli after poaching/spearing in 1960s–70s, 5 families ceased to exist, leaving 'floaters' struggling alone or moving between families",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
-        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
         "reviewed_at": "2026-12-11",
         "notes": ""
       },
@@ -12517,10 +12511,10 @@
       "type": "single_choice",
       "prompt": "Кто такие «бродяги» (floaters), описанные исследователями в Амбосели после гибели пяти семей?",
       "options": [
-        "Осиротевшие подростки и молодые самки, которые после распада семьи метались между чужими группами или держались отдельно",
-        "Старые матриархи старше 60 лет, которые добровольно уходят умирать в пустыню",
-        "Взрослые самцы в период муста, переходящие от одного стада к другому",
-        "Слонята до одного года, отбившиеся от стада на время игры у воды"
+        "Осиротевшие подростки и молодые самки, метавшиеся между чужими группами после распада семьи",
+        "Старые матриархи старше 60 лет, которые добровольно уходят умирать в одиночестве",
+        "Взрослые самцы в период муста, постоянно переходящие от одного стада к другому",
+        "Слонята до одного года, временно отбившиеся от стада на время короткой игры у воды"
       ],
       "correct_index": 0,
       "explanation": "После гибели взрослых членов пяти семей в Амбосели выжившие молодые слоны и подростки не имели прочной семейной опоры и нестабильно примыкали то к одной, то к другой чужой группе.",
