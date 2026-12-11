@@ -22,7 +22,7 @@
           },
           {
             "heading": "2. The MIKE programme and the PIKE index (Proportion of Illegally Killed Elephants)",
-            "body": "### Monitoring the Illegal Killing of Elephants (MIKE)\nTo monitor elephant deaths objectively at dozens of sites in Africa and Asia, CITES set up the **MIKE (*Monitoring the Illegal Killing of Elephants*)** programme.\n\n1. **The PIKE metric (*Proportion of Illegally Killed Elephants*):**\n   * The main measure of poaching pressure, the number of carcasses of illegally killed elephants divided by the total number of carcasses found:\n   $$\\text{PIKE} = \\frac{N_{\\text{illegally killed}}}{N_{\\text{all carcasses (natural deaths + poaching)}}}$$\n2. **Critical sustainability threshold ($\text{PIKE} = 0.50$):**\n   * When $\\text{PIKE} > 0.50$, poaching deaths exceed the population's natural rate of increase (~5% a year), and the population shrinks fast.\n   * At the peak of the poaching crisis in 2011, PIKE in Central Africa reached **0.80–0.90**.\n3. **The ETIS database (*Elephant Trade Information System*):** A register of all seizures of smuggled ivory worldwide, tracking the routes of transnational crime syndicates.\n\n| CITES indicator | Description and purpose | Critical value | Ecological status |\n| :--- | :--- | :--- | :--- |\n| **PIKE < 0.50** | Poaching below the natural rate of increase | Safe zone | Population grows or is stable |\n| **PIKE = 0.50** | Threshold of zero population balance | Zero growth | Population on the edge of decline |\n| **PIKE > 0.50** | Poaching exceeds births | **RED ZONE** | Population steadily declines |"
+            "body": "### Monitoring the Illegal Killing of Elephants (MIKE)\nTo monitor elephant deaths objectively at dozens of sites in Africa and Asia, CITES set up the **MIKE (*Monitoring the Illegal Killing of Elephants*)** programme.\n\n1. **The PIKE metric (*Proportion of Illegally Killed Elephants*):**\n   * The main measure of poaching pressure, the number of carcasses of illegally killed elephants divided by the total number of carcasses found:\n   $$\\text{PIKE} = \\frac{N_{\\text{illegally killed}}}{N_{\\text{all carcasses (natural deaths + poaching)}}}$$\n2. **Critical sustainability threshold ($\\text{PIKE} = 0.50$):**\n   * When $\\text{PIKE} > 0.50$, poaching deaths exceed the population's natural rate of increase (~5% a year), and the population shrinks fast.\n   * At the peak of the poaching crisis in 2011, PIKE in Central Africa reached **0.80–0.90**.\n3. **The ETIS database (*Elephant Trade Information System*):** A register of all seizures of smuggled ivory worldwide, tracking the routes of transnational crime syndicates.\n\n| CITES indicator | Description and purpose | Critical value | Ecological status |\n| :--- | :--- | :--- | :--- |\n| **PIKE < 0.50** | Poaching below the natural rate of increase | Safe zone | Population grows or is stable |\n| **PIKE = 0.50** | Threshold of zero population balance | Zero growth | Population on the edge of decline |\n| **PIKE > 0.50** | Poaching exceeds births | **RED ZONE** | Population steadily declines |"
           },
           {
             "heading": "3. Forensic genetic audit of seizures and SMART patrolling",
@@ -30,7 +30,7 @@
           }
         ]
       },
-      "src_hash": "e4351eb93a62"
+      "src_hash": "a6a56c5ffd2f"
     },
     {
       "id": "ex:step-4-3-1-2",
