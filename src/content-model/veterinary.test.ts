@@ -25,7 +25,7 @@ test('курс: все исходные задания на месте, с пр�
 
 test('курс: задания со сверенными источниками; проверенными объявлены только сверенные уроки; цитаты дословны', () => {
   const shown = lessons.flatMap((l) => taughtExercises(l, exOf).map((e) => e.id)).filter((id) => !id.startsWith(MINI)); // «мини-версия» проверяется в mini.test.ts
-  assert.equal(shown.length, 72);
+  assert.equal(shown.length, 84);
   for (const id of shown) {
     const e = exOf.get(id)!;
     assert.equal(e.review.status === 'verified', /^ex:vet-(xyl|etor|immob|anesthesia|position|colic|orphans|eehv)-/.test(id), id);

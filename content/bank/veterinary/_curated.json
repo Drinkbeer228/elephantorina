@@ -2874,7 +2874,7 @@
         {
           "source_id": "src:vet/houston-zoo-eehv-2020",
           "basis": "full_text",
-          "evidence_note": "Houston Zoo (2020), разд. Critical Care (NSAIDs, азотемия): ceftiofur IV/IM for secondary/clostridial infections; NSAIDs only if hydrated, switch flunixin to low-dose meloxicam 0.03 mg/kg in azotemia; omeprazole 0.7–1.4 mg/kg",
+          "evidence_note": "Houston Zoo (2020), разд. Supportive Therapies → Analgesia and Anti-inflammatory Treatments → Non-steroidal Anti-inflammatories: ceftiofur IV/IM for secondary/clostridial infections; NSAIDs only if hydrated, switch flunixin to low-dose meloxicam 0.03 mg/kg in azotemia; omeprazole 0.7–1.4 mg/kg",
           "verified": true
         },
         {
@@ -2910,6 +2910,516 @@
         "У обезвоженных пациентов НПВС резко снижают почечную фильтрацию и усиливают риск язв и кровотечений ЖКТ.",
         "Периваскулярная утечка раздражающих препаратов в ухо грозит тяжёлым васкулитом и отторжением (некрозом) части ушной раковины.",
         "Напротив, вены уха очень уязвимы к васкулиту, и доступ в них берегут только для строго внутривенных средств."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-7-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 287, 289: Endothelial cells of umbilical cord vessels are suspected latency sites for EEHV-1; conventional PCR cannot reliably detect latent infections with low viral loads, whereas qPCR detects asymptomatic shedding",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-latency-and-vaccination-7"
+      },
+      "type": "single_choice",
+      "prompt": "Где, по современным данным, персистирует латентный EEHV1 и почему обычная ПЦР не подходит для поиска скрытых носителей?",
+      "options": [
+        "В эндотелии сосудов пуповины; обычная ПЦР пропускает низкую вирусную нагрузку при латентности",
+        "Исключительно в эмали бивней; обычная ПЦР разрушает твёрдую минеральную ткань при нагревании образца",
+        "Только в зрелых эритроцитах крови; обычная ПЦР не работает с клетками, лишёнными собственного клеточного ядра",
+        "В хрящах гортани и плевре; обычная ПЦР выявляет вирус только после гибели животного на вскрытии"
+      ],
+      "correct_index": 0,
+      "explanation": "Подозреваемым местом латентности EEHV1 служат эндотелиальные клетки сосудов пуповины (тогда как слюнные железы и эпителий ЖКТ выступают тканями репликации и путями выделения вируса), причём при низкой нагрузке обычная ПЦР ненадёжна и уступает qPCR.",
+      "option_notes": [
+        null,
+        "Вирус персистирует в эндотелии и секреторных эпителиях, а не в минерализованной ткани бивня.",
+        "По крови вирус переносят моноциты, а не безъядерные эритроциты.",
+        "Количественная qPCR позволяет выявлять даже бессимптомное выделение у живых слонов."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-7-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 287–288: latent infections reactivate under stressors (pregnancy especially 3rd trimester, weaning, husbandry changes, ROS/MDA); reactivation in reservoirs causes mild oral/vaginal ulcers and shedding",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-latency-and-vaccination-7"
+      },
+      "type": "single_choice",
+      "prompt": "Что запускает реактивацию латентного EEHV у взрослых носителей и как она проявляется у них клинически?",
+      "options": [
+        "Только резкое переохлаждение ниже нуля; всегда вызывает мгновенный ДВС-синдром и гибель за 24 часа",
+        "Беременность (третий триместр), отъём, стресс и смена ухода; протекает без тяжести — язвочки слизистых и выделение",
+        "Исключительно укусы слепней летом; проявляется полным параличом хобота и быстрым некрозом ушных раковин",
+        "Дефицит соли в рационе; всегда приводит к разрыву слепой кишки и массивному перитониту у взрослых"
+      ],
+      "correct_index": 1,
+      "explanation": "Беременность (особенно третий триместр), отъём, обучение и окислительный стресс провоцируют реактивацию: у взрослых резервуаров она даёт лишь лёгкие пузырьки или язвочки слизистых и выделение вируса.",
+      "option_notes": [
+        "Острая смертельная EEHV-HD характерна для первичной инфекции наивных телят, а не для реактивации у взрослых.",
+        null,
+        "EEHV передаётся при прямом контакте со слизистыми и секретами, а не через переносчиков.",
+        "Разрыв слепой кишки связан с завалом песком и коликами, а не с реактивацией герпесвируса."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-7-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 287, ref 20, 33 (Stanton et al. 2010, 2013): subclinical shedding in trunk washes; sequential episodes of EEHV types in herds",
+          "verified": true
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "References: Stanton et al. (2010, 2013) on routine trunk wash shedding in healthy adult Asian elephants",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Sequential Transient Shedding...: \"We note that no examples of a single elephant displaying shedding of more than one strain of either EEHV1A or EEHV1B have yet been detected.\"",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-latency-and-vaccination-7"
+      },
+      "type": "single_choice",
+      "prompt": "Какую закономерность выявил многолетний мониторинг смывов из хобота по последовательному выделению типов EEHV в стаде?",
+      "options": [
+        "Слоны по очереди переносят эпизоды разных типов (1A, 1B, 4, 5), но не два штамма одного подтипа сразу",
+        "Один взрослый слон постоянно выделяет все восемь штаммов вируса одновременно без единого перерыва",
+        "После первого выделения EEHV1A животное больше никогда в жизни не заражается другими типами EEHV",
+        "Смывы из хобота бывают положительными только в день гибели слона, а у здоровых они всегда чистые"
+      ],
+      "correct_index": 0,
+      "explanation": "Многолетнее наблюдение показало, что слоны в группе могут последовательно переживать эпизоды разных типов (EEHV1A, 1B, 4, 5), но одновременного выделения двух штаммов одного подтипа не выявлено.",
+      "option_notes": [
+        null,
+        "Выделение носит прерывистый характер, а коинфекция двумя штаммами одного подтипа не зафиксирована.",
+        "Иммунитет типоспецифичен: после эпизода EEHV1B те же слоны позже переносили EEHV1A, 4B и 5.",
+        "Здоровые взрослые носители периодически выделяют вирус в смывах из хобота без симптомов."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-7-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 285, 289, 291: Despite numerous attempts, EEHV could not be isolated in the cell culture system to date; non-availability of vaccines",
+          "verified": true
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Medical prophylaxis: No vaccine or formal treatment is available for EEHV",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-latency-and-vaccination-7"
+      },
+      "type": "single_choice",
+      "prompt": "Почему до сих пор невозможно создать классическую живую ослабленную или цельновирусную инактивированную вакцину против EEHV?",
+      "options": [
+        "ДНК вируса полностью распадается при комнатной температуре сразу после забора крови",
+        "У слонов вообще отсутствует адаптивный гуморальный иммунитет и не образуются антитела",
+        "Вирус не удаётся стабильно культивировать in vitro в лабораторных клеточных культурах",
+        "Международные правила запрещают вводить любые вакцины как азиатским, так и африканским слонам"
+      ],
+      "correct_index": 2,
+      "explanation": "Традиционные живые ослабленные и инактивированные вакцины требуют наработки вируса в культуре клеток, а вырастить EEHV in vitro до сих пор не удалось.",
+      "option_notes": [
+        "Вирусную ДНК успешно сохраняют и секвенируют из крови с ЭДТА и замороженных тканей.",
+        "Слоны вырабатывают стойкие антитела и Т-клеточный ответ, что подтверждают тесты ELISA и LIPS.",
+        null,
+        "В зоопарках слонов планово вакцинируют, например вакциной MVA против оспы коров."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-7-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 286, 290 (Long et al. 2016): EEHV TK and CPK share limited identity with HSV/HCMV orthologues; human antiherpes drugs show poor/unreliable success rate in clinical cases",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Clinical Samples, Monitoring, Serology Assays, and Drug Treatment: \"...both have only 25% amino-acid identity to their orthologues in HSV and HCMV (where those drugs work best).\"",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-latency-and-vaccination-7"
+      },
+      "type": "single_choice",
+      "prompt": "Почему человеческие противогерпетические препараты (фамцикловир, ацикловир, ганцикловир) показывают ненадёжный эффект при EEHV-HD?",
+      "options": [
+        "Ферменты TK и протеинкиназа EEHV совпадают с ортологами герпесвирусов человека лишь примерно на 25%",
+        "У EEHV полностью отсутствуют гены каких-либо вирусных киназ и собственной ДНК-полимеразы",
+        "У слонов эти препараты не всасываются ни при внутривенном, ни при ректальном введении",
+        "Человеческие аналоги нуклеозидов мгновенно разрушаются в крови слона под действием гемоглобина"
+      ],
+      "correct_index": 0,
+      "explanation": "Хотя у EEHV есть гены тимидинкиназы (TK) и консервативной протеинкиназы (CPK), их аминокислотное сходство с мишенями фамцикловира и ганцикловира у HSV/HCMV составляет лишь около 25%.",
+      "option_notes": [
+        null,
+        "Оба фермента присутствуют в геноме EEHV, но сильно отличаются по последовательности.",
+        "Фармакокинетика фамцикловира подтвердила образование активного пенцикловира при приёме внутрь и ректально.",
+        "Дело в низкой избирательности к дивергентным ферментам EEHV, а не в разрушении гемоглобином."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-7-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 291: glycoproteins gB, gH, gL (and gO) are key targets; recombinant gB/gH/gL proteins and multivalent EEHV1A mRNA vaccine elicit strong humoral and CD4+ T-cell (Th1/Th2) responses",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-latency-and-vaccination-7"
+      },
+      "type": "single_choice",
+      "prompt": "Какие вирусные белки и платформы лежат в основе современных доклинических разработок вакцин против EEHV?",
+      "options": [
+        "Бактериальный анатоксин Clostridium perfringens, вызывающий перекрёстный иммунитет к герпесвирусам",
+        "Живой ослабленный вирус EEHV1A, пассированный в куриных эмбрионах с добавлением антибиотика",
+        "Только неструктурный белок DNApol без оболочечных белков для блокировки проникновения вируса",
+        "Рекомбинантные гликопротеины gB, gH/gL и мРНК-вакцина (gB, gH, gL, gO), дающие антительный и Т-клеточный ответ"
+      ],
+      "correct_index": 3,
+      "explanation": "Субъединичные вакцины на основе оболочечных гликопротеинов gB и gH/gL и мультивалентная мРНК-вакцина (gB, gH, gL, gO) вызывают сильный гуморальный и CD4+ Т-клеточный (Th1/Th2) ответ и считаются наиболее перспективными.",
+      "option_notes": [
+        "Clostridium perfringens — частая вторичная коинфекция при EEHV-HD, но она не защищает от вируса.",
+        "Культивировать EEHV в клетках или эмбрионах до сих пор не удалось.",
+        "DNApol применяют в серологическом тесте ELISA для поиска выделителей, а не как протективную мишень входа.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-8-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 286–287: Molecular genotyping indicates infections are sporadic rather than epidemic, with no evidence of inter-facility spread among captive herds; EEHV-1 is endemic to Asian elephants",
+          "verified": true
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "EEHV section (с. 226): EEHV is no longer thought to be due to close contact between African and Asian species",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-biosecurity-and-herd-management-8"
+      },
+      "type": "single_choice",
+      "prompt": "Что доказало молекулярное субтипирование о распространении EEHV-HD между зоопарками и роли африканских слонов?",
+      "options": [
+        "Вспышки спорадичны, нет переноса между парками, а каждый вид несёт собственные коэволюционные штаммы",
+        "Один агрессивный штамм завезли из Африки в 1995 году, и он продолжает переходить от зоопарка к зоопарку",
+        "Болезнь передаётся исключительно через перелётных птиц, разносящих вирус на тысячи километров",
+        "Азиатские слоны полностью свободны от EEHV в природе и заражаются только от африканских сородичей"
+      ],
+      "correct_index": 0,
+      "explanation": "Генетический анализ штаммов опроверг межвидовую гипотезу и эпидемическую модель: у каждого вида слонов свои эндемичные штаммы, а случаи между разными учреждениями вызваны разными местными вариантами.",
+      "option_notes": [
+        null,
+        "Напротив, в разных учреждениях и даже внутри Индии выявлены десятки различных штаммов EEHV1.",
+        "EEHV — строго видоспецифический герпесвирус хоботных, не переносимый птицами.",
+        "Смертельные случаи EEHV-HD и бессимптомное носительство подтверждены и у диких азиатских слонов."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-8-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Resistance to physical and chemical action: Bleach diluted to 1:10 has not been proven to inactivate EEHV; easily inactivated outside host by sunlight and UV light",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-biosecurity-and-herd-management-8"
+      },
+      "type": "single_choice",
+      "prompt": "Что руководство WOAH (2021) сообщает об устойчивости EEHV во внешней среде и об обработке хлоркой (отбеливателем) 1:10?",
+      "options": [
+        "Вирус выживает в сухой почве до пяти лет, и только кипячение с хлоркой 1:10 гарантирует его гибель",
+        "Вирус быстро гибнет от солнца и УФ, а эффективность отбеливателя 1:10 именно против EEHV не доказана",
+        "УФ-излучение активирует вирусные частицы, поэтому выгулы слонов необходимо полностью затенять",
+        "Отбеливатель 1:10 официально признан единственным средством, мгновенно убивающим EEHV в воде"
+      ],
+      "correct_index": 1,
+      "explanation": "По таблице WOAH, EEHV легко инактивируется вне хозяина солнечным светом и УФ, а раствор отбеливателя 1:10 хотя и применяют против многих герпесвирусов, но для EEHV его эффективность не доказана.",
+      "option_notes": [
+        "Вне организма вирус быстро теряет активность на солнце, поэтому передача требует тесного контакта.",
+        null,
+        "Солнечный свет и ультрафиолет, напротив, инактивируют оболочечный герпесвирус.",
+        "WOAH прямо указывает, что инактивация EEHV отбеливателем 1:10 не доказана (как и пороги pH/температуры)."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-8-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Sanitary prophylaxis: Isolate clinically ill elephants (if in captivity) until resolution of clinical signs; Calves should not be isolated from their dams unless temporarily necessary for treatment",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-biosecurity-and-herd-management-8"
+      },
+      "type": "single_choice",
+      "prompt": "Какое важнейшее ограничение устанавливает санитарный протокол WOAH (2021) при изоляции больного EEHV слонёнка?",
+      "options": [
+        "Больных изолируют до выздоровления, но телят не разлучают с матерью, кроме кратких процедур лечения",
+        "Заболевшего слонёнка немедленно отлучают от матери минимум на шесть месяцев без зрительного контакта",
+        "Изолируют только мать на другой конец зоопарка, оставляя больного телёнка со старшими самцами",
+        "Изоляция вообще не допускается ни при каких условиях, даже при подтверждённом выделении вируса"
+      ],
+      "correct_index": 0,
+      "explanation": "WOAH предписывает изолировать клинически больных животных до исчезновения симптомов, но прямо запрещает разлучать телёнка с матерью, за исключением коротких интервалов для лечебных манипуляций.",
+      "option_notes": [
+        null,
+        "Длительная разлука с матерью усиливает стресс, лишает телёнка молока и ухудшает прогноз.",
+        "Мать служит главным источником покоя, молока и микрофлоры для больного телёнка.",
+        "Санитарная изоляция клинически больных особей от других восприимчивых телят показана до выздоровления."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-8-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 286–287 (Long et al. 2016): protection in calves <1 yr attributed to maternal antibodies; primary infection after waning causes severe EEHV-HD; small herds reduce early exposure",
+          "verified": true
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "с. 226: most cases occur between 1 to 3 years (risk to 8 years); small herds mean not all calves encounter strains under maternal antibody cover",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Abstract: \"approximately 20% of Asian elephant calves appear to be susceptible to the disease when primary infections are not controlled by normal innate cellular and humoral immune responses.\"",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-biosecurity-and-herd-management-8"
+      },
+      "type": "single_choice",
+      "prompt": "Почему содержание в маленьких изолированных группах повышает долю телят (~20%), уязвимых к тяжёлой EEHV-HD?",
+      "options": [
+        "Слонята в маленьких группах дышат реже, из-за чего вирус быстрее размножается в лёгких",
+        "В маленьких группах у телят полностью не формируется селезёнка и костный мозг",
+        "Малые группы снижают шанс раннего мягкого заражения, пока телёнка защищают антитела матери",
+        "Небольшие вольеры заставляют матерей вырабатывать молоко без защитных иммуноглобулинов"
+      ],
+      "correct_index": 2,
+      "explanation": "В крупных стадах телята чаще встречают местные штаммы в первый год жизни под прикрытием материнских антител, тогда как в маленьких группах первичное заражение откладывается до 1–4 лет, когда защиты уже нет.",
+      "option_notes": [
+        "Частота дыхания не определяет вероятность тяжёлого течения EEHV-HD.",
+        "Органы кроветворения развиваются нормально; уязвимость связана со сдвигом времени первой встречи с вирусом.",
+        null,
+        "Молозиво и антитела передаются нормально, но материнский иммунитет со временем угасает."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-8-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "sections 2.4.7 & 2.6.4 (Transportation): TAG/EEP approval, pre-transport health screening, familiar keepers accompany elephant, never separate females and female offspring",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-biosecurity-and-herd-management-8"
+      },
+      "type": "single_choice",
+      "prompt": "Какие организационные требования предъявляет руководство EAZA (2020) к перевозке слонов между зоопарками?",
+      "options": [
+        "Одобрение EEP/TAG, предтранспортный скрининг, сопровождение киперов и сохранение семейных групп",
+        "Перевозка любых слонят строго в одиночку без скрининга в ночное время без сопровождения персонала",
+        "Обязательное разлучение матери и дочерей перед переездом для снижения уровня эстрогенов",
+        "Полный отказ от визита принимающей команды и знакомства с привычками слона до погрузки"
+      ],
+      "correct_index": 0,
+      "explanation": "EAZA требует одобрения TAG/EEP, предварительного обследования здоровья (включая оценку рисков), сопровождения знакомых киперов до и после переезда и сохранения материнско-дочерних связей.",
+      "option_notes": [
+        null,
+        "Напротив, киперы принимающего зоопарка заранее знакомятся со слоном, а отправляющие сопровождают его.",
+        "EAZA прямо указывает, что самку и её дочерей нельзя разлучать — они основа семейной группы.",
+        "Предварительный визит и передача рутины ухода — обязательная часть протокола EAZA."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-8-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "с. 226 & Protected contact: every collection with calves must have an EEHV protocol reviewed at least annually; weekly blood PCR & CBC; PC training for blood draw",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+        "reviewed_at": "2026-12-11",
+        "notes": "факты сверены по первоисточникам, 2026-12-11"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/bank/veterinary/eehv-biosecurity-and-herd-management-8"
+      },
+      "type": "single_choice",
+      "prompt": "Что обязано обеспечивать каждое хозяйство с телятами 1–8 лет по стандарту профилактики EAZA (2020)?",
+      "options": [
+        "Отказ от регулярных анализов крови в пользу осмотра языка один раз в три месяца",
+        "Ежедневный профилактический курс ганцикловира всем здоровым взрослым слонам круглый год без перерывов",
+        "Полное исключение любых контактов телят со стадом до достижения ими возраста десяти лет",
+        "Письменный протокол EEHV с ежегодным пересмотром, еженедельную кровь на qPCR/ОАК и тренинг к забору проб"
+      ],
+      "correct_index": 3,
+      "explanation": "EAZA предписывает иметь письменный протокол с ежегодным обновлением, каждую неделю брать кровь на qPCR и ОАК у телят в зоне риска и заранее обучать их добровольному участию в процедурах.",
+      "option_notes": [
+        "Цианоз языка — поздний терминальный признак; скрининг должен выявлять виремию за ≥2 недели до симптомов.",
+        "Ганцикловир токсичен и применяется только в/в при остром заболевании, а не для круглогодичной профилактики.",
+        "Напротив, EAZA (разд. 2.4.5) подчёркивает необходимость жизни телёнка в стаде для социального развития.",
+        null
       ]
     }
   ],

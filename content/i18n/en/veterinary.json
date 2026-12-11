@@ -3166,6 +3166,354 @@
           "Ear veins are highly susceptible to vasculitis, so venous access is carefully preserved via secure catheters."
         ]
       }
+    },
+    {
+      "id": "lsn:vet-eehv-7",
+      "src_hash": "b237becc0a59",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Latency, Reactivation, and Vaccine Prospects",
+        "cards": [
+          {
+            "heading": "Lifelong Latency and Adult Carrier Status",
+            "body": "After primary infection, EEHV does not clear from the host; instead, it establishes lifelong latency, turning adult Asian and African elephants into asymptomatic carriers. Suspected latency sites for EEHV1 include endothelial cells of umbilical cord vessels, whereas salivary glands and gastrointestinal epithelium serve as primary replication targets and shedding routes; in African elephants, quiescent viruses are found in lymphoid lung nodules. Conventional PCR cannot reliably detect latent infections with low viral loads, so surveillance relies on highly sensitive quantitative real-time PCR (qPCR) and serology to identify hidden carriers."
+          },
+          {
+            "heading": "Reactivation Triggers and Viral Shedding",
+            "body": "Latent infections can reactivate under physiological and external stressors: pregnancy (especially the third trimester), weaning, training, husbandry changes, and elevated oxidative stress markers (reactive oxygen species and malondialdehyde). In adult reservoirs, reactivation rarely causes severe disease, typically producing benign oral or vulvar mucosal vesicles and ulcers alongside intermittent shedding in saliva and trunk washes. Longitudinal monitoring shows that elephants in a herd undergo sequential episodes of different types (EEHV1A, 1B, 4, 5), though two strains of the same subtype are never shed simultaneously."
+          },
+          {
+            "heading": "Why No Classic Vaccine Exists and Drug Limits",
+            "body": "No commercial or fully protective EEHV vaccine is available today. Developing a classic live-attenuated or inactivated whole-virus vaccine is impossible because researchers have still not succeeded in propagating EEHV stably in laboratory cell cultures. For the same reason, antiherpesviral drugs cannot be tested directly in vitro. Moreover, genome sequencing revealed that EEHV thymidine kinase and conserved protein kinase share only about 25% amino-acid identity with their human herpesvirus orthologues, explaining why standard human antivirals show unreliable efficacy in advanced clinical cases."
+          },
+          {
+            "heading": "Vaccine Prospects: Glycoproteins gB, gH/gL, and mRNA",
+            "body": "Modern vaccine strategies bypass cell culture using recombinant platforms. Key targets are the major envelope glycoproteins gB, gH, and gL, which mediate viral entry and elicit neutralizing antibodies. Recombinant protein vaccines (gB and gH/gL formulated with Montanide ISA 206 VG or incomplete Freund's adjuvant) and a multivalent mRNA vaccine (encoding gB, gH, gL, and gO) have already induced strong humoral and CD4+ T-cell (Th1/Th2) responses in mice and preliminary elephant trials. LIPS assays help monitor immunity, though true correlates of protection remain to be defined."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-7-01",
+      "src_hash": "cbfc46fe97f7",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where does latent EEHV1 persist in asymptomatic carriers, and why is conventional PCR unsuitable for detecting latency?",
+        "options": [
+          "In umbilical cord vessel endothelium; conventional PCR misses low latent viral loads",
+          "Exclusively in tusk enamel; conventional PCR destroys hard mineralized tissue during sample heating",
+          "Only in mature red blood cells; conventional PCR cannot amplify DNA inside anucleate erythrocytes",
+          "In laryngeal cartilage and pleura; conventional PCR detects virus only postmortem at necropsy"
+        ],
+        "explanation": "Endothelial cells of umbilical cord vessels are suspected latency sites for EEHV1 (whereas salivary glands and GI epithelium serve as replication targets and shedding routes), and conventional PCR lacks the sensitivity of qPCR for low latent loads.",
+        "option_notes": [
+          null,
+          "The virus persists in endothelial and secretory epithelial cells, not mineralized tusk tissue.",
+          "Monocytes—not anucleate red blood cells—carry EEHV in the bloodstream.",
+          "Quantitative qPCR detects asymptomatic shedding and low viremia in living elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-7-02",
+      "src_hash": "8421e12935fb",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What triggers reactivation of latent EEHV in adult carriers, and how does it present clinically?",
+        "options": [
+          "Only sub-zero chilling; it invariably triggers immediate DIC and death within 24 hours",
+          "Pregnancy (third trimester), weaning, stress, and husbandry shifts; mild mucosal ulcers and viral shedding",
+          "Exclusively summer horsefly bites; it causes total trunk paralysis and rapid ear pinna sloughing",
+          "Dietary salt deficiency; it always leads to cecal rupture and massive peritonitis in adults"
+        ],
+        "explanation": "Pregnancy (especially the third trimester), weaning, training, and oxidative stress trigger reactivation; in adult reservoirs it causes only mild oral or vulvar mucosal lesions and shedding.",
+        "option_notes": [
+          "Acute fatal EEHV-HD occurs during primary infection in naive calves, not reactivation in adults.",
+          null,
+          "EEHV spreads via direct contact with mucosal secretions, not biting insect vectors.",
+          "Cecal rupture is linked to sand impaction and colic, not herpesvirus reactivation."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-7-03",
+      "src_hash": "909b9aaede20",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What pattern did longitudinal trunk-wash monitoring reveal about sequential shedding of EEHV types in a herd?",
+        "options": [
+          "Elephants sequentially undergo episodes of different types (1A, 1B, 4, 5), never two of one subtype at once",
+          "A single adult elephant continuously sheds all eight viral strains simultaneously without interruption",
+          "After a single EEHV1A shedding episode, an elephant can never be infected by other EEHV types",
+          "Trunk washes test positive only on the day of death, remaining strictly negative in healthy elephants"
+        ],
+        "explanation": "Longitudinal studies showed herd mates undergo successive episodes of different types (EEHV1A, 1B, 4, 5), while simultaneous shedding of two strains of the same subtype has not been observed.",
+        "option_notes": [
+          null,
+          "Shedding is intermittent, and co-shedding two strains of the same subtype has not been detected.",
+          "Immunity is type-specific: calves surviving EEHV1B later experienced EEHV1A, 4B, and 5.",
+          "Healthy adult carriers intermittently shed virus in trunk washes without clinical signs."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-7-04",
+      "src_hash": "610b8dd2dca5",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is it still impossible to produce a classic live-attenuated or whole-inactivated vaccine against EEHV?",
+        "options": [
+          "Viral DNA degrades completely at room temperature immediately after blood collection",
+          "Elephants completely lack adaptive humoral immunity and cannot produce antibodies",
+          "The virus has not yet been stably propagated in vitro in laboratory cell cultures",
+          "International rules forbid administering any vaccines to either Asian or African elephants"
+        ],
+        "explanation": "Traditional live-attenuated and inactivated vaccines require growing the virus in cell culture, and all attempts to propagate EEHV in vitro have so far failed.",
+        "option_notes": [
+          "Viral DNA is routinely preserved and sequenced from EDTA whole blood and frozen tissues.",
+          "Elephants mount robust antibody and T-cell responses, as demonstrated by ELISA and LIPS.",
+          null,
+          "Zoo elephants are routinely vaccinated, for example with MVA against cowpox."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-7-05",
+      "src_hash": "084fab29c49f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do human antiherpesviral drugs (famciclovir, acyclovir, ganciclovir) show unreliable efficacy against EEHV-HD?",
+        "options": [
+          "EEHV thymidine kinase and protein kinase share only ~25% amino-acid identity with human orthologues",
+          "EEHV completely lacks genes for any viral kinases or its own DNA polymerase",
+          "Elephants cannot absorb these drugs via either intravenous or rectal administration",
+          "Human nucleoside analogues are instantly destroyed in elephant blood by hemoglobin"
+        ],
+        "explanation": "Although EEHV encodes both viral thymidine kinase (TK) and conserved protein kinase (CPK), both share only ~25% amino-acid identity with HSV/HCMV orthologues targeted by those drugs.",
+        "option_notes": [
+          null,
+          "Both kinase genes exist in EEHV genomes, but their sequences are highly divergent.",
+          "Pharmacokinetic studies confirmed penciclovir levels after oral and rectal famciclovir.",
+          "The issue is low enzyme specificity for divergent EEHV kinases, not destruction by hemoglobin."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-7-06",
+      "src_hash": "92be2d5403bb",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which viral proteins and platforms form the basis of modern preclinical EEHV vaccine candidates?",
+        "options": [
+          "Clostridium perfringens toxoid inducing cross-protective immunity against herpesviruses",
+          "Live-attenuated EEHV1A virus passaged in embryonated chicken eggs with added antibiotics",
+          "Only the non-structural DNApol protein without envelope proteins to block viral cell entry",
+          "Recombinant glycoproteins gB, gH/gL, and mRNA (gB, gH, gL, gO) inducing humoral and T-cell immunity"
+        ],
+        "explanation": "Subunit vaccines using envelope glycoproteins gB and gH/gL and multivalent mRNA vaccines (encoding gB, gH, gL, gO) induce strong humoral and CD4+ T-cell (Th1/Th2) responses.",
+        "option_notes": [
+          "Clostridium perfringens is a secondary co-infection in EEHV-HD and provides no antiviral immunity.",
+          "EEHV still cannot be propagated in cell cultures or embryonated eggs.",
+          "DNApol is used in serologic ELISAs to detect shedders rather than as an entry-blocking target.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-eehv-8",
+      "src_hash": "37b89efb393d",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Biosecurity, Quarantine, and Herd Management",
+        "cards": [
+          {
+            "heading": "Sporadic Outbreaks and the Mixed-Species Myth",
+            "body": "Early hypotheses blamed housing Asian elephants alongside African elephants in zoos for EEHV-HD outbreaks. However, genomic subtyping proved that each species carries its own ancient, co-evolved viral strains and that outbreaks are sporadic rather than epidemic, with no evidence of inter-facility spread. Still, moving young elephants under 8–10 years old to a new group increases the risk of encountering an unfamiliar strain after maternal antibodies wane. In small, isolated captive herds, roughly 20% of Asian calves miss early asymptomatic exposure under maternal protection."
+          },
+          {
+            "heading": "Environmental Persistence and Disinfection Limits",
+            "body": "Outside the elephant host, EEHV is fragile and easily inactivated by sunlight and ultraviolet (UV) light, so transmission requires close direct contact with fresh trunk secretions, saliva, urine, feces, or contaminated fomites. WOAH (2021) specifically warns that while 1:10 diluted bleach is commonly used to disinfect surfaces contaminated with most herpesviruses, it has not been proven to inactivate EEHV. Biosecurity therefore relies on daily cleaning, dedicated clothing and equipment in isolation zones, and preventing contact with fresh untreated discharges."
+          },
+          {
+            "heading": "Isolating Sick Elephants Without Separating Mother and Calf",
+            "body": "Under WOAH (2021) sanitary prophylaxis rules, clinically ill elephants in captivity are isolated until clinical signs resolve, but calves must not be separated from their dams unless temporarily necessary for treatment. Prolonged separation increases stress, cuts off nursing, and worsens outcomes. For intensive care and monitoring, calves are trained under protected contact to voluntarily present an ear for blood draws, accept injections, tolerate rectal fluids, and take medications without heavy restraint, while staff use dedicated gear when other susceptible calves are present."
+          },
+          {
+            "heading": "EAZA Herd Protocol, Transfers, and Team Readiness",
+            "body": "EAZA guidelines (2020) require every facility holding calves aged 1–8 years to maintain a written EEHV protocol reviewed at least annually and to collect weekly blood samples for qPCR and CBC. Transfers require EEP/TAG approval, pre-transport health screening, familiar keepers accompanying the elephant, and keeping mother-daughter family units intact. Checking herd serostatus helps avoid placing seronegative calves into carrier herds unmonitored, while teams must run regular drills and keep stocks of famciclovir, plasma, and catheters ready."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-8-01",
+      "src_hash": "6f9d1a824f19",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did molecular subtyping prove about the spread of EEHV-HD between zoos and the role of African elephants?",
+        "options": [
+          "Outbreaks are sporadic with no inter-facility spread, and each species carries its own co-evolved strains",
+          "A single aggressive strain was imported from Africa in 1995 and continues spreading between zoos",
+          "The disease is transmitted exclusively by migratory birds carrying the virus across thousands of miles",
+          "Asian elephants are completely free of EEHV in the wild and catch it only from African herd mates"
+        ],
+        "explanation": "Genomic subtyping invalidated the cross-species and epidemic models: each elephant species carries endemic co-evolved strains, and cases across facilities involve distinct local variants.",
+        "option_notes": [
+          null,
+          "In fact, dozens of distinct EEHV1 strains have been identified across facilities and within India.",
+          "EEHV is a strictly species-specific proboscidean herpesvirus not carried by birds.",
+          "Fatal EEHV-HD and asymptomatic shedding are well documented in wild Asian elephants as well."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-8-02",
+      "src_hash": "b5fdc9248425",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does WOAH (2021) state about EEHV environmental survival and disinfection with 1:10 diluted bleach?",
+        "options": [
+          "The virus survives in dry soil for five years, and only boiling with 1:10 bleach kills it",
+          "The virus is easily inactivated by sunlight and UV, while 1:10 bleach is unproven against EEHV",
+          "UV light activates viral particles, so elephant yards must be kept completely shaded at all times",
+          "A 1:10 bleach solution is officially certified as the only agent that instantly kills EEHV in water"
+        ],
+        "explanation": "According to WOAH, EEHV is easily inactivated outside the host by sunlight and UV light, whereas 1:10 diluted bleach—though common for other herpesviruses—has not been proven to inactivate EEHV.",
+        "option_notes": [
+          "Outside the host, the virus loses infectivity rapidly in sunlight, requiring close contact for spread.",
+          null,
+          "Sunlight and UV light inactivate enveloped herpesviruses rather than activating them.",
+          "WOAH explicitly notes that 1:10 bleach has not been proven to inactivate EEHV."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-8-03",
+      "src_hash": "6370656ec3de",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What critical restriction does WOAH (2021) sanitary prophylaxis place on isolating an EEHV-sick calf?",
+        "options": [
+          "Isolate sick animals until signs resolve, but do not separate calves from dams except briefly for treatment",
+          "Immediately wean and isolate the sick calf from its mother for at least six months with no visual contact",
+          "Isolate only the mother at the far end of the zoo while leaving the sick calf with adult bulls",
+          "Isolation is never permitted under any circumstances, even with confirmed high-level viral shedding"
+        ],
+        "explanation": "WOAH advises isolating clinically ill elephants until resolution of clinical signs, while explicitly stating that calves should not be separated from their dams unless temporarily necessary for treatment.",
+        "option_notes": [
+          null,
+          "Prolonged maternal separation adds stress, cuts off nursing, and worsens prognosis.",
+          "The dam provides essential comfort, milk, and gut flora for an ill calf.",
+          "Isolating clinically ill animals from other susceptible calves is advised until recovery."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-8-04",
+      "src_hash": "f0788507544f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does living in small, isolated captive herds leave roughly 20% of Asian calves vulnerable to severe EEHV-HD?",
+        "options": [
+          "Calves in small groups breathe more slowly, letting the virus replicate faster in the lungs",
+          "In small herds, calves fail to develop a spleen or functional bone marrow megakaryocytes",
+          "Small groups reduce early mild exposure while the calf is still protected by maternal antibodies",
+          "Small enclosures cause mothers to produce milk completely lacking protective immunoglobulins"
+        ],
+        "explanation": "In larger herds calves are more likely to encounter local strains early under maternal antibody cover, whereas small herds delay primary infection until ages 1–4 when maternal immunity has waned.",
+        "option_notes": [
+          "Respiratory rate does not determine susceptibility to EEHV-HD.",
+          "Hematopoietic organs develop normally; vulnerability stems from delayed primary viral exposure.",
+          null,
+          "Colostrum and antibodies are transferred normally, but passive maternal immunity wanes with age."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-8-05",
+      "src_hash": "411091830e5c",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which organizational requirements does EAZA (2020) set for transporting elephants between institutions?",
+        "options": [
+          "EEP/TAG approval, pre-transport health screening, familiar keepers accompanying, and intact female units",
+          "Transporting all calves strictly alone at night without health screening or familiar staff",
+          "Mandatory separation of mothers and daughters before transport to lower estrogen levels",
+          "Forbidding receiving keepers from visiting or learning the elephant's routines prior to loading"
+        ],
+        "explanation": "EAZA mandates TAG/EEP approval, pre-transport health screening, familiar keepers accompanying the elephant, and never separating females from their female offspring.",
+        "option_notes": [
+          null,
+          "Receiving keepers must visit beforehand, and donating keepers must accompany the elephant.",
+          "EAZA states a female and her female offspring should never be separated as the core family unit.",
+          "Pre-transport visits and routine familiarization are mandatory parts of the EAZA protocol."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-8-06",
+      "src_hash": "5c9a97622788",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What must every facility housing calves aged 1–8 years maintain under EAZA (2020) EEHV standards?",
+        "options": [
+          "Replacing routine blood testing with a visual tongue check performed once every three months",
+          "Daily preventive ganciclovir courses for all healthy adult elephants year-round without pause",
+          "Complete exclusion of calves from any contact with the herd until they reach ten years of age",
+          "An annually reviewed EEHV protocol, weekly blood qPCR and CBC, and training for voluntary sampling"
+        ],
+        "explanation": "EAZA requires an EEHV protocol reviewed at least annually, weekly blood sampling for qPCR and CBC in at-risk calves, and protected-contact training for voluntary sampling and treatment.",
+        "option_notes": [
+          "Tongue cyanosis is a late terminal sign; screening aims to catch viremia ≥2 weeks before symptoms.",
+          "Ganciclovir is toxic and reserved for IV treatment of clinical cases, not year-round prophylaxis.",
+          "EAZA (section 2.4.5) stresses that calves must live in a herd for proper social development.",
+          null
+        ]
+      }
     }
   ]
 }
