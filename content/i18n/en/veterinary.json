@@ -2470,6 +2470,354 @@
           "Monitoring heart rate, blood pressure, SpO₂, and EtCO₂ remains essential throughout anesthesia."
         ]
       }
+    },
+    {
+      "id": "lsn:vet-colic-3",
+      "src_hash": "01c81bd1f128",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Colic, Sand Impaction, and Cecal Rupture",
+        "cards": [
+          {
+            "heading": "Elephant GI Anatomy and Causes of Colic",
+            "body": "Elephants are monogastric hindgut fermenters, yet compared with horses they have a proportionally shorter digestive tract, a less capacious cecum (90 ± 10 L), and a wider colon without prominent sacculations (329 ± 30 L). Mean retention time is 38–48 hours in African and 51 hours in Asian elephants consuming 1.5–2% of body weight in dry matter daily. GI disorders are a leading cause of captive mortality. Noninfectious colics stem from sand, clay, feed, or fecal bolus impactions, intestinal torsion, esophageal choke from whole fruit, and molar wear in geriatric elephants; infectious causes include Salmonella, Clostridium, helminths, and EEHV."
+          },
+          {
+            "heading": "Sand Impaction and Cecal Rupture (Teodoro et al., 2023)",
+            "body": "Accidental sand ingestion from enclosures—or pica linked to sodium deficiency—can cause severe intestinal obstruction. In Teodoro et al. (2023), a 39-year-old female African savanna elephant died after 17 days of colic, ventral edema, and anorexia, with a prior history of passing gravel in stool. Necropsy revealed ~10 L of turbid fibrin-rich fluid in the abdomen, a 25-cm transmural tear in the cecal apex, and a 75-cm colonic segment immediately aboral packed with gritty sand and small stones. Rising intraluminal pressure and wall ischemia caused cecal rupture, peritonitis, and endotoxic shock."
+          },
+          {
+            "heading": "Subtle Clinical Signs and Field Diagnostics",
+            "body": "Unlike horses, elephants often display subtle abdominal pain: adults may simply go off feed and act depressed. Typical signs include restlessness, stretching, lifting or crossing a hind leg, bowing posture, abdominal distension, lack of defecation, groaning, tenesmus, and biting or holding the trunk tip in the mouth (which can mimic labor). Healthy Asian elephants defecate 12–20 times daily (5–8 boli each), while African elephants produce up to 100 kg/day. Dry feces suggest dehydration or impaction; mixing feces with water reveals excess sand, alongside rectal exam and ultrasonography."
+          },
+          {
+            "heading": "Medical Therapy, Surgical Limits, and Prevention",
+            "body": "Untreated obstruction rapidly progresses to dehydration, ileus, electrolyte imbalance, endotoxic shock, and death. Medical management relies on analgesics (flunixin meglumine, butorphanol tartrate), fluid therapy, warm water enemas for distal blockages, and mineral oil with bran once pain subsides. Abdominal colic surgery in adult elephants has consistently failed due to massive viscera, poor surgical access, thick skin, and wound dehiscence. Under EAZA guidelines (2020), prevention requires at least 80% forage dry matter, ≤ 20% pellets, gradual 2-week diet transitions, clean feeding pads, and molar checks plus bran, flax, or plant oil for geriatric elephants."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-colic-3-01",
+      "src_hash": "ea6bafcb40ec",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the elephant digestive tract differ from that of horses despite similar hindgut fermentation?",
+        "options": [
+          "It is shorter, with a smaller cecum (90 ± 10 L) and a wider unsacculated colon (329 ± 30 L)",
+          "Elephants have a four-chambered ruminant stomach with a 329-L rumen and retention over 120 hours",
+          "Elephants lack a cecum entirely, so all fiber fermentation takes place inside an enlarged esophagus",
+          "The elephant tract is three times longer than a horse's relative to size with very slow feed passage"
+        ],
+        "explanation": "Like horses, elephants are monogastric hindgut fermenters, but their tract is proportionally shorter, with an average cecal volume of 90 ± 10 L and colonic volume of 329 ± 30 L. Mean retention time (MRT on alfalfa hay) is 38–48 hours in African and 51 hours in Asian elephants.",
+        "option_notes": [
+          null,
+          "Elephants are non-ruminants with a simple stomach and ferment forage in the cecum and colon.",
+          "Elephants do possess a cecum (~90 L), which serves as the first major fermentation site.",
+          "On the contrary, their tract is proportionally shorter, adapted for rapid passage of large volumes of low-quality forage."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-colic-3-02",
+      "src_hash": "0757432b84f9",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What mechanism caused the death of the African savanna elephant with sand impaction (Teodoro et al., 2023)?",
+        "options": [
+          "Impaction of 75 cm of colon raised pressure, causing a 25-cm cecal tear, peritonitis, and shock",
+          "Ingested sand dissolved the gastric mucosa completely and triggered acute esophageal hemorrhage",
+          "Rectal obstruction by a single whole apple caused instantaneous volvulus of the small intestine",
+          "Sand entered the lungs during dust bathing and caused fatal pulmonary edema without gut injury"
+        ],
+        "explanation": "Compacted sand in a 75-cm colonic segment just aboral to the cecum reduced outflow, increasing intraluminal pressure and causing vascular compromise, a 25-cm cecal rupture, peritonitis, and probable endotoxic shock.",
+        "option_notes": [
+          null,
+          "The stomach was not perforated; the primary obstruction and rupture involved the colon and cecum.",
+          "Whole fruit can cause esophageal choke, but in this case compacted sand and small stones obstructed the colon.",
+          "Necropsy revealed ~10 L of turbid fluid and free vegetal digesta inside the peritoneal cavity from cecal rupture."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-colic-3-03",
+      "src_hash": "6bf80c32998c",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do colic signs in adult elephants compare with horses, and what simple test detects sand in feces?",
+        "options": [
+          "Signs are subtler (anorexia, depression); mixing a fecal sample with water reveals excess sand",
+          "Elephants always roll violently louder than horses; sand can only be detected via laparotomy",
+          "Pulse disappears in auricular veins during colic, and sand is diagnosed by checking urine color",
+          "The sole sign is dyspnea in recumbency; fecal sand cannot be found without thoracic radiographs"
+        ],
+        "explanation": "Adult elephants often show subtler abdominal discomfort than horses (going off feed, acting depressed, biting the trunk tip), and mixing feces with water is a simple diagnostic check for excessive sand.",
+        "option_notes": [
+          null,
+          "Signs are typically subtler, and abdominal laparotomy in adults has not been successful.",
+          "Auricular pulse and urine color do not diagnose intestinal sand impaction.",
+          "Thoracic X-rays do not evaluate the colon, whereas fecal sedimentation in water is simple and informative."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-colic-3-04",
+      "src_hash": "acf0af5f3989",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which infectious and age-related factors belong in the differential diagnosis of elephant colic?",
+        "options": [
+          "Salmonella, Clostridium, helminths, and EEHV, plus molar wear or loss in geriatric elephants",
+          "Only rabies virus and seasonal shedding, because bacteria and teeth do not affect the gut",
+          "Exclusively congenital absence of a gallbladder, which always triggers peritonitis in elephants",
+          "Only vitamin C deficiency in adult bulls during musth without involvement of bacterial toxins"
+        ],
+        "explanation": "Elephant colic can result from infectious agents (Salmonella, Clostridium, helminths, EEHV) as well as noninfectious factors such as poor chewing from molar wear or loss in older elephants.",
+        "option_notes": [
+          null,
+          "Molar loss increases fecal fiber length and causes constipation/colic, while bacterial enteritis can be rapidly fatal.",
+          "Elephants naturally lack a gallbladder; this normal anatomy does not cause colic.",
+          "Clostridial enteritis (e.g., C. perfringens beta-2 toxin) and EEHV are important infectious causes of colic."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-colic-3-05",
+      "src_hash": "695625f11a01",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the prognosis of abdominal colic surgery in adult elephants, and how is medical therapy approached?",
+        "options": [
+          "Adult surgeries have been fatal (massive viscera, thick skin, dehiscence); treatment uses analgesics, fluids, oil, and enemas",
+          "Laparotomy succeeds in 90% of adult elephants, so analgesics and enemas are never used for impactions",
+          "Instead of pain relief or fluids, elephants are kept under etorphine for three days to relax the bowel",
+          "Any sand impaction requires immediate cecal resection performed under local anesthesia alone"
+        ],
+        "explanation": "According to Fowler's ZAWM, abdominal surgeries in adult elephants have been unsuccessful due to massive viscera, difficult access, tough skin, and dehiscence; early medical therapy uses flunixin or butorphanol, fluids, mineral oil with bran, and warm water enemas.",
+        "option_notes": [
+          null,
+          "In reality, surgical colics such as torsions or strangulations in adult elephants have all been fatal.",
+          "Prolonged opioid anesthesia impairs gut motility and causes hypoxemia; flunixin or butorphanol are used for pain.",
+          "Cecal resection in an adult elephant is not viable and cannot be performed under local anesthesia."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-colic-3-06",
+      "src_hash": "e2e7875fb7ec",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which feeding practices in EAZA guidelines (2020) reduce the risk of colic and constipation in captive elephants?",
+        "options": [
+          "At least 80% forage, ≤ 20% pellets, 2-week diet transitions, dental checks, and bran or oil for geriatrics",
+          "Switching to 80% concentrated pellets and whole fruits with abrupt hay changes over a single day",
+          "Feeding exclusively directly on loose sandy soil without troughs to promote natural molar wear",
+          "Eliminating all roughage in elderly elephants and replacing it with high-moisture poor-quality haylage"
+        ],
+        "explanation": "EAZA recommends ≥ 80% forage dry matter, ≤ 20% pellets, gradual two-week diet transitions, avoiding feeding off sand, and for geriatric elephants, molar checks, chopped hay, and bran, flax seeds, or plant oil.",
+        "option_notes": [
+          null,
+          "Excess concentrates and abrupt diet changes trigger colic, while whole fruits can cause esophageal obstruction.",
+          "Feeding directly on sandy substrate is a key risk factor for colonic sand impaction.",
+          "Improper haylage risks clostridial botulism, and adequate fiber remains essential for hindgut function."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-orphans-4",
+      "src_hash": "45d3ec3a597e",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Orphan Rearing: Colostrum, Formulas, and Biochemistry",
+        "cards": [
+          {
+            "heading": "First Hours: Colostrum, Plasma, and Passive Immunity",
+            "body": "Elephant gestation lasts 20–22 months; birth weight averages 100–120 kg in African and 90–110 kg in Asian calves (~0.9 m height). Within the first 6–12 hours (and no later than 24 hours), a calf should receive 2–10 L of elephant colostrum (≤ 0.5 L per feeding). If unavailable, frozen elephant plasma (−20 °C for 6 months, −70 °C for 12 months) from a healthy, EEHV-PCR-negative, non-maternal donor is given orally within 24 hours or IV (20–80 ml/kg over 2–4 days; 2–8 L per 100 kg). Although Takehana et al. (2020) note transplacental IgG transfer in Asian elephants, FPT is still monitored via total protein and globulins."
+          },
+          {
+            "heading": "Milk Replacers, Caloric Needs, and Transfaunation Errors",
+            "body": "Elephant milk differs sharply from cow milk in carbohydrates, lipid droplets, fatty acids, and high glucosamine, with fat (4–12%) rising up to 30 months of lactation. Hand-rearing uses specialized formulas (Grober Asian 1,215 kcal/L, African 750 kcal/L; a 2/3 horse-type albumin + 1/3 cow-type casein blend; or Enfamil 666 kcal/L). A 100-kg calf needs 6,000–8,000 kcal/day (5–6.6 L Grober Asian or 9–12 L Enfamil) to gain 0.5–1.4 kg/day. Formula is warmed to ~29.4 °C without microwaving, fed every 1–2 hours, refrigerated ≤ 48 hours, and bottles boiled after rinsing all soap. Adding adult feces to milk is contraindicated: stomach acid kills microbes and random bacteria cause enteritis; natural transfaunation occurs via the birth canal and herd contact."
+          },
+          {
+            "heading": "Hidden Malnutrition and Biochemistry (Takehana et al., 2020)",
+            "body": "In Takehana et al. (2020), a hand-reared Asian calf given only 12.5 ml of colostrum, then hourly goat milk (with rice water/boiled banana, and 75% goat milk + 25% artificial formula from 3 months), showed normal weight and height growth. Yet blood biochemistry revealed hidden malnutrition, low immune status, and suppressed bone metabolism compared with mother-reared calves: low total cholesterol (37–49 vs. 65–95 mg/dL), elevated BUN (9.9–13.1 vs. 3.9–5.2 mg/dL from protein catabolism), low total protein (6.0–6.6 vs. 7.2–8.6 g/dL), very low γ-globulins (0.22–0.37 vs. 0.94–2.46 g/dL), and low bone markers (ALP3, TRAP5b). Per Fowler & Mikota Ch. 25, healthy elephants have higher total protein (6–12 g/dL) and globulins (3.7–6.5 g/dL) than horses."
+          },
+          {
+            "heading": "Nursery Social Care and EEHV Threat",
+            "body": "EAZA and ECI consider bottle feeding a last resort after 72-hour attempts with the dam or a lactating surrogate; very few bottle-raised elephants have reached puberty. Calves under 3 months need 24-hour companionship from multiple caregivers (to prevent separation anxiety and feed refusal) and transfer to a herd with other elephants. The top threat is EEHV-HD: peaking at 1–3 years in Asian calves (risk up to 8–15 years), it kills up to 85% of clinical cases within 1–5 days (Takehana's calf died suddenly of EEHV1A at 14 months). Because viremia rises at least 2 weeks before clinical signs (lethargy, colic, head/trunk edema, tongue cyanosis), EAZA recommends weekly blood PCR screening."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-orphans-4-01",
+      "src_hash": "427e527812d6",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the correct protocol for administering colostrum and donor plasma to a newborn elephant calf?",
+        "options": [
+          "2–10 L colostrum within 6–12 h (max 24 h); if absent, EEHV-PCR-negative non-maternal plasma at 20–80 ml/kg IV",
+          "No more than 15 ml of colostrum on day three; plasma is collected only from the dam without herpesvirus testing",
+          "20 L of whole cow milk in a single tube feeding, because intestinal immunoglobulin absorption lasts 7 days",
+          "Plasma administration is contraindicated during the first week, so only plain saline is given intravenously"
+        ],
+        "explanation": "Newborns require 2–10 L of elephant colostrum within 6–12 hours (no later than 24 hours, ≤ 0.5 L per feed). If unavailable, frozen plasma from a healthy, EEHV-PCR-negative, non-maternal donor is used to avoid isoantibodies.",
+        "option_notes": [
+          null,
+          "Only 12.5 ml of colostrum in Takehana et al. (2020) proved severely insufficient; maternal plasma risks isoantibodies and EEHV PCR is mandatory.",
+          "A calf rarely drinks more than 0.5 L per feeding, and prime absorption closes within 6–24 hours.",
+          "In suspected failure of passive transfer (FPT), elephant plasma is the fluid of choice."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-orphans-4-02",
+      "src_hash": "5be54db6f5d6",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the daily energy requirement for a 100-kg calf and the rules for formula preparation?",
+        "options": [
+          "6000–8000 kcal/day; warm to ~29.4 °C without microwaving, feed every 1–2 h, boil soap-free bottles",
+          "1500 kcal/day given once daily straight from the refrigerator to prevent overfeeding the neonate",
+          "Boil formula in a microwave before each 8-hour feeding and store mixed batches at room temperature for a day",
+          "20 000 kcal/day from day one; wash bottles with concentrated soap without rinsing before feeding"
+        ],
+        "explanation": "A 100-kg calf requires 6000–8000 kcal/day (5–6.6 L Grober Asian or 9–12 L Enfamil). Formula is warmed to ~29.4 °C without a microwave (to avoid hot spots), fed every 1–2 hours, refrigerated ≤ 48 hours, and bottles thoroughly rinsed of soap.",
+        "option_notes": [
+          null,
+          "1,500 kcal/day is 4–5 times below requirement, and cold milk is unsuitable for neonates.",
+          "Microwaving creates hot spots, and formula left at room temperature over 1 hour must be discarded.",
+          "20,000 kcal/day is for a 200-kg calf, and soap residue in bottles causes diarrhea."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-orphans-4-03",
+      "src_hash": "7d9989811623",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do EAZA guidelines (2020) advise against adding adult elephant feces to milk replacer to establish gut flora?",
+        "options": [
+          "Stomach acid kills the microbes and random bacteria cause enteritis; natural flora comes from birth and the herd",
+          "Adult elephant feces contain excess glucosamine that blocks lipid absorption in the small intestine",
+          "Beneficial hindgut microbes survive only in boiling water, so they must be given solely with rice broth",
+          "Elephant calves remain sterile for life and do not require gut microbiota to digest plant fiber"
+        ],
+        "explanation": "Because elephants are hindgut fermenters, microbes added to milk pass through low stomach pH and die, while random bacteria can trigger intestinal issues; natural transfaunation begins at birth and continues through herd contact.",
+        "option_notes": [
+          null,
+          "High glucosamine is a feature of natural elephant milk, not adult feces.",
+          "Boiling kills microorganisms; rice water is used to alleviate diarrhea, not for transfaunation.",
+          "Hindgut microbiota is essential for herbivorous digestion and is acquired naturally at birth and from herd mates."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-orphans-4-04",
+      "src_hash": "fd753d04d86a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did blood biochemistry reveal in the 'normally growing' goat-milk-fed calf in Takehana et al. (2020)?",
+        "options": [
+          "Despite normal weight/height: low cholesterol, high BUN, very low γ-globulins, and low ALP3 and TRAP5b",
+          "Excess energy intake, doubled γ-globulin levels, and accelerated bone mineralization via ALP3",
+          "Complete match of all blood values with mother-reared calves except a slight drop in red blood cells",
+          "High total protein of 12 g/dL and zero BUN caused by excessive protein supplementation in the diet"
+        ],
+        "explanation": "Although body weight and withers height were normal, blood chemistry showed malnutrition (low t-Cho, elevated BUN from protein catabolism), extremely low γ-globulins, and suppressed bone metabolism markers (ALP3, TRAP5b).",
+        "option_notes": [
+          null,
+          "In fact, energy intake was low, γ-globulins were extremely low (0.22–0.37 g/dL), and bone markers were reduced.",
+          "Normal anthropometry masked severe biochemical abnormalities compared with control calves.",
+          "Total protein was lower (6.0–6.6 vs. 7.2–8.6 g/dL in controls), whereas BUN was elevated."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-orphans-4-05",
+      "src_hash": "af7a3cb3e8e1",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are multiple rotating caregivers assigned to an orphan elephant calf under three months of age?",
+        "options": [
+          "To provide round-the-clock care and prevent separation anxiety or feed refusal while preparing for herd integration",
+          "To accustom the calf to total social isolation and prevent any contact with other elephants",
+          "So one primary keeper feeds the calf once daily while others only clean the enclosure in their absence",
+          "So the calf avoids bottle attachment and switches to eating dry hay independently at two weeks"
+        ],
+        "explanation": "Limiting care to one or two people stresses staff and can cause separation anxiety and feed refusal if they leave; solitary rearing causes complications, so transfer to a herd with other elephants is also prioritized.",
+        "option_notes": [
+          null,
+          "Raising a single calf away from other elephants is discouraged and leads to later complications.",
+          "Calves under 3 months require hourly feeding and constant 24-hour companionship.",
+          "Milk replacer remains essential for many months before transition to solid forage."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-orphans-4-06",
+      "src_hash": "d5fc39f36c26",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is weekly blood PCR screening for EEHV critical when raising Asian elephant calves?",
+        "options": [
+          "Viremia rises ≥ 2 weeks before clinical signs, and the disease kills up to 85% of sick calves in 1–5 days",
+          "EEHV is transmitted only monthly by tick bites and causes mild nasal discharge without mortality",
+          "Blood PCR completely replaces colostrum and protects the newborn from failure of passive transfer",
+          "Clinical signs (tongue cyanosis and head edema) appear six months before virus enters the bloodstream"
+        ],
+        "explanation": "EEHV-HD peaks at 1–3 years (risk up to 8–15 years), carries ~85% mortality once clinical signs appear, and kills within 1–5 days. Because viremia rises at least 2 weeks before clinical signs, weekly blood PCR allows early treatment.",
+        "option_notes": [
+          null,
+          "EEHV spreads via direct contact with saliva, trunk secretions, and feces, causing acute fatal hemorrhagic disease.",
+          "PCR is a diagnostic test for early viremia detection and does not replace colostral immunoglobulins.",
+          "On the contrary, viremia precedes clinical signs by at least two weeks."
+        ]
+      }
     }
   ]
 }
