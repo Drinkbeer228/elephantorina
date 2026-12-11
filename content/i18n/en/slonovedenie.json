@@ -8171,6 +8171,1050 @@
         ]
       },
       "src_hash": "869c71739321"
+    },
+    {
+      "id": "lsn:slon-4-6",
+      "src_hash": "76426f669f0a",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Language of Scents and Jacobson's Organ",
+        "cards": [
+          {
+            "heading": "Main Olfactory System and the Trunk",
+            "body": "Elephants have only two nasal passages in the skull—a narrow dorsal one and a wider ventral one—leading to an enormous ethmoid labyrinth. An African elephant has 7 medial endoturbinals (8 olfactory plates) and 9 sinuses, while an Asian elephant has 7 endoturbinals and 32 ectoturbinals that increase in number with age. Inhaled air is warmed along the trunk to roughly 37 °C. The trunk tip lacks Meissner corpuscles, yet it is packed with vibrissae and trigeminal nerve endings that detect harsh irritants such as chili pepper. By lifting the trunk in an S-shape ('periscope sniff'), an elephant locates where a wind-borne scent is coming from."
+          },
+          {
+            "heading": "Jacobson's Organ and the Flehmen Response",
+            "body": "A second olfactory system, the vomeronasal organ (Jacobson's organ), detects heavy, low-volatility pheromones. In an adult Asian elephant, it consists of two tubes 12–15 cm long and 1–2 cm wide with ducts 15–20 cm long opening on the roof of the mouth. During a flehmen response, the elephant touches urine or secretions with its trunk tip and places the sample onto the openings of Jacobson's organ. Acidic trunk mucus contains odorant-binding proteins (OBPs) that release the pheromone from urinary albumin, carry it to the receptors, and clear away excess molecules."
+          },
+          {
+            "heading": "Urinary and Temporal Gland Pheromones",
+            "body": "Before ovulation, female Asian elephants release increasing amounts of the urinary pheromone (Z)-7-dodecen-1-yl acetate, allowing bulls to track impending fertility. This compound is absent in African elephant urine, although African bulls also test female urine using another, still unidentified cue. The temporal gland between the eye and ear differs across species: in Asian elephants it secretes mainly in musth bulls, whereas in African elephants females also secrete year-round when aroused or greeting. Young Asian bulls produce sweet-smelling 'honey musth,' while older bulls release acrid frontalin—which attracts preovulatory females but is avoided by pregnant ones."
+          },
+          {
+            "heading": "Social Memory and Scent-Based Threat Recognition",
+            "body": "Chemical cues from urine, dung, breath, temporal glands, and interdigital glands convey individual identity, kinship, sex, and physiological state. In Amboseli, researchers moved fresh urine samples from known females ahead of the traveling group. Elephants spent more time investigating urine from a relative walking behind them than one walking ahead, showing that the unexpected location violated their expectations. They can continuously track the positions of at least 17 other group females out of sight. By scent on worn clothing alone, Amboseli elephants also distinguished Maasai men from Kamba farmers and fled from the higher-risk group."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-6-01",
+      "src_hash": "eed542099145",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is an elephant's olfactory labyrinth structured compared with other mammals?",
+        "options": [
+          "An Asian elephant has 7 inner and 32 outer turbinals, and their number increases with age",
+          "Both elephant species have only a single olfactory plate and three nasal passages like all mammals",
+          "Outer turbinals are present only in newborn calves and disappear by adulthood",
+          "There are no olfactory plates at all, because all scent analysis happens exclusively in the trunk tip"
+        ],
+        "explanation": "An elephant's olfactory system is extraordinarily complex: Asian elephants have 7 inner and 32 outer turbinals (increasing with age), while African elephants have 7 inner turbinals (8 plates) and 9 sinuses.",
+        "option_notes": [
+          null,
+          "Elephants have only two nasal passages and dozens of olfactory plates.",
+          "On the contrary, the number of outer turbinals increases as the skull matures.",
+          "The trunk tip collects samples, while the main receptors sit in the nasal cavity and Jacobson's organ."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-6-02",
+      "src_hash": "de55c00e0240",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What exactly does an elephant do during a flehmen response?",
+        "options": [
+          "Lifts the trunk high in an S-shape to catch wind-borne scents",
+          "Touches urine or secretions with the trunk tip and transfers the sample to the openings of Jacobson's organ on the palate",
+          "Expels air forcefully through the trunk to clear dust from the nostrils",
+          "Draws water from the pharyngeal pouch and sprays it over the ears"
+        ],
+        "explanation": "During flehmen, the elephant picks up a liquid sample on the trunk tip and places it onto the paired ductal orifices of the vomeronasal organ in the roof of the mouth.",
+        "option_notes": [
+          "That describes a periscope sniff used to detect airborne odors.",
+          null,
+          "Forcefully clearing the trunk is a blow, not flehmen.",
+          "Drawing water from the pharyngeal pouch is used for drinking and cooling."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-6-03",
+      "src_hash": "947e2ca8bdc1",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What role do acidic trunk mucus and its odorant-binding proteins (OBPs) play when testing urine?",
+        "options": [
+          "They neutralize all odors so they do not irritate the trigeminal nerve",
+          "They release the pheromone from urinary protein, carry it to receptors, and clear away excess",
+          "They stain urine trails dark so other bulls can see the mark",
+          "They turn the pheromone into a gas that the elephant immediately exhales"
+        ],
+        "explanation": "Acidic trunk mucus helps free the pheromone from urinary albumin, while odorant-binding proteins shuttle it to Jacobson's organ receptors and remove excess molecules.",
+        "option_notes": [
+          "Mucus facilitates delivery of the chemical signal rather than blocking it.",
+          null,
+          "Dark staining on the inner hind legs during musth comes from continuous urine dribbling, not trunk mucus.",
+          "Jacobson's organ processes low-volatility molecules in liquid form rather than gases."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-6-04",
+      "src_hash": "2546562ea1e4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the urinary ovulation cue differ between female Asian and African elephants?",
+        "options": [
+          "Asian females release (Z)-7-dodecen-1-yl acetate, whereas African females lack this compound in their urine",
+          "Both species release the exact same compound, but African bulls cannot detect it",
+          "In African elephants, ovulation is signaled only through ear secretions, never urine",
+          "Asian bulls detect ovulation solely by sound without testing urine"
+        ],
+        "explanation": "The pheromone (Z)-7-dodecen-1-yl acetate is confirmed in preovulatory Asian elephant urine but is absent in African elephants, even though African bulls also inspect female urine for another, still unidentified signal.",
+        "option_notes": [
+          null,
+          "African bulls actively test female urine and perform flehmen, responding to a different chemical cue.",
+          "African bulls routinely inspect female urine and genitals.",
+          "On the contrary, Asian bulls monitor approaching ovulation specifically via female urine."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-6-05",
+      "src_hash": "93d601a52125",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do female Asian elephants respond to the pheromone frontalin from an adult musth bull's temporal gland?",
+        "options": [
+          "All females flee from it regardless of reproductive state",
+          "Preovulatory females are attracted, luteal-phase females are indifferent, and pregnant females avoid it",
+          "Only pregnant females approach the source of frontalin",
+          "Frontalin is secreted only by females during greeting ceremonies"
+        ],
+        "explanation": "Female responses to frontalin depend on their estrous phase: follicular-phase females are attracted, luteal-phase females are indifferent, and pregnant females avoid it.",
+        "option_notes": [
+          "The response is selective and depends on the female's hormonal state.",
+          null,
+          "Pregnant females actually avoid frontalin.",
+          "Frontalin is produced in the temporal glands of mature bulls in musth."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-6-06",
+      "src_hash": "72056047384e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did urine-relocation experiments with known females in Amboseli demonstrate?",
+        "options": [
+          "Elephants cannot recognize individual urine scents unless they see the female",
+          "Elephants track the locations of at least 17 group females in memory and are surprised when a relative walking behind leaves a scent ahead",
+          "Elephants care only about strangers' urine and ignore samples from their own family",
+          "Urine scent tells elephants only the species, never the individual"
+        ],
+        "explanation": "Elephants spent longer investigating urine from a relative walking behind them because finding her scent ahead violated their mental map, showing they track at least 17 companions by scent.",
+        "option_notes": [
+          "The study proved the opposite: individual scent recognition works even out of sight.",
+          null,
+          "Urine from absent or unexpectedly located relatives drew strong interest.",
+          "Knowing who was ahead or behind required individual identification."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-4-7",
+      "src_hash": "cbcac3953cac",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Threats, Hierarchy, and Reconciliation",
+        "cards": [
+          {
+            "heading": "Hierarchy by Age, Not Inheritance",
+            "body": "Female elephant families do not have hereditary clans like baboons or spotted hyenas, where daughters inherit their mother's rank. Kinship has almost no effect on status: hierarchy within a family is ordered by age and body size, and younger females rarely win against older ones. The group is led by the matriarch, usually the oldest female. In disputes between families, larger groups and families with older matriarchs win more often: in Amboseli, elephants from families with an older leader won in 76.7% of such encounters. Yet daily life within the family remains mostly peaceful and egalitarian, without reproductive suppression of younger females."
+          },
+          {
+            "heading": "Threat Displays vs. a Real Charge",
+            "body": "Because of their huge weight and dangerous tusks, elephants try to settle disputes without fighting. A direct stare, a step forward, standing tall, and ears spread wide or folded horizontally are often enough. Behavior also separates a mock charge from a real one. In a mock charge, an elephant rushes forward with ears spread, head high, and trunk extended, usually trumpeting loudly and stopping short in a cloud of dust. In a real charge, the elephant tucks its trunk under its head to protect it and strike with its tusks, keeps its ears close to the head, and usually runs silently to make contact."
+          },
+          {
+            "heading": "Males: Sparring and the Musth Rank Reversal",
+            "body": "Outside the breeding state, relationships among adult bulls are calm, and rank depends on age and body size. Young and adult males often test their strength in friendly sparring, intertwining trunks and pushing heads together without serious injury. Musth changes everything: this annual hormonal surge brings high testosterone, swollen temporal glands, and constant urine dribbling. Musth overturns the usual order: even a smaller bull in musth outranks any non-musth bull, no matter how large. Serious, dangerous tusk duels occur mainly between evenly matched bulls in musth."
+          },
+          {
+            "heading": "Submission, Consolation, and Reconciliation",
+            "body": "To avoid a blow, a subordinate elephant tries to look smaller by holding its head below shoulder level, flattening its ears, turning away, and walking off while looking back over its shoulder. Within a family or when close groups meet, a subordinate may back toward a higher-ranking individual as a sign of appeasement and respect. If a harsh clash such as pushing or tusking does occur inside a family, the victim roars loudly, drawing relatives over. Reconciliation often follows: a third party, usually the matriarch or a close female associate, approaches from the side, rumbles softly, lifts her ears, and reaches out with her trunk to console the victim. Such reconciliation has not been described between adult males."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-7-01",
+      "src_hash": "0dc25b4c8387",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What determines a female's dominance rank within an elephant family?",
+        "options": [
+          "Age and body size",
+          "The mother's clan rank regardless of the daughter's age",
+          "The number of calves born in the current season",
+          "The tusk length of her sire"
+        ],
+        "explanation": "Unlike baboons and spotted hyenas, female elephants do not inherit rank along matrilines; status within the family is determined by age and body size.",
+        "option_notes": [
+          null,
+          "Hereditary matrilineal ranks occur in some primates and hyenas, not in elephants.",
+          "The number of calves does not set dominance rank within a family.",
+          "Adult males do not live permanently in family groups and do not pass status to daughters."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-7-02",
+      "src_hash": "de8515b90fba",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which elephant families more often win inter-family disputes in Amboseli?",
+        "options": [
+          "Families with the youngest and fastest females",
+          "Small families of two or three individuals",
+          "Larger families and families led by an older matriarch",
+          "Families temporarily joined by a young bull"
+        ],
+        "explanation": "Observations in Amboseli showed that winners typically came from larger families and from groups led by an older matriarch (76.7% of cases).",
+        "option_notes": [
+          "A leader's age and experience, rather than youth, confer an advantage in inter-family disputes.",
+          "Larger families generally outrank smaller ones in resource competition.",
+          null,
+          "Inter-family rank depends on family size and the age of its matriarch."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-7-03",
+      "src_hash": "671c90d1b41a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How can a real elephant charge be distinguished from a mock charge?",
+        "options": [
+          "The elephant runs with ears spread, trunk extended, and trumpets loudly",
+          "The elephant tucks its trunk under its head, holds its ears close, and usually runs silently",
+          "The elephant stops at a safe distance and kicks dust toward the target",
+          "The elephant slowly backs away while shaking its head from side to side"
+        ],
+        "explanation": "In a real charge, the elephant tucks its vulnerable trunk under its head so the tusks strike first, keeps its ears close to the head, and charges without trumpeting.",
+        "option_notes": [
+          "Widely spread ears, an extended trunk, and loud trumpeting are typical of a mock charge.",
+          null,
+          "Stopping short of the target while kicking dust is a classic ending of a mock charge.",
+          "Backing away signals retreat or submission rather than an attack."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-7-04",
+      "src_hash": "4393c1d1223c",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does musth change dominance hierarchy among adult males?",
+        "options": [
+          "A musth bull gives way to all older bulls",
+          "Rank order stays unchanged and still depends only on body mass",
+          "Even a smaller bull in musth dominates a larger bull not in musth",
+          "Musth ends all competition and bulls stay together peacefully"
+        ],
+        "explanation": "Musth dramatically raises a bull's status: with rare exceptions, a musth male of any size outranks all non-musth males.",
+        "option_notes": [
+          "On the contrary, older non-musth bulls back down before a musth bull.",
+          "Size and age govern rank outside musth, but musth temporarily overrides that rule.",
+          null,
+          "The most serious and dangerous fights happen precisely between bulls in musth."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-7-05",
+      "src_hash": "9ea0f3bcfb08",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which behavior signals submission and an effort to avoid a clash?",
+        "options": [
+          "Holding the head below shoulder level, flattening the ears, and retreating while looking back",
+          "Standing on a fallen log with ears spread wide",
+          "Abruptly shaking the head and swinging the trunk toward an opponent",
+          "Bashing bushes and tusking the ground in front of a rival"
+        ],
+        "explanation": "A subordinate elephant tries to appear smaller by lowering its head below shoulder level, flattening its ears, and moving away while glancing back over its shoulder.",
+        "option_notes": [
+          null,
+          "Climbing onto an elevated object to look taller is a threat display, not submission.",
+          "A forward trunk swing and head shake express irritation or threat.",
+          "Bush-bashing and tusking the ground are displays of strength typical of rival bulls."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-7-06",
+      "src_hash": "62b9a3f8e6e1",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does reconciliation typically occur after a serious clash within an elephant family?",
+        "options": [
+          "Participants split into separate groups and avoid contact for weeks",
+          "The matriarch or a close female approaches from the side, rumbles, and reaches out with her trunk to console the victim",
+          "The losing elephant must bring a branch in its trunk to the winner",
+          "The same reconciliation regularly occurs between adult bulls after a duel"
+        ],
+        "explanation": "Inside a family, reconciliation is usually initiated by a third party—such as the matriarch or a close associate—who approaches softly rumbling and touching the victim with her trunk.",
+        "option_notes": [
+          "After a clash inside a family, relatives instead gather around the distressed individual.",
+          null,
+          "Bringing branches as a reconciliation ritual is not described in the sources.",
+          "According to Amboseli observations, such reconciliation does not occur between adult males."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-4-8",
+      "src_hash": "ca2f5067f8b4",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Fission-Fusion Society",
+        "cards": [
+          {
+            "heading": "Six Circles of Elephant Society",
+            "body": "African elephant life follows a fission-fusion system in which groups constantly split and reunite. In Amboseli, researchers recognize six tiers of social closeness. At the center is a mother with her dependent calves. Next is the family unit of related females and their offspring (numbering 9–10 individuals in the early years of the Amboseli study and later growing to 18 or more). Beyond that sit the bond group of closely associated families, the clan (families sharing a dry-season range), the subpopulation, and the whole population. Among forest and Asian elephants, families are usually smaller and large multi-family aggregations are rare."
+          },
+          {
+            "heading": "Kinship, Friendship, and Adopted Families",
+            "body": "Female savanna elephants usually stay in their natal family for life and inherit mitochondrial DNA along the maternal line. During temporary family splits, females stay with their closest maternal kin: pairs spending more than 90% of their time together have a genetic relatedness of 0.39 (mothers, daughters, and sisters), compared with about 0.14 across the whole family. However, up to 10% of Amboseli families include unrelated female immigrants—most often survivors of poaching. There is also a rare case of pure friendship: females Delia and Quilla left their original families to form a new family together."
+          },
+          {
+            "heading": "Why Groups Split and Merge",
+            "body": "Group composition shifts with climate, demography, and experience. In the dry season, elephants split into small families to reduce competition for food. In the wet season, abundant grass lets them gather in huge herds: in May 1981, an aggregation of 550 elephants—over 90% of the Amboseli population—was recorded. While families in Lake Manyara stayed rigidly stable for decades, Amboseli families split and merge flexibly. Losing a matriarch or suffering heavy culling (as in Sengwa, where around 1400 elephants were culled between 1978 and 1986) breaks old alliances, forcing survivors to bond with non-relatives."
+          },
+          {
+            "heading": "Males: Stepping into Independence",
+            "body": "Young males leave their family unit between 8 and 16 years of age (10–15 years in earlier estimates). It was long assumed they were forced out, but decades of observation show this is a gradual, self-driven transition. During sexually inactive periods, adult bulls retreat to dedicated 'bull areas,' living alone or in small groups, often near paternal or maternal kin. Males under 20 prefer smaller groups where they can find 1–2 peers for safe sparring. By dispersing and mating across multiple families, males drive gene flow between groups."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-8-01",
+      "src_hash": "af80615ebc36",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which tier in Amboseli's elephant hierarchy groups families that share a dry-season home range?",
+        "options": [
+          "Bond group",
+          "Clan",
+          "Family unit",
+          "Subpopulation"
+        ],
+        "explanation": "In Amboseli, a clan consists of families that peacefully share the same dry-season range, even if they do not perform intense greeting ceremonies with one another.",
+        "option_notes": [
+          "A bond group links closely related or friendly families with frequent greetings and coordinated movements.",
+          null,
+          "A family unit is the core group of related females and their immature offspring.",
+          "A subpopulation is a broader division, such as central versus peripheral parts of the population."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-8-02",
+      "src_hash": "43040ed45aba",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the social structure of forest and Asian elephants typically differ from that of African savanna elephants?",
+        "options": [
+          "Their families are usually smaller, and large multi-family aggregations are rare",
+          "They live strictly solitary lives and never form family units",
+          "Adult bulls lead all their family herds",
+          "Their families never split even in the severest droughts"
+        ],
+        "explanation": "In forest and Asian elephants, both sexes may disperse from their natal group, resulting in smaller family units while bond-group and clan tiers are rare or absent.",
+        "option_notes": [
+          null,
+          "Females and calves in both species still live in family units.",
+          "Across all elephant species, family units are centered on females and calves led by an older female.",
+          "Group cohesion varies with ecological conditions and group composition."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-8-03",
+      "src_hash": "784d139e63c1",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Whom does a female savanna elephant stay with most closely when a family unit temporarily splits?",
+        "options": [
+          "Random females from a neighboring clan",
+          "Young independent bulls",
+          "Her closest maternal kin (mother, daughters, sisters)",
+          "She always leaves to forage completely alone"
+        ],
+        "explanation": "Genetic analysis in Amboseli showed that during temporary family fissions, first-order maternal relatives stay together, reaching a relatedness of 0.39.",
+        "option_notes": [
+          "Temporary splits keep closest kin together rather than pairing with distant clans.",
+          "Adult bulls only join female groups temporarily and do not form their core.",
+          null,
+          "Solitary females are exceedingly rare in Amboseli, usually limited to sick, very old, or estrous individuals."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-8-04",
+      "src_hash": "5926146867cd",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the group size of savanna elephants change between the dry and wet seasons?",
+        "options": [
+          "In the wet season herds split into pairs because of mud",
+          "In the dry season elephants split into small families, while in the wet season they gather in large aggregations",
+          "Group size does not depend on season or rainfall",
+          "In the dry season all families merge into one giant herd near swamps"
+        ],
+        "explanation": "When food is scarce, elephants split into small families to reduce competition; when rains bring abundant grass, they gather in large aggregations for social interaction and mate choice.",
+        "option_notes": [
+          "Abundant wet-season forage actually enables large groups to feed together with low competition.",
+          null,
+          "Thirty years of Amboseli records show a clear seasonal shift in group size.",
+          "Groups of over 60 elephants are rare during the dry season in Amboseli."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-8-05",
+      "src_hash": "7e4b6c4a7aeb",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the Sengwa elephant population in Zimbabwe reveal after heavy culling in 1978–1986?",
+        "options": [
+          "Surviving elephants stopped socializing altogether",
+          "Kinship ties inside all groups grew stronger",
+          "The population rebuilt its original clans within a single year",
+          "Destruction of original families forced surviving females to bond with unrelated elephants"
+        ],
+        "explanation": "After culling removed roughly 75% of the population (around 1400 elephants) and wiped out whole families, surviving females formed coordinated partnerships with unrelated females.",
+        "option_notes": [
+          "Elephants did not become solitary; instead, they formed new social partnerships.",
+          "Unlike Amboseli, coordinated female pairs in Sengwa were no more likely to share maternal mtDNA than by chance.",
+          "Rebuilding disrupted social networks takes decades.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-8-06",
+      "src_hash": "9940190fcfac",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do modern studies explain young male elephants leaving their natal family at 8–16 years of age?",
+        "options": [
+          "The matriarch forces them out as soon as the next calf is born",
+          "It is a gradual, self-driven process shaped by maturation and seeking peers",
+          "Males leave only if their mother dies",
+          "Males stay in their natal family for life just like females"
+        ],
+        "explanation": "Long-term Amboseli observations overturned the forced-expulsion idea: young bulls separate gradually as they mature physically and seek out peer males.",
+        "option_notes": [
+          "Forced expulsion was not supported by long-term behavioral records.",
+          null,
+          "Virtually all young males disperse regardless of whether their mother is alive.",
+          "Only females normally remain in their natal family for life."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-4-9",
+      "src_hash": "b45b44f5fb11",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Rare Ethogram Rituals",
+        "cards": [
+          {
+            "heading": "Greeting and Bonding Ceremonies",
+            "body": "In the elephant ethogram, a quiet 'little greeting' rumble differs sharply from an exuberant reunion ceremony after a long separation. A full bonding ceremony can involve 50 or more elephants and last up to 5–10 minutes. Elephants run toward one another, raise their heads and lift their ears, flap them rapidly, click tusks, entwine trunks, spin around, and back toward each other. At the same time, their temporal glands stream profusely, and they urinate and defecate. Adult bulls greet differently: slowly, without loud calls, placing the trunk tip into the partner's mouth."
+          },
+          {
+            "heading": "Birth Rituals and Calf Rescue",
+            "body": "A calf's birth is a major social event accompanied by collective rumbling, screaming, and trumpeting for up to 40 minutes. The mother and other females gently use their tusks to free the newborn from the birth sac and show intense interest in the placenta, carrying, tossing, and swinging it with their trunks. With help from its mother and allomothers, a newborn usually stands within 15 minutes. If a calf is stuck in mud or sleeping when the herd moves, older females lift it with a front or hind foot and trunk. When threatened, adults form a defensive circle facing outward with calves inside."
+          },
+          {
+            "heading": "Death, Bones, and Body-Guarding",
+            "body": "Elephants ignore the remains of other animals but unerringly recognize carcasses and skeletons of their own kind—both savanna and forest elephants do this. Reaching a body or bleached bones, a herd falls into tense silence, sniffs, and gently touches them with trunks and feet, focusing on the skull, tusks, and lower jaw. Elephants have been seen covering a dead body with dirt and branches, flattening the ground around it, and guarding it: in Amboseli, a female named Tonie stayed by her dead calf for four days and kept lionesses at bay for roughly 30 hours."
+          },
+          {
+            "heading": "Rare Signals of Travel, Unease, and Play",
+            "body": "Before changing direction, a female stands at the group's edge in a 'let's-go stance' facing the travel path and gives a long rumble every minute; a sliding ear-flap against the shoulder also signals departure. When slightly uneasy, an elephant twists its trunk tip, swings a foot, or touches its own face. Play features distinctive rituals: 'feigned fear' with wide eyes and raised tail, loose 'floppy running,' and kneeling down so as to appear smaller and not intimidate younger calves. Elephants also spend long periods quietly inspecting and rolling novel objects or conspecific bones."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-9-01",
+      "src_hash": "905cc18d7de5",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a greeting between adult bulls differ from an exuberant family greeting ceremony?",
+        "options": [
+          "Bulls never touch each other with their trunks",
+          "Bulls always fight a harsh tusk duel instead of greeting",
+          "Bulls approach slowly, without loud calls, and place the trunk tip into the partner's mouth",
+          "Bulls always lie down on their sides when meeting"
+        ],
+        "explanation": "Unlike noisy, excited family reunions with trumpeting and spinning, adult bulls greet one another slowly and calmly, checking scent from the mouth, temporal glands, and genitals.",
+        "option_notes": [
+          "Tactile trunk contact—including trunk-to-mouth touching and slow trunk twining—is central to male greetings.",
+          "Tusk duels occur between rival musth bulls rather than during routine greetings.",
+          null,
+          "Elephants lie on their sides to sleep, not to greet one another."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-9-02",
+      "src_hash": "0e05f4ec3ad2",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which physiological responses accompany intense arousal during a family greeting ceremony?",
+        "options": [
+          "Profuse temporal gland secretion, urination, and defecation",
+          "Complete cessation of breathing for several minutes",
+          "A sudden drop in body temperature by ten degrees",
+          "Shedding of skin on the ears"
+        ],
+        "explanation": "At peak excitement during a reunion, participants secrete temporin profusely from their temporal glands while also urinating and defecating.",
+        "option_notes": [
+          null,
+          "On the contrary, elephants vocalize loudly by rumbling, roaring, and trumpeting.",
+          "Body temperature does not drop by ten degrees during excitement.",
+          "Elephants flap their ears rapidly, without shedding skin."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-9-03",
+      "src_hash": "64b4719dcc23",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do the mother and other females in the family do with the birth sac and placenta right after a calf is born?",
+        "options": [
+          "Walk away immediately, leaving the newborn inside the sac",
+          "Gently tear the birth sac with their tusks and carry, toss, and swing the placenta with their trunks",
+          "Bury the placenta more than two meters deep",
+          "Immediately summon adult bulls to guard the placenta"
+        ],
+        "explanation": "Birth triggers intense excitement in the family (with vocalizations up to 40 minutes); females gently free the calf from the sac with their tusks and inspect, carry, and toss the placenta.",
+        "option_notes": [
+          "The family actively helps the newborn, enabling it to stand within about 15 minutes.",
+          null,
+          "Sources describe carrying, tossing, and swinging the placenta with trunks rather than deep burial.",
+          "Adult bulls do not participate in births or newborn care."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-9-04",
+      "src_hash": "2c68367a482d",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which parts of a dead elephant's skeleton attract the greatest interest when elephants inspect remains?",
+        "options": [
+          "Only the ribs and tail vertebrae",
+          "The bones of any large herbivore, not just elephants",
+          "The skull, tusks, and lower jaw",
+          "Elephants always avoid all bones and never touch them"
+        ],
+        "explanation": "Both savanna and forest elephants ignore the bones of other species, but when encountering elephant remains they run their trunk tips along the tusks, lower jaw, and crevices of the skull as if recognizing the individual.",
+        "option_notes": [
+          "Although elephants may move and carry other bones, their strongest focus is on the head and tusks.",
+          "Elephants pay little or no attention to the remains of other animal species.",
+          null,
+          "Even old, bleached elephant bones reliably stop a passing herd."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-9-05",
+      "src_hash": "5a90c24e50e7",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is 'body-guarding' in elephant behavior?",
+        "options": [
+          "Standing over a dead elephant or person and threatening predators or other elephants away",
+          "Protecting only live adult bulls during musth",
+          "Carrying all herd bones to a mythical 'elephant graveyard'",
+          "Guarding mineral licks from antelopes and zebras"
+        ],
+        "explanation": "During body-guarding, an elephant stands over a dead conspecific (or person) and drives off predators; for instance, Tonie stayed over her dead calf for four days and kept lionesses away for around 30 hours.",
+        "option_notes": [
+          null,
+          "The term refers to guarding a dead body, not live bulls in musth.",
+          "Scientists have debunked the myth of dedicated 'elephant graveyards.'",
+          "Guarding mineral licks is unrelated to death rituals."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-9-06",
+      "src_hash": "9e2fc77429f8",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does an older calf or large young male sometimes kneel or lie down during play?",
+        "options": [
+          "To show total submission before a real fight",
+          "To appear smaller and avoid frightening smaller playmates",
+          "To avoid overheating during the hottest hour of the day",
+          "Because its front legs cramped"
+        ],
+        "explanation": "By kneeling down (Play-Kneel-Down), a larger elephant removes the threat of its size and invites younger calves or hesitant peers to climb on or spar safely.",
+        "option_notes": [
+          "In real agonistic encounters, elephants try to appear taller and larger.",
+          null,
+          "This is a social play solicitation signal, not a thermoregulatory posture.",
+          "Kneeling down is a regular, deliberate signal used to invite play."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-6-3",
+      "src_hash": "bfd2e7da2d39",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Brain: Largest on Land",
+        "cards": [
+          {
+            "heading": "The Largest Brain on Land",
+            "body": "Among all terrestrial mammals, elephants have the heaviest brain: in adults it weighs 3.6 to 6.5 kg (up to 5.5 kg in Asian elephants and up to 6.5 kg in savanna elephants). At birth, a calf's brain is only 35–50% of its adult weight, and cortical folding continues to develop after birth. By comparison, a human newborn's brain is 26% of adult weight, while in most other mammals it is around 90%. The encephalization quotient (ratio of actual to expected brain mass for body weight) in elephants is 1.3–2.3, comparable to great apes, though below the human 7.5."
+          },
+          {
+            "heading": "Cortical Architecture, Neurons, and Memory",
+            "body": "The elephant brain is flattened and markedly widened at the temporal lobes and hippocampus—regions responsible for long-term memory and navigation. The olfactory bulbs are huge, whereas the visual system is less developed. The cerebellum has intricate convolutions that support fine motor control of the trunk. Although cortical neurons are packed less densely than in primates, an elephant's brain contains roughly as many cortical neurons as a human brain. Its pyramidal neurons are also larger with a more extensive dendritic tree, and rare Von Economo neurons—linked to social awareness and rapid decisions—have been found in the cortex of both elephant species."
+          },
+          {
+            "heading": "Water Maps and Working-Memory Capacity",
+            "body": "Elephants rely on long-term spatial memory: in arid regions of Namibia and Mali, groups led by older matriarchs travel hundreds of kilometers to remote waterholes unused for years. Their working memory is also unusually large. Urine-moving experiments in Amboseli showed that females continuously track the current positions of at least 17 group members at once. In quantity-judgment tests in captivity, Asian elephants reliably chose the basket with more fruit (67–89% accuracy) even at a 6:5 ratio, without losing accuracy as total item counts reached 12."
+          },
+          {
+            "heading": "Mirrors, Tools, and Cognitive Boundaries",
+            "body": "Elephants make and use simple tools: in both wild and captive settings they modify branches to swat flies and scratch. In mirror self-recognition tests, results proved more complex than in great apes: in an early study two females failed the mark test after only a few days of mirror exposure, whereas in a longer study one of three Asian females repeatedly touched a mark visible only in the mirror. Researchers note that vision-based tests are poorly suited to elephants, whose world is built primarily around hearing and smell."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-3-01",
+      "src_hash": "71ede703e903",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What proportion of an adult elephant's brain weight does a newborn calf's brain represent?",
+        "options": [
+          "35–50%, with cortical folding continuing to develop after birth",
+          "Around 90%, as in most hoofed mammals",
+          "Exactly 10%, since brain growth finishes only around age 40",
+          "100% — a calf is born with a full-weight adult brain"
+        ],
+        "explanation": "At birth an elephant calf's brain weighs only 35–50% of adult mass, and cortical development continues during its long childhood. This places elephants closer to humans (26% at birth) than to most other mammals (90%).",
+        "option_notes": [
+          null,
+          "90% at birth is typical of most other mammals, not elephants or humans.",
+          "Studies report 35–50% at birth, not 10%.",
+          "Neonatal brain weight is much lower than adult weight and grows substantially after birth."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-3-02",
+      "src_hash": "e1621230fadf",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What functions are linked to the rare Von Economo neurons discovered in the elephant cortex?",
+        "options": [
+          "Social awareness and rapid decision-making in complex situations",
+          "Distinguishing between red and green hues",
+          "Regulating the nocturnal drop in body temperature to 33–34 °C",
+          "Controlling cellulose fermentation in the cecum"
+        ],
+        "explanation": "Von Economo neurons found in the cortex of both African and Asian elephants (as well as great apes, humans, and cetaceans) are associated with social awareness and rapid decisions in changing social environments.",
+        "option_notes": [
+          null,
+          "Elephants are dichromats that poorly distinguish red from green; Von Economo neurons do not govern color vision.",
+          "Thermoregulation relies on the hypothalamus and skin vascular responses rather than Von Economo neurons.",
+          "Cellulose fermentation is carried out by the gut microbiome, not cortical neurons."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-3-03",
+      "src_hash": "79b3421580d2",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What distinguishes elephant cortical organization from that of primates given a comparable number of cortical neurons?",
+        "options": [
+          "Neurons are packed less densely, but pyramidal neurons are larger with a more extensive dendritic tree",
+          "Neurons are packed ten times more densely, making the elephant brain lighter than a chimpanzee brain",
+          "Elephants completely lack temporal lobes and a hippocampus",
+          "The visual cortex occupies most of the hemispheres, displacing olfactory areas"
+        ],
+        "explanation": "Despite lower neuronal packing density in the elephant cortex, their pyramidal cells are larger and have a broader dendritic tree, allowing extensive interconnections.",
+        "option_notes": [
+          null,
+          "An elephant's brain (3.6–6.5 kg) is many times heavier than a chimpanzee's, and packing density is lower.",
+          "On the contrary, the temporal lobes and hippocampus are exceptionally large and convoluted in elephants.",
+          "Olfactory and auditory areas dominate in elephants, while vision is less developed."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-3-04",
+      "src_hash": "8393f7ba0870",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did field experiments involving moving urine samples in Amboseli demonstrate?",
+        "options": [
+          "Females recognize individuals by scent and simultaneously track the positions of at least 17 group members",
+          "Elephants cannot tell the scent of a relative from that of a stranger",
+          "Females rely only on vocal calls and completely ignore scent deposits on the ground",
+          "Elephant working memory is limited to two or three individuals in direct sight"
+        ],
+        "explanation": "When researchers placed fresh urine from a female walking behind the group ahead of a target elephant, she showed heightened interest in the unexpected location—demonstrating tracking of at least 17 females.",
+        "option_notes": [
+          null,
+          "On the contrary, urine from absent kin elicited significantly more interest than urine from unrelated elephants.",
+          "Olfaction is one of the primary channels of elephant social navigation.",
+          "Both olfactory tracking and quantity-judgment data point to an unusually large working-memory capacity."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-3-05",
+      "src_hash": "208224de303a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did Asian elephants' performance in choosing the larger food quantity differ from that of great apes?",
+        "options": [
+          "Elephants maintained 67–89% accuracy even on close ratios like 6:5 and total counts up to 12",
+          "Elephants failed whenever more than three items were presented",
+          "Elephants chose the larger basket only when they saw its contents beforehand, not by listening",
+          "Accuracy dropped sharply once the difference between baskets fell below five items"
+        ],
+        "explanation": "Unlike great apes and human infants—whose accuracy declines with smaller ratios and larger totals—Asian elephants reliably discriminated even 6 vs. 5 within 12 items.",
+        "option_notes": [
+          null,
+          "Elephants performed above chance up to 12 items with 67–89% accuracy.",
+          "In a second experiment, they also chose the larger baited basket by sound alone (72–82% accuracy).",
+          "The absence of disparity and magnitude effects on close ratios like 6:5 was the key finding."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-3-06",
+      "src_hash": "ba8d8eef43d4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did mirror mark-test results in elephants differ between the two published studies?",
+        "options": [
+          "The earlier study gave only a few days of mirror exposure, whereas in a longer test one of three females touched the mark",
+          "Elephants are completely blind and cannot see reflections",
+          "In the second study the elephants immediately smashed the mirror as a predator",
+          "In both studies all elephants passed the test with 100% accuracy within five minutes"
+        ],
+        "explanation": "Povinelli (1989) gave elephants only a few days of mirror exposure and they failed the mark test; in Plotnik et al. (2006), with longer exposure, one of three Asian females touched a mark visible only in the mirror.",
+        "option_notes": [
+          null,
+          "Elephants can see (though vision is secondary to hearing and smell) and even used a mirror to locate hidden food.",
+          "They did not smash the mirror; all three females in the 2006 study explored their reflections.",
+          "Only one of three females showed mark-directed self-recognition in the second study, and with a delayed pattern."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-6-4",
+      "src_hash": "37dbe55d6027",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Trauma and Social Learning Breakdown",
+        "cards": [
+          {
+            "heading": "Targeting the Keepers of Knowledge",
+            "body": "Ivory poaching and selective hunting strike the oldest elephants hardest because tusks grow throughout life. In an intact family, an older matriarch holds memories of distant drought-time waterholes and distinguishes dangerous threats from harmless neighbors, while mature bulls over 35 perform most breeding and maintain order. Losing older females sharply lowers calf survival, and in heavily poached populations survivors still show chronic stress and reduced fertility even 25 years after the peak of killing."
+          },
+          {
+            "heading": "Family Collapse and Non-Kin Bonds",
+            "body": "After heavy adult mortality, family units lose stability. In Amboseli, following poaching and spearing in the 1970s, five families disintegrated: orphaned juveniles became 'floaters' drifting between unrelated groups or struggling on their own. A similar pattern appeared in Sengwa Wildlife Research Area in Zimbabwe, where around 1400 elephants (up to 75% of the population) were culled between 1978 and 1986. Genetic testing revealed that surviving females formed new coordinated pairs, but unlike in Amboseli, these partners were not maternal kin."
+          },
+          {
+            "heading": "Loss of Mentors and Male Hyperaggression",
+            "body": "In the wild, calves spend years learning from their mothers, older sisters, and mature bulls. When orphaned young males are translocated into reserves without older bulls, social restraint breaks down. These adolescents enter musth—a state of heightened hormones and aggression—abnormally early and display hyperaggressive behavior. In South African reserves including Pilanesberg, orphaned young bulls killed white rhinoceroses. Once mature bulls over 35 were introduced into those parks, the abnormal aggression rapidly stopped."
+          },
+          {
+            "heading": "Orphanhood, Caregiving Gaps, and Captivity",
+            "body": "Early loss harms both physical survival and the transmission of caregiving skills. In Amboseli, calves orphaned before age two almost always die, and those losing their mothers before age ten live noticeably shorter lives even when remaining with relatives. Without experience helping raise younger calves (allomothering), young females fail to acquire maternal competence. Captive surveys showed that in North America only about 10% of females lived with their mothers or calves, leaving first-time mothers severely unprepared to rear offspring."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-4-01",
+      "src_hash": "fe85d1d6fd37",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does ivory poaching deal a disproportionately severe blow to a population's knowledge and reproduction?",
+        "options": [
+          "Tusks grow throughout life, so poachers target the oldest knowledge-holding matriarchs and primary breeding bulls",
+          "Poachers exclusively kill newborn calves under one year old",
+          "After a matriarch's death, elephants immediately migrate to another biome and stop communicating",
+          "Older bulls do not participate in breeding, so their loss only reduces herd headcount"
+        ],
+        "explanation": "Because tusks continue growing throughout life, trophy ivory hunting removes older matriarchs (repositories of ecological and social memory) and mature bulls that account for most breeding.",
+        "option_notes": [
+          null,
+          "Poachers primarily target older individuals carrying the largest tusks.",
+          "Leaderless families tend to bunch together or fragment rather than cease communicating.",
+          "Mature bulls over 35 are the primary breeders in a healthy elephant society."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-4-02",
+      "src_hash": "4245a8dcbbbe",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What unusual consequence of the 1978–1986 culling did genetic analysis reveal in Sengwa?",
+        "options": [
+          "Surviving females formed coordinated pairs and groups with unrelated females (mismatched mtDNA haplotypes)",
+          "All females in Sengwa bonded strictly along paternal lines, ignoring other females",
+          "Females began living completely alone like adult bulls",
+          "The population stopped forming groups altogether within a year of the culls"
+        ],
+        "explanation": "Normally (as in Amboseli) bond groups unite maternal kin sharing mtDNA haplotypes, but after 75% of the Sengwa population was culled, surviving females formed new partnerships with unrelated individuals.",
+        "option_notes": [
+          null,
+          "These associations were non-kin partnerships among survivors, not paternal bonds.",
+          "Females continued seeking social partners and formed coordinated pairs.",
+          "Instead of abandoning group life, survivors formed new associations with non-relatives."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-4-03",
+      "src_hash": "100255867f51",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What caused young elephants to attack white rhinos in South African parks like Pilanesberg, and how was it resolved?",
+        "options": [
+          "Lack of older bulls triggered early musth and hyperaggression in orphans; introducing mature bulls ended the attacks",
+          "Rhinos attacked elephant calves first while defending waterholes",
+          "Aggression was caused by protein deficiency and resolved by changing their diet",
+          "Young bulls lacked tusks and therefore could not compete with females"
+        ],
+        "explanation": "Translocated orphaned adolescents grew up without hierarchical control from mature bulls, entered premature musth, and killed rhinos; introducing older bulls over 35 restored normal behavior.",
+        "option_notes": [
+          null,
+          "Social deprivation and premature musth in young male elephants drove the abnormal aggression.",
+          "Restoring age hierarchy with mature bulls—not diet—stopped the attacks.",
+          "Tusklessness is unrelated to premature musth and rhino killings."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-4-04",
+      "src_hash": "a1689b1338cc",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the long-term consequences of maternal loss for calves that remain within their natal family?",
+        "options": [
+          "Calves orphaned under age two almost always die, and those losing mothers before age ten have shorter lifespans",
+          "Other lactating females in the family always nurse any orphan until age five",
+          "Losing a mother before age ten has no effect on lifespan if aunts are present",
+          "The family immediately expels any orphan older than one year"
+        ],
+        "explanation": "Long-term Amboseli data show that calves orphaned under two rarely survive (lactating females seldom share milk with older unrelated calves), and maternal loss before age ten reduces lifespan even within the family.",
+        "option_notes": [
+          null,
+          "A lactating female produces limited milk and rarely tolerates nursing by an orphan older than a couple of months.",
+          "Amboseli records show reduced lifespans for orphans losing their mothers before age 10.",
+          "Relatives try to keep orphans close and protected, though without mother's milk young calves weaken."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-4-05",
+      "src_hash": "9b4542bd1a87",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What behavioral deficit results when captive females lack allomothering experience (helping care for younger calves)?",
+        "options": [
+          "Inexperienced first-time mothers are severely unprepared to care for their own first calf",
+          "Females learn circus tricks much faster",
+          "Females enter musth alongside adult bulls",
+          "Their tusks and molar teeth stop growing"
+        ],
+        "explanation": "In the wild, young females learn maternal skills by helping tend younger calves; without this experience (as in North American zoos where only ~10% of females live with relatives), first-time mothers are unprepared.",
+        "option_notes": [
+          null,
+          "Social isolation impairs maternal competence rather than improving learning.",
+          "Musth is a physiological state of male elephants unrelated to allomothering.",
+          "Tooth progression and tusk growth are governed by physiology and age, not caregiving experience."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-4-06",
+      "src_hash": "ceb45617702e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who were the 'floaters' documented in Amboseli after five families disappeared?",
+        "options": [
+          "Orphaned juveniles and young females who drifted between unrelated groups or struggled alone after family collapse",
+          "Old matriarchs over 60 who voluntarily walk into the desert to die",
+          "Adult bulls in musth moving from one herd to another",
+          "Calves under one year old temporarily separated during play at waterholes"
+        ],
+        "explanation": "After heavy adult mortality destroyed five Amboseli families, surviving juveniles lacked a stable family unit and drifted unstably between other groups.",
+        "option_notes": [
+          null,
+          "Older matriarchs remain the core of their families until death.",
+          "Roving between herds during musth is normal bull behavior, not trauma-induced floating.",
+          "The term refers to long-term loss of a stable family unit, not brief play separation."
+        ]
+      }
     }
   ]
 }

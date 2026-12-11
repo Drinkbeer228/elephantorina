@@ -51,10 +51,13 @@ test('«Слоноведение» и его уроки редакционно �
     'lsn:veterinary/chemical-immobilization-and-anesthesia-3',
   ]);
   for (const c of set.courses) {
-    // «Слоноведение» сверено целиком после слияния с пилотом (все 40 уроков), остальные курсы ждут своей очереди.
-    const expected = c.id === 'crs:slonovedenie' ? 'verified' : 'draft';
+    // ВРЕМЕННО: курс «Слоноведение» — черновик, пока шесть новых уроков (4-6, 4-7, 4-8, 4-9, 6-3, 6-4) ждут сверки; тогда он вне публикуемой сборки.
+    // Остальные 40 его уроков сверены (verified). После сверки вернуть: курс 'verified', новые уроки 'verified'.
+    const pending = new Set(['lsn:slon-4-6', 'lsn:slon-4-7', 'lsn:slon-4-8', 'lsn:slon-4-9', 'lsn:slon-6-3', 'lsn:slon-6-4']);
+    const expected = 'draft';
     assert.equal(c.review.status, expected, c.id);
-    assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === (vetChecked.has(l.id) ? 'verified' : expected))), c.id);
+    const lessonExpected = (id: string) => (vetChecked.has(id) || (c.id === 'crs:slonovedenie' && !pending.has(id)) ? 'verified' : expected);
+    assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === lessonExpected(l.id))), c.id);
   }
 });
 
