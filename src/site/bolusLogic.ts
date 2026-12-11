@@ -1,3 +1,7 @@
+import { ALIASES } from './aliases';
+import { normalizeBolusAnchors } from './progressAliases';
+import type { ResolvedAliases } from '../content-model/aliases';
+
 export const BOLUS_ANCHOR_KEY = 'slonolingo.bolus.v1';
 export const BOLUS_START_ID = '__start__';
 
@@ -57,13 +61,13 @@ export function getCurrentLessonId(
 
 export type BolusAnchorMap = Record<string, string>;
 
-export function loadBolusAnchors(storage?: Pick<Storage, 'getItem'> | null): BolusAnchorMap {
+export function loadBolusAnchors(storage?: Pick<Storage, 'getItem'> | null, aliases: ResolvedAliases = ALIASES): BolusAnchorMap {
   if (!storage) return {};
   try {
     const raw = storage.getItem(BOLUS_ANCHOR_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? (parsed as BolusAnchorMap) : {};
+    return parsed && typeof parsed === 'object' ? normalizeBolusAnchors(parsed as BolusAnchorMap, aliases).anchors : {};
   } catch {
     return {};
   }

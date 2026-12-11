@@ -8,6 +8,7 @@ import { longestShare } from '../../src/content-model/quality';
 import { validateTranslations } from '../../src/content-model/i18n';
 import { buildLangData } from '../../src/content-model/siteData';
 import { loadContent } from './lib';
+import { checkAliases } from './aliases-check';
 
 const set = loadContent();
 const findings = validateContent(set);
@@ -23,6 +24,9 @@ console.log(`проверено (verified) ${ex.length + tm.length - draft}, ч�
 console.log(`правильный вариант строго самый длинный: ${(ls.share * 100).toFixed(0)}% из ${ls.n}`);
 const untaught = findings.filter((x) => x.code === 'exercise_not_taught');
 console.log(`в тест идёт заданий, подтверждённых карточками урока: ${set.courses.flatMap((c) => c.units.flatMap((u) => u.lessons)).reduce((a, l) => a + Object.keys(l.exercise_support ?? {}).length, 0)}; не идёт (нет подтверждения в карточках): ${untaught.length}`);
+const al = checkAliases(set, true);
+console.log(`карта id: ${al.errors.length ? `ошибок ${al.errors.length}` : 'в порядке'}${al.note ? ` (${al.note})` : ''}`);
+for (const e of al.errors) console.log(`ОШИБКА ${e}`);
 console.log(`ошибок ${errors.length}, предупреждений ${warnings.length}`);
 const tf = validateTranslations(set, (set.translations ?? []).map((t) => t.file));
 for (const [lang, d] of Object.entries(buildLangData(set))) {
@@ -33,4 +37,4 @@ for (const x of tf) console.log(`${x.severity === 'error' ? 'ОШИБКА' : 'п
 if (process.argv.includes('--json')) console.log(JSON.stringify(summarize(findings), null, 2));
 else for (const [k, v] of Object.entries(summarize(findings)).sort()) console.log(`  ${k}: ${v}`);
 for (const e of errors.slice(0, 20)) console.log(`ОШИБКА ${e.where}: ${e.message}`);
-process.exit(errors.length || tf.some((x) => x.severity === 'error') || (process.argv.includes('--strict') && warnings.length) ? 1 : 0);
+process.exit(errors.length || al.errors.length || tf.some((x) => x.severity === 'error') || (process.argv.includes('--strict') && warnings.length) ? 1 : 0);
