@@ -1295,9 +1295,15 @@ h3{font-size:16px;margin:.8em 0 .3em}
 }
 
 /* Путь-тропа: «поток» пунктира вперёд, пройденное — с мягким свечением */
-@keyframes ev1-trail-flow { to { stroke-dashoffset: -64; } }
+/* Смещение ровно на один период штриховки (dash + gap), иначе цикл рвётся скачком. Период = сумма stroke-dasharray. */
+@keyframes ev1-trail-flow { to { stroke-dashoffset: calc(-1 * var(--trail-period, 16px)); } }
 .trail-seg {
-  animation: ev1-trail-flow 2.8s linear infinite;
+  --trail-period: 16px; /* stroke-dasharray: 8 8 */
+  animation: ev1-trail-flow 0.7s linear infinite;
+}
+.jungle-scene .trail-seg {
+  --trail-period: 18px; /* stroke-dasharray: 8 10 */
+  animation-duration: 0.79s;
 }
 .trail-seg.done {
   animation: none;
