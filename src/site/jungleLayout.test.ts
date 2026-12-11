@@ -144,7 +144,7 @@ describe('jungleLayout', () => {
     const seps = [{ id: 'u2', y: 310, hasCast: false }];
 
     const sceneA = buildRiverScene({
-      courseSlug: 'who-is-the-elephant',
+      courseSlug: 'jungle-scene-test',
       nodes: multiUnitNodes,
       seps,
       width: 688,
@@ -157,7 +157,7 @@ describe('jungleLayout', () => {
 
     // Repeated call with identical courseSlug + geometry returns exact cached scene reference
     const sceneB = buildRiverScene({
-      courseSlug: 'who-is-the-elephant',
+      courseSlug: 'jungle-scene-test',
       nodes: multiUnitNodes,
       seps,
       width: 688,
@@ -168,7 +168,7 @@ describe('jungleLayout', () => {
 
     // Geometry/height change invalidates cache cleanly
     const sceneResized = buildRiverScene({
-      courseSlug: 'who-is-the-elephant',
+      courseSlug: 'jungle-scene-test',
       nodes: multiUnitNodes,
       seps,
       width: 688,
@@ -180,7 +180,7 @@ describe('jungleLayout', () => {
   });
 
   it('maps course slugs cleanly to biomes and places all Module 2 Savanna nodes on clear left/right banks', () => {
-    assert.equal(biomeForCourse('who-is-the-elephant'), 'jungle');
+    assert.equal(biomeForCourse('who-is-the-elephant'), null);
     assert.equal(biomeForCourse('slonovedenie'), 'savanna');
     assert.equal(biomeForCourse('other-course'), null);
     assert.equal(biomeForCourse(undefined), null);
@@ -249,7 +249,7 @@ describe('jungleLayout', () => {
     const totalHeight = 470 + 120 + BIOME_TRANSITION_HEIGHT;
 
     const plainScene = buildRiverScene({
-      courseSlug: 'who-is-the-elephant',
+      courseSlug: 'biome-transition-test',
       biome: 'jungle',
       nodes,
       seps: [{ id: 'u2', y: 376, hasCast: false }],
@@ -258,7 +258,7 @@ describe('jungleLayout', () => {
       riverHalfWidth: 26,
     });
     const transScene = buildRiverScene({
-      courseSlug: 'who-is-the-elephant',
+      courseSlug: 'biome-transition-test',
       biome: 'jungle',
       nextBiome: 'savanna',
       transitionHeight: BIOME_TRANSITION_HEIGHT,

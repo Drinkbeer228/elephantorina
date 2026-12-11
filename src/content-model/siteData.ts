@@ -102,8 +102,8 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
     for (const u of units) for (const l of u.lessons) { lessons++; cards += l.cards.length; for (const e of l.exercises) ex[shownStatus(e.review)]++; for (const t of l.terms) tm[shownStatus(t.review)]++; }
     manifestCourses.push({ id: c.id, slug: sc.slug, title: c.title, ...(c.subtitle ? { subtitle: c.subtitle } : {}), ...(c.discipline ? { discipline: c.discipline } : {}), level: c.level, status: sc.status, units: units.length, lessons, lesson_ids: units.flatMap((u) => u.lessons.map((l) => l.id)), exercises: ex, terms: tm, cards, file: `content/courses/${sc.slug}.json` });
   }
-  // Курсы в порядке показа: пилот, затем дисциплины каталога, затем «без книги».
-  const rank = (m: ManifestCourse) => (m.slug === 'who-is-the-elephant' ? 0 : m.slug === 'unassigned' ? 2 : 1);
+  // Курсы в порядке показа: «Слоноведение», затем дисциплины каталога, затем «без книги».
+  const rank = (m: ManifestCourse) => (m.slug === 'slonovedenie' ? 0 : m.slug === 'unassigned' ? 2 : 1);
   manifestCourses.sort((a, b) => rank(a) - rank(b));
   const sources: SiteSource[] = set.sources.map((s) => ({ ...s, ...(s.library_book_id && !s.url ? { url: `#/library/book/${s.library_book_id}` } : {}), used_in: usedIn.get(s.id) ?? [] }));
   const glossary: GlossaryEntry[] = allTerms(set).map((t) => ({ id: t.id, term: t.term, definition: t.definition, status: shownStatus(t.review), source_ids: t.source_refs.map((r) => r.source_id) })).sort((a, b) => a.term.localeCompare(b.term, 'ru'));

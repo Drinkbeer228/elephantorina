@@ -2,36 +2,34 @@ import type { CastSide, NodeCastSlot } from './pathCast';
 
 export type PathBiome = 'jungle' | 'savanna';
 
-export const JUNGLE_COURSE_SLUG = 'who-is-the-elephant';
 export const SAVANNA_COURSE_SLUG = 'slonovedenie';
 
 export function biomeForCourse(slug: string | undefined): PathBiome | null {
-  if (slug === JUNGLE_COURSE_SLUG) return 'jungle';
   if (slug === SAVANNA_COURSE_SLUG) return 'savanna';
   return null;
 }
 
 /**
- * Alternates Module 1 levels cleanly between Left Bank and Right Bank clearings
+ * Alternates jungle-biome levels cleanly between Left Bank and Right Bank clearings
  * so every node rests on a natural riverside terrace while leaving a clear
  * channel for the winding river and adjacent elephant companions.
  */
 const MODULE_1_BANK_OFFSETS: readonly number[] = [
-  46,  // 0: lsn:who-1-species (Right Bank, researcher on Left across stream)
-  62,  // 1: chest:u1 (Right Bank bend)
-  -48, // 2: lsn:who-2-kin (Left Bank — crossing)
-  -58, // 3: review:u1 (Left Bank clearing)
-  -46, // 4: lsn:who-3-trunk (Left Bank, dogFriend on Right across stream)
-  -60, // 5: lsn:who-4-suction (Left Bank inner clearing)
-  48,  // 6: chest:u2 (Right Bank — crossing)
-  56,  // 7: lsn:who-5-diet (Right Bank, doctor on Left across stream)
-  40,  // 8: review:u2 (Right Bank clearing)
-  48,  // 9: lsn:who-6-family (Right Bank, mechanic on Left across stream)
-  -52, // 10: chest:u3 (Left Bank — crossing)
-  -58, // 11: lsn:who-7-life (Left Bank clearing)
-  46,  // 12: review:u3 (Right Bank — crossing)
-  54,  // 13: lsn:who-8-redlist (Right Bank, reader on Left across stream)
-  38,  // 14: review:u4 (Right Bank final clearing)
+  46,  // 0: Right Bank clearing
+  62,  // 1: Right Bank bend
+  -48, // 2: Left Bank — crossing
+  -58, // 3: Left Bank clearing
+  -46, // 4: Left Bank clearing
+  -60, // 5: Left Bank inner clearing
+  48,  // 6: Right Bank — crossing
+  56,  // 7: Right Bank clearing
+  40,  // 8: Right Bank clearing
+  48,  // 9: Right Bank clearing
+  -52, // 10: Left Bank — crossing
+  -58, // 11: Left Bank clearing
+  46,  // 12: Right Bank — crossing
+  54,  // 13: Right Bank clearing
+  38,  // 14: Right Bank final clearing
 ];
 
 export function module1WaveOffset(globalIndex: number): number {

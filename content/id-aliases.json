@@ -1,5 +1,136 @@
 {
   "schema": "slonolingo.aliases/1",
-  "rev": 0,
-  "entries": []
+  "rev": 1,
+  "entries": [
+    {
+      "from": "crs:who-is-the-elephant",
+      "to": "crs:slonovedenie",
+      "kind": "course",
+      "type": "rename",
+      "rev": 1,
+      "note": "Слияние пилота «Кто такой слон?» со «Слоноведением»"
+    },
+    {
+      "from": "unit:who-u1",
+      "to": null,
+      "kind": "unit",
+      "type": "delete",
+      "rev": 1,
+      "note": "Раздел пилота разделён между этапами «Слоноведения»"
+    },
+    {
+      "from": "unit:who-u2",
+      "to": null,
+      "kind": "unit",
+      "type": "delete",
+      "rev": 1,
+      "note": "Раздел пилота разделён между этапами «Слоноведения»"
+    },
+    {
+      "from": "unit:who-u3",
+      "to": null,
+      "kind": "unit",
+      "type": "delete",
+      "rev": 1,
+      "note": "Раздел пилота разделён между этапами «Слоноведения»"
+    },
+    {
+      "from": "unit:who-u4",
+      "to": null,
+      "kind": "unit",
+      "type": "delete",
+      "rev": 1,
+      "note": "Раздел пилота перенесён в этап 9 «Слоноведения»"
+    },
+    {
+      "from": "lsn:who-1-species",
+      "to": "lsn:slon-7-4",
+      "kind": "lesson",
+      "type": "rename",
+      "carry": "full",
+      "rev": 1
+    },
+    {
+      "from": "lsn:who-2-kin",
+      "to": "lsn:slon-7-3",
+      "kind": "lesson",
+      "type": "rename",
+      "carry": "full",
+      "rev": 1
+    },
+    {
+      "from": "lsn:who-3-trunk",
+      "to": "lsn:slon-2-6",
+      "kind": "lesson",
+      "type": "rename",
+      "carry": "full",
+      "rev": 1
+    },
+    {
+      "from": "lsn:who-4-suction",
+      "to": "lsn:slon-2-7",
+      "kind": "lesson",
+      "type": "rename",
+      "carry": "full",
+      "rev": 1
+    },
+    {
+      "from": "lsn:who-5-diet",
+      "to": "lsn:slon-3-1",
+      "kind": "lesson",
+      "type": "merge",
+      "carry": "none",
+      "rev": 1
+    },
+    {
+      "from": "lsn:who-6-family",
+      "to": "lsn:slon-4-1",
+      "kind": "lesson",
+      "type": "merge",
+      "carry": "none",
+      "rev": 1
+    },
+    {
+      "from": "lsn:who-7-life",
+      "to": "lsn:slon-5-4",
+      "kind": "lesson",
+      "type": "rename",
+      "carry": "full",
+      "rev": 1
+    },
+    {
+      "from": "lsn:who-8-redlist",
+      "to": "lsn:slon-9-5",
+      "kind": "lesson",
+      "type": "rename",
+      "carry": "full",
+      "rev": 1
+    },
+    {
+      "from": "ex:who-1-species-01",
+      "to": "ex:slon-1-1-01",
+      "kind": "exercise",
+      "type": "merge",
+      "course": "slonovedenie",
+      "rev": 1,
+      "note": "Дубль ex:slon-1-1-01 (три вида слонов)"
+    },
+    {
+      "from": "ex:who-5-diet-04",
+      "to": null,
+      "kind": "exercise",
+      "type": "delete",
+      "rev": 1,
+      "note": "Снято при слиянии: близко к ex:slon-3-1-04 и ex:slon-3-1-05"
+    },
+    {
+      "from": "ex:who-6-family-02",
+      "to": "ex:slon-4-1-04",
+      "kind": "exercise",
+      "type": "merge",
+      "course": "slonovedenie",
+      "rev": 1,
+      "note": "Дубль ex:slon-4-1-04 (деление и слияние семьи)"
+    }
+  ]
 }

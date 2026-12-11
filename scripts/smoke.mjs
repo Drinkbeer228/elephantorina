@@ -63,15 +63,15 @@ await page.waitForSelector('.node');
 const manifest = await page.evaluate(async (b) => (await fetch(b + 'content/manifest.json')).json(), BASE);
 
 // Главный экран — путь выбранного курса.
-ok((await page.textContent('h1')).includes('Кто такой слон?'), 'путь: открыт курс «Кто такой слон?»');
-ok((await page.locator('.unit').count()) === 4 && (await page.locator('.banner').count()) === 1, 'путь: 4 раздела и общая плашка');
+ok((await page.textContent('h1')).includes('Слоноведение'), 'путь: открыт курс «Слоноведение»');
+ok((await page.locator('.unit').count()) === 9 && (await page.locator('.banner').count()) === 1, 'путь: 9 разделов и общая плашка');
 ok((await page.locator('.tabbar .tab:visible').count()) === 5, 'нижняя панель: 5 вкладок');
 await page.locator('.node.cur').click();
 await page.waitForSelector('.pop');
 ok((await page.textContent('.pop')).includes('+10 XP'), 'путь: карточка урока с опытом');
 await page.click('.pop .btn');
 await page.waitForSelector('.md');
-ok(page.url().includes('#/lesson/who-is-the-elephant/'), 'путь: «Начать» открывает урок');
+ok(page.url().includes('#/lesson/slonovedenie/'), 'путь: «Начать» открывает урок');
 await page.waitForSelector('.lbar .x');
 await page.locator('.lbar .x').click();
 ok(await page.locator('.leavebox').count() === 1 && page.url().includes('#/lesson/'), 'урок: «✕» спрашивает подтверждение и не уходит');
@@ -84,7 +84,7 @@ await page.locator('.leavebox .btn').click();
 await page.waitForFunction(() => !location.hash.includes('#/lesson/'));
 ok(!page.url().includes('#/lesson/'), 'урок: «Выйти» уходит из урока');
 await page.goBack().catch(() => {});
-await page.goto(BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-1-species', { waitUntil: 'load' });
+await page.goto(BASE + '#/lesson/slonovedenie/lsn%3Aslon-1-1', { waitUntil: 'load' });
 
 // Список модулей (курсов): открывается с плашки пути.
 await goto(page, BASE);
@@ -140,10 +140,10 @@ await page.locator('.opts-seg button:has-text("Тёмная")').click();
 ok((await page.getAttribute('html', 'data-theme')) === 'dark', 'профиль: тёмная тема включается');
 
 // Повторение раздела.
-await goto(page, BASE + '#/course/who-is-the-elephant');
+await goto(page, BASE + '#/course/slonovedenie');
 await page.waitForSelector('.node');
-ok((await page.locator('.node.done').count()) >= 8, 'путь: пройденные уроки отмечены');
-await goto(page, lessonUrl('who-is-the-elephant', 'review:unit:who-u1'));
+ok((await page.locator('.node.done').count()) >= 36, 'путь: пройденные уроки отмечены');
+await goto(page, lessonUrl('slonovedenie', 'review:unit:slon-1'));
 await page.waitForSelector('.go');
 const rsteps = await runLesson(page);
 // Смоук всегда выбирает первый вариант, поэтому ошибки возвращаются в конец (по одному разу): 8 заданий + до 8 повторов + экран «работа над ошибками».
@@ -250,16 +250,16 @@ await goto(en, BASE);
 await en.waitForSelector('.node');
 ok((await en.getAttribute('html', 'lang')) === 'en', 'английский: язык по умолчанию для чужого браузера');
 ok((await en.textContent('.tabbar')).includes('Path') && (await en.textContent('.tabbar')).includes('Practice'), 'английский: нижняя панель');
-await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Who Is an Elephant?', null, { timeout: 15000 }).catch(() => undefined);
-ok((await en.textContent('h1')) === 'Who Is an Elephant?', 'английский: название курса переведено');
+await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Elephant Studies', null, { timeout: 15000 }).catch(() => undefined);
+ok((await en.textContent('h1')) === 'Elephant Studies', 'английский: название курса переведено');
 // На телефоне переключатель языка живёт в профиле.
 await goto(en, BASE + '#/profile');
 await en.click('.langs button:visible:has-text("RU")');
 ok((await en.textContent('.tabbar')).includes('Путь') && (await en.getAttribute('html', 'lang')) === 'ru', 'переключатель RU возвращает русский');
 await en.click('.langs button:visible:has-text("EN")');
-await goto(en, BASE + '#/lesson/who-is-the-elephant/lsn%3Awho-1-species');
+await goto(en, BASE + '#/lesson/slonovedenie/lsn%3Aslon-1-1');
 await en.waitForSelector('.md');
-ok((await en.textContent('main h2')) === 'How many species?', 'английский: карточки первого урока пилота');
+ok((await en.textContent('main h2')) === 'How many species?', 'английский: карточки первого урока');
 ok((await en.locator('.badge.tb.t-draft').count()) === 0, 'английский: пометки о черновом переводе нет');
 await en.click('.go'); await en.click('.go'); await en.click('.go');
 await en.waitForSelector('.opt');
@@ -289,9 +289,9 @@ for (const c of manifest.courses) {
 ok(enLessons === manifest.stats.lessons, `английский: прошли все ${enLessons} уроков`);
 await goto(en, BASE + '#/profile');
 await en.click('.langs button:visible:has-text("RU")');
-await goto(en, BASE + '#/course/who-is-the-elephant');
+await goto(en, BASE + '#/course/slonovedenie');
 await en.waitForSelector('.node');
-ok((await en.locator('.node.done').count()) === 8, 'прогресс общий для обоих языков: 8 из 8 уроков пилота пройдены');
+ok((await en.locator('.node.done').count()) === 36, 'прогресс общий для обоих языков: все 36 уроков курса пройдены');
 await goto(en, BASE + '#/profile');
 await en.click('.langs button:visible:has-text("EN")');
 // Курс из старого материала по-английски: названия курса, разделов и уроков — на английском, без русского в оболочке.

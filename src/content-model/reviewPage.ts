@@ -45,8 +45,9 @@ export function renderReviewPage(set: ContentSet, courseId: string): string {
   const course = set.courses.find((c) => c.id === courseId) as Course;
   const byId = new Map(set.sources.map((s) => [s.id, s]));
   const exs = new Map(set.banks.flatMap((b) => b.file.exercises).map((e) => [e.id, e]));
-  const terms: Term[] = set.banks.flatMap((b) => b.file.terms).filter((t) => t.id.startsWith('tm:who-'));
   const lessons = course.units.flatMap((u, ui) => u.lessons.map((l) => ({ u, ui, l })));
+  const courseTermIds = new Set(lessons.flatMap(({ l }) => l.term_ids ?? []));
+  const terms: Term[] = set.banks.flatMap((b) => b.file.terms).filter((t) => courseTermIds.has(t.id));
   const level = LEVEL[course.review.level ?? ''] ?? 'не указан';
   const nav = course.units.map((u) => `<div class="nu">${esc(u.title)}</div>${u.lessons.map((l) => `<a href="#${esc(l.id)}">${esc(l.title)}</a>`).join('')}`).join('') + '<div class="nu">Дополнительно</div><a href="#terms">Термины</a><a href="#sources">Источники</a><a href="#comments">Все замечания</a>';
   let exN = 0;

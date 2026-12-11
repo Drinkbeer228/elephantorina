@@ -71,7 +71,11 @@ function foldEx(ex: Record<string, ExRecord>, al: ResolvedAliases, retired: Reti
   const pending = new Map<string, { rec: ExRecord; course?: string }[]>();
   for (const [id, rec] of Object.entries(ex)) {
     const r: Resolved | undefined = al.byKind.exercise.get(id);
-    if (!r) continue;
+    if (!r) {
+      const nc = al.courseSlug.get(rec.c);
+      if (nc) out[id] = { ...rec, c: nc };
+      continue;
+    }
     delete out[id];
     const merged = retired.ex?.[id];
     if (!merged) (retired.ex ??= {})[id] = rec;

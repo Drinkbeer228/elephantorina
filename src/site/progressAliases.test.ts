@@ -11,7 +11,7 @@ import { BOLUS_START_ID, getBolusPlacement, loadBolusAnchors, resolveBolusTransi
 import { openCourses } from './header';
 import { unlockedLessons } from './logic';
 import { loadContent } from '../../scripts/content/lib';
-import { checkAliases } from '../../scripts/content/aliases-check';
+import { checkAliases, loadAliasFile } from '../../scripts/content/aliases-check';
 
 const T1 = '2026-12-01T10:00:00.000Z';
 const T2 = '2026-12-02T10:00:00.000Z';
@@ -59,12 +59,16 @@ test('1. пустой прогресс не меняется, кроме мет�
 });
 
 test('2. прогресс «пилота»: курс и last переписаны, у всех заданий c = slug цели, xp на месте', () => {
-  const r = norm(pilotLike());
+  const p = pilotLike();
+  p.ex['ex:keep'] = X('old-course', 2, 1, false, 1, T1);
+  const r = norm(p);
   assert.equal(r.course, 'new-course');
   assert.deepEqual(r.last, { lesson: 'lsn:new-r', course: 'new-course' });
   assert.ok(Object.values(r.ex).every((e) => e.c === 'new-course'));
+  assert.equal(r.ex['ex:keep'].n, 2);
   assert.equal(r.xp, 120);
   assert.deepEqual(Object.keys(r.lessons).sort(), ['lsn:keep', 'lsn:new-r', 'lsn:new-x']);
+  assert.deepEqual(norm(r), r);
 });
 
 test('3. идемпотентность: norm(norm(p)) = norm(p) на фикстуре и на случайных прогрессах', () => {
@@ -225,7 +229,6 @@ test('17. после слияния «островки» пройденного 
   // пройдена только середина (остальное не пройдено): следующий курс по-прежнему закрыт
   const island = norm(prog({ lessons: { 'lsn:old-r': L(false, 0, 2) } }));
   assert.deepEqual([...openCourses(courses, island)], ['new-course']);
-  // «Путь» без course в прогрессе не обращается к курсу пилота — это проверит фаза B2 вместе с исправлением DEFAULT_COURSE
 });
 
 const LIVE: LiveIds = {
@@ -254,6 +257,30 @@ test('18. сборка: цель есть в контенте, источник 
   const grown = file([...ok.entries, E({ from: 'lsn:gone2', to: 'lsn:new-x', kind: 'lesson', type: 'rename' })], 2);
   assert.deepEqual(validateAliases(grown, LIVE, ok), []);
   assert.ok(validateAliases({ ...grown, rev: 1 }, LIVE, ok).some((m) => /ревизия не выросла/.test(m)));
-  // настоящая карта проекта согласована с настоящим контентом (сейчас пустая, rev 0)
+  // настоящая карта проекта (rev 1) согласована с настоящим контентом и корректно переносит прогресс пилота
   assert.deepEqual(checkAliases(loadContent(), false).errors, []);
+  const realMap = resolveAliases(loadAliasFile());
+  assert.equal(realMap.rev, 1);
+  const realPilot = prog({
+    course: 'who-is-the-elephant',
+    last: { lesson: 'lsn:who-1-species', course: 'who-is-the-elephant' },
+    chests: ['unit:who-u1'],
+    lessons: { 'lsn:who-1-species': L(true, 100, 2, T1), 'lsn:who-5-diet': L(true, 90, 3, T2), 'review:unit:who-u1': L(true, 80, 1, T1) },
+    ex: {
+      'ex:who-1-species-01': X('who-is-the-elephant', 2, 2, true, 2, T2),
+      'ex:who-1-species-02': X('who-is-the-elephant', 1, 1, true, 1, T1),
+      'ex:who-5-diet-04': X('who-is-the-elephant', 1, 0, false, 0, T1),
+    },
+  });
+  const migrated = normalizeProgress(realPilot, realMap);
+  assert.equal(migrated.course, 'slonovedenie');
+  assert.deepEqual(migrated.last, { lesson: 'lsn:slon-7-4', course: 'slonovedenie' });
+  assert.equal(migrated.lessons['lsn:slon-7-4']?.done, true);
+  assert.equal(migrated.lessons['lsn:slon-3-1']?.done, false);
+  assert.equal(migrated.lessons['lsn:slon-3-1']?.n, 3);
+  assert.equal(migrated.ex['ex:slon-1-1-01']?.c, 'slonovedenie');
+  assert.equal(migrated.ex['ex:who-1-species-02']?.c, 'slonovedenie');
+  assert.equal('ex:who-5-diet-04' in migrated.ex, false);
+  assert.ok(migrated.retired?.ex?.['ex:who-5-diet-04']);
+  assert.deepEqual(normalizeProgress(migrated, realMap), migrated);
 });

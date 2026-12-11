@@ -726,22 +726,40 @@ export function ReviewSession() {
   const progress = useProgress();
   const shown = useAsync(loadShown, []);
   const manifest = useAsync(loadManifest, []);
-  const [sessionIds] = useState<string[]>(() => dueForReview(getProgress()).slice(0, REVIEW_SESSION_SIZE));
-  const slugs = useMemo(
-    () => [...new Set(sessionIds.map((id) => getProgress().ex[id]?.c).filter(Boolean) as string[])],
-    [sessionIds],
+  const [dueSnapshot] = useState(() => {
+    const p = getProgress();
+    return dueForReview(p).map((id) => ({ id, c: p.ex[id]?.c }));
+  });
+  const liveSlugs = useMemo(
+    () => (manifest.state === 'ready' ? new Set(manifest.value.courses.map((c) => c.slug)) : null),
+    [manifest.state, manifest.state === 'ready' ? manifest.value : null],
   );
+  const sessionIds = useMemo(() => {
+    if (shown.state !== 'ready' || !liveSlugs) return null;
+    return dueSnapshot
+      .filter(({ id, c }) => shown.value.has(id) && !!c && liveSlugs.has(c))
+      .slice(0, REVIEW_SESSION_SIZE)
+      .map((x) => x.id);
+  }, [dueSnapshot, shown.state, shown.state === 'ready' ? shown.value : null, liveSlugs]);
+  const slugs = useMemo(() => {
+    if (!sessionIds || !liveSlugs) return null;
+    const byId = new Map(dueSnapshot.map((x) => [x.id, x.c]));
+    return [...new Set(sessionIds.map((id) => byId.get(id)).filter((c): c is string => !!c && liveSlugs.has(c)))];
+  }, [sessionIds, dueSnapshot, liveSlugs]);
   const loaded = useAsync(
-    async () => Promise.all(slugs.map(async (s) => ({ slug: s, c: await loadCourse(s), ov: await loadLangCourse(lang, s) }))),
-    [slugs.join('|'), lang],
+    async () =>
+      slugs === null
+        ? null
+        : Promise.all(slugs.map(async (s) => ({ slug: s, c: await loadCourse(s), ov: await loadLangCourse(lang, s) }))),
+    [slugs ? slugs.join('|') : null, lang],
   );
 
-  if (shown.state === 'loading' || manifest.state === 'loading' || loaded.state === 'loading') {
-    return <Page><Loading what="lesson" /></Page>;
-  }
   if (shown.state === 'error') return <Page><ErrorBox message={shown.message} /></Page>;
   if (manifest.state === 'error') return <Page><ErrorBox message={manifest.message} /></Page>;
   if (loaded.state === 'error') return <Page><ErrorBox message={loaded.message} /></Page>;
+  if (shown.state === 'loading' || manifest.state === 'loading' || loaded.state === 'loading' || !loaded.value || !sessionIds) {
+    return <Page><Loading what="lesson" /></Page>;
+  }
 
   const byEx = new Map<string, { course: string; ex: Exercise; ov: CourseOverlay | null }>();
   for (const { slug, c, ov } of loaded.value) {

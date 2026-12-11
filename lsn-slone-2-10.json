@@ -1,0 +1,507 @@
+{
+  "lesson": {
+    "id": "lsn:slon-2-10",
+    "interleave": true,
+    "title": "Кожа и физика терморегуляции",
+    "review": {
+      "status": "draft",
+      "notes": "собран из загруженных источников (локальный банк content/bank/ отсутствует): anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+    },
+    "intro_cards": [
+      {
+        "heading": "Толстая, но очень чувствительная кожа",
+        "body": "Кожа составляет около 10% массы тела слона, но её толщина сильно различается: от 1,8 мм на внутренней стороне уха до 2,5–3,2 см (по некоторым оценкам до 4 см) на спине, голове и ногах. Вместо обычных мелких сосочков эпидермис и дерму соединяют сложные многоугольные колонны высотой до 1 см, которые придают коже особую прочность. Под кожей лежит широкая подкожная мышца, позволяющая слону подрагивать кожей и сгонять насекомых. Обычных потовых желёз на теле нет — лишь у азиатских слонов описаны межпальцевые эккринные железы, увлажняющие кожу у основания ногтей."
+      },
+      {
+        "heading": "Физика гиганта и «тепловой накопитель»",
+        "body": "Из-за огромной массы площадь поверхности тела у слона мала по сравнению с объёмом, поэтому ему трудно сбрасывать лишнее тепло. В отличие от хищников или копытных, слон не наращивает зимний подшерсток и не меняет жировую прослойку по сезонам, хотя умеет сужать и расширять кожные сосуды. Чтобы не тратить воду на потоотделение, слон работает как «тепловой накопитель»: днём температура его тела поднимается выше обычных 36–37 °C, а прохладной ночью тепло излучается в открытое небо, и к утру температура тела может опускаться до 33–34 °C."
+      },
+      {
+        "heading": "Уши-радиаторы и спор о морщинах",
+        "body": "Тонкая кожа на тыльной стороне ушей пронизана густой сетью сосудов. У африканских слонов уши составляют до 20% всей площади кожи, а взмахи ими (обычно при температуре около 25 °C и выше) увеличивают площадь теплоотдачи на 13–20%; у азиатских слонов уши меньше и добавляют лишь 7–10%, поэтому им особенно важна тень. При 12,6 °C около 86% тепла уходит излучением и конвекцией со всей поверхности, а через уши — около 8%. Учёные спорят о роли морщин: одна гипотеза связывает их с удержанием воды для испарения (до 2,5 л/ч у слона массой 1200 кг), но более поздняя термография этого не подтвердила."
+      },
+      {
+        "heading": "Грязь, вода и цена перегрева",
+        "body": "Чтобы защититься от солнца, насекомых и перегрева, слоны купаются, обсыпаются пылью, валяются в грязи, достают воду из глоточного мешка и даже разбрасывают песок, смоченный мочой. Несмотря на толщину кожи, слоны могут получить солнечный ожог — особенно на голове и при нехватке тени. При тепловом стрессе каждый лишний 1 °C температуры тела повышает потребность в кислороде на 10%, а при 41 °C дыхание уже не обеспечивает ткани кислородом. Опасен перегрев и при наркозе, так как слон сразу теряет рефлекс махать ушами."
+      }
+    ],
+    "source_ids": [
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/fowler-zawm-ch53",
+      "src:evolution/shoshani-1996-proboscidea",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:ethology/moss-2011-amboseli",
+      "src:conservation/trautmann-2015-kings"
+    ],
+    "exercise_ids": [
+      "ex:slon-2-10-01",
+      "ex:slon-2-10-02",
+      "ex:slon-2-10-03",
+      "ex:slon-2-10-04",
+      "ex:slon-2-10-05",
+      "ex:slon-2-10-06"
+    ],
+    "exercise_support": {
+      "ex:slon-2-10-01": [
+        {
+          "card": 0,
+          "quote": "Обычных потовых желёз на теле нет — лишь у азиатских слонов описаны межпальцевые эккринные железы, увлажняющие кожу у основания ногтей."
+        }
+      ],
+      "ex:slon-2-10-02": [
+        {
+          "card": 0,
+          "quote": "от 1,8 мм на внутренней стороне уха до 2,5–3,2 см (по некоторым оценкам до 4 см) на спине, голове и ногах."
+        }
+      ],
+      "ex:slon-2-10-03": [
+        {
+          "card": 1,
+          "quote": "днём температура его тела поднимается выше обычных 36–37 °C, а прохладной ночью тепло излучается в открытое небо, и к утру температура тела может опускаться до 33–34 °C."
+        }
+      ],
+      "ex:slon-2-10-04": [
+        {
+          "card": 2,
+          "quote": "взмахи ими (обычно при температуре около 25 °C и выше) увеличивают площадь теплоотдачи на 13–20%; у азиатских слонов уши меньше и добавляют лишь 7–10%"
+        }
+      ],
+      "ex:slon-2-10-05": [
+        {
+          "card": 2,
+          "quote": "одна гипотеза связывает их с удержанием воды для испарения (до 2,5 л/ч у слона массой 1200 кг), но более поздняя термография этого не подтвердила."
+        }
+      ],
+      "ex:slon-2-10-06": [
+        {
+          "card": 3,
+          "quote": "При тепловом стрессе каждый лишний 1 °C температуры тела повышает потребность в кислороде на 10%, а при 41 °C дыхание уже не обеспечивает ткани кислородом."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-2-10-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 18, с. 253–254: отсутствие обычных потовых желёз на теле; межпальцевые эккринные железы у азиатских слонов (Lamps et al., 2001) увлажняют кожу у ногтей и кутикул",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "Где у слонов достоверно обнаружены эккринные потовые железы?",
+      "options": [
+        "Только на стопах — в межпальцевых промежутках у основания ногтей",
+        "Равномерно по всей коже спины и боков, как у человека",
+        "На внутренней поверхности ушных раковин для охлаждения крови",
+        "Вдоль всей длины хобота на его задней поверхности"
+      ],
+      "correct_index": 0,
+      "explanation": "Обычных потовых желёз на теле у слонов нет: эккринные железы описаны только в межпальцевой области стоп (у основания ногтей) у азиатских слонов.",
+      "option_notes": [
+        null,
+        "У слонов отсутствуют потовые железы на коже туловища.",
+        "Уши охлаждают кровь за счёт густой сети сосудов, конвекции и излучения, а не за счёт пота.",
+        "На хоботе нет эккринных потовых желёз для терморегуляции."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 18, с. 253: от 1,8 мм на медиальной поверхности уха до 3,2 см на спине; гл. 10: 2,5–3,8 см",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "кожа на ногах, лбу, хоботе и спине достигает 30–40 мм",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "Какова толщина кожи слона на разных участках тела?",
+      "options": [
+        "От 1,8 мм внутри уха до 2,5–3,2 см (по ряду оценок до 4 см) на спине и ногах",
+        "Одинакова по всему телу и составляет ровно 5 см",
+        "Не превышает 3 мм даже на спине из-за отсутствия дермы",
+        "Достигает 10 см на животе и 0,2 мм на спине"
+      ],
+      "correct_index": 0,
+      "explanation": "Кожа слона крайне неравномерна по толщине: она очень тонкая на внутренней стороне ушей и вокруг рта, но достигает 2,5–3,2 см (и до 4 см по другим оценкам) на спине, голове и ногах.",
+      "option_notes": [
+        null,
+        "Толщина кожи сильно варьирует в зависимости от части тела.",
+        "У слонов хорошо развитая толстая коллагеновая дерма.",
+        "Наиболее толстая кожа находится на спине, голове и ногах, а не на животе."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17, с. 245–246: обязательная гетеротермия, «тепловой накопитель» (heat sink), снижение температуры тела до 33–34 °C к раннему утру",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "Как работает механизм «теплового накопителя» у слона в течение суток?",
+      "options": [
+        "Днём слон запасает тепло в массе тела, а ночью отдаёт его излучением, охлаждаясь к утру до 33–34 °C",
+        "Ночью слон повышает температуру тела до 41 °C, чтобы согреться перед рассветом",
+        "Днём слон полностью останавливает кровоток в коже, чтобы не нагреваться",
+        "Слон сбрасывает весь лишний жар исключительно через быстрое дыхание с открытым ртом"
+      ],
+      "correct_index": 0,
+      "explanation": "Используя большую тепловую инерцию тела (обязательную гетеротермию), слон днём допускает рост температуры тела, а ночью сбрасывает накопленное тепло излучением, охлаждаясь к утру до 33–34 °C.",
+      "option_notes": [
+        null,
+        "Температура 41 °C — критическая гипертермия, при которой дыхание не справляется с кислородным запросом.",
+        "В жару сосуды кожи, наоборот, расширяются для отдачи тепла.",
+        "Слоны не используют учащённое дыхание (пантинг) как основной способ охлаждения, в отличие от хищников."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17, с. 245: взмахи ушами добавляют 13–20% площади теплоотдачи у африканского слона и 7–10% у азиатского; обычно начинают махать около 25 °C",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "Насколько взмахи ушами увеличивают площадь радиационной теплоотдачи у африканских и азиатских слонов?",
+      "options": [
+        "На 13–20% у африканского слона и на 7–10% у азиатского",
+        "На 50–60% у африканского слона и на 40% у азиатского",
+        "Одинаково у обоих видов — ровно на 25%",
+        "Увеличивают теплоотдачу только у азиатского слона, а у африканского служат лишь для слуха"
+      ],
+      "correct_index": 0,
+      "explanation": "У африканского слона уши значительно крупнее, поэтому при взмахах они добавляют 13–20% площади для теплоотдачи, тогда как у азиатского — лишь 7–10%.",
+      "option_notes": [
+        null,
+        "Такой большой прибавки площади уши не дают.",
+        "Площадь ушей у двух видов заметно различается.",
+        "Оба вида используют уши для терморегуляции, но вклад у африканского слона выше."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17, с. 245: гипотеза Lillywhite & Stein (1987) об удержании воды морщинами vs неопубликованные термографические данные Langman (2005)",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Wright & Luck (1984): потеря воды через кожу 0,23 л/м²/ч (~2,5 л/ч для слона 1200 кг)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "В чём заключается расхождение между гипотезой о морщинах кожи слона и более поздними термографическими исследованиями?",
+      "options": [
+        "Одна гипотеза объясняет морщины удержанием воды для испарительного охлаждения, но термография не подтвердила постоянную теплоотдачу за счёт этого рельефа",
+        "Термография показала, что морщины полностью блокируют любое испарение воды с кожи",
+        "Ранние авторы считали, что морщины нужны для плавания, а термография доказала их роль в слухе",
+        "Расхождений нет: все исследования единогласно считают морщины заменой потовых желёз"
+      ],
+      "correct_index": 0,
+      "explanation": "Более ранние работы предполагали, что глубокие складки кожи удерживают воду и усиливают испарительное охлаждение, однако поздние термографические наблюдения не подтвердили постоянную теплоотдачу за счёт этого рельефа.",
+      "option_notes": [
+        null,
+        "Испарение воды через кожу (трансэпидермальная потеря) существует и оценивалась до ~2,5 л/ч у слона массой 1200 кг.",
+        "Морщины кожи не связаны с плаванием или слухом.",
+        "В литературе прямо зафиксировано расхождение между гипотезой об удержании воды и термографическими данными."
+      ]
+    },
+    {
+      "id": "ex:slon-2-10-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17, с. 246: подъём температуры тела на 1 °C повышает потребность в O2 на 10%; при 41 °C дыхание не обеспечивает достаточный уровень O2",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/integumentary-system-and-skin-morphology + ecology/thermoregulation-and-climate-stress-biophysics"
+      },
+      "type": "single_choice",
+      "prompt": "Почему сильный перегрев (гипертермия) быстро становится смертельно опасным для слона?",
+      "options": [
+        "Каждый лишний 1 °C повышает потребность в кислороде на 10%, а при 41 °C дыхание уже не способно снабжать тело кислородом",
+        "При 38 °C кожа слона моментально трескается и теряет всю кровь",
+        "При перегреве у слона полностью останавливается сердце на несколько минут",
+        "Слон начинает непрерывно потеть всем телом и погибает от потери соли за 10 минут"
+      ],
+      "correct_index": 0,
+      "explanation": "При повышении температуры тела на 1 °C потребность организма в кислороде растёт на 10%, и к отметке 41 °C дыхательная система больше не может обеспечивать ткани кислородом.",
+      "option_notes": [
+        null,
+        "Сухая кожа может трескаться, но это не мгновенное смертельное осложнение гипертермии.",
+        "Гипертермия вызывает тахикардию и коллапс, а не мгновенную остановку сердца при лёгком нагреве.",
+        "У слонов нет потовых желёз на поверхности тела."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-2-10",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Skin and the Physics of Thermoregulation",
+        "cards": [
+          {
+            "heading": "Thick Yet Highly Sensitive Skin",
+            "body": "The skin makes up about 10% of an elephant's body mass, yet its thickness varies greatly: from 1.8 mm on the inner side of the ear to 2.5–3.2 cm (and up to 4 cm by some estimates) on the back, head, and legs. Instead of simple small papillae, the epidermis and dermis are joined by complex polygonal columns up to 1 cm high, giving the skin exceptional strength. Beneath the skin lies a broad subcutaneous muscle that allows the elephant to ripple its skin and shake off insects. True sweat glands are absent over the body; only interdigital eccrine glands that moisten the skin around the nails have been described in Asian elephants."
+          },
+          {
+            "heading": "Physics of a Giant and the 'Heat Sink'",
+            "body": "Because of its enormous mass, an elephant's surface area is small relative to its volume, making it hard to shed excess heat. Unlike carnivores or ungulates, an elephant does not grow a winter coat or alter its fat insulation seasonally, though it can constrict and dilate skin blood vessels. To avoid spending water on sweating, the elephant operates as a 'heat sink': during the day its body temperature rises above the usual 36–37 °C, and on cool nights heat is radiated into the open sky, allowing body temperature to drop to 33–34 °C by early morning."
+          },
+          {
+            "heading": "Ear Radiators and the Wrinkle Debate",
+            "body": "The thin skin on the back of the ears is laced with a dense network of blood vessels. In African elephants, the ears account for up to 20% of total skin area, and ear flapping (typically at around 25 °C and above) increases radiative heat loss area by 13–20%; Asian elephants have smaller ears that add only 7–10%, making shade especially important for them. At 12.6 °C, about 86% of heat leaves via radiation and convection across the body, while the ears contribute roughly 8%. Scientists debate the role of wrinkles: one hypothesis links them to retaining water for evaporation (up to 2.5 L/h in a 1,200 kg elephant), but later thermographic studies did not confirm constant heat loss from this sculpturing."
+          },
+          {
+            "heading": "Mud, Water, and the Cost of Overheating",
+            "body": "To protect against sun, insects, and overheating, elephants bathe, dust-bathe, wallow in mud, draw water from the pharyngeal pouch, and even toss urine-soaked sand onto themselves. Despite their thick skin, elephants can suffer sunburn—especially on the head when shade is lacking. During heat stress, each 1 °C rise in body temperature increases oxygen demand by 10%, and at 41 °C normal respiration can no longer supply enough oxygen. Overheating is also dangerous under anesthesia, as the elephant immediately loses the ear-flapping reflex."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where have eccrine sweat glands been reliably identified in elephants?",
+        "options": [
+          "Only on the feet — in the interdigital spaces at the base of the nails",
+          "Evenly across the skin of the back and flanks, as in humans",
+          "On the inner surface of the ear pinnae to cool the blood",
+          "Along the entire posterior surface of the trunk"
+        ],
+        "explanation": "Elephants lack ordinary sweat glands across the body; eccrine glands have only been described in the interdigital skin of the feet (at the base of the nails) in Asian elephants.",
+        "option_notes": [
+          null,
+          "Elephants have no sweat glands on the skin of the torso.",
+          "The ears cool blood via a dense vascular network, convection, and radiation rather than sweating.",
+          "There are no eccrine sweat glands for thermoregulation along the trunk."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How thick is an elephant's skin across different parts of the body?",
+        "options": [
+          "From 1.8 mm on the inner ear to 2.5–3.2 cm (up to 4 cm by some estimates) on the back and legs",
+          "Uniformly 5 cm thick across the entire body",
+          "No thicker than 3 mm even on the back due to the lack of a dermis",
+          "Up to 10 cm on the belly and 0.2 mm on the back"
+        ],
+        "explanation": "Elephant skin thickness varies widely: it is paper-thin on the inner ears and around the mouth, but reaches 2.5–3.2 cm (and up to 4 cm by other estimates) on the back, head, and legs.",
+        "option_notes": [
+          null,
+          "Skin thickness varies markedly depending on the body region.",
+          "Elephants possess a well-developed, thick collagenous dermis.",
+          "The thickest skin is found on the back, head, and legs rather than the belly."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the elephant's 'heat sink' mechanism work over a 24-hour cycle?",
+        "options": [
+          "During the day the elephant stores heat in its body mass, and at night it radiates it away, cooling to 33–34 °C by morning",
+          "At night the elephant raises its body temperature to 41 °C to stay warm before dawn",
+          "During the day the elephant completely shuts off blood flow to the skin to avoid heating up",
+          "The elephant dumps all excess heat solely through rapid open-mouth panting"
+        ],
+        "explanation": "Using the large thermal inertia of its body mass (obligatory heterothermy), the elephant allows its body temperature to rise during the day and radiates the stored heat away at night, cooling to 33–34 °C by morning.",
+        "option_notes": [
+          null,
+          "A temperature of 41 °C is critical hyperthermia at which respiration fails to meet oxygen demand.",
+          "In hot weather, skin blood vessels dilate rather than shut off to dissipate heat.",
+          "Unlike carnivores, elephants do not rely on panting as their primary cooling mechanism."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "By how much does ear flapping increase radiative heat loss area in African and Asian elephants?",
+        "options": [
+          "By 13–20% in the African elephant and by 7–10% in the Asian elephant",
+          "By 50–60% in the African elephant and by 40% in the Asian elephant",
+          "Equally in both species — by exactly 25%",
+          "It increases heat loss only in the Asian elephant, while in the African elephant ears are solely for hearing"
+        ],
+        "explanation": "African elephants have much larger ears, adding 13–20% to their radiative heat-loss area when flapping, compared with only 7–10% in Asian elephants.",
+        "option_notes": [
+          null,
+          "The ears do not add that large a percentage of surface area.",
+          "Ear size differs substantially between the two species.",
+          "Both species use their ears for thermoregulation, though the African elephant gains more surface area."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the discrepancy between the skin-wrinkle hypothesis and later thermographic studies?",
+        "options": [
+          "One hypothesis links wrinkles to retaining water for evaporative cooling, but thermography did not confirm constant heat loss from this surface sculpturing",
+          "Thermography showed that wrinkles completely block any water evaporation from the skin",
+          "Early authors thought wrinkles were for swimming, whereas thermography proved they aid hearing",
+          "There is no discrepancy: all studies agree wrinkles replace sweat glands"
+        ],
+        "explanation": "Earlier studies proposed that deep skin wrinkles retain water and enhance evaporative cooling, whereas later thermographic data did not support constant heat loss driven by skin sculpturing.",
+        "option_notes": [
+          null,
+          "Transepidermal water loss does occur and was estimated at up to ~2.5 L/h in a 1,200 kg elephant.",
+          "Skin wrinkles are unrelated to swimming or hearing.",
+          "The literature explicitly notes the disagreement between the water-retention hypothesis and thermographic findings."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-10-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does severe overheating (hyperthermia) rapidly become life-threatening for an elephant?",
+        "options": [
+          "Each 1 °C rise increases oxygen demand by 10%, and at 41 °C normal breathing can no longer supply enough oxygen",
+          "At 38 °C the elephant's skin immediately cracks and causes fatal blood loss",
+          "Overheating causes the elephant's heart to stop completely for several minutes",
+          "The elephant sweats continuously over its whole body and dies of salt loss within 10 minutes"
+        ],
+        "explanation": "A 1 °C rise in body temperature increases oxygen demand by 10%, and by 41 °C the respiratory system is no longer able to supply sufficient oxygen to the tissues.",
+        "option_notes": [
+          null,
+          "Dry skin may crack, but it is not an instant fatal complication of hyperthermia.",
+          "Hyperthermia causes tachycardia and collapse rather than immediate cardiac arrest on mild warming.",
+          "Elephants have no sweat glands across their body surface."
+        ]
+      }
+    }
+  ]
+}

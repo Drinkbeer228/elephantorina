@@ -1,7 +1,6 @@
 import { useId, useMemo } from 'react';
 import {
   buildRiverScene,
-  JUNGLE_COURSE_SLUG,
   wrapUnitSignLines,
   type BankProp,
   type JungleNodeSpot,
@@ -677,7 +676,7 @@ export function JungleScene({
   const compact = width <= 520;
   const isSavanna = biome === 'savanna';
   const riverHalfWidth = isSavanna ? (compact ? 17 : 21) : compact ? 20 : 26;
-  const slug = courseSlug ?? JUNGLE_COURSE_SLUG;
+  const slug = courseSlug ?? biome;
 
   const scene = useMemo(() => {
     const base = buildRiverScene({

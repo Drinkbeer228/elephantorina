@@ -1,13 +1,13 @@
 /** Препятствия на тропе: расчищаются прохождением указанного урока.
  *  Ключ — id урока, после которого стоит препятствие. */
 export const PATH_OBSTACLES = {
-  'lsn:who-1-species': 'log',
-  'lsn:who-2-kin': 'rocks',
-  'lsn:who-3-trunk': 'log',
-  'lsn:who-4-suction': 'rocks',
-  'lsn:who-5-diet': 'log',
-  'lsn:who-6-family': 'rocks',
-  'lsn:who-7-life': 'log',
+  'lsn:slon-7-4': 'log',
+  'lsn:slon-7-3': 'rocks',
+  'lsn:slon-2-6': 'log',
+  'lsn:slon-2-7': 'rocks',
+  'lsn:slon-3-1': 'log',
+  'lsn:slon-4-1': 'rocks',
+  'lsn:slon-5-4': 'log',
 } as const;
 
 export type ObstacleKind = (typeof PATH_OBSTACLES)[keyof typeof PATH_OBSTACLES];

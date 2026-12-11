@@ -51,7 +51,7 @@ import { CountsBar, ErrorBox, LangSwitch, Loading, Page, Sheet, StatusBadge, Tra
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
 export const REVIEW_PREFIX = 'review:';
-const DEFAULT_COURSE = 'who-is-the-elephant';
+const DEFAULT_COURSE = 'slonovedenie';
 const REVIEW_MIN = 3;
 
 interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review' | 'chest'; lesson?: SiteLesson; done: boolean; locked: boolean }

@@ -72,11 +72,11 @@ test('состояние перевода не зависит от состоя�
   assert.equal(d.courses.c.exercises['ex:t1'].status, 'draft');
 });
 
-// ── пилотный курс по-английски ──
+// ── английский перевод курсов ──
 const real = loadContent();
 const en = (real.translations ?? []).filter((t) => t.file.lang === 'en').flatMap((t) => t.file.entries);
 
-test('английский перевод пилота: без ошибок, свежий, не объявлен проверенным', () => {
+test('английский перевод: без ошибок, свежий, не объявлен проверенным', () => {
   assert.deepEqual(validateTranslations(real, (real.translations ?? []).map((t) => t.file)).filter((x) => x.severity === 'error'), []);
   const d = buildLangData(real).en!;
   assert.equal(d.manifest.stale.length, 0, 'перевод устарел');
@@ -101,7 +101,7 @@ test('перевод пилота не меняет ответы: верный �
 test('научные названия и числа не искажены переводом', () => {
   const t = en.find((e) => e.id === 'ex:who-1-species-03')!.text as Extract<TranslationEntry['text'], { kind: 'choice' }>;
   assert.ok(t.options.some((o) => /2\.6–5\.6/.test(o)));
-  const cards = (en.find((e) => e.id === 'lsn:who-1-species')!.text as Extract<TranslationEntry['text'], { kind: 'lesson' }>).cards!;
+  const cards = (en.find((e) => e.id === 'lsn:slon-7-4')!.text as Extract<TranslationEntry['text'], { kind: 'lesson' }>).cards!;
   assert.ok(cards[2].body.includes('2.6–5.6'));
 });
 
@@ -121,14 +121,13 @@ test('числа в вариантах стоят на тех же местах,
   assert.ok(checked >= 100);
 });
 
-test('покрытие английского: пилот переведён целиком, у остальных курсов переведены названия курса и разделов', () => {
+test('покрытие английского: «Слоноведение» переведено, у всех курсов переведены названия курса и разделов', () => {
   const d = buildLangData(real).en!;
-  // Пилот переведён целиком (48 заданий, 8 уроков); остальные курсы переводятся по частям.
-  assert.ok(d.manifest.coverage.exercises.translated >= 48);
+  assert.ok(d.manifest.coverage.exercises.translated >= 45);
   assert.ok(d.manifest.coverage.lessons.translated >= 8);
   // Названия курсов и разделов переведены у всех курсов; содержимое уроков переводится по модулям.
   assert.equal(d.manifest.coverage.courses.translated, real.courses.length);
-  assert.ok(d.manifest.overlays.includes('who-is-the-elephant'));
+  assert.ok(d.manifest.overlays.includes('slonovedenie'));
   assert.equal(d.manifest.overlays.length, real.courses.length);
   const unitTr = Object.values(d.courses).reduce((a, o) => a + Object.keys(o.units).length, 0);
   assert.equal(unitTr, real.courses.reduce((a, c) => a + c.units.length, 0), 'у каждого раздела есть английское название');
