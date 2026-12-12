@@ -1417,7 +1417,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .pop .stars5>span.on{opacity:1;color:#ffd84d;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
 
 /* ── Саванна и пески для второго модуля («Слоноведение») ── */
-.jungle-scene[data-biome="savanna"]{
+.jungle-scene[data-biome="savanna"],.jungle-scene-seg[data-biome="savanna"]{
   --jf-canopy-bg:#e8c477;--jf-bank-deep:#d49f50;--jf-bank:#e7bf72;--jf-bank-hi:#f2d48f;
   --jf-shore:#c8985f;--jf-shore-earth:#aa7b48;--jf-shore-line:#6e492a;
   --jf-river-top:#47a9d4;--jf-river-mid:#70c9eb;--jf-river-bot:#58b8e0;
@@ -1438,7 +1438,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --sf-crack:rgba(128,84,42,.38);--sf-hollow:rgba(176,124,62,.32);--sf-hollow-rim:rgba(122,78,36,.32);
   --sf-stone:#b5a795;--sf-stone-alt:#9d8f7d;--sf-stone-hi:#e2d8ca;
 }
-[data-theme="dark"] .jungle-scene[data-biome="savanna"]{
+[data-theme="dark"] .jungle-scene[data-biome="savanna"],[data-theme="dark"] .jungle-scene-seg[data-biome="savanna"]{
   --jf-canopy-bg:#15120e;--jf-bank-deep:#1a1510;--jf-bank:#292118;--jf-bank-hi:#392d20;
   --jf-shore:#3d2c1e;--jf-shore-earth:#281b11;--jf-shore-line:#735338;
   --jf-river-top:#154d73;--jf-river-mid:#206a99;--jf-river-bot:#175782;
@@ -1460,7 +1460,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --sf-stone:#6b655c;--sf-stone-alt:#59534b;--sf-stone-hi:#9a9183;
 }
 @media (prefers-color-scheme:dark){
-  [data-theme="auto"] .jungle-scene[data-biome="savanna"]{
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"],[data-theme="auto"] .jungle-scene-seg[data-biome="savanna"]{
     --jf-canopy-bg:#15120e;--jf-bank-deep:#1a1510;--jf-bank:#292118;--jf-bank-hi:#392d20;
     --jf-shore:#3d2c1e;--jf-shore-earth:#281b11;--jf-shore-line:#735338;
     --jf-river-top:#154d73;--jf-river-mid:#206a99;--jf-river-bot:#175782;
@@ -1483,9 +1483,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
   }
 }
 
-.jungle-scene[data-biome="savanna"] .jf-unit-tint{opacity:.09}
-[data-theme="dark"] .jungle-scene[data-biome="savanna"] .jf-unit-tint{opacity:.11}
-@media (prefers-color-scheme:dark){[data-theme="auto"] .jungle-scene[data-biome="savanna"] .jf-unit-tint{opacity:.11}}
+.jungle-scene[data-biome="savanna"] .jf-unit-tint,.jungle-scene-seg[data-biome="savanna"] .jf-unit-tint{opacity:.09}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .jf-unit-tint,[data-theme="dark"] .jungle-scene-seg[data-biome="savanna"] .jf-unit-tint{opacity:.11}
+@media (prefers-color-scheme:dark){[data-theme="auto"] .jungle-scene[data-biome="savanna"] .jf-unit-tint,[data-theme="auto"] .jungle-scene-seg[data-biome="savanna"] .jf-unit-tint{opacity:.11}}
 
 .sf-cast-shadow{fill:var(--sf-cast-shadow)}
 .sf-ford-stone{fill:var(--sf-stone);stroke:var(--sf-stroke);stroke-width:1.65;stroke-linejoin:round}
@@ -1532,7 +1532,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
 }
 
 /* ── Бесшовная граница смены биомов (Модуль A → Модуль B) ── */
-.jungle-scene[data-next-biome="savanna"]{
+.jungle-scene[data-next-biome="savanna"],.jungle-scene-seg[data-next-biome="savanna"]{
   --jf-next-canopy-bg:#e8c477;--jf-next-bank-deep:#d49f50;--jf-next-bank:#e7bf72;--jf-next-bank-hi:#f2d48f;
   --jf-next-shore:#c8985f;--jf-next-shore-earth:#aa7b48;--jf-next-shore-line:#6e492a;
   --jf-next-river-top:#47a9d4;--jf-next-river-mid:#70c9eb;--jf-next-river-bot:#58b8e0;
@@ -1551,7 +1551,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --sf-crack:rgba(128,84,42,.38);--sf-hollow:rgba(176,124,62,.32);--sf-hollow-rim:rgba(122,78,36,.32);
   --sf-stone:#b5a795;--sf-stone-alt:#9d8f7d;--sf-stone-hi:#e2d8ca;
 }
-[data-theme="dark"] .jungle-scene[data-next-biome="savanna"]{
+[data-theme="dark"] .jungle-scene[data-next-biome="savanna"],[data-theme="dark"] .jungle-scene-seg[data-next-biome="savanna"]{
   --jf-next-canopy-bg:#15120e;--jf-next-bank-deep:#1a1510;--jf-next-bank:#292118;--jf-next-bank-hi:#392d20;
   --jf-next-shore:#3d2c1e;--jf-next-shore-earth:#281b11;--jf-next-shore-line:#735338;
   --jf-next-river-top:#154d73;--jf-next-river-mid:#206a99;--jf-next-river-bot:#175782;
@@ -1571,7 +1571,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --sf-stone:#6b655c;--sf-stone-alt:#59534b;--sf-stone-hi:#9a9183;
 }
 @media (prefers-color-scheme:dark){
-  [data-theme="auto"] .jungle-scene[data-next-biome="savanna"]{
+  [data-theme="auto"] .jungle-scene[data-next-biome="savanna"],[data-theme="auto"] .jungle-scene-seg[data-next-biome="savanna"]{
     --jf-next-canopy-bg:#15120e;--jf-next-bank-deep:#1a1510;--jf-next-bank:#292118;--jf-next-bank-hi:#392d20;
     --jf-next-shore:#3d2c1e;--jf-next-shore-earth:#281b11;--jf-next-shore-line:#735338;
     --jf-next-river-top:#154d73;--jf-next-river-mid:#206a99;--jf-next-river-bot:#175782;
@@ -1592,7 +1592,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   }
 }
 
-.jungle-scene[data-next-biome="jungle"]{
+.jungle-scene[data-next-biome="jungle"],.jungle-scene-seg[data-next-biome="jungle"]{
   --jf-next-canopy-bg:#2b6b42;--jf-next-bank-deep:#2b6b42;--jf-next-bank:#479c52;--jf-next-bank-hi:#68bc64;
   --jf-next-shore:#3fc2eb;--jf-next-shore-earth:rgba(72,158,84,.25);--jf-next-shore-line:rgba(154,224,122,.78);
   --jf-next-river-top:#1a9cd4;--jf-next-river-mid:#35bee9;--jf-next-river-bot:#26aad9;
@@ -1600,7 +1600,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --jf-next-water-foam:rgba(240,253,255,.64);--jf-next-water-shadow:rgba(14,72,102,.24);
   --jf-next-canopy-sil:#184229;
 }
-[data-theme="dark"] .jungle-scene[data-next-biome="jungle"]{
+[data-theme="dark"] .jungle-scene[data-next-biome="jungle"],[data-theme="dark"] .jungle-scene-seg[data-next-biome="jungle"]{
   --jf-next-canopy-bg:#102420;--jf-next-bank-deep:#122a23;--jf-next-bank:#1f4b38;--jf-next-bank-hi:#296045;
   --jf-next-shore:#186c99;--jf-next-shore-earth:rgba(14,42,32,.35);--jf-next-shore-line:rgba(58,132,96,.72);
   --jf-next-river-top:#1775a8;--jf-next-river-mid:#279ed4;--jf-next-river-bot:#1c83b8;
@@ -1609,7 +1609,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --jf-next-canopy-sil:#081612;
 }
 @media (prefers-color-scheme:dark){
-  [data-theme="auto"] .jungle-scene[data-next-biome="jungle"]{
+  [data-theme="auto"] .jungle-scene[data-next-biome="jungle"],[data-theme="auto"] .jungle-scene-seg[data-next-biome="jungle"]{
     --jf-next-canopy-bg:#102420;--jf-next-bank-deep:#122a23;--jf-next-bank:#1f4b38;--jf-next-bank-hi:#296045;
     --jf-next-shore:#186c99;--jf-next-shore-earth:rgba(14,42,32,.35);--jf-next-shore-line:rgba(58,132,96,.72);
     --jf-next-river-top:#1775a8;--jf-next-river-mid:#279ed4;--jf-next-river-bot:#1c83b8;

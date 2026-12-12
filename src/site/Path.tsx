@@ -16,6 +16,7 @@ import { loadChangelog, loadCourse, loadLangCourse, loadLangManifest, loadManife
 import { IconArrowLeft, IconBell, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
 import {
   biomeForCourse,
+  resolveBiomePlan,
   BIOME_TRANSITION_HEIGHT,
   buildBoundaryTrailSegments,
   computeRiverPoints,
@@ -222,6 +223,12 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p, shut) : []), [readyCourse, p, shut]);
   const bolusPlacement = useMemo(() => getBolusPlacement(nodes), [nodes]);
   const currentLessonId = useMemo(() => getCurrentLessonId(nodes), [nodes]);
+  const courseSlug = readyCourse?.slug ?? chosen;
+  const unitCount = readyCourse?.units.length ?? 0;
+  const biomeSegments = useMemo(
+    () => resolveBiomePlan(courseSlug, unitCount),
+    [courseSlug, unitCount],
+  );
 
   useEffect(() => {
     if (!readyCourse) {
@@ -308,10 +315,11 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       const before = nodes.filter((n) => n.unitIndex < ui).length;
       const plan = castPlans[ui];
       mine.forEach((n, i) => {
-        const off = biome === 'savanna' ? savannaWaveOffset(before + i) : module1WaveOffset(before + i);
+        const off = segmentBiomeAt(ui) === 'savanna' ? savannaWaveOffset(before + i) : module1WaveOffset(before + i);
         const slot = plan?.nodes[i];
         nodeMeta.set(n.id, {
           id: n.id,
+          unitIndex: ui,
           bank: off >= 0 ? 'right' : 'left',
           kind: n.kind,
           done: n.done,
@@ -580,16 +588,16 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const activeUnit = course.units[Math.max(0, activeUi)] ?? course.units[0]!;
   const activeColor = courseColor(moduleN - 1 + Math.max(0, activeUi));
   const activeUt = locUnitTitle(activeUnit, ov);
-  const courseBiome = biomeForCourse(course.slug);
+  const courseBiome = biomeForCourse(course.slug) ?? 'savanna';
   const hasCourseBiome = courseBiome !== null;
-  const nextBiome = next ? biomeForCourse(next.slug) : null;
+  const nextBiome = next ? (biomeForCourse(next.slug) ?? 'savanna') : null;
   const hasBiomeTransition = Boolean(hasCourseBiome && next && nm && nextBiome && nextBiome !== courseBiome);
-  const offsetAt = (n: number) =>
-    courseBiome === 'savanna'
-      ? savannaWaveOffset(n)
-      : courseBiome === 'jungle'
-        ? module1WaveOffset(n)
-        : waveOffset(n);
+  const segmentBiomeAt = (ui: number) =>
+    biomeSegments.find((x) => ui >= x.fromUnit && ui <= x.toUnit)?.biome ?? courseBiome;
+  const offsetAt = (n: number, ui?: number) => {
+    const b = ui === undefined ? courseBiome : segmentBiomeAt(ui);
+    return b === 'savanna' ? savannaWaveOffset(n) : b === 'jungle' ? module1WaveOffset(n) : waveOffset(n);
+  };
 
 
 
@@ -660,7 +668,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         data-biome={courseBiome ?? undefined}
         data-next-biome={hasBiomeTransition ? nextBiome! : undefined}
       >
-        {hasCourseBiome && (
+        {hasCourseBiome && biomeSegments.length <= 1 && (
           <JungleScene
             courseSlug={course.slug}
             biome={courseBiome!}
@@ -673,8 +681,49 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             units={jungleMetrics.units}
             width={jungleMetrics.width}
             height={jungleMetrics.height}
+            topFade
           />
         )}
+        {hasCourseBiome && biomeSegments.length > 1 && jungleMetrics.units.length === course.units.length &&
+          biomeSegments.map((seg, si) => {
+            const y0 = jungleMetrics.units[seg.fromUnit]!.yStart;
+            const isLast = si === biomeSegments.length - 1;
+            // Последний сегмент продлеваем на полосу перехода: спейсер лежит
+            // внутри обёртки, и сцена должна его покрывать (бленд + табличка
+            // «Модуль N»), иначе под сценой остаётся незакрытый фон.
+            const y1 =
+              jungleMetrics.units[seg.toUnit]!.yEnd +
+              (isLast && hasBiomeTransition ? BIOME_TRANSITION_HEIGHT : 0);
+            const h = Math.max(0, y1 - y0);
+            const inSeg = (ui: number) => ui >= seg.fromUnit && ui <= seg.toUnit;
+            const uIdx = new Map(course.units.map((u, i) => [u.id, i] as const));
+            const segNodes = jungleMetrics.nodes
+              .filter((n) => inSeg(n.unitIndex ?? 0))
+              .map((n) => ({ ...n, y: n.y - y0 }));
+            const segSeps = jungleMetrics.seps
+              .filter((sp) => inSeg(uIdx.get(sp.id) ?? -1))
+              .map((sp) => ({ ...sp, y: sp.y - y0 }));
+            const segUnits = jungleMetrics.units
+              .map((u, ui) => ({ ...u, ui }))
+              .filter((u) => inSeg(u.ui))
+              .map(({ ui, ...u }) => ({ ...u, yStart: u.yStart - y0, yEnd: u.yEnd - y0 }));
+            const segNext = !isLast ? biomeSegments[si + 1]!.biome : hasBiomeTransition ? nextBiome : null;
+            return (
+              <div key={si} className="jungle-scene-seg" data-biome={seg.biome}
+                   data-next-biome={segNext ?? undefined}
+                   style={{ position: 'absolute', top: y0, left: 0, right: 0, height: h }}>
+                <JungleScene
+                  courseSlug={course.slug} biome={seg.biome} nextBiome={segNext}
+                  transitionHeight={segNext && segNext !== seg.biome ? BIOME_TRANSITION_HEIGHT : 0}
+                  nextModuleKicker={isLast && nm ? t('modules.n', { n: moduleN + 1 }) : undefined}
+                  nextModuleTitle={isLast ? nm?.text.title : undefined}
+                  nodes={segNodes} seps={segSeps} units={segUnits}
+                  width={jungleMetrics.width} height={h}
+                  topFade={si === 0}
+                />
+              </div>
+            );
+          })}
         {hasCourseBiome && crossTrailSegments.length > 0 && (
           <svg
             className="path-cross-trail"
@@ -705,7 +754,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             accY += NODE_H + NODE_GAP;
             const obs = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
             if (obs && (!p.lessons[n.id]?.done || !seenOnEnter.has(n.id))) accY += OBS_FLOW_H + NODE_GAP;
-            return { x: 200 + offsetAt(before + i), y, done: n.done };
+            return { x: 200 + offsetAt(before + i, ui), y, done: n.done };
           });
           const trailH = Math.max(120, accY - NODE_GAP + 20);
           const boundaryHasFord =
@@ -713,7 +762,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             ui > 0 &&
             before > 0 &&
             mine.length > 0 &&
-            (offsetAt(before - 1) >= 0) !== (offsetAt(before) >= 0);
+            (offsetAt(before - 1, ui - 1) >= 0) !== (offsetAt(before, ui) >= 0);
           return (
             <section key={u.id} id={u.id} className="unit" style={{ ['--unit' as string]: color }}>
               {ui > 0 && (
@@ -758,7 +807,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                   </svg>
                 )}
                 {mine.map((n, i) => {
-                  const off = offsetAt(before + i);
+                  const off = offsetAt(before + i, ui);
                   const isCur = current?.id === n.id;
                   const nodeCast = plan.nodes[i];
                   const isOpen = open === n.id;

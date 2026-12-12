@@ -24,6 +24,7 @@ export interface JungleSceneProps {
   units?: readonly JungleUnitBand[];
   width: number;
   height: number;
+  topFade?: boolean;
 }
 
 /** Arched wooden plank footbridge with stone approaches, handrails, and hanging vines. */
@@ -671,6 +672,7 @@ export function JungleScene({
   units,
   width,
   height,
+  topFade = true,
 }: JungleSceneProps) {
   const uid = useId().replace(/:/g, '');
   const compact = width <= 520;
@@ -1036,9 +1038,7 @@ export function JungleScene({
           </linearGradient>
           <linearGradient id={`${uid}-vfade`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="var(--bg)" stopOpacity="0.92" />
-            <stop offset={`${vStopTop}%`} stopColor="var(--bg)" stopOpacity="0" />
-            <stop offset={`${vStopBot}%`} stopColor="var(--bg)" stopOpacity="0" />
-            <stop offset="100%" stopColor="var(--bg)" stopOpacity="0.96" />
+            <stop offset="100%" stopColor="var(--bg)" stopOpacity="0" />
           </linearGradient>
           {!compact && (
             <linearGradient id={`${uid}-hfade`} x1="0" y1="0" x2="1" y2="0">
@@ -1325,7 +1325,7 @@ export function JungleScene({
         </g>
 
         {/* Soft edge fade into application canvas */}
-        <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-vfade)`} />
+        {topFade && <rect x="0" y="0" width={width} height={42} fill={`url(#${uid}-vfade)`} />}
         {!compact && <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-hfade)`} />}
       </svg>
     </div>

@@ -11,6 +11,50 @@ export function biomeForCourse(slug: string | undefined): PathBiome | null {
   return null;
 }
 
+/** Диапазоны юнитов → биом внутри одного курса (биомы по этапам). */
+export interface BiomeSegment { fromUnit: number; biome: PathBiome; }
+export interface ResolvedBiomeSegment { fromUnit: number; toUnit: number; biome: PathBiome; }
+
+export const COURSE_BIOME_PLANS: Record<string, readonly BiomeSegment[]> = {
+  // Пусто намеренно: каждый курс — единый биом (savanna по умолчанию, veterinary — jungle
+  // через biomeForCourse). Сюда добавлять курсы, которым впоследствии понадобится
+  // смена биомов ВНУТРИ курса — механика сегментов остаётся и работает.
+};
+
+/** Разрешает план в сегменты по юнитам. Дырки и хвост — fallback-биом
+ *  курса (по умолчанию саванна): ни один курс не рождается без сцены. */
+export function resolveBiomePlan(slug: string, unitCount: number): ResolvedBiomeSegment[] {
+  if (unitCount <= 0) return [];
+  const fallback = biomeForCourse(slug) ?? 'savanna';
+  const plan = COURSE_BIOME_PLANS[slug];
+  if (!plan || plan.length === 0) return [{ fromUnit: 0, toUnit: unitCount - 1, biome: fallback }];
+  const sorted = [...plan].sort((a, b) => a.fromUnit - b.fromUnit);
+  const segs: ResolvedBiomeSegment[] = [];
+
+  for (let i = 0; i < sorted.length; i++) {
+    const curr = sorted[i]!;
+    const from = Math.max(0, Math.min(unitCount - 1, curr.fromUnit));
+    const nextFrom = i + 1 < sorted.length ? Math.max(0, Math.min(unitCount, sorted[i + 1]!.fromUnit)) : unitCount;
+    const to = Math.max(from, nextFrom - 1);
+    if (from <= to && from < unitCount) {
+      segs.push({ fromUnit: from, toUnit: to, biome: curr.biome });
+    }
+  }
+
+  if (segs.length > 0 && segs[0]!.fromUnit > 0) {
+    segs.unshift({ fromUnit: 0, toUnit: segs[0]!.fromUnit - 1, biome: fallback });
+  } else if (segs.length === 0) {
+    return [{ fromUnit: 0, toUnit: unitCount - 1, biome: fallback }];
+  }
+
+  const lastSeg = segs[segs.length - 1]!;
+  if (lastSeg.toUnit < unitCount - 1) {
+    segs.push({ fromUnit: lastSeg.toUnit + 1, toUnit: unitCount - 1, biome: fallback });
+  }
+
+  return segs.filter((x) => x.toUnit >= x.fromUnit);
+}
+
 /**
  * Alternates jungle-biome levels cleanly between Left Bank and Right Bank clearings
  * so every node rests on a natural riverside terrace while leaving a clear
@@ -83,6 +127,7 @@ export interface JungleNodeSpot {
   done: boolean;
   hasCast: boolean;
   castSide?: CastSide;
+  unitIndex?: number;
 }
 
 export interface JungleSepSpot {

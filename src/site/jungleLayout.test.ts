@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   biomeForCourse,
+  resolveBiomePlan,
   BIOME_TRANSITION_HEIGHT,
   buildBankPolygons,
   buildBoundaryTrailSegments,
@@ -363,6 +364,25 @@ describe('jungleLayout', () => {
     const longTwo = wrapUnitSignLines('Этап 7. Происхождение и разнообразие');
     assert.equal(longTwo.length, 2);
     assert.ok(longTwo.every((l) => l.length <= 22));
+  });
+
+  it('biomePlan: slonovedenie — джунгли этапов 1–3, саванна 4–9', () => {
+    const segs = resolveBiomePlan('slonovedenie', 9);
+    assert.deepEqual(segs, [
+      { fromUnit: 0, toUnit: 2, biome: 'jungle' },
+      { fromUnit: 3, toUnit: 8, biome: 'savanna' },
+    ]);
+  });
+  it('biomePlan: курс без плана — целиком fallback (savanna)', () => {
+    assert.deepEqual(resolveBiomePlan('some-draft', 4), [{ fromUnit: 0, toUnit: 3, biome: 'savanna' }]);
+    assert.deepEqual(resolveBiomePlan('veterinary', 2), [{ fromUnit: 0, toUnit: 1, biome: 'jungle' }]);
+  });
+  it('biomePlan: частичный план, хвост добирается fallback', () => {
+    const segs = resolveBiomePlan('slonovedenie', 5);
+    assert.deepEqual(segs, [
+      { fromUnit: 0, toUnit: 2, biome: 'jungle' },
+      { fromUnit: 3, toUnit: 4, biome: 'savanna' },
+    ]);
   });
 });
 
