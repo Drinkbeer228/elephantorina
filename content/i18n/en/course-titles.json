@@ -1081,6 +1081,78 @@
         "title": "Stage 9. Elephants and people"
       },
       "src_hash": "c6e9508cf4da"
+    },
+    {
+      "id": "unit:veterinary/podiatry-and-foot-care",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Clinical podiatry and foot care"
+      },
+      "src_hash": "fd295d70d112"
+    },
+    {
+      "id": "unit:veterinary/welfare-and-protected-contact",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Welfare and protected contact"
+      },
+      "src_hash": "d61108b2850e"
+    },
+    {
+      "id": "unit:veterinary/transport-and-adaptation",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Transport and adaptation"
+      },
+      "src_hash": "ffb2740d072e"
+    },
+    {
+      "id": "unit:veterinary/health-monitoring-and-diagnostics",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Health monitoring and diagnostics"
+      },
+      "src_hash": "efc7311bb8ff"
+    },
+    {
+      "id": "unit:veterinary/quarantine-and-zoonoses",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Quarantine and zoonosis prevention"
+      },
+      "src_hash": "745325b3f627"
+    },
+    {
+      "id": "unit:veterinary/field-emergency-care",
+      "review": {
+        "status": "draft",
+        "notes": "Черновой перевод названия на английский (Claude): не сверен редактором и не проверен специалистом."
+      },
+      "text": {
+        "kind": "unit",
+        "title": "Field emergency care"
+      },
+      "src_hash": "cb687d3d383c"
     }
   ]
 }

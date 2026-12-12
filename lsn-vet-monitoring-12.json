@@ -1,0 +1,509 @@
+{
+  "lesson": {
+    "id": "lsn:vet-monitoring-12",
+    "interleave": true,
+    "title": "Мониторинг здоровья: дневники, вес, анализы",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V12; собран из src:guide/eaza-2020-bpg, src:vet/fowler-mikota-2006-bms, src:vet/takehana-2020-orphan, src:guide/woah-2021-eehv"
+    },
+    "intro_cards": [
+      {
+        "heading": "Ежедневный чек-лист кипера и базовые показатели",
+        "body": "Каждое утро кипер осматривает слона и заносит в дневник аппетит, воду, мочу (5–10 раз, 25–53 л/сут), помёт (у азиатских слонов 12–20 дефекаций по 5–8 шаров; у африканских до 100 кг/сут), кожу, походку, сон и лекарства. В покое стоя пульс по ушной артерии составляет 25–30 уд/мин (на боку 72–98), частота дыхания 4–12 вдох/мин, а температура в прямой кишке или в центре свежего шара кала — 36–37 °C; значение выше 37,8 °C (100 °F) уже считают лихорадкой."
+      },
+      {
+        "heading": "Взвешивание и оценка упитанности (BCS)",
+        "body": "Изменение веса — ранний маркер болезни. По руководству EAZA (2020) взрослых слонов взвешивают и оценивают по шкале упитанности (BCS) минимум 4 раза в год, а телят взвешивают еженедельно, храня данные пожизненно (в ZIMS). Весы (от 3175 кг для самок и 7 т для самцов) точнее формул по обхвату груди. EAZA применяет 10-балльную шкалу (0–10): баллы 7–10 указывают на ожирение с риском поражения стоп, дистоции и метаболических сбоев; в шкале Кришнамурти (F&M) 0–5 означает истощение, 6–10 — норму."
+      },
+      {
+        "heading": "Базовые лабораторные нормы и индивидуальный профиль",
+        "body": "У здоровых слонов (F&M гл. 25, табл. 25.1 и 25.5) гематокрит PCV равен 30–40%, гемоглобин 11–15 г/дл, тромбоциты 200–600 × 10³/мкл, ретикулоциты 0%, СОЭ 65–150 мм/ч; общий белок 6–12 г/дл и глобулины 3,7–6,5 г/дл выше, чем у большинства млекопитающих, а глюкоза 60–116 мг/дл, BUN 5–20 мг/дл, AST 15–35 МЕ/л. Из-за разброса между особями EAZA рекомендует строить личную базовую норму каждого слона и учитывать гидратацию: обезвоживание ложно завышает PCV и белок, а беременность у азиатских слоних снижает PCV и повышает СОЭ."
+      },
+      {
+        "heading": "Дневник телёнка и фиксация заразных болезней",
+        "body": "Дневник только веса и роста может обмануть: в работе Takehana et al. (2020) телёнок на козьем молоке набирал нормальные 1,16 кг/сут (норма 0,5–1,4 кг/сут) и вырос до 135 см к году, но биохимия крови выявила низкий холестерин (37–49 мг/дл), высокий BUN (9,9–13,1 мг/дл), дефицит γ-глобулинов (0,22–0,37 г/дл) и падение костных маркеров ALP3 и TRAP5b. При подозрении на острую инфекцию вроде EEHV (WOAH, Houston Zoo) немедленно фиксируют температуру, отёки, язык и отбирают ЭДТА-кровь для qPCR и ОАК."
+      }
+    ],
+    "source_ids": [
+      "src:guide/eaza-2020-bpg",
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/takehana-2020-orphan",
+      "src:guide/woah-2021-eehv"
+    ],
+    "exercise_ids": [
+      "ex:vet-monitoring-12-01",
+      "ex:vet-monitoring-12-02",
+      "ex:vet-monitoring-12-03",
+      "ex:vet-monitoring-12-04",
+      "ex:vet-monitoring-12-05",
+      "ex:vet-monitoring-12-06"
+    ],
+    "exercise_support": {
+      "ex:vet-monitoring-12-01": [
+        {
+          "card": 0,
+          "quote": "В покое стоя пульс по ушной артерии составляет 25–30 уд/мин (на боку 72–98), частота дыхания 4–12 вдох/мин, а температура в прямой кишке или в центре свежего шара кала — 36–37 °C; значение выше 37,8 °C (100 °F) уже считают лихорадкой."
+        }
+      ],
+      "ex:vet-monitoring-12-02": [
+        {
+          "card": 1,
+          "quote": "По руководству EAZA (2020) взрослых слонов взвешивают и оценивают по шкале упитанности (BCS) минимум 4 раза в год, а телят взвешивают еженедельно, храня данные пожизненно (в ZIMS)."
+        }
+      ],
+      "ex:vet-monitoring-12-03": [
+        {
+          "card": 1,
+          "quote": "EAZA применяет 10-балльную шкалу (0–10): баллы 7–10 указывают на ожирение с риском поражения стоп, дистоции и метаболических сбоев"
+        }
+      ],
+      "ex:vet-monitoring-12-04": [
+        {
+          "card": 2,
+          "quote": "гематокрит PCV равен 30–40%, гемоглобин 11–15 г/дл, тромбоциты 200–600 × 10³/мкл, ретикулоциты 0%, СОЭ 65–150 мм/ч; общий белок 6–12 г/дл и глобулины 3,7–6,5 г/дл выше, чем у большинства млекопитающих"
+        }
+      ],
+      "ex:vet-monitoring-12-05": [
+        {
+          "card": 3,
+          "quote": "в работе Takehana et al. (2020) телёнок на козьем молоке набирал нормальные 1,16 кг/сут (норма 0,5–1,4 кг/сут) и вырос до 135 см к году, но биохимия крови выявила низкий холестерин (37–49 мг/дл), высокий BUN (9,9–13,1 мг/дл), дефицит γ-глобулинов (0,22–0,37 г/дл) и падение костных маркеров ALP3 и TRAP5b."
+        }
+      ],
+      "ex:vet-monitoring-12-06": [
+        {
+          "card": 2,
+          "quote": "обезвоживание ложно завышает PCV и белок, а беременность у азиатских слоних снижает PCV и повышает СОЭ."
+        },
+        {
+          "card": 3,
+          "quote": "При подозрении на острую инфекцию вроде EEHV (WOAH, Houston Zoo) немедленно фиксируют температуру, отёки, язык и отбирают ЭДТА-кровь для qPCR и ОАК."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-monitoring-12-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 7 (табл. 7.2, с. 69, 71–72) & App. 5 (с. 499): Temp 36–37 °C (>37.8 °C / 100 °F elevated), HR 25–30 standing (72–98 lateral), RR 4–12",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/health-monitoring-records-labs-12"
+      },
+      "type": "single_choice",
+      "prompt": "Какие витальные показатели (TPR) и порог лихорадки считаются нормой при осмотре стоящего взрослого слона по Fowler & Mikota?",
+      "options": [
+        "Температура 38,5–39,5 °C, пульс 80–100 уд/мин стоя, дыхание 25–35 вдох/мин; лихорадка — выше 41,5 °C",
+        "Температура 33,0–34,5 °C, пульс 8–12 уд/мин стоя, дыхание 1–2 вдох/мин; лихорадка — выше 35,5 °C",
+        "Температура 36–37 °C, пульс 25–30 уд/мин стоя, дыхание 4–12 вдох/мин; выше 37,8 °C (100 °F) — лихорадка",
+        "Температура 36–37 °C, пульс 72–98 уд/мин стоя, дыхание 18–24 вдох/мин; лихорадка — выше 39,0 °C"
+      ],
+      "correct_index": 2,
+      "explanation": "Нормальная температура тела слона (ректально или в свежем шаре кала) — 36–37 °C, и уже >37,8 °C (100 °F) расценивается как повышение; пульс стоя 25–30 уд/мин (72–98 характерно для бокового положения), дыхание 4–12 вдох/мин.",
+      "option_notes": [
+        "Это завышенные значения; 39,5 °C и пульс 90–100 у стоящего слона говорят о тяжёлой патологии.",
+        "Температура ниже 30–34 °C соответствует глубокой гипотермии.",
+        null,
+        "Пульс 72–98 уд/мин регистрируется в положении на боку, а не стоя в покое."
+      ]
+    },
+    {
+      "id": "ex:vet-monitoring-12-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "sections 2.2 (Diet monitoring) & 2.7 (Weighing): BCS and weight at least 4 times/year; calves weighed weekly; combine weight with BCS; lifelong records in ZIMS",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 5 (с. 48) & гл. 7 (с. 72): scales preferred over girth formulas (min 3175 kg cows, 7 tons bulls)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/health-monitoring-records-labs-12"
+      },
+      "type": "single_choice",
+      "prompt": "С какой периодичностью руководство EAZA (2020) требует контролировать вес и упитанность (BCS) у взрослых слонов и у телят?",
+      "options": [
+        "Взрослых взвешивают и оценивают по BCS не реже 4 раз в год, а телят взвешивают еженедельно",
+        "Взрослых и телят взвешивают строго один раз в пять лет только при переезде в другой зоопарк",
+        "Телят взвешивают раз в полгода, а у взрослых вес определяют только на глаз без ведения записей",
+        "Еженедельно взвешивают только взрослых самцов в мусте, а рост телят не фиксируют до 5 лет"
+      ],
+      "correct_index": 0,
+      "explanation": "EAZA предписывает оценивать вес и BCS не реже 4 раз в год у взрослых слонов и взвешивать телят каждую неделю, всегда интерпретируя массу вместе с BCS и сохраняя пожизненную историю в ZIMS.",
+      "option_notes": [
+        null,
+        "Колебания веса часто служат самым ранним сигналом болезни, поэтому контроль должен быть регулярным.",
+        "Быстро растущих телят нужно взвешивать еженедельно, а пожизненный учёт обязателен.",
+        "Именно у телят еженедельный контроль веса и прибавок критичен для раннего выявления проблем."
+      ]
+    },
+    {
+      "id": "ex:vet-monitoring-12-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.2 & Appendix V (BCS 0–10): BCS 7–10 indicates increased risk for altered metabolic markers and serum lipid profile (Norkaew et al., 2018); obesity increases foot/joint lesions and dystocia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/health-monitoring-records-labs-12"
+      },
+      "type": "single_choice",
+      "prompt": "О чём по шкале упитанности EAZA (0–10, Приложение V) сигнализируют баллы 7–10 и чем опасно такое состояние?",
+      "options": [
+        "Оптимальная спортивная форма без жировых отложений, гарантирующая лёгкие роды и защиту суставов",
+        "Крайнее истощение с резко выступающими пятью рёбрами и глубокими впадинами вдоль позвоночника",
+        "Сезонная норма в конце сухого периода, не требующая пересмотра индивидуального плана кормления",
+        "Ожирение с повышенным риском метаболических сбоев, болезней стоп и суставов, а также тяжёлых родов"
+      ],
+      "correct_index": 3,
+      "explanation": "В Приложении V EAZA (со ссылкой на Norkaew et al., 2018) баллы 7–10 соответствуют избыточной упитанности и ожирению, что повышает риск метаболических и липидных нарушений, поражений стоп/суставов, дистоции и мертворождений.",
+      "option_notes": [
+        "Оптимум лежит в средней зоне шкалы; высокие баллы 7–10 связаны с жировыми складками и осложнениями.",
+        "Истощение с видимыми рёбрами соответствует низким баллам 0–2.",
+        "При отклонении от оптимального BCS EAZA требует составить документированный план коррекции рациона.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-monitoring-12-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 25, табл. 25.1 (с. 327) & табл. 25.5 (с. 337–340): PCV 30–40%, Hb 11–15 g/dl, platelets 200–600×10³/µl, reticulocytes 0%, ESR 65–150 mm/hr; TP 6–12 g/dl, globulins 3.7–6.5 g/dl",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/health-monitoring-records-labs-12"
+      },
+      "type": "single_choice",
+      "prompt": "Какие особенности эталонных показателей крови здорового слона (Fowler & Mikota, гл. 25) отличают его от многих других млекопитающих?",
+      "options": [
+        "Крайне низкий общий белок (1–2 г/дл) и полное отсутствие глобулинов при гематокрите выше 75%",
+        "Высокие общий белок (6–12 г/дл), глобулины (3,7–6,5 г/дл) и СОЭ (65–150 мм/ч) при ретикулоцитах 0%",
+        "Постоянно высокий уровень ретикулоцитов (15–20%) и полное отсутствие тромбоцитов в циркуляции",
+        "Уровень глюкозы в норме выше 300 мг/дл, а СОЭ никогда не превышает 1 мм/ч даже при беременности"
+      ],
+      "correct_index": 1,
+      "explanation": "По таблицам 25.1 и 25.5 у слонов в норме выше, чем у большинства млекопитающих, общий белок (6–12 г/дл) и глобулины (3,7–6,5 г/дл), выражено образование «монетных столбиков» (СОЭ 65–150 мм/ч), а ретикулоциты в периферической крови отсутствуют (0%).",
+      "option_notes": [
+        "Напротив, белок (6–12 г/дл) у слонов высокий, а гематокрит PCV в норме составляет 30–40%.",
+        null,
+        "Ретикулоциты в крови здоровых слонов в норме равны 0%, а тромбоциты — 200–600 × 10³/мкл.",
+        "Норма глюкозы — 60–116 мг/дл, а СОЭ у слонов в норме высокое (65–150 мм/ч)."
+      ]
+    },
+    {
+      "id": "ex:vet-monitoring-12-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/takehana-2020-orphan",
+          "basis": "full_text",
+          "evidence_note": "Takehana et al. (2020), Results & Table 2: daily BW gain 1.16 kg/day (normal 0.5–1.4 kg) and WH 135 cm at 12 mo, yet low t-Cho (37–49 mg/dl), high BUN (9.9–13.1 mg/dl), low γ-glb (0.22–0.37 g/dl), low ALP3 & TRAP5b",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/health-monitoring-records-labs-12"
+      },
+      "type": "single_choice",
+      "prompt": "Какой главный практический урок для ведения дневника телёнка следует из исследования Takehana et al. (2020)?",
+      "options": [
+        "Если суточный привес укладывается в норму 0,5–1,4 кг/сут, биохимию крови в первый год делать не нужно",
+        "Козье молоко автоматически даёт вдвое более высокий уровень γ-глобулинов, чем молоко матери-слонихи",
+        "Нормальные привесы и рост не исключают скрытое недоедание и сбой костного обмена без анализа крови",
+        "Повышение BUN в крови у телёнка всегда означает идеальный баланс энергии и избыток жиров в рационе"
+      ],
+      "correct_index": 2,
+      "explanation": "Телёнок A набирал 1,16 кг/сут и дорос до 135 см к 12 месяцам, но регулярная биохимия показала низкий холестерин (нехватка энергии), высокий BUN (катаболизм белка), дефицит γ-глобулинов и подавление костных маркеров ALP3 и TRAP5b.",
+      "option_notes": [
+        "Именно антропометрия без анализов крови не позволила увидеть скрытые дефициты.",
+        "У телёнка на козьем молоке уровень γ-глобулинов был крайне низким (0,22–0,37 против 0,94–2,46 г/дл).",
+        null,
+        "В сочетании с низким холестерином высокий BUN указывал на преренальный катаболизм белка из-за недоедания."
+      ]
+    },
+    {
+      "id": "ex:vet-monitoring-12-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 25 (с. 327–328): dehydration spurs high PCV/protein; pregnancy lowers PCV/RBC and raises ESR; overhydration mimics anemia",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Diagnosis: whole blood in EDTA, trunk wash, oral swab for qPCR; Sanitary prophylaxis: isolate clinically ill elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/health-monitoring-records-labs-12"
+      },
+      "type": "single_choice",
+      "prompt": "Почему при чтении гемограммы слона учитывают гидратацию и физиологический статус, и что берут при подозрении на EEHV?",
+      "options": [
+        "Обезвоживание завышает PCV и белок, беременность у азиатских слоних снижает PCV; при EEHV берут ЭДТА-кровь",
+        "Обезвоживание всегда снижает PCV до 5%, а при подозрении на EEHV берут только мазок мочи в спирте",
+        "Беременность у африканских и азиатских слоних одинаково поднимает PCV выше 65%; кровь при EEHV не нужна",
+        "Гидратация никак не меняет концентрацию белка в плазме, а при подозрении на вирус ждут три месяца без проб"
+      ],
+      "correct_index": 0,
+      "explanation": "Дегидратация сгущает кровь и ложно завышает PCV и общий белок (а гипергидратация имитирует анемию), у беременных азиатских слоних снижается PCV и растёт СОЭ; при подозрении на EEHV срочно фиксируют клинику и берут цельную ЭДТА-кровь на qPCR и ОАК.",
+      "option_notes": [
+        null,
+        "Обезвоживание вызывает гемоконцентрацию (рост PCV), а ключевой пробой для EEHV служит цельная кровь в ЭДТА.",
+        "У беременных африканских слоних этот сдвиг PCV/RBC не отмечен, а без быстрой ПЦР крови EEHV пропускают.",
+        "Состояние гидратации прямо влияет на гематокрит и белок, а при EEHV счёт идёт на часы."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-monitoring-12",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Health Monitoring: Logs, Weight, and Lab Work",
+        "cards": [
+          {
+            "heading": "Daily Keeper Checklist and Baseline Vital Signs",
+            "body": "Each morning keepers inspect the elephant and log appetite, drinking, urine (5–10 times, 25–53 L/day), feces (12–20 defecations of 5–8 boli in Asian elephants; up to 100 kg/day in Africans), skin, gait, sleep, and medications. In standing rest, auricular pulse is 25–30 bpm (72–98 in lateral recumbency), respiratory rate is 4–12 breaths/min, and rectal or fresh fecal bolus temperature is 36–37 °C; readings above 37.8 °C (100 °F) indicate fever."
+          },
+          {
+            "heading": "Weighing and Body Condition Scoring (BCS)",
+            "body": "Weight shifts are early illness markers. EAZA guidelines (2020) require weighing and body condition scoring (BCS) at least 4 times per year in adults and weekly weighing in calves, keeping lifelong records (e.g., in ZIMS). Scales (minimum 3,175 kg for cows and 7 tons for bulls) beat heart-girth formulas. EAZA uses a 0–10 scale where scores 7–10 signal obesity with foot, dystocia, and metabolic risks; in Krishnamurthy's index (F&M), 0–5 means emaciated and 6–10 average."
+          },
+          {
+            "heading": "Lab Reference Values and Individual Baselines",
+            "body": "In healthy elephants (F&M Ch. 25, Tables 25.1 and 25.5), PCV is 30–40%, hemoglobin 11–15 g/dl, platelets 200–600 × 10³/µl, reticulocytes 0%, and ESR 65–150 mm/hr; total protein (6–12 g/dl) and globulins (3.7–6.5 g/dl) exceed most mammals, while glucose is 60–116 mg/dl, BUN 5–20 mg/dl, and AST 15–35 IU/L. Given individual variation, EAZA advises building personal baselines and accounting for hydration: dehydration falsely elevates PCV and protein, while pregnancy lowers PCV in Asian cows."
+          },
+          {
+            "heading": "Calf Logs and Recording Infectious Suspects",
+            "body": "Weight and height logs alone can mislead: in Takehana et al. (2020), a goat-milk-fed calf gained 1.16 kg/day (within normal 0.5–1.4 kg/day) and reached 135 cm at one year, yet blood chemistry revealed low cholesterol (37–49 mg/dl), high BUN (9.9–13.1 mg/dl), low γ-globulins (0.22–0.37 g/dl), and suppressed bone markers ALP3 and TRAP5b. When acute disease like EEHV is suspected (WOAH, Houston Zoo), teams immediately log temperature, edema, and tongue color and draw EDTA blood for qPCR and CBC."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which vital signs (TPR) and fever threshold are normal for a standing adult elephant according to Fowler & Mikota?",
+        "options": [
+          "Temperature 38.5–39.5 °C, standing pulse 80–100 bpm, respiration 25–35/min; fever above 41.5 °C",
+          "Temperature 33.0–34.5 °C, standing pulse 8–12 bpm, respiration 1–2/min; fever above 35.5 °C",
+          "Temperature 36–37 °C, standing pulse 25–30 bpm, respiration 4–12/min; above 37.8 °C (100 °F) is fever",
+          "Temperature 36–37 °C, standing pulse 72–98 bpm, respiration 18–24/min; fever above 39.0 °C"
+        ],
+        "explanation": "Normal core temperature (rectal or fresh fecal bolus) is 36–37 °C, with >37.8 °C (100 °F) considered elevated; normal standing pulse is 25–30 bpm (72–98 occurs in lateral recumbency), and respiration is 4–12 breaths/min.",
+        "option_notes": [
+          "These values are abnormally high; 39.5 °C and 90–100 bpm standing indicate severe illness.",
+          "Core temperatures below 30–34 °C represent dangerous hypothermia.",
+          null,
+          "A heart rate of 72–98 bpm is recorded during lateral recumbency rather than standing rest."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How often do EAZA guidelines (2020) require monitoring body weight and body condition score (BCS) in adults and calves?",
+        "options": [
+          "Adults are weighed and scored for BCS at least 4 times per year, while calves are weighed weekly",
+          "Both adults and calves are weighed once every five years only when transferred between zoos",
+          "Calves are weighed twice a year, while adult body weight is estimated visually without records",
+          "Only adult bulls in musth are weighed weekly, while calf growth is not logged until age five"
+        ],
+        "explanation": "EAZA requires weight and BCS assessment at least 4 times annually for adults and weekly weighing for calves, always interpreting weight alongside BCS and keeping lifelong records (e.g., in ZIMS).",
+        "option_notes": [
+          null,
+          "Weight shifts often provide the earliest sign of illness, requiring frequent monitoring.",
+          "Rapidly growing calves require weekly weighing and permanent lifelong records.",
+          "Weekly weighing is specifically recommended for calves to detect growth or health issues early."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In the EAZA body condition scoring guide (0–10, Appendix V), what do scores 7–10 indicate and why are they risky?",
+        "options": [
+          "Optimal athletic condition with zero fat deposits, ensuring easy calving and joint protection",
+          "Extreme emaciation with five clearly visible ribs and deep depressions along the spine",
+          "Normal seasonal weight at the end of the dry season requiring no adjustment to the feeding plan",
+          "Obesity carrying higher risks of metabolic alterations, foot and joint disease, and dystocia"
+        ],
+        "explanation": "Appendix V (citing Norkaew et al., 2018) notes that BCS 7–10 signals obesity and an increased risk of altered metabolic/lipid markers, foot and joint lesions, prolonged labor, dystocia, and stillbirths.",
+        "option_notes": [
+          "Optimal condition lies in the middle of the scale; scores 7–10 reflect excess fat folds.",
+          "Emaciation with prominent ribs corresponds to low scores 0–2.",
+          "Any elephant outside optimal BCS requires a documented dietary plan to correct it.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which hematology and chemistry reference features (Fowler & Mikota, Ch. 25) distinguish healthy elephants from most mammals?",
+        "options": [
+          "Very low total protein (1–2 g/dl) and complete absence of globulins alongside a PCV above 75%",
+          "High total protein (6–12 g/dl), globulins (3.7–6.5 g/dl), and ESR (65–150 mm/hr) with 0% reticulocytes",
+          "Persistently high circulating reticulocytes (15–20%) and zero platelets in peripheral blood",
+          "Normal resting glucose above 300 mg/dl and an ESR that never exceeds 1 mm/hr even in pregnancy"
+        ],
+        "explanation": "Tables 25.1 and 25.5 show elephants naturally have higher total protein (6–12 g/dl) and globulins (3.7–6.5 g/dl) than most mammals, marked rouleaux formation (ESR 65–150 mm/hr), and 0% peripheral reticulocytes.",
+        "option_notes": [
+          "In fact, total protein (6–12 g/dl) is high in elephants, and normal PCV is 30–40%.",
+          null,
+          "Healthy elephants have 0% reticulocytes and normal platelet counts of 200–600 × 10³/µl.",
+          "Normal glucose is 60–116 mg/dl, and normal ESR in elephants is high (65–150 mm/hr)."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What key practical lesson for calf health logs emerges from Takehana et al. (2020)?",
+        "options": [
+          "If daily weight gain stays within 0.5–1.4 kg/day, blood chemistry is unnecessary in the first year",
+          "Goat milk automatically produces twice as much γ-globulin as natural Asian elephant mother's milk",
+          "Normal weight gain and height do not rule out hidden malnutrition and bone suppression without bloodwork",
+          "Elevated blood BUN in a calf always proves an ideal energy balance and excess dietary fat intake"
+        ],
+        "explanation": "Calf A gained 1.16 kg/day and reached 135 cm at 12 months, yet blood chemistry revealed low cholesterol (energy deficit), high BUN (protein catabolism), very low γ-globulins, and suppressed bone markers ALP3 and TRAP5b.",
+        "option_notes": [
+          "Growth curves alone missed severe metabolic, immune, and bone-turnover deficits.",
+          "The goat-milk-fed calf had extremely low γ-globulins (0.22–0.37 vs 0.94–2.46 g/dl).",
+          null,
+          "Combined with low cholesterol, elevated BUN pointed to prerenal protein catabolism from malnutrition."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do hydration and physiological state matter when reading an elephant's bloodwork, and what is sampled for suspected EEHV?",
+        "options": [
+          "Dehydration raises PCV and protein and pregnancy lowers Asian PCV; suspected EEHV requires EDTA blood",
+          "Dehydration always drops PCV to 5%, and suspected EEHV requires only a urine swab preserved in alcohol",
+          "Pregnancy raises PCV above 65% in both species equally; blood samples are unnecessary for EEHV",
+          "Hydration never alters plasma protein levels, and teams wait three months before sampling viral suspects"
+        ],
+        "explanation": "Dehydration causes hemoconcentration (spuriously high PCV and protein) while overhydration mimics anemia, and pregnant Asian cows show lower PCV and higher ESR; suspected EEHV requires immediate EDTA whole blood for qPCR and CBC.",
+        "option_notes": [
+          null,
+          "Dehydration elevates PCV via hemoconcentration, and EDTA whole blood is the primary sample for EEHV qPCR.",
+          "African elephants do not show this pregnancy drop in PCV/RBC, and rapid blood qPCR is vital for EEHV.",
+          "Hydration strongly affects PCV and protein, and EEHV progresses within hours to days."
+        ]
+      }
+    }
+  ]
+}

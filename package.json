@@ -15,7 +15,7 @@
     "content:check": "tsx scripts/content/check.ts",
     "content:review-page": "tsx scripts/content/review-page.ts",
     "content:distribute": "tsx scripts/content/distribute.ts",
-    "content:site": "tsx scripts/content/build-site-data.ts"
+    "content:site": "tsx scripts/content/build-site-data.ts && node scripts/content/changelog.mjs"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.2.9",

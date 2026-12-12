@@ -426,7 +426,6 @@ export const ru = {
   'path.chestOpened': 'Сундук уже открыт',
   'path.chestOpen': 'Открыть: +{n} XP',
   'path.next': 'Далее',
-  'path.toTop': 'Наверх',
   'path.toBolus': 'К Болюсу',
   'path.sectionsAria': 'Перейти к разделам курса',
   'path.jumpHere': 'Перейти сюда',
@@ -435,6 +434,14 @@ export const ru = {
   'path.unitDone': 'Раздел пройден',
   'path.unitLockedNote': 'Откроется после предыдущих разделов',
   'path.closeSections': 'Закрыть список разделов',
+  'changelog.title': 'Что нового',
+  'changelog.open': 'Что нового',
+  'changelog.empty': 'Список обновлений пока недоступен.',
+  'changelog.type.content': 'Уроки и курсы',
+  'changelog.type.feat': 'Новое в приложении',
+  'changelog.type.fix': 'Исправления',
+  'changelog.type.design': 'Оформление',
+  'profile.build': 'Сборка {date} · {hash}',
 } as const satisfies Record<string, Msg>;
 
 export type Key = keyof typeof ru;

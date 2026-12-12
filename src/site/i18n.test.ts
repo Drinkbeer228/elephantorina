@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { en } from './messages.en';
 import { ru } from './messages.ru';
 import { detectLang, translate, translatePlural } from './i18n';
-import { locExercise, locLesson } from './localize';
+import { locExercise, locLesson, stripStagePrefix } from './localize';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -76,4 +76,12 @@ test('в исходниках сайта нет русских строк в р�
     const hits = noComments.match(/[А-Яа-яЁё]{3,}/g);
     assert.equal(hits, null, `${f}: русский текст в разметке: ${hits?.slice(0, 3).join(', ')}`);
   }
+});
+
+test('stripStagePrefix убирает префикс «Этап N.» / «Stage N.» в начале заголовка раздела', () => {
+  assert.equal(stripStagePrefix('Этап 3. Питание и работа организма'), 'Питание и работа организма');
+  assert.equal(stripStagePrefix('Stage 3. Feeding and how the body works'), 'Feeding and how the body works');
+  assert.equal(stripStagePrefix('  Stage 10. Elephants & people'), 'Elephants & people');
+  assert.equal(stripStagePrefix('Клиническая подология'), 'Клиническая подология');
+  assert.equal(stripStagePrefix('Этап 3.'), 'Этап 3.');
 });

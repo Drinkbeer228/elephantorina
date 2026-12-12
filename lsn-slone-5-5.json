@@ -1,0 +1,530 @@
+{
+  "lesson": {
+    "id": "lsn:slon-5-5",
+    "interleave": true,
+    "title": "Муст: химия, гормоны и поведение",
+    "review": {
+      "status": "draft",
+      "notes": "собран из загруженных источников (без дублирования базовой иерархии из lsn:slon-4-7); примечание по цифре тестостерона: в Fowler & Mikota гл. 28 с. 383 указано <5 нг/мл вне муста и >100 нг/мл в пике, в Fowler's ZAWM гл. 53 — рост в 20 раз (оценка «50–60 раз» в корпусе не найдена)."
+    },
+    "intro_cards": [
+      {
+        "heading": "Не сезон гона, а гормональный переворот",
+        "body": "Муст у взрослых самцов азиатского и африканского слонов — не сезонный гон, как у оленей: у каждого быка свой асинхронный цикл, хотя длительность фазы растёт с возрастом. Вне муста тестостерон в крови обычно ниже 5 нг/мл, а в разгар муста превышает 100 нг/мл — рост более чем в 20 раз, причём у азиатских слонов преобладание андростендиона сменяется перевесом тестостерона. Импульсы лютеинизирующего гормона усиливаются за 4 недели до начала, а семенники отвечают гиперреакцией. При этом признаки муста описаны даже у кастрированных самцов."
+      },
+      {
+        "heading": "Височные железы и химия феромонов",
+        "body": "Между глазом и ушным проходом у слонов лежит уникальная парная височная железа — видоизменённая апокриновая потовая железа. У азиатских слонов её выделения обычны только у самцов в мусте, а у африканских саванных водянистый секрет выделяют и самки, и детёныши от полугода при стрессе или волнении; лишь у взрослых быков в мусте он густой и едкий. В Азии молодые самцы дают сладковатый «медовый» секрет, а зрелые быки — зловонный феромон фронталин и кетоны, которые привлекают самок перед овуляцией."
+      },
+      {
+        "heading": "Походка, рёв и пахучий след",
+        "body": "Самец в мусте меняется внешне: держит голову высоко, подбирает подбородок и напряжённо взмахивает ушами, разгоняя запах височной железы, а также издаёт низкочастотный пульсирующий «рёв муста». Из втянутого препуция непрерывно подтекает едкая моча: за сутки самец может терять до 300 литров жидкости, внутренняя сторона задних ног чернеет, а край препуция зеленеет. На этот след особи реагируют по-разному: самки возбуждённо обнюхивают его, а более молодой самец в мусте, наткнувшись на след старшего доминанта, тревожно озирается и снижает собственное подтекание."
+      },
+      {
+        "heading": "Честный сигнал и его цена",
+        "body": "В дикой природе первый муст наступает в среднем в 25–30 лет, а пик репродуктивного успеха приходится на возраст старше 40 лет, до которого доживает лишь около четверти самцов Амбосели. Пока бык в мусте ищет и охраняет самок, он почти не кормится и теряет накопленный жир, а схватки равных соперников длятся часами, ломая бивни и приводя к гибели (в Амбосели зафиксировано не менее четырёх смертей). Без старших самцов, как в Пиланесберге, молодые быки входили в муст уже в 18 лет на срок до пяти месяцев."
+      }
+    ],
+    "source_ids": [
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/fowler-zawm-ch53",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:ethology/moss-2011-amboseli",
+      "src:ethology/moss-1988-memories"
+    ],
+    "exercise_ids": [
+      "ex:slon-5-5-01",
+      "ex:slon-5-5-02",
+      "ex:slon-5-5-03",
+      "ex:slon-5-5-04",
+      "ex:slon-5-5-05",
+      "ex:slon-5-5-06"
+    ],
+    "exercise_support": {
+      "ex:slon-5-5-01": [
+        {
+          "card": 0,
+          "quote": "Муст у взрослых самцов азиатского и африканского слонов — не сезонный гон, как у оленей: у каждого быка свой асинхронный цикл"
+        }
+      ],
+      "ex:slon-5-5-02": [
+        {
+          "card": 1,
+          "quote": "а у африканских саванных водянистый секрет выделяют и самки, и детёныши от полугода при стрессе или волнении; лишь у взрослых быков в мусте он густой и едкий."
+        }
+      ],
+      "ex:slon-5-5-03": [
+        {
+          "card": 1,
+          "quote": "В Азии молодые самцы дают сладковатый «медовый» секрет, а зрелые быки — зловонный феромон фронталин и кетоны, которые привлекают самок перед овуляцией."
+        }
+      ],
+      "ex:slon-5-5-04": [
+        {
+          "card": 2,
+          "quote": "более молодой самец в мусте, наткнувшись на след старшего доминанта, тревожно озирается и снижает собственное подтекание."
+        }
+      ],
+      "ex:slon-5-5-05": [
+        {
+          "card": 3,
+          "quote": "Пока бык в мусте ищет и охраняет самок, он почти не кормится и теряет накопленный жир, а схватки равных соперников длятся часами, ломая бивни и приводя к гибели"
+        }
+      ],
+      "ex:slon-5-5-06": [
+        {
+          "card": 3,
+          "quote": "Без старших самцов, как в Пиланесберге, молодые быки входили в муст уже в 18 лет на срок до пяти месяцев."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-5-5-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Ch. 28, p. 383: testosterone concentrations in nonmusth males average <5 ng/ml, exceeding 100 ng/ml in full musth; LH increases ~4 weeks before musth",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "Ch. 53: not seasonal, so not considered a rut; testosterone increases 20-fold; musth still occurs in castrated males",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/musth-endocrinology-and-behavior"
+      },
+      "type": "single_choice",
+      "prompt": "Чем муст слонов принципиально отличается от сезонного гона оленей?",
+      "options": [
+        "Муст возникает только один раз за всю жизнь самца в 25 лет",
+        "Циклы самцов асинхронны и не привязаны к единому сезону",
+        "Во время муста уровень тестостерона падает ниже 5 нг/мл",
+        "У кастрированных самцов проявления муста полностью невозможны"
+      ],
+      "correct_index": 1,
+      "explanation": "В отличие от сезонного гона, каждый взрослый самец входит в муст по собственному асинхронному графику (тестостерон при этом подскакивает с <5 до >100 нг/мл), а слабые признаки описаны даже у кастратов.",
+      "option_notes": [
+        "Взрослые быки переживают муст ежегодно, а не один раз за жизнь.",
+        null,
+        "Напротив, концентрация тестостерона возрастает более чем в 20 раз — с <5 до >100 нг/мл.",
+        "По данным Fowler's ZAWM, муст может сохраняться и у кастрированных самцов, что указывает на дополнительные регуляторные факторы."
+      ]
+    },
+    {
+      "id": "ex:slon-5-5-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-1988-memories",
+          "basis": "full_text",
+          "evidence_note": "p. 110: Asian females very rarely secrete; African females and calves (from ~6 months) secrete frequently, while adult males usually secrete only in musth",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Savanna Elephant: females and young secrete dark watery liquid when stressed/aroused; adult males secrete viscous substance during musth",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/musth-endocrinology-and-behavior"
+      },
+      "type": "single_choice",
+      "prompt": "Почему по выделениям височной железы у африканских слонов долго не распознавали муст?",
+      "options": [
+        "У африканских быков височные железы полностью отсутствуют",
+        "Секрет у африканских слонов не имеет никакого запаха",
+        "У азиатских слонов железы выделяют секрет чаще, чем у африканских",
+        "У африканских слонов при стрессе секретируют также самки и детёныши"
+      ],
+      "correct_index": 3,
+      "explanation": "У африканских саванных слонов водянистый секрет часто выделяется у самок и детёнышей при стрессе или волнении, тогда как у азиатских это почти исключительно признак самца в мусте.",
+      "option_notes": [
+        "Парные височные железы есть у обоих видов и обоих полов.",
+        "И у африканских, и у азиатских слонов секрет служит химическим сигналом.",
+        "Напротив, в Африке выделения наблюдаются чаще за счёт самок и молодняка.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-5-5-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Ch. 32, p. 412: young males secrete honey-smelling exudates, whereas older males secrete malodorous frontalin and ketones attracting preovulatory females",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "Ch. 53: young sexually immature males secrete sweet-smelling liquid called honey musth or moda musth",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/musth-endocrinology-and-behavior"
+      },
+      "type": "single_choice",
+      "prompt": "Как с возрастом меняется химический состав выделений височной железы у азиатских самцов?",
+      "options": [
+        "От сладковатого «медового» запаха молодых к зловонному с фронталином у зрелых",
+        "От резкого феромона фронталина у молодых к полному исчезновению запаха",
+        "Состав секрета остаётся неизменным от рождения до глубокой старости",
+        "Молодые самцы выделяют чистый адреналин, а старые — только инсулин"
+      ],
+      "correct_index": 0,
+      "explanation": "Молодые азиатские самцы выделяют сладковатый «медовый» секрет, а у зрелых быков появляется зловонный кеталь-феромон фронталин и биоактивные кетоны, на которые реагируют самки перед овуляцией.",
+      "option_notes": [
+        null,
+        "Напротив, фронталин появляется именно в зловонном секрете зрелых самцов.",
+        "Биохимический профиль секрета заметно меняется по мере созревания быка.",
+        "Височная железа выделяет летучие феромоны и андрогены, а не инсулин."
+      ]
+    },
+    {
+      "id": "ex:slon-5-5-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-1988-memories",
+          "basis": "full_text",
+          "evidence_note": "p. 116: younger musth bull finding an older dominant bull's scent trail stops, looks around anxiously, and may decrease his own dribbling and secretion",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Ch. 8: continual urine dribbling up to 300 l/day; ear-wave wafts temporal gland odor",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/musth-endocrinology-and-behavior"
+      },
+      "type": "single_choice",
+      "prompt": "Как реагирует молодой самец в мусте, наткнувшись на пахучий след старшего доминантного быка в мусте?",
+      "options": [
+        "Немедленно бежит по следу, чтобы вызвать старшего быка на дуэль",
+        "Усиливает собственное подтекание мочи и трубит во весь голос",
+        "Тревожно озирается и снижает собственное подтекание и секрецию",
+        "Полностью игнорирует след, как на это реагируют старые доминанты"
+      ],
+      "correct_index": 2,
+      "explanation": "Наблюдения в Амбосели показали, что молодой самец в мусте, учуяв след старшего доминанта, тревожно оглядывается и приглушает собственные сигналы — подтекание мочи и выделение желёз.",
+      "option_notes": [
+        "На дуэль идут близкие по рангу и силе соперники, а не молодой против заведомого доминанта.",
+        "Усиление сигналов привлекло бы внимание старшего быка и повысило риск опасной схватки.",
+        null,
+        "Игнорирует след младшего именно старший доминант, а не наоборот."
+      ]
+    },
+    {
+      "id": "ex:slon-5-5-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Ch. 12 & 18: bulls reduce feeding/drinking, lose stored fat and condition; musth is an honest signal with condition/mortality costs (at least 4 deaths from fights)",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-1988-memories",
+          "basis": "full_text",
+          "evidence_note": "p. 114-115: bulls lose weight until very thin at end of musth; fights up to 8 hours can crack tusks and be fatal",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/musth-endocrinology-and-behavior"
+      },
+      "type": "single_choice",
+      "prompt": "Почему муст считают «честным» (дорогостоящим) сигналом качества самца?",
+      "options": [
+        "Бык в мусте набирает вдвое больше жира и никогда не дерётся",
+        "Бык мало ест, теряет вес и рискует погибнуть в схватках",
+        "Самки сами приносят пищу самцу на протяжении всего муста",
+        "Муст длится ровно 3 дня и не требует энергетических затрат"
+      ],
+      "correct_index": 1,
+      "explanation": "Поддерживать длительный муст могут только крупные, упитанные и опытные быки: самец резко сокращает кормёжку, расходует жировые запасы и рискует получить смертельные раны в многочасовых боях.",
+      "option_notes": [
+        "Жировые запасы бык накапливает вне муста, а во время муста стремительно худеет.",
+        null,
+        "Самки не подкармливают самцов; бык сам тратит энергию на поиск и охрану.",
+        "У зрелых быков муст длится месяцами и обходится очень дорого по энергии и рискам."
+      ]
+    },
+    {
+      "id": "ex:slon-5-5-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Ch. 4: Slotow demonstrated that older male African elephants reduced aggressive behavior of younger males in a confined population",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Ch. 18: majority experience first musth by age 30 (peak >40); Table 18.1 shows duration rises from days in young bulls to months in bulls >40",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/musth-endocrinology-and-behavior"
+      },
+      "type": "single_choice",
+      "prompt": "Что произошло с молодыми самцами в Пиланесберге, выросшими без старших быков?",
+      "options": [
+        "Они совсем перестали входить в муст и потеряли способность к размножению",
+        "Срок их муста автоматически сократился до 1–2 дней в году",
+        "Они начали вступать в муст только после 45 лет, как в норме",
+        "Они вошли в муст уже в 18 лет на срок до пяти месяцев"
+      ],
+      "correct_index": 3,
+      "explanation": "Без сдерживающего влияния старших доминантов молодые самцы входили в муст аномально рано (с 18 лет) и оставались в нём до 5 месяцев; появление старших быков прекратило эту гиперагрессию.",
+      "option_notes": [
+        "Напротив, в отсутствие старших быков молодые самцы входили в муст раньше и агрессивнее.",
+        "Укорочение муста до нескольких дней наступило лишь после завоза старших быков.",
+        "В норме первый муст начинается около 25–30 лет, а пик — после 40 лет.",
+        null
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-5-5",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Musth: Chemistry, Hormones, and Behavior",
+        "cards": [
+          {
+            "heading": "Not a Seasonal Rut, but a Hormonal Surge",
+            "body": "Musth in adult Asian and African bull elephants is not a seasonal rut like in deer: each male follows his own asynchronous cycle, though its duration increases with age. Outside musth, blood testosterone averages under 5 ng/ml, whereas in full musth it can exceed 100 ng/ml—more than a 20-fold rise, with the androstenedione-to-testosterone ratio flipping in favor of testosterone in Asian bulls. Luteinizing hormone pulses increase about 4 weeks before onset as the testes become hyper-responsive, yet musth signs have even been reported in castrated males."
+          },
+          {
+            "heading": "Temporal Glands and Pheromone Chemistry",
+            "body": "Midway between the eye and ear canal lies a paired temporal gland unique to elephants, a modified apocrine sweat gland. In Asian elephants, secretion is typical only of bulls in musth, whereas in African savanna elephants, females and calves from six months old also release a dark watery fluid during stress or excitement; only adult musth bulls produce a thick, pungent exudate. In Asia, young bulls emit a sweet, honey-like scent, while older bulls release malodorous frontalin and ketones that attract preovulatory females."
+          },
+          {
+            "heading": "Posture, Rumble, and Scent Trails",
+            "body": "A bull in musth transforms visually and vocally: he walks with head held high, chin tucked in, and ears waving stiffly to waft temporal gland scent, while emitting a low-frequency pulsated musth rumble. Pungent urine dribbles continuously from the sheathed penis—bulls may lose up to 300 liters per day, staining the inner hind legs black and turning the sheath greenish. Females sniff these scent trails excitedly, whereas a younger musth bull encountering an older dominant bull's trail looks around anxiously and reduces his own dribbling."
+          },
+          {
+            "heading": "An Honest Signal and Its Cost",
+            "body": "In the wild, first musth usually occurs at 25–30 years of age, with peak reproductive success after 40—an age reached by only about a quarter of Amboseli males. While searching for and guarding estrous cows, a musth bull sharply cuts feeding, burns stored fat, and risks fatal fights that can last hours and snap tusks (at least four deaths recorded in Amboseli). When older bulls are absent, as in Pilanesberg, young males entered musth as early as 18 years old for up to five months."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does elephant musth fundamentally differ from a seasonal deer rut?",
+        "options": [
+          "Musth occurs only once in a bull's lifetime at age 25",
+          "Males have asynchronous cycles not tied to one shared season",
+          "Testosterone drops below 5 ng/ml during full musth",
+          "Musth signs are completely impossible in castrated males"
+        ],
+        "explanation": "Unlike a seasonal rut, each adult bull enters musth on his own asynchronous schedule (while testosterone surges from <5 to >100 ng/ml), and signs can still occur in castrated males.",
+        "option_notes": [
+          "Adult bulls experience musth annually, not just once in a lifetime.",
+          null,
+          "On the contrary, testosterone surges more than 20-fold, from under 5 ng/ml to over 100 ng/ml.",
+          "Fowler's ZAWM notes that musth still occurs in castrated males, suggesting additional unknown factors."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did temporal gland secretions long obscure the recognition of musth in African elephants?",
+        "options": [
+          "African bull elephants completely lack temporal glands",
+          "Temporal gland fluid in African elephants is entirely odorless",
+          "Asian elephants secrete from these glands more often than African ones",
+          "African females and calves also secrete fluid when stressed or aroused"
+        ],
+        "explanation": "In African savanna elephants, females and calves frequently release watery temporal fluid during stress or arousal, whereas in Asian elephants secretion is almost exclusively a sign of musth in bulls.",
+        "option_notes": [
+          "Both species and both sexes possess paired temporal glands.",
+          "Temporal gland secretions serve chemical communication in both species.",
+          "In fact, secretions are seen more frequently in African elephants because females and calves secrete too.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the chemistry of temporal gland secretions change with age in Asian bull elephants?",
+        "options": [
+          "From a sweet honey-like scent in young bulls to malodorous frontalin in older bulls",
+          "From pungent frontalin in young bulls to a completely odorless fluid in old age",
+          "The chemical composition remains identical from infancy through old age",
+          "Young bulls secrete pure adrenaline, whereas older bulls secrete only insulin"
+        ],
+        "explanation": "Young Asian bulls secrete a sweet, honey-like exudate, whereas mature bulls release malodorous frontalin and bioactive ketones that signal status to other bulls and preovulatory females.",
+        "option_notes": [
+          null,
+          "On the contrary, frontalin is found specifically in the foul-smelling secretions of older bulls.",
+          "Chemical composition shifts markedly as a male matures.",
+          "The temporal gland releases volatile pheromones and steroids, not insulin."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a younger bull in musth react when he crosses the scent trail of an older dominant musth bull?",
+        "options": [
+          "He immediately tracks the trail to challenge the older bull to a duel",
+          "He increases his own urine dribbling and trumpets at full volume",
+          "He looks around anxiously and reduces his own dribbling and secretion",
+          "He completely ignores the trail, just as older dominant bulls do"
+        ],
+        "explanation": "In Amboseli, a younger musth bull encountering an older dominant bull's urine trail stops, looks around anxiously, and may decrease his own dribbling and temporal gland secretion.",
+        "option_notes": [
+          "Escalated tracking occurs between closely matched rivals, not when a young bull meets a clear dominant.",
+          "Amplifying his own signals would invite an attack from the dominant bull.",
+          null,
+          "It is the older dominant bull that ignores a younger bull's trail, not the reverse."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is musth considered an 'honest' (costly) signal of a bull's quality?",
+        "options": [
+          "A musth bull doubles his fat reserves and never engages in fights",
+          "He eats little, loses body condition, and risks death in fights",
+          "Females bring food to the bull throughout his musth period",
+          "Musth lasts exactly 3 days and carries no energetic cost"
+        ],
+        "explanation": "Only large, well-conditioned, experienced bulls can sustain long musth: the bull cuts feeding time, burns stored fat, and risks fatal injuries in prolonged fights.",
+        "option_notes": [
+          "Bulls accumulate fat outside musth and lose condition rapidly while in musth.",
+          null,
+          "Females do not provision bulls; the bull spends his own reserves searching and guarding.",
+          "In mature bulls, musth lasts several months and imposes severe energetic and mortality costs."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened to young bulls in Pilanesberg that grew up without older adult bulls?",
+        "options": [
+          "They stopped entering musth altogether and became sterile",
+          "Their musth duration automatically shrank to 1–2 days per year",
+          "They delayed their first musth until after age 45, as usual",
+          "They entered musth as early as age 18 for up to five months"
+        ],
+        "explanation": "Without older dominant bulls to suppress them, young males entered musth abnormally early (at 18) and stayed in musth up to 5 months; introducing older bulls curtailed this hyperaggression.",
+        "option_notes": [
+          "On the contrary, lacking older bulls led to earlier and longer musth, not sterility.",
+          "Shortening of musth only occurred after older bulls were introduced.",
+          "Normally first musth begins around 25–30 years, peaking after age 40.",
+          null
+        ]
+      }
+    }
+  ]
+}

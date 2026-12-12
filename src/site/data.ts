@@ -66,6 +66,24 @@ export const loadLangGlossary = async (lang: Lang): Promise<Record<string, TItem
   return load<Record<string, TItem<{ term: string; definition: string }>>>(`content/i18n/${lang}/glossary.json`).catch(() => null);
 };
 
+export type ChangelogType = 'feat' | 'fix' | 'content' | 'design';
+
+export interface ChangelogEntry {
+  date: string;
+  hash: string;
+  type: ChangelogType;
+  scope?: string | null;
+  text: string;
+}
+
+export interface ChangelogData {
+  version: { date: string; hash: string };
+  items: ChangelogEntry[];
+}
+
+export const loadChangelog = (): Promise<ChangelogData | null> =>
+  load<ChangelogData>('changelog.json').catch(() => null);
+
 export type Async<T> = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; value: T };
 
 export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]): Async<T> {

@@ -58,9 +58,21 @@ test('«Слоноведение» и его уроки редакционно �
     'lsn:vet-eehv-6',
     'lsn:vet-eehv-7',
     'lsn:vet-eehv-8',
+    'lsn:vet-eehv-15',
+    'lsn:vet-eehv-16',
+    'lsn:vet-eehv-17',
+    'lsn:vet-eehv-18',
+    'lsn:vet-eehv-19',
+    'lsn:vet-eehv-20',
+    'lsn:vet-podiatry-9',
+    'lsn:vet-welfare-10',
+    'lsn:vet-transport-11',
+    'lsn:vet-monitoring-12',
+    'lsn:vet-quarantine-13',
+    'lsn:vet-emergency-14',
   ]);
   for (const c of set.courses) {
-    // «Слоноведение» (53 урока) и «Ветеринария» (8 уроков модуля V1–V8) сверены по первоисточникам, остальные курсы ждут своей очереди.
+    // «Слоноведение» (53 урока) и «Ветеринария» (20 уроков модуля V1–V20) сверены по первоисточникам, остальные курсы ждут своей очереди.
     const expected = c.id === 'crs:slonovedenie' || c.id === 'crs:veterinary' ? 'verified' : 'draft';
     assert.equal(c.review.status, expected, c.id);
     assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === (vetChecked.has(l.id) ? 'verified' : expected))), c.id);
@@ -71,11 +83,11 @@ test('уроки не перегружены', () => {
   for (const { l } of lessons) assert.ok(l.exercise_ids.filter((i) => !i.startsWith('ex:mini-')).length <= (l.id.startsWith('lsn:slon-') ? 11 : 6), l.id);
 });
 
-test('в публикуемой сборке два курса: «Слоноведение» (53 урока) и «Ветеринария» (8 уроков, 48 заданий)', () => {
+test('в публикуемой сборке два курса: «Слоноведение» (53 урока) и «Ветеринария» (20 уроков, 120 заданий)', () => {
   const b = buildBundle(set);
   assert.deepEqual(b.courses.map((c) => c.id).sort(), ['crs:slonovedenie', 'crs:veterinary']);
   const count = (id: string) => b.courses.find((c) => c.id === id)!.units.flatMap((u) => u.lessons);
   assert.equal(count('crs:slonovedenie').length, 53);
-  assert.equal(count('crs:veterinary').length, 8);
-  assert.equal(count('crs:veterinary').flatMap((l) => l.exercise_ids).length, 48);
+  assert.equal(count('crs:veterinary').length, 20);
+  assert.equal(count('crs:veterinary').flatMap((l) => l.exercise_ids).length, 120);
 });

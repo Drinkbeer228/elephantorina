@@ -1,0 +1,518 @@
+{
+  "lesson": {
+    "id": "lsn:slon-5-6",
+    "interleave": true,
+    "title": "Беременность и роды: 22 месяца ожидания",
+    "review": {
+      "status": "draft",
+      "notes": "собран из загруженных источников; поза родов уточнена по источникам (обычно стоя, иногда ложится до начала выхода плода)"
+    },
+    "intro_cards": [
+      {
+        "heading": "22 месяца и рекордный мозг новорождённого",
+        "body": "Беременность у слонов длится 640–660 дней (около 20–22 месяцев) — дольше, чем у любого другого наземного млекопитающего, и почти всегда рождается один детёныш (двойни редки: около 1–2% в целом и 0,08% в Амбосели). После диапаузы первых 9 недель и закладки органов на 10–18-й неделе плод растёт медленно — в год он достигает лишь 30–35 см, — но к родам набирает около 90–120 кг. Столь долгий срок связан с медленным внутриутробным ростом и крупным мозгом: при рождении мозг слонёнка весит около 1,8 кг (35–50% мозга взрослого)."
+      },
+      {
+        "heading": "Предвестники родов и положение тела",
+        "body": "Перед родами самка беспокоится, бьёт хвостом по вульве, замирает и выделяет молоко; примерно в половине случаев за сутки до родов отходит слизистая пробка, а разрыв плодных оболочек обычно происходит менее чем за 2 часа (задержка свыше 2 часов без схваток требует помощи ветеринара). Вульва слонихи расположена между задними ногами, что сокращает высоту падения плода. Хотя перед родами самка может ненадолго лечь, рожают слонихи обычно стоя, слегка согнув задние ноги, и телёнок в оболочке быстро опускается на землю."
+      },
+      {
+        "heading": "Первые минуты и ценность молозива",
+        "body": "Роды чаще проходят ночью в окружении семьи: самки ревут и трубят до 40 минут, разрывают околоплодный пузырь и помогают малышу подняться хоботами и ногами. Здоровый слонёнок обычно встаёт через 10–40 минут после рождения и вскоре следует за матерью. В первые 6–12 часов ему критически важно получить 2–10 литров материнского молозива, пока кишечник активно всасывает защитные иммуноглобулины; при его нехватке возникает недостаточность пассивного переноса иммунитета, требующая переливания плазмы."
+      },
+      {
+        "heading": "Интервал между родами и цена сыновей",
+        "body": "В среднем самка в Амбосели приносит первого детёныша около 14 лет и далее рожает раз в 4–5 лет (медиана при выживании телёнка — 53 месяца). Частые сосания подавляют эструс минимум на 9–12 месяцев, поэтому гибель детёныша в первые два года ускоряет новое зачатие и сокращает интервал до 37 месяцев (минимум 22 месяца). Лактация составляет около 75% энергетических затрат на размножение, причём матери чаще уступают требованиям сыновей и кормят их дольше, из-за чего пауза после рождения самца чуть длиннее (55 месяцев против 52,5 после дочери)."
+      }
+    ],
+    "source_ids": [
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/fowler-zawm-ch53",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:ethology/moss-2011-amboseli",
+      "src:guide/eaza-2020-bpg"
+    ],
+    "exercise_ids": [
+      "ex:slon-5-6-01",
+      "ex:slon-5-6-02",
+      "ex:slon-5-6-03",
+      "ex:slon-5-6-04",
+      "ex:slon-5-6-05",
+      "ex:slon-5-6-06"
+    ],
+    "exercise_support": {
+      "ex:slon-5-6-01": [
+        {
+          "card": 0,
+          "quote": "Столь долгий срок связан с медленным внутриутробным ростом и крупным мозгом: при рождении мозг слонёнка весит около 1,8 кг (35–50% мозга взрослого)."
+        }
+      ],
+      "ex:slon-5-6-02": [
+        {
+          "card": 1,
+          "quote": "разрыв плодных оболочек обычно происходит менее чем за 2 часа (задержка свыше 2 часов без схваток требует помощи ветеринара)."
+        }
+      ],
+      "ex:slon-5-6-03": [
+        {
+          "card": 1,
+          "quote": "Вульва слонихи расположена между задними ногами, что сокращает высоту падения плода. Хотя перед родами самка может ненадолго лечь, рожают слонихи обычно стоя, слегка согнув задние ноги"
+        }
+      ],
+      "ex:slon-5-6-04": [
+        {
+          "card": 2,
+          "quote": "В первые 6–12 часов ему критически важно получить 2–10 литров материнского молозива, пока кишечник активно всасывает защитные иммуноглобулины"
+        }
+      ],
+      "ex:slon-5-6-05": [
+        {
+          "card": 3,
+          "quote": "Частые сосания подавляют эструс минимум на 9–12 месяцев, поэтому гибель детёныша в первые два года ускоряет новое зачатие и сокращает интервал до 37 месяцев (минимум 22 месяца)."
+        }
+      ],
+      "ex:slon-5-6-06": [
+        {
+          "card": 3,
+          "quote": "матери чаще уступают требованиям сыновей и кормят их дольше, из-за чего пауза после рождения самца чуть длиннее (55 месяцев против 52,5 после дочери)."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-5-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Ch. 26: gestation 640-660 days; 9-week diapause, 10-18 wk organ growth, slow growth then rapid gain to >100 kg",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Box 12.1 & Table A: median 660 days; slow in-utero growth; neonatal brain ~1,800 g (35-50% of adult brain mass)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/gestation-parturition-and-investment"
+      },
+      "type": "single_choice",
+      "prompt": "С чем связана рекордная длительность беременности слонов (640–660 дней)?",
+      "options": [
+        "С обязательным вынашиванием двойни в каждом втором случае",
+        "С тем, что самка кормит предыдущего телёнка внутриутробно",
+        "С медленным ростом плода и развитием крупного мозга (35–50% взрослого)",
+        "С полной остановкой роста плода на последние шесть месяцев срока"
+      ],
+      "correct_index": 2,
+      "explanation": "У слонов необычно медленный темп внутриутробного роста для их массы тела, а новорождённый появляется зрелым и с огромным мозгом — уже 35–50% массы мозга взрослого животного.",
+      "option_notes": [
+        "Двойни у слонов крайне редки — около 1–2% в целом и 0,08% в Амбосели.",
+        "Питание плода идёт через плаценту, а молочное вскармливание начинается только после родов.",
+        null,
+        "В последние месяцы беременности плод, напротив, набирает массу быстрее всего."
+      ]
+    },
+    {
+      "id": "ex:slon-5-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Ch. 26: rupture of fetal membranes occurs within 2 hours prior to birth; if >2 hours without active labor, veterinary intervention should be initiated",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/gestation-parturition-and-investment"
+      },
+      "type": "single_choice",
+      "prompt": "Какой сигнал при приближающихся родах слонихи требует вмешательства ветеринара?",
+      "options": [
+        "Околоплодные воды отошли более 2 часов назад, а активных схваток нет",
+        "Слизистая пробка отошла за 12 часов до начала родовых потуг",
+        "Самка бьёт хвостом по вульве и отказывается от привычного корма",
+        "Под хвостом показался округлый выступ плодного пузыря в родовых путях"
+      ],
+      "correct_index": 0,
+      "explanation": "По протоколу Fowler & Mikota разрыв плодных оболочек обычно происходит менее чем за 2 часа до родов; если прошло более 2 часов без активной родовой деятельности, нужна помощь ветеринара.",
+      "option_notes": [
+        null,
+        "Отхождение слизистой пробки обычно происходит в пределах 24 часов до родов и является нормой.",
+        "Беспокойство, удары хвостом и отказ от корма — обычные предвестники скорых родов.",
+        "Выступ под хвостом означает прохождение плода в мочеполовой канал непосредственно перед выходом."
+      ]
+    },
+    {
+      "id": "ex:slon-5-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Elephants usually give birth standing with bent hindlegs, but may lie down prior to birth; vulva between hindlegs reduces falling distance",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "Ch. 53: Cows give birth standing, so the calf drops to the floor",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/gestation-parturition-and-investment"
+      },
+      "type": "single_choice",
+      "prompt": "В какой позе обычно рожает слониха и как этому помогает анатомия таза?",
+      "options": [
+        "Только лёжа на спине; плод выталкивается вверх, чтобы не удариться",
+        "Исключительно на полном бегу, чтобы разорвать пуповину инерцией",
+        "Лёжа на боку в глубокой яме, вырытой другими самками стада",
+        "Обычно стоя на согнутых задних ногах; вульва между ног снижает высоту падения"
+      ],
+      "correct_index": 3,
+      "explanation": "Слонихи могут ненадолго ложиться перед родами, но сам выход плода обычно происходит стоя со слегка согнутыми задними ногами; расположение вульвы между ногами уменьшает высоту падения телёнка.",
+      "option_notes": [
+        "Роды на спине не описаны; слониха обычно рожает стоя.",
+        "Слониха рожает на месте, часто в укрытии и в окружении семьи, а не на бегу.",
+        "Самка может лечь на бок перед родами, но рожает обычно стоя, и ям самки не роют.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-5-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Ch. 26: calf should nurse within first 6-12 hours to receive 2-10 l colostrum during prime absorption period to prevent FPT",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Infants take about 40 min to stand properly; mother and other females help with forefeet and trunks",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/gestation-parturition-and-investment"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько молозива и в какие сроки должен получить новорождённый слонёнок для защиты иммунитета?",
+      "options": [
+        "Не менее 50 литров на второй неделе жизни, когда откроется кишечник",
+        "От 2 до 10 литров в первые 6–12 часов жизни для всасывания антител",
+        "Около 0,2 литра строго через 72 часа после первого перехода стада",
+        "Молозиво слонятам не требуется, иммунитет передаётся только через плаценту"
+      ],
+      "correct_index": 1,
+      "explanation": "В первые 6–12 часов жизни кишечник телёнка максимально проницаем для материнских иммуноглобулинов: ему нужно выпить 2–10 литров молозива, иначе потребуется переливание плазмы.",
+      "option_notes": [
+        "Способность кишечника всасывать цельные антитела резко падает уже после первых 6–12 часов.",
+        null,
+        "Через 72 часа окно оптимального всасывания иммуноглобулинов уже закрыто.",
+        "У слонов критически важен пассивный перенос антител именно через молозиво."
+      ]
+    },
+    {
+      "id": "ex:slon-5-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Ch. 12, p. 199: intervals 53 months if calf survived >2 yr vs 37 months (down to 22 months) if calf died <24 months because suckling stimulus terminated",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Amboseli average 4.5 yr; shortened by calf death down to 22 months",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/gestation-parturition-and-investment"
+      },
+      "type": "single_choice",
+      "prompt": "Как гибель детёныша в первые два года жизни влияет на интервал между родами у самки?",
+      "options": [
+        "Интервал удлиняется до 8–9 лет из-за гормональной паузы",
+        "Интервал не меняется и всегда остаётся равным 53 месяцам",
+        "Интервал сокращается (с 53 до 37 месяцев), так как прекращается сосание",
+        "Самка больше никогда не возвращается к эструсу до конца жизни"
+      ],
+      "correct_index": 2,
+      "explanation": "Частые сосания тормозят овуляцию минимум на 9–12 месяцев; после гибели телёнка до 2 лет этот гормональный блок снимается, и средний интервал падает с 53 до 37 месяцев (вплоть до 22 месяцев).",
+      "option_notes": [
+        "Удлинение до 9 лет связано с нехваткой корма, а не с гибелью телёнка.",
+        "Данные Амбосели по 949 интервалам показывают высокозначимую разницу при гибели телёнка.",
+        null,
+        "Напротив, потеря телёнка ускоряет возвращение эструса и следующее зачатие."
+      ]
+    },
+    {
+      "id": "ex:slon-5-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Ch. 12: lactation ~75% of reproductive cost; mothers more responsive and suckle sons more, so intervals after sons are 55 vs 52.5 months after daughters",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/reproduction/gestation-parturition-and-investment"
+      },
+      "type": "single_choice",
+      "prompt": "Почему после рождения сына интервал до следующих родов у слонихи в Амбосели чуть длиннее, чем после дочери?",
+      "options": [
+        "Матери больше уступают сыновьям и тратят больше времени на их кормление молоком",
+        "Сыновья остаются с матерью до 30 лет и мешают спариванию с самцами",
+        "Беременность самцом длится на 6 месяцев дольше, чем беременность самкой",
+        "После рождения сына молочные железы самки полностью атрофируются на год"
+      ],
+      "correct_index": 0,
+      "explanation": "Лактация забирает около 75% затрат на размножение; матери активнее откликаются на требования сыновей и кормят их дольше, поэтому пауза до следующих родов составляет 55 месяцев против 52,5 после дочерей.",
+      "option_notes": [
+        null,
+        "Сыновья уходят из семьи в подростковом возрасте (около 11–15 лет), а не остаются до 30 лет.",
+        "Срок беременности не различается на 6 месяцев и в среднем равен 640–660 дням.",
+        "Молочные железы работают нормально — именно интенсивная лактация и стоит матери дороже."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-5-6",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Pregnancy and Birth: 22 Months of Waiting",
+        "cards": [
+          {
+            "heading": "22 Months and a Precocial Newborn Brain",
+            "body": "Elephant gestation lasts 640–660 days (about 20–22 months)—the longest of any land mammal—and nearly always produces a single calf (twins are rare: about 1–2% overall and 0.08% in Amboseli). After an initial 9-week diapause and organogenesis at weeks 10–18, fetal growth is slow—reaching only 30–35 cm at one year—before accelerating to a birth weight of 90–120 kg. This prolonged pregnancy reflects slow in-utero growth and a huge brain: at birth, a calf's brain weighs about 1.8 kg (35–50% of adult mass)."
+          },
+          {
+            "heading": "Signs of Labor and Birth Posture",
+            "body": "Before parturition, a cow becomes restless, swats her vulva with her tail, freezes, and leaks milk; a mucus plug is observed in roughly half of births within 24 hours, and membrane rupture typically occurs within 2 hours of delivery (over 2 hours without active labor requires veterinary intervention). The vulva sits between the hindlegs, reducing the calf's drop distance. Although a cow may lie down briefly beforehand, elephants usually give birth standing with bent hindlegs, dropping the calf onto the ground."
+          },
+          {
+            "heading": "First Minutes and Critical Colostrum",
+            "body": "Births most often occur at night surrounded by family members, who rumble and trumpet for up to 40 minutes, help free the calf from the fetal sac, and steady it with trunks and forefeet. A healthy newborn usually stands within 10–40 minutes and soon follows its mother. Within the first 6–12 hours, the calf must drink 2–10 liters of maternal colostrum during peak immunoglobulin absorption; otherwise, failure of passive transfer occurs and requires plasma transfusion."
+          },
+          {
+            "heading": "Inter-Birth Intervals and the Cost of Sons",
+            "body": "In Amboseli, females typically have their first calf around age 14 and give birth every 4–5 years (median 53 months when a calf survives). Frequent suckling suppresses estrus for at least 9–12 months, so calf death within two years accelerates the next conception and cuts the interval to 37 months (minimum 22 months). Lactation accounts for roughly 75% of reproductive energy costs; mothers nurse sons more intensively, making intervals after sons slightly longer (55 vs. 52.5 months after daughters)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What explains the record length of elephant gestation (640–660 days)?",
+        "options": [
+          "Mandatory twin pregnancies in every second birth",
+          "Nursing the previous calf inside the uterus",
+          "Slow fetal growth and a large neonatal brain (35–50% of adult mass)",
+          "Complete arrest of fetal growth during the final six months"
+        ],
+        "explanation": "Elephants have unusually slow in-utero growth for their body size, producing a precocial calf whose brain already weighs 35–50% of adult brain mass at birth.",
+        "option_notes": [
+          "Twins are very rare in elephants (about 1–2% overall and 0.08% in Amboseli).",
+          "Fetal nutrition occurs via the placenta, not milk.",
+          null,
+          "In the final months of pregnancy, fetal weight gain actually accelerates."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which sign during impending elephant parturition requires veterinary intervention?",
+        "options": [
+          "Fetal membranes ruptured over 2 hours ago with no active labor",
+          "The mucus plug passed 12 hours before active contractions began",
+          "The cow swats her vulva with her tail and refuses normal rations",
+          "A bulge appears under the tail as the calf enters the birth canal"
+        ],
+        "explanation": "According to Fowler & Mikota, fetal membrane rupture usually occurs within 2 hours before birth; if more than 2 hours pass without active labor, veterinary intervention should be initiated.",
+        "option_notes": [
+          null,
+          "Passing of the mucus plug typically occurs within 24 hours of birth and is normal.",
+          "Restlessness, tail beating, and refusing rations are normal pre-parturient signs.",
+          "A bulge under the tail indicates the calf or membranes advancing through the birth canal."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In what posture does an elephant cow usually give birth, and how does anatomy assist?",
+        "options": [
+          "Strictly lying on her back so the calf is pushed upward safely",
+          "Exclusively at a full run to snap the umbilical cord by momentum",
+          "Lying on her side inside a deep pit dug by other herd females",
+          "Usually standing with bent hindlegs; ventral vulva reduces drop"
+        ],
+        "explanation": "Although a cow may lie down briefly beforehand, elephants usually deliver standing with bent hindlegs, and the ventral position of the vulva between the hindlegs reduces the calf's falling distance.",
+        "option_notes": [
+          "Supine delivery does not occur; cows usually deliver standing.",
+          "Cows give birth stationary, typically surrounded by family members, not on the run.",
+          "A cow may lie down briefly prior to delivery, but normally stands to give birth, and herds do not dig pits.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much colostrum and within what window does a newborn calf need for passive immunity?",
+        "options": [
+          "At least 50 liters in the second week of life when the gut opens",
+          "Between 2 and 10 liters within the first 6–12 hours of life",
+          "About 0.2 liters strictly 72 hours after the herd's first march",
+          "Calves need no colostrum because all antibodies cross the placenta"
+        ],
+        "explanation": "During the first 6–12 hours of life, the calf's gut can absorb maternal immunoglobulins; receiving 2–10 liters of colostrum prevents failure of passive transfer.",
+        "option_notes": [
+          "Intestinal absorption of immunoglobulins declines rapidly after the first 6–12 hours.",
+          null,
+          "By 72 hours, the prime absorption window for colostrum has already closed.",
+          "Elephants rely critically on colostrum for passive transfer of immunoglobulins."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a calf's death in the first two years of life affect the mother's inter-birth interval?",
+        "options": [
+          "The interval lengthens to 8–9 years due to a hormonal pause",
+          "The interval stays unchanged at exactly 53 months",
+          "The interval shortens (from 53 to 37 months) as suckling stops",
+          "The female never returns to estrus for the rest of her life"
+        ],
+        "explanation": "Frequent suckling inhibits estrus for at least 9–12 months; when a calf dies before 24 months, this suppression ends and the average interval drops from 53 to 37 months (as short as 22 months).",
+        "option_notes": [
+          "Intervals up to 9 years occur under severe nutritional stress, not after calf loss.",
+          "Amboseli data across 949 intervals show a highly significant shortening after calf death.",
+          null,
+          "On the contrary, losing a calf accelerates the return to estrus and next conception."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is the inter-birth interval in Amboseli slightly longer after a son than after a daughter?",
+        "options": [
+          "Mothers are more responsive to sons and spend more time nursing them",
+          "Sons stay inside the maternal family until age 30 and block mating",
+          "Pregnancy with a male fetus lasts 6 months longer than with a female",
+          "After giving birth to a son, the mother's mammary glands shut down for a year"
+        ],
+        "explanation": "Lactation accounts for ~75% of reproductive energy costs; mothers respond more to male calves and nurse sons longer, extending the interval to 55 months versus 52.5 months after daughters.",
+        "option_notes": [
+          null,
+          "Sons disperse from the natal family in adolescence (around 11–15 years), not at 30.",
+          "Gestation does not differ by 6 months; overall median is 660 days.",
+          "Mammary glands function normally—it is the heavier nursing demand of sons that costs more."
+        ]
+      }
+    }
+  ]
+}

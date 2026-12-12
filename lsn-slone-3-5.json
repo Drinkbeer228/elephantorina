@@ -1,0 +1,539 @@
+{
+  "lesson": {
+    "id": "lsn:slon-3-5",
+    "interleave": true,
+    "title": "Зубной конвейер: шесть моляров за жизнь",
+    "review": {
+      "status": "draft",
+      "notes": "Волна 6, этап 3 (анатомия и физиология). Собран из shoshani-1996-proboscidea, kingdon-2013-proboscidea, sanders-2023-fossil, fowler-mikota-2006-bms (гл. 1, 22). Без дублирования lsn:slon-7-6 (эволюция мастодонтов и слонов)."
+    },
+    "intro_cards": [
+      {
+        "heading": "Зубная формула: 26 зубов за всю жизнь",
+        "body": "В отличие от большинства млекопитающих с вертикальной сменой зубов, у современных слонов за всю жизнь вырастает 26 зубов по формуле I 1/0, C 0/0, PM 3/3, M 3/3. Два верхних вторых резца (I2) превращены в бивни, треть длины которых скрыта в черепе, а 24 жевательных зуба (по 6 в каждом квадранте челюсти) представлены тремя молочными премолярами и тремя молярами. Одновременно на каждой стороне челюсти работают не более одного-двух зубов, поскольку гигантский моляр может весить свыше 5 кг."
+      },
+      {
+        "heading": "Горизонтальное смещение по принципу конвейера",
+        "body": "Новые жевательные зубы формируются в задней части челюсти и медленно продвигаются вперёд за счёт перестройки костной ткани альвеол и мезиального дрейфа. У новорождённого в квадранте уже есть два-три небольших зуба, а каждый следующий моляр крупнее предыдущего: у азиатского слона масса возрастает с 9 г у первого моляра до 5 159,6 г у шестого. Когда изношенный зуб доходит до подбородочного отверстия (foramen mentale), его корни рассасываются, а передние фрагменты откалываются и выпадают либо проглатываются."
+      },
+      {
+        "heading": "Пластины-ламеллы и ножницы для жёсткой травы",
+        "body": "Каждый моляр сложен из поперечных эмалево-дентиновых пластин (ламелл), скреплённых снаружи цементом. При движении нижней челюсти вперёд-назад гребни верхних и нижних пластин сходятся, как многолезвийные ножницы, перерезая грубые волокна. У африканских слонов петли эмали на жевательной поверхности имеют ромбовидную форму (отсюда название Loxodonta), а у азиатских — форму вытянутых замкнутых петель. С ростом числа пластин (от 5 у первого моляра до 13 у африканского и 24 у азиатского шестого) эмаль стала тоньше."
+      },
+      {
+        "heading": "Предел зубного конвейера в старости",
+        "body": "Отсроченное прорезывание зубов — ключевая адаптация хоботных, позволившая перетирать жёсткие растения с примесью песка, продлить срок жизни, увеличить число репродуктивных циклов и время обучения молодняка без одновременного износа всей зубной батареи. Смена идёт по графику: первый моляр выпадает в 1–3 года, четвёртый — к 19–25 годам, а шестой прорезывается к 32–40 годам. Седьмого набора не существует: после 60 лет последний моляр стирается, старый слон теряет способность пережёвывать корм и погибает от истощения."
+      }
+    ],
+    "source_ids": [
+      "src:evolution/shoshani-1996-proboscidea",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:evolution/sanders-2023-fossil",
+      "src:vet/fowler-mikota-2006-bms"
+    ],
+    "exercise_ids": [
+      "ex:slon-3-5-01",
+      "ex:slon-3-5-02",
+      "ex:slon-3-5-03",
+      "ex:slon-3-5-04",
+      "ex:slon-3-5-05",
+      "ex:slon-3-5-06"
+    ],
+    "exercise_support": {
+      "ex:slon-3-5-01": [
+        {
+          "card": 0,
+          "quote": "у современных слонов за всю жизнь вырастает 26 зубов по формуле I 1/0, C 0/0, PM 3/3, M 3/3."
+        },
+        {
+          "card": 0,
+          "quote": "24 жевательных зуба (по 6 в каждом квадранте челюсти) представлены тремя молочными премолярами и тремя молярами. Одновременно на каждой стороне челюсти работают не более одного-двух зубов"
+        }
+      ],
+      "ex:slon-3-5-02": [
+        {
+          "card": 1,
+          "quote": "Новые жевательные зубы формируются в задней части челюсти и медленно продвигаются вперёд за счёт перестройки костной ткани альвеол и мезиального дрейфа."
+        },
+        {
+          "card": 1,
+          "quote": "Когда изношенный зуб доходит до подбородочного отверстия (foramen mentale), его корни рассасываются, а передние фрагменты откалываются и выпадают либо проглатываются."
+        }
+      ],
+      "ex:slon-3-5-03": [
+        {
+          "card": 1,
+          "quote": "у азиатского слона масса возрастает с 9 г у первого моляра до 5 159,6 г у шестого."
+        },
+        {
+          "card": 3,
+          "quote": "первый моляр выпадает в 1–3 года, четвёртый — к 19–25 годам, а шестой прорезывается к 32–40 годам."
+        }
+      ],
+      "ex:slon-3-5-04": [
+        {
+          "card": 2,
+          "quote": "гребни верхних и нижних пластин сходятся, как многолезвийные ножницы, перерезая грубые волокна. У африканских слонов петли эмали на жевательной поверхности имеют ромбовидную форму (отсюда название Loxodonta), а у азиатских — форму вытянутых замкнутых петель."
+        },
+        {
+          "card": 2,
+          "quote": "от 5 у первого моляра до 13 у африканского и 24 у азиатского шестого"
+        }
+      ],
+      "ex:slon-3-5-05": [
+        {
+          "card": 3,
+          "quote": "Отсроченное прорезывание зубов — ключевая адаптация хоботных, позволившая перетирать жёсткие растения с примесью песка, продлить срок жизни, увеличить число репродуктивных циклов и время обучения молодняка без одновременного износа всей зубной батареи."
+        }
+      ],
+      "ex:slon-3-5-06": [
+        {
+          "card": 3,
+          "quote": "Седьмого набора не существует: после 60 лет последний моляр стирается, старый слон теряет способность пережёвывать корм и погибает от истощения."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-3-5-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "ch. 2, p. 13 / Ch. 4: dental formula incisors 1/0, canines 0/0, decidual premolars 3/3, molars 3/3, a total of 26 teeth",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "ch. 22: I 1/0, C 0/0, PM 3/3, M 3/3 (26 teeth total); 24 molars (6 in each arcade); generally only 2 teeth are in wear at any one time",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/dental-conveyor-six-molars"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько всего зубов вырастает у слона за всю жизнь и сколько жевательных зубов обычно работают одновременно в одном квадранте челюсти?",
+      "options": [
+        "Всего 32 зуба (как у приматов), причём все 6 моляров работают в одном ряду с рождения",
+        "Всего 40 зубов с клыками на верхней челюсти и по 4 сменных премоляра в работе сразу",
+        "Всего 26 зубов (24 моляра и 2 бивня), а в работе в квадранте не более 1–2 зубов",
+        "Всего 12 зубов (по 3 в квадранте), которые полностью сменяются вертикально каждые 10 лет"
+      ],
+      "correct_index": 2,
+      "explanation": "Зубная формула слона — I 1/0, C 0/0, PM 3/3, M 3/3 (26 зубов за жизнь: 2 бивня и 24 жевательных зуба, по 6 в каждом квадранте). Из-за огромного размера зубов в каждом квадранте одновременно работают не более 1–2 зубов.",
+      "option_notes": [
+        "У слона нет клыков, а челюсть не может вместить все 6 крупных моляров одновременно.",
+        "Клыки у слонов полностью редуцированы (C 0/0).",
+        null,
+        "Смена зубов у слонов горизонтальная, а не вертикальная, и в каждом квадранте по 6 жевательных зубов."
+      ]
+    },
+    {
+      "id": "ex:slon-3-5-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Horizontal tooth displacement: mesial drift, bony resorption and deposition along alveolar row, root resorption as teeth migrate anteriorly",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "ch. 22: As molars progress forward they reach the foramen mentale in the mandible, tooth root resorption begins and anterior portion fragments",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/dental-conveyor-six-molars"
+      },
+      "type": "single_choice",
+      "prompt": "Что происходит со старым жевательным зубом, когда он доходит до переднего края челюсти у подбородочного отверстия (foramen mentale)?",
+      "options": [
+        "Его корни рассасываются, передние пластины откалываются и выпадают или проглатываются",
+        "Новый зуб прорезается строго снизу под старым и выталкивает его вертикально целиком",
+        "Зуб срастается с бивнем в передней части челюсти и перестаёт стираться до старости",
+        "Зуб отступает обратно в заднюю часть челюсти и заново покрывается свежим слоем эмали"
+      ],
+      "correct_index": 0,
+      "explanation": "При горизонтальном смещении за счёт перестройки кости и мезиального дрейфа старый зуб достигает foramen mentale, где начинается резорбция его корней, а передние фрагменты (ламеллы) откалываются и выпадают изо рта либо проходят через ЖКТ.",
+      "option_notes": [
+        null,
+        "Вертикальная смена характерна для большинства млекопитающих, но не для слонов (кроме ранних dp2–dp3).",
+        "Между бивнями (I2) и жевательными зубами расположена широкая диастема.",
+        "Движение зубов идёт только вперёд (рострально), а эмаль не восстанавливается."
+      ]
+    },
+    {
+      "id": "ex:slon-3-5-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Fig. 2.4, p. 13: weights in Elephas maximus: tooth I 9.0 g, II 125.0 g, III 568.0 g, IV 1600.0 g, V 3685.4 g, VI 5159.6 g; replacement ages",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Proboscidea chapter: M1 birth–0.5 yr ... M6 erupts 32–34 yr, full tooth ~45 yr; each successive molar longer and wider",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/dental-conveyor-six-molars"
+      },
+      "type": "single_choice",
+      "prompt": "Как меняются размеры и сроки появления шести последовательных моляров по мере взросления слона?",
+      "options": [
+        "Все шесть моляров имеют одинаковую массу около 500 г, а шестой прорезается уже в 5 лет",
+        "Первый моляр весит свыше 5 кг, а каждый следующий мельчает до 9 г к пожилому возрасту",
+        "Все шесть наборов полностью сменяются к 15 годам, после чего растут только бивни",
+        "Каждый новый моляр крупнее (от 9 г до 5,16 кг), а шестой появляется лишь к 32–40 годам"
+      ],
+      "correct_index": 3,
+      "explanation": "У азиатского слона масса последовательных моляров растёт от 9 г (M1) до 5 159,6 г (M6). Первый моляр сменяется в 1–3 года, четвёртый — к 19–25 годам, а шестой начинает прорезываться в 32–40 лет и служит до конца жизни.",
+      "option_notes": [
+        "Каждый следующий зуб длиннее, шире и тяжелее предыдущего.",
+        "Зависимость обратная: самый маленький — первый моляр (9 г), самый массивный — шестой (>5 кг).",
+        "К 15 годам в работу только вступает четвёртый моляр.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-3-5-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Ch. 2, Fig. 2.6: Loxodonta lozenge-shaped enamel loops vs Elephas simplified closed loops; average loops African/Asian 5/5 to 13/24",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Transverse plates consolidated with cementum drive across one another as in scissors with multiple blades in fore-aft shearing mastication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/dental-conveyor-six-molars"
+      },
+      "type": "single_choice",
+      "prompt": "Как устроены пластины-ламеллы моляров и чем жевательная поверхность африканского слона отличается от азиатского?",
+      "options": [
+        "Ламеллы работают как ступка с пестиком без цемента, и у обоих видов строго по 5 петель",
+        "Скреплены цементом как ножницы; у Loxodonta петли ромбовидные (13 в M6), у Elephas замкнутые (24)",
+        "У африканского слона в M6 в два раза больше пластин, чем у азиатского (24 против 13)",
+        "Зубы африканского слона покрыты только дентином без эмали, чтобы не крошиться о песок"
+      ],
+      "correct_index": 1,
+      "explanation": "Поперечные эмалево-дентиновые пластины скреплены цементом и при передне-заднем движении челюсти работают как ножницы. У Loxodonta петли эмали ромбовидные (в среднем 13 в M6), а у Elephas — узкие замкнутые (в среднем 24 в M6).",
+      "option_notes": [
+        "Концепция «ступки и пестика» относится к древним бугорчатым зубам, тогда как у слонов — ножничное срезание.",
+        null,
+        "Напротив, именно азиатский слон (Elephas) имеет больше пластин на моляр (24 против 13 в M6).",
+        "Режущие кромки образованы именно твёрдой эмалью."
+      ]
+    },
+    {
+      "id": "ex:slon-3-5-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Benefits of horizontal tooth displacement: extended longevity, increased breeding cycles, longer juvenile learning, wide/tough food without exhausting dental battery simultaneously",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/dental-conveyor-six-molars"
+      },
+      "type": "single_choice",
+      "prompt": "Какие эволюционные преимущества дало хоботным отсроченное горизонтальное смещение моляров по анализу Сандерса (2023)?",
+      "options": [
+        "Продление жизни, больше циклов размножения и долгое обучение детёнышей при поедании жёсткой пищи",
+        "Возможность полностью отказаться от растительной пищи и перейти на питание плотью в засуху",
+        "Ускорение переваривания пищи в рубце до 2 часов за счёт проглатывания целых нежёваных веток",
+        "Сокращение продолжительности жизни до 15 лет ради максимально частых ежегодных родов"
+      ],
+      "correct_index": 0,
+      "explanation": "Постепенный ввод новых моляров не даёт износить всю зубную батарею сразу на абразивном корме: это продлевает жизнь животного, увеличивает число репродуктивных циклов и обеспечивает длительный период обучения молодняка в сложных социальных группах.",
+      "option_notes": [
+        null,
+        "Слоны — строгие растительноядные животные.",
+        "У слонов нет рубца, а конвейерная смена нужна именно для тщательного перетирания грубых растений.",
+        "Напротив, эта адаптация увеличила долговечность, а не сократила её."
+      ]
+    },
+    {
+      "id": "ex:slon-3-5-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "ch. 6 / GI: Old elephants (>60 yr) with worn-out molars may not masticate properly; ch. 22: Molar VI will remain whole or in part for the remainder of the elephant's life",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "ch. 2, p. 13: tooth VI, or part of it, usually remains in the mouth until the animal dies at 50-70 years",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/dental-conveyor-six-molars"
+      },
+      "type": "single_choice",
+      "prompt": "Что происходит со старым диким слоном после 60 лет, когда его шестой набор моляров стирается до основания?",
+      "options": [
+        "За шестым моляром прорезывается запасной седьмой зуб с особо толстой эмалью",
+        "Слон переходит на питание исключительно мелкой рыбой и водными беспозвоночными",
+        "Седьмого набора нет: слон не может пережёвывать грубый корм и погибает от истощения",
+        "Бивни сдвигаются назад в альвеолы и берут на себя функцию перетирания коры"
+      ],
+      "correct_index": 2,
+      "explanation": "Шестой моляр — последний в жизни слона. Когда к 60–70 годам он окончательно стирается, животное не способно измельчать грубую растительную пищу, не получает достаточно питательных веществ и в природе погибает от истощения.",
+      "option_notes": [
+        "У слонов только шесть наборов жевательных зубов (dp2–dp4 и M1–M3); седьмого не существует.",
+        "Слоны остаются травоядными всю жизнь и не переходят на хищничество.",
+        null,
+        "Бивни — это передние резцы (I2), они не перемещаются на место моляров."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-3-5",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Dental Conveyor: Six Molars for Life",
+        "cards": [
+          {
+            "heading": "Dental Formula: 26 Teeth Over a Lifetime",
+            "body": "Unlike most mammals that replace teeth vertically, living elephants develop 26 teeth over a lifetime with the adult formula I 1/0, C 0/0, PM 3/3, M 3/3. Two upper second incisors (I2) grow into tusks—one-third embedded in the skull—while 24 cheek teeth (six per jaw quadrant) comprise three deciduous premolars and three molars. Because a single adult molar can weigh over 5 kg, no more than one or two cheek teeth are in wear in each quadrant at any time."
+          },
+          {
+            "heading": "Horizontal Displacement on a Slow Conveyor Belt",
+            "body": "New cheek teeth form in the caudal jaw and migrate rostrally through alveolar bone remodeling and mesial drift. A newborn already carries two or three small teeth per quadrant, and each successive molar grows larger: in Asian elephants, tooth weight rises from 9 g in molar I to 5,159.6 g in molar VI. Once a worn tooth reaches the mental foramen (foramen mentale), its roots resorb and anterior fragments break off, falling from the mouth or passing in feces."
+          },
+          {
+            "heading": "Lamellae Plates and Shearing Scissors",
+            "body": "Each molar consists of transverse enamel-and-dentine plates (lamellae) bound externally by cementum. During fore-aft jaw movement, upper and lower enamel ridges cross like multi-bladed scissors to slice tough plant fibers. African elephants (Loxodonta) display lozenge-shaped enamel loops—giving the genus its name—whereas Asian elephants (Elephas) have simplified closed loops. As loop counts rose from 5 in molar I to 13 in African and 24 in Asian molar VI, enamel thickness decreased."
+          },
+          {
+            "heading": "The End of the Conveyor in Old Age",
+            "body": "Delayed horizontal tooth displacement is a key proboscidean adaptation, enabling elephants to process gritty, abrasive forage while extending longevity, reproductive cycles, and juvenile learning without exhausting their entire dental battery at once. Replacement follows an approximate schedule: molar I is shed at 1–3 years, molar IV around 19–25 years, and molar VI erupts around 32–40 years. There is no seventh set: past age 60, worn-out sixth molars prevent proper mastication, leading to starvation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-5-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many teeth does an elephant grow over its lifetime, and how many cheek teeth are typically in wear per jaw quadrant?",
+        "options": [
+          "32 teeth total (like primates), with all six molars active in one row from birth",
+          "40 teeth including upper canines, with four permanent premolars in wear together",
+          "26 teeth total (24 molars and 2 tusks), with at most 1–2 cheek teeth in wear per quadrant",
+          "12 teeth total (3 per quadrant), replaced vertically every ten years throughout life"
+        ],
+        "explanation": "An elephant's lifetime dental formula is I 1/0, C 0/0, PM 3/3, M 3/3 (26 teeth total: 2 tusks and 24 cheek teeth, 6 per quadrant). Due to massive tooth size, only 1–2 teeth are in wear per quadrant at once.",
+        "option_notes": [
+          "Elephants lack canines, and the jaw cannot hold all six massive molars simultaneously.",
+          "Canines are completely absent (C 0/0) in living elephants.",
+          null,
+          "Elephants use horizontal progression rather than vertical replacement, with six cheek teeth per quadrant."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-5-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happens to a worn cheek tooth once it migrates forward to the mental foramen (foramen mentale) in the mandible?",
+        "options": [
+          "Its roots resorb and anterior lamellae fragment, falling from the mouth or passing in feces",
+          "A new tooth erupts directly underneath it and pushes the whole old tooth out vertically",
+          "It fuses with the tusk at the front of the jaw and stops wearing down in old age",
+          "It retreats back toward the rear of the jaw to receive a fresh outer coat of enamel"
+        ],
+        "explanation": "Driven forward by alveolar remodeling and mesial drift, the anterior molar reaches the mental foramen, where root resorption begins and worn anterior sections break away and are shed or swallowed.",
+        "option_notes": [
+          null,
+          "Vertical replacement occurs in most mammals, not in elephant cheek teeth after dp2–dp3.",
+          "A wide diastema separates the tusks (I2) from the cheek teeth.",
+          "Tooth movement is strictly forward (rostral), and worn enamel cannot regenerate."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-5-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the size and timing of the six successive molars change as an elephant matures?",
+        "options": [
+          "All six molars weigh roughly 500 g each, and the sixth erupts by age five",
+          "The first molar weighs over 5 kg, while later molars shrink down to 9 g in old age",
+          "All six sets finish replacing by age 15, leaving only tusks to grow afterward",
+          "Each molar grows larger (9 g up to 5.16 kg), and the sixth erupts around 32–40 years"
+        ],
+        "explanation": "In Asian elephants, molar weight increases from 9.0 g (molar I) to 5,159.6 g (molar VI). Molar I is shed around 1–3 years, molar IV around 19–25 years, and molar VI erupts around 32–40 years.",
+        "option_notes": [
+          "Each successive molar is longer, wider, and far heavier than its predecessor.",
+          "The progression is the opposite: molar I is tiny (9 g) and molar VI exceeds 5 kg.",
+          "At age 15, only the fourth molar is entering full wear.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-5-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How are molar lamellae structured, and how do African and Asian elephant occlusal surfaces differ?",
+        "options": [
+          "Lamellae act like a mortar and pestle without cementum, with strictly five loops in both species",
+          "Cementum-bound plates shear like scissors; Loxodonta has lozenge loops (avg 13 in M6) vs Elephas closed loops (24)",
+          "African elephants pack twice as many plates into molar VI as Asian elephants (24 versus 13)",
+          "African elephant molars consist solely of dentine without enamel so they never chip on sand"
+        ],
+        "explanation": "Transverse enamel-and-dentine plates consolidated by cementum shear past each other in fore-aft jaw motion like multi-bladed scissors. Loxodonta has lozenge-shaped loops (avg 13 in M6), while Elephas has narrow closed loops (avg 24 in M6).",
+        "option_notes": [
+          "Mortar-and-pestle crushing characterizes early bunodont/zygodont teeth, not elephantid shearing.",
+          null,
+          "Asian elephants (Elephas) have more lamellae per molar than African elephants (24 vs 13 in M6).",
+          "Hard enamel forms the sharp cutting edges of every lamella."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-5-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Sanders (2023), what evolutionary advantages did delayed horizontal tooth displacement provide proboscideans?",
+        "options": [
+          "Extended lifespan, more breeding cycles, and longer juvenile learning while eating tough, gritty plants",
+          "The ability to abandon plant diets altogether and hunt prey during severe droughts",
+          "Faster rumen fermentation under two hours by swallowing whole unchewed tree branches",
+          "A shortened 15-year lifespan tailored to rapid annual reproduction in small herds"
+        ],
+        "explanation": "Delayed succession prevents exhausting the entire dental battery at once on abrasive vegetation, extending longevity, increasing breeding cycles, and supporting long juvenile learning in complex social systems.",
+        "option_notes": [
+          null,
+          "Elephants remain strictly herbivorous throughout life.",
+          "Elephants lack a rumen, and conveyor teeth exist specifically to shear tough plant matter.",
+          "Horizontal displacement extended longevity rather than shortening it."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-5-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happens to an elderly wild elephant past age 60 once its sixth set of molars wears down?",
+        "options": [
+          "A spare seventh molar with extra-thick enamel erupts behind the sixth tooth",
+          "The elephant shifts exclusively to eating small fish and soft aquatic invertebrates",
+          "No seventh set exists: it cannot masticate coarse forage and eventually dies of starvation",
+          "The tusks slide backward into the jaw sockets to take over grinding tree bark"
+        ],
+        "explanation": "Molar VI is the final tooth in each arcade. Once it wears smooth in elephants over 60–70 years old, they cannot properly masticate rough vegetation and die of gradual starvation in the wild.",
+        "option_notes": [
+          "Elephants only ever develop six cheek teeth per quadrant (dp2–dp4 and M1–M3).",
+          "Elephants remain herbivores until death.",
+          null,
+          "Tusks are upper second incisors (I2) and never migrate to the molar row."
+        ]
+      }
+    }
+  ]
+}

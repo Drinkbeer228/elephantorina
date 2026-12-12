@@ -12,8 +12,8 @@ import {
   resolveBolusTransition,
   saveBolusAnchors,
 } from './bolusLogic';
-import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
-import { IconArrowLeft, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
+import { loadChangelog, loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync, type ChangelogEntry, type ChangelogType } from './data';
+import { IconArrowLeft, IconBell, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
 import {
   biomeForCourse,
   BIOME_TRANSITION_HEIGHT,
@@ -40,7 +40,7 @@ import { ModulePicker } from './ModulePicker';
 import { PlayerCard } from './Player';
 import { useT } from './i18n';
 import { href, unlockedLessons, unitReached } from './logic';
-import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle } from './localize';
+import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle, stripStagePrefix } from './localize';
 import { Markup } from './md';
 import { setSoundEnabled, useSoundEnabled } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
@@ -53,6 +53,16 @@ const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
 export const REVIEW_PREFIX = 'review:';
 const DEFAULT_COURSE = 'slonovedenie';
 const REVIEW_MIN = 3;
+
+const CHANGELOG_TYPE_KEYS: Record<ChangelogType, 'changelog.type.content' | 'changelog.type.feat' | 'changelog.type.fix' | 'changelog.type.design'> = {
+  content: 'changelog.type.content',
+  feat: 'changelog.type.feat',
+  fix: 'changelog.type.fix',
+  design: 'changelog.type.design',
+};
+
+const sortChangelogItems = (items: ChangelogEntry[]) =>
+  [...items].sort((a, b) => b.date.localeCompare(a.date));
 
 interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review' | 'chest'; lesson?: SiteLesson; done: boolean; locked: boolean }
 
@@ -165,6 +175,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const [activeUnitId, setActiveUnitId] = useState<string>('');
   const [picking, setPicking] = useState(false);
+  const [whatsNewOpen, setWhatsNewOpen] = useState(false);
+  const changelog = useAsync(loadChangelog, []);
   const [seenOnEnter] = useState(() => new Set(clearedSeen));
 
   useEffect(() => { setActiveUnitId(''); setOpen(null); }, [chosen]);
@@ -183,7 +195,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     if (activeUi > 0) document.getElementById(c.value.units[activeUi]!.id)?.scrollIntoView({ block: 'start' });
   }, [c.state, chosen, unit]);
 
-  const [scrolled, setScrolled] = useState(false);
   const [bolusOffscreen, setBolusOffscreen] = useState(false);
   const [jumpState, setJumpState] = useState<{ fromId: string; toId: string; key: string } | null>(null);
   const pathRootRef = useRef<HTMLDivElement | null>(null);
@@ -199,7 +210,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       let id = '';
       document.querySelectorAll('.unit').forEach((el) => { if (!id || el.getBoundingClientRect().top <= line) id = el.id; });
       setActiveUnitId(id);
-      setScrolled(window.scrollY > 500);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -594,21 +604,56 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             <span>{t('path.moduleSection', { m: moduleN, n: Math.max(0, activeUi) + 1 })}</span>
             <IconChevronDown size={14} />
           </span>
-          <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{activeUt.text}</span>
+          <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{stripStagePrefix(activeUt.text)}</span>
         </button>
-        {activeUnit.lessons.some((l) => openLessons.has(l.id)) ? (
-          <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)}>
-            <IconGuidebook size={18} />
-            <span>{t('path.guidebook')}</span>
-          </a>
-        ) : (
-          <button type="button" className="banner-guide locked" disabled title={t('guide.locked')} aria-label={t('path.lockedAria', { title: t('path.guidebook') })}>
-            <IconLock size={18} />
-            <span>{t('path.guidebook')}</span>
+        <div className="banner-actions">
+          {activeUnit.lessons.some((l) => openLessons.has(l.id)) ? (
+            <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)}>
+              <IconGuidebook size={18} />
+              <span>{t('path.guidebook')}</span>
+            </a>
+          ) : (
+            <button type="button" className="banner-guide locked" disabled title={t('guide.locked')} aria-label={t('path.lockedAria', { title: t('path.guidebook') })}>
+              <IconLock size={18} />
+              <span>{t('path.guidebook')}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            className="banner-whatsnew"
+            onClick={() => setWhatsNewOpen(true)}
+            aria-label={t('changelog.open')}
+            title={t('changelog.open')}
+          >
+            <IconBell size={18} />
           </button>
-        )}
+        </div>
       </div>
       {picking && <ModulePicker courses={man.value.courses} current={course.slug} onClose={() => setPicking(false)} />}
+      {whatsNewOpen && (
+        <Sheet title={t('changelog.title')} onClose={() => setWhatsNewOpen(false)}>
+          {changelog.state === 'loading' ? (
+            <p className="mut small">{t('state.loading')}</p>
+          ) : changelog.state === 'ready' && changelog.value && changelog.value.items.length > 0 ? (
+            <ul className="changelog-list">
+              {sortChangelogItems(changelog.value.items).map((item, i) => (
+                <li key={`${item.hash}-${i}`} className="changelog-item">
+                  <div className="changelog-meta">
+                    <time dateTime={item.date}>{item.date}</time>
+                    <span aria-hidden="true">·</span>
+                    <span className={`changelog-kind kind-${item.type}`}>
+                      {CHANGELOG_TYPE_KEYS[item.type] ? t(CHANGELOG_TYPE_KEYS[item.type]) : item.type}
+                    </span>
+                  </div>
+                  <p className="changelog-text">{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mut small">{t('changelog.empty')}</p>
+          )}
+        </Sheet>
+      )}
       <div
         ref={hasCourseBiome ? jungleWrapRef : undefined}
         className={hasCourseBiome ? 'jungle-scene' : undefined}
@@ -838,41 +883,26 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           <p className="mut small">{t('path.end')}</p>
         </div>
       )}
-      {(bolusOffscreen || scrolled) && (
-        <div className="to-top">
-          {bolusOffscreen && (
-            <button
-              type="button"
-              className="to-bolus-btn"
-              onClick={scrollToBolus}
-              aria-label={t('path.toBolus')}
-              title={t('path.toBolus')}
-            >
-              <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-                <path d="M14 6.5 C13.5 3.6, 10.6 2.2, 8.8 3.6 C10.4 5.2, 12 5.6, 14 6.5 Z" fill="#2bb673" stroke="#2c3a47" strokeWidth="1" strokeLinejoin="round" />
-                <path d="M14 6.5 C14.5 3.6, 17.4 2.2, 19.2 3.6 C17.6 5.2, 16 5.6, 14 6.5 Z" fill="#4ade80" stroke="#2c3a47" strokeWidth="1" strokeLinejoin="round" />
-                <path d="M14 5.8 L14 8.2" stroke="#2c3a47" strokeWidth="1.5" strokeLinecap="round" />
-                <ellipse cx="14" cy="16.5" rx="7.6" ry="8.4" fill="#a8a093" stroke="#2c3a47" strokeWidth="1.7" />
-                <ellipse cx="12.2" cy="12.2" rx="3.2" ry="1.8" fill="#bfb7aa" opacity="0.7" />
-                <circle cx="11.5" cy="14.8" r="1.25" fill="#1e293b" />
-                <circle cx="16.5" cy="14.8" r="1.25" fill="#1e293b" />
-                <path d="M11.6 18.6 Q14 20.6 16.4 18.6" fill="none" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-            </button>
-          )}
-          {scrolled && (
-            <button
-              type="button"
-              onClick={() => {
-                const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-              }}
-              aria-label={t('path.toTop')}
-              title={t('path.toTop')}
-            >
-              ↑
-            </button>
-          )}
+      {bolusOffscreen && (
+        <div className="to-bolus">
+          <button
+            type="button"
+            className="to-bolus-btn"
+            onClick={scrollToBolus}
+            aria-label={t('path.toBolus')}
+            title={t('path.toBolus')}
+          >
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M14 6.5 C13.5 3.6, 10.6 2.2, 8.8 3.6 C10.4 5.2, 12 5.6, 14 6.5 Z" fill="#2bb673" stroke="#2c3a47" strokeWidth="1" strokeLinejoin="round" />
+              <path d="M14 6.5 C14.5 3.6, 17.4 2.2, 19.2 3.6 C17.6 5.2, 16 5.6, 14 6.5 Z" fill="#4ade80" stroke="#2c3a47" strokeWidth="1" strokeLinejoin="round" />
+              <path d="M14 5.8 L14 8.2" stroke="#2c3a47" strokeWidth="1.5" strokeLinecap="round" />
+              <ellipse cx="14" cy="16.5" rx="7.6" ry="8.4" fill="#a8a093" stroke="#2c3a47" strokeWidth="1.7" />
+              <ellipse cx="12.2" cy="12.2" rx="3.2" ry="1.8" fill="#bfb7aa" opacity="0.7" />
+              <circle cx="11.5" cy="14.8" r="1.25" fill="#1e293b" />
+              <circle cx="16.5" cy="14.8" r="1.25" fill="#1e293b" />
+              <path d="M11.6 18.6 Q14 20.6 16.4 18.6" fill="none" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </button>
         </div>
       )}
     </div>
@@ -1082,6 +1112,7 @@ export function Profile() {
   const soundOn = useSoundEnabled();
   const man = useAsync(loadManifest, []);
   const shown = useAsync(loadShown, []);
+  const changelog = useAsync(loadChangelog, []);
   const done = Object.values(p.lessons).filter((l) => l.done).length;
   const reset = () => {
     if (window.confirm(t('profile.resetConfirm'))) {
@@ -1127,6 +1158,9 @@ export function Profile() {
           <div className="setrow"><a href={href.about}>{t('profile.about')}</a></div>
           <div className="setrow"><a href={href.practice()}>{t('profile.practice')}</a></div>
           {man.state === 'ready' && <p className="small mut">{t('profile.version', { v: man.value.version })}</p>}
+          {changelog.state === 'ready' && changelog.value?.version?.date && changelog.value?.version?.hash && (
+            <p className="small mut tabnum">{t('profile.build', { date: changelog.value.version.date, hash: changelog.value.version.hash })}</p>
+          )}
           <div className="row"><button className="danger" onClick={reset}>{t('profile.reset')}</button></div>
         </div>
       </div>

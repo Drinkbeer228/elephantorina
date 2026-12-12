@@ -1393,6 +1393,2094 @@
           null
         ]
       }
+    },
+    {
+      "id": "lsn:vet-podiatry-9",
+      "src_hash": "2c8eefde1957",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Podiatry: Elephant Foot Care",
+        "cards": [
+          {
+            "heading": "Foot Anatomy: The Digital Cushion and Thin Slipper",
+            "body": "Every elephant foot has five bony digits, though toenails are usually fewer: five front and four hind in Asian elephants, and four front and three hind in African elephants. The digits rest on an elastic digital cushion of fat and fibrous tissue supported by a cartilaginous sixth ray. With every step, the cushion compresses, absorbs shock, and acts as a hydraulic pump pushing venous blood back up the leg. Underneath, the keratinized sole ('slipper') is only 4–12 millimeters thick, growing at 0.5–1.0 centimeters per month with shallow traction grooves."
+          },
+          {
+            "heading": "Daily Inspection, Washing, and Protected-Contact Foot Care",
+            "body": "Because captive elephants walk less, horn wears unevenly and forms pockets that trap stones and feces. Under EAZA (2020) protocols, feet are inspected daily, yet bruises and punctures are only visible after washing, scrubbing with a stiff brush, and checking under good lighting. Notably, standing posture changes appear before obvious lameness. For safe access in protected contact, elephants are trained with food rewards to voluntarily present each foot through an adjustable wall opening or onto a pedestal; geriatric animals are trimmed in short bouts."
+          },
+          {
+            "heading": "Abscesses, Steel's Cases, and Key Treatment Pitfalls",
+            "body": "In 1885, veterinarian John Steel documented severe sole abscesses ('kandi') from thorns, sharp flints, and damp standings, pus tracts breaking out above nails, and Nunn's (1882) case where an ingrown outer nail wounded the adjacent toe and required sawing off. The key to treating an abscess is full opening and drainage of all black tracts; without drainage, soaking and antibiotics fail. Prolonged soaking with exposed dermis wicks microbes deeper, while sealed boots create anaerobic conditions; puncture wounds require tetanus prophylaxis."
+          },
+          {
+            "heading": "Feathering Cracks, Hand Tools, and Drawbacks of Sand",
+            "body": "Deep nail cracks and sole crevices are pared out with a hoof knife and beveled into a wedge (feathering) to relieve spreading forces during walking and prevent dirt impaction; a 2% lidocaine swab eases pain near the corium. Hand knives and rasps are preferred over cattle electric grinders, which overheat softer elephant horn. Soft substrates protect joints, yet pure sand yards have drawbacks: fine sand gets dusty, compacts, harbors bacteria unless turned, causes sand colic if ingested with feed, and fails to wear nails down enough."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-01",
+      "src_hash": "eb51d87e2d9d",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What dual role does the elephant's digital cushion play, and how thick is a normal keratinized sole?",
+        "options": [
+          "It secretes sweat and insulates toes from frost; the sole reaches 8–10 centimeters",
+          "It retracts claws off the ground like in carnivores; the sole is under 1 millimeter",
+          "It absorbs impact and pumps venous blood upward; the sole is only 4–12 mm thick",
+          "It stores drinking water during marches; the horny sole reaches 4–5 centimeters"
+        ],
+        "explanation": "The digital cushion absorbs impact and compresses to pump venous blood upward, while the keratinized slipper beneath it is remarkably thin at just 4–12 mm.",
+        "option_notes": [
+          "Sweat glands sit near the cuticle, and a normal sole is much thinner at 4–12 mm.",
+          "Elephant soles are 4–12 mm thick (<1 cm), not 1 mm.",
+          null,
+          "Water is stored in the pharyngeal pouch, not the foot; sole thickness is 4–12 mm."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-02",
+      "src_hash": "55d143f2f49a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What condition is required to spot early lesions during daily foot checks, and what sign appears before lameness?",
+        "options": [
+          "A clean, washed sole under bright light; standing posture changes before lameness",
+          "Radiographs of all four feet every morning; total anorexia appears before lameness",
+          "Coating dry soles with oil without washing; ear swelling is always the first sign",
+          "Monthly inspection in dim light; obvious lameness appears long before posture shifts"
+        ],
+        "explanation": "Bruises and punctures hide beneath dirt in sole grooves, so daily checks require washing and brushing under good lighting; standing posture changes precede obvious lameness.",
+        "option_notes": [
+          null,
+          "Baseline radiographs are taken annually or as needed, not every morning.",
+          "Washing and brushing must come first; ointments on uncleaned soles trap dirt.",
+          "EAZA mandates daily checks in good lighting, and posture shifts precede gait changes."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-03",
+      "src_hash": "06fcaa50fc17",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the key requirement for treating a subsolar abscess, and why are prolonged soaking or sealed boots risky?",
+        "options": [
+          "Tight bandaging without opening; it instantly dissolves pus inside the cushion",
+          "Daily dry brushing without paring; drainage actually slows down abscess healing",
+          "Sealing the abscess with hot tar; dry air destroys healthy keratinized tissue",
+          "Full drainage of black tracts; long soaking wicks microbes deeper and boots breed anaerobes"
+        ],
+        "explanation": "Without thorough opening and drainage, footbaths and antibiotics fail; prolonged soaking wicks bacteria deeper through exposed dermal papillae, while sealed boots create warm anaerobic conditions.",
+        "option_notes": [
+          "Trapped pus spreads into deep tissues and can cause septic osteitis.",
+          "The biggest mistake in elephant foot care is failing to establish adequate drainage.",
+          "EAZA specifically recommends air contact and drainage rather than sealing lesions.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-04",
+      "src_hash": "a9617fabc124",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are deep nail cracks beveled into a wedge (feathering), and why are hand tools preferred over electric grinders?",
+        "options": [
+          "To double nail thickness and speed up growth; electric grinders produce no dust",
+          "To relieve spreading forces and dirt impaction; grinders overheat softer elephant horn",
+          "To strip the entire nail down to the phalanx; hand knives self-sterilize wounds",
+          "To bolt metal clamps onto the edges; electric grinders are too quiet for elephants"
+        ],
+        "explanation": "Feathering relieves mechanical forces that pry cracks open and prevents debris impaction, while manual knives and rasps avoid heat damage and over-trimming softer elephant horn.",
+        "option_notes": [
+          "Feathering thins rather than thickens edges and does not speed horn growth.",
+          null,
+          "Clinicians must carefully avoid cutting into the sensitive corium.",
+          "Clamps fail under elephant weight, and grinders are actually noisy and vibrating."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-05",
+      "src_hash": "dc65372bb311",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the main drawbacks of a pure sand substrate in an elephant enclosure despite its benefits for joints?",
+        "options": [
+          "Sand burns away the entire horn layer in a week and causes immediate nail sloughing",
+          "Sand triggers aggression and completely prevents elephants from lying on their sides",
+          "It dusts, compacts, harbors bacteria, risks sand colic if eaten, and under-wears nails",
+          "It blocks urine drainage completely, leaving permanent deep puddles on the surface"
+        ],
+        "explanation": "While sand cushions joints and drains urine, pure sand can dust, compact, breed bacteria without turning, cause sand colic if ingested, and fails to wear nails without harder surfaces.",
+        "option_notes": [
+          "Sand is actually soft and provides insufficient wear unless combined with firmer surfaces.",
+          "Sand mounds actually help elderly or arthritic elephants lie down and get up.",
+          null,
+          "Good drainage is a key benefit of clean, rounded sand unless compacted with silt or clay."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-06",
+      "src_hash": "ded80820f94a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is foot presentation for trimming organized in protected contact, especially for geriatric elephants with arthritis?",
+        "options": [
+          "A leg is forcibly hoisted by a winch and chained up for several hours at a time",
+          "The elephant is cued without a barrier by forehead ankus blows to lie down for two hours",
+          "The animal is anesthetized with etorphine before every routine sole inspection",
+          "The elephant voluntarily presents its foot for food at a wall port; seniors get short bouts"
+        ],
+        "explanation": "In protected contact, elephants are trained with food rewards to voluntarily place a foot in an adjustable wall opening or on a pedestal, with short bouts used for arthritic individuals.",
+        "option_notes": [
+          "Hoisting a leg against the elephant's will with a winch is explicitly discouraged.",
+          "Protected contact uses barriers and positive reinforcement rather than physical coercion.",
+          "Routine daily checks rely on voluntary cooperation so anesthesia is unnecessary.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-welfare-10",
+      "src_hash": "79518e34cc67",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Welfare and Protected Contact",
+        "cards": [
+          {
+            "heading": "Wild Activity Budgets, Stereotypies, and Welfare Assessment",
+            "body": "In the wild, elephants roam 8–22 km daily, spending most hours foraging and socializing. In captivity, concentrated meals cut foraging time, and impoverished settings trigger stereotypies —swaying, head-bobbing, or pacing—reaching up to 60.8% of daily activity in some zoos. While gentle swaying helps pump blood from the feet, repetitive rocking and circling signal stress and abrade soles. Welfare is judged through the Five Freedoms and real animal outcomes: muscle tone, healthy body weight, social play, and active engagement with enrichment."
+          },
+          {
+            "heading": "Environmental Enrichment: Puzzles, Scents, and Choice",
+            "body": "Under EAZA (2020) guidelines, effective enrichment stems from natural biology, gives elephants choice and control, and allows multiple individuals access without competition. To prolong foraging, keepers use cognitive puzzle feeders—hanging perforated tubes for browse, woven fire hoses stuffed with fruit, winched hay nets, and buried food. Olfactory enrichment such as another elephant's feces stimulates trunk investigation. Forage should remain available overnight, though no new food is added between midnight and 6:00 a.m. to protect sleep."
+          },
+          {
+            "heading": "Protected Contact vs. Free Contact Management",
+            "body": "In free contact, keepers and elephants share the same space without a barrier, creating high injury risk. In protected contact, a sturdy barrier with access ports separates human and elephant, while the animal remains unconfined and free to leave at will. Training relies on positive reinforcement using food rewards and a whistle or clicker bridge. Protected contact enhances staff safety, removes the need for human social dominance, lowers herd conflict, and enables voluntary cooperation for injections, foot care, and blood draws."
+          },
+          {
+            "heading": "The Ankus, Food Rewards, and Behavioral Welfare Signs",
+            "body": "As early as 1885, John Steel condemned mahout abuses: forehead ulceration from iron ankus blows, tight double-chaining in wind, and feed theft. Modern behavioral science separates positive reinforcement (adding a food reward) from negative reinforcement, where pressure from a guide is removed once the elephant steps away. Physical punishment is banned in protected contact; non-compliance gets only a brief time-out. Healthy elephants show social play, whereas refusing training over 90% of the time signals compromised welfare."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-01",
+      "src_hash": "45d9697da2c0",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is enclosure adequacy assessed today, and how are normal behaviors distinguished from captive stereotypies?",
+        "options": [
+          "Floor area alone is the metric; any trunk movement in a barn is classified as a stereotypy",
+          "By weight, muscle tone, social play, and stereotypies, which reach up to 60.8% of zoo budgets",
+          "By hours of daytime sleep; a healthy elephant should stand motionless for 18 hours daily",
+          "By hay intake alone; repetitive rocking is always harmless and unrelated to chronic stress"
+        ],
+        "explanation": "Both Fowler & Mikota and EAZA evaluate actual animal outcomes—weight, muscle tone, lack of arthritis, and social play—while repetitive stereotypies reaching up to 60.8% of time indicate compromised welfare.",
+        "option_notes": [
+          "Enclosure size alone is secondary to complexity, choice, and how the animal uses the space.",
+          null,
+          "Captive elephants sleep only ~3–4 hours per night in short bursts and remain active otherwise.",
+          "While gentle swaying aids venous return, exaggerated rocking and circling signal stress and abrade soles."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-02",
+      "src_hash": "1fcb12cc4bc4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which enrichment principles and methods does EAZA (2020) recommend to promote natural elephant behaviors?",
+        "options": [
+          "Constant loud noise and a single ball in the center with no food variation or shelter",
+          "Replacing all forage with sweet fruit in one bowl served strictly at 3 a.m.",
+          "Avoiding all novel objects and scents completely so the elephant is never startled",
+          "Choice, puzzle feeders, conspecific feces scents, and no added food from midnight to 6:00 a.m."
+        ],
+        "explanation": "EAZA prioritizes choice and group-wide access via cognitive puzzle feeders, olfactory enrichment with dung, and keeping forage available overnight without disturbing sleep between 00:00 and 6:00 a.m.",
+        "option_notes": [
+          "A single unrewarding toy loses novelty quickly and can trigger herd competition.",
+          "Adding food between midnight and 6:00 a.m. disrupts sleep, and sweet treats cannot replace roughage.",
+          "Despite initial neophobia, controlled exposure to novel items builds resilience.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-03",
+      "src_hash": "f8455d1cc173",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What defines protected contact management, and what advantages does it provide for elephants and staff?",
+        "options": [
+          "A barrier with ports, elephant free to leave, food rewards; safer for staff with less herd conflict",
+          "The elephant is kept chained by all four legs inside a tight chute without water or movement",
+          "The keeper enters the enclosure with an ankus without barriers while wearing a helmet and vest",
+          "Staff eliminate all interaction with the elephant and never inspect its ears, mouth, or feet"
+        ],
+        "explanation": "In protected contact, a barrier separates human and elephant while the animal remains free to walk away and participates for food rewards, improving keeper safety and reducing herd aggression.",
+        "option_notes": [
+          null,
+          "Physical confinement in restraints is restricted contact for specific procedures, not standard protected contact.",
+          "Sharing the same space without a barrier defines free contact.",
+          "Access ports in the barrier are specifically designed for daily foot care, blood draws, and exams."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-04",
+      "src_hash": "839c63e36a00",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do positive and negative reinforcement differ in elephant training, and what response is acceptable in protected contact?",
+        "options": [
+          "Both terms mean striking with a stick; refusal in protected contact is met by withholding hay",
+          "Negative reinforcement is harsh beating after an error, while positive means removing water",
+          "Positive adds food, negative removes a stimulus; only brief time-outs are allowed in PC",
+          "Protected contact relies solely on electric wire shocks without any food rewards"
+        ],
+        "explanation": "Positive reinforcement adds a desired reward (food), whereas negative reinforcement removes an aversive stimulus (guide touch) upon compliance; in protected contact, physical punishment is banned and only time-outs are permitted.",
+        "option_notes": [
+          "Withholding daily food is strictly prohibited, and negative reinforcement is not beating.",
+          "Negative reinforcement removes a stimulus to increase behavior rather than punishing an error.",
+          null,
+          "Protected contact is built on positive reinforcement with food and bridges, not electric shocks."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-05",
+      "src_hash": "c67f2fed919e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which husbandry abuses and cruelties by mahouts did veterinarian John Steel criticize as early as 1885?",
+        "options": [
+          "Using overly soft rubber stall mats and allowing excessive river bathing in hot weather",
+          "Ankus forehead ulceration, tight double-chaining in wind, blocking dusting, and feed theft",
+          "Allowing elephants free choice of forage and socializing in large family groups",
+          "Daily foot inspections after marches and replacing sharp goads with voice commands"
+        ],
+        "explanation": "Steel (citing Sanderson) condemned vicious ankus punctures causing forehead ulcers, tight double-chaining in sun and wind, preventing dust bathing, and mahouts stealing feed.",
+        "option_notes": [
+          "Steel advocated clean standings and regular bathing to protect skin and feet.",
+          null,
+          "Steel supported natural mud/dust protection and humane, gentler management.",
+          "Steel explicitly endorsed post-march foot checks and gentle reward-based training."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-06",
+      "src_hash": "fc5a2c7d4410",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In welfare scoring protocols, which behavioral signs indicate positive well-being versus a severe welfare concern?",
+        "options": [
+          "Good—social play and learning; concern—refusing training >90% of the time and pacing at gates",
+          "Good—standing motionless by a wall all day; concern—pool play and digging for buried food",
+          "Good—constant gate anticipation without eating; concern—sleeping 3–4 hours per night",
+          "Good—aggression toward younger calves; concern—calmly pulling browse from a puzzle tube"
+        ],
+        "explanation": "Social play and willing participation in training and enrichment indicate positive welfare (Score 0), whereas withdrawal, refusing training over 90% of the time (Score 4), and excessive gate anticipation signal distress.",
+        "option_notes": [
+          null,
+          "Motionless withdrawal signals severe distress or pain, whereas pool play and foraging are healthy.",
+          "Excessive anticipatory behavior marks poor welfare, while ~3–4 hours of night sleep is normal.",
+          "Pulling browse from a puzzle feeder is healthy foraging; rising aggression warrants review."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-transport-11",
+      "src_hash": "7b19f1fe00f4",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Transport and Adaptation of Elephants",
+        "cards": [
+          {
+            "heading": "Approvals, Crate Training, and Pre-Move Diet",
+            "body": "Under EAZA guidelines (2020), elephant transport requires EEP/TAG approval, health screening, CITES and TRACES permits, and pre-move site visits. Receiving keepers work with the elephant at its home facility beforehand, while familiar keepers accompany the journey and stay for acclimatization. Over 1–6 weeks, the elephant is trained to enter the crate voluntarily and accept leg restraints. In routine transport hay is offered en route, whereas chemical sedation requires fasting (24–48 h without food); a two-week supply of familiar feed accompanies the elephant."
+          },
+          {
+            "heading": "Crate Design, Body Position, Climate, and Route",
+            "body": "Trailers and crates are reinforced inside with 6.4 mm steel sheeting, fitted with urine drainage, absorbent sand or sawdust bedding, and elephant-proof locks out of trunk reach. Temperature is kept at 13–21 °C (55–70 °F) with ventilation; water is mandatory on trips exceeding 16 hours, and routes avoid big cities and mountains. Adults can turn around even in tight crates, whereas young elephants need space to lie down and rise. Under IATA air rules, sedation risks fatal hypotension at altitude, requiring an accompanying veterinarian."
+          },
+          {
+            "heading": "Historical Rules of the March and Rest (Steel, 1885)",
+            "body": "In 1885, John Steel codified military rules for overland elephant marches. Columns started an hour before dawn, yet elephants chill rapidly in cold wind and lose strength, and entering cold rivers while overheated triggers severe stiffness (chowrung). After crossing marshes or rivers, elephants must not be marched over stony roads until their soles dry. One spare elephant was kept for every ten animals, and Paragraph 1785 of the Bengal Commissariat Code strictly forbade marching any elephant with back galls or sore feet."
+          },
+          {
+            "heading": "Quarantine, Biosecurity, and Adaptation Timelines",
+            "body": "Upon arrival, elephants enter quarantine for at least 30 days—potentially paired with a single companion to prevent isolation distress. Even with clean preshipment tests, quarantine requires bloodwork, swabs, and weekly fecal checks for parasites and Salmonella during the first three weeks because transport stress triggers shedding. Under WOAH rules, sick EEHV cases are isolated without separating calves from dams. In a Muenster Zoo study, behavior and cortisol levels returned to pre-introduction baselines within several months of herd integration."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-01",
+      "src_hash": "b70c9ea22cbd",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to EAZA (2020) and Fowler & Mikota, how are staff coordination and elephant preparation organized before a move?",
+        "options": [
+          "The elephant is anesthetized with etorphine the day before and winched into an unfamiliar crate without keepers",
+          "Receiving keepers work with the elephant beforehand, while familiar keepers travel with it and stay for adaptation",
+          "Receiving zoo staff meet the elephant only a month after unloading once the quarantine period has completely ended",
+          "Preparation is limited to quick paperwork the day before departure with no voluntary crate acclimation"
+        ],
+        "explanation": "EAZA requires receiving keepers to learn the elephant's routines at its home facility in advance, familiar keepers to accompany the move and remain for acclimatization, and 1–6 weeks of voluntary crate training.",
+        "option_notes": [
+          "Forced loading and unnecessary anesthesia increase injury and medical risk.",
+          null,
+          "Prior keeper visits and familiarity with routines are required before the move.",
+          "Voluntary acclimation to the crate and leg restraints typically takes 1–6 weeks."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-02",
+      "src_hash": "b3156562517f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When is pre-transport fasting (24–48 h) applied, and what feed supply must travel with the elephant?",
+        "options": [
+          "All elephants are strictly starved for five days before and after any move, buying hay only upon arrival",
+          "Before loading the elephant receives only salt water, and grain is abruptly switched on the arrival day",
+          "Hay during transit is replaced with concentrated syrup so the elephant cannot urinate inside the crate",
+          "Routine trips provide hay en route, fasting applies if sedated, and a two-week supply of familiar feed travels along"
+        ],
+        "explanation": "In routine non-sedated transport, hay is offered periodically en route, whereas fasting (24–48 h) applies when sedation or immobilization is used; a two-week supply of familiar hay and grain ensures a gradual diet transition.",
+        "option_notes": [
+          "Prolonged starvation without clinical indication increases stress and digestive risk.",
+          "Abrupt dietary changes during transport stress can trigger colic.",
+          "Hay remains the staple; crates rely on floor drainage and absorbent bedding for urine.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-03",
+      "src_hash": "1e478987558a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What temperature and watering standards apply to trailers during long overland elephant transports?",
+        "options": [
+          "Maintain 13–21 °C (55–70 °F) with ventilation, and provide drinking water if the trip exceeds 16 hours",
+          "Keep the trailer above 35 °C without airflow to induce sweating, and withhold water for any 48-hour trip",
+          "Chill the trailer to 0 °C throughout the trip so the elephant stands still and consumes less oxygen",
+          "Seal all vents and floor drains shut, offering water only twenty-four hours after unloading at the new zoo"
+        ],
+        "explanation": "Under AZA/SSP transport guidelines (F&M Appendix 15), trailers should maintain 55–70 °F (13–21 °C) with proper ventilation and urine drainage, and water must be offered on journeys longer than 16 hours.",
+        "option_notes": [
+          null,
+          "Overheating without ventilation is life-threatening, and prolonged water deprivation risks dehydration and impaction.",
+          "Elephants are highly susceptible to chilling, which impairs circulation.",
+          "Adequate ventilation, urine drainage, and absorbent bedding (sand or sawdust) are essential."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-04",
+      "src_hash": "703169941628",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are tranquilizers particularly hazardous during air transport (IATA rules), requiring a veterinarian on board?",
+        "options": [
+          "Tranquilizers in flight trigger sudden tusk growth and cause the elephant to smash steel crate walls",
+          "Sedatives permanently erase the elephant's sense of smell so it fails to recognize its familiar keepers",
+          "Most sedatives lower blood pressure, which combines with high altitude to risk fatal hypotension",
+          "Sedative solutions freeze inside syringes at +20 °C whenever cabin air pressure drops during flight"
+        ],
+        "explanation": "Most tranquilizers lower blood pressure, compounding the natural pressure drop at high altitude; in old, sick, or severely stressed elephants this combination can be fatal, so a veterinarian must accompany the flight.",
+        "option_notes": [
+          "The hazard involves cardiovascular hemodynamics rather than tusk growth.",
+          "Long-term olfactory memory is not lost after sedation.",
+          null,
+          "The risk stems from physiological hypotension at altitude rather than drug freezing."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-05",
+      "src_hash": "f6c8e4a117a0",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What rule regarding sore feet and back galls did John Steel (1885) record for organizing overland elephant marches?",
+        "options": [
+          "Elephants with back galls were loaded twice as heavily so they would reach the next camp sooner",
+          "Elephants with galls or sore feet were barred from marching (§1785), and soles had to dry after crossing rivers",
+          "Overheated elephants on the march were immediately driven into icy rivers to harden joints and prevent lameness",
+          "Sore soles were pared down to bleeding tissue every morning before marching on rocky roads at noon"
+        ],
+        "explanation": "Paragraph 1785 forbade marching elephants with galls or sore feet (substituting camels or bullock carts), and Steel warned against marching over hard roads right after rivers or chilling overheated elephants in cold water (chowrung).",
+        "option_notes": [
+          "Overloading animals with galls worsened ulceration and caused permanent disability.",
+          null,
+          "Chilling overheated elephants in cold rivers was prohibited (§1791) due to chowrung.",
+          "Thinning soles excessively before stony roads leads to bruises and abscesses."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-06",
+      "src_hash": "70a9fd2ad37b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are Salmonella and parasite fecal tests repeated weekly during the first 3 weeks of a 30-day quarantine despite clean preshipment screens?",
+        "options": [
+          "To train the elephant to sleep standing up for a full month without lying on its side in the new barn",
+          "Because preshipment veterinary certificates automatically expire 12 hours after crossing any border",
+          "To deliberately infect the newly arrived elephant with local Salmonella strains to build immunity",
+          "Transport and quarantine stress can trigger latent shedding such as Salmonella missed before departure"
+        ],
+        "explanation": "F&M Appendix 13 emphasizes that transport and quarantine stress can provoke pathogen shedding (such as Salmonella) that was inapparent before shipping, so weekly fecal testing during the first 3 weeks is mandatory.",
+        "option_notes": [
+          "Normal lateral sleep and comfort are signs of healthy adaptation, not something to restrict.",
+          "Retesting addresses stress-induced shedding rather than certificate expiration hours.",
+          "Quarantine aims to prevent introducing pathogens to the resident herd.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-monitoring-12",
+      "src_hash": "7b1e2b46c9a4",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Health Monitoring: Logs, Weight, and Lab Work",
+        "cards": [
+          {
+            "heading": "Daily Keeper Checklist and Baseline Vital Signs",
+            "body": "Each morning keepers inspect the elephant and log appetite, drinking, urine (5–10 times, 25–53 L/day), feces (12–20 defecations of 5–8 boli in Asian elephants; up to 100 kg/day in Africans), skin, gait, sleep, and medications. In standing rest, auricular pulse is 25–30 bpm (72–98 in lateral recumbency), respiratory rate is 4–12 breaths/min, and rectal or fresh fecal bolus temperature is 36–37 °C; readings above 37.8 °C (100 °F) indicate fever."
+          },
+          {
+            "heading": "Weighing and Body Condition Scoring (BCS)",
+            "body": "Weight shifts are early illness markers. EAZA guidelines (2020) require weighing and body condition scoring (BCS) at least 4 times per year in adults and weekly weighing in calves, keeping lifelong records (e.g., in ZIMS). Scales (minimum 3,175 kg for cows and 7 tons for bulls) beat heart-girth formulas. EAZA uses a 0–10 scale where scores 7–10 signal obesity with foot, dystocia, and metabolic risks; in Krishnamurthy's index (F&M), 0–5 means emaciated and 6–10 average."
+          },
+          {
+            "heading": "Lab Reference Values and Individual Baselines",
+            "body": "In healthy elephants (F&M Ch. 25, Tables 25.1 and 25.5), PCV is 30–40%, hemoglobin 11–15 g/dl, platelets 200–600 × 10³/µl, reticulocytes 0%, and ESR 65–150 mm/hr; total protein (6–12 g/dl) and globulins (3.7–6.5 g/dl) exceed most mammals, while glucose is 60–116 mg/dl, BUN 5–20 mg/dl, and AST 15–35 IU/L. Given individual variation, EAZA advises building personal baselines and accounting for hydration: dehydration falsely elevates PCV and protein, while pregnancy lowers PCV in Asian cows."
+          },
+          {
+            "heading": "Calf Logs and Recording Infectious Suspects",
+            "body": "Weight and height logs alone can mislead: in Takehana et al. (2020), a goat-milk-fed calf gained 1.16 kg/day (within normal 0.5–1.4 kg/day) and reached 135 cm at one year, yet blood chemistry revealed low cholesterol (37–49 mg/dl), high BUN (9.9–13.1 mg/dl), low γ-globulins (0.22–0.37 g/dl), and suppressed bone markers ALP3 and TRAP5b. When acute disease like EEHV is suspected (WOAH, Houston Zoo), teams immediately log temperature, edema, and tongue color and draw EDTA blood for qPCR and CBC."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-01",
+      "src_hash": "ccdf30ef1ece",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which vital signs (TPR) and fever threshold are normal for a standing adult elephant according to Fowler & Mikota?",
+        "options": [
+          "Temperature 38.5–39.5 °C, standing pulse 80–100 bpm, respiration 25–35/min; fever above 41.5 °C",
+          "Temperature 33.0–34.5 °C, standing pulse 8–12 bpm, respiration 1–2/min; fever above 35.5 °C",
+          "Temperature 36–37 °C, standing pulse 25–30 bpm, respiration 4–12/min; above 37.8 °C (100 °F) is fever",
+          "Temperature 36–37 °C, standing pulse 72–98 bpm, respiration 18–24/min; fever above 39.0 °C"
+        ],
+        "explanation": "Normal core temperature (rectal or fresh fecal bolus) is 36–37 °C, with >37.8 °C (100 °F) considered elevated; normal standing pulse is 25–30 bpm (72–98 occurs in lateral recumbency), and respiration is 4–12 breaths/min.",
+        "option_notes": [
+          "These values are abnormally high; 39.5 °C and 90–100 bpm standing indicate severe illness.",
+          "Core temperatures below 30–34 °C represent dangerous hypothermia.",
+          null,
+          "A heart rate of 72–98 bpm is recorded during lateral recumbency rather than standing rest."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-02",
+      "src_hash": "c8f0410f070b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How often do EAZA guidelines (2020) require monitoring body weight and body condition score (BCS) in adults and calves?",
+        "options": [
+          "Adults are weighed and scored for BCS at least 4 times per year, while calves are weighed weekly",
+          "Both adults and calves are weighed once every five years only when transferred between zoos",
+          "Calves are weighed twice a year, while adult body weight is estimated visually without records",
+          "Only adult bulls in musth are weighed weekly, while calf growth is not logged until age 5"
+        ],
+        "explanation": "EAZA requires weight and BCS assessment at least 4 times annually for adults and weekly weighing for calves, always interpreting weight alongside BCS and keeping lifelong records (e.g., in ZIMS).",
+        "option_notes": [
+          null,
+          "Weight shifts often provide the earliest sign of illness, requiring frequent monitoring.",
+          "Rapidly growing calves require weekly weighing and permanent lifelong records.",
+          "Weekly weighing is specifically recommended for calves to detect growth or health issues early."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-03",
+      "src_hash": "6984f26ef5c4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In the EAZA body condition scoring guide (0–10, Appendix V), what do scores 7–10 indicate and why are they risky?",
+        "options": [
+          "Optimal athletic condition with zero fat deposits, ensuring easy calving and joint protection",
+          "Extreme emaciation with five clearly visible ribs and deep depressions along the spine",
+          "Normal seasonal weight at the end of the dry season requiring no adjustment to the feeding plan",
+          "Obesity carrying higher risks of metabolic alterations, foot and joint disease, and dystocia"
+        ],
+        "explanation": "Appendix V (citing Norkaew et al., 2018) notes that BCS 7–10 signals obesity and an increased risk of altered metabolic/lipid markers, foot and joint lesions, prolonged labor, dystocia, and stillbirths.",
+        "option_notes": [
+          "Optimal condition lies in the middle of the scale; scores 7–10 reflect excess fat folds.",
+          "Emaciation with prominent ribs corresponds to low scores 0–2.",
+          "Any elephant outside optimal BCS requires a documented dietary plan to correct it.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-04",
+      "src_hash": "a5421b77c7c9",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which hematology and chemistry reference features (Fowler & Mikota, Ch. 25) distinguish healthy elephants from most mammals?",
+        "options": [
+          "Very low total protein (1–2 g/dl) and complete absence of globulins alongside a PCV above 75%",
+          "High total protein (6–12 g/dl), globulins (3.7–6.5 g/dl), and ESR (65–150 mm/hr) with 0% reticulocytes",
+          "Persistently high circulating reticulocytes (15–20%) and zero platelets in peripheral blood",
+          "Normal resting glucose above 300 mg/dl and an ESR that never exceeds 1 mm/hr even in pregnancy"
+        ],
+        "explanation": "Tables 25.1 and 25.5 show elephants naturally have higher total protein (6–12 g/dl) and globulins (3.7–6.5 g/dl) than most mammals, marked rouleaux formation (ESR 65–150 mm/hr), and 0% peripheral reticulocytes.",
+        "option_notes": [
+          "In fact, total protein (6–12 g/dl) is high in elephants, and normal PCV is 30–40%.",
+          null,
+          "Healthy elephants have 0% reticulocytes and normal platelet counts of 200–600 × 10³/µl.",
+          "Normal glucose is 60–116 mg/dl, and normal ESR in elephants is high (65–150 mm/hr)."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-05",
+      "src_hash": "0ba503b59448",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What key practical lesson for calf health logs emerges from Takehana et al. (2020)?",
+        "options": [
+          "If daily weight gain stays within 0.5–1.4 kg/day, blood chemistry is unnecessary in the first year",
+          "Goat milk automatically produces twice as much γ-globulin as natural Asian elephant mother's milk",
+          "Normal weight gain and height do not rule out hidden malnutrition and bone suppression without bloodwork",
+          "Elevated blood BUN in a calf always proves an ideal energy balance and excess dietary fat intake"
+        ],
+        "explanation": "Calf A gained 1.16 kg/day and reached 135 cm at 12 months, yet blood chemistry revealed low cholesterol (energy deficit), high BUN (protein catabolism), very low γ-globulins, and suppressed bone markers ALP3 and TRAP5b.",
+        "option_notes": [
+          "Growth curves alone missed severe metabolic, immune, and bone-turnover deficits.",
+          "The goat-milk-fed calf had extremely low γ-globulins (0.22–0.37 vs 0.94–2.46 g/dl).",
+          null,
+          "Combined with low cholesterol, elevated BUN pointed to prerenal protein catabolism from malnutrition."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-monitoring-12-06",
+      "src_hash": "2a01a966b62f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do hydration and physiological state matter when reading an elephant's bloodwork, and what is sampled for suspected EEHV?",
+        "options": [
+          "Dehydration raises PCV and protein and pregnancy lowers Asian PCV; suspected EEHV requires EDTA blood",
+          "Dehydration always drops PCV to 5%, and suspected EEHV requires only a urine swab preserved in alcohol",
+          "Pregnancy raises PCV above 65% in both species equally; blood samples are unnecessary for EEHV",
+          "Hydration never alters plasma protein levels, and teams wait three months before sampling viral suspects"
+        ],
+        "explanation": "Dehydration causes hemoconcentration (spuriously high PCV and protein) while overhydration mimics anemia, and pregnant Asian cows show lower PCV and higher ESR; suspected EEHV requires immediate EDTA whole blood for qPCR and CBC.",
+        "option_notes": [
+          null,
+          "Dehydration elevates PCV via hemoconcentration, and EDTA whole blood is the primary sample for EEHV qPCR.",
+          "African elephants do not show this pregnancy drop in PCV/RBC, and rapid blood qPCR is vital for EEHV.",
+          "Hydration strongly affects PCV and protein, and EEHV progresses within hours to days."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-quarantine-13",
+      "src_hash": "fd1042104f9d",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Quarantine and Zoonosis Prevention",
+        "cards": [
+          {
+            "heading": "Why Quarantine Lasts ≥ 30 Days and Using a Companion",
+            "body": "Under AZA/SSP guidelines, quarantine for newly arrived elephants lasts at least 30 days with full physical separation from the resident herd, preventing contact with shared feed, bedding, feces, or urine. Even with clean preshipment records, all screening is repeated after arrival because transport stress can trigger shedding of latent pathogens such as Salmonella. Because elephants are highly social, a single companion may be housed with the newcomer, provided both animals are managed as quarantined."
+          },
+          {
+            "heading": "Tuberculosis as Top Zoonosis and Trunk Wash Testing",
+            "body": "Mycobacterium tuberculosis complex is the primary zoonotic concern in elephants, transmitting bidirectionally between humans and elephants: in a 1996 investigation after two elephant deaths, 11 of 22 handlers tested skin-positive and one developed active TB with a matching DNA fingerprint. The antemortem gold standard is mycobacterial culture and PCR of three morning trunk washes (60–100 ml sterile 0.9% saline each) collected over seven days before watering. Comparative skin testing is unreliable, and serology yields frequent false positives."
+          },
+          {
+            "heading": "Salmonella, EEHV, and Staff Biosecurity Barriers",
+            "body": "During the first three weeks of quarantine, weekly fecal samples are screened for parasites and Salmonella (which sheds intermittently under stress), alongside EEHV PCR and serology; WOAH (2021) requires isolating clinically ill elephants without separating calves from their dams. Staff must use tuberculocidal disinfectants, N-95 or HEPA respirators (surgical masks are inadequate), gloves, dedicated protective clothing, and handwashing. Already in 1885, John Steel mandated isolation, excreta cremation, harness disinfection, and staff hygiene."
+          },
+          {
+            "heading": "TB Risk Categories, Retesting, and Euthanasia",
+            "body": "Under EAZA guidelines (Appendix VII), elephants exposed to TB within five years enter Category B: immediate bronchoalveolar lavage (BAL) and IGRA, quarterly triple trunk washes for one year, and repeat BAL plus IGRA at 12 months. Culture- or PCR-positive animals (Category C) face travel bans and mandatory notification of authorities and prior facilities. Treated animals remain Category D (never considered TB-free) under lifelong monitoring, whereas euthanasia is chosen if treatment is illegal, resistant, or unfeasible."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-01",
+      "src_hash": "042000fbfc9c",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are tests repeated during a ≥30-day quarantine after arrival, and how is isolation stress eased?",
+        "options": [
+          "To double vaccine doses before release; only a giraffe or rhino can serve as a companion",
+          "Because foreign health certificates are always fake; loneliness is eased with constant loud noise",
+          "Transport stress can trigger pathogen shedding; one companion elephant may share quarantine",
+          "To wait for molar replacement; the elephant is kept in water without feed during quarantine"
+        ],
+        "explanation": "Per AZA/SSP Appendix 13 (Fowler & Mikota, 2006), shipping stress may induce shedding of latent infections like Salmonella, so testing is repeated on site; a companion elephant may be paired provided both stay quarantined.",
+        "option_notes": [
+          "Vaccination does not replace diagnostic screening, and a conspecific elephant serves as companion.",
+          "Retesting addresses physiological stress-induced shedding rather than document fraud.",
+          null,
+          "Molar progression takes years, and withholding food for 30 days is fatal."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-02",
+      "src_hash": "62a6ed54bc61",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does antemortem TB screening rely on three trunk washes over one week rather than skin or blood tests?",
+        "options": [
+          "Shedding is intermittent, skin tests lack diagnostic value, and serology gives false positives",
+          "Because mycobacteria live only at the trunk tip and die immediately inside the lungs",
+          "To replace bacterial culture with a two-minute urine dipstick test",
+          "Because intradermal skin testing causes immediate trunk edema and fatal apnea in elephants"
+        ],
+        "explanation": "Three morning trunk washes within 7 days (for culture and PCR) account for intermittent shedding, whereas comparative skin testing has no diagnostic value in elephants and serology produces frequent false positives.",
+        "option_notes": [
+          null,
+          "Pulmonary parenchyma and bronchial lymph nodes are the primary infection sites.",
+          "Mycobacterial culture requires up to 8–12 weeks, not two minutes.",
+          "Elephant skin properties make intradermal testing unreliable, not fatal."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-03",
+      "src_hash": "b9859344b562",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which fecal screens are done in the first three weeks of quarantine, and what PPE protects staff?",
+        "options": [
+          "A single ear swab for viruses; a standard surgical mask and street shoes suffice",
+          "Only weighing dung balls; cleaning with plain soap without gloves or coveralls",
+          "Daily urine sugar checks; staff wear only hard hats and cotton gloves",
+          "Weekly parasite and Salmonella screens; tuberculocidal agents, N-95/HEPA, dedicated gear"
+        ],
+        "explanation": "Fecal parasite exams and Salmonella cultures are performed weekly for the first 3 weeks (due to intermittent shedding), while staff biosecurity requires tuberculocidal disinfectants, N-95/HEPA respirators, gloves, and dedicated clothing.",
+        "option_notes": [
+          "Surgical masks do not protect against TB aerosols, and a single swab misses intermittent shedding.",
+          "Street clothes and non-tuberculocidal soap risk spreading pathogens across barns.",
+          "Urine glucose testing cannot replace bacteriological and parasitological screening.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-04",
+      "src_hash": "6c3ea4a3c379",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does EAZA require for a confirmed TB-positive elephant (Category C), and when is euthanasia chosen?",
+        "options": [
+          "Immediate public contact with children and stopping antibiotics after three days",
+          "Travel ban and authority alerts; treatment (Category D) or euthanasia if banned or resistant",
+          "Merely changing enclosure sand without notifying authorities or previous zoos",
+          "Immediate release into the wild so the elephant cannot infect sanctuary staff"
+        ],
+        "explanation": "Category C triggers a travel ban and notifications to regulatory bodies and linked zoos; options are antibiogram-guided treatment (moving to lifelong Category D) or euthanasia if treatment is illegal, resistant, or unfeasible.",
+        "option_notes": [
+          "Public contact and transport are strictly halted due to high zoonotic risk.",
+          null,
+          "All facilities that housed or received contact animals must be notified.",
+          "Releasing an infected animal endangers wild populations."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-05",
+      "src_hash": "906b3cd50d64",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What retesting schedule does EAZA mandate for Category B elephants after TB exposure?",
+        "options": [
+          "One ear swab after five years with no restrictions on international transport",
+          "Only annual weighing and serum total protein measurement for one month",
+          "A one-week course of vitamin C and a single trunk wash right before loading",
+          "Immediate BAL and IGRA, quarterly triple trunk washes for one year, then BAL + IGRA at 12 mo"
+        ],
+        "explanation": "Exposure within 5 years places elephants in Category B: immediate BAL and IGRA, followed by quarterly triple trunk washes for 12 months and a final BAL plus IGRA before returning to Category A.",
+        "option_notes": [
+          "Category B elephants are barred from traveling until completing the 12-month negative protocol.",
+          "Serum protein does not detect respiratory mycobacterial shedding.",
+          "Prior negative tests are void after exposure; one wash is insufficient.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-06",
+      "src_hash": "fec663a5c716",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which contagious-disease control rules for military elephants did John Steel formulate in 1885?",
+        "options": [
+          "Isolating FMD-infected bullocks among elephants and storing all dung inside the shed",
+          "Isolating sick animals, burning dung and litter, disinfecting gear, and staff precautions",
+          "Treating anthrax with cold baths in shared ponds where healthy elephants drink",
+          "Banning all isolation and rotating saddles freely between different transport lines"
+        ],
+        "explanation": "In 1885, Steel advocated isolating affected or suspected elephants, cremating carcasses, bedding, and excreta, disinfecting saddlery, changing stations, and preventing attendants from transmitting disease.",
+        "option_notes": [
+          "Steel cited putting FMD-sick bullocks among elephants as a shocking example of mismanagement.",
+          null,
+          "Steel warned strictly against watering elephants at stagnant ponds contaminated by cattle.",
+          "Sharing uncleaned gear directly spreads contagious agents."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-emergency-14",
+      "src_hash": "d9ea2bcdabca",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Field Emergency Care",
+        "cards": [
+          {
+            "heading": "Field Emergencies, Safety, and Initial Response",
+            "body": "In the wild and working camps, elephants suffer snare injuries to the trunk and limbs (even losing 20 cm of the distal trunk, elephants learn to feed), gunshot and land-mine wounds, heatstroke, drought exhaustion, quicksand entrapment, and falls from cliffs. First steps: assess team hazards (never touch downed power lines even with a dry stick—wait for shutoff), frighten off herd mates and calves before approaching a darted wild elephant, summon the team, and isolate and notify authorities under WOAH rules if contagious disease (EEHV, FMD) is suspected."
+          },
+          {
+            "heading": "Pre-Arrival Stabilization: Bleeding and Heatstroke",
+            "body": "Blood volume equals roughly 8% of body mass (~240 L in a 3,000-kg elephant), yet thick skin on the lower limb resists standard tourniquets; an inflatable cuff or non-nylon rope loop (12.7–19 mm) twisted with a 0.5-m stick proximal to the carpus is used. Wounds are lavaged at 9–25 psi (≥ 250 ml) and rarely sutured because dehiscence is common; deep wounds warrant tetanus toxoid. For heatstroke (>38.9 °C threshold; respiratory failure at 41 °C), stop work immediately, provide shade, douse ears, axillae, and belly with cold water, and give copious cold 1% saline enemas."
+          },
+          {
+            "heading": "Emergency Field Immobilization and Its Risks",
+            "body": "Field immobilization with etorphine (10–12 mg for cows, up to 20 mg for bulls) shows effects in 3–5 minutes while the elephant can still run into water, ravines, or sternal recumbency (roll onto its side within ≤ 15–20 minutes). Major risks include hypoxemia (PaO₂ 40–60 mmHg, requiring oxygen), hypertension with 'pink foam syndrome' (mitigated by azaperone), hyperthermia from lost ear-flapping (reverse immediately if >38.9 °C), and capture shock (15 min–6 h) after prolonged pursuit. Never work alone: at least two people with naloxone and CPR skills are mandatory."
+          },
+          {
+            "heading": "Evacuation, Wound Follow-Up, and Emergency Drills",
+            "body": "After reversal, never leave an elephant until equilibrium and trunk control return; field translocations combine mechanical restraint with sedation and post-release monitoring. Untreated dart wounds can progress over weeks or months to fatal necrotizing fasciitis, so wounds are flushed regularly and left to heal by secondary intention rather than sutured. To prevent panic in a crisis, EAZA guidelines (2.6.5, 2.7) mandate written emergency plans, risk assessments, escape routes, regular drills, and having antagonists and monitoring ready beforehand."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-01",
+      "src_hash": "50cc47d0d02e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the correct first-response sequence when attending an injured or downed elephant in the field?",
+        "options": [
+          "Assess hazards (power lines, herd), summon the team, and isolate/report if infectious",
+          "Push aside downed power lines with a dry stick and approach the downed elephant alone",
+          "Immediately start chest CPR on the elephant before chasing away its protective herd",
+          "Tie the injured wild elephant by its trunk to a tree and leave unguarded for tools"
+        ],
+        "explanation": "Human safety comes first: never touch live wires even with a dry stick, frighten off herd mates around a downed wild elephant, call the response team, and isolate plus notify veterinary authorities if contagious disease (EEHV, FMD) is suspected.",
+        "option_notes": [
+          null,
+          "Fowler & Mikota (Ch. 17) strictly warn against moving high-voltage wires with dry sticks or cutters.",
+          "Chest CPR is physically impossible in adult elephants (Ch. 17), and approaching an unguarded herd is lethal.",
+          "Trunk tethering causes severe injury, and weakened animals cannot be left unattended."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-02",
+      "src_hash": "db2a19e4fb10",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is severe limb bleeding controlled in elephants, and why are field skin lacerations rarely sutured?",
+        "options": [
+          "Tie a thin nylon cord around a toe and close the skin tightly without any drainage",
+          "Cauterize the entire leg with a blowtorch and avoid flushing to protect granulation",
+          "Use a cuff or rope windlass above the carpus; flush wounds and leave open to heal",
+          "Inject 3% hydrogen peroxide into deep pockets and seal inside a waterproof boot"
+        ],
+        "explanation": "Thick distal skin requires an inflatable cuff or 12.7–19 mm non-nylon rope windlass proximal to the carpus; wounds are lavaged (9–25 psi, ≥ 250 ml) and managed open because sutures commonly dehisce.",
+        "option_notes": [
+          "Nylon rope stretches excessively, and tight skin sutures in elephants routinely fail and dehisce.",
+          "Gentle moderate-pressure irrigation is essential to remove debris and lower bacterial load.",
+          null,
+          "Fowler & Mikota warn never to inject 3% hydrogen peroxide into puncture wounds or closed cavities."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-03",
+      "src_hash": "62a3752986eb",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the critical hyperthermia thresholds in elephants, and what immediate steps treat heatstroke?",
+        "options": [
+          "Threshold 45 °C; cover the elephant with warm tarps and inject epinephrine IV",
+          "Thresholds >38.9 °C and 41 °C; shade, cold water on ears/belly, cold 1% saline enemas",
+          "Threshold 37 °C; feed dry grain and withhold all drinking water for 24 hours",
+          "Overheating is harmless because elephants cool down efficiently via body sweat glands"
+        ],
+        "explanation": "Above 38.9 °C requires urgent action (at 41 °C respiration fails as O₂ demand rises 10% per 1 °C): stop activity, provide shade, douse ears, axillae, and belly with cold water, and give copious cold 1% saline enemas.",
+        "option_notes": [
+          "At 41 °C the respiratory system can no longer supply adequate oxygen to tissues.",
+          null,
+          "36–37 °C is normal core body temperature, and withholding water worsens shock.",
+          "Elephants lack sweat glands over the body and rely on ears, water, and mud."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-04",
+      "src_hash": "a4b430ede20a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the main risks of field etorphine immobilization, and when must narcosis be reversed immediately?",
+        "options": [
+          "Sudden diarrhea; reverse immediately if the elephant blinks once within a minute",
+          "Hypoglycemia and deafness; reverse only if core temperature drops below 36 °C",
+          "Blood freezing; at 38 °C immediately inject a second full induction dose of etorphine",
+          "Water/ravine or sternal falls, hypoxemia, pink foam; reverse if temperature rises >38.9 °C"
+        ],
+        "explanation": "Darted elephants can run 3–5 min toward water or ravines, sternal recumbency risks asphyxia past 15–20 min, and hypoxemia (PaO₂ 40–60 mmHg) or pink foam can occur; rising temperature >38.9 °C requires immediate reversal.",
+        "option_notes": [
+          "A mild palpebral reflex is normal during light sedation and does not require emergency reversal.",
+          "Field immobilization risks hyperthermia from lost ear-flapping rather than hypothermia.",
+          "Redosing during hyperthermia or suspected fat injection risks fatal overdose.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-05",
+      "src_hash": "13590b282d80",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which delayed hazards threaten an elephant after prolonged pursuit and even after successful reversal?",
+        "options": [
+          "Capture shock/myopathy, renarcotization if left early, and fasciitis from dart wounds",
+          "Shedding all four tusks within a day and irreversible molar reshaping",
+          "Complete fibrous closure of both trunk nasal passages after thirty minutes of sleep",
+          "Turning into a nocturnal carnivore and refusing all forage for five years"
+        ],
+        "explanation": "Prolonged pursuit can trigger capture shock (15 min–6 h) and muscle necrosis; leaving a sedated elephant before equilibrium and trunk control return risks renarcotization, and untreated dart wounds can cause fatal necrotizing fasciitis.",
+        "option_notes": [
+          null,
+          "Tusks (two upper incisors) do not shed from brief sedation, and molar progression spans years.",
+          "Oral intubation and anesthetic reversal do not obstruct the nasal passages.",
+          "Herbivorous digestive physiology is unchanged after chemical immobilization."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-06",
+      "src_hash": "7591679e6d7d",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do EAZA guidelines (2020) and veterinary protocols mandate written emergency plans and drills?",
+        "options": [
+          "To replace veterinarians with automated CCTV cameras and eliminate on-site staff",
+          "To cut facility budgets by skipping oxygen cylinders, antagonists, and protective gear",
+          "So teams know escape routes, roles, and antidote doses before any procedure begins",
+          "Solely for weekend public entertainment shows inside the outdoor elephant yard"
+        ],
+        "explanation": "Risk assessments, escape routes, role assignments, and regular drills ensure that during an escape, collapse, or accidental human opioid exposure, antidotes (naloxone/naltrexone) and aid are delivered within minutes.",
+        "option_notes": [
+          "Cameras cannot replace trained responders; at least two people trained in CPR/IV access are required for opioids.",
+          "Preparedness requires assembling emergency drugs and oxygen beforehand, not skipping them.",
+          null,
+          "EAZA (Appendix IV) forbids moving elephants or staging emergency maneuvers for public shows."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-eehv-15",
+      "src_hash": "b8a69f55d61c",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "EEHV: Virus Types, Strains, and Genomics",
+        "cards": [
+          {
+            "heading": "Place Among Herpesviruses and Co-Evolution with Proboscideans",
+            "body": "Elephant endotheliotropic herpesvirus (EEHV) is a double-stranded DNA virus of the genus Proboscivirus causing acute hemorrhagic disease (EEHV-HD). Officially placed in Betaherpesvirinae (species Elephantid betaherpesvirus), only one of its 35 shared core proteins (terminase, TER) reaches 50% identity with other herpesviruses, and its central core block is inverted by 40 kb. Researchers therefore proposed a fourth subfamily, Deltaherpesvirinae (not yet adopted by ICTV). The EEHV lineage diverged roughly 100 million years ago and co-evolved with proboscidean ancestors."
+          },
+          {
+            "heading": "EEHV Types 1–7, Host Specificity, and Two Branches",
+            "body": "Seven major EEHV types (species) form two ancient branches that diverged 35–40 million years ago: an AT-rich branch (43% GC: EEHV1A, 1B, 2, 5, 6) and a GC-rich branch (EEHV3, 4, 7). Each elephant species harbors its own natural viruses: EEHV1, EEHV4, and EEHV5 infect Asian elephants, whereas EEHV2, EEHV3, EEHV6, and EEHV7 circulate in African elephants (though EEHV3 has appeared in rare Asian cases; WOAH summaries list types 1–6). The disease is sporadic, with distinct strains per facility."
+          },
+          {
+            "heading": "Subtypes 1A and 1B: Why 1A Is Deadlier for Calves",
+            "body": "EEHV1A and EEHV1B are chimeric variants of one species rather than separate species. Across conserved POL, TER, and HEL loci they differ by only ~3% at the nucleotide level, yet 12 proteins across three loci (15 kb) diverge by ~40% in amino-acid sequence. Moreover, EEHV1B lacks an inhibitory vCXCL1 chemokine gene present in other AT-rich viruses. Clinically (Houston Zoo, Karikalan 2025), EEHV1A ranks highest in lethality (1A > 1B > 4 > 5), with EEHV-HD accounting for up to 65% of captive-born calf deaths in Europe and North America (Karikalan 2025), while EEHV1A outbreaks themselves cause severe cardiac hemorrhages."
+          },
+          {
+            "heading": "The ~180-kb Genome, Drug-Target Genes, and Herd Immunity",
+            "body": "AT-rich genomes span ~180 kb (GC-rich EEHV4 reaches 206 kb) and encode 115–120 genes: 35 core genes and nearly 60 novel genes, including 24–28 7xTM family members (such as vGPCR), vIgFam, and host-captured vOX2, vFUT9, and vGCNT1. Viral thymidine kinase (TK) and conserved protein kinase (CPK) share only ~25% amino-acid identity with HSV/HCMV orthologues targeted by acyclovir and ganciclovir. LIPS serosurveys (UC Davis, 2024) found 98–100% adult seropositivity (98% EEHV1A; 98–100% EEHV2/3/6)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-01",
+      "src_hash": "18848907776e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is EEHV proposed as a new Deltaherpesvirinae subfamily, and what is its evolutionary origin?",
+        "options": [
+          "It is a human herpes simplex strain introduced in zoos during the twentieth century",
+          "It diverged ~100 MYA, carries a 40-kb inversion, and shares low identity with other subfamilies",
+          "It uses RNA instead of DNA and lacks any conserved core genes of mammalian herpesviruses",
+          "It jumped from rodent poxviruses less than a thousand years ago and infects only trunk skin"
+        ],
+        "explanation": "EEHV co-evolved with proboscideans for ~100 million years; its central core block is inverted by 40 kb, and only TER among 35 shared core proteins reaches 50% identity with other herpesvirus subfamilies.",
+        "option_notes": [
+          "Genomic analysis proved ancient proboscidean co-evolution rather than recent human transmission.",
+          null,
+          "EEHV is a double-stranded DNA virus retaining 35 conserved mammalian herpesvirus core genes.",
+          "Elephant pox is caused by an unrelated orthopoxvirus."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-02",
+      "src_hash": "d6ad836f685d",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How are the main EEHV types distributed across elephant species, and which two branches do they form?",
+        "options": [
+          "All seven types occur only in African elephants, while Asian elephants catch them in circuses",
+          "The AT-rich branch contains only EEHV3 and EEHV4, while all other types are RNA viruses",
+          "Both species carry exclusively EEHV1A strains without any split into AT- or GC-rich branches",
+          "AT-rich (1A, 1B, 2, 5, 6) and GC-rich (3, 4, 7); 1, 4, 5 are Asian and 2, 3, 6, 7 are African"
+        ],
+        "explanation": "Asian elephants are natural hosts of EEHV1, 4, and 5, whereas African elephants harbor EEHV2, 3, 6, and 7 (rare EEHV3 cases occur in Asian calves); genomically they split into AT-rich (1, 2, 5, 6) and GC-rich (3, 4, 7) branches.",
+        "option_notes": [
+          "Asian elephants carry their own ancient endemic species: EEHV1, EEHV4, and EEHV5.",
+          "In fact, EEHV3, EEHV4, and EEHV7 form the GC-rich branch of DNA probosciviruses.",
+          "EEHV1 has not been detected in natural African elephant samples.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-03",
+      "src_hash": "ac16ba1d312f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the chimeric subtypes EEHV1A and EEHV1B differ genetically and in clinical severity?",
+        "options": [
+          "12 proteins in 15 kb differ by ~40%, 1B lacks vCXCL1, and 1A causes higher calf mortality",
+          "EEHV1B has a genome three times larger and infects exclusively wild African bulls",
+          "EEHV1A lacks all envelope glycoproteins and therefore cannot enter endothelial cells",
+          "EEHV1B accounts for 99% of fatal cases, whereas EEHV1A is always asymptomatic"
+        ],
+        "explanation": "EEHV1A and 1B are chimeras with ~3% core divergence but 40% amino-acid divergence across 12 proteins (15 kb) and deletion of vCXCL1 in 1B; clinically EEHV1A has higher lethality (1A > 1B > 4 > 5).",
+        "option_notes": [
+          null,
+          "Both subtypes are ~180 kb and infect Asian elephants.",
+          "Both subtypes encode envelope glycoproteins including gB and gH/gL.",
+          "On the contrary, EEHV1A drives the majority of fatal EEHV-HD cases."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-04",
+      "src_hash": "e33f1110aaae",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the size and gene content of AT-rich EEHV genomes, and which novel genes do they carry?",
+        "options": [
+          "Only 15 kb and 10 genes copied directly from Asian elephant DNA without core proteins",
+          "Roughly 500 kb of circular RNA encoding antibiotic biosynthesis and hemoglobin genes",
+          "About 180 kb and 115–120 genes: 35 core, 7xTM/vGPCR, vIgFam, and captured vOX2, vFUT9",
+          "Exactly 35 core genes with no hypervariable receptors or envelope glycoproteins at all"
+        ],
+        "explanation": "AT-rich genomes (~180 kb; EEHV4 is 206 kb) carry 115–120 genes: 35 core genes and nearly 60 novel genes including 24–28 7xTM/vGPCR genes, vIgFam, and captured host genes vOX2, vFUT9, and vGCNT1.",
+        "option_notes": [
+          "15 kb is merely the combined length of the three chimeric loci between 1A and 1B.",
+          "EEHV genomes are linear double-stranded DNA of ~180–206 kb.",
+          null,
+          "Hypervariable vGPCR1 and novel glycoproteins make up nearly half of the unique genes."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-05",
+      "src_hash": "7aabc030a97b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do the drug-target genes TK and CPK in EEHV limit the efficacy of human antiherpesvirals?",
+        "options": [
+          "EEHV TK and CPK share only ~25% amino-acid identity with their HSV/HCMV orthologues",
+          "Both kinase genes exist only in African strains and are completely absent from EEHV1A",
+          "Famciclovir and ganciclovir inhibit only RNA polymerase and fail against DNA viruses",
+          "EEHV TK and CPK are 99% identical to elephant hemoglobin and bind oxygen instead"
+        ],
+        "explanation": "Although all sequenced EEHV types encode viral TK (target of acyclovir/famciclovir) and CPK (target of ganciclovir), both enzymes share only ~25% amino-acid identity with HSV and HCMV orthologues.",
+        "option_notes": [
+          null,
+          "Both kinase genes are present across all sequenced EEHV genomes, including EEHV1A.",
+          "Nucleoside analogues specifically block herpesviral DNA synthesis via TK or CPK activation.",
+          "The limitation stems from kinase sequence divergence from HSV/HCMV, not hemoglobin."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-06",
+      "src_hash": "c4a441d39fb2",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the UC Davis LIPS serosurvey (2024) and strain subtyping reveal about EEHV in elephant herds?",
+        "options": [
+          "Fewer than 5% carry antibodies, and a single strain causes epidemics moving between zoos",
+          "Only bulls over 20 years old test seropositive, while cows never encounter the virus",
+          "African elephants are completely seronegative to all EEHV types and catch them from Asians",
+          "98–100% of adults are seropositive to key types, disease is sporadic, and herds have own strains"
+        ],
+        "explanation": "UC Davis (Hsu et al., 2024) found 98% of Asian elephants seropositive for EEHV1A and 98–100% of Africans for EEHV2/3/6, while sequencing confirmed sporadic disease with facility-specific strains.",
+        "option_notes": [
+          "Surveillance showed near-universal adult exposure and no inter-facility strain spread.",
+          "Sex had no statistically significant effect on seropositivity for any EEHV type.",
+          "African elephants showed near-total seropositivity to EEHV2 (100%), EEHV3 (98%), and EEHV6 (99%).",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-eehv-16",
+      "src_hash": "c07f0cd6daf9",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Immunopathogenesis: Why Calves Die",
+        "cards": [
+          {
+            "heading": "Viral Route: Entry, Monocytes (PECAM-1), and Endotheliotropism",
+            "body": "Transmission occurs through direct mucosal contact, trunk secretions, saliva, and fomites. Viral glycoprotein B (with a conserved furin cleavage site) binds host heparan sulfate proteoglycans, and primary replication takes place in salivary glands and gastrointestinal epithelium. The virus then enters circulating monocytes and transfers via PECAM-1-mediated adhesion exclusively to small-vessel capillary endothelial cells. The highest viral loads are observed in capillaries of the heart and liver, as well as the tongue, lungs, and intestines."
+          },
+          {
+            "heading": "Vascular Failure: Cytokine Storm, vWF, and DIC",
+            "body": "Capillary endothelial death exposes subendothelial collagen and triggers von Willebrand factor (vWF) release, sharply increasing vascular permeability and fluid leakage into tissues. In organs with high viral loads, pro-inflammatory cytokines IFN-γ, IL-6, and IL-10 (alongside IL-1, IL-8, and TNF-α) surge into a cytokine storm. Massive platelet consumption despite unchanged bone marrow megakaryocyte counts drives consumptive thrombocytopenia, generalized edema, hemorrhage, disseminated intravascular coagulation (DIC), and hypovolemic shock."
+          },
+          {
+            "heading": "Why Calves Aged 1–8 Years Die While Adults Recover",
+            "body": "Calves under one year are shielded by maternal antibodies transferred transplacentally and via colostrum, whereas adults maintain adaptive immunity as asymptomatic carriers. When maternal antibodies wane at 1–8 years (especially 1–5 years around weaning and training), first exposure becomes a primary infection in a seronegative ('naive') calf. Fatal EEHV1A-HD induces peripheral blood mononuclear cell (PBMC) apoptosis, lymphopenia, and monocytopenia, preventing viremia control before effective T-cell immunity develops."
+          },
+          {
+            "heading": "Acute Timeline by Days and Gross Pathology (WOAH, Houston Zoo)",
+            "body": "Subclinical qPCR viremia and CBC drops (leukopenia, monocytopenia, thrombocytopenia) appear up to 28 days before symptoms. In the prodromal phase near ~10,000 vge/ml, nonspecific lethargy, anorexia, mild colic, tachycardia, and head edema emerge. The acute phase brings worsening edema, diarrhea, and late lingual cyanosis (DIC); necropsy shows petechiae, ecchymoses, GI edema, hydropericardium, and hepatomegaly. Untreated calves die within 24 hours to 5 days; survivors peak at days 2–13."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-01",
+      "src_hash": "ebe49d18afe6",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does EEHV travel from primary replication sites to the blood vessels of the heart, liver, and other organs?",
+        "options": [
+          "Along the vagus nerve from the spinal cord, bypassing blood and lymphatics",
+          "Carried exclusively by mature anucleate red blood cells directly into bone",
+          "From salivary glands and GI tract via monocytes and PECAM-1 into capillary endothelium",
+          "Transported by sand-borne helminth larvae from the colon into the pleura"
+        ],
+        "explanation": "After replicating in salivary glands and GI epithelium, EEHV infects blood monocytes and transfers via PECAM-1-mediated adhesion to capillary endothelial cells, reaching highest loads in heart and liver.",
+        "option_notes": [
+          "EEHV spreads hematogenously via monocytes to endothelium rather than by axonal transport.",
+          "Anucleate erythrocytes do not support viral replication; monocytes act as carriers.",
+          null,
+          "Transmission occurs through mucosal secretions and close contact without helminth vectors."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-02",
+      "src_hash": "81dc6e9b436d",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What drives the cytokine storm and DIC following endothelial injury in calves with EEHV-HD?",
+        "options": [
+          "Surging IFN-γ, IL-6, IL-10, vWF release, and platelet consumption with normal marrow",
+          "Complete destruction of bone marrow megakaryocytes halting all blood protein synthesis",
+          "Sudden cold-induced ear-vein constriction without capillary leakage or plasma loss",
+          "Total blockade of all pro-inflammatory cytokines alongside excessive platelet counts"
+        ],
+        "explanation": "Endothelial damage and vWF release activate clotting, while elevated IFN-γ, IL-6, and IL-10 drive a cytokine storm; platelet consumption despite intact megakaryocytes leads to DIC and shock.",
+        "option_notes": [
+          null,
+          "Bone marrow megakaryocytes remain unchanged in EEHV-HD, confirming consumptive thrombocytopenia.",
+          "Generalized capillary leakage and plasma loss into tissues are central to EEHV-HD.",
+          "Fatal cases show excessive pro-inflammatory cytokine expression rather than suppression."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-03",
+      "src_hash": "5b145598533d",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does fatal EEHV-HD peak in calves aged 1–8 years rather than newborns or adult elephants?",
+        "options": [
+          "Newborns under one year lack capillaries in the heart and liver for viral entry",
+          "Adult elephants lose monocyte receptors and can no longer carry latent EEHV",
+          "Routine zoo vaccination of all adult elephants completely stops viral shedding",
+          "Maternal antibodies wane by 1–8 years, making exposure a naive primary infection"
+        ],
+        "explanation": "Passive maternal antibodies protect infants under one year, and adults maintain adaptive immunity; once maternal protection fades at 1–8 years (peak 1–5 years), primary infection in naive calves causes EEHV-HD.",
+        "option_notes": [
+          "Newborn capillaries are intact; passive maternal antibodies provide early protection.",
+          "Adults remain lifelong asymptomatic carriers that intermittently shed the virus.",
+          "No commercial protective EEHV vaccine is available yet.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-04",
+      "src_hash": "1b0638fdb95b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happens to circulating immune cells during acute fatal EEHV1A-HD?",
+        "options": [
+          "T cells and monocytes surge tenfold within the first few hours of infection",
+          "PBMC apoptosis, lymphopenia, and monocytopenia prevent viremia control before T-cell help",
+          "Eosinophils convert into antibodies and instantly neutralize virus in plasma",
+          "Cellular immunity is replaced by erythrocyte phagocytosis inside lymph nodes"
+        ],
+        "explanation": "In naive calves, severe primary infection triggers PBMC apoptosis, lymphopenia, and monocytopenia, leaving the host unable to contain viremia before widespread endothelial damage occurs.",
+        "option_notes": [
+          "Marked leukocyte and monocyte rebound (>70%) occurs during recovery, not in fatal collapse.",
+          null,
+          "Eosinophils do not produce antibodies; B lymphocytes and plasma cells do.",
+          "Pathogenesis involves PBMC death and vascular shock rather than red-cell phagocytosis."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-05",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does EEHV-HD progress over days from subclinical viremia to the acute crisis?",
+        "options": [
+          "Signs appear within 10 minutes of exposure, while viremia emerges only a month later",
+          "The acute phase lasts 60 days with no detectable changes in complete blood counts",
+          "Viremia and CBC drops appear up to 28 days early; prodrome near 10 000 vge/ml, death 24 h – 5 d",
+          "In all survivors, viral load drops to zero two weeks before lethargy begins"
+        ],
+        "explanation": "Houston Zoo data show qPCR viremia and CBC changes precede clinical signs by up to 28 days; prodromal signs emerge near ~10 000 vge/ml, and untreated calves die within 24 h–5 days (survivors peak days 2–13).",
+        "option_notes": [
+          "Clinical signs are the last indicator to appear, well after viremia begins.",
+          "Platelet, WBC, and monocyte drops precede symptoms, and progression is rapid.",
+          null,
+          "In survivors, viral loads actually peaked 2–13 days after clinical onset."
+        ]
+      },
+      "src_hash": "562f0e76df1d"
+    },
+    {
+      "id": "ex:vet-eehv-16-06",
+      "src_hash": "1c1f3246eff4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which necropsy lesions in WOAH and Houston Zoo protocols are hallmarks of acute EEHV-HD?",
+        "options": [
+          "Petechiae, ecchymoses, GI wall edema, hydropericardium, hepatomegaly, lingual cyanosis",
+          "Hard sand stones packed in the colon without any heart or liver involvement",
+          "Molar calcification and dry necrosis of ear pinna tips without internal bleeding",
+          "Pus filling the free pleural space with complete absence of tissue edema"
+        ],
+        "explanation": "Widespread capillary injury produces petechial and ecchymotic hemorrhages in viscera and myocardium, hydropericardium, GI edema, hepatomegaly, and cyanosis of the tongue.",
+        "option_notes": [
+          null,
+          "Colonic sand impaction is a noninfectious cause of colic, unrelated to EEHV-HD.",
+          "Pinna sloughing results from perivascular drug leakage, whereas EEHV causes edema and hemorrhage.",
+          "Elephants have no free pleural space; connective tissue obliterates it."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-eehv-17",
+      "src_hash": "8f6ec05c80df",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Laboratory Diagnostics: qPCR, Trunk Washes, and LIPS",
+        "cards": [
+          {
+            "heading": "What and When to Sample: EDTA Blood, Swabs, and Tissues",
+            "body": "Because EEHV cannot yet be stably propagated in vitro, antemortem confirmation relies on molecular assays. In suspected active cases, whole blood in EDTA (purple-top tube) is collected: under the Houston Zoo protocol (2020), priority 1 is 1 ml for qPCR, priority 2 is 0.5 ml for CBC, followed by serum for biochemistry and serology. WOAH (2021) also lists trunk washes, oral swabs, feces, and frozen heart, liver, tongue, and intestinal tissues at necropsy."
+          },
+          {
+            "heading": "Trunk Washes: Collection Technique and Diagnostic Role",
+            "body": "Trunk washes are used to screen asymptomatic shedders and monitor viral shedding. Under the Houston Zoo protocol (2020), 60 ml of sterile saline is infused into the trunk, at least 30 ml is recovered into a clean bag, transferred to conical vials, and delivered to the lab the same day (or centrifuged with the pellet frozen at −80 °F). Trunk washes detect mucosal shedding, but cannot replace EDTA blood in acute illness because viremia precedes shedding."
+          },
+          {
+            "heading": "qPCR Viral Load Thresholds, Weak Positives, and Pitfalls",
+            "body": "Under Houston Zoo guidelines (2020), a whole-blood viral load of 5,000–10,000 vge/ml (or a rapidly climbing load) triggers immediate therapy, whereas >1,000,000 vge/ml carries an extremely poor prognosis. A '1 of 2 wells positive' ('weak positive') result indicates low-level viremia and is rechecked alongside CBC and clinical signs. False-negative or missed low-level results occur with conventional PCR, whereas high trunk-wash loads can appear without any clinical illness."
+          },
+          {
+            "heading": "Serology (LIPS vs. ELISA) and Survivor Lab Trends",
+            "body": "Serology is unsuitable for emergency diagnosis of acute EEHV-HD: antibodies reflect past exposure, and naive calves undergoing primary infection have not yet mounted a response. Unlike conventional gB or DNApol ELISAs, the type-specific LIPS assay (UC Davis, Hsu et al., 2024; Karikalan, 2025) using luciferase fusion proteins distinguishes antibodies to EEHV1A, 1B, 4 and 2, 3, 6. Survivors show rising WBC (>20,000/µL), monocytes (>70%), and platelets (>1,000,000/µL) as blood viremia falls."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-01",
+      "src_hash": "b19a46c48d9b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which sample has the highest collection priority in a calf suspected of acute EEHV-HD under the Houston Zoo protocol (2020)?",
+        "options": [
+          "Frozen urine and an ear-skin scraping for bacterial culture on antibiotic agar",
+          "A trunk wash and 20 ml of plain serum without anticoagulant for ELISA testing",
+          "Whole blood in EDTA: 1 ml for qPCR (1st priority) and 0.5 ml for CBC",
+          "A tusk-surface swab to propagate live virus in laboratory cell culture"
+        ],
+        "explanation": "When blood volume is limited, priority 1 is 1 ml of EDTA whole blood for qPCR and priority 2 is 0.5 ml for CBC, followed by a serum separator tube for biochemistry and serology.",
+        "option_notes": [
+          "Urine and skin scrapings are not used for emergency confirmation of EEHV viremia.",
+          "In acute disease, EDTA whole blood is essential to quantify viremia and track CBC changes.",
+          null,
+          "EEHV still cannot be grown stably in cell culture, and tusks are not sampled."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-02",
+      "src_hash": "e6e33bea58c9",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is a trunk wash collected, and why cannot it replace blood testing in suspected acute EEHV?",
+        "options": [
+          "60 ml sterile saline (≥ 30 ml recovered); it detects shedding, while blood viremia starts earlier",
+          "5 liters of tap water are flushed; virus always appears in the trunk one month before blood",
+          "A dry cotton swab of the trunk tip suffices to rule out viremia across all internal organs",
+          "Trunk washes are taken only postmortem, as infusing saline in live elephants is prohibited"
+        ],
+        "explanation": "Houston Zoo uses 60 ml sterile saline with at least 30 ml recovered; trunk washes detect mucosal shedding in carriers, whereas in acute infection blood viremia precedes trunk-wash shedding.",
+        "option_notes": [
+          null,
+          "Non-sterile tap water risks contamination, and blood viremia rises before respiratory shedding.",
+          "Dry trunk swabs lack sensitivity and cannot substitute for whole-blood qPCR.",
+          "Elephants are trained for voluntary trunk-wash collection for both TB and EEHV monitoring."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-03",
+      "src_hash": "5d19d338a7f3",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the Houston Zoo protocol (2020) interpret 5,000–10,000 vge/ml and '1 of 2 wells positive' in blood qPCR?",
+        "options": [
+          "5 000–10 000 vge/ml is normal in healthy adults and completely excludes any disease risk",
+          "Loads >1 000 000 vge/ml mean full recovery, while '1 of 2 wells' requires immediate euthanasia",
+          "Any 1-well signal is always tube contamination and never warrants a recheck sample",
+          "5 000–10 000 vge/ml triggers therapy; '1 of 2 wells' is low viremia rechecked with CBC"
+        ],
+        "explanation": "Viral loads of 5 000–10 000 vge/ml (or rapidly rising) initiate treatment, while >1 000 000 vge/ml indicates a very poor prognosis. A weak positive ('1 of 2 wells') is rechecked alongside CBC and clinical status.",
+        "option_notes": [
+          "Healthy adult carriers do not sustain such high blood viremia; 5,000–10,000 vge/ml is an action threshold.",
+          "Loads >1,000,000 vge/ml carry an extremely poor prognosis rather than signaling recovery.",
+          "Low-level persistent viremia occurs in clinically normal elephants and should be retested.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-04",
+      "src_hash": "baf1bd720222",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do clinicians not rely on conventional qualitative PCR or serology for emergency diagnosis of acute EEHV-HD?",
+        "options": [
+          "Conventional PCR takes two months, and serology detects antibodies only after death",
+          "Conventional PCR misses low loads, while serology reflects past exposure, not acute viremia",
+          "Elephants completely fail to produce IgG antibodies against any known herpesvirus",
+          "Serology detects virus only in feces and cannot be performed on serum samples"
+        ],
+        "explanation": "Conventional PCR lacks sensitivity for early low-level viremia (unlike qPCR or LAMP), while serology (ELISA, LIPS) detects antibodies from prior exposure—which naive calves lack at the onset of primary infection.",
+        "option_notes": [
+          "Mycobacterial TB culture takes up to two months, not PCR; serology is run on live-elephant serum.",
+          null,
+          "Adult elephants show 98–100% IgG seropositivity to their species-specific EEHV types.",
+          "Serological assays are performed specifically on frozen serum or plasma samples."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-05",
+      "src_hash": "3a5254e4c9d0",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What key capability does the luciferase immunoprecipitation system (LIPS) add compared with basic gB ELISA?",
+        "options": [
+          "It replaces plasma transfusion and directly destroys virus inside cardiac capillaries",
+          "It enables live EEHV1A propagation in embryonated chicken eggs for mass vaccines",
+          "It measures exact penciclovir levels in the colon after rectal famciclovir dosing",
+          "It distinguishes antibodies to specific EEHV types (1A, 1B, 4, 2, 3, 6) to find naive calves"
+        ],
+        "explanation": "LIPS uses Gaussia luciferase-tagged fusion antigens to type-specifically detect antibodies (EEHV1A, 1B, 4 in Asian and 2, 3, 6 in African elephants), identifying susceptible naive calves and herd immunity.",
+        "option_notes": [
+          "LIPS is an in vitro serological assay on serum, not a therapeutic intervention.",
+          "LIPS relies on recombinant fusion proteins expressed in 293T cells without culturing EEHV.",
+          "Plasma penciclovir concentrations are measured by LC-MS/MS, not LIPS.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-06",
+      "src_hash": "65bc98e6ff8a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which blood and trunk-wash trends characterize a surviving calf recovering from EEHV-HD per Houston Zoo (2020)?",
+        "options": [
+          "Rising WBC (>20 000/µL), monocytes (>70%), and platelets (>1 000 000/µL) as blood qPCR falls",
+          "Complete disappearance of platelets and monocytes while blood viremia exceeds 10 million/ml",
+          "Persistent leukopenia below 1 000/µL and total loss of clotting inside EDTA tubes",
+          "Instant drop of trunk-wash PCR to zero while serum viral load remains extremely high"
+        ],
+        "explanation": "Recovering survivors show marked rebounds in WBC (>20 000/µL), monocytes (>70%), and platelets (>1 000 000/µL) alongside falling whole-blood qPCR, while trunk-wash shedding may transiently rise.",
+        "option_notes": [
+          null,
+          "Thrombocytopenia and monocytopenia with surging viremia indicate worsening disease, not recovery.",
+          "Severe leukopenia and hypocoagulability reflect decompensated DIC.",
+          "Conversely, survivors often exhibit rising trunk-wash shedding as blood viremia clears."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-eehv-18",
+      "src_hash": "d3baa3df8fc4",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Surveillance Programs and Herd Preparedness",
+        "cards": [
+          {
+            "heading": "Weekly Calf Screening: What It Achieves and Its Limits",
+            "body": "EAZA guidelines (2020) require at least weekly blood sampling for qPCR and CBC in calves aged 1–8 years; Houston Zoo (2020) runs weekly qPCR and CBC on juveniles and biweekly qPCR on adults. This detects viremia at least 2 weeks (up to 28 days) before clinical signs. However, screening never replaces daily keeper observation, cannot predict exact disease severity, and qPCR cannot measure viral infectivity."
+          },
+          {
+            "heading": "Protocol Triggers and the Houston Zoo 'Fast Plan'",
+            "body": "Under the Houston Zoo FAST PLAN (2020), immediate therapy (rectal fluids 10–20 ml/kg and famciclovir 15 mg/kg) starts whenever any one of five triggers occurs: clinical signs, sharp drops in WBC, monocytes, or platelets (<100,000/µL indicates poor prognosis), 5,000–10,000 vge/ml or rapidly rising load, or viremia in a seronegative elephant. Under EAZA (2020), any behavioral change under age 10 is treated as EEHV until proven otherwise."
+          },
+          {
+            "heading": "Plasma Bank and Drug Stockpiles Before an Outbreak",
+            "body": "Because EEHV-HD can kill within 1–5 days, supplies must be stocked on site beforehand. Houston Zoo (2020) mandates at least a 3-day supply of famciclovir powder for all at-risk calves (≥ 500 g in pharmacy), retaining expired stock for emergencies, ganciclovir vials (25 × 500 mg), long catheters (≥ 6 cm per EAZA), and ≥ 4 bags of frozen plasma (−80 °C) per qPCR-negative donor with advance minor crossmatching."
+          },
+          {
+            "heading": "Emergency Drills, Asian Range Experience, and WOAH Reporting",
+            "body": "EAZA (2020) and Houston Zoo (2020) mandate annual protocol reviews, annual tabletop walkthroughs with barn tours, spontaneous equipment drills, and a clear communication chain. In Asia (Karikalan, 2025), major gaps remain in qPCR lab capacity, staff training, and fragmented national data sharing. Under WOAH (2021), cases are tracked via WAHIS-Wild, and clinically ill elephants are isolated without separating calves from their dams except briefly for treatment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-01",
+      "src_hash": "71b88f09c1fd",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does weekly blood qPCR screening of calves (1–8 years) achieve, and what is its main limitation?",
+        "options": [
+          "It confers lifelong EEHV immunity and completely eliminates any need for famciclovir",
+          "It removes the need to train calves for ear-vein blood draws and rectal fluid therapy",
+          "It catches viremia ≥ 2 weeks before signs, yet cannot replace daily observation or measure infectivity",
+          "A single test predicts every future viral reactivation episode for the next ten years"
+        ],
+        "explanation": "Weekly qPCR and CBC detect rising viremia 2–4 weeks before symptoms, yet acute illness can strike between draws—making daily keeper checks vital—and qPCR cannot determine viral infectivity.",
+        "option_notes": [
+          "Screening provides early detection, not immunization or antiviral therapy.",
+          "Routine weekly sampling depends on training calves for voluntary blood collection.",
+          null,
+          "qPCR measures current viral DNA load rather than predicting reactivation years ahead."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-02",
+      "src_hash": "0c7982e23cba",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which set of triggers initiates immediate treatment under the Houston Zoo 'Fast Plan' (2020)?",
+        "options": [
+          "Waiting strictly until tongue cyanosis appears and platelets drop below 10 000/µL",
+          "Clinical signs, CBC/platelet drop, 5 000–10 000 vge/ml (or rising), or viremia in a naive calf",
+          "Solely a positive trunk wash in a completely healthy adult bull with normal bloodwork",
+          "Persistent fever >41 °C despite three consecutive negative whole-blood qPCR results"
+        ],
+        "explanation": "Any one of five criteria triggers treatment: clinical signs, WBC/monocyte/platelet drops (<100 000/µL carries poor prognosis), 5 000–10 000 vge/ml or rapidly climbing load, or viremia in a seronegative elephant.",
+        "option_notes": [
+          "Tongue cyanosis is a late sign of DIC; waiting for it drastically worsens survival.",
+          null,
+          "Asymptomatic trunk-wash shedding in adult carriers does not trigger emergency treatment.",
+          "Fever >41 °C with repeated negative blood qPCR points to heatstroke or another cause."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-03",
+      "src_hash": "69e5cae2197b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What drug-stockpile and catheter readiness rules are set by the Houston Zoo (2020) and EAZA protocols?",
+        "options": [
+          "Keep a 3-day famciclovir stock (≥ 500 g), retain expired stock for emergencies, and ≥ 6 cm catheters",
+          "Order famciclovir only after receiving confirmation from an overseas reference laboratory",
+          "Discard famciclovir six months before expiry and use only short 1-cm ear-vein needles",
+          "Stock only aspirin tablets because commercial pharmacies always carry 10 kg of famciclovir"
+        ],
+        "explanation": "Commercial pharmacies rarely stock large famciclovir quantities, so facilities keep at least a 3-day supply (≥ 500 g powder) for at-risk calves, retain expired stock for emergencies, and prepare ≥ 6 cm IV catheters.",
+        "option_notes": [
+          null,
+          "Waiting days for drug delivery during fulminant EEHV-HD can be fatal.",
+          "Expired famciclovir is kept as emergency backup, and short catheters risk perivascular pinna necrosis.",
+          "Houston Zoo explicitly warns that pharmacies do not routinely stock large famciclovir volumes."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-04",
+      "src_hash": "0915c5dc1745",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is a donor plasma bank organized in a herd with vulnerable calves before an EEHV-HD case occurs?",
+        "options": [
+          "Freeze plasma only from sick calves at +4 °C for up to ten years without testing",
+          "Substitute cow's milk for elephant plasma and infuse it into the ear vein without testing",
+          "Perform crossmatching only after hemorrhage begins and skip donor PCR screening",
+          "Store ≥ 4 bags at −80 °C from qPCR-negative donors with advance minor crossmatching"
+        ],
+        "explanation": "Healthy qPCR-negative adult donors (including neighboring collections if needed) are identified in advance, minor crossmatched beforehand, and at least 4 frozen bags per donor are stored at −80 °C.",
+        "option_notes": [
+          "Donors must be healthy, non-viremic adults, and plasma requires −80 °C deep-freeze storage.",
+          "Intravenous milk administration is incompatible and lethal.",
+          "Pre-screening donors and crossmatching ahead of time saves critical hours during vascular shock.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-05",
+      "src_hash": "e3220da66e2c",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do EAZA (2020) and Houston Zoo (2020) maintain team readiness for an acute EEHV outbreak?",
+        "options": [
+          "Rely on a single lecture when the zoo opens without ever updating written protocols",
+          "Annual protocol review, tabletop barn walkthroughs, spontaneous equipment drills, and alert chains",
+          "Forbid vets and keepers from contacting the lab directly and lock the plan inside a safe",
+          "Stage weekend public drills moving elephants outside their enclosures for visitor shows"
+        ],
+        "explanation": "EAZA mandates annual protocol reviews, while Houston Zoo adds annual tabletop walkthroughs with barn tours, spontaneous equipment drills, and confirmed role-based communication chains.",
+        "option_notes": [
+          "Protocols must be updated at least annually as diagnostics and treatments evolve.",
+          null,
+          "Veterinarians coordinate directly with the lab, and protocols/sample lists are shared with the team.",
+          "Preparedness drills are internal staff exercises; moving elephants for public shows is prohibited."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-06",
+      "src_hash": "d6ceaee544cc",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which surveillance barriers in Asia does Karikalan (2025) highlight, and what does WOAH (2021) require for reporting and isolation?",
+        "options": [
+          "Too many forest qPCR labs; WOAH requires permanently weaning sick calves from their dams",
+          "Zero EEHV cases in Asia; WOAH prohibits keeping any outbreak records or databases",
+          "Gaps in qPCR, training, and unified data; WOAH uses WAHIS-Wild and keeps calves with dams",
+          "Only penicillin shortages in Asia; WOAH mandates closing all national parks permanently"
+        ],
+        "explanation": "Karikalan (2025) highlights shortages of routine screening, qPCR capacity, staff training, and unified national databases in India; WOAH (2021) tracks cases via WAHIS-Wild and isolates sick elephants without separating calves from dams.",
+        "option_notes": [
+          "qPCR infrastructure is lacking rather than excessive, and WOAH explicitly forbids separating calves from dams.",
+          "EEHV-HD is confirmed across India, Thailand, Myanmar, Cambodia, Laos, Malaysia, Nepal, and Sumatra.",
+          null,
+          "The core bottlenecks are diagnostic capacity, surveillance, and data sharing—not penicillin."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-eehv-19",
+      "src_hash": "8f8166c25b89",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Blood and Plasma Transfusion in EEHV-HD",
+        "cards": [
+          {
+            "heading": "Why Transfuse Plasma and Whole Blood in EEHV-HD",
+            "body": "Elephant plasma is hypo-osmotic relative to standard crystalloids, so natural colloids maintain oncotic pressure and circulating volume more effectively during capillary leak (Houston Zoo, 2020). Fresh plasma supplies labile clotting factors and functional platelets in DIC, and donor plasma with high antibody titers may bind virus; in anemia (hematocrit below 14% per Houston Zoo or below 12% per Fowler & Mikota, 2006), whole blood restores oxygen-carrying capacity. Frozen plasma works for emergency clotting factors and antibodies, but freezing activates platelets and renders them useless (EAZA, 2020). Transfusion does not replace antiviral drugs."
+          },
+          {
+            "heading": "Donor Selection and Advance Plasma Banking",
+            "body": "An acceptable donor is a clinically healthy adult elephant (typically from the same or a neighboring herd) with normal CBC and biochemistry and no EEHV viremia on whole-blood qPCR at collection (Houston Zoo, 2020; EAZA, 2020). Plasma is considered fresh or fresh-frozen only if administered or separated and frozen within 8 hours of collection, after which labile clotting factors deteriorate (Houston Zoo, 2020). Frozen plasma lasts 1 year at −18 °C or 7 years at −65 to −80 °C (EAZA specifies −80 °C storage); banks should hold at least 4 bags per donor. Waiting for qPCR results can delay fresh donation by hours or up to 2 days (EAZA, 2020)."
+          },
+          {
+            "heading": "Crossmatching, Antihistamines, and Transfusion Reactions",
+            "body": "Compatibility testing is required before transfusion: a minor crossmatch (donor serum/plasma with recipient RBCs) is used for plasma, and a major crossmatch (donor RBCs with recipient plasma) for whole blood; agglutination or lysis disqualifies the pair (Houston Zoo, 2020; Fowler & Mikota, 2006). Crossmatching should ideally be done in advance and repeated after 3 days of transfusions. Routine blood typing is not yet required. When emergency time is lacking or transfusions are repeated, diphenhydramine 0.5 mg/kg IM is given 30 minutes prior. Fever or rash is managed by slowing the rate and giving antipyretics or antihistamines, whereas anaphylaxis requires stopping the infusion (Houston Zoo, 2020; EAZA, 2020)."
+          },
+          {
+            "heading": "Administration Technique, Doses, and Limitations",
+            "body": "Blood products are infused IV through a blood filter (such as 20 drops/ml) to remove fibrin clots, using a 16–20G catheter at least 6 cm long in a large peripheral vein to prevent perivascular leakage and ear pinna sloughing (EAZA, 2020; Houston Zoo, 2020). The standard dose is 0.5–2 ml/kg IV (not exceeding 10 ml/kg/day), with the first 100 ml given slowly while monitoring heart rate, respiratory rate, and temperature. Whole blood is collected in 450 ml bags with CPDA-1 or ACD (or separated overnight without a centrifuge). Because human nucleoside analogues show unreliable success, Karikalan (2025) stresses early supportive therapy, though plasma cannot reverse established organ damage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-01",
+      "src_hash": "67e22100b5e2",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is fresh plasma preferred over frozen plasma for supplementing platelets in DIC caused by EEHV-HD?",
+        "options": [
+          "Frozen plasma completely loses albumin and cannot maintain colloid oncotic pressure",
+          "Freezing activates platelets, rendering them useless by the time of transfusion",
+          "Antibody titers to EEHV in frozen plasma drop to zero within the first eight hours",
+          "Frozen plasma cannot be infused through a blood filter or ear-vein catheter without spinning"
+        ],
+        "explanation": "According to EAZA (2020), freezing activates platelets and renders them useless in DIC like EEHV-HD, so fresh plasma (or PRP) is preferred for platelet support, while banked frozen plasma remains useful for emergency clotting factors and antibodies.",
+        "option_notes": [
+          "Incorrect: colloid proteins, clotting factors, and antibodies are preserved in frozen plasma.",
+          null,
+          "Incorrect: antibodies remain stable in frozen plasma for 1–7 years.",
+          "Incorrect: frozen plasma is also administered through a standard blood filter."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-02",
+      "src_hash": "94cc31b7296d",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Within what maximum timeframe after collection are whole blood and plasma considered 'fresh' (or eligible to be frozen as fresh-frozen plasma) per Houston Zoo?",
+        "options": [
+          "Within 2 hours of collection, after which all red cells lyse and fibrin precipitates",
+          "Within 24 hours if stored in a standard refrigerator without any anticoagulant",
+          "Within 48 hours at 1–6 °C if plasma is separated by overnight gravity settling",
+          "Within 8 hours of collection, after which labile clotting factors deteriorate"
+        ],
+        "explanation": "Per the Houston Zoo Protocol (2020), blood and plasma are considered 'fresh' only if administered or separated and frozen within 8 hours of collection, as labile clotting factors deteriorate after 8 hours.",
+        "option_notes": [
+          "Incorrect: the threshold for labile clotting factor preservation is 8 hours, not 2 hours.",
+          "Incorrect: blood clots without anticoagulant, and 24 hours exceeds the 8-hour fresh window.",
+          "Incorrect: 48 hours at 1–6 °C is the shelf life of non-frozen plasma, but labile factors decline after 8 hours.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-03",
+      "src_hash": "c42b0732a0a3",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which crossmatch is required before a whole-blood transfusion versus a plasma-only transfusion?",
+        "options": [
+          "Whole blood requires a major crossmatch (donor RBCs + recipient plasma), while plasma requires a minor crossmatch",
+          "Plasma requires a major crossmatch (donor RBCs + recipient plasma), while whole blood requires a minor crossmatch",
+          "Both require only rapid elephant ABO blood typing without mixing donor and recipient samples",
+          "Crossmatching is done only before the first transfusion, and repeat courses rely solely on donor CBC"
+        ],
+        "explanation": "Per Houston Zoo (2020) and Fowler & Mikota (2006), a minor crossmatch (donor serum/plasma + recipient RBCs) is used for plasma, and a major crossmatch (donor RBCs + recipient plasma) for whole blood; routine blood typing is not needed.",
+        "option_notes": [
+          null,
+          "Incorrect: the definitions of major and minor crossmatch are reversed.",
+          "Incorrect: elephant blood typing is not clinically required.",
+          "Incorrect: animals receiving repeated transfusions should be re-crossmatched after 3 days."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-04",
+      "src_hash": "0c8ae1b3b3c3",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What management does the Houston Zoo Protocol recommend if a calf develops fever or a rash during a plasma transfusion?",
+        "options": [
+          "Immediately increase the infusion rate to 10 ml/kg/hour to finish the bag faster",
+          "Switch to intra-arterial infusion into the ear artery without a blood filter",
+          "Slow the infusion rate and give antipyretics or antihistamines (stop immediately for anaphylaxis)",
+          "Discontinue all fluids and administer a double dose of ceftiofur sodium intramuscularly"
+        ],
+        "explanation": "Mild transfusion reactions such as fever or rash are managed by decreasing the transfusion rate and giving antipyretics or antihistamines; severe reactions like anaphylaxis require stopping the transfusion immediately (Houston Zoo, 2020; EAZA, 2020).",
+        "option_notes": [
+          "Incorrect: the infusion rate must be decreased, not increased, when a reaction occurs.",
+          "Incorrect: intra-arterial administration and omitting a filter are contraindicated.",
+          null,
+          "Incorrect: antibiotics do not treat transfusion reactions, and withholding fluids is harmful."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-05",
+      "src_hash": "d2247d539369",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What dose of plasma (or whole blood) and initial infusion rate are recommended by the Houston Zoo and EAZA protocols?",
+        "options": [
+          "0.5–2 ml/kg IV, with the first 100 ml given slowly while monitoring HR, RR, and temperature",
+          "20–40 ml/kg IV as a rapid 5-minute bolus without baseline vital-sign monitoring",
+          "5–10 ml/kg intramuscularly in the thigh every three days without fibrin filtration",
+          "0.05–0.1 ml/kg IV strictly after completing a full three-day course of ganciclovir"
+        ],
+        "explanation": "The standard dose for plasma or whole blood in EEHV-HD is 0.5–2 ml/kg IV (not exceeding 10 ml/kg/day); the first 100 ml must be infused slowly through a filter while monitoring heart rate, respiratory rate, and temperature (Houston Zoo, 2020; EAZA, 2020).",
+        "option_notes": [
+          null,
+          "Incorrect: 20–80 ml/kg applies to neonatal failure of passive transfer, not an acute EEHV-HD bolus.",
+          "Incorrect: blood products must be given IV through a filter, never IM.",
+          "Incorrect: the dose is 10–20× too low, and plasma is started early rather than after ganciclovir."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-06",
+      "src_hash": "3bd645d4e406",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which criteria must a blood or plasma donor meet for an EEHV-HD calf?",
+        "options": [
+          "Another calf under 2 years old with minimal antibody titers to avoid shock",
+          "Any elephant with a high hematocrit, even if actively viremic for EEHV",
+          "A healthy adult elephant with normal CBC/chemistry and negative blood EEHV qPCR",
+          "Strictly the calf's biological dam, as her plasma never carries isoantibodies"
+        ],
+        "explanation": "An eligible donor is a clinically healthy adult elephant with normal CBC and chemistry and no EEHV viremia on whole-blood qPCR at donation (Houston Zoo, 2020; EAZA, 2020). Fowler & Mikota (2006) also note that in neonates the dam is preferably avoided due to potential isoantibodies.",
+        "option_notes": [
+          "Incorrect: donors should be adults, and high EEHV antibody titers are desirable.",
+          "Incorrect: a viremic donor risks transmitting virus to the ill calf.",
+          null,
+          "Incorrect: maternal plasma may contain isoantibodies (Fowler & Mikota, 2006)."
+        ]
+      }
+    },
+    {
+      "id": "lsn:vet-eehv-20",
+      "src_hash": "14014a714a1d",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Antiviral Therapy: Doses, Routes, and Limitations",
+        "cards": [
+          {
+            "heading": "Famciclovir: Primary Antiviral, Dosing, and Routes",
+            "body": "Famciclovir is the primary antiviral used for EEHV in the United States: per the Houston Zoo Protocol (2020) and EAZA (2020), it is dosed at 15 mg/kg three times daily (TID, every 8 hours) orally or per rectum, tapering to twice daily (BID) once clinical signs improve and viral load declines (if compliance is poor, 15 mg/kg SID is preferred over none). Pharmacokinetics in Asian elephants confirmed therapeutic penciclovir levels peaking at about 1 hour (Fowler & Mikota, 2006). Because of its bitter taste, it is masked in flavored drinks or given rectally as a paste via a deep lubricated tube at least 1 hour before or after rectal fluids."
+          },
+          {
+            "heading": "Intravenous Ganciclovir and Weak Evidence for Acyclovir",
+            "body": "Ganciclovir (5 mg/kg IV BID, infused slowly over 1 hour in 1–2 L of 0.9% NaCl for at least 3 days) is elected in advanced stages when reduced intestinal absorption is expected (Houston Zoo, 2020; EAZA, 2020). It is IV-only and carries risks of hematologic toxicity and phlebitis (never intra-arterial; use a large-gauge peripheral catheter). Acyclovir (12–15 mg/kg IV, PO, or rectally BID; EAZA notes a survivor at 15 mg/kg BID) is rarely used in the US: elephant PK is unstudied, and equine oral bioavailability is only 1.5–2.8%. Facilities with calves stock a 3-day famciclovir supply (at least 500 g powder) and retain expired stock for emergencies."
+          },
+          {
+            "heading": "Why Antivirals Do Not Always Work: Kinase Divergence",
+            "body": "WOAH (2021) states that no vaccine or formal treatment is available for EEHV, and EAZA (2020) stresses that antiviral efficacy lacks hard proof even though all survivors received one of these drugs. The molecular limitation was introduced in lesson 15: EEHV thymidine kinase (TK, target of famciclovir/acyclovir) and conserved protein kinase (CPK, target of ganciclovir) share only 25% amino-acid identity with their HSV and HCMV orthologues; in vitro assays show TK is nearly inactive and CPK only weakly active. Moreover, antivirals cannot reverse existing organ damage, and clinical cases show poor, unreliable success with rising viral loads despite dosing (Karikalan, 2025)."
+          },
+          {
+            "heading": "Supportive Therapy: Fluids, NSAIDs, and Gastroprotectants",
+            "body": "Karikalan (2025) notes that early symptomatic and supportive therapy is more effective than antivirals alone. Core support includes rectal fluids (10–20 ml/kg, 3–4 times daily up to every 2 hours, holding the tail down at least 1 minute), IV Normosol (0.3–4 ml/kg) and hetastarch (0.25–0.5 ml/kg), intranasal oxygen (2–4 L/min), and antibiotics (ceftiofur 1.1–2.2 mg/kg IV SID). NSAIDs such as flunixin meglumine (0.25–0.5 mg/kg IV/IM) are given only to hydrated patients; in azotemia, clinicians switch to more selective meloxicam (0.03–0.06 mg/kg IV/IM). Gastroprotection includes omeprazole (0.7–1.4 mg/kg PO SID) and famotidine (0.5 mg/kg IV SID)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-01",
+      "src_hash": "6548d0b51bcf",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the standard starting famciclovir regimen for suspected or confirmed EEHV-HD in the Houston Zoo and EAZA protocols?",
+        "options": [
+          "5 mg/kg strictly intravenously twice daily for one day without tapering",
+          "45 mg/kg intramuscularly once a week for no more than three injections",
+          "15 mg/kg 3 times daily (TID) orally or rectally, tapering to BID on improvement",
+          "0.5 mg/kg subcutaneously every 4 hours together with a rectal saline enema"
+        ],
+        "explanation": "Per Houston Zoo (2020) and EAZA (2020), the standard famciclovir dose is 15 mg/kg 3 times daily (TID, every 8 hours) PO or per rectum, tapering to 15 mg/kg BID after clinical improvement and viral-load decline.",
+        "option_notes": [
+          "Incorrect: 5 mg/kg IV BID for at least 3 days is the ganciclovir regimen.",
+          "Incorrect: 45 mg/kg TID PO was used in a single acyclovir case report, not IM famciclovir.",
+          null,
+          "Incorrect: 0.5 mg/kg is the dose of famotidine or diphenhydramine, and rectal famciclovir must not coincide with rectal fluids."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-02",
+      "src_hash": "01e0d41d5086",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What timing rule is required when administering rectal famciclovir alongside rectal fluid therapy in a calf?",
+        "options": [
+          "Give famciclovir at least 1 hour before or 1 hour after rectal fluids",
+          "Dissolve famciclovir powder directly inside the full rectal water volume (10–20 ml/kg)",
+          "Place a dry tablet inside the rectum right after fluids without holding the tail down",
+          "Skip the rectal route entirely and switch to intra-arterial ear-vessel injection"
+        ],
+        "explanation": "Both Houston Zoo (2020) and EAZA (2020) specify administering rectal famciclovir at least 1 hour before or after rectal fluids so the fluid does not flush out the drug; the paste is instilled deeply via a lubricated tube and the tail is held down.",
+        "option_notes": [
+          null,
+          "Incorrect: a large rectal water bolus dilutes and flushes out the medication.",
+          "Incorrect: tablets are crushed into a paste, instilled deeply via tube, and the tail is held down.",
+          "Incorrect: intra-arterial injection is contraindicated, and rectal dosing is the main alternative when oral intake fails."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-03",
+      "src_hash": "2bf6f6d7c3a9",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When is intravenous ganciclovir (5 mg/kg IV BID) chosen, and what are its main adverse risks?",
+        "options": [
+          "For mild subclinical shedding; its primary adverse risks are hyperglycemia and seizures",
+          "In advanced stages with reduced intestinal absorption; risks include hematologic toxicity and phlebitis",
+          "For monthly prophylaxis in healthy calves; its main side effect is tusk enamel staining",
+          "Only for concurrent bacterial pneumonia; it frequently causes acute cecal perforation"
+        ],
+        "explanation": "Per EAZA (2020), ganciclovir (5 mg/kg IV BID over 1 hour in 1–2 L 0.9% NaCl, minimum 3 days per Houston Zoo) is considered in advanced disease when intestinal absorption is reduced; it must be infused into a large peripheral vein due to risks of hematologic toxicity and phlebitis.",
+        "option_notes": [
+          "Incorrect: ganciclovir is not used for subclinical shedding, and key risks are hematologic toxicity and phlebitis.",
+          null,
+          "Incorrect: ganciclovir is not used for routine prophylaxis.",
+          "Incorrect: it is an anti-herpesviral drug for EEHV, not an antibacterial agent."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-04",
+      "src_hash": "1ede3e5499fe",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What molecular factor helps explain why famciclovir, ganciclovir, and acyclovir do not reliably work in EEHV-HD?",
+        "options": [
+          "EEHV completely lacks any viral kinase genes in its entire 180-kbp DNA genome",
+          "EEHV TK and CPK share 100% identity with HSV kinases but are blocked by antibiotics",
+          "Live elephant cell cultures rapidly destroy all nucleoside analogues in the bloodstream",
+          "EEHV viral kinases TK and CPK share only 25% identity with HSV and HCMV orthologues"
+        ],
+        "explanation": "Although sequenced EEHVs encode TK and CPK, both share only 25% amino-acid identity with their HSV and HCMV orthologues; surrogate assays show TK is nearly inactive and CPK only weakly active, and WOAH (2021) notes no formal treatment is available.",
+        "option_notes": [
+          "Incorrect: sequenced EEHV types do encode both TK and CPK, but they are highly divergent.",
+          "Incorrect: amino-acid identity is only 25%, not 100%.",
+          "Incorrect: no continuous laboratory cell culture model exists for EEHV.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-05",
+      "src_hash": "ae5b622ab51b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which NSAID and prerequisite does the Houston Zoo Protocol specify when an EEHV-HD calf develops azotemia?",
+        "options": [
+          "Low-dose selective meloxicam (0.03–0.06 mg/kg IV or IM) in a hydrated patient",
+          "High-dose flunixin meglumine (2.5 mg/kg IV) while discontinuing all fluid therapy",
+          "High-dose oral phenylbutazone (10 mg/kg) without gastroprotectants or renal monitoring",
+          "All NSAIDs are strictly forbidden from day one even in well-hydrated calves"
+        ],
+        "explanation": "NSAIDs are given only to hydrated patients or those receiving fluids due to GFR and coagulation concerns; in persistent azotemia, flunixin is stopped and replaced after a washout with low-dose meloxicam (0.03–0.06 mg/kg IV/IM) alongside omeprazole and famotidine (Houston Zoo, 2020).",
+        "option_notes": [
+          null,
+          "Incorrect: high-dose flunixin without fluids worsens acute kidney injury.",
+          "Incorrect: high-dose phenylbutazone without gastroprotection is unsafe in azotemia.",
+          "Incorrect: NSAIDs are used for analgesia and secondary inflammation when the patient is hydrated."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-06",
+      "src_hash": "7dd3978066ef",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is acyclovir rarely used in US protocols (and not stocked at Houston Zoo) compared with famciclovir?",
+        "options": [
+          "Acyclovir causes immediate fatal coronary vasospasm in all Asian elephants",
+          "Acyclovir degrades in EDTA and is incompatible with any saline infusion",
+          "Elephant PK is unstudied for acyclovir, and equine oral bioavailability is 1.5–2.8%",
+          "Acyclovir targets only African EEHV2 and EEHV3 and cannot bind EEHV1"
+        ],
+        "explanation": "Per Houston Zoo (2020) and clinical case reports, famciclovir is the only antiviral with a published elephant pharmacokinetic study; acyclovir lacks elephant PK data and showed only 1.5–2.8% oral bioavailability in horses, though survivor cases at 15 mg/kg BID are reported.",
+        "option_notes": [
+          "Incorrect: no such coronary toxicity is described; the issue is unstudied PK and poor oral bioavailability.",
+          "Incorrect: acyclovir can be infused IV in compatible fluids.",
+          null,
+          "Incorrect: acyclovir targets viral TK just like famciclovir."
+        ]
+      }
     }
   ]
 }

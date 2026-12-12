@@ -1,0 +1,505 @@
+{
+  "lesson": {
+    "id": "lsn:vet-transport-11",
+    "interleave": true,
+    "title": "Транспортировка и адаптация слонов",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V11; собран из src:guide/eaza-2020-bpg, src:vet/fowler-mikota-2006-bms, src:vet/steel-1885-manual, src:guide/woah-2021-eehv"
+    },
+    "intro_cards": [
+      {
+        "heading": "Согласование, обучение и диета перед переездом",
+        "body": "По руководству EAZA (2020) перевозка слона проводится только с одобрения EEP/TAG после проверки здоровья, оформления разрешений CITES и TRACES и визита персонала. Принимающие киперы заранее работают со слоном на старом месте, а знакомые киперы сопровождают его в пути и остаются на адаптацию. За 1–6 недель слона добровольно приучают заходить в транспортный ящик и принимать ножные фиксаторы. При обычной перевозке сено дают в дороге, но при седации обязательна голодная диета (24–48 ч без корма), а с животным отправляют двухнедельный запас привычного корма."
+      },
+      {
+        "heading": "Контейнер, позиция тела, климат и маршрут",
+        "body": "Трейлер или контейнер изнутри усиливают стальным листом 6,4 мм, делают дренаж для мочи, впитывающую подстилку из песка или опилок и замки вне досягаемости хобота. В пути поддерживают температуру 13–21 °C (55–70 °F) и вентиляцию; при перевозке дольше 16 ч слона обязательно поят, а маршрут выбирают кратчайший, минуя крупные города и горы. Взрослые слоны способны развернуться даже в тесном ящике, тогда как молодым нужно место лечь и встать. При авиаперевозке по стандартам IATA седация опасна из-за падения давления на высоте, поэтому обязателен ветеринар."
+      },
+      {
+        "heading": "Исторические правила марша и отдыха (Steel, 1885)",
+        "body": "В XIX веке Джон Стил систематизировал армейские правила пеших переходов слонов. Выступать советовали за час до рассвета, но в холодную погоду и при ветре слоны быстро переохлаждаются и теряют силы, а вход разгорячённого слона в холодную реку вызывает тяжёлую скованность (chowrung). После болот и рек животных нельзя сразу гнать по каменистой дороге, пока не просохнут подошвы. На каждые десять слонов полагался один запасной, а параграф 1785 Бенгальского интендантского кодекса прямо запрещал вести на марше слона с натёртостями спины или больными ногами."
+      },
+      {
+        "heading": "Карантин, биобезопасность и сроки адаптации",
+        "body": "На новом месте слона помещают в карантин минимум на 30 дней (при необходимости с одним слоном-компаньоном, чтобы избежать стресса одиночества). Даже при наличии предтранспортных тестов в карантине берут кровь, смывы, а кал проверяют на паразитов и сальмонеллу еженедельно первые три недели, так как стресс переезда провоцирует бактерионосительство. По нормам WOAH больных EEHV изолируют без разлучения телят с матерью. В исследовании зоопарка Мюнстера после объединения слоних их поведение и уровень кортизола вернулись к исходным через несколько месяцев."
+      }
+    ],
+    "source_ids": [
+      "src:guide/eaza-2020-bpg",
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/steel-1885-manual",
+      "src:guide/woah-2021-eehv"
+    ],
+    "exercise_ids": [
+      "ex:vet-transport-11-01",
+      "ex:vet-transport-11-02",
+      "ex:vet-transport-11-03",
+      "ex:vet-transport-11-04",
+      "ex:vet-transport-11-05",
+      "ex:vet-transport-11-06"
+    ],
+    "exercise_support": {
+      "ex:vet-transport-11-01": [
+        {
+          "card": 0,
+          "quote": "Принимающие киперы заранее работают со слоном на старом месте, а знакомые киперы сопровождают его в пути и остаются на адаптацию. За 1–6 недель слона добровольно приучают заходить в транспортный ящик и принимать ножные фиксаторы."
+        }
+      ],
+      "ex:vet-transport-11-02": [
+        {
+          "card": 0,
+          "quote": "При обычной перевозке сено дают в дороге, но при седации обязательна голодная диета (24–48 ч без корма), а с животным отправляют двухнедельный запас привычного корма."
+        }
+      ],
+      "ex:vet-transport-11-03": [
+        {
+          "card": 1,
+          "quote": "В пути поддерживают температуру 13–21 °C (55–70 °F) и вентиляцию; при перевозке дольше 16 ч слона обязательно поят"
+        }
+      ],
+      "ex:vet-transport-11-04": [
+        {
+          "card": 1,
+          "quote": "При авиаперевозке по стандартам IATA седация опасна из-за падения давления на высоте, поэтому обязателен ветеринар."
+        }
+      ],
+      "ex:vet-transport-11-05": [
+        {
+          "card": 2,
+          "quote": "параграф 1785 Бенгальского интендантского кодекса прямо запрещал вести на марше слона с натёртостями спины или больными ногами."
+        }
+      ],
+      "ex:vet-transport-11-06": [
+        {
+          "card": 3,
+          "quote": "На новом месте слона помещают в карантин минимум на 30 дней (при необходимости с одним слоном-компаньоном, чтобы избежать стресса одиночества). Даже при наличии предтранспортных тестов в карантине берут кровь, смывы, а кал проверяют на паразитов и сальмонеллу еженедельно первые три недели, так как стресс переезда провоцирует бактерионосительство."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-transport-11-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.6.4 (Transportation): receiving keepers spend time at home institution; donating keepers accompany trip and stay for acclimatisation; voluntary crate training",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 8 (с. 86–88) & App. 15 (с. 543): acclimatization to trailer or crate may take 1–6 weeks",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/transport-and-adaptation-11"
+      },
+      "type": "single_choice",
+      "prompt": "Как по руководству EAZA (2020) и Fowler & Mikota организуют работу персонала и подготовку слона к переезду?",
+      "options": [
+        "Слона за сутки до выезда усыпляют эторфином и затаскивают в незнакомый ящик краном без участия прежних киперов",
+        "Принимающие киперы заранее работают со слоном на старом месте, а знакомые сопровождают его и остаются после переезда",
+        "Персонал принимающего зоопарка знакомится со слоном лишь через месяц после его разгрузки и окончания карантина",
+        "Всю подготовку ограничивают быстрым оформлением бумаг за день до отправки без приучения животного к контейнеру"
+      ],
+      "correct_index": 1,
+      "explanation": "EAZA требует, чтобы киперы принимающей стороны заранее освоили рутину ухода за слоном на старом месте, знакомые киперы сопровождали переезд и остались на адаптацию, а самого слона 1–6 недель добровольно приучали к ящику.",
+      "option_notes": [
+        "Силовая погрузка и наркоз без показаний повышают риск травм и осложнений.",
+        null,
+        "Предварительное знакомство персонала со слоном и его привычками обязательно до отъезда.",
+        "Приучение к контейнеру и ножным фиксаторам занимает от 1 до 6 недель."
+      ]
+    },
+    {
+      "id": "ex:vet-transport-11-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "App. 15 (с. 543–544): two-week supply of hay and grain accompanies elephant; hay provided periodically; fasting required if chemical immobilization/sedation used",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/transport-and-adaptation-11"
+      },
+      "type": "single_choice",
+      "prompt": "Когда перед транспортировкой применяют голодную диету (24–48 ч) и какой запас корма отправляют со слоном?",
+      "options": [
+        "Всех слонов строго лишают еды на пять суток до и после любого переезда, а сено закупают уже на новом месте",
+        "Перед погрузкой слону дают только солёную воду, а привычное зерно полностью меняют в день приезда",
+        "Сено в пути заменяют концентрированным сиропом, чтобы животное не могло мочиться внутри контейнера",
+        "При обычной поездке сено дают в пути, голодание нужно при седации, а с собой берут привычный корм на 2 недели"
+      ],
+      "correct_index": 3,
+      "explanation": "В обычной наземной перевозке без наркоза слона периодически кормят сеном, тогда как при седации или иммобилизации соблюдают стандартное предоперационное голодание (24–48 ч), а двухнедельный запас привычного корма нужен для плавного перехода.",
+      "option_notes": [
+        "Длительное голодание без показаний вызывает стресс и риск гипогликемии/колик.",
+        "Резкая смена рациона на фоне стресса переезда провоцирует колики.",
+        "Основой рациона остаётся грубый корм (сено), а в полу делают дренаж и подстилку для мочи.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-transport-11-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "App. 15 (с. 543–544) & гл. 8 (с. 87–88): temp 55–70 °F (13–21 °C), ventilation, urine drainage, bedding, water if trip >16 h",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/transport-and-adaptation-11"
+      },
+      "type": "single_choice",
+      "prompt": "Какие температурные и питьевые нормы установлены для трейлера при длительной наземной перевозке слона?",
+      "options": [
+        "Температура в кузове 13–21 °C (55–70 °F) с вентиляцией, а при поездке дольше 16 часов слона обязательно поят",
+        "Температура выше 35 °C без проветривания, чтобы слон потел, а воду полностью исключают на любые 48 часов",
+        "Охлаждение кузова до 0 °C на весь путь, чтобы животное стояло неподвижно и не расходовало кислород",
+        "Окна и люки наглухо заваривают без дренажа, а поение разрешают только спустя сутки после выгрузки"
+      ],
+      "correct_index": 0,
+      "explanation": "Согласно транспортным рекомендациям AZA/SSP (Приложение 15 F&M), в трейлере поддерживают 55–70 °F (13–21 °C) при хорошей вентиляции и дренаже мочи, а при дороге дольше 16 часов животному обязательно дают воду.",
+      "option_notes": [
+        null,
+        "Перегрев без вентиляции смертельно опасен, а длительное лишение воды ведёт к обезвоживанию и копростазу.",
+        "Слоны крайне чувствительны к переохлаждению, которое нарушает кровообращение.",
+        "Необходимы вентиляция, дренаж мочи и впитывающая подстилка (песок или опилки)."
+      ]
+    },
+    {
+      "id": "ex:vet-transport-11-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "App. 15 (с. 544) & гл. 8 (с. 87): IATA rules; sedatives + altitude lower blood pressure (fatal risk); veterinarian must accompany flight; adults can turn around even in tight crate",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/transport-and-adaptation-11"
+      },
+      "type": "single_choice",
+      "prompt": "Почему при авиаперевозке слона (по стандартам IATA) транквилизаторы представляют особую опасность и требуют врача на борту?",
+      "options": [
+        "Транквилизаторы на борту самолёта вызывают мгновенный рост бивней и разрушение стальных стенок ящика",
+        "Препараты полностью отключают обоняние слона, из-за чего он навсегда забывает своих киперов",
+        "Большинство седативов снижают артериальное давление, что на высоте усиливает риск фатальной гипотензии",
+        "Седативные средства при пониженном давлении в салоне самолёта замерзают в шприцах при +20 °C"
+      ],
+      "correct_index": 2,
+      "explanation": "Почти все применяемые транквилизаторы снижают артериальное давление, которое и так падает на большой высоте; у старых, ослабленных или сильно стрессированных слонов это сочетание может стать смертельным, поэтому рейс сопровождает ветеринар.",
+      "option_notes": [
+        "Риск связан с гемодинамикой (артериальным давлением), а не с ростом бивней.",
+        "Долговременная обонятельная память от седации не теряется.",
+        null,
+        "Опасность заключается в физиологическом действии препарата на сосудистый тонус на высоте."
+      ]
+    },
+    {
+      "id": "ex:vet-transport-11-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "basis": "full_text",
+          "evidence_note": "с. xlv–xlvii, l: Para. 1785 (elephants with galls not used on march); Para. 1791 (chowrung from chilling in rivers); marching 1h before dawn; dry feet after marshes",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/transport-and-adaptation-11"
+      },
+      "type": "single_choice",
+      "prompt": "Какое правило в отношении больных ног и натёртостей спины фиксировал Джон Стил (1885) при организации пеших маршей?",
+      "options": [
+        "Слонов с натёртостями спины нагружали вдвое тяжелее, чтобы быстрее дойти до ближайшего лагеря",
+        "Слонов с натёртостями и больными ногами запрещали вести на марше (§1785), а после воды давали подошвам просохнуть",
+        "Разгорячённых на переходе слонов сразу загоняли в ледяную реку для закаливания суставов и профилактики хромоты",
+        "Больные подошвы ежедневно срезали до крови перед выходом на каменистую дорогу в полуденный зной"
+      ],
+      "correct_index": 1,
+      "explanation": "Параграф 1785 кодекса предписывал не использовать слонов с натёртостями на марше (заменяя их верблюдами или волами), а сам Стил предупреждал о размягчении подошв после рек и риске скованности (chowrung) при охлаждении разгорячённого слона в воде.",
+      "option_notes": [
+        "Напротив, перегрузка и работа с натёртостями приводили к тяжёлым язвам и выходу из строя.",
+        null,
+        "Купание разгорячённого слона в холодной реке запрещалось §1791 из-за риска тяжёлого chowrung.",
+        "Слишком тонкий рог на камнях приводит к трещинам и абсцессам подошвы."
+      ]
+    },
+    {
+      "id": "ex:vet-transport-11-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "App. 13 (с. 535–536) & гл. 4 (с. 39): min 30-day quarantine (companion allowed); weekly fecal parasite & Salmonella checks for 3 weeks; Muenster cortisol normalized in several months",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Sanitary prophylaxis: isolate clinically ill elephants without separating calves from dams",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/transport-and-adaptation-11"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем в 30-дневном карантине повторяют анализы на сальмонеллу и паразитов первые три недели, даже если до переезда тесты были чистыми?",
+      "options": [
+        "Чтобы приучить слона спать стоя весь месяц без единой попытки лечь на бок в новом вольере",
+        "Потому что предтранспортные справки автоматически теряют силу через 12 часов после пересечения границы",
+        "Чтобы гарантированно заразить нового слона местными штаммами сальмонеллы для выработки иммунитета",
+        "Стресс переезда способен запустить скрытое выделение сальмонелл, не заметное при проверке до отправки"
+      ],
+      "correct_index": 3,
+      "explanation": "Приложение 13 F&M подчёркивает: стресс перевозки и смены обстановки способен спровоцировать бактериовыделение (например, Salmonella), которое не выявлялось до отъезда, поэтому в течение первых 3 недель карантина пробы кала исследуют еженедельно.",
+      "option_notes": [
+        "Нормальный сон на боку и комфорт — важная часть адаптации, а не ограничение.",
+        "Повторные анализы связаны с риском стресс-индуцированного выделения возбудителей, а не со сроком справок.",
+        "Цель карантина — не допустить заноса инфекций в резидентное стадо.",
+        null
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-transport-11",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Transport and Adaptation of Elephants",
+        "cards": [
+          {
+            "heading": "Approvals, Crate Training, and Pre-Move Diet",
+            "body": "Under EAZA guidelines (2020), elephant transport requires EEP/TAG approval, health screening, CITES and TRACES permits, and pre-move site visits. Receiving keepers work with the elephant at its home facility beforehand, while familiar keepers accompany the journey and stay for acclimatization. Over 1–6 weeks, the elephant is trained to enter the crate voluntarily and accept leg restraints. In routine transport hay is offered en route, whereas chemical sedation requires fasting (24–48 h without food); a two-week supply of familiar feed accompanies the elephant."
+          },
+          {
+            "heading": "Crate Design, Body Position, Climate, and Route",
+            "body": "Trailers and crates are reinforced inside with 6.4 mm steel sheeting, fitted with urine drainage, absorbent sand or sawdust bedding, and elephant-proof locks out of trunk reach. Temperature is kept at 13–21 °C (55–70 °F) with ventilation; water is mandatory on trips exceeding 16 hours, and routes avoid big cities and mountains. Adults can turn around even in tight crates, whereas young elephants need space to lie down and rise. Under IATA air rules, sedation risks fatal hypotension at altitude, requiring an accompanying veterinarian."
+          },
+          {
+            "heading": "Historical Rules of the March and Rest (Steel, 1885)",
+            "body": "In 1885, John Steel codified military rules for overland elephant marches. Columns started an hour before dawn, yet elephants chill rapidly in cold wind and lose strength, and entering cold rivers while overheated triggers severe stiffness (chowrung). After crossing marshes or rivers, elephants must not be marched over stony roads until their soles dry. One spare elephant was kept for every ten animals, and Paragraph 1785 of the Bengal Commissariat Code strictly forbade marching any elephant with back galls or sore feet."
+          },
+          {
+            "heading": "Quarantine, Biosecurity, and Adaptation Timelines",
+            "body": "Upon arrival, elephants enter quarantine for at least 30 days—potentially paired with a single companion to prevent isolation distress. Even with clean preshipment tests, quarantine requires bloodwork, swabs, and weekly fecal checks for parasites and Salmonella during the first three weeks because transport stress triggers shedding. Under WOAH rules, sick EEHV cases are isolated without separating calves from dams. In a Muenster Zoo study, behavior and cortisol levels returned to pre-introduction baselines within several months of herd integration."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to EAZA (2020) and Fowler & Mikota, how are staff coordination and elephant preparation organized before a move?",
+        "options": [
+          "The elephant is anesthetized with etorphine the day before and winched into an unfamiliar crate without keepers",
+          "Receiving keepers work with the elephant beforehand, while familiar keepers travel with it and stay for adaptation",
+          "Receiving zoo staff meet the elephant only a month after unloading once the quarantine period has completely ended",
+          "Preparation is limited to quick paperwork the day before departure with no voluntary crate acclimation"
+        ],
+        "explanation": "EAZA requires receiving keepers to learn the elephant's routines at its home facility in advance, familiar keepers to accompany the move and remain for acclimatization, and 1–6 weeks of voluntary crate training.",
+        "option_notes": [
+          "Forced loading and unnecessary anesthesia increase injury and medical risk.",
+          null,
+          "Prior keeper visits and familiarity with routines are required before the move.",
+          "Voluntary acclimation to the crate and leg restraints typically takes 1–6 weeks."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When is pre-transport fasting (24–48 h) applied, and what feed supply must travel with the elephant?",
+        "options": [
+          "All elephants are strictly starved for five days before and after any move, buying hay only upon arrival",
+          "Before loading the elephant receives only salt water, and grain is abruptly switched on the arrival day",
+          "Hay during transit is replaced with concentrated syrup so the elephant cannot urinate inside the crate",
+          "Routine trips provide hay en route, fasting applies if sedated, and a 2-week supply of familiar feed travels along"
+        ],
+        "explanation": "In routine non-sedated transport, hay is offered periodically en route, whereas fasting (24–48 h) applies when sedation or immobilization is used; a two-week supply of familiar hay and grain ensures a gradual diet transition.",
+        "option_notes": [
+          "Prolonged starvation without clinical indication increases stress and digestive risk.",
+          "Abrupt dietary changes during transport stress can trigger colic.",
+          "Hay remains the staple; crates rely on floor drainage and absorbent bedding for urine.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What temperature and watering standards apply to trailers during long overland elephant transports?",
+        "options": [
+          "Maintain 13–21 °C (55–70 °F) with ventilation, and provide drinking water if the trip exceeds 16 hours",
+          "Keep the trailer above 35 °C without airflow to induce sweating, and withhold water for any 48-hour trip",
+          "Chill the trailer to 0 °C throughout the trip so the elephant stands still and consumes less oxygen",
+          "Seal all vents and floor drains shut, offering water only twenty-four hours after unloading at the new zoo"
+        ],
+        "explanation": "Under AZA/SSP transport guidelines (F&M Appendix 15), trailers should maintain 55–70 °F (13–21 °C) with proper ventilation and urine drainage, and water must be offered on journeys longer than 16 hours.",
+        "option_notes": [
+          null,
+          "Overheating without ventilation is life-threatening, and prolonged water deprivation risks dehydration and impaction.",
+          "Elephants are highly susceptible to chilling, which impairs circulation.",
+          "Adequate ventilation, urine drainage, and absorbent bedding (sand or sawdust) are essential."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are tranquilizers particularly hazardous during air transport (IATA rules), requiring a veterinarian on board?",
+        "options": [
+          "Tranquilizers in flight trigger sudden tusk growth and cause the elephant to smash steel crate walls",
+          "Sedatives permanently erase the elephant's sense of smell so it fails to recognize its familiar keepers",
+          "Most sedatives lower blood pressure, which combines with high altitude to risk fatal hypotension",
+          "Sedative solutions freeze inside syringes at +20 °C whenever cabin air pressure drops during flight"
+        ],
+        "explanation": "Most tranquilizers lower blood pressure, compounding the natural pressure drop at high altitude; in old, sick, or severely stressed elephants this combination can be fatal, so a veterinarian must accompany the flight.",
+        "option_notes": [
+          "The hazard involves cardiovascular hemodynamics rather than tusk growth.",
+          "Long-term olfactory memory is not lost after sedation.",
+          null,
+          "The risk stems from physiological hypotension at altitude rather than drug freezing."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What rule regarding sore feet and back galls did John Steel (1885) record for organizing overland elephant marches?",
+        "options": [
+          "Elephants with back galls were loaded twice as heavily so they would reach the next camp sooner",
+          "Elephants with galls or sore feet were barred from marching (§1785), and soles had to dry after crossing rivers",
+          "Overheated elephants on the march were immediately driven into icy rivers to harden joints and prevent lameness",
+          "Sore soles were pared down to bleeding tissue every morning before marching on rocky roads at noon"
+        ],
+        "explanation": "Paragraph 1785 forbade marching elephants with galls or sore feet (substituting camels or bullock carts), and Steel warned against marching over hard roads right after rivers or chilling overheated elephants in cold water (chowrung).",
+        "option_notes": [
+          "Overloading animals with galls worsened ulceration and caused permanent disability.",
+          null,
+          "Chilling overheated elephants in cold rivers was prohibited (§1791) due to chowrung.",
+          "Thinning soles excessively before stony roads leads to bruises and abscesses."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-transport-11-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are Salmonella and parasite fecal tests repeated weekly during the first 3 weeks of a 30-day quarantine despite clean preshipment screens?",
+        "options": [
+          "To train the elephant to sleep standing up for a full month without lying on its side in the new barn",
+          "Because preshipment veterinary certificates automatically expire 12 hours after crossing any border",
+          "To deliberately infect the newly arrived elephant with local Salmonella strains to build immunity",
+          "Transport and quarantine stress can trigger latent shedding such as Salmonella missed before departure"
+        ],
+        "explanation": "F&M Appendix 13 emphasizes that transport and quarantine stress can provoke pathogen shedding (such as Salmonella) that was inapparent before shipping, so weekly fecal testing during the first 3 weeks is mandatory.",
+        "option_notes": [
+          "Normal lateral sleep and comfort are signs of healthy adaptation, not something to restrict.",
+          "Retesting addresses stress-induced shedding rather than certificate expiration hours.",
+          "Quarantine aims to prevent introducing pathogens to the resident herd.",
+          null
+        ]
+      }
+    }
+  ]
+}

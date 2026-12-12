@@ -1,0 +1,517 @@
+{
+  "lesson": {
+    "id": "lsn:vet-quarantine-13",
+    "interleave": true,
+    "title": "Карантин и профилактика зоонозов",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V13; собран из fowler-mikota-2006-bms (гл. 11, 14, 34, App. 13), eaza-2020-bpg (гл. 2.7, App. VII), woah-2021-eehv, steel-1885-manual"
+    },
+    "intro_cards": [
+      {
+        "heading": "Зачем нужен карантин и допустим ли компаньон",
+        "body": "Карантин новых слонов по рекомендациям AZA/SSP длится минимум 30 дней при полном физическом разобщении со стадом: исключают контакт с чужим кормом, подстилкой, навозом и мочой. Даже при чистых справках перед отправкой все анализы повторяют на месте, потому что стресс переезда и смены обстановки способен спровоцировать скрытое выделение возбудителей, например сальмонелл. Поскольку слоны тяжело переносят одиночество, допустимо поселить к новичку одного слона-компаньона, но тогда оба животных проходят карантин на равных условиях."
+      },
+      {
+        "heading": "Туберкулёз — главный зооноз и смывы из хобота",
+        "body": "Комплекс Mycobacterium tuberculosis — главный зооноз слонов, передающийся от человека к слону и обратно: в расследовании 1996 года после гибели двух слонов у 11 из 22 сотрудников выявили положительную кожную пробу, а у одного — активный туберкулёз с тем же штаммом. Золотым стандартом прижизненной диагностики служат посев и ПЦР серии из трёх утренних смывов из хобота (по 60–100 мл 0,9% физраствора) за семь дней до водопоя. Кожная проба неинформативна, а серология даёт ложноположительные результаты."
+      },
+      {
+        "heading": "Сальмонелла, EEHV и барьерная защита персонала",
+        "body": "В первые три недели карантина еженедельно исследуют кал на гельминтов и сальмонелл (они выделяются прерывисто при стрессе), а также проводят ПЦР и серологию на EEHV; больных герпесвирусом по WOAH (2021) изолируют, но телят не разлучают с матерью. Для персонала обязательны туберкулоцидные дезсредства, респираторы N-95 или HEPA (обычные хирургические маски не защищают), перчатки, отдельная спецодежда и гигиена рук. Ещё в 1885 году Джон Стил требовал изолировать больных, сжигать навоз и учитывать перенос заразы людьми."
+      },
+      {
+        "heading": "Категории риска при туберкулёзе, ретесты и эвтаназия",
+        "body": "По протоколу EAZA (Appendix VII) при контакте с туберкулёзом слона переводят в категорию B: немедленно берут бронхоальвеолярный лаваж (BAL) и тест IGRA, затем год делают тройные смывы раз в квартал и повторный BAL с IGRA через 12 месяцев. При положительном посеве или ПЦР (категория C) запрещают переезды, уведомляют власти и контактировавшие зоопарки. Лечение переводят под пожизненный контроль (категория D), а если терапия запрещена законом, штамм устойчив или курс невыполним, прибегают к эвтаназии."
+      }
+    ],
+    "source_ids": [
+      "src:vet/fowler-mikota-2006-bms",
+      "src:guide/eaza-2020-bpg",
+      "src:guide/woah-2021-eehv",
+      "src:vet/steel-1885-manual"
+    ],
+    "exercise_ids": [
+      "ex:vet-quarantine-13-01",
+      "ex:vet-quarantine-13-02",
+      "ex:vet-quarantine-13-03",
+      "ex:vet-quarantine-13-04",
+      "ex:vet-quarantine-13-05",
+      "ex:vet-quarantine-13-06"
+    ],
+    "exercise_support": {
+      "ex:vet-quarantine-13-01": [
+        {
+          "card": 0,
+          "quote": "Карантин новых слонов по рекомендациям AZA/SSP длится минимум 30 дней"
+        },
+        {
+          "card": 0,
+          "quote": "стресс переезда и смены обстановки способен спровоцировать скрытое выделение возбудителей, например сальмонелл"
+        },
+        {
+          "card": 0,
+          "quote": "допустимо поселить к новичку одного слона-компаньона, но тогда оба животных проходят карантин на равных условиях"
+        }
+      ],
+      "ex:vet-quarantine-13-02": [
+        {
+          "card": 1,
+          "quote": "Золотым стандартом прижизненной диагностики служат посев и ПЦР серии из трёх утренних смывов из хобота (по 60–100 мл 0,9% физраствора) за семь дней до водопоя. Кожная проба неинформативна, а серология даёт ложноположительные результаты."
+        }
+      ],
+      "ex:vet-quarantine-13-03": [
+        {
+          "card": 2,
+          "quote": "В первые три недели карантина еженедельно исследуют кал на гельминтов и сальмонелл (они выделяются прерывисто при стрессе)"
+        },
+        {
+          "card": 2,
+          "quote": "Для персонала обязательны туберкулоцидные дезсредства, респираторы N-95 или HEPA (обычные хирургические маски не защищают), перчатки, отдельная спецодежда"
+        }
+      ],
+      "ex:vet-quarantine-13-04": [
+        {
+          "card": 3,
+          "quote": "При положительном посеве или ПЦР (категория C) запрещают переезды, уведомляют власти и контактировавшие зоопарки. Лечение переводят под пожизненный контроль (категория D), а если терапия запрещена законом, штамм устойчив или курс невыполним, прибегают к эвтаназии."
+        }
+      ],
+      "ex:vet-quarantine-13-05": [
+        {
+          "card": 3,
+          "quote": "при контакте с туберкулёзом слона переводят в категорию B: немедленно берут бронхоальвеолярный лаваж (BAL) и тест IGRA, затем год делают тройные смывы раз в квартал и повторный BAL с IGRA через 12 месяцев."
+        }
+      ],
+      "ex:vet-quarantine-13-06": [
+        {
+          "card": 2,
+          "quote": "Ещё в 1885 году Джон Стил требовал изолировать больных, сжигать навоз и учитывать перенос заразы людьми."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-quarantine-13-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Appendix 13 (с. 535): minimum of 30 days quarantine; companion allowed and both treated as quarantined; repeat tests regardless of preshipment testing due to stress (e.g. Salmonella shedding)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/quarantine-and-zoonoses-13"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем в карантине (минимум 30 дней) повторяют анализы после переезда и как смягчают изоляцию?",
+      "options": [
+        "Чтобы удвоить объём прививок перед выпуском; компаньоном может быть только жираф или носорог",
+        "Потому что справки из других стран всегда поддельные; одиночество снимают круглосуточным шумом",
+        "Стресс переезда провоцирует выделение патогенов; слону можно дать компаньона в общий карантин",
+        "Чтобы дождаться смены всех моляров; на время карантина слона держат в воде без корма"
+      ],
+      "correct_index": 2,
+      "explanation": "Согласно Appendix 13 (Fowler & Mikota, 2006), стресс перевозки может вызвать выделение скрытых инфекций (например, сальмонелл), поэтому тесты повторяют на месте, а для социального комфорта допускают одного компаньона на общем карантине.",
+      "option_notes": [
+        "Вакцинация не заменяет диагностику, а компаньоном выступает другой слон того же хозяйства.",
+        "Повторные тесты нужны из-за физиологического влияния стресса, а не недоверия к документам.",
+        null,
+        "Смена зубов занимает годы, а лишать слона корма на 30 дней смертельно опасно."
+      ]
+    },
+    {
+      "id": "ex:vet-quarantine-13-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Appendix VII (с. 172–175): trunk wash (3 samples within 7 days, morning before water) for culture & PCR is gold standard; comparative skin test has no diagnostic value; DPP/serology not recommended routinely",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 13 (с. 183) & гл. 34: trunk wash ~60 ml sterile saline; 3 samples within 7 days; Michalak 1998 human-elephant TB",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/quarantine-and-zoonoses-13"
+      },
+      "type": "single_choice",
+      "prompt": "Почему для прижизненной диагностики туберкулёза у слонов используют три смыва из хобота за неделю?",
+      "options": [
+        "Выделение бактерий прерывисто, кожный тест неинформативен, а серология часто даёт ложный плюс",
+        "Потому что микобактерии живут только на кончике хобота и мгновенно гибнут в лёгких слона",
+        "Чтобы заменить культуральный посев на экспресс-тест мочи, который готов через две минуты",
+        "Потому что кожный тест вызывает у всех слонов немедленный отёк хобота и остановку дыхания"
+      ],
+      "correct_index": 0,
+      "explanation": "Трёхкратный утренний смыв из хобота за 7 дней (культура + ПЦР) учитывает прерывистое выделение микобактерий, тогда как кожная проба у слонов неинформативна, а иммунологические тесты дают много ложноположительных реакций.",
+      "option_notes": [
+        null,
+        "Основной очаг инфекции — лёгкие и лимфоузлы, а не дистальная кожа хобота.",
+        "Посев смыва из хобота занимает до 8–12 недель, а не две минуты.",
+        "Кожная проба у слонов непригодна из-за особенностей кожи, а не из-за удушья."
+      ]
+    },
+    {
+      "id": "ex:vet-quarantine-13-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Appendix 13 (с. 535): weekly fecal parasite & Salmonella cultures for first 3 weeks; гл. 11/14/34: tuberculocidal disinfectants, N-95/HEPA respirators, gloves, gowns",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/quarantine-and-zoonoses-13"
+      },
+      "type": "single_choice",
+      "prompt": "Какие анализы кала проводят в первые три недели карантина и какая защита обязательна для персонала?",
+      "options": [
+        "Однократный мазок на вирусы; персоналу достаточно обычной медицинской маски и уличной обуви",
+        "Только взвешивание помёта; дезинфекцию проводят обычным мылом без перчаток и спецодежды",
+        "Ежедневный тест мочи на сахар; сотрудники обязаны носить только каску и хлопковые перчатки",
+        "Еженедельно кал на паразитов и сальмонелл; туберкулоцидная обработка, N-95/HEPA, спецодежда"
+      ],
+      "correct_index": 3,
+      "explanation": "В первые 3 недели карантина еженедельно проверяют кал на паразитов и Salmonella (из-за прерывистого выделения), а персонал при риске зоонозов использует туберкулоцидные средства, респираторы N-95/HEPA, перчатки и отдельную спецодежду.",
+      "option_notes": [
+        "Обычная хирургическая маска не защищает от аэрозоля микобактерий, а однократный тест пропускает носительство.",
+        "Уличная одежда и мыло без дезсредств создают риск переноса возбудителей между вольерами.",
+        "Сахар в моче не заменяет бактериологический и паразитологический скрининг кала.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-quarantine-13-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Appendix VII (с. 178–179, Category C & D): positive PCR/culture -> no travel, notify authorities/past zoos; treatment -> Category D (never TB-free); euthanasia if treatment banned, resistant strain, or protocol impossible",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 11 & 34: isolate shedding/suspect elephants; balance social stress; euthanasia/culling if untreatable or regulatory mandate",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/quarantine-and-zoonoses-13"
+      },
+      "type": "single_choice",
+      "prompt": "Каковы действия по протоколу EAZA при подтверждённом туберкулёзе (категория C) и когда нужна эвтаназия?",
+      "options": [
+        "Слона сразу перевозят в общий зал с детьми, а антибиотики отменяют через три дня",
+        "Запрет переездов, уведомление властей; лечат с переводом в D или эвтаназия при резистентности",
+        "Ограничиваются сменой песка в вольере и не сообщают о диагнозе в прошлые зоопарки",
+        "Животное сразу выпускают в дикую природу, чтобы оно не заразило персонал питомника"
+      ],
+      "correct_index": 1,
+      "explanation": "При категории C переезды запрещают, оповещают ветвласти, персонал и прошлые/контактные зоопарки; возможна терапия по антибиотикограмме (пожизненная категория D) либо эвтаназия при запрете лечения, устойчивом штамме или невыполнимости курса.",
+      "option_notes": [
+        "Контакт с публикой и перевозки строго прекращают из-за высокого зоонозного риска.",
+        null,
+        "Обязательно уведомляют все учреждения, где слон находился или куда уезжали контактные животные.",
+        "Выпуск инфицированного животного в природу несёт угрозу дикой популяции."
+      ]
+    },
+    {
+      "id": "ex:vet-quarantine-13-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Appendix VII (с. 177–178, Category B): exposure within 5 years -> immediate BAL and IGRA, quarterly triple TW for 1 year, BAL + IGRA at 12 months before returning to Category A",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/quarantine-and-zoonoses-13"
+      },
+      "type": "single_choice",
+      "prompt": "Какую схему повторного тестирования (ретестов) предписывает EAZA для слона категории B после контакта с ТБ?",
+      "options": [
+        "Один мазок из уха через пять лет без каких-либо ограничений на перевозку в другие страны",
+        "Только ежегодное взвешивание и анализ крови на общий белок в течение одного месяца",
+        "Недельный курс витамина С и однократный смыв из хобота перед погрузкой в трейлер",
+        "Сразу BAL и IGRA, затем год тройных смывов раз в квартал и повторные BAL + IGRA через 12 мес."
+      ],
+      "correct_index": 3,
+      "explanation": "При контакте с инфицированным слоном, кипером или другим млекопитающим за последние 5 лет животному присваивают категорию B: делают BAL и IGRA сразу, год берут тройные смывы ежеквартально и повторяют BAL + IGRA через 12 месяцев.",
+      "option_notes": [
+        "Животным категории B запрещены переезды до завершения 12-месячного цикла отрицательных проверок.",
+        "Биохимия крови не выявляет выделение микобактерий в дыхательных путях.",
+        "Одного смыва и витаминов недостаточно: предыдущие отрицательные тесты теряют силу после контакта.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-quarantine-13-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "basis": "full_text",
+          "evidence_note": "гл. II (с. 49–50): isolation of affected/suspected animals, disinfection of saddlery, cremation of litter/carcases/excreta, change of station; attendants can convey disease; para. 1792 precautions",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/quarantine-and-zoonoses-13"
+      },
+      "type": "single_choice",
+      "prompt": "Какие меры профилактики заразных болезней в армейских частях сформулировал Джон Стил в 1885 году?",
+      "options": [
+        "Ставить больных ящуром быков рядом со слонами и хранить весь навоз внутри конюшни",
+        "Изоляция больных, сжигание навоза и подстилки, дезинфекция упряжи, защита персонала",
+        "Лечение сибирской язвы холодным купанием в общих прудах, где пьют здоровые слоны",
+        "Запрет на любую изоляцию и обязательный обмен сёдлами между разными отрядами"
+      ],
+      "correct_index": 1,
+      "explanation": "В руководстве 1885 года Стил предписывал изолировать больных и подозрительных, сжигать трупы, подстилку и навоз, обеззараживать упряжь, менять стоянку и помнить, что сами погонщики и врачи могут переносить заразу.",
+      "option_notes": [
+        "Напротив, Стил с возмущением приводил как грубую ошибку случай, когда больных ящуром быков «изолировали» среди слонов.",
+        null,
+        "Стил прямо запрещал поить слонов из пересыхающих водоёмов, загрязнённых скотом при сибирской язве.",
+        "Обмен необработанной упряжью — прямой путь распространения инфекции."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-quarantine-13",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Quarantine and Zoonosis Prevention",
+        "cards": [
+          {
+            "heading": "Why Quarantine Lasts ≥ 30 Days and Using a Companion",
+            "body": "Under AZA/SSP guidelines, quarantine for newly arrived elephants lasts at least 30 days with full physical separation from the resident herd, preventing contact with shared feed, bedding, feces, or urine. Even with clean preshipment records, all screening is repeated after arrival because transport stress can trigger shedding of latent pathogens such as Salmonella. Because elephants are highly social, a single companion may be housed with the newcomer, provided both animals are managed as quarantined."
+          },
+          {
+            "heading": "Tuberculosis as Top Zoonosis and Trunk Wash Testing",
+            "body": "Mycobacterium tuberculosis complex is the primary zoonotic concern in elephants, transmitting bidirectionally between humans and elephants: in a 1996 investigation after two elephant deaths, 11 of 22 handlers tested skin-positive and one developed active TB with a matching DNA fingerprint. The antemortem gold standard is mycobacterial culture and PCR of three morning trunk washes (60–100 ml sterile 0.9% saline each) collected over seven days before watering. Comparative skin testing is unreliable, and serology yields frequent false positives."
+          },
+          {
+            "heading": "Salmonella, EEHV, and Staff Biosecurity Barriers",
+            "body": "During the first three weeks of quarantine, weekly fecal samples are screened for parasites and Salmonella (which sheds intermittently under stress), alongside EEHV PCR and serology; WOAH (2021) requires isolating clinically ill elephants without separating calves from their dams. Staff must use tuberculocidal disinfectants, N-95 or HEPA respirators (surgical masks are inadequate), gloves, dedicated protective clothing, and handwashing. Already in 1885, John Steel mandated isolation, excreta cremation, harness disinfection, and staff hygiene."
+          },
+          {
+            "heading": "TB Risk Categories, Retesting, and Euthanasia",
+            "body": "Under EAZA guidelines (Appendix VII), elephants exposed to TB within five years enter Category B: immediate bronchoalveolar lavage (BAL) and IGRA, quarterly triple trunk washes for one year, and repeat BAL plus IGRA at 12 months. Culture- or PCR-positive animals (Category C) face travel bans and mandatory notification of authorities and prior facilities. Treated animals remain Category D (never considered TB-free) under lifelong monitoring, whereas euthanasia is chosen if treatment is illegal, resistant, or unfeasible."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are tests repeated during a ≥30-day quarantine after arrival, and how is isolation stress eased?",
+        "options": [
+          "To double vaccine doses before release; only a giraffe or rhino can serve as a companion",
+          "Because foreign health certificates are always fake; loneliness is eased with constant loud noise",
+          "Transport stress can trigger pathogen shedding; one companion elephant may share quarantine",
+          "To wait for molar replacement; the elephant is kept in water without feed during quarantine"
+        ],
+        "explanation": "Per AZA/SSP Appendix 13 (Fowler & Mikota, 2006), shipping stress may induce shedding of latent infections like Salmonella, so testing is repeated on site; a companion elephant may be paired provided both stay quarantined.",
+        "option_notes": [
+          "Vaccination does not replace diagnostic screening, and a conspecific elephant serves as companion.",
+          "Retesting addresses physiological stress-induced shedding rather than document fraud.",
+          null,
+          "Molar progression takes years, and withholding food for 30 days is fatal."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does antemortem TB screening rely on three trunk washes over one week rather than skin or blood tests?",
+        "options": [
+          "Shedding is intermittent, skin tests lack diagnostic value, and serology gives false positives",
+          "Because mycobacteria live only at the trunk tip and die immediately inside the lungs",
+          "To replace bacterial culture with a two-minute urine dipstick test",
+          "Because intradermal skin testing causes immediate trunk edema and fatal apnea in elephants"
+        ],
+        "explanation": "Three morning trunk washes within 7 days (for culture and PCR) account for intermittent shedding, whereas comparative skin testing has no diagnostic value in elephants and serology produces frequent false positives.",
+        "option_notes": [
+          null,
+          "Pulmonary parenchyma and bronchial lymph nodes are the primary infection sites.",
+          "Mycobacterial culture requires up to 8–12 weeks, not two minutes.",
+          "Elephant skin properties make intradermal testing unreliable, not fatal."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which fecal screens are done in the first three weeks of quarantine, and what PPE protects staff?",
+        "options": [
+          "A single ear swab for viruses; a standard surgical mask and street shoes suffice",
+          "Only weighing dung balls; cleaning with plain soap without gloves or coveralls",
+          "Daily urine sugar checks; staff wear only hard hats and cotton gloves",
+          "Weekly parasite and Salmonella screens; tuberculocidal agents, N-95/HEPA, dedicated gear"
+        ],
+        "explanation": "Fecal parasite exams and Salmonella cultures are performed weekly for the first 3 weeks (due to intermittent shedding), while staff biosecurity requires tuberculocidal disinfectants, N-95/HEPA respirators, gloves, and dedicated clothing.",
+        "option_notes": [
+          "Surgical masks do not protect against TB aerosols, and a single swab misses intermittent shedding.",
+          "Street clothes and non-tuberculocidal soap risk spreading pathogens across barns.",
+          "Urine glucose testing cannot replace bacteriological and parasitological screening.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does EAZA require for a confirmed TB-positive elephant (Category C), and when is euthanasia chosen?",
+        "options": [
+          "Immediate public contact with children and stopping antibiotics after three days",
+          "Travel ban and authority alerts; treatment (Category D) or euthanasia if banned or resistant",
+          "Merely changing enclosure sand without notifying authorities or previous zoos",
+          "Immediate release into the wild so the elephant cannot infect sanctuary staff"
+        ],
+        "explanation": "Category C triggers a travel ban and notifications to regulatory bodies and linked zoos; options are antibiogram-guided treatment (moving to lifelong Category D) or euthanasia if treatment is illegal, resistant, or unfeasible.",
+        "option_notes": [
+          "Public contact and transport are strictly halted due to high zoonotic risk.",
+          null,
+          "All facilities that housed or received contact animals must be notified.",
+          "Releasing an infected animal endangers wild populations."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What retesting schedule does EAZA mandate for Category B elephants after TB exposure?",
+        "options": [
+          "One ear swab after five years with no restrictions on international transport",
+          "Only annual weighing and serum total protein measurement for one month",
+          "A one-week course of vitamin C and a single trunk wash right before loading",
+          "Immediate BAL and IGRA, quarterly triple trunk washes for 1 year, then BAL + IGRA at 12 mo"
+        ],
+        "explanation": "Exposure within 5 years places elephants in Category B: immediate BAL and IGRA, followed by quarterly triple trunk washes for 12 months and a final BAL plus IGRA before returning to Category A.",
+        "option_notes": [
+          "Category B elephants are barred from traveling until completing the 12-month negative protocol.",
+          "Serum protein does not detect respiratory mycobacterial shedding.",
+          "Prior negative tests are void after exposure; one wash is insufficient.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-quarantine-13-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which contagious-disease control rules for military elephants did John Steel formulate in 1885?",
+        "options": [
+          "Isolating FMD-infected bullocks among elephants and storing all dung inside the shed",
+          "Isolating sick animals, burning dung and litter, disinfecting gear, and staff precautions",
+          "Treating anthrax with cold baths in shared ponds where healthy elephants drink",
+          "Banning all isolation and rotating saddles freely between different transport lines"
+        ],
+        "explanation": "In 1885, Steel advocated isolating affected or suspected elephants, cremating carcasses, bedding, and excreta, disinfecting saddlery, changing stations, and preventing attendants from transmitting disease.",
+        "option_notes": [
+          "Steel cited putting FMD-sick bullocks among elephants as a shocking example of mismanagement.",
+          null,
+          "Steel warned strictly against watering elephants at stagnant ponds contaminated by cattle.",
+          "Sharing uncleaned gear directly spreads contagious agents."
+        ]
+      }
+    }
+  ]
+}

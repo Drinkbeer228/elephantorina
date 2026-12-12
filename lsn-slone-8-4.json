@@ -1,0 +1,513 @@
+{
+  "lesson": {
+    "id": "lsn:slon-8-4",
+    "interleave": true,
+    "title": "Горонгоса: война, выживание и безбивневость",
+    "review": {
+      "status": "draft",
+      "notes": "Волна 5, этап 8 (охрана). Собран из poole-2022-gorongosa, stalmans-2019-gorongosa, branco-2020-hec (в издании Conservation Letters 2019), shaffer-2019-hec. Примечание: загруженный в блокнот источник Pečnerová/Gonçalves 2026 посвящён популяционной геномике 232 слонов, а не пчелиным изгородям и 69% блокировок, поэтому данные по экспериментальным барьерам взяты строго из Branco et al. (2019)."
+    },
+    "intro_cards": [
+      {
+        "heading": "Гражданская война и асимметричное восстановление",
+        "body": "До гражданской войны в Мозамбике (1977–1992) в нацпарке Горонгоса обитало около 2 200 слонов, а общая биомасса девяти крупных травоядных превышала 9 000 кг/км². За время войны погибло более 90% слонов: в 1994 году авиаучёт насчитал лишь 108 особей. С 2004 года при охране по проекту Горонгосы стадо росло на ~9% в год (до 2007) и на ~7% далее. Однако структура фауны осталась смещённой: к 2018 году водяные козлы (>55 000 особей) дали более 74% биомассы, тогда как доля слонов, гиппопотамов и буйволов упала с 89% до 23%."
+      },
+      {
+        "heading": "Безбивневые самки: отбор и генетика",
+        "body": "Избирательная охота ради слоновой кости изменила состав и облик популяции: среди слонов старше 35 лет преобладают самки, а самцов старше 50 лет не осталось. До войны безбивневыми были 18,5% (около 19%) взрослых самок, но среди пожилых выживших их доля подскочила до 62% (31% с двумя бивнями, 8% с одним), а среди рождённых в войну — до 42%. В первом и втором послевоенных поколениях дочерей безбивневость держится на уровне 33–35%, что связано с X-сцепленным доминантным признаком, летальным для самцов в утробе."
+      },
+      {
+        "heading": "Опыт Бранко: ульевые изгороди на реке Пунгуэ",
+        "body": "Южную границу парка образует река Пунгуэ, за которой в буферной зоне (5 333 км²) живут около 200 000 человек. В 2017 году Бранко и коллеги (Branco et al., 2019) проверили 13 заборов на 18 переправах, которыми пользовались 12 самцов с GPS-ошейниками. Ульевые изгороди (заселённость пчёлами достигла 94% за 7 недель) снизили шансы выхода слонов из парка на 95%, а перцовые — на 80%. Один забор из 15 ульев даёт 150–210 кг мёда и $150–315 дохода в год (в 2–4 раза выше минимальной годовой зарплаты в Мозамбике)."
+      },
+      {
+        "heading": "Парадокс гибридных заборов и пределы барьеров",
+        "body": "Вопреки гипотезе авторов, комбинированный «острый ульевой» забор сработал хуже чисто ульевого: тяжёлые ленты с маслом чили нельзя было туго натягивать между подвешенными ульями, они провисали, и слоны просто перешагивали через них. Кроме того, перекрытие части бродов удвоило нагрузку на открытые переправы (с 3,3 до 6,7 пересечений), хотя общее число выходов на участке упало более чем вдвое (с 67 до 32). По обзору Шаффер (2019), к безвредным отпугивателям слоны быстро привыкают, а электрозаборы ломают бивнями, не проводящими ток."
+      }
+    ],
+    "source_ids": [
+      "src:conservation/poole-2022-gorongosa",
+      "src:conservation/stalmans-2019-gorongosa",
+      "src:conservation/branco-2020-hec",
+      "src:conservation/shaffer-2019-hec"
+    ],
+    "exercise_ids": [
+      "ex:slon-8-4-01",
+      "ex:slon-8-4-02",
+      "ex:slon-8-4-03",
+      "ex:slon-8-4-04",
+      "ex:slon-8-4-05",
+      "ex:slon-8-4-06"
+    ],
+    "exercise_support": {
+      "ex:slon-8-4-01": [
+        {
+          "card": 0,
+          "quote": "За время войны погибло более 90% слонов: в 1994 году авиаучёт насчитал лишь 108 особей."
+        },
+        {
+          "card": 0,
+          "quote": "к 2018 году водяные козлы (>55 000 особей) дали более 74% биомассы, тогда как доля слонов, гиппопотамов и буйволов упала с 89% до 23%."
+        }
+      ],
+      "ex:slon-8-4-02": [
+        {
+          "card": 0,
+          "quote": "С 2004 года при охране по проекту Горонгосы стадо росло на ~9% в год (до 2007) и на ~7% далее."
+        },
+        {
+          "card": 1,
+          "quote": "среди слонов старше 35 лет преобладают самки, а самцов старше 50 лет не осталось."
+        }
+      ],
+      "ex:slon-8-4-03": [
+        {
+          "card": 1,
+          "quote": "До войны безбивневыми были 18,5% (около 19%) взрослых самок, но среди пожилых выживших их доля подскочила до 62% (31% с двумя бивнями, 8% с одним), а среди рождённых в войну — до 42%. В первом и втором послевоенных поколениях дочерей безбивневость держится на уровне 33–35%, что связано с X-сцепленным доминантным признаком, летальным для самцов в утробе."
+        }
+      ],
+      "ex:slon-8-4-04": [
+        {
+          "card": 2,
+          "quote": "Ульевые изгороди (заселённость пчёлами достигла 94% за 7 недель) снизили шансы выхода слонов из парка на 95%, а перцовые — на 80%. Один забор из 15 ульев даёт 150–210 кг мёда и $150–315 дохода в год (в 2–4 раза выше минимальной годовой зарплаты в Мозамбике)."
+        }
+      ],
+      "ex:slon-8-4-05": [
+        {
+          "card": 3,
+          "quote": "Вопреки гипотезе авторов, комбинированный «острый ульевой» забор сработал хуже чисто ульевого: тяжёлые ленты с маслом чили нельзя было туго натягивать между подвешенными ульями, они провисали, и слоны просто перешагивали через них."
+        }
+      ],
+      "ex:slon-8-4-06": [
+        {
+          "card": 3,
+          "quote": "перекрытие части бродов удвоило нагрузку на открытые переправы (с 3,3 до 6,7 пересечений), хотя общее число выходов на участке упало более чем вдвое (с 67 до 32). По обзору Шаффер (2019), к безвредным отпугивателям слоны быстро привыкают, а электрозаборы ломают бивнями, не проводящими ток."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-8-4-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/stalmans-2019-gorongosa",
+          "basis": "full_text",
+          "evidence_note": "Abstract & Results: populations declined >90%; waterbuck >55,000 (>74% biomass in 2018); elephant, hippo, and buffalo dropped from 89% of pre-war biomass to 23%",
+          "verified": false
+        },
+        {
+          "source_id": "src:conservation/poole-2022-gorongosa",
+          "basis": "full_text",
+          "evidence_note": "p. 1–2: ~2,200 pre-war (Tinley 1977), >90% extirpated during 1977–1992 civil war, 108 counted in 1994 aerial survey",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "В чём проявилась «асимметрия восстановления» фауны Горонгосы после гражданской войны 1977–1992 годов?",
+      "options": [
+        "Все слоны и буйволы восстановились за пять лет, а мелкие антилопы полностью вымерли из-за конкуренции",
+        "Биомассу вернули водяные козлы (>74%), а доля слонов, гиппопотамов и буйволов упала с 89% до 23%",
+        "Парк заселили исключительно азиатскими слонами, так как все местные африканские особи погибли в войну",
+        "Общая численность крупных травоядных осталась нулевой, несмотря на охрану с 2004 года"
+      ],
+      "correct_index": 1,
+      "explanation": "Стальманс и соавторы (2019) показали, что общая биомасса быстро выросла за счёт средних антилоп (водяные козлы >55 000 особей дали >74% биомассы в 2018 г.), тогда как мегатравоядные (слоны, гиппопотамы, буйволы) упали с 89% до 23%.",
+      "option_notes": [
+        "Напротив, именно мелкие и средние антилопы (водяной козёл) восстановились быстрее всех, а гиганты отстают.",
+        null,
+        "В Горонгосе восстанавливалась природная популяция африканских саванных слонов без завоза азиатских.",
+        "Общая биомасса в парке существенно восстановилась, но видовой состав сильно изменился."
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/poole-2022-gorongosa",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: 9% growth rate 1994–2007 and 7% thereafter; >35 yr heavily biased toward females, no males >50 yr",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "Какими темпами росло стадо слонов Горонгосы после войны и какой демографический след сохранился в старших классах?",
+      "options": [
+        "Менее 1% в год из-за вымирания самок; среди особей старше 35 лет остались только самцы",
+        "По 25% ежегодно благодаря массовому завозу слонов из Кении и Ботсваны после 1994 года",
+        "Темпы падали на 9% ежегодно из-за засух, и в парке не осталось ни одного взрослого животного",
+        "Рост ~9% (до 2007) и ~7% далее; среди слонов старше 35 лет перевес самок, нет самцов >50 лет"
+      ],
+      "correct_index": 3,
+      "explanation": "По индивидуальной регистрации (Poole & Granli, 2022) стадо росло на ~9% в год в 1994–2007 гг. и на ~7% далее (быстрее Амбосели за счёт обилия корма и перевеса самок), но среди слонов >35 лет преобладают самки и нет самцов старше 50 лет.",
+      "option_notes": [
+        "Охота за крупными бивнями выбила в первую очередь взрослых самцов, оставив преобладание самок.",
+        "Слонов в Горонгосу не завозили — рост обеспечило естественное размножение уцелевших 161+ особей.",
+        "Условия в Горонгосе, наоборот, способствовали высокой выживаемости телят и короткому интервалу родов.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/poole-2022-gorongosa",
+          "basis": "full_text",
+          "evidence_note": "Intro & Discussion: pre-war 18.5% (~19%) tuskless, older war survivors 62%, war-born 42%, post-war daughters 33–35%; X-linked dominant male-lethal trait",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "Почему после войны среди самок Горонгосы резко выросла доля безбивневых и почему признак почти не встречается у самцов?",
+      "options": [
+        "Отбор за бивни поднял долю до 62% у выживших (33–35% у дочерей); ген на X-хромосоме летален для самцов",
+        "Слонята теряли бивни из-за нехватки кальция в траве, а у самцов бивни отрастали обратно к 10 годам",
+        "Пограничники спиливали бивни всем новорождённым самкам, чтобы защитить их от браконьеров",
+        "Безбивневость определяется геном на Y-хромосоме и передаётся исключительно от отцов к дочерям"
+      ],
+      "correct_index": 0,
+      "explanation": "Селективный отстрел слонов с бивнями повысил долю безбивневых самок с 18,5% до 62% среди пожилых выживших и до 33–35% у их дочерей; наследование соответствует X-сцепленному доминантному признаку, летальному для самцов в утробе.",
+      "option_notes": [
+        null,
+        "Анализ дочерей показал устойчивую передачу признака (33–35% во втором поколении), что доказывает генетический отбор.",
+        "Речь идёт о врождённом отсутствии бивней, а не об искусственном спиливании.",
+        "У самцов (XY) нет второго нормального аллеля на X-хромосоме, поэтому доминантный мутантный вариант вызывает их гибель до рождения."
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/branco-2020-hec",
+          "basis": "full_text",
+          "evidence_note": "Abstract & Discussion: beehive fences reduced crossing odds by 95%, chili by 80%; 94% hive occupancy in 7 weeks; 15 hives yield 150–210 kg honey ($150–315/yr, 2–4x min wage)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "Какие результаты показали ульевые изгороди в эксперименте Бранко (2019) на границе Горонгосы по реке Пунгуэ?",
+      "options": [
+        "Пчёлы покинули ульи через неделю, а слоны стали выходить на поля в три раза чаще, чем до опыта",
+        "Ульи работали хуже пустых деревянных досок и приносили общинам только чистые убытки",
+        "Снизили шансы выхода на 95% (94% заселённости ульев) и принесли $150–315 в год за счёт мёда",
+        "Полностью остановили все переправы слонов по всей длине реки Пунгуэ без единого забора"
+      ],
+      "correct_index": 2,
+      "explanation": "Ульевые изгороди на переправах (заселённость пчёлами 94% за 7 недель) снизили шансы выхода слонов из парка на 95% (перцовые — на 80%), а 15 ульев давали 150–210 кг мёда ($150–315/год, в 2–4 раза выше минимальной зарплаты).",
+      "option_notes": [
+        "Близость воды реки Пунгуэ обеспечила 94% заселение ульев уже в первые 7 недель.",
+        "Ульевые изгороди стали лучшим вариантом и обеспечили общинам реальный доход от продажи мёда.",
+        null,
+        "Ограждения ставили выборочно на 13 ключевых переправах, чтобы не тратиться на сплошной забор."
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/branco-2020-hec",
+          "basis": "full_text",
+          "evidence_note": "Discussion: spicy beehive fences less consistent because heavier cotton/sisal chili ropes sagged when left looser between hives, allowing elephants to step over",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "Почему в опыте Бранко комбинированный «острый ульевой» забор оказался менее эффективным, чем обычный ульевой?",
+      "options": [
+        "Запах перца чили привлекал слонов как солёная приправа, заставляя их ломать ульи",
+        "Тяжёлые ленты с перцем нельзя было туго натягивать между ульями — они провисли, и слоны перешагнули",
+        "Пчёлы погибли от острого перца в первые же сутки, превратив ульи в пустые контрольные ящики",
+        "Местные жители разобрали комбинированные заборы на дрова ещё до начала эксперимента"
+      ],
+      "correct_index": 1,
+      "explanation": "По снимкам фотоловушек, сизалевые верёвки с пропитанной перцем тканью были слишком тяжёлыми; чтобы не перетягивать подвешенные ульи вбок, их оставили прослабленными, и слоны перешагивали через провисший шнур.",
+      "option_notes": [
+        "Перец чили сам по себе снижал шансы пересечения на 80%, проблема была в механике натяжения верёвки.",
+        null,
+        "Причина крылась в весе и провисании лент, а не в гибели пчёл.",
+        "Заборы обслуживали 6 нанятых мониторов из местных общин."
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/branco-2020-hec",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: unfenced crossings doubled from 3.3 to 6.7, total crossings fell >50% (67 to 32); habituation to harmless controls",
+          "verified": false
+        },
+        {
+          "source_id": "src:conservation/shaffer-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Electric fences & deterrents: elephants learn tusks do not conduct electricity and break fences; adapt to harmless light/acoustic deterrents",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "Какие пределы эффективности барьеров выявили наблюдения в Горонгосе и обзор Шаффер (2019)?",
+      "options": [
+        "Один макет без пчёл или фонарик гарантирует 100% защиту навсегда без привыкания слонов",
+        "Электрозабор отпугивает слонов навсегда, так как их бивни идеально проводят электрический ток",
+        "При частичном ограждении слоны никуда не смещаются и просто перестают питаться на год",
+        "Слоны смещаются на открытые броды (рост с 3,3 до 6,7), привыкают к муляжам и бьют ток бивнями"
+      ],
+      "correct_index": 3,
+      "explanation": "При ограждении части переправ в Горонгосе слоны вдвое чаще стали ходить через неограждённые точки (с 3,3 до 6,7, хотя общий итог упал с 67 до 32); к безвредным отпугивателям они привыкают, а электрозаборы ломают непроводящими ток бивнями.",
+      "option_notes": [
+        "К безвредным методам (контрольным доскам, звуку и свету) слоны быстро привыкают.",
+        "Напротив, бивни не проводят электрический ток, и слоны учатся ломать ими провода.",
+        "Закрытие одних проходов сместило часть активности на соседние неограждённые переправы.",
+        null
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-8-4",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Gorongosa: War, Survival, and Tusklessness",
+        "cards": [
+          {
+            "heading": "Civil War Collapse and Asymmetric Recovery",
+            "body": "Before Mozambique's civil war (1977–1992), Gorongosa National Park held roughly 2,200 elephants, and total biomass across nine large herbivores exceeded 9,000 kg/km². Over 90% of elephants were killed during the conflict, leaving only 108 counted in a 1994 aerial survey. Under restoration protection starting in 2004, the herd grew ~9% annually through 2007 and ~7% thereafter. Yet community structure shifted sharply: by 2018, waterbuck (>55,000 individuals) made up >74% of biomass, while elephants, hippos, and buffalo fell from 89% to 23%."
+          },
+          {
+            "heading": "Tuskless Females: Selection and Genetics",
+            "body": "Selective killing for ivory reshaped Gorongosa's demography and appearance: females dominate age classes over 35, and no males older than 50 remain. Prior to the war, 18.5% (~19%) of adult females were tuskless, whereas among older war survivors tusklessness jumped to 62% (31% two-tusked, 8% one-tusked), and 42% among war-born cohorts. Across first- and second-generation postwar daughters, tusklessness stays elevated at 33–35%, consistent with an X-linked dominant trait that is lethal to males in utero."
+          },
+          {
+            "heading": "Branco's Experiment: Beehive Fences on the Pungue",
+            "body": "The Pungue River forms Gorongosa's southern border with a 5,333-km² buffer zone housing ~200,000 people. In 2017, Branco et al. (2019) tested 13 fences across 18 river crossings used by 12 GPS-collared bulls. Beehive fences (reaching 94% hive occupancy within 7 weeks) reduced the odds of elephants exiting the Park by 95%, compared with 80% for chili fences. One 15-hive fence produces 150–210 kg of honey and $150–315 annually—2 to 4 times Mozambique's minimum annual wage."
+          },
+          {
+            "heading": "Hybrid Fence Paradox and Barrier Limits",
+            "body": "Contrary to expectations, combined 'spicy beehive' fences underperformed plain beehive fences: heavy chili-oil cotton strips could not be pulled taut between suspended hives, sagged, and let elephants step over. Moreover, blocking selected crossings doubled traffic at unfenced gaps (from 3.3 to 6.7 crossings), although total crossings across the study stretch fell by over half (67 to 32). As Shaffer et al. (2019) note, elephants quickly habituate to harmless deterrents and break electric wires using non-conductive tusks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did 'asymmetric recovery' manifest in Gorongosa's large-herbivore community after the 1977–1992 civil war?",
+        "options": [
+          "Elephants and buffalo recovered within five years while small antelopes went extinct",
+          "Waterbuck drove biomass recovery (>74%), while elephants, hippos, and buffalo fell from 89% to 23%",
+          "The park was restocked with Asian elephants because all local African elephants died",
+          "Total herbivore numbers stayed at zero despite restoration protection beginning in 2004"
+        ],
+        "explanation": "Stalmans et al. (2019) showed total biomass rebounded rapidly via mid-sized antelopes (waterbuck >55,000 accounted for >74% of biomass in 2018), whereas elephants, hippos, and buffalo dropped from 89% of pre-war biomass to 23%.",
+        "option_notes": [
+          "In reality, mid-sized antelopes rebounded fastest while mega-herbivores lagged behind.",
+          null,
+          "Gorongosa's recovery came from natural growth of surviving African savanna elephants.",
+          "Total large-herbivore biomass recovered substantially, though species composition shifted."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what rate did Gorongosa's elephants grow postwar, and what demographic scar persists in older classes?",
+        "options": [
+          "Under 1% per year as females died out; only old males survived past age 35",
+          "At 25% per year driven by mass translocations from Kenya and Botswana after 1994",
+          "Declining by 9% per year due to drought, leaving zero adult elephants in the park",
+          "~9% growth (to 2007) and ~7% after; females dominate >35 yr and no bulls >50 yr remain"
+        ],
+        "explanation": "Individual registration (Poole & Granli, 2022) revealed ~9% annual growth in 1994–2007 and ~7% thereafter, yet adults over 35 remain heavily female-biased with zero males over 50.",
+        "option_notes": [
+          "Ivory poaching selectively removed large tusked bulls, skewing older classes toward females.",
+          "No elephants were translocated into Gorongosa; growth came from surviving residents.",
+          "Favorable forage and protection supported rapid reproduction and low calf mortality.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did tusklessness surge among Gorongosa females after the war, and why is it almost absent in males?",
+        "options": [
+          "Ivory selection raised rates to 62% (33–35% in daughters); an X-linked trait kills males in utero",
+          "Calves lost tusks from low grass calcium, while males regrew tusks by age ten",
+          "Park rangers sawed off all newborn females' tusks to protect them from poachers",
+          "Tusklessness sits on the Y chromosome and passes strictly from fathers to daughters"
+        ],
+        "explanation": "Poaching pushed female tusklessness from 18.5% pre-war to 62% among older survivors and 33–35% in postwar daughters, matching an X-linked dominant male-lethal trait.",
+        "option_notes": [
+          null,
+          "Persistence at 33–35% across postwar daughters reflects heritable genetic selection.",
+          "Tusklessness in Gorongosa is congenital rather than caused by tusk trimming.",
+          "Males have only one X chromosome, so carrying the dominant variant is lethal before birth."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did beehive fences achieve in Branco et al.'s (2019) experiment along Gorongosa's Pungue River?",
+        "options": [
+          "Bees abandoned all hives in one week and elephants raided crops three times more often",
+          "Hives performed worse than blank wooden boards and caused pure financial losses",
+          "Cut exit odds by 95% (94% hive occupancy) and generated $150–315/yr from honey",
+          "Halted every elephant crossing along the entire Pungue River without building fences"
+        ],
+        "explanation": "Beehive fences at key crossings reached 94% occupancy in 7 weeks, cut river-crossing odds by 95% (vs 80% for chili), and yielded 150–210 kg of honey worth $150–315/yr (2–4x minimum wage).",
+        "option_notes": [
+          "Proximity to the Pungue River helped achieve 94% hive occupancy within 7 weeks.",
+          "Beehive fences outperformed controls and created substantial honey income.",
+          null,
+          "Discontinuous fences were placed selectively at 13 key crossings rather than along the entire border."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did combined 'spicy beehive' fences underperform plain beehive fences in Branco's experiment?",
+        "options": [
+          "Chili scent attracted elephants like salt licks and made them smash the hives",
+          "Heavy chili ropes could not be pulled taut between hives, sagged, and let elephants step over",
+          "Bees died from chili exposure on day one, turning hives into empty control boxes",
+          "Local villagers dismantled the combined fences for firewood before testing began"
+        ],
+        "explanation": "Camera traps showed the heavy chili-soaked cotton and sisal ropes had to be left looser to avoid pulling hanging hives sideways, allowing elephants to step over them.",
+        "option_notes": [
+          "Chili alone still cut crossing odds by 80%; the flaw was mechanical rope sag.",
+          null,
+          "The drop in performance came from rope weight and slack, not bee mortality.",
+          "Six salaried local monitors maintained the fences daily throughout the trial."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What barrier limitations were revealed by Gorongosa data and Shaffer et al.'s (2019) review?",
+        "options": [
+          "A wooden decoy or flashlight guarantees 100% protection forever without habituation",
+          "Electric fences permanently repel bulls because tusks conduct high-voltage current",
+          "Partial fencing stops all movement and forces elephants to fast for an entire year",
+          "Elephants shift to unfenced gaps (3.3 to 6.7), habituate to decoys, and break wires with tusks"
+        ],
+        "explanation": "Blocking some crossings doubled traffic at unfenced gaps (3.3 to 6.7, though total crossings fell 67 to 32); elephants also habituate to harmless deterrents and use non-conductive tusks to break electric wires.",
+        "option_notes": [
+          "Elephants rapidly habituate to harmless visual, acoustic, and decoy methods.",
+          "Tusks do not conduct electricity, enabling elephants to snap electric fence wires.",
+          "Partial barriers shifted some crossing pressure onto remaining unobstructed gaps.",
+          null
+        ]
+      }
+    }
+  ]
+}

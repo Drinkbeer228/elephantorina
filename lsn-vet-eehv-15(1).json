@@ -1,0 +1,545 @@
+{
+  "lesson": {
+    "id": "lsn:vet-eehv-15",
+    "interleave": true,
+    "title": "EEHV: типы вирусов, штаммы и геномика",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V15 (EEHV-2); собран из karikalan-2025-eehv, woah-2021-eehv, long-2016-eehv, hsu-2024-seroprevalence"
+    },
+    "intro_cards": [
+      {
+        "heading": "Место среди герпесвирусов и коэволюция с хоботными",
+        "body": "Эндотелиотропный герпесвирус слонов (EEHV) — двухцепочечный ДНК-вирус рода Proboscivirus, вызывающий острую геморрагическую болезнь (EEHV-HD). Официально его относят к подсемейству Betaherpesvirinae (вид Elephantid betaherpesvirus), однако из 35 общих коровых белков лишь терминаза (TER) имеет до 50% сходства с другими герпесвирусами, а центральный блок генов инвертирован на 40 т.п.н. Поэтому предложено новое подсемейство Deltaherpesvirinae (ещё не утверждено ICTV). Линия EEHV обособилась около 100 миллионов лет назад и прошла длительную коэволюцию с предками хоботных."
+      },
+      {
+        "heading": "Типы EEHV 1–7, видовая специфичность и две ветви",
+        "body": "Известны семь основных типов (видов) EEHV, разделённых на две древние ветви (разошлись 35–40 млн лет назад): AT-богатую (43% GC — EEHV1A, 1B, 2, 5, 6) и GC-богатую (EEHV3, 4, 7). У каждого вида слонов свои природные вирусы: EEHV1, EEHV4 и EEHV5 поражают азиатских слонов, тогда как EEHV2, EEHV3, EEHV6 и EEHV7 циркулируют у африканских (хотя EEHV3 отмечен и у отдельных азиатских слонов; в сводке WOAH упомянуты типы 1–6). Болезнь спорадична: в каждом хозяйстве свои штаммы."
+      },
+      {
+        "heading": "Подтипы 1A и 1B: почему 1A опаснее для телят",
+        "body": "Подтипы EEHV1A и EEHV1B — не разные виды, а химерные варианты одного вида. По консервативным генам POL, TER и HEL они различаются всего на ~3% нуклеотидов, однако 12 белков в трёх локусах (15 т.п.н.) расходятся на ~40% аминокислот. Кроме того, у EEHV1B отсутствует ингибиторный ген хемокина vCXCL1, который есть у остальных AT-вирусов. В клинической статистике (Houston Zoo, Karikalan 2025) EEHV1A лидирует по летальности (1A > 1B > 4 > 5), при этом от EEHV-HD погибало до 65% рождённых в неволе телят в Европе и Северной Америке (Karikalan 2025), а сами вспышки EEHV1A дают тяжёлые кровоизлияния в сердце."
+      },
+      {
+        "heading": "Геном ~180 т.п.н., гены-мишени и иммунитет стад",
+        "body": "Геномы AT-ветви имеют длину около 180 т.п.н. (у GC-вируса EEHV4 — 206 т.п.н.) и содержат 115–120 генов: 35 коровых и почти 60 уникальных, включая 24–28 генов семейства 7xTM (среди них vGPCR), мембранные vIgFam и захваченные у хозяина vOX2, vFUT9 и vGCNT1. Вирусные ферменты тимидинкиназа (TK) и протеинкиназа (CPK) совпадают с мишенями ацикловира и ганцикловира у HSV/HCMV лишь на ~25%. Тест LIPS (UC Davis, 2024) показал 98–100% серопозитивности взрослых слонов (98% к 1A; 98–100% к 2/3/6)."
+      }
+    ],
+    "source_ids": [
+      "src:vet/karikalan-2025-eehv",
+      "src:guide/woah-2021-eehv",
+      "src:vet/long-2016-eehv",
+      "src:vet/hsu-2024-seroprevalence"
+    ],
+    "exercise_ids": [
+      "ex:vet-eehv-15-01",
+      "ex:vet-eehv-15-02",
+      "ex:vet-eehv-15-03",
+      "ex:vet-eehv-15-04",
+      "ex:vet-eehv-15-05",
+      "ex:vet-eehv-15-06"
+    ],
+    "exercise_support": {
+      "ex:vet-eehv-15-01": [
+        {
+          "card": 0,
+          "quote": "из 35 общих коровых белков лишь терминаза (TER) имеет до 50% сходства с другими герпесвирусами, а центральный блок генов инвертирован на 40 т.п.н. Поэтому предложено новое подсемейство Deltaherpesvirinae (ещё не утверждено ICTV). Линия EEHV обособилась около 100 миллионов лет назад и прошла длительную коэволюцию с предками хоботных."
+        }
+      ],
+      "ex:vet-eehv-15-02": [
+        {
+          "card": 1,
+          "quote": "разделённых на две древние ветви (разошлись 35–40 млн лет назад): AT-богатую (43% GC — EEHV1A, 1B, 2, 5, 6) и GC-богатую (EEHV3, 4, 7). У каждого вида слонов свои природные вирусы: EEHV1, EEHV4 и EEHV5 поражают азиатских слонов, тогда как EEHV2, EEHV3, EEHV6 и EEHV7 циркулируют у африканских"
+        }
+      ],
+      "ex:vet-eehv-15-03": [
+        {
+          "card": 2,
+          "quote": "12 белков в трёх локусах (15 т.п.н.) расходятся на ~40% аминокислот. Кроме того, у EEHV1B отсутствует ингибиторный ген хемокина vCXCL1, который есть у остальных AT-вирусов. В клинической статистике (Houston Zoo, Karikalan 2025) EEHV1A лидирует по летальности (1A > 1B > 4 > 5), при этом от EEHV-HD погибало до 65% рождённых в неволе телят в Европе и Северной Америке (Karikalan 2025), а сами вспышки EEHV1A дают тяжёлые кровоизлияния в сердце."
+        }
+      ],
+      "ex:vet-eehv-15-04": [
+        {
+          "card": 3,
+          "quote": "Геномы AT-ветви имеют длину около 180 т.п.н. (у GC-вируса EEHV4 — 206 т.п.н.) и содержат 115–120 генов: 35 коровых и почти 60 уникальных, включая 24–28 генов семейства 7xTM (среди них vGPCR), мембранные vIgFam и захваченные у хозяина vOX2, vFUT9 и vGCNT1."
+        }
+      ],
+      "ex:vet-eehv-15-05": [
+        {
+          "card": 3,
+          "quote": "Вирусные ферменты тимидинкиназа (TK) и протеинкиназа (CPK) совпадают с мишенями ацикловира и ганцикловира у HSV/HCMV лишь на ~25%."
+        }
+      ],
+      "ex:vet-eehv-15-06": [
+        {
+          "card": 3,
+          "quote": "Тест LIPS (UC Davis, 2024) показал 98–100% серопозитивности взрослых слонов (98% к 1A; 98–100% к 2/3/6)."
+        },
+        {
+          "card": 1,
+          "quote": "Болезнь спорадична: в каждом хозяйстве свои штаммы."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-eehv-15-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Novel DNA Genomes: only TER reaches 50% aa identity; 40-kb inversion; evolved separately ~100 MYA; proposed Deltaherpesvirinae subfamily",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 286: Proboscivirus of Betaherpesvirinae; proposed Deltaherpesvirinae not yet officially adopted by ICTV; diverged millions of years ago",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Aetiology: family Herpesviridae, subfamily Betaherpesvirinae, genus Proboscivirus, species Elephantid betaherpesvirus",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-types-strains-genomics-15"
+      },
+      "type": "single_choice",
+      "prompt": "Почему EEHV предлагают выделить в новое подсемейство Deltaherpesvirinae и каково его происхождение?",
+      "options": [
+        "Он представляет собой штамм вируса простого герпеса человека, занесённый в зоопарках XX века",
+        "Обособился ~100 млн лет назад, имеет инверсию 40 т.п.н. и низкое сходство с другими герпесвирусами",
+        "Он содержит РНК вместо ДНК и полностью лишён общих коровых белков с герпесвирусами млекопитающих",
+        "Он произошёл от поксвируса грызунов менее тысячи лет назад и поражает только кожу хобота"
+      ],
+      "correct_index": 1,
+      "explanation": "EEHV коэволюционировал с предками хоботных около 100 млн лет; в его геноме центральный блок инвертирован на 40 т.п.н., а из 35 коровых белков лишь TER достигает 50% сходства с другими подсемействами.",
+      "option_notes": [
+        "Геномный анализ доказал древнюю коэволюцию с хоботными, а не недавний занос от человека.",
+        null,
+        "EEHV — двухцепочечный ДНК-вирус, имеющий 35 консервативных коровых генов герпесвирусов.",
+        "Поксвирус слонов (ортопоксвирус) — совершенно иной возбудитель."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-15-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 286: EEHV-1, 4, 5 in Asian elephants; EEHV-2, 3, 6, 7 in African elephants; AT-rich vs GC-rich branches",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Table 1 & Novel DNA Genomes: AT-rich branch (43% GC: 1A, 1B, 2, 5, 6) vs GC-rich branch (3, 4, 7) diverged 35–40 MYA",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Aetiology: EEHV1, 4, 5 Asian; EEHV2, 6 African; EEHV3 Asian and African",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-types-strains-genomics-15"
+      },
+      "type": "single_choice",
+      "prompt": "Как распределяются основные типы EEHV между видами слонов и какие две эволюционные ветви они образуют?",
+      "options": [
+        "Все семь типов циркулируют только у африканских слонов, а азиатские заражаются лишь в цирках",
+        "AT-ветвь включает только EEHV3 и EEHV4, а все остальные типы относятся к РНК-вирусам",
+        "У обоих видов циркулируют исключительно штаммы EEHV1A без разделения на AT- и GC-ветви",
+        "AT-ветвь (1A, 1B, 2, 5, 6) и GC-ветвь (3, 4, 7); 1, 4, 5 — азиатские, 2, 3, 6, 7 — африканские"
+      ],
+      "correct_index": 3,
+      "explanation": "Природными хозяевами EEHV1, 4 и 5 служат азиатские слоны, а EEHV2, 3, 6 и 7 — африканские (единичные случаи EEHV3 описаны и у азиатских); геномно они делятся на AT-богатую (1, 2, 5, 6) и GC-богатую (3, 4, 7) ветви.",
+      "option_notes": [
+        "Азиатские слоны имеют собственный набор древних эндемичных видов: EEHV1, EEHV4 и EEHV5.",
+        "Напротив, EEHV3, EEHV4 и EEHV7 составляют GC-богатую ветвь ДНК-вирусов.",
+        "У африканских слонов EEHV1 в природных образцах не обнаружен.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-15-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Novel DNA Genomes: 1A & 1B chimeric variants (~3% core divergence, 12 proteins in 15 kb differ by 40% aa); 1B lacks vCXCL1",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 286, 289: EEHV-1A and 1B show 15–40% variation in glycoprotein genes; more severe cardiac haemorrhages in EEHV1A",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-types-strains-genomics-15"
+      },
+      "type": "single_choice",
+      "prompt": "Чем химерные подтипы EEHV1A и EEHV1B отличаются друг от друга генетически и по тяжести болезни?",
+      "options": [
+        "12 белков в 15 т.п.н. различаются на ~40%, у 1B нет гена vCXCL1, а 1A смертельнее для телят",
+        "EEHV1B втрое крупнее по геному и поражает исключительно диких африканских самцов",
+        "У EEHV1A полностью отсутствуют гликопротеины оболочки, поэтому он не проникает в сосуды",
+        "EEHV1B вызывает 99% всех смертельных случаев, а EEHV1A всегда протекает бессимптомно"
+      ],
+      "correct_index": 0,
+      "explanation": "EEHV1A и 1B — химерные варианты с ~3% различий по коровым генам, но 40% расхождением в 12 белках (15 т.п.н.) и отсутствием vCXCL1 у 1B; в клинике EEHV1A преобладает и даёт более высокую летальность (1A > 1B > 4 > 5).",
+      "option_notes": [
+        null,
+        "Оба подтипа имеют ~180 т.п.н. и поражают азиатских слонов.",
+        "Оба подтипа кодируют оболочечные гликопротеины, включая gB и gH/gL.",
+        "Напротив, именно EEHV1A вызывает большинство летальных случаев EEHV-HD."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-15-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 286: EEHV genome (~180 kb) encodes ~115–120 genes, including 35 conserved core genes and nearly 60 novel genes",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Novel DNA Genomes: 180 kb (EEHV4 206 kb), 115–120 genes, 24–28 7xTM/vGPCR, vIgFam, captured cellular vOX2, vFUT9, vGCNT1",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-types-strains-genomics-15"
+      },
+      "type": "single_choice",
+      "prompt": "Каковы размер и генный состав генома EEHV AT-ветви и какие уникальные гены в нём обнаружены?",
+      "options": [
+        "Всего 15 т.п.н. и 10 генов, полностью скопированных из генома азиатского слона без коровых белков",
+        "Около 500 т.п.н. в виде кольцевой РНК с генами синтеза антибиотиков и гемоглобина",
+        "Около 180 т.п.н. и 115–120 генов: 35 коровых, 7xTM/vGPCR, vIgFam и захваченные vOX2, vFUT9",
+        "Ровно 35 генов без каких-либо вариабельных рецепторов или гликопротеинов оболочки"
+      ],
+      "correct_index": 2,
+      "explanation": "Геномы AT-ветви (~180 т.п.н., у EEHV4 — 206 т.п.н.) несут 115–120 генов: 35 коровых и ~60 уникальных, среди которых 24–28 генов 7xTM (включая vGPCR), vIgFam и захваченные у хозяина vOX2, vFUT9 и vGCNT1.",
+      "option_notes": [
+        "15 т.п.н. — это лишь суммарная длина трёх химерных локусов между 1A и 1B, а не весь геном.",
+        "Геном представлен линейной двухцепочечной ДНК длиной ~180–206 т.п.н.",
+        null,
+        "Напротив, гипервариабельные vGPCR1 и гликопротеины составляют почти половину уникальных генов."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-15-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Drug Treatment: viral TK and CPK (UL97 equivalent) have only 25% amino-acid identity to orthologues in HSV and HCMV",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 290: anti-herpes drugs show limited or unreliable efficacy due to sequence divergence of target kinases",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-types-strains-genomics-15"
+      },
+      "type": "single_choice",
+      "prompt": "Почему гены-мишени тимидинкиназа (TK) и протеинкиназа (CPK) EEHV ограничивают действие человеческих препаратов?",
+      "options": [
+        "По аминокислотной последовательности TK и CPK совпадают с мишенями у HSV/HCMV лишь на ~25%",
+        "Эти два фермента кодируются только у африканских штаммов, а у EEHV1A их нет вообще",
+        "Фамцикловир и ганцикловир блокируют только РНК-полимеразу и не действуют на ДНК-вирусы",
+        "Ферменты TK и CPK у EEHV совпадают с человеческим гемоглобином на 99% и связывают кислород"
+      ],
+      "correct_index": 0,
+      "explanation": "Хотя у всех секвенированных типов EEHV есть гены TK (мишень ацикловира/фамцикловира) и CPK (мишень ганцикловира), их аминокислотная идентичность ортологам HSV/HCMV составляет всего около 25%.",
+      "option_notes": [
+        null,
+        "Оба гена киназ присутствуют во всех секвенированных геномах EEHV, включая EEHV1A.",
+        "Аналоги нуклеозидов нацелены именно на ДНК-синтез герпесвирусов через активацию TK или CPK.",
+        "Речь идёт о дивергенции вирусных киназ от ортологов HSV и HCMV, а не о гемоглобине."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-15-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/hsu-2024-seroprevalence",
+          "basis": "full_text",
+          "evidence_note": "Table 2 & Conclusions: Asian (N=87) EEHV1A 98%, 1B 67%, 4 68%; African (N=106) EEHV2 100%, 3 98%, 6 99%; primary infection causes clinical disease",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Epidemiological Implications: sporadic rather than epidemic; each facility has its own strains",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-types-strains-genomics-15"
+      },
+      "type": "single_choice",
+      "prompt": "Что выявил серологический анализ LIPS (UC Davis, 2024) и молекулярное субтипирование штаммов в стадах?",
+      "options": [
+        "Антитела к EEHV есть менее чем у 5% слонов, а один штамм вызывает эпидемии между зоопарками",
+        "Положительны только самцы старше 20 лет, тогда как самки никогда не сталкиваются с вирусом",
+        "Африканские слоны полностью серонегативны ко всем типам EEHV и заражаются от азиатских",
+        "98–100% взрослых серопозитивны к ключевым типам, болезнь спорадична и в каждом стаде свои штаммы"
+      ],
+      "correct_index": 3,
+      "explanation": "По данным UC Davis (Hsu et al., 2024), 98% азиатских слонов имеют антитела к EEHV1A и 98–100% африканских — к EEHV2/3/6, а секвенирование показало, что болезнь спорадична и связана со своими штаммами в каждом стаде.",
+      "option_notes": [
+        "Исследование доказало обратное: почти все взрослые слоны инфицированы, а переноса одного штамма между зоопарками не выявлено.",
+        "Пол статистически не влияет на серопозитивность ни по одному из изученных типов EEHV.",
+        "У африканских слонов серопревалентность к EEHV2 (100%), EEHV3 (98%) и EEHV6 (99%) почти тотальна.",
+        null
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-eehv-15",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "EEHV: Virus Types, Strains, and Genomics",
+        "cards": [
+          {
+            "heading": "Place Among Herpesviruses and Co-Evolution with Proboscideans",
+            "body": "Elephant endotheliotropic herpesvirus (EEHV) is a double-stranded DNA virus of the genus Proboscivirus causing acute hemorrhagic disease (EEHV-HD). Officially placed in Betaherpesvirinae (species Elephantid betaherpesvirus), only one of its 35 shared core proteins (terminase, TER) reaches 50% identity with other herpesviruses, and its central core block is inverted by 40 kb. Researchers therefore proposed a fourth subfamily, Deltaherpesvirinae (not yet adopted by ICTV). The EEHV lineage diverged roughly 100 million years ago and co-evolved with proboscidean ancestors."
+          },
+          {
+            "heading": "EEHV Types 1–7, Host Specificity, and Two Branches",
+            "body": "Seven major EEHV types (species) form two ancient branches that diverged 35–40 million years ago: an AT-rich branch (43% GC: EEHV1A, 1B, 2, 5, 6) and a GC-rich branch (EEHV3, 4, 7). Each elephant species harbors its own natural viruses: EEHV1, EEHV4, and EEHV5 infect Asian elephants, whereas EEHV2, EEHV3, EEHV6, and EEHV7 circulate in African elephants (though EEHV3 has appeared in rare Asian cases; WOAH summaries list types 1–6). The disease is sporadic, with distinct strains per facility."
+          },
+          {
+            "heading": "Subtypes 1A and 1B: Why 1A Is Deadlier for Calves",
+            "body": "EEHV1A and EEHV1B are chimeric variants of one species rather than separate species. Across conserved POL, TER, and HEL loci they differ by only ~3% at the nucleotide level, yet 12 proteins across three loci (15 kb) diverge by ~40% in amino-acid sequence. Moreover, EEHV1B lacks an inhibitory vCXCL1 chemokine gene present in other AT-rich viruses. Clinically (Houston Zoo, Karikalan 2025), EEHV1A ranks highest in lethality (1A > 1B > 4 > 5), with EEHV-HD accounting for up to 65% of captive-born calf deaths in Europe and North America (Karikalan 2025), while EEHV1A outbreaks themselves cause severe cardiac hemorrhages."
+          },
+          {
+            "heading": "The ~180-kb Genome, Drug-Target Genes, and Herd Immunity",
+            "body": "AT-rich genomes span ~180 kb (GC-rich EEHV4 reaches 206 kb) and encode 115–120 genes: 35 core genes and nearly 60 novel genes, including 24–28 7xTM family members (such as vGPCR), vIgFam, and host-captured vOX2, vFUT9, and vGCNT1. Viral thymidine kinase (TK) and conserved protein kinase (CPK) share only ~25% amino-acid identity with HSV/HCMV orthologues targeted by acyclovir and ganciclovir. LIPS serosurveys (UC Davis, 2024) found 98–100% adult seropositivity (98% EEHV1A; 98–100% EEHV2/3/6)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is EEHV proposed as a new Deltaherpesvirinae subfamily, and what is its evolutionary origin?",
+        "options": [
+          "It is a human herpes simplex strain introduced in zoos during the twentieth century",
+          "It diverged ~100 MYA, carries a 40-kb inversion, and shares low identity with other subfamilies",
+          "It uses RNA instead of DNA and lacks any conserved core genes of mammalian herpesviruses",
+          "It jumped from rodent poxviruses less than a thousand years ago and infects only trunk skin"
+        ],
+        "explanation": "EEHV co-evolved with proboscideans for ~100 million years; its central core block is inverted by 40 kb, and only TER among 35 shared core proteins reaches 50% identity with other herpesvirus subfamilies.",
+        "option_notes": [
+          "Genomic analysis proved ancient proboscidean co-evolution rather than recent human transmission.",
+          null,
+          "EEHV is a double-stranded DNA virus retaining 35 conserved mammalian herpesvirus core genes.",
+          "Elephant pox is caused by an unrelated orthopoxvirus."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How are the main EEHV types distributed across elephant species, and which two branches do they form?",
+        "options": [
+          "All seven types occur only in African elephants, while Asian elephants catch them in circuses",
+          "The AT-rich branch contains only EEHV3 and EEHV4, while all other types are RNA viruses",
+          "Both species carry exclusively EEHV1A strains without any split into AT- or GC-rich branches",
+          "AT-rich (1A, 1B, 2, 5, 6) and GC-rich (3, 4, 7); 1, 4, 5 are Asian and 2, 3, 6, 7 are African"
+        ],
+        "explanation": "Asian elephants are natural hosts of EEHV1, 4, and 5, whereas African elephants harbor EEHV2, 3, 6, and 7 (rare EEHV3 cases occur in Asian calves); genomically they split into AT-rich and GC-rich branches.",
+        "option_notes": [
+          "Asian elephants carry their own ancient endemic species: EEHV1, EEHV4, and EEHV5.",
+          "In fact, EEHV3, EEHV4, and EEHV7 form the GC-rich branch of DNA probosciviruses.",
+          "EEHV1 has not been detected in natural African elephant samples.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the chimeric subtypes EEHV1A and EEHV1B differ genetically and in clinical severity?",
+        "options": [
+          "12 proteins in 15 kb differ by ~40%, 1B lacks vCXCL1, and 1A causes higher calf mortality",
+          "EEHV1B has a genome three times larger and infects exclusively wild African bulls",
+          "EEHV1A lacks all envelope glycoproteins and therefore cannot enter endothelial cells",
+          "EEHV1B accounts for 99% of fatal cases, whereas EEHV1A is always asymptomatic"
+        ],
+        "explanation": "EEHV1A and 1B are chimeras with ~3% core divergence but 40% amino-acid divergence across 12 proteins (15 kb) and deletion of vCXCL1 in 1B; clinically EEHV1A has higher lethality (1A > 1B > 4 > 5).",
+        "option_notes": [
+          null,
+          "Both subtypes are ~180 kb and infect Asian elephants.",
+          "Both subtypes encode envelope glycoproteins including gB and gH/gL.",
+          "On the contrary, EEHV1A drives the majority of fatal EEHV-HD cases."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the size and gene content of AT-rich EEHV genomes, and which novel genes do they carry?",
+        "options": [
+          "Only 15 kb and 10 genes copied directly from Asian elephant DNA without core proteins",
+          "Roughly 500 kb of circular RNA encoding antibiotic biosynthesis and hemoglobin genes",
+          "About 180 kb and 115–120 genes: 35 core, 7xTM/vGPCR, vIgFam, and captured vOX2, vFUT9",
+          "Exactly 35 core genes with no hypervariable receptors or envelope glycoproteins at all"
+        ],
+        "explanation": "AT-rich genomes (~180 kb; EEHV4 is 206 kb) carry 115–120 genes: 35 core genes and nearly 60 novel genes including 24–28 7xTM/vGPCR genes, vIgFam, and captured host genes vOX2, vFUT9, and vGCNT1.",
+        "option_notes": [
+          "15 kb is merely the combined length of the three chimeric loci between 1A and 1B.",
+          "EEHV genomes are linear double-stranded DNA of ~180–206 kb.",
+          null,
+          "Hypervariable vGPCR1 and novel glycoproteins make up nearly half of the unique genes."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do the drug-target genes TK and CPK in EEHV limit the efficacy of human antiherpesvirals?",
+        "options": [
+          "EEHV TK and CPK share only ~25% amino-acid identity with their HSV/HCMV orthologues",
+          "Both kinase genes exist only in African strains and are completely absent from EEHV1A",
+          "Famciclovir and ganciclovir inhibit only RNA polymerase and fail against DNA viruses",
+          "EEHV TK and CPK are 99% identical to elephant hemoglobin and bind oxygen instead"
+        ],
+        "explanation": "Although all sequenced EEHV types encode viral TK (target of acyclovir/famciclovir) and CPK (target of ganciclovir), both enzymes share only ~25% amino-acid identity with HSV and HCMV orthologues.",
+        "option_notes": [
+          null,
+          "Both kinase genes are present across all sequenced EEHV genomes, including EEHV1A.",
+          "Nucleoside analogues specifically block herpesviral DNA synthesis via TK or CPK activation.",
+          "The limitation stems from kinase sequence divergence from HSV/HCMV, not hemoglobin."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-15-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the UC Davis LIPS serosurvey (2024) and strain subtyping reveal about EEHV in elephant herds?",
+        "options": [
+          "Fewer than 5% carry antibodies, and a single strain causes epidemics moving between zoos",
+          "Only bulls over 20 years old test seropositive, while cows never encounter the virus",
+          "African elephants are completely seronegative to all EEHV types and catch them from Asians",
+          "98–100% of adults are seropositive to key types, disease is sporadic, and herds have own strains"
+        ],
+        "explanation": "UC Davis (Hsu et al., 2024) found 98% of Asian elephants seropositive for EEHV1A and 98–100% of Africans for EEHV2/3/6, while sequencing confirmed sporadic disease with facility-specific strains.",
+        "option_notes": [
+          "Surveillance showed near-universal adult exposure and no inter-facility strain spread.",
+          "Sex had no statistically significant effect on seropositivity for any EEHV type.",
+          "African elephants showed near-total seropositivity to EEHV2 (100%), EEHV3 (98%), and EEHV6 (99%).",
+          null
+        ]
+      }
+    }
+  ]
+}

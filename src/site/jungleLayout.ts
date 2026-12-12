@@ -2,9 +2,11 @@ import type { CastSide, NodeCastSlot } from './pathCast';
 
 export type PathBiome = 'jungle' | 'savanna';
 
+export const JUNGLE_COURSE_SLUG = 'veterinary';
 export const SAVANNA_COURSE_SLUG = 'slonovedenie';
 
 export function biomeForCourse(slug: string | undefined): PathBiome | null {
+  if (slug === JUNGLE_COURSE_SLUG) return 'jungle';
   if (slug === SAVANNA_COURSE_SLUG) return 'savanna';
   return null;
 }
@@ -33,10 +35,8 @@ const MODULE_1_BANK_OFFSETS: readonly number[] = [
 ];
 
 export function module1WaveOffset(globalIndex: number): number {
-  if (globalIndex >= 0 && globalIndex < MODULE_1_BANK_OFFSETS.length) {
-    return MODULE_1_BANK_OFFSETS[globalIndex]!;
-  }
-  return Math.round(Math.sin((globalIndex * Math.PI) / 3) * 60);
+  const safe = Math.max(0, Math.trunc(globalIndex));
+  return MODULE_1_BANK_OFFSETS[safe % MODULE_1_BANK_OFFSETS.length]!;
 }
 
 /**

@@ -105,13 +105,19 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .banner-main:hover{background:rgba(255,255,255,.08)}
 .banner-kicker{display:inline-flex;align-items:center;gap:5px;max-width:100%;color:rgba(255,255,255,.9);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
 .banner .bh{font-size:18px;font-weight:800;line-height:1.25;text-wrap:balance;text-align:left}
-.banner-guide{display:inline-flex;align-items:center;gap:8px;margin:10px 14px 10px 2px;padding:9px 14px;border-radius:14px;border:2px solid rgba(0,0,0,.18);border-bottom-width:4px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:12.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;flex:none;transition:background-color .15s,transform .08s}
+.banner-actions{display:flex;align-items:center;gap:6px;margin:10px 14px 10px 2px;flex:none}
+.banner-guide{display:inline-flex;align-items:center;gap:8px;margin:0;padding:9px 14px;border-radius:14px;border:2px solid rgba(0,0,0,.18);border-bottom-width:4px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:12.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;flex:none;transition:background-color .15s,transform .08s}
 .banner-guide:hover{background:rgba(255,255,255,.16)}
 .banner-guide:active{transform:translateY(2px);border-bottom-width:2px}
+.banner-whatsnew{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:14px;border:2px solid rgba(0,0,0,.18);border-bottom-width:4px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;flex:none;transition:background-color .15s,transform .08s}
+.banner-whatsnew:hover{background:rgba(255,255,255,.16)}
+.banner-whatsnew:active{transform:translateY(2px);border-bottom-width:2px}
 @media(max-width:460px){
   .banner-main{padding:10px 4px 10px 12px}
   .banner .bh{font-size:16px}
-  .banner-guide{padding:8px 10px;margin-right:10px;font-size:11.5px;gap:6px}
+  .banner-actions{margin-right:10px;gap:5px}
+  .banner-guide{padding:8px 10px;font-size:11.5px;gap:6px}
+  .banner-whatsnew{width:38px;height:38px}
 }
 .pathhead{padding:8px 14px;display:flex;flex-direction:column;gap:12px}
 .pathhead-main{flex:1;min-width:0}
@@ -615,6 +621,26 @@ h3{font-size:16px;margin:.8em 0 .3em}
 }
 .sheet-body{overflow:auto;overflow-wrap:anywhere}
 .sheet .btn{text-transform:none;letter-spacing:0}
+.changelog-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.changelog-item{padding:12px 2px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.changelog-item:first-child{border-top:0;padding-top:4px}
+.changelog-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.changelog-meta time{font-variant-numeric:tabular-nums}
+.changelog-kind.kind-content{color:var(--green-d)}
+.changelog-kind.kind-feat{color:var(--blue-d)}
+.changelog-kind.kind-fix{color:var(--terra-d)}
+.changelog-kind.kind-design{color:var(--gold-d)}
+[data-theme="dark"] .changelog-kind.kind-content{color:var(--green2)}
+[data-theme="dark"] .changelog-kind.kind-feat{color:var(--blue)}
+[data-theme="dark"] .changelog-kind.kind-fix{color:var(--terra)}
+[data-theme="dark"] .changelog-kind.kind-design{color:var(--gold)}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .changelog-kind.kind-content{color:var(--green2)}
+  [data-theme="auto"] .changelog-kind.kind-feat{color:var(--blue)}
+  [data-theme="auto"] .changelog-kind.kind-fix{color:var(--terra)}
+  [data-theme="auto"] .changelog-kind.kind-design{color:var(--gold)}
+}
+.changelog-text{margin:0;font-size:15px;line-height:1.42;color:var(--ink)}
 
 /* Навигатор разделов курса (по клику на баннер) */
 .sections-modal{display:flex;flex-direction:column;gap:12px;padding-top:6px}
@@ -664,10 +690,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .path .node.review.locked{filter:grayscale(.55);opacity:.55}
 @keyframes chest-hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-7px)}90%{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.path .node.chest.ready{animation:none}.banner{transition:none}}
-.to-top{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom));z-index:14;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:10px;height:0;padding-right:14px;pointer-events:none}
-.to-top button{pointer-events:auto;flex:none;width:52px;height:52px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--blue);font-size:24px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px var(--shadow)}
-.to-top button.to-bolus-btn{color:var(--green2)}
-@media(min-width:900px){.to-top{bottom:24px}}
+.to-bolus{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom));z-index:14;display:flex;align-items:flex-end;justify-content:flex-end;height:0;padding-right:14px;pointer-events:none}
+.to-bolus-btn{pointer-events:auto;flex:none;width:52px;height:52px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--green2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px var(--shadow)}
+@media(min-width:900px){.to-bolus{bottom:24px}}
 
 /* Игра «Кто это?» */
 .who-card{display:flex;align-items:center;gap:14px;padding:12px;margin:12px 0 20px;border-radius:18px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);text-decoration:none}

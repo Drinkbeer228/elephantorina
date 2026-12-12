@@ -17,6 +17,7 @@ import {
   computeUnitSignpostSpot,
   cubicBezierPoint,
   findRiverCrossings,
+  JUNGLE_COURSE_SLUG,
   module1TagOnRight,
   module1WaveOffset,
   savannaWaveOffset,
@@ -35,8 +36,8 @@ function sampleNodes(midX = 344): JungleNodeSpot[] {
 }
 
 describe('jungleLayout', () => {
-  it('places every Module 1 node cleanly on Left or Right Bank (no x=0 river center stranded nodes)', () => {
-    for (let i = 0; i < 15; i++) {
+  it('places every Module 1 / Jungle node cleanly on Left or Right Bank (no x=0 river center stranded nodes)', () => {
+    for (let i = 0; i < 50; i++) {
       const off = module1WaveOffset(i);
       assert.ok(Math.abs(off) >= 36, `Expected node ${i} to sit on left or right bank clearing, got ${off}`);
     }
@@ -180,6 +181,8 @@ describe('jungleLayout', () => {
   });
 
   it('maps course slugs cleanly to biomes and places all Module 2 Savanna nodes on clear left/right banks', () => {
+    assert.equal(biomeForCourse(JUNGLE_COURSE_SLUG), 'jungle');
+    assert.equal(biomeForCourse('veterinary'), 'jungle');
     assert.equal(biomeForCourse('who-is-the-elephant'), null);
     assert.equal(biomeForCourse('slonovedenie'), 'savanna');
     assert.equal(biomeForCourse('other-course'), null);

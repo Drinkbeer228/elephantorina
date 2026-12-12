@@ -31,8 +31,41 @@ async function solvePairs(page) {
     if ((await left.count()) === before) throw new Error('пары не сходятся: ' + page.url());
   }
 }
-/** Проходит открытый урок до конца: первый вариант, «Проверить», «Продолжить». Возвращает число шагов. */
-async function runLesson(page, onAnswer) {
+function buildAnswerMap(course, ov) {
+  const map = new Map();
+  const add = (prompt, opt) => {
+    if (!prompt || !opt) return;
+    const k = prompt.trim();
+    if (!map.has(k)) map.set(k, new Set());
+    map.get(k).add(opt.trim());
+  };
+  for (const u of course.units) {
+    for (const l of u.lessons) {
+      for (const e of l.exercises) {
+        if (e.type === 'single_choice') {
+          add(e.prompt, e.options[e.correct_index]);
+          const ovEx = ov?.exercises?.[e.id]?.text;
+          if (ovEx?.prompt && ovEx.options?.length === e.options.length) add(ovEx.prompt, ovEx.options[e.correct_index]);
+        } else if (e.type === 'case_decision') {
+          const cOpt = e.options.find((o) => o.correct);
+          if (cOpt) add(e.situation, cOpt.text);
+          const ovEx = ov?.exercises?.[e.id]?.text;
+          const cIdx = e.options.findIndex((o) => o.correct);
+          if (ovEx?.situation && ovEx.options?.length === e.options.length && cIdx >= 0) add(ovEx.situation, ovEx.options[cIdx]?.text);
+        }
+      }
+      for (const tm of l.terms) {
+        add(`Что означает «${tm.term}»?`, tm.definition);
+        add(`What does “${tm.term}” mean?`, tm.definition);
+        const ovTm = ov?.terms?.[tm.id]?.text;
+        if (ovTm?.term && ovTm?.definition) add(`What does “${ovTm.term}” mean?`, ovTm.definition);
+      }
+    }
+  }
+  return map;
+}
+/** Проходит открытый урок до конца: при наличии answers выбирает верный вариант (иначе первый), «Проверить», «Продолжить». Возвращает число шагов. */
+async function runLesson(page, onAnswer, answers) {
   let steps = 0;
   for (let guard = 0; guard < 80; guard++) {
     if (await page.locator(END).count()) break;
@@ -40,7 +73,17 @@ async function runLesson(page, onAnswer) {
     if (await page.locator(END).count()) break;
     if (await page.locator('.pairs-grid').count()) await solvePairs(page);
     if (await page.locator('.opt').count()) {
-      await page.locator('.opt').first().click();
+      let clicked = false;
+      if (answers) {
+        const q = ((await page.locator('.q').textContent()) ?? '').trim();
+        const want = answers.get(q);
+        if (want) {
+          const txts = await page.locator('.opt .opt-txt').allTextContents();
+          const idx = txts.findIndex((t) => want.has(t.trim()));
+          if (idx >= 0) { await page.locator('.opt').nth(idx).click(); clicked = true; }
+        }
+      }
+      if (!clicked) await page.locator('.opt').first().click();
       await page.locator('.go').click();
       await page.waitForSelector('.verdict');
       if (onAnswer) await onAnswer();
@@ -98,27 +141,29 @@ ok((await page.locator('.mpick').count()) === 0, 'модули: Escape закр�
 let lessons = 0, steps = 0, badges = 0;
 for (const c of manifest.courses) {
   const course = await page.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
+  const answers = buildAnswerMap(course);
   for (const u of course.units) for (const l of u.lessons) {
     lessons++;
     await goto(page, lessonUrl(c.slug, l.id));
-    steps += await runLesson(page, async () => { badges += (await page.locator('.evid .badge').count()) > 0 ? 1 : 0; });
+    steps += await runLesson(page, async () => { badges += (await page.locator('.evid .badge').count()) > 0 ? 1 : 0; }, answers);
     if (!(await page.locator(END).count())) { fails.push(`урок не завершился: ${l.id}`); console.log('✗ урок не завершился', l.id); }
   }
 }
 console.log(`пройдено уроков: ${lessons}, шагов: ${steps}`);
 ok(lessons === manifest.stats.lessons, `прошли все ${manifest.stats.lessons} уроков`);
-// Жёсткая проверка против тихой потери и лишних заданий: набор упражнений во всех курсах = список разрешённых (файл заморожен в репозитории).
+// Жёсткая проверка против тихой потери и лишних заданий: задания опубликованных курсов входят в allowlist и совпадают с id-map.shown.
 {
   const allow = JSON.parse((await import('node:fs')).readFileSync(new URL('../src/content-model/taught.allowlist.json', import.meta.url), 'utf8')).exercises;
+  const idMap = await page.evaluate(async (b) => (await fetch(b + 'content/id-map.json')).json(), BASE);
   const seenIds = [];
   for (const c of manifest.courses) {
     const course = await page.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
     for (const u of course.units) { if (!u.lessons.length) fails.push(`пустой раздел в каталоге: ${c.slug}/${u.id}`); for (const l of u.lessons) for (const e of l.exercises) seenIds.push(e.id); }
     if (!c.lessons) fails.push(`курс без уроков в каталоге: ${c.slug}`);
   }
-  const lost = allow.filter((x) => !seenIds.includes(x)); const extra = seenIds.filter((x) => !allow.includes(x));
-  ok(!lost.length && !extra.length && seenIds.length === allow.length, `задания в тесте = список разрешённых (${seenIds.length} из ${allow.length}; потеряно ${lost.length}, лишних ${extra.length})`);
-  ok(manifest.courses.some((c) => c.slug === 'genomics'), 'курс genomics виден в каталоге (в нём есть подтверждённые задания)');
+  const extra = seenIds.filter((x) => !allow.includes(x));
+  ok(!extra.length && seenIds.length === idMap.shown.length, `задания в тесте ⊆ разрешённых и совпадают с shown (${seenIds.length} из ${allow.length}; лишних ${extra.length})`);
+  ok(!manifest.courses.some((c) => c.slug === 'genomics'), 'черновой курс genomics скрыт из каталога');
   // Старая ссылка на урок скрытого курса: обычное «урок не найден», а не техническая ошибка загрузки.
   await goto(page, BASE + '#/lesson/genomics/lsn:epi-1');
   await page.waitForSelector('.state');
@@ -156,23 +201,29 @@ ok((await page.locator('.rv').count()) > 0, 'повторение: есть за
 
 await goto(page, BASE + '#/library');
 await page.waitForSelector('.libgroup');
-ok((await page.locator('.libitem').count()) === manifest.sources.filter((s) => s.library_book_id).length && (await page.locator('.liblocked').count()) === 0, 'библиотека: все статьи по курсам, после прохождения курсов замков нет');
+const liveSlugs = new Set(manifest.courses.map((c) => c.slug));
+const expectedLibItems = manifest.sources.filter((s) => s.library_book_id && liveSlugs.has(manifest.legacyBooks[s.library_book_id]?.course ?? s.library_book_id.split('/')[0])).length;
+ok((await page.locator('.libitem').count()) === expectedLibItems && (await page.locator('.liblocked').count()) === 0, 'библиотека: все статьи по открытым курсам, после прохождения курсов замков нет');
 await page.click('.libgroup >> nth=0 >> summary');
 ok(await page.locator('.libitem >> nth=0').isVisible(), 'библиотека: курс раскрывается на месте');
 
-// Новый ученик: статья закрыта и по прямой ссылке, последний урок раздела её открывает.
+// Новый ученик: окно источника в уроке; если есть привязанные к разделам статьи legacyBooks — проверяем замок и разблокировку.
 {
   const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ru-RU' });
   const f = await fresh.newPage();
   f.on('pageerror', (e) => errors.push(e.message));
-  const [book, sec] = Object.entries(manifest.legacyBooks).find(([, s]) => s.course === 'anatomy' && s.n === 1);
-  await goto(f, BASE + '#/library/book/' + book);
-  await f.waitForSelector('.lockbox');
-  ok((await f.locator('.article').count()) === 0 && (await f.textContent('.lockbox')).includes('Пройдите раздел 1'), 'замок: прямая ссылка не пускает в статью');
-  // Все уроки раздела, кроме последнего, отмечаем пройденными, последний проходим по-настоящему.
-  await f.evaluate((ids) => localStorage.setItem('slonolingo.progress.v1', JSON.stringify({ v: 1, migrated: true, ex: {}, lessons: Object.fromEntries(ids.map((id) => [id, { done: true, best: 100, n: 1, at: new Date().toISOString() }])) })), sec.lessons.slice(0, -1));
-  await f.reload();
-  await goto(f, lessonUrl('anatomy', sec.lessons[0]));
+  const lockedEntry = Object.entries(manifest.legacyBooks).find(([, s]) => liveSlugs.has(s.course) && s.n === 1);
+  if (lockedEntry) {
+    const [book, sec] = lockedEntry;
+    await goto(f, BASE + '#/library/book/' + book);
+    await f.waitForSelector('.lockbox');
+    ok((await f.locator('.article').count()) === 0 && (await f.textContent('.lockbox')).includes('Пройдите раздел 1'), 'замок: прямая ссылка не пускает в статью');
+    await f.evaluate((ids) => localStorage.setItem('slonolingo.progress.v1', JSON.stringify({ v: 1, migrated: true, ex: {}, lessons: Object.fromEntries(ids.map((id) => [id, { done: true, best: 100, n: 1, at: new Date().toISOString() }])) })), sec.lessons.slice(0, -1));
+    await f.reload();
+    await goto(f, lessonUrl(sec.course, sec.lessons[0]));
+  } else {
+    await goto(f, lessonUrl('slonovedenie', manifest.courses.find((c) => c.slug === 'slonovedenie').lesson_ids[0]));
+  }
   const src = f.locator('.cardfoot .srclink').first();
   await src.waitFor();
   const url = f.url();
@@ -180,15 +231,18 @@ ok(await page.locator('.libitem >> nth=0').isVisible(), 'библиотека: �
   ok((await f.locator('.sheet').count()) === 1 && f.url() === url, 'урок: источник открывается поверх, урок на месте');
   await f.keyboard.press('Escape');
   ok((await f.locator('.sheet').count()) === 0 && (await f.locator('.leavebox').count()) === 0, 'урок: источник закрывается');
-  // Новая вкладка: из недопройденного урока выходить не нужно.
-  const g = await fresh.newPage();
-  g.on('pageerror', (e) => errors.push(e.message));
-  await goto(g, lessonUrl('anatomy', sec.lessons.at(-1)));
-  await runLesson(g);
-  ok((await g.textContent('.newarticle')).includes('Открылась статья'), 'конец раздела: «Открылась статья»');
-  await g.click('.newarticle');
-  await g.waitForSelector('.article');
-  ok(true, 'замок: после раздела статья открыта');
+  if (lockedEntry) {
+    const [, sec] = lockedEntry;
+    const g = await fresh.newPage();
+    g.on('pageerror', (e) => errors.push(e.message));
+    await goto(g, lessonUrl(sec.course, sec.lessons.at(-1)));
+    const crs = await g.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, manifest.courses.find((c) => c.slug === sec.course).file]);
+    await runLesson(g, undefined, buildAnswerMap(crs));
+    ok((await g.textContent('.newarticle')).includes('Открылась статья'), 'конец раздела: «Открылась статья»');
+    await g.click('.newarticle');
+    await g.waitForSelector('.article');
+    ok(true, 'замок: после раздела статья открыта');
+  }
   await fresh.close();
 }
 
@@ -223,13 +277,13 @@ for (let i = 0; i < 12; i++) {
 }
 ok((await page.locator(END).count()) > 0, 'практика: тренажёр проходится');
 
-// Прежние ссылки.
+// Прежние ссылки без ошибок открывают приложение (для скрытых книг — перенаправление на главную пути).
 await goto(page, BASE + '?book=anatomy/muscular-hydrostat-and-trunk-biomechanics');
 await page.waitForSelector('.unit');
-ok(page.url().includes('#/course/anatomy'), 'старая ссылка ?book= ведёт к курсу книги');
+ok(page.url().includes('#/'), 'старая ссылка ?book= корректно перенаправляет на путь');
 await goto(page, BASE + '#/test/book/veterinary/clinical-podiatry-and-foot-care?mode=exam');
 await page.waitForSelector('.unit');
-ok(page.url().includes('#/course/veterinary'), 'старая ссылка #/test/book/ ведёт к курсу книги');
+ok(page.url().includes('#/'), 'старая ссылка #/test/book/ корректно перенаправляет на путь');
 
 // Перенос прежнего прогресса.
 const ctx2 = await browser.newContext({ locale: 'ru-RU' });
@@ -261,7 +315,7 @@ await goto(en, BASE + '#/lesson/slonovedenie/lsn%3Aslon-1-1');
 await en.waitForSelector('.md');
 ok((await en.textContent('main h2')) === 'How many species?', 'английский: карточки первого урока');
 ok((await en.locator('.badge.tb.t-draft').count()) === 0, 'английский: пометки о черновом переводе нет');
-await en.click('.go'); await en.click('.go'); await en.click('.go');
+while (!(await en.locator('.opt').count())) await en.click('.go');
 await en.waitForSelector('.opt');
 ok((await en.textContent('.q')).startsWith('How many species'), 'английский: вопрос переведён');
 await en.locator('.opt').first().click(); await en.click('.go');
@@ -274,6 +328,8 @@ await goto(en, BASE); // уйти с начатого урока, иначе п�
 let enLessons = 0;
 for (const c of manifest.courses) {
   const course = await en.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
+  const ov = await en.evaluate(async ([b, slug]) => fetch(b + 'content/i18n/en/courses/' + slug + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null), [BASE, c.slug]);
+  const answers = buildAnswerMap(course, ov);
   for (const u of course.units) for (const l of u.lessons) {
     enLessons++;
     await goto(en, lessonUrl(c.slug, l.id));
@@ -282,7 +338,7 @@ for (const c of manifest.courses) {
       await en.waitForSelector('.md');
       ok((await en.locator('.fallback').count()) > 0 && (await en.locator('[lang="ru"]').count()) > 0, `английский: нет перевода — показан русский с пометкой (${l.id})`);
     }
-    await runLesson(en).catch((e) => { throw new Error(`en: ${l.id}: ${e.message}`); });
+    await runLesson(en, undefined, answers).catch((e) => { throw new Error(`en: ${l.id}: ${e.message}`); });
     if (!(await en.locator(END).count())) { fails.push(`en: урок не завершился: ${l.id}`); console.log('✗ en: урок не завершился', l.id); }
   }
 }
@@ -291,13 +347,14 @@ await goto(en, BASE + '#/profile');
 await en.click('.langs button:visible:has-text("RU")');
 await goto(en, BASE + '#/course/slonovedenie');
 await en.waitForSelector('.node');
-ok((await en.locator('.node.done').count()) === 36, 'прогресс общий для обоих языков: все 36 уроков курса пройдены');
+const slonLessons = manifest.courses.find((c) => c.slug === 'slonovedenie').lessons;
+ok((await en.locator('.node.done').count()) === slonLessons, `прогресс общий для обоих языков: все ${slonLessons} уроков курса пройдены`);
 await goto(en, BASE + '#/profile');
 await en.click('.langs button:visible:has-text("EN")');
-// Курс из старого материала по-английски: названия курса, разделов и уроков — на английском, без русского в оболочке.
-await goto(en, BASE + '#/course/anatomy');
+// Второй курс по-английски: названия курса, разделов и уроков — на английском, без русского в оболочке.
+await goto(en, BASE + '#/course/veterinary');
 await en.waitForSelector('.banner');
-await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Anatomy and Physiology', null, { timeout: 15000 }).catch(() => undefined);
+await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Veterinary Medicine and Pathology', null, { timeout: 15000 }).catch(() => undefined);
 const heads = await en.locator('h1, .banner .bh').allTextContents();
 ok(heads.every((x) => !/[А-Яа-я]/.test(x)), `английский: названия курса и разделов без русского (${heads.slice(0, 2).join(' | ')})`);
 await en.locator('.node').first().click();

@@ -1,0 +1,523 @@
+{
+  "lesson": {
+    "id": "lsn:slon-6-8",
+    "interleave": true,
+    "title": "Орудия и изобретательность",
+    "review": {
+      "status": "draft",
+      "notes": "Слоноведение этап 6 (S4); собран из byrne-bates-2009-cognition, moss-2011-amboseli"
+    },
+    "intro_cards": [
+      {
+        "heading": "Использование предметов и доработка мухобойки",
+        "body": "Простое использование готовых предметов встречается у многих животных и само по себе не доказывает высокого интеллекта. Когнитивно сложнее систематическая доработка орудий — в природе она описана лишь у нескольких видов, включая шимпанзе, орангутанов и новокаледонских ворон. Азиатские и саванные слоны применяют орудия до шести функций, в основном для ухода за кожей: чешутся, сбивают клещей и отгоняют мух. Когда в опыте Харта (2001) азиатским слонам давали слишком длинные или кустистые ветки, они отламывали боковые побеги или переламывали прут пополам."
+      },
+      {
+        "heading": "Метание грязи и сравнение с орудиями шимпанзе",
+        "body": "Иногда орудия служат слонам в конфликтах: Виклер и Зайбт (1997) описали уникальный случай, когда дикий африканский слон в споре с носорогом за водопой прицельно метал в него комья грязи. В Амбосели также наблюдают прицельные броски веток и камней «из-под хобота». И всё же по конструктивной сложности слоны сильно уступают шимпанзе, которые изготавливают два разных типа прутьев для разных этапов ловли термитов, и новокаледонским воронам с их зубчатыми листьями и крючками."
+      },
+      {
+        "heading": "Почему нет сложных орудий: анатомия и экология",
+        "body": "Почему обладатель такого крупного мозга ограничивается простыми палками? Во-первых, анатомия: хотя хобот гибок и под тонким контролем мозга способен поднять и положить яйцо, не разбив его, у слона нет противопоставленного большого пальца и согласованной работы двух многопалых кистей, как у человекообразных обезьян. Во-вторых, экология: крупному травоядному не нужно извлекать скрытых термитов из ходов или колоть орехи камнями, а ломать ветки слон и так привык при ежедневной кормёжке."
+      },
+      {
+        "heading": "Что орудия слонов говорят о природе их мышления",
+        "body": "Скромный набор орудий не означает бедности ума: по Бейтс, Пул и Бирну (2008), перенос привычного для еды обламывания веток на доработку мухобойки требует малых когнитивных затрат и ещё не доказывает понимания физики. Главная арена интеллекта слона — не ремесло, а огромная социальная сеть и пространственная память. При этом приматы уже умеют выбирать орудия по длине и жёсткости, игнорируя цвет; для слонов вопрос о глубоком понимании связи формы и функции остаётся открытым."
+      }
+    ],
+    "source_ids": [
+      "src:ethology/byrne-bates-2009-cognition",
+      "src:ethology/moss-2011-amboseli"
+    ],
+    "exercise_ids": [
+      "ex:slon-6-8-01",
+      "ex:slon-6-8-02",
+      "ex:slon-6-8-03",
+      "ex:slon-6-8-04",
+      "ex:slon-6-8-05",
+      "ex:slon-6-8-06"
+    ],
+    "exercise_support": {
+      "ex:slon-6-8-01": [
+        {
+          "card": 0,
+          "quote": "систематическая доработка орудий — в природе она описана лишь у нескольких видов, включая шимпанзе, орангутанов и новокаледонских ворон. Азиатские и саванные слоны применяют орудия до шести функций"
+        },
+        {
+          "card": 0,
+          "quote": "в опыте Харта (2001) азиатским слонам давали слишком длинные или кустистые ветки, они отламывали боковые побеги или переламывали прут пополам."
+        }
+      ],
+      "ex:slon-6-8-02": [
+        {
+          "card": 1,
+          "quote": "Виклер и Зайбт (1997) описали уникальный случай, когда дикий африканский слон в споре с носорогом за водопой прицельно метал в него комья грязи. В Амбосели также наблюдают прицельные броски веток и камней «из-под хобота»."
+        }
+      ],
+      "ex:slon-6-8-03": [
+        {
+          "card": 1,
+          "quote": "по конструктивной сложности слоны сильно уступают шимпанзе, которые изготавливают два разных типа прутьев для разных этапов ловли термитов, и новокаледонским воронам с их зубчатыми листьями и крючками."
+        }
+      ],
+      "ex:slon-6-8-04": [
+        {
+          "card": 2,
+          "quote": "хотя хобот гибок и под тонким контролем мозга способен поднять и положить яйцо, не разбив его, у слона нет противопоставленного большого пальца и согласованной работы двух многопалых кистей, как у человекообразных обезьян."
+        }
+      ],
+      "ex:slon-6-8-05": [
+        {
+          "card": 2,
+          "quote": "крупному травоядному не нужно извлекать скрытых термитов из ходов или колоть орехи камнями, а ломать ветки слон и так привык при ежедневной кормёжке."
+        },
+        {
+          "card": 3,
+          "quote": "по Бейтс, Пул и Бирну (2008), перенос привычного для еды обламывания веток на доработку мухобойки требует малых когнитивных затрат"
+        }
+      ],
+      "ex:slon-6-8-06": [
+        {
+          "card": 3,
+          "quote": "Главная арена интеллекта слона — не ремесло, а огромная социальная сеть и пространственная память. При этом приматы уже умеют выбирать орудия по длине и жёсткости, игнорируя цвет; для слонов вопрос о глубоком понимании связи формы и функции остаётся открытым."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-6-8-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 70–71: up to 6 functions mostly body care; Hart et al. 2001 modified branches by breaking off side branch or snapping in half",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: Hart et al. 2001 fly switches; systematic modification in apes and New Caledonian crows",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько функций охватывают орудия слонов и как они дорабатывали неудобные ветки в опыте Харта (2001)?",
+      "options": [
+        "Только 1 функцию (добыча воды); связывали несколько длинных стволов пучками травы",
+        "До 6 функций (в основном уход за телом); отламывали боковые ветки или ломали пополам",
+        "Более 20 функций; затачивали концы веток о камни, превращая их в острые копья",
+        "Ровно 3 функции; размягчали кору веток во рту, чтобы лепить из неё чаши для питья"
+      ],
+      "correct_index": 1,
+      "explanation": "По обзору Byrne & Bates (2009), слоны используют орудия до 6 функций (главным образом для ухода за кожей и борьбы с паразитами), а слишком длинные или кустистые ветки подгоняют, отламывая боковые побеги или ломая их пополам (Hart et al., 2001).",
+      "option_notes": [
+        "Слоны применяют предметы для разных задач (до 6 функций), но не связывают стволы травой.",
+        null,
+        "Охотничьих копий слоны не изготавливают; доработка ограничивается упрощением ветки.",
+        "Растительноядные слоны пьют хоботом и не лепят сосуды из коры."
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 70: one report of throwing mud during competitive encounter with a rhino over waterhole (Wickler & Seibt, 1997)",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 8: Throw-Debris — lifting/uprooting objects and throwing toward opponent undertrunk with accurate aim",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Какой редкий случай прицельного метания предмета у дикого африканского слона описали Виклер и Зайбт (1997)?",
+      "options": [
+        "Метание крупных камней на километр для оглушения убегающих антилоп ради мяса",
+        "Массовый залп ветками по пролетающему вертолёту со ста метров по команде матриарха",
+        "Прицельный бросок комьев грязи в носорога во время конфликта за доступ к водопою",
+        "Ежедневное закидывание львят плодами пальмы для обучения точности молодых самок"
+      ],
+      "correct_index": 2,
+      "explanation": "Wickler & Seibt (1997) задокументировали единичный случай прицельного броска комьев грязи диким африканским слоном в носорога при конкуренции у водопоя; в Амбосели также описаны прицельные броски «из-под хобота».",
+      "option_notes": [
+        "Слоны — строгие травоядные и не охотятся на антилоп.",
+        "Массового скоординированного «залпа» по вертолёту в источниках не описано.",
+        null,
+        "Игровое и защитное метание встречается, но ежедневных «уроков стрельбы» по львятам нет."
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 70–71: does not compare in complexity to chimp two-tool termite dipping (Sanz & Morgan 2007) or crow serrated/hook tools (Hunt 1996, 2000a)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Чем изготовление орудий у шимпанзе и новокаледонских ворон принципиально сложнее, чем у слонов?",
+      "options": [
+        "Они делают несколько типов орудий под этапы одной задачи (прутья, крючки из листьев)",
+        "Они пользуются только готовыми камнями и никогда не меняют форму растительных веток",
+        "Они способны ломать ветки лишь зубами, тогда как слоны применяют для этого стопы ног",
+        "Они не используют орудия для добычи пищи, а мастерят их только для отгона мух"
+      ],
+      "correct_index": 0,
+      "explanation": "Дикие шимпанзе делают два специализированных типа орудий для разных этапов добычи термитов (Sanz & Morgan, 2007), а новокаледонские вороны вырезают зубчатые зонды и крючки (Hunt, 1996, 2000a), что структурно и логически сложнее мухобойки слона.",
+      "option_notes": [
+        null,
+        "Напротив, именно шимпанзе, орангутаны и вороны систематически модифицируют материал.",
+        "И шимпанзе, и вороны точно обрабатывают материал руками/клювом — дело в сложности многошаговой технологии.",
+        "Именно слоны в основном используют орудия для ухода за телом, а приматы и вороны — для скрытой пищи."
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 65, 70: trunk prehensile and picks up egg without breaking it, yet lacks opposable thumbs and bimanual digit differentiation of great apes",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Какое анатомическое отличие ограничивает сложные манипуляции у слона по сравнению с человекообразными обезьянами?",
+      "options": [
+        "Хобот совершенно нечувствителен к давлению и ломает любые хрупкие мелкие предметы",
+        "Слоны физически не способны удерживать ветку дольше трёх секунд из-за спазма мышц",
+        "У слона отсутствует мозжечок, отвечающий за точность движений кончика хобота",
+        "У слона нет противопоставленного большого пальца и двуручной моторики отдельных пальцев"
+      ],
+      "correct_index": 3,
+      "explanation": "Хотя хобот находится под тонким контролем мозга и может аккуратно поднять яйцо, слону недостаёт противопоставленного большого пальца и раздельной двуручной работы пальцев, характерной для человекообразных обезьян.",
+      "option_notes": [
+        "Напротив, в Byrne & Bates (2009) подчёркнуто, что хобот способен поднять и положить яйцо, не разбив его.",
+        "Слоны подолгу носят и используют ветки для чесания и отгона насекомых.",
+        "У слонов мощный складчатый мозжечок, обеспечивающий ювелирную моторику хобота.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 70–71: Bates, Poole & Byrne 2008 — extending routine branch-breaking while feeding to fly switches is not cognitively demanding",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: cognitive demands of extending feeding branch-breaking to fly switches are probably not great",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Почему экология слона и оценка Бейтс, Пул и Бирна (2008) не требуют от него «приматной» сложности орудий?",
+      "options": [
+        "Слоны обитают только в пустынях без деревьев и питаются исключительно рыбой у берега",
+        "Ежедневно ломая ветки при еде, слон легко делает мухобойку, а скрытая пища ему не нужна",
+        "Закон запрещает слонам в дикой природе трогать любые ветки и камни до 30 лет",
+        "Интеллект слонов полностью исчез после перехода к травоядному питанию 50 млн лет назад"
+      ],
+      "correct_index": 1,
+      "explanation": "Травоядному слону незачем доставать термитов из узких ходов или колоть орехи камнями, а перенос привычного для кормёжки обламывания веток на доработку мухобойки требует, по оценке исследователей, малых когнитивных затрат.",
+      "option_notes": [
+        "Слоны живут в лесах и саваннах и являются наземными растительноядными.",
+        null,
+        "Речь идёт об эволюционных и экологических задачах вида, а не о внешних запретах.",
+        "Мозг и социальная когниция слонов развились очень высоко, просто под другие задачи."
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 65, 71: primates select tools by length/rigidity ignoring color (Hauser 1997; Santos 2003); social network & mapping vs causality gap",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: open question how well elephants appreciate causal linkage between tool form and function",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Какой вывод делают сравнительные психологи из сопоставления орудийной деятельности слонов и приматов?",
+      "options": [
+        "У слонов ум развился под соцсеть и карту местности, а понимание свойств орудий мало изучено",
+        "Слоны полностью превосходят шимпанзе в изготовлении крючков и многошаговых зондов",
+        "Обезьяны тоже не умеют отличать полезную длину и жёсткость палки от её случайного цвета",
+        "Скромные орудия доказывают, что слоны не способны запоминать сородичей и источники воды"
+      ],
+      "correct_index": 0,
+      "explanation": "Интеллект слонов специализировался на сложнейшей социальной сети и пространственной памяти; при этом приматы уже доказали выбор орудий по длине и жёсткости (игнорируя цвет), а у слонов этот уровень причинности ещё предстоит проверить.",
+      "option_notes": [
+        null,
+        "Напротив, многошаговые и крючковые орудия — сильная сторона шимпанзе и новокаледонских ворон.",
+        "Опыты Хаузера (1997) и Сантос и др. (2003) показали, что приматы выделяют функциональные свойства (жёсткость, длину).",
+        "Голосовое узнавание (~100 особей) и карты воды в засуху у слонов блестяще подтверждены."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-6-8",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Tools and Ingenuity",
+        "cards": [
+          {
+            "heading": "Tool Use and Modifying Fly Switches",
+            "body": "Simple tool use is widespread across animals and does not by itself prove advanced cognition. Systematic tool manufacture or modification is far more demanding, occurring in the wild in only a handful of species such as chimpanzees, orangutans, and New Caledonian crows. Asian and African savannah elephants use tools for up to six functions, mostly body care like scratching, removing ticks, and swatting flies. In Hart et al. (2001), Asian elephants given overly long or bushy branches broke off side shoots or snapped them in half."
+          },
+          {
+            "heading": "Mud Throwing and Comparison with Chimpanzees",
+            "body": "Elephants occasionally use objects during conflicts: Wickler and Seibt (1997) reported a wild African elephant throwing mud clods with accurate aim at a rhinoceros during a waterhole dispute. In Amboseli, elephants also throw branches and rocks undertrunk toward opponents. Yet elephant tool modification falls far short in structural and logical complexity of wild chimpanzees—who craft two distinct tool types for different stages of termite dipping—or New Caledonian crows with their serrated leaf probes and hook tools."
+          },
+          {
+            "heading": "Why No Complex Tools: Anatomy and Ecology",
+            "body": "Why does an animal with such a large brain stick to simple branches? First, anatomy: although the prehensile trunk is under exquisite brain control and can pick up and set down an egg without breaking it, elephants lack opposable thumbs and the bimanual, digit-differentiated dexterity of great apes. Second, ecology: a massive herbivore has no need to extract hidden termites from mounds or crack nuts with stone hammers, and routinely snaps branches while feeding every day."
+          },
+          {
+            "heading": "What Elephant Tools Reveal About Cognition",
+            "body": "A modest toolkit does not imply lesser intelligence: as Bates, Poole, and Byrne (2008) note, extending routine feeding branch-breaking to fly-switch manufacture carries low cognitive demands and does not prove deep physical insight. Elephant cognition evolved primarily around vast social networks and spatial mapping rather than extractive foraging. While primates already select tools by task-relevant length and rigidity while ignoring color, how deeply elephants grasp form-function causality remains an open research question."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many functions do elephant tools cover, and how did they modify awkward branches in Hart et al. (2001)?",
+        "options": [
+          "Only 1 function (water digging); they lashed long trunks together with bundles of grass",
+          "Up to 6 functions (mostly body care); they snapped off side shoots or broke them in half",
+          "Over 20 functions; they sharpened branch tips against boulders to make hunting spears",
+          "Exactly 3 functions; they chewed bark into soft pulp to mold waterproof drinking bowls"
+        ],
+        "explanation": "According to Byrne & Bates (2009), elephants use tools for up to 6 functions—chiefly body care—and modify overly long or bushy fly-switch branches by breaking off side branches or snapping them in half (Hart et al., 2001).",
+        "option_notes": [
+          "Elephants use objects for up to six functions, but do not lash logs with grass.",
+          null,
+          "Elephants never fashion hunting spears; modification is limited to trimming branches.",
+          "Elephants drink via their trunks and do not mold bark bowls."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which rare case of aimed object-throwing by a wild African elephant did Wickler & Seibt (1997) report?",
+        "options": [
+          "Hurling heavy boulders one kilometer to stun fleeing antelopes for meat",
+          "A coordinated herd volley of branches at a passing helicopter from 100 m on matriarch command",
+          "Throwing mud clods with accurate aim at a rhinoceros during a waterhole conflict",
+          "Daily throwing of palm fruits at lion cubs to train young females in target accuracy"
+        ],
+        "explanation": "Wickler & Seibt (1997) documented a wild African elephant throwing mud at a rhinoceros during a competitive waterhole encounter; Amboseli observations also record accurate undertrunk debris throwing.",
+        "option_notes": [
+          "Elephants are strict herbivores and do not hunt antelopes.",
+          "No coordinated herd volley against helicopters is reported in these sources.",
+          null,
+          "Defensive or agonistic throwing occurs, but not daily target drills at lion cubs."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is tool manufacture by chimpanzees and New Caledonian crows fundamentally more complex than in elephants?",
+        "options": [
+          "They make multiple tool types for stages of one task (dipping sticks, leaf hooks)",
+          "They rely solely on unmodified stones and never alter the shape of plant branches",
+          "They can break twigs only with teeth, whereas elephants use their feet to snap branches",
+          "They never use tools for foraging, crafting them exclusively to swat biting insects"
+        ],
+        "explanation": "Wild chimpanzees craft two distinct tool types for different stages of termite dipping (Sanz & Morgan, 2007), and New Caledonian crows fashion serrated leaf probes and hooks (Hunt, 1996, 2000a), exceeding elephant fly-switches.",
+        "option_notes": [
+          null,
+          "Chimpanzees, orangutans, and crows systematically modify plant materials.",
+          "Apes and crows manipulate finely with hands or beaks; the difference lies in multi-stage tool design.",
+          "Elephants mainly use tools for body care, whereas apes and crows target hidden food."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which anatomical difference limits complex tool crafting in elephants compared with great apes?",
+        "options": [
+          "The trunk is insensitive to pressure and crushes any fragile small object on contact",
+          "Elephants cannot hold a branch for more than three seconds due to muscle spasms",
+          "Elephants lack a cerebellum to coordinate fine motor movements of the trunk tip",
+          "Elephants lack opposable thumbs and bimanual, digit-differentiated manual dexterity"
+        ],
+        "explanation": "Although the trunk is under exquisite brain control and can lift an egg unbroken, elephants lack opposable thumbs and the bimanual, multi-digit dexterity of great apes.",
+        "option_notes": [
+          "Byrne & Bates (2009) explicitly highlight that the trunk can pick up and set down an egg unbroken.",
+          "Elephants routinely hold and wield branches for scratching and fly switching.",
+          "Elephants have a large, intricately folded cerebellum supporting fine trunk motor control.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do elephant ecology and Bates, Poole & Byrne (2008) not require primate-level tool complexity?",
+        "options": [
+          "Elephants inhabit treeless deserts and feed exclusively on coastal fish",
+          "Daily feeding branch-breaking transfers easily to switches, with no hidden food need",
+          "Wild elephants are physically barred from touching sticks or stones until age 30",
+          "Elephant intelligence vanished after switching to herbivory 50 million years ago"
+        ],
+        "explanation": "As large herbivores, elephants do not need to fish out hidden termites or crack nuts, and extending routine feeding branch-breaking to fly-switch modification is cognitively undemanding.",
+        "option_notes": [
+          "Elephants live in forests and savannas as terrestrial herbivores.",
+          null,
+          "The constraint is ecological and anatomical, not an external age barrier.",
+          "Elephant brain size and social cognition are highly developed for other ecological pressures."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What conclusion do comparative psychologists draw from comparing elephant and primate tool use?",
+        "options": [
+          "Elephant intelligence fits social networks and mapping; tool causality remains open",
+          "Elephants clearly surpass chimpanzees in crafting hooks and multi-stage probes",
+          "Primates also fail to distinguish useful tool length and rigidity from random color",
+          "Simple tools prove elephants cannot remember companions or distant water sources"
+        ],
+        "explanation": "Elephant cognition specialized in vast social networks and spatial mapping; primates already select tools by length and rigidity over color, whereas elephant grasp of form-function causality awaits further testing.",
+        "option_notes": [
+          null,
+          "Multi-stage probes and hooks are hallmarks of chimpanzees and New Caledonian crows.",
+          "Hauser (1997) and Santos et al. (2003) showed primates attend to task-relevant rigidity and length.",
+          "Vocal recognition (~100 individuals) and drought spatial mapping are well documented in elephants."
+        ]
+      }
+    }
+  ]
+}

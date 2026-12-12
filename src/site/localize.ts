@@ -16,6 +16,12 @@ export function locUnitTitle(u: { id: string; title: string }, ov: CourseOverlay
   const it = ov?.units[u.id];
   return it ? { text: it.text.title, translated: true, tstatus: it.status } : { text: u.title, translated: false };
 }
+
+/** Убирает дублирующий префикс «Этап N.» / «Stage N.» при показе заголовка раздела под селектором. */
+export function stripStagePrefix(title: string): string {
+  const stripped = title.replace(/^\s*(?:Этап|Stage)\s+\d+\s*\.\s*/i, '');
+  return stripped || title;
+}
 export function locLesson(l: SiteLesson, ov: CourseOverlay | null): Loc<{ title: string; cards: IntroCard[] }> & { cardsTranslated: boolean } {
   const it = ov?.lessons[l.id];
   if (!it) return { text: { title: l.title, cards: l.cards }, translated: false, cardsTranslated: false };

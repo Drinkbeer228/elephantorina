@@ -1,0 +1,539 @@
+{
+  "lesson": {
+    "id": "lsn:vet-eehv-18",
+    "interleave": true,
+    "title": "Программы мониторинга и готовность стада",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V18 (EEHV-2); собран из eaza-2020-bpg, karikalan-2025-eehv, houston-zoo-eehv-2020, woah-2021-eehv"
+    },
+    "intro_cards": [
+      {
+        "heading": "Еженедельный скрининг телят: что он даёт и чего не даёт",
+        "body": "Руководство EAZA (2020) предписывает брать кровь у телят в группе риска (1–8 лет) минимум раз в неделю для qPCR и ОАК; в Houston Zoo (2020) у молодняка берут qPCR и ОАК еженедельно, а у взрослых — qPCR раз в две недели. Это позволяет поймать виремию минимум за 2 недели (до 28 дней) до симптомов. Однако скрининг не отменяет ежедневный осмотр киперов, не прогнозирует ход болезни и не определяет инфекционность вируса."
+      },
+      {
+        "heading": "Триггеры запуска протокола и «Быстрый план»",
+        "body": "В разделе FAST PLAN протокола Houston Zoo (2020) немедленную терапию (ректальная вода 10–20 мл/кг и фамцикловир 15 мг/кг) запускают при одном из пяти триггеров: наличие симптомов, резкое падение лейкоцитов, моноцитов или тромбоцитов (<100 000/мкл — плохой прогноз), нагрузка 5 000–10 000 vge/мл или быстрый рост, либо виремия у серонегативного слона. По EAZA (2020) любое изменение поведения у слона младше 10 лет считают EEHV, пока не доказано иное."
+      },
+      {
+        "heading": "Банк плазмы и запас лекарств до начала вспышки",
+        "body": "Болезнь способна убить за 1–5 дней, поэтому запас средств держат на месте заранее. Houston Zoo (2020) требует иметь минимум 3-дневный запас порошка фамцикловира на всех уязвимых телят (≥ 500 г в аптеке), сохранять просроченный запас на экстренный случай, держать ампулы ганцикловира (25 × 500 мг), длинные катетеры (≥ 6 см по EAZA) и ≥ 4 пакета замороженной плазмы (при −80 °C) от каждого проверенного qPCR-негативного донора с заранее сделанным minor crossmatch."
+      },
+      {
+        "heading": "Учебные тревоги, опыт Азии и уведомления WOAH",
+        "body": "EAZA (2020) и Houston Zoo (2020) требуют ежегодного пересмотра протокола, ежегодного настольного разбора с обходом слоновника, внезапных тренировок с оборудованием и расписанной цепочки оповещения. В Азии (Karikalan, 2025) ключевой проблемой остаётся дефицит qPCR-лабораторий, обучения персонала и единой национальной базы данных. По WOAH (2021) сведения о случаях вносят в систему WAHIS-Wild, а клинически больных изолируют, не разлучая телят с матерями (кроме кратких процедур)."
+      }
+    ],
+    "source_ids": [
+      "src:guide/eaza-2020-bpg",
+      "src:vet/karikalan-2025-eehv",
+      "src:vet/houston-zoo-eehv-2020",
+      "src:guide/woah-2021-eehv"
+    ],
+    "exercise_ids": [
+      "ex:vet-eehv-18-01",
+      "ex:vet-eehv-18-02",
+      "ex:vet-eehv-18-03",
+      "ex:vet-eehv-18-04",
+      "ex:vet-eehv-18-05",
+      "ex:vet-eehv-18-06"
+    ],
+    "exercise_support": {
+      "ex:vet-eehv-18-01": [
+        {
+          "card": 0,
+          "quote": "Руководство EAZA (2020) предписывает брать кровь у телят в группе риска (1–8 лет) минимум раз в неделю для qPCR и ОАК"
+        },
+        {
+          "card": 0,
+          "quote": "позволяет поймать виремию минимум за 2 недели (до 28 дней) до симптомов. Однако скрининг не отменяет ежедневный осмотр киперов, не прогнозирует ход болезни и не определяет инфекционность вируса."
+        }
+      ],
+      "ex:vet-eehv-18-02": [
+        {
+          "card": 1,
+          "quote": "немедленную терапию (ректальная вода 10–20 мл/кг и фамцикловир 15 мг/кг) запускают при одном из пяти триггеров: наличие симптомов, резкое падение лейкоцитов, моноцитов или тромбоцитов (<100 000/мкл — плохой прогноз), нагрузка 5 000–10 000 vge/мл или быстрый рост, либо виремия у серонегативного слона."
+        }
+      ],
+      "ex:vet-eehv-18-03": [
+        {
+          "card": 2,
+          "quote": "Houston Zoo (2020) требует иметь минимум 3-дневный запас порошка фамцикловира на всех уязвимых телят (≥ 500 г в аптеке), сохранять просроченный запас на экстренный случай, держать ампулы ганцикловира (25 × 500 мг), длинные катетеры (≥ 6 см по EAZA)"
+        }
+      ],
+      "ex:vet-eehv-18-04": [
+        {
+          "card": 2,
+          "quote": "≥ 4 пакета замороженной плазмы (при −80 °C) от каждого проверенного qPCR-негативного донора с заранее сделанным minor crossmatch."
+        }
+      ],
+      "ex:vet-eehv-18-05": [
+        {
+          "card": 3,
+          "quote": "EAZA (2020) и Houston Zoo (2020) требуют ежегодного пересмотра протокола, ежегодного настольного разбора с обходом слоновника, внезапных тренировок с оборудованием и расписанной цепочки оповещения."
+        }
+      ],
+      "ex:vet-eehv-18-06": [
+        {
+          "card": 3,
+          "quote": "В Азии (Karikalan, 2025) ключевой проблемой остаётся дефицит qPCR-лабораторий, обучения персонала и единой национальной базы данных. По WOAH (2021) сведения о случаях вносят в систему WAHIS-Wild, а клинически больных изолируют, не разлучая телят с матерями"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-eehv-18-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "с. 226: risk period 1–8 yrs; weekly blood PCR & CBC catches viremia ≥2 weeks before signs",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 289: although qPCR enables quantification, it cannot determine viral infectivity",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Routine Herd Surveillance (p. 40–42): keepers are first line of defense (daily observation); weekly qPCR & CBC in calves, biweekly qPCR in adults",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-monitoring-preparedness-18"
+      },
+      "type": "single_choice",
+      "prompt": "Что обеспечивает еженедельный qPCR-скрининг крови телят (1–8 лет) и в чём состоит его главное ограничение?",
+      "options": [
+        "Гарантирует пожизненный иммунитет к EEHV и полностью заменяет потребность в фамцикловире",
+        "Позволяет отказаться от обучения слонят подаче уха и ректальных инфузий в неволе",
+        "Ловит виремию за ≥ 2 недели до симптомов, но не заменяет осмотр и не оценивает инфекционность",
+        "За один анализ выявляет все будущие эпизоды реактивации на десять лет вперёд"
+      ],
+      "correct_index": 2,
+      "explanation": "Еженедельные qPCR и ОАК выявляют рост виремии за 2–4 недели до симптомов, но между заборами болезнь может вспыхнуть за сутки, поэтому ежедневный осмотр киперов незаменим, а qPCR не показывает инфекционность вируса.",
+      "option_notes": [
+        "Скрининг — это раннее выявление, а не вакцинация или лечение.",
+        "Напротив, регулярный скрининг возможен только при обучении телёнка добровольному взятию крови.",
+        null,
+        "Тест отражает текущую вирусную нагрузку, а не прогноз реактивации на годы вперёд."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-18-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "FAST PLAN: WHEN TO START TREATMENT (p. 3, 49): clinical signs, WBC/monocyte/platelet drop (<100,000 poor prognosis), 5,000–10,000 vge/ml or rapidly rising, viremic & seronegative",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "с. 227: behavioral change in any elephant under 10 years -> EEHV primary diagnosis until proven otherwise",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-monitoring-preparedness-18"
+      },
+      "type": "single_choice",
+      "prompt": "Какой набор триггеров запускает немедленное лечение по «Быстрому плану» Houston Zoo (2020)?",
+      "options": [
+        "Ожидание строго до появления цианоза языка и падения тромбоцитов ниже 10 000/мкл",
+        "Клиника, падение ОАК/тромбоцитов, 5 000–10 000 vge/мл (или рост) либо виремия у наивного",
+        "Исключительно положительный результат смыва из хобота у полностью здорового взрослого самца",
+        "Стойкая лихорадка >41 °C на фоне трёх подряд отрицательных тестов qPCR цельной крови"
+      ],
+      "correct_index": 1,
+      "explanation": "Достаточно одного из пяти критериев триады: симптомы, снижение лейкоцитов/моноцитов/тромбоцитов (<100 000/мкл — плохой прогноз), нагрузка 5 000–10 000 vge/мл или её быстрый рост, либо виремия у серонегативного животного.",
+      "option_notes": [
+        "Цианоз языка — поздний признак ДВС-синдрома, ждать его опасно для жизни.",
+        null,
+        "Бессимптомное выделение в смывах у взрослых носителей не требует экстренной терапии.",
+        "Температура >41 °C при отрицательной крови указывает на перегрев или иную причину, а не EEHV."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-18-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Antiviral Therapy & Equipment/Supplies (p. 13, 57–59): ≥3-day supply of famciclovir for all at-risk calves (≥500 g tub); retain expired famciclovir for emergencies; ganciclovir 25x500 mg vials",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Emergency Care: 16-20G IV catheter, minimum length of 6 cm to prevent perivascular leaking",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-monitoring-preparedness-18"
+      },
+      "type": "single_choice",
+      "prompt": "Какие правила хранения противовирусных препаратов и расходников задаёт протокол Houston Zoo (2020) и EAZA?",
+      "options": [
+        "3-дневный запас фамцикловира (≥ 500 г), сохранение просроченного на ЧП и катетеры ≥ 6 см",
+        "Заказывать фамцикловир только после подтверждения диагноза в зарубежной лаборатории",
+        "Выбрасывать фамцикловир за полгода до срока и ставить в ухо самые короткие иглы (1 см)",
+        "Держать в аптеке только таблетки аспирина, так как аптеки всегда хранят 10 кг фамцикловира"
+      ],
+      "correct_index": 0,
+      "explanation": "Аптеки обычно не держат больших объёмов фамцикловира, поэтому зоопарк хранит минимум 3-дневный запас (≥ 500 г порошка) на всех уязвимых телят, оставляет просроченный препарат на крайний случай и готовит катетеры длиной ≥ 6 см.",
+      "option_notes": [
+        null,
+        "Задержка доставки на несколько дней при молниеносной EEHV-HD может стать смертельной.",
+        "Просроченный запас сохраняют для экстренных ситуаций, а короткие катетеры грозят утечкой и некрозом уха.",
+        "Houston Zoo прямо предупреждает, что обычные аптеки не держат крупных запасов фамцикловира."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-18-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Plasma Collection and Storage Schedule (p. 25) & Crossmatching (p. 21): at least 4 bags of frozen plasma (-80°C) from each eligible qPCR-negative donor; opportunistic minor crossmatch beforehand",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Plasma transfusion: storage at -80°C; identify donors in advance (neighbouring collections if needed); routinely PCR-screened",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-monitoring-preparedness-18"
+      },
+      "type": "single_choice",
+      "prompt": "Как организуют банк донорской плазмы в хозяйстве с уязвимыми телятами до возникновения случая EEHV-HD?",
+      "options": [
+        "Замораживают плазму только от больных телят при +4 °C на срок до десяти лет без тестов",
+        "Заменяют всю плазму слона коровьим молоком, введённым прямо в ушную вену без пробы",
+        "Проводят перекрёстную пробу только после начала кровотечения, а доноров не проверяют на ПЦР",
+        "Хранят ≥ 4 пакета при −80 °C от qPCR-негативных доноров и заранее делают minor crossmatch"
+      ],
+      "correct_index": 3,
+      "explanation": "До вспышки подбирают здоровых qPCR-отрицательных доноров (при необходимости в соседних зоопарках), заранее выполняют малую перекрёстную пробу (minor crossmatch) и хранят минимум по 4 пакета плазмы от донора при −80 °C.",
+      "option_notes": [
+        "Донор должен быть здоровым взрослым слоном без виремии, а плазму хранят в глубокой заморозке −80 °C.",
+        "Молоко несовместимо с внутривенным введением и смертельно опасно.",
+        "Заблаговременный подбор доноров и перекрёстная проба экономят критически важные часы при шоке.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-18-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "с. 226: Every collection with calves should have an EEHV protocol, which is reviewed at least annually",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Protocol Review (p. 62) & Communication Plan (p. 5, 37): review every 1–2 yrs; min once/year tabletop talk through and barn tour; spontaneous drills with equipment; clear communication tree",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-monitoring-preparedness-18"
+      },
+      "type": "single_choice",
+      "prompt": "Как в протоколах EAZA (2020) и Houston Zoo (2020) поддерживают практическую готовность команды к вспышке EEHV?",
+      "options": [
+        "Ограничиваются однократной лекцией при открытии зоопарка без обновления документов",
+        "Ежегодный пересмотр плана, настольный разбор с обходом и внезапные тренировки с техникой",
+        "Запрещают киперам и врачам общаться напрямую с лабораторией и скрывают план ЧП в сейфе",
+        "Проводят учебные тревоги перед публикой по выходным с выводом слонов за пределы вольера"
+      ],
+      "correct_index": 1,
+      "explanation": "EAZA требует пересмотра протокола минимум раз в год, а Houston Zoo дополняет это ежегодным настольным разбором с обходом слоновника, внезапными тренировками с оборудованием и подтверждением оповещений по цепочке ролей.",
+      "option_notes": [
+        "Протокол должен регулярно обновляться с учётом новых данных диагностики и лечения.",
+        null,
+        "Ветеринары напрямую координируют пробы с лабораторией, а протокол и листы сборов доступны всей команде.",
+        "Учебные тревоги — внутренняя подготовка персонала; выводить слонов ради публичных шоу запрещено."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-18-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 291–292 (Challenges in India): lack of routine screening, diagnostic infrastructure/qPCR capacity, staff training, and fragmented data sharing; need unified national guidelines",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Occurrence & Sanitary prophylaxis: WAHIS-Wild Interface reporting; isolate clinically ill elephants without isolating calves from dams unless temporarily necessary",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-monitoring-preparedness-18"
+      },
+      "type": "single_choice",
+      "prompt": "Какие системные барьеры мониторинга в Азии выделяет Karikalan (2025) и какие меры фиксации/изоляции требует WOAH (2021)?",
+      "options": [
+        "Избыток qPCR-центров в лесах; WOAH требует немедленно отлучать больных телят от матерей",
+        "Полное отсутствие случаев EEHV в Азии; WOAH запрещает вести любую статистику вспышек",
+        "Дефицит qPCR, обучения и единой базы; WOAH — отчёт в WAHIS-Wild и контакт телёнка с матерью",
+        "Единственная проблема Азии — нехватка антибиотика пенициллина; WOAH закрывает все заповедники"
+      ],
+      "correct_index": 2,
+      "explanation": "Karikalan (2025) отмечает нехватку рутинного скрининга, qPCR-инфраструктуры, обучения персонала и единой национальной базы данных в Индии; WOAH (2021) ведёт учёт через WAHIS-Wild и предписывает изолировать больных без разлучения телят с матерями.",
+      "option_notes": [
+        "Напротив, не хватает региональных qPCR-лабораторий, а WOAH прямо запрещает отлучать телёнка от матери.",
+        "Вспышки подтверждены в Индии, Таиланде, Мьянме, Камбодже, Лаосе, Малайзии, Непале и на Суматре.",
+        null,
+        "Ключевые пробелы — диагностика, скрининг и обмен данными, а не дефицит пенициллина."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-eehv-18",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Surveillance Programs and Herd Preparedness",
+        "cards": [
+          {
+            "heading": "Weekly Calf Screening: What It Achieves and Its Limits",
+            "body": "EAZA guidelines (2020) require at least weekly blood sampling for qPCR and CBC in calves aged 1–8 years; Houston Zoo (2020) runs weekly qPCR and CBC on juveniles and biweekly qPCR on adults. This detects viremia at least 2 weeks (up to 28 days) before clinical signs. However, screening never replaces daily keeper observation, cannot predict exact disease severity, and qPCR cannot measure viral infectivity."
+          },
+          {
+            "heading": "Protocol Triggers and the Houston Zoo 'Fast Plan'",
+            "body": "Under the Houston Zoo FAST PLAN (2020), immediate therapy (rectal fluids 10–20 ml/kg and famciclovir 15 mg/kg) starts whenever any one of five triggers occurs: clinical signs, sharp drops in WBC, monocytes, or platelets (<100,000/µL indicates poor prognosis), 5,000–10,000 vge/ml or rapidly rising load, or viremia in a seronegative elephant. Under EAZA (2020), any behavioral change under age 10 is treated as EEHV until proven otherwise."
+          },
+          {
+            "heading": "Plasma Bank and Drug Stockpiles Before an Outbreak",
+            "body": "Because EEHV-HD can kill within 1–5 days, supplies must be stocked on site beforehand. Houston Zoo (2020) mandates at least a 3-day supply of famciclovir powder for all at-risk calves (≥ 500 g in pharmacy), retaining expired stock for emergencies, ganciclovir vials (25 × 500 mg), long catheters (≥ 6 cm per EAZA), and ≥ 4 bags of frozen plasma (−80 °C) per qPCR-negative donor with advance minor crossmatching."
+          },
+          {
+            "heading": "Emergency Drills, Asian Range Experience, and WOAH Reporting",
+            "body": "EAZA (2020) and Houston Zoo (2020) mandate annual protocol reviews, annual tabletop walkthroughs with barn tours, spontaneous equipment drills, and a clear communication chain. In Asia (Karikalan, 2025), major gaps remain in qPCR lab capacity, staff training, and fragmented national data sharing. Under WOAH (2021), cases are tracked via WAHIS-Wild, and clinically ill elephants are isolated without separating calves from their dams except briefly for treatment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does weekly blood qPCR screening of calves (1–8 years) achieve, and what is its main limitation?",
+        "options": [
+          "It confers lifelong EEHV immunity and completely eliminates any need for famciclovir",
+          "It removes the need to train calves for ear-vein blood draws and rectal fluid therapy",
+          "It catches viremia ≥ 2 weeks before signs, yet cannot replace daily observation or measure infectivity",
+          "A single test predicts every future viral reactivation episode for the next ten years"
+        ],
+        "explanation": "Weekly qPCR and CBC detect rising viremia 2–4 weeks before symptoms, yet acute illness can strike between draws—making daily keeper checks vital—and qPCR cannot determine viral infectivity.",
+        "option_notes": [
+          "Screening provides early detection, not immunization or antiviral therapy.",
+          "Routine weekly sampling depends on training calves for voluntary blood collection.",
+          null,
+          "qPCR measures current viral DNA load rather than predicting reactivation years ahead."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which set of triggers initiates immediate treatment under the Houston Zoo 'Fast Plan' (2020)?",
+        "options": [
+          "Waiting strictly until tongue cyanosis appears and platelets drop below 10,000/µL",
+          "Clinical signs, CBC/platelet drop, 5,000–10,000 vge/ml (or rising), or viremia in a naive calf",
+          "Solely a positive trunk wash in a completely healthy adult bull with normal bloodwork",
+          "Persistent fever >41 °C despite three consecutive negative whole-blood qPCR results"
+        ],
+        "explanation": "Any one of five criteria triggers treatment: clinical signs, WBC/monocyte/platelet drops (<100,000/µL carries poor prognosis), 5,000–10,000 vge/ml or rapidly climbing load, or viremia in a seronegative elephant.",
+        "option_notes": [
+          "Tongue cyanosis is a late sign of DIC; waiting for it drastically worsens survival.",
+          null,
+          "Asymptomatic trunk-wash shedding in adult carriers does not trigger emergency treatment.",
+          "Fever >41 °C with repeated negative blood qPCR points to heatstroke or another cause."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What drug-stockpile and catheter readiness rules are set by the Houston Zoo (2020) and EAZA protocols?",
+        "options": [
+          "Keep a 3-day famciclovir stock (≥ 500 g), retain expired stock for emergencies, and ≥ 6 cm catheters",
+          "Order famciclovir only after receiving confirmation from an overseas reference laboratory",
+          "Discard famciclovir six months before expiry and use only short 1-cm ear-vein needles",
+          "Stock only aspirin tablets because commercial pharmacies always carry 10 kg of famciclovir"
+        ],
+        "explanation": "Commercial pharmacies rarely stock large famciclovir quantities, so facilities keep at least a 3-day supply (≥ 500 g powder) for at-risk calves, retain expired stock for emergencies, and prepare ≥ 6 cm IV catheters.",
+        "option_notes": [
+          null,
+          "Waiting days for drug delivery during fulminant EEHV-HD can be fatal.",
+          "Expired famciclovir is kept as emergency backup, and short catheters risk perivascular pinna necrosis.",
+          "Houston Zoo explicitly warns that pharmacies do not routinely stock large famciclovir volumes."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is a donor plasma bank organized in a herd with vulnerable calves before an EEHV-HD case occurs?",
+        "options": [
+          "Freeze plasma only from sick calves at +4 °C for up to ten years without testing",
+          "Substitute cow's milk for elephant plasma and infuse it into the ear vein without testing",
+          "Perform crossmatching only after hemorrhage begins and skip donor PCR screening",
+          "Store ≥ 4 bags at −80 °C from qPCR-negative donors with advance minor crossmatching"
+        ],
+        "explanation": "Healthy qPCR-negative adult donors (including neighboring collections if needed) are identified in advance, minor crossmatched beforehand, and at least 4 frozen bags per donor are stored at −80 °C.",
+        "option_notes": [
+          "Donors must be healthy, non-viremic adults, and plasma requires −80 °C deep-freeze storage.",
+          "Intravenous milk administration is incompatible and lethal.",
+          "Pre-screening donors and crossmatching ahead of time saves critical hours during vascular shock.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do EAZA (2020) and Houston Zoo (2020) maintain team readiness for an acute EEHV outbreak?",
+        "options": [
+          "Rely on a single lecture when the zoo opens without ever updating written protocols",
+          "Annual protocol review, tabletop barn walkthroughs, spontaneous equipment drills, and alert chains",
+          "Forbid vets and keepers from contacting the lab directly and lock the plan inside a safe",
+          "Stage weekend public drills moving elephants outside their enclosures for visitor shows"
+        ],
+        "explanation": "EAZA mandates annual protocol reviews, while Houston Zoo adds annual tabletop walkthroughs with barn tours, spontaneous equipment drills, and confirmed role-based communication chains.",
+        "option_notes": [
+          "Protocols must be updated at least annually as diagnostics and treatments evolve.",
+          null,
+          "Veterinarians coordinate directly with the lab, and protocols/sample lists are shared with the team.",
+          "Preparedness drills are internal staff exercises; moving elephants for public shows is prohibited."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-18-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which surveillance barriers in Asia does Karikalan (2025) highlight, and what does WOAH (2021) require for reporting and isolation?",
+        "options": [
+          "Too many forest qPCR labs; WOAH requires permanently weaning sick calves from their dams",
+          "Zero EEHV cases in Asia; WOAH prohibits keeping any outbreak records or databases",
+          "Gaps in qPCR, training, and unified data; WOAH uses WAHIS-Wild and keeps calves with dams",
+          "Only penicillin shortages in Asia; WOAH mandates closing all national parks permanently"
+        ],
+        "explanation": "Karikalan (2025) highlights shortages of routine screening, qPCR capacity, staff training, and unified national databases in India; WOAH (2021) tracks cases via WAHIS-Wild and isolates sick elephants without separating calves from dams.",
+        "option_notes": [
+          "qPCR infrastructure is lacking rather than excessive, and WOAH explicitly forbids separating calves from dams.",
+          "EEHV-HD is confirmed across India, Thailand, Myanmar, Cambodia, Laos, Malaysia, Nepal, and Sumatra.",
+          null,
+          "The core bottlenecks are diagnostic capacity, surveillance, and data sharing—not penicillin."
+        ]
+      }
+    }
+  ]
+}

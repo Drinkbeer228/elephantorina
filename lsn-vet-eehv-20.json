@@ -1,0 +1,537 @@
+{
+  "lesson": {
+    "id": "lsn:vet-eehv-20",
+    "interleave": true,
+    "title": "Антивирусная терапия: дозы, пути, ограничения",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V20 (EEHV-2); собран из houston-zoo-eehv-2020, karikalan-2025-eehv, woah-2021-eehv, eaza-2020-bpg, fowler-mikota-2006-bms, long-2016-eehv"
+    },
+    "intro_cards": [
+      {
+        "heading": "Фамцикловир: основной препарат, дозы и пути введения",
+        "body": "Основным противовирусным препаратом при EEHV в США выступает фамцикловир: по протоколу Houston Zoo (2020) и EAZA (2020) его назначают по 15 мг/кг 3 раза в сутки (TID, каждые 8 часов) перорально или ректально, снижая до 2 раз в сутки (BID) при улучшении клиники и падении виремии (при плохом комплаенсе 15 мг/кг SID лучше полного отказа). Фармакокинетика у азиатских слонов подтвердила терапевтические концентрации активного пенцикловира с пиком около 1 часа (Fowler & Mikota, 2006). Из-за горечи препарат маскируют в напитках или вводят ректально в виде пасты глубоко трубкой минимум за 1 час до или после ректальной гидратации."
+      },
+      {
+        "heading": "Ганцикловир в/в и слабая доказательная база ацикловира",
+        "body": "Ганцикловир (5 мг/кг в/в BID, медленно за 1 час в 1–2 л 0,9% NaCl, минимум 3 дня) выбирают на поздних стадиях при сниженном кишечном всасывании (Houston Zoo, 2020; EAZA, 2020). Он вводится только внутривенно, способен вызывать гематотоксичность и флебит (запрещён внутриартериально, нужен крупный катетер). Ацикловир (12–15 мг/кг в/в, внутрь или ректально BID; EAZA приводит выживший случай на 15 мг/кг BID) в США почти не применяют: фармакокинетика у слонов не изучена, а у лошадей пероральная биодоступность составила лишь 1,5–2,8%. Учреждения с телятами держат 3-дневный запас фамцикловира (минимум 500 г порошка) и сохраняют просроченный резерв на ЧП."
+      },
+      {
+        "heading": "Почему антивирусы работают не всегда: дивергенция киназ",
+        "body": "По заключению WOAH (2021), официально утверждённого лечения и вакцины от EEHV не существует, а EAZA (2020) подчёркивает, что эффективность антивирусов строго не доказана, хотя все выжившие получали один из них. Причина нестабильности описана на уровне мишеней (урок 15): вирусная тимидинкиназа (TK, мишень фамцикловира и ацикловира) и консервативная протеинкиназа (CPK, мишень ганцикловира) у EEHV имеют лишь 25% аминокислотного сходства с ортологами HSV и HCMV; in vitro TK почти неактивна, а CPK даёт слабый эффект. К тому же антивирусы не восстанавливают уже повреждённые органы, а в клинике нередко фиксируют неэффективность и рост нагрузки (Karikalan, 2025)."
+      },
+      {
+        "heading": "Поддерживающая терапия: жидкости, НПВС и гастропротекторы",
+        "body": "Karikalan (2025) отмечает, что ранняя симптоматическая и поддерживающая терапия эффективнее одних антивирусов. Базис включает ректальную гидратацию (10–20 мл/кг, от 3–4 раз/сут до каждых 2 часов, удерживая хвост минимум 1 минуту), инфузии нормосола (0,3–4 мл/кг) и гидроксиэтилкрахмала (0,25–0,5 мл/кг), интраназальный кислород (2–4 л/мин) и антибиотики (цефтиофур 1,1–2,2 мг/кг в/в SID). Из НПВС используют флуниксин (0,25–0,5 мг/кг в/в или в/м), но строго на фоне гидратации; при азотемии переходят на более селективный мелоксикам (0,03–0,06 мг/кг в/в/в/м). Для защиты ЖКТ добавляют омепразол (0,7–1,4 мг/кг внутрь SID) и фамотидин (0,5 мг/кг в/в SID)."
+      }
+    ],
+    "source_ids": [
+      "src:vet/houston-zoo-eehv-2020",
+      "src:vet/karikalan-2025-eehv",
+      "src:guide/woah-2021-eehv",
+      "src:guide/eaza-2020-bpg",
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/long-2016-eehv"
+    ],
+    "exercise_ids": [
+      "ex:vet-eehv-20-01",
+      "ex:vet-eehv-20-02",
+      "ex:vet-eehv-20-03",
+      "ex:vet-eehv-20-04",
+      "ex:vet-eehv-20-05",
+      "ex:vet-eehv-20-06"
+    ],
+    "exercise_support": {
+      "ex:vet-eehv-20-01": [
+        {
+          "card": 0,
+          "quote": "его назначают по 15 мг/кг 3 раза в сутки (TID, каждые 8 часов) перорально или ректально, снижая до 2 раз в сутки (BID) при улучшении клиники и падении виремии"
+        }
+      ],
+      "ex:vet-eehv-20-02": [
+        {
+          "card": 0,
+          "quote": "вводят ректально в виде пасты глубоко трубкой минимум за 1 час до или после ректальной гидратации."
+        }
+      ],
+      "ex:vet-eehv-20-03": [
+        {
+          "card": 1,
+          "quote": "Ганцикловир (5 мг/кг в/в BID, медленно за 1 час в 1–2 л 0,9% NaCl, минимум 3 дня) выбирают на поздних стадиях при сниженном кишечном всасывании (Houston Zoo, 2020; EAZA, 2020). Он вводится только внутривенно, способен вызывать гематотоксичность и флебит"
+        }
+      ],
+      "ex:vet-eehv-20-04": [
+        {
+          "card": 2,
+          "quote": "вирусная тимидинкиназа (TK, мишень фамцикловира и ацикловира) и консервативная протеинкиназа (CPK, мишень ганцикловира) у EEHV имеют лишь 25% аминокислотного сходства с ортологами HSV и HCMV; in vitro TK почти неактивна, а CPK даёт слабый эффект."
+        }
+      ],
+      "ex:vet-eehv-20-05": [
+        {
+          "card": 3,
+          "quote": "Из НПВС используют флуниксин (0,25–0,5 мг/кг в/в или в/м), но строго на фоне гидратации; при азотемии переходят на более селективный мелоксикам (0,03–0,06 мг/кг в/в/в/м)."
+        }
+      ],
+      "ex:vet-eehv-20-06": [
+        {
+          "card": 1,
+          "quote": "Ацикловир (12–15 мг/кг в/в, внутрь или ректально BID; EAZA приводит выживший случай на 15 мг/кг BID) в США почти не применяют: фармакокинетика у слонов не изучена, а у лошадей пероральная биодоступность составила лишь 1,5–2,8%."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-eehv-20-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Antiviral Therapy — Famciclovir (p. 11–12): 15 mg/kg TID PO or per rectum, tapering to 15 mg/kg BID after clinical improvement or decline in viral load.",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Emergency care (p. 226): Famciclovir 15 mg/kg orally or rectally TID.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-antiviral-therapy-20"
+      },
+      "type": "single_choice",
+      "prompt": "Какова стандартная стартовая схема назначения фамцикловира при подозрении или подтверждении EEHV-HD по протоколам Houston Zoo и EAZA?",
+      "options": [
+        "5 мг/кг строго внутривенно два раза в сутки в течение одного дня без снижения дозы",
+        "45 мг/кг внутримышечно один раз в неделю курсом не более трёх инъекций",
+        "15 мг/кг 3 раза в сутки (TID) перорально или ректально с последующим снижением до BID",
+        "0,5 мг/кг подкожно каждые 4 часа одновременно с ректальной клизмой физраствором"
+      ],
+      "correct_index": 2,
+      "explanation": "По протоколу Houston Zoo (2020) и EAZA (2020), стандартная доза фамцикловира — 15 мг/кг 3 раза в сутки (TID, каждые 8 часов) перорально или ректально, с переходом на 15 мг/кг BID после улучшения клиники и снижения вирусной нагрузки.",
+      "option_notes": [
+        "Неверно: 5 мг/кг в/в BID — это схема ганцикловира (минимум 3 дня), а фамцикловир вводят PO или ректально.",
+        "Неверно: 45 мг/кг TID PO применялось в единичном кейсе ацикловира, а не фамцикловира в/м.",
+        "Верно: 15 мг/кг TID PO или ректально со снижением до BID при улучшении.",
+        "Неверно: 0,5 мг/кг — это доза фамотидина или дифенгидрамина; кроме того, ректальный фамцикловир нельзя совмещать по времени с ректальными жидкостями."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-20-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "FAST PLAN & Rectal administration (p. 3, 55): administer at least 1 hour before or after rectal fluids.",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Emergency care (p. 226): Medications should not be administered rectally within one hour of rectal fluid administration.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-antiviral-therapy-20"
+      },
+      "type": "single_choice",
+      "prompt": "Какое правило обязательно соблюдают при ректальном введении фамцикловира на фоне ректальной гидратации телёнка?",
+      "options": [
+        "Вводить фамцикловир минимум за 1 час до или через 1 час после ректальных жидкостей",
+        "Растворять порошок фамцикловира непосредственно в полном объёме ректальной воды (10–20 мл/кг)",
+        "Наносить сухую таблетку на слизистую сразу после инфузии и не удерживать хвост опущенным",
+        "Пропускать ректальный приём полностью и заменять его внутриартериальным введением в ухо"
+      ],
+      "correct_index": 0,
+      "explanation": "И Houston Zoo (2020), и EAZA (2020) требуют интервал минимум 1 час до или после ректальной гидратации (чтобы жидкость не вымыла препарат); пасту вводят глубоко трубкой, промывают трубку и удерживают хвост опущенным.",
+      "option_notes": [
+        "Верно: выдерживается минимум часовой интервал до или после ректальных жидкостей.",
+        "Неверно: большой объём воды при ректальной гидратации снизит концентрацию и ускорит эвакуацию препарата.",
+        "Неверно: таблетки измельчают в пасту, вводят глубоко трубкой и хвост удерживают опущенным.",
+        "Неверно: внутриартериальное введение противопоказано, а ректальный путь при отказе от еды — основной."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-20-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Emergency care (p. 226): in advanced stages when reduced intestinal absorption is expected, slow IV ganciclovir 5 mg/kg BID over 1 hour.",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Ganciclovir (p. 13–14): IV-only, 5 mg/kg IV BID slowly over 1 hour in 1–2 L NaCl for minimum 3 days; potential hematologic toxicity and phlebitis; never intra-arterial.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-antiviral-therapy-20"
+      },
+      "type": "single_choice",
+      "prompt": "В какой ситуации выбирают внутривенный ганцикловир (5 мг/кг в/в BID) и каких осложнений при нём опасаются?",
+      "options": [
+        "При лёгком носительстве без симптомов; основное осложнение — гипергликемия и судороги",
+        "На поздних стадиях при сниженном кишечном всасывании; возможны гематотоксичность и флебит",
+        "Для профилактики у здоровых телят раз в месяц; побочный эффект — окрашивание эмали бивней",
+        "Только при сочетанной бактериальной пневмонии; он часто вызывает острую перфорацию слепой кишки"
+      ],
+      "correct_index": 1,
+      "explanation": "По EAZA (2020) ганцикловир (5 мг/кг в/в BID за 1 час в 1–2 л 0,9% NaCl, минимум 3 дня по Houston Zoo) рассматривают на поздних стадиях при сниженном всасывании в ЖКТ; препарат вводят только в крупную периферическую вену из-за риска гематотоксичности и флебита.",
+      "option_notes": [
+        "Неверно: ганцикловир не используют при бессимптомном носительстве, а ключевые риски — гематотоксичность и флебит.",
+        "Верно: показан при плохом кишечном всасывании на поздних стадиях; риски — гематотоксичность и флебит.",
+        "Неверно: профилактически ганцикловир не применяют.",
+        "Неверно: это противовирусный препарат для EEHV, а не средство от бактериальной пневмонии."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-20-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "Treatment of EEHV-HD (p. 290): human nucleoside analogues have poor and unreliable success rate; viral load can increase despite famciclovir.",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Medical prophylaxis: No vaccine or formal treatment is available for EEHV.",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/long-2016-eehv",
+          "basis": "full_text",
+          "evidence_note": "Review/Long et al. (2016): EEHV TK and CPK have only 25% amino-acid identity to HSV and HCMV orthologues; TK nearly inactive and CPK weak in surrogate assays.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-antiviral-therapy-20"
+      },
+      "type": "single_choice",
+      "prompt": "Какое молекулярное обстоятельство объясняет нестабильную эффективность фамцикловира, ганцикловира и ацикловира при EEHV-HD?",
+      "options": [
+        "У EEHV полностью отсутствуют гены каких-либо вирусных киназ в геноме из 180 тыс. пар оснований",
+        "Киназы EEHV (TK и CPK) имеют 100% сходство с вирусом простого герпеса, но блокируются антибиотиками",
+        "Живые культуры клеток слона мгновенно разрушают все нуклеозидные аналоги ещё в кровотоке",
+        "Вирусные киназы TK и CPK у EEHV имеют лишь 25% сходства с ортологами HSV и HCMV"
+      ],
+      "correct_index": 3,
+      "explanation": "Хотя у EEHV есть гены TK и CPK, их аминокислотное сходство с ортологами HSV и HCMV (под которые созданы препараты) составляет лишь 25%; в суррогатных тестах TK практически неактивна, а CPK проявляет лишь слабую активность, при этом официального лечения по WOAH (2021) нет.",
+      "option_notes": [
+        "Неверно: гены TK и CPK у секвенированных типов EEHV присутствуют, но сильно дивергированы.",
+        "Неверно: сходство составляет лишь 25%, а не 100%.",
+        "Неверно: стабильной клеточной культуры для размножения EEHV до сих пор не создано.",
+        "Верно: 25% аминокислотного сходства TK и CPK с ортологами HSV и HCMV ограничивает связывание и активацию препаратов."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-20-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "FAST PLAN & NSAIDs (p. 4, 27–28): Flunixin 0.25–0.5 mg/kg IV/IM only in hydrated patients; in renal compromise/azotemia consider meloxicam 0.03–0.06 mg/kg IV/IM (safer selective NSAID).",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Anti-inflammatory Drugs (p. 224): NSAIDs only to hydrated patients or those receiving fluids; omeprazole for GI protection.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-antiviral-therapy-20"
+      },
+      "type": "single_choice",
+      "prompt": "Какой НПВС и при каком условии выбирают в протоколе Houston Zoo при развитии азотемии у телёнка с EEHV-HD?",
+      "options": [
+        "Низкую дозу селективного мелоксикама (0,03–0,06 мг/кг в/в или в/м) при обязательной гидратации",
+        "Увеличенную дозу флуниксина (2,5 мг/кг в/в) на фоне полного прекращения всех вливаний жидкости",
+        "Высокую дозу фенилбутазона (10 мг/кг внутрь) без гастропротекторов и без контроля почек",
+        "Любые НПВС категорически запрещены с первого дня болезни даже у хорошо гидратированных телят"
+      ],
+      "correct_index": 0,
+      "explanation": "НПВС назначают только гидратированным пациентам или на фоне инфузий из-за риска снижения клубочковой фильтрации; при азотемии флуниксин отменяют и после суточного перерыва переходят на более селективный мелоксикам в низкой дозе (0,03–0,06 мг/кг в/в/в/м) под прикрытием омепразола и фамотидина (Houston Zoo, 2020).",
+      "option_notes": [
+        "Верно: низкая доза мелоксикама (0,03–0,06 мг/кг) безопаснее при азотемии, при условии адекватной гидратации.",
+        "Неверно: флуниксин в высокой дозе без жидкостей усугубит острое повреждение почек.",
+        "Неверно: фенилбутазон без гастропротекторов и при почечной недостаточности опасен.",
+        "Неверно: НПВС применяют для анальгезии и снятия вторичного воспаления при условии гидратации."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-20-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Acyclovir (p. 14): Not commonly used in the US; Houston Zoo does not stock it; reported doses 12–15 mg/kg IV, PO, or per rectum BID.",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Emergency care (p. 226): Acyclovir therapeutic doses yet to be established, though 15 mg/kg BID used in a survivor case.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-antiviral-therapy-20"
+      },
+      "type": "single_choice",
+      "prompt": "Почему ацикловир редко применяют в американских протоколах (Houston Zoo не держит его в запасе) в отличие от фамцикловира?",
+      "options": [
+        "Ацикловир вызывает мгновенный летальный спазм коронарных сосудов у всех азиатских слонов",
+        "Ацикловир разрушается в присутствии ЭДТА и несовместим с любой инфузией физраствора",
+        "Для ацикловира не изучена фармакокинетика у слонов, а пероральная биодоступность у лошадей 1,5–2,8%",
+        "Ацикловир действует только на африканские штаммы EEHV2 и EEHV3 и не связывается с EEHV1"
+      ],
+      "correct_index": 2,
+      "explanation": "По данным Houston Zoo (2020) и клинических отчётов, единственное фармакокинетическое исследование у слонов проведено для фамцикловира; у ацикловира терапевтические дозы у слонов не валидированы, а у лошадей пероральная биодоступность составила лишь 1,5–2,8%, хотя отдельные выжившие на 15 мг/кг BID описаны.",
+      "option_notes": [
+        "Неверно: такого токсического эффекта не описано; проблема в неизученной фармакокинетике и низкой биодоступности.",
+        "Неверно: ацикловир совместим с инфузионными растворами и вводился в том числе в/в.",
+        "Верно: у слонов нет ПК-исследования ацикловира (в отличие от фамцикловира), а у лошадей биодоступность 1,5–2,8%.",
+        "Неверно: мишенью ацикловира, как и фамцикловира, является вирусная TK."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-eehv-20",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Antiviral Therapy: Doses, Routes, and Limitations",
+        "cards": [
+          {
+            "heading": "Famciclovir: Primary Antiviral, Dosing, and Routes",
+            "body": "Famciclovir is the primary antiviral used for EEHV in the United States: per the Houston Zoo Protocol (2020) and EAZA (2020), it is dosed at 15 mg/kg three times daily (TID, every 8 hours) orally or per rectum, tapering to twice daily (BID) once clinical signs improve and viral load declines (if compliance is poor, 15 mg/kg SID is preferred over none). Pharmacokinetics in Asian elephants confirmed therapeutic penciclovir levels peaking at about 1 hour (Fowler & Mikota, 2006). Because of its bitter taste, it is masked in flavored drinks or given rectally as a paste via a deep lubricated tube at least 1 hour before or after rectal fluids."
+          },
+          {
+            "heading": "Intravenous Ganciclovir and Weak Evidence for Acyclovir",
+            "body": "Ganciclovir (5 mg/kg IV BID, infused slowly over 1 hour in 1–2 L of 0.9% NaCl for at least 3 days) is elected in advanced stages when reduced intestinal absorption is expected (Houston Zoo, 2020; EAZA, 2020). It is IV-only and carries risks of hematologic toxicity and phlebitis (never intra-arterial; use a large-gauge peripheral catheter). Acyclovir (12–15 mg/kg IV, PO, or rectally BID; EAZA notes a survivor at 15 mg/kg BID) is rarely used in the US: elephant PK is unstudied, and equine oral bioavailability is only 1.5–2.8%. Facilities with calves stock a 3-day famciclovir supply (at least 500 g powder) and retain expired stock for emergencies."
+          },
+          {
+            "heading": "Why Antivirals Do Not Always Work: Kinase Divergence",
+            "body": "WOAH (2021) states that no vaccine or formal treatment is available for EEHV, and EAZA (2020) stresses that antiviral efficacy lacks hard proof even though all survivors received one of these drugs. The molecular limitation was introduced in lesson 15: EEHV thymidine kinase (TK, target of famciclovir/acyclovir) and conserved protein kinase (CPK, target of ganciclovir) share only 25% amino-acid identity with their HSV and HCMV orthologues; in vitro assays show TK is nearly inactive and CPK only weakly active. Moreover, antivirals cannot reverse existing organ damage, and clinical cases show poor, unreliable success with rising viral loads despite dosing (Karikalan, 2025)."
+          },
+          {
+            "heading": "Supportive Therapy: Fluids, NSAIDs, and Gastroprotectants",
+            "body": "Karikalan (2025) notes that early symptomatic and supportive therapy is more effective than antivirals alone. Core support includes rectal fluids (10–20 ml/kg, 3–4 times daily up to every 2 hours, holding the tail down at least 1 minute), IV Normosol (0.3–4 ml/kg) and hetastarch (0.25–0.5 ml/kg), intranasal oxygen (2–4 L/min), and antibiotics (ceftiofur 1.1–2.2 mg/kg IV SID). NSAIDs such as flunixin meglumine (0.25–0.5 mg/kg IV/IM) are given only to hydrated patients; in azotemia, clinicians switch to more selective meloxicam (0.03–0.06 mg/kg IV/IM). Gastroprotection includes omeprazole (0.7–1.4 mg/kg PO SID) and famotidine (0.5 mg/kg IV SID)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the standard starting famciclovir regimen for suspected or confirmed EEHV-HD in the Houston Zoo and EAZA protocols?",
+        "options": [
+          "5 mg/kg strictly intravenously twice daily for one day without tapering",
+          "45 mg/kg intramuscularly once a week for no more than three injections",
+          "15 mg/kg three times daily (TID) orally or rectally, tapering to BID on improvement",
+          "0.5 mg/kg subcutaneously every 4 hours together with a rectal saline enema"
+        ],
+        "explanation": "Per Houston Zoo (2020) and EAZA (2020), the standard famciclovir dose is 15 mg/kg TID (every 8 hours) PO or per rectum, tapering to 15 mg/kg BID after clinical improvement and viral-load decline.",
+        "option_notes": [
+          "Incorrect: 5 mg/kg IV BID for at least 3 days is the ganciclovir regimen.",
+          "Incorrect: 45 mg/kg TID PO was used in a single acyclovir case report, not IM famciclovir.",
+          "Correct: 15 mg/kg TID PO or per rectum, tapering to BID as the patient improves.",
+          "Incorrect: 0.5 mg/kg is the dose of famotidine or diphenhydramine, and rectal famciclovir must not coincide with rectal fluids."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What timing rule is required when administering rectal famciclovir alongside rectal fluid therapy in a calf?",
+        "options": [
+          "Give famciclovir at least 1 hour before or 1 hour after rectal fluids",
+          "Dissolve famciclovir powder directly inside the full rectal water volume (10–20 ml/kg)",
+          "Place a dry tablet inside the rectum right after fluids without holding the tail down",
+          "Skip the rectal route entirely and switch to intra-arterial ear-vessel injection"
+        ],
+        "explanation": "Both Houston Zoo (2020) and EAZA (2020) specify administering rectal famciclovir at least 1 hour before or after rectal fluids so the fluid does not flush out the drug; the paste is instilled deeply via a lubricated tube and the tail is held down.",
+        "option_notes": [
+          "Correct: a minimum 1-hour separation before or after rectal fluids is required.",
+          "Incorrect: a large rectal water bolus dilutes and flushes out the medication.",
+          "Incorrect: tablets are crushed into a paste, instilled deeply via tube, and the tail is held down.",
+          "Incorrect: intra-arterial injection is contraindicated, and rectal dosing is the main alternative when oral intake fails."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When is intravenous ganciclovir (5 mg/kg IV BID) chosen, and what are its main adverse risks?",
+        "options": [
+          "For mild subclinical shedding; its primary adverse risks are hyperglycemia and seizures",
+          "In advanced stages with reduced intestinal absorption; risks include hematologic toxicity and phlebitis",
+          "For monthly prophylaxis in healthy calves; its main side effect is tusk enamel staining",
+          "Only for concurrent bacterial pneumonia; it frequently causes acute cecal perforation"
+        ],
+        "explanation": "Per EAZA (2020), ganciclovir (5 mg/kg IV BID over 1 hour in 1–2 L NaCl, minimum 3 days per Houston Zoo) is considered in advanced disease when intestinal absorption is reduced; it must be infused into a large peripheral vein due to risks of hematologic toxicity and phlebitis.",
+        "option_notes": [
+          "Incorrect: ganciclovir is not used for subclinical shedding, and key risks are hematologic toxicity and phlebitis.",
+          "Correct: indicated in advanced stages with poor gut absorption; carries hematologic toxicity and phlebitis risks.",
+          "Incorrect: ganciclovir is not used for routine prophylaxis.",
+          "Incorrect: it is an anti-herpesviral drug for EEHV, not an antibacterial agent."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What molecular factor helps explain why famciclovir, ganciclovir, and acyclovir do not reliably work in EEHV-HD?",
+        "options": [
+          "EEHV completely lacks any viral kinase genes in its entire 180-kbp DNA genome",
+          "EEHV TK and CPK share 100% identity with HSV kinases but are blocked by antibiotics",
+          "Live elephant cell cultures rapidly destroy all nucleoside analogues in the bloodstream",
+          "EEHV viral kinases TK and CPK share only 25% identity with HSV and HCMV orthologues"
+        ],
+        "explanation": "Although sequenced EEHVs encode TK and CPK, both share only 25% amino-acid identity with their HSV and HCMV orthologues; surrogate assays show TK is nearly inactive and CPK only weakly active, and WOAH (2021) notes no formal treatment is available.",
+        "option_notes": [
+          "Incorrect: sequenced EEHV types do encode both TK and CPK, but they are highly divergent.",
+          "Incorrect: amino-acid identity is only 25%, not 100%.",
+          "Incorrect: no continuous laboratory cell culture model exists for EEHV.",
+          "Correct: 25% amino-acid identity of TK and CPK to HSV/HCMV orthologues limits drug activation."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which NSAID and prerequisite does the Houston Zoo Protocol specify when an EEHV-HD calf develops azotemia?",
+        "options": [
+          "Low-dose selective meloxicam (0.03–0.06 mg/kg IV or IM) in a hydrated patient",
+          "High-dose flunixin meglumine (2.5 mg/kg IV) while discontinuing all fluid therapy",
+          "High-dose oral phenylbutazone (10 mg/kg) without gastroprotectants or renal monitoring",
+          "All NSAIDs are strictly forbidden from day one even in well-hydrated calves"
+        ],
+        "explanation": "NSAIDs are given only to hydrated patients or those receiving fluids due to GFR and coagulation concerns; in persistent azotemia, flunixin is stopped and replaced after a washout with low-dose meloxicam (0.03–0.06 mg/kg IV/IM) alongside omeprazole and famotidine (Houston Zoo, 2020).",
+        "option_notes": [
+          "Correct: low-dose selective meloxicam (0.03–0.06 mg/kg) is safer in azotemia when hydration is maintained.",
+          "Incorrect: high-dose flunixin without fluids worsens acute kidney injury.",
+          "Incorrect: high-dose phenylbutazone without gastroprotection is unsafe in azotemia.",
+          "Incorrect: NSAIDs are used for analgesia and secondary inflammation when the patient is hydrated."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-20-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is acyclovir rarely used in US protocols (and not stocked at Houston Zoo) compared with famciclovir?",
+        "options": [
+          "Acyclovir causes immediate fatal coronary vasospasm in all Asian elephants",
+          "Acyclovir degrades in EDTA and is incompatible with any saline infusion",
+          "Elephant PK is unstudied for acyclovir, and equine oral bioavailability is 1.5–2.8%",
+          "Acyclovir targets only African EEHV2 and EEHV3 and cannot bind EEHV1"
+        ],
+        "explanation": "Per Houston Zoo (2020) and clinical case reports, famciclovir is the only antiviral with a published elephant pharmacokinetic study; acyclovir lacks elephant PK data and showed only 1.5–2.8% oral bioavailability in horses, though survivor cases at 15 mg/kg BID are reported.",
+        "option_notes": [
+          "Incorrect: no such coronary toxicity is described; the issue is unstudied PK and poor oral bioavailability.",
+          "Incorrect: acyclovir can be infused IV in compatible fluids.",
+          "Correct: elephant PK is unstudied for acyclovir (unlike famciclovir), and equine oral bioavailability is 1.5–2.8%.",
+          "Incorrect: acyclovir targets viral TK just like famciclovir."
+        ]
+      }
+    }
+  ]
+}

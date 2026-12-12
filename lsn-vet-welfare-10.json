@@ -1,0 +1,514 @@
+{
+  "lesson": {
+    "id": "lsn:vet-welfare-10",
+    "interleave": true,
+    "title": "Благополучие и защищённый контакт",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V10; собран из fowler-mikota-2006-bms, eaza-2020-bpg, steel-1885-manual"
+    },
+    "intro_cards": [
+      {
+        "heading": "Бюджет времени в природе, стереотипии и оценка благополучия",
+        "body": "В дикой природе слоны проходят 8–22 км в день, почти постоянно ищут корм и общаются. В неволе рацион выдают готовым, и при бедной среде развиваются стереотипии — качание из стороны в сторону, кивание головой, хождение по кругу, занимающие в зоопарках до 60,8% времени. Хотя лёгкое покачивание помогает перекачивать кровь из ног, монотонное раскачивание и кружение указывают на стресс и стирают подошвы. Благополучие оценивают по Пяти свободам и состоянию животного: мышечный тонус, нормальный вес, социальные игры и интерес к обогащению."
+      },
+      {
+        "heading": "Обогащение среды: головоломки, запахи и право выбора",
+        "body": "По руководству EAZA (2020) хорошее обогащение опирается на биологию вида, даёт слону контроль и выбор и доступно сразу нескольким особям без драк. Чтобы растянуть поиск корма, применяют кормовые головоломки — подвесные трубы с отверстиями под ветки, плетёные пожарные рукава с фруктами, сетки на лебёдках и зарытую в песок пищу. Важно обонятельное обогащение: свежий навоз сородичей стимулирует обследование хоботом. Ночью корм должен быть доступен, но с полуночи до 6:00 утра его не подкладывают, чтобы не будить спящих слонов."
+      },
+      {
+        "heading": "Защищённый контакт против свободного контакта",
+        "body": "В свободном контакте человек и слон находятся в одном пространстве без преграды, что требует особой осторожности. В защищённом контакте (protected contact) их разделяет прочный барьер с окнами для осмотра, а слон не привязан и волен уйти в любой момент. Обучение строится на положительном подкреплении — пищевой награде и звуковом мостике (свисток или кликер). Защищённый контакт снижает риск травм для людей, убирает необходимость доминировать над животным, уменьшает конфликты в стаде и позволяет безопасно проводить уколы и забор крови."
+      },
+      {
+        "heading": "Анкус, пищевое подкрепление и поведенческие сигналы",
+        "body": "Ещё Джон Стил (1885) осуждал грубость махутов: уколы железным анкусом в лоб до язв, жёсткое привязывание двумя цепями на ветру и кражу корма. Современная наука различает положительное подкрепление (награда за верное действие) и отрицательное подкрепление, когда прикосновение направляющего крюка убирают после шага. Физические наказания в защищённом контакте запрещены — при отказе используют лишь короткий тайм-аут. Здоровый слон играет и охотно учится, тогда как отказ от тренинга более чем в 90% случаев и ожидание у ворот говорят о проблеме."
+      }
+    ],
+    "source_ids": [
+      "src:vet/fowler-mikota-2006-bms",
+      "src:guide/eaza-2020-bpg",
+      "src:vet/steel-1885-manual"
+    ],
+    "exercise_ids": [
+      "ex:vet-welfare-10-01",
+      "ex:vet-welfare-10-02",
+      "ex:vet-welfare-10-03",
+      "ex:vet-welfare-10-04",
+      "ex:vet-welfare-10-05",
+      "ex:vet-welfare-10-06"
+    ],
+    "exercise_support": {
+      "ex:vet-welfare-10-01": [
+        {
+          "card": 0,
+          "quote": "стереотипии — качание из стороны в сторону, кивание головой, хождение по кругу, занимающие в зоопарках до 60,8% времени."
+        },
+        {
+          "card": 0,
+          "quote": "Благополучие оценивают по Пяти свободам и состоянию животного: мышечный тонус, нормальный вес, социальные игры и интерес к обогащению."
+        }
+      ],
+      "ex:vet-welfare-10-02": [
+        {
+          "card": 1,
+          "quote": "применяют кормовые головоломки — подвесные трубы с отверстиями под ветки, плетёные пожарные рукава с фруктами, сетки на лебёдках и зарытую в песок пищу. Важно обонятельное обогащение: свежий навоз сородичей стимулирует обследование хоботом. Ночью корм должен быть доступен, но с полуночи до 6:00 утра его не подкладывают"
+        }
+      ],
+      "ex:vet-welfare-10-03": [
+        {
+          "card": 2,
+          "quote": "В защищённом контакте (protected contact) их разделяет прочный барьер с окнами для осмотра, а слон не привязан и волен уйти в любой момент. Обучение строится на положительном подкреплении — пищевой награде и звуковом мостике (свисток или кликер). Защищённый контакт снижает риск травм для людей, убирает необходимость доминировать над животным, уменьшает конфликты в стаде"
+        }
+      ],
+      "ex:vet-welfare-10-04": [
+        {
+          "card": 3,
+          "quote": "различает положительное подкрепление (награда за верное действие) и отрицательное подкрепление, когда прикосновение направляющего крюка убирают после шага. Физические наказания в защищённом контакте запрещены — при отказе используют лишь короткий тайм-аут."
+        }
+      ],
+      "ex:vet-welfare-10-05": [
+        {
+          "card": 3,
+          "quote": "Ещё Джон Стил (1885) осуждал грубость махутов: уколы железным анкусом в лоб до язв, жёсткое привязывание двумя цепями на ветру и кражу корма."
+        }
+      ],
+      "ex:vet-welfare-10-06": [
+        {
+          "card": 3,
+          "quote": "Здоровый слон играет и охотно учится, тогда как отказ от тренинга более чем в 90% случаев и ожидание у ворот говорят о проблеме."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-welfare-10-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.5 (с. 53–54): roam 8–22 km/day; UK zoo stereotypies 0–60.8% of 24h budget; social play as positive welfare",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 5 (с. 47–48) & гл. 8 (с. 81–82) & Appendix 6: welfare parameters (muscle tone, weight, no arthritis); gentle swaying aids blood return vs exaggerated stereotypy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/welfare-and-protected-contact-10"
+      },
+      "type": "single_choice",
+      "prompt": "Как в современной ветеринарии оценивают достаточность вольера и как отличить норму от стереотипий в поведении слона?",
+      "options": [
+        "Единственным критерием служит площадь пола; любое движение хобота в вольере считают стереотипией",
+        "По весу, тонусу мышц, играм и доле стереотипий, которые в неволе доходят до 60,8% бюджета времени",
+        "По числу часов дневного сна; здоровый слон должен неподвижно стоять на месте 18 часов в сутки",
+        "Только по расходу сена на голову; раскачивание на месте всегда полезно и не связано со стрессом"
+      ],
+      "correct_index": 1,
+      "explanation": "Fowler & Mikota и EAZA оценивают благополучие по реальным показателям животного (вес, тонус, отсутствие артрита, социальные игры), а монотонные стереотипии, достигающие в зоопарках 60,8% времени, служат маркером неблагополучия.",
+      "option_notes": [
+        "Одного метража недостаточно — важны сложность среды и то, как слон её использует.",
+        null,
+        "В неволе слоны спят суммарно около 3–4 часов за ночь, а днём активно ищут корм и общаются.",
+        "Лёгкое покачивание помогает кровотоку, но монотонное раскачивание и кружение указывают на стресс и стирают подошвы."
+      ]
+    },
+    {
+      "id": "ex:vet-welfare-10-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.5 & Table 9 (с. 54–57): control/choice, puzzle feeders, fire hose weave, buried food, feces for olfactory stimulation; no extra food 00:00–06:00",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/welfare-and-protected-contact-10"
+      },
+      "type": "single_choice",
+      "prompt": "Какие принципы и приёмы обогащения среды рекомендует руководство EAZA (2020) для стимуляции естественного поведения?",
+      "options": [
+        "Постоянный громкий звук и один мяч в центре вольера без смены корма и укрытий",
+        "Замена всей грубой пищи на сладкие фрукты в одной миске ровно в 3 часа ночи",
+        "Полный отказ от любых новых предметов и запахов, чтобы слон не испытывал удивления",
+        "Выбор, кормовые головоломки, запахи навоза и пауза в раздаче корма с полуночи до 6:00 утра"
+      ],
+      "correct_index": 3,
+      "explanation": "EAZA подчёркивает право выбора и доступность для всей группы: используют кормовые головоломки (трубы, рукава), обонятельное обогащение навозом и не добавляют корм между 00:00 и 6:00, чтобы не нарушать сон.",
+      "option_notes": [
+        "Одиночный предмет быстро надоедает без подкрепления и провоцирует конкуренцию в группе.",
+        "Добавление корма с полуночи до 6:00 утра нарушает сон, а сладости вместо грубого корма вредны.",
+        "Несмотря на возможную начальную настороженность (неофобию), знакомство с новыми стимулами укрепляет устойчивость.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-welfare-10-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.6 (Protected Contact): barrier separation, elephant free to leave, positive reinforcement, removes human dominance and reduces herd conflict",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 5 (с. 52–53): humans and elephants do not share same space; food as primary reinforcement; safer for handlers and nonabusive",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/welfare-and-protected-contact-10"
+      },
+      "type": "single_choice",
+      "prompt": "В чём состоит ключевая особенность системы защищённого контакта (protected contact) и какие преимущества она даёт?",
+      "options": [
+        "Барьер с окнами, слон волен уйти, обучение за еду; выше безопасность людей и меньше конфликтов",
+        "Слон постоянно привязан за все четыре ноги в тесном станке без доступа к воде и движению",
+        "Кипер заходит в вольер с багром без преграды, но носит защитный шлем и плотный жилет",
+        "Персонал полностью прекращает любой контакт со слоном и никогда не осматривает его уши и стопы"
+      ],
+      "correct_index": 0,
+      "explanation": "В защищённом контакте человек и слон разделены барьером, животное не ограничено и обучается добровольно за пищевое подкрепление; это повышает безопасность людей и снижает социальное напряжение в группе.",
+      "option_notes": [
+        null,
+        "Фиксация в станке или цепях — это ограниченный контакт (restricted contact) для особых процедур, а не базовый защищённый контакт.",
+        "Работа без барьера в одном пространстве — это свободный контакт (free contact).",
+        "Окна в стене как раз созданы для ежедневного осмотра стоп, ушей, рта и забора крови."
+      ]
+    },
+    {
+      "id": "ex:vet-welfare-10-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 5 (с. 53–54) & гл. 8 (с. 77–79): positive reinforcement adds reward; negative reinforcement removes aversive stimulus (touch of guide); indiscriminate use inhumane",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.6: ignoring/time-out only acceptable 'punishment' in PC; physical punishment unacceptable",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/welfare-and-protected-contact-10"
+      },
+      "type": "single_choice",
+      "prompt": "В чём разница между положительным и отрицательным подкреплением при обучении слона и что допустимо в защищённом контакте?",
+      "options": [
+        "Оба термина означают удары палкой; в защищённом контакте за отказ лишают дневного рациона сена",
+        "Отрицательное подкрепление — это жёсткое избиение после ошибки, а положительное — отмена воды",
+        "Положительное — выдача еды, отрицательное — снятие стимула; в PC допустим лишь короткий тайм-аут",
+        "В защищённом контакте применяют только электрошок от проволоки без пищевой награды"
+      ],
+      "correct_index": 2,
+      "explanation": "Положительное подкрепление добавляет желаемое (лакомство), а отрицательное убирает неприятный стимул (прикосновение крюка при движении ноги); в защищённом контакте физические наказания запрещены — допускается только тайм-аут.",
+      "option_notes": [
+        "Отрицательное подкрепление — это прекращение стимула при верном ответе, а лишение корма прямо запрещено.",
+        "Не следует путать отрицательное подкрепление с наказанием; лишение воды и удары запрещены.",
+        null,
+        "Основа защищённого контакта — пищевое подкрепление и звуковой мостик, без болевых стимулов."
+      ]
+    },
+    {
+      "id": "ex:vet-welfare-10-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "basis": "full_text",
+          "evidence_note": "с. xlii–xliii, 54: Sanderson on mahout vices (preventing dusting/shade, tight double chains, misappropriation of food); ulceration of forehead from ankus",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/welfare-and-protected-contact-10"
+      },
+      "type": "single_choice",
+      "prompt": "Какие нарушения содержания и жестокое обращение со стороны погонщиков критиковал ветеринар Джон Стил ещё в 1885 году?",
+      "options": [
+        "Использование слишком мягких резиновых ковриков в стойлах и избыточное купание в реке",
+        "Уколы анкусом до язв на лбу, тесную двойную привязь на ветру, запрет пыли и кражу корма",
+        "Предоставление слонам права свободно выбирать пищу и общаться в больших семейных группах",
+        "Регулярную проверку стоп после марша и замену острых багров на голосовые команды"
+      ],
+      "correct_index": 1,
+      "explanation": "Стил (с опорой на Сандерсона) описывал гнойные язвы лба от ударов железным анкусом, жёсткую фиксацию двумя цепями на солнце и ветру, запрет на обсыпание пылью и хищение кормов погонщиками.",
+      "option_notes": [
+        "Напротив, Стил требовал чистых мягких площадок и регулярного купания для здоровья кожи и стоп.",
+        null,
+        "Стил как раз выступал за гуманное обращение и возможность защищаться от солнца грязью и пылью.",
+        "Ежедневный осмотр стоп и мягкое управление голосом и наградами Стил прямо поддерживал."
+      ]
+    },
+    {
+      "id": "ex:vet-welfare-10-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.5 & Welfare Assessment (Score 0 vs 4): positive welfare = social play & engagement; negative = withdrawal, refuses training >90% of time, excessive anticipatory behavior",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/welfare-and-protected-contact-10"
+      },
+      "type": "single_choice",
+      "prompt": "Какие поведенческие признаки по протоколам оценки благополучия указывают на хорошее самочувствие слона, а какие — на тревожный кризис?",
+      "options": [
+        "Хорошо — игры и контакт с сородичами; тревога — отказ от тренинга >90% времени и зацикленность",
+        "Хорошо — круглосуточное замирание у стены; тревога — любая игра в воде и поиск закопанной еды",
+        "Хорошо — постоянное ожидание у ворот без еды; тревога — короткий ночной сон в течение 3–4 часов",
+        "Хорошо — агрессия к молодым особям; тревога — спокойное поедание веток из подвесной трубы"
+      ],
+      "correct_index": 0,
+      "explanation": "Социальные игры и добровольное участие в тренинге и обогащении соответствуют благополучию (0 баллов по шкале EAZA), тогда как замкнутость, отказ от сессий более чем в 90% случаев (4 балла) и ожидание у ворот говорят о кризисе.",
+      "option_notes": [
+        null,
+        "Замирание и отказ от активности — признаки тяжелой депрессии или боли, а водные игры и поиск корма — норма.",
+        "Чрезмерное антиципаторное (ожидающее) поведение — маркер бедной среды, а 3–4 часа ночного сна — норма для слонов.",
+        "Поедание веток из головоломки — желаемое кормодобывание, а рост агрессии требует пересмотра среды."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-welfare-10",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Welfare and Protected Contact",
+        "cards": [
+          {
+            "heading": "Wild Activity Budgets, Stereotypies, and Welfare Assessment",
+            "body": "In the wild, elephants roam 8–22 km daily, spending most hours foraging and socializing. In captivity, concentrated meals cut foraging time, and impoverished settings trigger stereotypies —swaying, head-bobbing, or pacing—reaching up to 60.8% of daily activity in some zoos. While gentle swaying helps pump blood from the feet, repetitive rocking and circling signal stress and abrade soles. Welfare is judged through the Five Freedoms and real animal outcomes: muscle tone, healthy body weight, social play, and active engagement with enrichment."
+          },
+          {
+            "heading": "Environmental Enrichment: Puzzles, Scents, and Choice",
+            "body": "Under EAZA (2020) guidelines, effective enrichment stems from natural biology, gives elephants choice and control, and allows multiple individuals access without competition. To prolong foraging, keepers use cognitive puzzle feeders—hanging perforated tubes for browse, woven fire hoses stuffed with fruit, winched hay nets, and buried food. Olfactory enrichment such as another elephant's feces stimulates trunk investigation. Forage should remain available overnight, though no new food is added between midnight and 6:00 a.m. to protect sleep."
+          },
+          {
+            "heading": "Protected Contact vs. Free Contact Management",
+            "body": "In free contact, keepers and elephants share the same space without a barrier, creating high injury risk. In protected contact, a sturdy barrier with access ports separates human and elephant, while the animal remains unconfined and free to leave at will. Training relies on positive reinforcement using food rewards and a whistle or clicker bridge. Protected contact enhances staff safety, removes the need for human social dominance, lowers herd conflict, and enables voluntary cooperation for injections, foot care, and blood draws."
+          },
+          {
+            "heading": "The Ankus, Food Rewards, and Behavioral Welfare Signs",
+            "body": "As early as 1885, John Steel condemned mahout abuses: forehead ulceration from iron ankus blows, tight double-chaining in wind, and feed theft. Modern behavioral science separates positive reinforcement (adding a food reward) from negative reinforcement, where pressure from a guide is removed once the elephant steps away. Physical punishment is banned in protected contact; non-compliance gets only a brief time-out. Healthy elephants show social play, whereas refusing training over 90% of the time signals compromised welfare."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is enclosure adequacy assessed today, and how are normal behaviors distinguished from captive stereotypies?",
+        "options": [
+          "Floor area alone is the metric; any trunk movement in a barn is classified as a stereotypy",
+          "By weight, muscle tone, social play, and stereotypies, which reach up to 60.8% of zoo budgets",
+          "By hours of daytime sleep; a healthy elephant should stand motionless for 18 hours daily",
+          "By hay intake alone; repetitive rocking is always harmless and unrelated to chronic stress"
+        ],
+        "explanation": "Both Fowler & Mikota and EAZA evaluate actual animal outcomes—weight, muscle tone, lack of arthritis, and social play—while repetitive stereotypies reaching up to 60.8% of time indicate compromised welfare.",
+        "option_notes": [
+          "Enclosure size alone is secondary to complexity, choice, and how the animal uses the space.",
+          null,
+          "Captive elephants sleep only ~3–4 hours per night in short bursts and remain active otherwise.",
+          "While gentle swaying aids venous return, exaggerated rocking and circling signal stress and abrade soles."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which enrichment principles and methods does EAZA (2020) recommend to promote natural elephant behaviors?",
+        "options": [
+          "Constant loud noise and a single ball in the center with no food variation or shelter",
+          "Replacing all forage with sweet fruit in one bowl served strictly at 3:00 a.m.",
+          "Avoiding all novel objects and scents completely so the elephant is never startled",
+          "Choice, puzzle feeders, conspecific feces scents, and no added food from midnight to 6:00 a.m."
+        ],
+        "explanation": "EAZA prioritizes choice and group-wide access via cognitive puzzle feeders, olfactory enrichment with dung, and keeping forage available overnight without disturbing sleep between midnight and 6:00 a.m.",
+        "option_notes": [
+          "A single unrewarding toy loses novelty quickly and can trigger herd competition.",
+          "Adding food between midnight and 6:00 a.m. disrupts sleep, and sweet treats cannot replace roughage.",
+          "Despite initial neophobia, controlled exposure to novel items builds resilience.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What defines protected contact management, and what advantages does it provide for elephants and staff?",
+        "options": [
+          "A barrier with ports, elephant free to leave, food rewards; safer for staff with less herd conflict",
+          "The elephant is kept chained by all four legs inside a tight chute without water or movement",
+          "The keeper enters the enclosure with an ankus without barriers while wearing a helmet and vest",
+          "Staff eliminate all interaction with the elephant and never inspect its ears, mouth, or feet"
+        ],
+        "explanation": "In protected contact, a barrier separates human and elephant while the animal remains free to walk away and participates for food rewards, improving keeper safety and reducing herd aggression.",
+        "option_notes": [
+          null,
+          "Physical confinement in restraints is restricted contact for specific procedures, not standard protected contact.",
+          "Sharing the same space without a barrier defines free contact.",
+          "Access ports in the barrier are specifically designed for daily foot care, blood draws, and exams."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do positive and negative reinforcement differ in elephant training, and what response is acceptable in protected contact?",
+        "options": [
+          "Both terms mean striking with a stick; refusal in protected contact is met by withholding hay",
+          "Negative reinforcement is harsh beating after an error, while positive means removing water",
+          "Positive adds food, negative removes a stimulus; only brief time-outs are allowed in PC",
+          "Protected contact relies solely on electric wire shocks without any food rewards"
+        ],
+        "explanation": "Positive reinforcement adds a desired reward (food), whereas negative reinforcement removes an aversive stimulus (guide touch) upon compliance; in protected contact, physical punishment is banned and only time-outs are permitted.",
+        "option_notes": [
+          "Withholding daily food is strictly prohibited, and negative reinforcement is not beating.",
+          "Negative reinforcement removes a stimulus to increase behavior rather than punishing an error.",
+          null,
+          "Protected contact is built on positive reinforcement with food and bridges, not electric shocks."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which husbandry abuses and cruelties by mahouts did veterinarian John Steel criticize as early as 1885?",
+        "options": [
+          "Using overly soft rubber stall mats and allowing excessive river bathing in hot weather",
+          "Ankus forehead ulceration, tight double-chaining in wind, blocking dusting, and feed theft",
+          "Allowing elephants free choice of forage and socializing in large family groups",
+          "Daily foot inspections after marches and replacing sharp goads with voice commands"
+        ],
+        "explanation": "Steel (citing Sanderson) condemned vicious ankus punctures causing forehead ulcers, tight double-chaining in sun and wind, preventing dust bathing, and mahouts stealing feed.",
+        "option_notes": [
+          "Steel advocated clean standings and regular bathing to protect skin and feet.",
+          null,
+          "Steel supported natural mud/dust protection and humane, gentler management.",
+          "Steel explicitly endorsed post-march foot checks and gentle reward-based training."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-welfare-10-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In welfare scoring protocols, which behavioral signs indicate positive well-being versus a severe welfare concern?",
+        "options": [
+          "Good—social play and learning; concern—refusing training >90% of the time and pacing at gates",
+          "Good—standing motionless by a wall all day; concern—pool play and digging for buried food",
+          "Good—constant gate anticipation without eating; concern—sleeping 3–4 hours per night",
+          "Good—aggression toward younger calves; concern—calmly pulling browse from a puzzle tube"
+        ],
+        "explanation": "Social play and willing participation in training and enrichment indicate positive welfare (Score 0), whereas withdrawal, refusing training over 90% of the time (Score 4), and excessive gate anticipation signal distress.",
+        "option_notes": [
+          null,
+          "Motionless withdrawal signals severe distress or pain, whereas pool play and foraging are healthy.",
+          "Excessive anticipatory behavior marks poor welfare, while ~3–4 hours of night sleep is normal.",
+          "Pulling browse from a puzzle feeder is healthy foraging; rising aggression warrants review."
+        ]
+      }
+    }
+  ]
+}

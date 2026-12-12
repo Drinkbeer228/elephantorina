@@ -1,0 +1,529 @@
+{
+  "lesson": {
+    "id": "lsn:vet-eehv-19",
+    "interleave": true,
+    "title": "Переливание крови и плазмы при EEHV-HD",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V19 (EEHV-2); собран из houston-zoo-eehv-2020, eaza-2020-bpg, fowler-mikota-2006-bms, karikalan-2025-eehv"
+    },
+    "intro_cards": [
+      {
+        "heading": "Зачем переливать плазму и цельную кровь при EEHV-HD",
+        "body": "Плазма слона гипоосмотична по сравнению со стандартными кристаллоидами, поэтому натуральные коллоиды эффективнее поддерживают онкотическое давление и объём циркулирующей крови при капиллярной утечке (Houston Zoo, 2020). Свежая плазма доставляет лабильные факторы свёртывания и функциональные тромбоциты при ДВС-синдроме, а от донора с высоким титром может содержать защитные антитела; при анемии (гематокрит ниже 14% по Houston Zoo или ниже 12% по Fowler & Mikota, 2006) добавляют цельную кровь для переноса кислорода. Замороженная плазма годится для экстренного восполнения факторов и антител, но её тромбоциты активированы и бесполезны (EAZA, 2020). Переливание не заменяет антивирусные препараты."
+      },
+      {
+        "heading": "Выбор донора и заблаговременное банкирование плазмы",
+        "body": "Донором выбирают клинически здорового взрослого слона (обычно из того же или соседнего стада) с нормальными ОАК и биохимией, без виремии EEHV по qPCR цельной крови на момент донации (Houston Zoo, 2020; EAZA, 2020). Плазму считают «свежей» или «свежезамороженной», если её ввели либо отделили и заморозили в течение 8 часов после забора — позже лабильные факторы свёртывания разрушаются (Houston Zoo, 2020). Хранят её при −18 °C до 1 года или при −65…−80 °C до 7 лет (по EAZA обязателен −80 °C); в банке держат минимум 4 пакета от каждого донора. Ожидание qPCR может задержать свежую донацию на часы или до 2 суток (EAZA, 2020)."
+      },
+      {
+        "heading": "Кросс-матч, антигистамины и трансфузионные реакции",
+        "body": "Перед переливанием выполняют перекрёстную пробу: малый кросс-матч (сыворотка/плазма донора + эритроциты реципиента) обязателен для плазмы, большой (эритроциты донора + плазма реципиента) — для цельной крови; агглютинация или гемолиз исключают пару (Houston Zoo, 2020; Fowler & Mikota, 2006). Пробу желательно сделать заранее, а при серии переливаний повторять после 3 дней терапии. Типирование крови слонов пока не требуется. Если времени на кросс-матч нет или переливание повторное, за 30 минут вводят дифенгидрамин 0,5 мг/кг в/м. При лихорадке или сыпи снижают скорость и дают антигистамины или жаропонижающие, при анафилаксии инфузию немедленно прекращают (Houston Zoo, 2020; EAZA, 2020)."
+      },
+      {
+        "heading": "Техника введения, дозы и ограничения метода",
+        "body": "Плазму и кровь вводят внутривенно через фильтр для удаления фибриновых сгустков (например, 20 капель/мл) в крупную периферическую вену через катетер 16–20G длиной минимум 6 см, чтобы избежать паравазальной утечки и некроза ушной раковины (EAZA, 2020; Houston Zoo, 2020). Стандартная доза составляет 0,5–2 мл/кг в/в (не более 10 мл/кг в сутки); первые 100 мл вводят медленно под контролем ЧСС, ЧДД и температуры. Цельную кровь собирают в мешки по 450 мл с CPDA-1 или ACD (без центрифуги плазму можно отстоять за ночь). Поскольку нуклеозидные аналоги имеют ненадёжную эффективность, Karikalan (2025) подчёркивает приоритет ранней поддерживающей терапии, хотя плазма не устраняет уже возникшее поражение органов."
+      }
+    ],
+    "source_ids": [
+      "src:vet/houston-zoo-eehv-2020",
+      "src:guide/eaza-2020-bpg",
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/karikalan-2025-eehv"
+    ],
+    "exercise_ids": [
+      "ex:vet-eehv-19-01",
+      "ex:vet-eehv-19-02",
+      "ex:vet-eehv-19-03",
+      "ex:vet-eehv-19-04",
+      "ex:vet-eehv-19-05",
+      "ex:vet-eehv-19-06"
+    ],
+    "exercise_support": {
+      "ex:vet-eehv-19-01": [
+        {
+          "card": 0,
+          "quote": "Замороженная плазма годится для экстренного восполнения факторов и антител, но её тромбоциты активированы и бесполезны (EAZA, 2020)."
+        }
+      ],
+      "ex:vet-eehv-19-02": [
+        {
+          "card": 1,
+          "quote": "Плазму считают «свежей» или «свежезамороженной», если её ввели либо отделили и заморозили в течение 8 часов после забора — позже лабильные факторы свёртывания разрушаются (Houston Zoo, 2020)."
+        }
+      ],
+      "ex:vet-eehv-19-03": [
+        {
+          "card": 2,
+          "quote": "малый кросс-матч (сыворотка/плазма донора + эритроциты реципиента) обязателен для плазмы, большой (эритроциты донора + плазма реципиента) — для цельной крови; агглютинация или гемолиз исключают пару"
+        }
+      ],
+      "ex:vet-eehv-19-04": [
+        {
+          "card": 2,
+          "quote": "При лихорадке или сыпи снижают скорость и дают антигистамины или жаропонижающие, при анафилаксии инфузию немедленно прекращают (Houston Zoo, 2020; EAZA, 2020)."
+        }
+      ],
+      "ex:vet-eehv-19-05": [
+        {
+          "card": 3,
+          "quote": "Стандартная доза составляет 0,5–2 мл/кг в/в (не более 10 мл/кг в сутки); первые 100 мл вводят медленно под контролем ЧСС, ЧДД и температуры."
+        }
+      ],
+      "ex:vet-eehv-19-06": [
+        {
+          "card": 1,
+          "quote": "Донором выбирают клинически здорового взрослого слона (обычно из того же или соседнего стада) с нормальными ОАК и биохимией, без виремии EEHV по qPCR цельной крови на момент донации (Houston Zoo, 2020; EAZA, 2020)."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-eehv-19-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Plasma transfusion (p. 227–228): freezing activates platelets, rendering them useless in DIC like EEHV-HD; fresh plasma or PRP is preferred for platelets.",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Intravenous Fluid Therapy (p. 17–18): fresh plasma is preferred; frozen plasma is third choice.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-plasma-transfusion-19"
+      },
+      "type": "single_choice",
+      "prompt": "Почему при ДВС-синдроме на фоне EEHV-HD свежая плазма предпочтительнее замороженной для восполнения тромбоцитов?",
+      "options": [
+        "В замороженной плазме полностью разрушается альбумин и исчезает онкотическое давление коллоидов",
+        "Замораживание активирует тромбоциты, из-за чего к моменту переливания они становятся бесполезными",
+        "В замороженной плазме концентрация антител к EEHV падает до нуля уже в первые восемь часов",
+        "Замороженную плазму нельзя вводить через фильтр и катетер в ушную вену без центрифугирования"
+      ],
+      "correct_index": 1,
+      "explanation": "По руководству EAZA (2020), замораживание активирует тромбоциты, поэтому при ДВС-синдроме они становятся бесполезными — для восполнения тромбоцитов нужна свежая плазма (или PRP), хотя замороженная годится для экстренного введения факторов свёртывания и антител.",
+      "option_notes": [
+        "Неверно: коллоидные свойства, факторы свёртывания и антитела в замороженной плазме сохраняются.",
+        "Верно: при замораживании тромбоциты активируются и теряют способность работать при переливании.",
+        "Неверно: антитела сохраняются при замораживании до 1–7 лет.",
+        "Неверно: замороженную плазму также вводят через стандартный фильтр для крови."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-19-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Intravenous Fluid Therapy & Storage (p. 17, 25): Plasma and whole blood are considered 'fresh' if administered or processed/frozen within 8 hours of collection; after 8 hours labile clotting factors deteriorate.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-plasma-transfusion-19"
+      },
+      "type": "single_choice",
+      "prompt": "В течение какого максимального срока после забора кровь или плазма считаются «свежими» (или пригодными для «свежезамороженной» плазмы) по протоколу Houston Zoo?",
+      "options": [
+        "В течение 2 часов после забора — затем гемолизируются все эритроциты и выпадает фибрин",
+        "В течение 24 часов при хранении в обычном холодильнике без добавления антикоагулянта",
+        "В течение 48 часов при 1–6 °C, если плазму отделили методом отстаивания без центрифуги",
+        "В течение 8 часов после забора — позже лабильные факторы свёртывания начинают разрушаться"
+      ],
+      "correct_index": 3,
+      "explanation": "Согласно протоколу Houston Zoo (2020), кровь и плазма считаются «свежими», если их ввели или отделили и заморозили в течение 8 часов после забора; после 8 часов лабильные факторы свёртывания деградируют.",
+      "option_notes": [
+        "Неверно: порог сохранности лабильных факторов свёртывания составляет 8 часов, а не 2 часа.",
+        "Неверно: без антикоагулянта кровь сворачивается, а 24 часа превышают 8-часовой порог для свежести.",
+        "Неверно: 48 часов при 1–6 °C — это максимальный срок хранения незамороженной плазмы, но лабильные факторы падают уже после 8 часов.",
+        "Верно: 8 часов — точный порог для свежей и свежезамороженной плазмы по Houston Zoo (2020)."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-19-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Crossmatching (p. 18, 21): Minor crossmatch (donor serum/plasma + recipient RBCs) for plasma; Major crossmatch (donor RBCs + recipient plasma) for whole blood; no blood typing necessary.",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Ch. 25 (p. 350): major crossmatch (donor RBCs + recipient plasma) and minor crossmatch (recipient RBCs + donor plasma); agglutination or lysis indicates unacceptable match.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-plasma-transfusion-19"
+      },
+      "type": "single_choice",
+      "prompt": "Какая перекрёстная проба обязательна перед переливанием цельной крови, а какая — перед переливанием только плазмы?",
+      "options": [
+        "Для цельной крови нужен большой кросс-матч (эритроциты донора + плазма реципиента), для плазмы — малый",
+        "Для плазмы нужен большой кросс-матч (эритроциты донора + плазма реципиента), для цельной крови — малый",
+        "В обоих случаях достаточно экспресс-типирования группы крови слона по системе ABO без перекрёстной пробы",
+        "Кросс-матч делают только при первом переливании, а при повторных курсах ограничиваются ОАК донора"
+      ],
+      "correct_index": 0,
+      "explanation": "По протоколу Houston Zoo (2020) и руководству Fowler & Mikota (2006), малый кросс-матч (сыворотка/плазма донора + эритроциты реципиента) проводят для плазмы, а большой (эритроциты донора + плазма реципиента) — для цельной крови; групповое типирование у слонов пока не применяется.",
+      "option_notes": [
+        "Верно: большой кросс-матч проверяет эритроциты донора против плазмы реципиента (для цельной крови), малый — плазму донора против эритроцитов реципиента.",
+        "Неверно: определения большого и малого кросс-матча перепутаны местами.",
+        "Неверно: клинически значимое типирование групп крови у слонов не используется.",
+        "Неверно: при повторных переливаниях после 3 дней терапии кросс-матч необходимо повторять."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-19-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Adverse Reactions (p. 19): fever, rash, or anaphylaxis; mild signs treated with antipyretics/antihistamines and decreasing rate; severe reactions addressed by stopping transfusion.",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Plasma transfusion (p. 227): mild signs treated by decreasing rate; severe reactions by stopping transfusion.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-plasma-transfusion-19"
+      },
+      "type": "single_choice",
+      "prompt": "Какую тактику рекомендует протокол Houston Zoo, если у телёнка на фоне переливания плазмы появились лихорадка или сыпь?",
+      "options": [
+        "Немедленно увеличить скорость инфузии до 10 мл/кг в час, чтобы быстрее завершить трансфузию",
+        "Перейти на внутриартериальное введение плазмы в ушную артерию без использования фильтра",
+        "Снизить скорость инфузии и ввести антипиретики или антигистамины (а при анафилаксии — остановить)",
+        "Полностью отменить любые жидкости и ввести двойную дозу цефтиофура натрия внутримышечно"
+      ],
+      "correct_index": 2,
+      "explanation": "Лёгкие трансфузионные реакции (лихорадка, сыпь) купируют снижением скорости инфузии и назначением жаропонижающих или антигистаминных средств; при тяжёлой реакции (анафилаксии) переливание немедленно останавливают (Houston Zoo, 2020; EAZA, 2020).",
+      "option_notes": [
+        "Неверно: при реакции скорость снижают, а не увеличивают.",
+        "Неверно: внутриартериальное введение и отказ от фильтра противопоказаны.",
+        "Верно: снижение скорости + антипиретики/антигистамины при лёгкой реакции и остановка при анафилаксии.",
+        "Неверно: антибиотики не купируют иммунную трансфузионную реакцию, а отмена жидкостей опасна."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-19-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "FAST PLAN & Dosage (p. 4, 19–20): Whole blood 0.5-2 ml/kg IV, Plasma 0.5-2 ml/kg IV (not to exceed 10 ml/kg); first 100 ml given slowly with HR, RR, temp monitoring.",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Plasma transfusion (p. 227): Dose rate 0.5-2 ml/kg/day; first 100 ml given slowly to monitor for anaphylaxis.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-plasma-transfusion-19"
+      },
+      "type": "single_choice",
+      "prompt": "Какая доза плазмы (или цельной крови) и какой режим начала инфузии рекомендованы в протоколах Houston Zoo и EAZA?",
+      "options": [
+        "0,5–2 мл/кг в/в, причём первые 100 мл вводят медленно под контролем ЧСС, ЧДД и температуры",
+        "20–40 мл/кг в/в струйно за 5 минут без предварительного мониторинга жизненных показателей",
+        "5–10 мл/кг внутримышечно в бедро раз в три дня без предварительной фильтрации сгустков",
+        "0,05–0,1 мл/кг в/в строго после завершения полного трёхдневного курса ганцикловира"
+      ],
+      "correct_index": 0,
+      "explanation": "Стандартная доза плазмы и цельной крови при EEHV-HD составляет 0,5–2 мл/кг в/в (не более 10 мл/кг в сутки); первые 100 мл всегда вводят медленно через фильтр, контролируя ЧСС, ЧДД и температуру (Houston Zoo, 2020; EAZA, 2020).",
+      "option_notes": [
+        "Верно: 0,5–2 мл/кг в/в и медленное введение первых 100 мл под контролем витальных показателей.",
+        "Неверно: 20–80 мл/кг — это ориентир для неонатальной недостаточности пассивного переноса (FPT), а не струйный болюс при EEHV-HD.",
+        "Неверно: препараты крови вводятся строго в/в через фильтр, а не в/м.",
+        "Неверно: доза занижена в 10–20 раз, а плазму начинают рано, не дожидаясь окончания антивирусного курса."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-19-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Donor Criteria (p. 24): clinically healthy, normal CBC and Chemistry, free of EEHV viremia on whole blood qPCR at donation, acceptable crossmatch.",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Emergency care (p. 226–227): adult elephant, preferably PCR-screened on EEHV-viraemia at the time of blood collection.",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Ch. 25 (p. 346): donor should preferably not be the mother due to potential for isoantibodies; healthy and herpesvirus negative by whole blood PCR.",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-plasma-transfusion-19"
+      },
+      "type": "single_choice",
+      "prompt": "Каким требованиям должен соответствовать донор крови или плазмы для телёнка с EEHV-HD?",
+      "options": [
+        "Это должен быть другой телёнок до 2 лет с минимальным титром антител, чтобы не вызвать шок",
+        "Донором может быть любое животное с высоким гематокритом, даже с активной виремией EEHV",
+        "Клинически здоровый взрослый слон с нормой ОАК и биохимии и отрицательным qPCR крови на EEHV",
+        "Обязательно родная мать телёнка, так как её плазма никогда не содержит изоантител к нему"
+      ],
+      "correct_index": 2,
+      "explanation": "Донором выбирают клинически здорового взрослого слона с нормальными ОАК и биохимией и отсутствием виремии EEHV по qPCR цельной крови на момент донации (Houston Zoo, 2020; EAZA, 2020). Fowler & Mikota (2006) отдельно отмечают, что для неонатальной плазмы лучше не брать мать из-за риска изоантител.",
+      "option_notes": [
+        "Неверно: донором должен быть взрослый слон, а не телёнок группы риска; высокие титры антител, напротив, желательны.",
+        "Неверно: виремичный донор может внести дополнительный вирус реципиенту.",
+        "Верно: здоровый взрослый слон с нормой анализов и отрицательным qPCR на EEHV.",
+        "Неверно: материнская плазма может содержать изоантитела (Fowler & Mikota, 2006)."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-eehv-19",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Blood and Plasma Transfusion in EEHV-HD",
+        "cards": [
+          {
+            "heading": "Why Transfuse Plasma and Whole Blood in EEHV-HD",
+            "body": "Elephant plasma is hypo-osmotic relative to standard crystalloids, so natural colloids maintain oncotic pressure and circulating volume more effectively during capillary leak (Houston Zoo, 2020). Fresh plasma supplies labile clotting factors and functional platelets in DIC, and donor plasma with high antibody titers may bind virus; in anemia (hematocrit below 14% per Houston Zoo or below 12% per Fowler & Mikota, 2006), whole blood restores oxygen-carrying capacity. Frozen plasma works for emergency clotting factors and antibodies, but freezing activates platelets and renders them useless (EAZA, 2020). Transfusion does not replace antiviral drugs."
+          },
+          {
+            "heading": "Donor Selection and Advance Plasma Banking",
+            "body": "An acceptable donor is a clinically healthy adult elephant (typically from the same or a neighboring herd) with normal CBC and biochemistry and no EEHV viremia on whole-blood qPCR at collection (Houston Zoo, 2020; EAZA, 2020). Plasma is considered fresh or fresh-frozen only if administered or separated and frozen within 8 hours of collection, after which labile clotting factors deteriorate (Houston Zoo, 2020). Frozen plasma lasts 1 year at −18 °C or 7 years at −65 to −80 °C (EAZA specifies −80 °C storage); banks should hold at least 4 bags per donor. Waiting for qPCR results can delay fresh donation by hours or up to 2 days (EAZA, 2020)."
+          },
+          {
+            "heading": "Crossmatching, Antihistamines, and Transfusion Reactions",
+            "body": "Compatibility testing is required before transfusion: a minor crossmatch (donor serum/plasma with recipient RBCs) is used for plasma, and a major crossmatch (donor RBCs with recipient plasma) for whole blood; agglutination or lysis disqualifies the pair (Houston Zoo, 2020; Fowler & Mikota, 2006). Crossmatching should ideally be done in advance and repeated after 3 days of transfusions. Routine blood typing is not yet required. When emergency time is lacking or transfusions are repeated, diphenhydramine 0.5 mg/kg IM is given 30 minutes prior. Fever or rash is managed by slowing the rate and giving antipyretics or antihistamines, whereas anaphylaxis requires stopping the infusion (Houston Zoo, 2020; EAZA, 2020)."
+          },
+          {
+            "heading": "Administration Technique, Doses, and Limitations",
+            "body": "Blood products are infused IV through a blood filter (such as 20 drops/ml) to remove fibrin clots, using a 16–20G catheter at least 6 cm long in a large peripheral vein to prevent perivascular leakage and ear pinna sloughing (EAZA, 2020; Houston Zoo, 2020). The standard dose is 0.5–2 ml/kg IV (not exceeding 10 ml/kg/day), with the first 100 ml given slowly while monitoring heart rate, respiratory rate, and temperature. Whole blood is collected in 450 ml bags with CPDA-1 or ACD (or separated overnight without a centrifuge). Because human nucleoside analogues show unreliable success, Karikalan (2025) stresses early supportive therapy, though plasma cannot reverse established organ damage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is fresh plasma preferred over frozen plasma for supplementing platelets in DIC caused by EEHV-HD?",
+        "options": [
+          "Frozen plasma completely loses albumin and cannot maintain colloid oncotic pressure",
+          "Freezing activates platelets, rendering them useless by the time of transfusion",
+          "Antibody titers to EEHV in frozen plasma drop to zero within the first eight hours",
+          "Frozen plasma cannot be infused through a blood filter or ear-vein catheter without spinning"
+        ],
+        "explanation": "According to EAZA (2020), freezing activates platelets and renders them useless in DIC like EEHV-HD, so fresh plasma (or PRP) is preferred for platelet support, while banked frozen plasma remains useful for emergency clotting factors and antibodies.",
+        "option_notes": [
+          "Incorrect: colloid proteins, clotting factors, and antibodies are preserved in frozen plasma.",
+          "Correct: freezing activates platelets so they are spent and ineffective when transfused.",
+          "Incorrect: antibodies remain stable in frozen plasma for 1–7 years.",
+          "Incorrect: frozen plasma is also administered through a standard blood filter."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Within what maximum timeframe after collection are whole blood and plasma considered 'fresh' (or eligible to be frozen as fresh-frozen plasma) per Houston Zoo?",
+        "options": [
+          "Within 2 hours of collection, after which all red cells lyse and fibrin precipitates",
+          "Within 24 hours if stored in a standard refrigerator without any anticoagulant",
+          "Within 48 hours at 1–6 °C if plasma is separated by overnight gravity settling",
+          "Within 8 hours of collection, after which labile clotting factors deteriorate"
+        ],
+        "explanation": "Per the Houston Zoo Protocol (2020), blood and plasma are considered 'fresh' only if administered or separated and frozen within 8 hours of collection, as labile clotting factors deteriorate thereafter.",
+        "option_notes": [
+          "Incorrect: the threshold for labile clotting factor preservation is 8 hours, not 2 hours.",
+          "Incorrect: blood clots without anticoagulant, and 24 hours exceeds the 8-hour fresh window.",
+          "Incorrect: 48 hours at 1–6 °C is the shelf life of non-frozen plasma, but labile factors decline after 8 hours.",
+          "Correct: 8 hours is the exact cutoff for fresh and fresh-frozen plasma in Houston Zoo (2020)."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which crossmatch is required before a whole-blood transfusion versus a plasma-only transfusion?",
+        "options": [
+          "Whole blood requires a major crossmatch (donor RBCs + recipient plasma), while plasma requires a minor crossmatch",
+          "Plasma requires a major crossmatch (donor RBCs + recipient plasma), while whole blood requires a minor crossmatch",
+          "Both require only rapid elephant ABO blood typing without mixing donor and recipient samples",
+          "Crossmatching is done only before the first transfusion, and repeat courses rely solely on donor CBC"
+        ],
+        "explanation": "Per Houston Zoo (2020) and Fowler & Mikota (2006), a minor crossmatch (donor serum/plasma + recipient RBCs) is used for plasma, and a major crossmatch (donor RBCs + recipient plasma) for whole blood; routine blood typing is not needed.",
+        "option_notes": [
+          "Correct: major crossmatch tests donor RBCs against recipient plasma (whole blood), while minor tests donor plasma against recipient RBCs (plasma).",
+          "Incorrect: the definitions of major and minor crossmatch are reversed.",
+          "Incorrect: elephant blood typing is not clinically required.",
+          "Incorrect: animals receiving repeated transfusions should be re-crossmatched after 3 days."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What management does the Houston Zoo Protocol recommend if a calf develops fever or a rash during a plasma transfusion?",
+        "options": [
+          "Immediately increase the infusion rate to 10 ml/kg/hour to finish the bag faster",
+          "Switch to intra-arterial infusion into the ear artery without a blood filter",
+          "Slow the infusion rate and give antipyretics or antihistamines (stop immediately for anaphylaxis)",
+          "Discontinue all fluids and administer a double dose of ceftiofur sodium intramuscularly"
+        ],
+        "explanation": "Mild transfusion reactions such as fever or rash are managed by decreasing the transfusion rate and giving antipyretics or antihistamines; severe reactions like anaphylaxis require stopping the transfusion immediately (Houston Zoo, 2020; EAZA, 2020).",
+        "option_notes": [
+          "Incorrect: the infusion rate must be decreased, not increased, when a reaction occurs.",
+          "Incorrect: intra-arterial administration and omitting a filter are contraindicated.",
+          "Correct: slow the rate plus antipyretics/antihistamines for mild signs, and stop for anaphylaxis.",
+          "Incorrect: antibiotics do not treat transfusion reactions, and withholding fluids is harmful."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What dose of plasma (or whole blood) and initial infusion rate are recommended by the Houston Zoo and EAZA protocols?",
+        "options": [
+          "0.5–2 ml/kg IV, with the first 100 ml given slowly while monitoring HR, RR, and temperature",
+          "20–40 ml/kg IV as a rapid 5-minute bolus without baseline vital-sign monitoring",
+          "5–10 ml/kg intramuscularly in the thigh every three days without fibrin filtration",
+          "0.05–0.1 ml/kg IV strictly after completing a full three-day course of ganciclovir"
+        ],
+        "explanation": "The standard dose for plasma or whole blood in EEHV-HD is 0.5–2 ml/kg IV (not exceeding 10 ml/kg/day); the first 100 ml must be infused slowly through a filter while monitoring heart rate, respiratory rate, and temperature (Houston Zoo, 2020; EAZA, 2020).",
+        "option_notes": [
+          "Correct: 0.5–2 ml/kg IV with the first 100 ml infused slowly under vital-sign monitoring.",
+          "Incorrect: 20–80 ml/kg applies to neonatal failure of passive transfer, not an acute EEHV-HD bolus.",
+          "Incorrect: blood products must be given IV through a filter, never IM.",
+          "Incorrect: the dose is 10–20× too low, and plasma is started early rather than after ganciclovir."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-19-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which criteria must a blood or plasma donor meet for an EEHV-HD calf?",
+        "options": [
+          "Another calf under 2 years old with minimal antibody titers to avoid shock",
+          "Any elephant with a high hematocrit, even if actively viremic for EEHV",
+          "A healthy adult elephant with normal CBC/chemistry and negative blood EEHV qPCR",
+          "Strictly the calf's biological dam, as her plasma never carries isoantibodies"
+        ],
+        "explanation": "An eligible donor is a clinically healthy adult elephant with normal CBC and chemistry and no EEHV viremia on whole-blood qPCR at donation (Houston Zoo, 2020; EAZA, 2020). Fowler & Mikota (2006) also note that in neonates the dam is preferably avoided due to potential isoantibodies.",
+        "option_notes": [
+          "Incorrect: donors should be adults, and high EEHV antibody titers are desirable.",
+          "Incorrect: a viremic donor risks transmitting virus to the ill calf.",
+          "Correct: a healthy adult elephant with normal bloodwork and negative whole-blood EEHV qPCR.",
+          "Incorrect: maternal plasma may contain isoantibodies (Fowler & Mikota, 2006)."
+        ]
+      }
+    }
+  ]
+}

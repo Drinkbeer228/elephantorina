@@ -1,0 +1,505 @@
+{
+  "lesson": {
+    "id": "lsn:slon-7-8",
+    "interleave": true,
+    "title": "Мамонты: хозяева ледниковой степи",
+    "review": {
+      "status": "draft",
+      "notes": "Собрано из источников эволюционного блока. Примечание: src:evolution/rohland-2010-speciation не загружен как отдельный источник в ноутбук; данные Rohland et al. (2007, 2010) приведены по вторичному цитированию в Sanders (2023) и Kingdon (2013)."
+    },
+    "intro_cards": [
+      {
+        "heading": "От Африки до ледниковых степей",
+        "body": "Род мамонтов (Mammuthus) появился в позднем миоцене Африки, но расцвёл после выхода в Евразию около 2,5 миллиона лет назад и расселения в Северную Америку. В Евразии сменяли друг друга южный мамонт (M. meridionalis), степной мамонт (M. trogontherii) — крупнейший среди хоботных, чей самец достигал 450 сантиметров в холке, — и шерстистый мамонт (M. primigenius). В Северной Америке параллельно обитали императорский мамонт (M. imperator), колумбийский мамонт (M. columbi) массой до 5–15 тонн и более северный шерстистый мамонт."
+      },
+      {
+        "heading": "Броня от холода и зубы-тёрки",
+        "body": "Шерстистый мамонт жил в холодных безлесных степях и был отлично приспособлен к морозам. Его тело покрывала длинная густая шерсть, а маленькие уши и короткий хвост защищали от потери тепла и обморожений. На кончике хобота располагался широкий вентральный вырост-лопасть. Для перетирания жёстких трав и осок череп стал высоким и коротким спереди назад, а коренные зубы вытянулись в высоту. У последнего моляра M3 число эмалевых пластин достигло 30, толщина эмали упала ниже 2 миллиметров, а режущий индекс вырос до 27 метров."
+      },
+      {
+        "heading": "Что рассказали древние геномы",
+        "body": "Долгое время учёные спорили, кому мамонты ближе — азиатскому или африканскому слону. Анализ древней ДНК и геномные работы (включая исследования Роланда и коллег 2007–2010 годов, приведённые в сводках по ископаемым хоботным) подтвердили: мамонты и азиатские слоны (Elephas) образуют общую ветвь. По молекулярным оценкам, линия Loxodonta отделилась от предков Elephas и Mammuthus около 7,8 миллиона лет назад, а сами мамонты и азиатские слоны разошлись около 6,9 миллиона лет назад. Заодно эти геномные сравнения выявили глубокое разделение лесных и саванных африканских слонов."
+      },
+      {
+        "heading": "Климат, люди и остров Врангеля",
+        "body": "Исчезновение мамонтов в конце плейстоцена объясняют сочетанием природных и антропогенных факторов. Потепление и распад степей сократили пригодную среду обитания, сделав популяции уязвимыми перед охотой людей. Гипотеза «сверхпромысла» связывает вымирание в Северной Америке с приходом охотников около 13 000 лет назад, однако следы разделки на костях не всегда доказывают активную охоту, а бивни указывают на растянутый спад в 2–3 тысячи лет. В Европе мамонты исчезли около 12 000 лет назад, в Северной Сибири — около 10 000, а на острове Врангеля дожили примерно до 4000 лет назад."
+      }
+    ],
+    "source_ids": [
+      "src:evolution/shoshani-1996-proboscidea",
+      "src:evolution/sanders-2023-fossil",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:vet/fowler-mikota-2006-bms"
+    ],
+    "exercise_ids": [
+      "ex:slon-7-8-01",
+      "ex:slon-7-8-02",
+      "ex:slon-7-8-03",
+      "ex:slon-7-8-04",
+      "ex:slon-7-8-05",
+      "ex:slon-7-8-06"
+    ],
+    "exercise_support": {
+      "ex:slon-7-8-01": [
+        {
+          "card": 0,
+          "quote": "степной мамонт (M. trogontherii) — крупнейший среди хоботных, чей самец достигал 450 сантиметров в холке"
+        }
+      ],
+      "ex:slon-7-8-02": [
+        {
+          "card": 1,
+          "quote": "маленькие уши и короткий хвост защищали от потери тепла и обморожений"
+        }
+      ],
+      "ex:slon-7-8-03": [
+        {
+          "card": 1,
+          "quote": "число эмалевых пластин достигло 30, толщина эмали упала ниже 2 миллиметров, а режущий индекс вырос до 27 метров"
+        }
+      ],
+      "ex:slon-7-8-04": [
+        {
+          "card": 2,
+          "quote": "мамонты и азиатские слоны (Elephas) образуют общую ветвь"
+        }
+      ],
+      "ex:slon-7-8-05": [
+        {
+          "card": 2,
+          "quote": "мамонты и азиатские слоны разошлись около 6,9 миллиона лет назад"
+        }
+      ],
+      "ex:slon-7-8-06": [
+        {
+          "card": 3,
+          "quote": "на острове Врангеля дожили примерно до 4000 лет назад"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-7-8-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 19 / с. 376: «M. trogontherii, the steppe mammoth, is usually considered to have been not only the largest of the mammoths but the largest of all proboscideans as well... reaches 450 cm at the shoulder»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/mammoths-evolution-and-extinction"
+      },
+      "type": "single_choice",
+      "prompt": "Какой вид мамонтов считается самым высоким представителем рода (до 450 см в холке)?",
+      "options": [
+        "Южный мамонт (M. meridionalis)",
+        "Шерстистый мамонт (M. primigenius)",
+        "Степной мамонт (M. trogontherii)",
+        "Колумбийский мамонт (M. columbi)"
+      ],
+      "correct_index": 2,
+      "explanation": "Именно степной мамонт (M. trogontherii) достиг пика размеров в евразийской линии: скелет самца из Азовского музея имеет высоту 450 см в холке.",
+      "option_notes": [
+        "Южный мамонт был ранней и более примитивной формой, уступавшей по максимальной высоте степному.",
+        "Шерстистый мамонт был заметно мельче своих предков — южного и степного мамонтов.",
+        null,
+        "Колумбийский мамонт был очень крупным (5–15 тонн), но рекорд высоты среди мамонтов принадлежит степному."
+      ]
+    },
+    {
+      "id": "ex:slon-7-8-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 19: «The furry coat of the late Pleistocene Eurasian mammoth was clearly an adaptation to cold climate, as were, in all likelihood, the small ears and tail to protect against heat loss or frostbite (Kubiak 1982).»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/mammoths-evolution-and-extinction"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем шерстистому мамонту понадобились маленькие уши и укороченный хвост?",
+      "options": [
+        "Чтобы снижать потери тепла и избегать обморожений на морозе",
+        "Чтобы уменьшить сопротивление ветра во время быстрых миграций",
+        "Чтобы хищникам было труднее ухватиться за них при нападении",
+        "Чтобы облегчить массу головы при росте тяжёлых изогнутых бивней"
+      ],
+      "correct_index": 0,
+      "explanation": "В холодном климате крупные выступающие части тела быстро теряют тепло и обмерзают, поэтому уменьшение ушей и хвоста защищало от переохлаждения.",
+      "option_notes": [
+        null,
+        "Аэродинамика не была фактором отбора для ушей и хвоста у медленно передвигающихся хоботных.",
+        "Уменьшение ушей и хвоста связано с терморегуляцией, а не с защитой от укусов хищников.",
+        "Массу бивней компенсировали высота черепа и затылочные мышцы, а не размер ушей или хвоста."
+      ]
+    },
+    {
+      "id": "ex:slon-7-8-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 18: «M3 in this species bears seven lamellae, in contrast to 30 for the homologous tooth in Pleistocene Mammuthus primigenius... shearing index... 4 and 27... thickness of the enamel was reduced... to less than... 2 mm in Mammuthus»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/mammoths-evolution-and-extinction"
+      },
+      "type": "single_choice",
+      "prompt": "Как изменился последний коренной зуб M3 у шерстистого мамонта по сравнению с ранними слоновыми?",
+      "options": [
+        "Число пластин сократилось до 7, а толщина эмали выросла до 5 мм",
+        "Зуб стал низким и бугорчатым, чтобы давить сочные лесные побеги",
+        "Эмалевые гребни полностью исчезли, уступив место роговой пластине",
+        "Число пластин выросло до 30, а толщина эмали снизилась ниже 2 мм"
+      ],
+      "correct_index": 3,
+      "explanation": "Плотная упаковка до 30 тонких эмалевых пластин (<2 мм) в высоком зубе увеличила суммарную длину режущих краёв до 27 метров для перетирания жёсткой степной травы.",
+      "option_notes": [
+        "7 пластин и эмаль почти 5 мм — это исходное состояние у примитивного Primelephas, а не у шерстистого мамонта.",
+        "Низкие бугорчатые зубы характерны для веткоядных мастодонтов и ранних хоботных, но не для мамонта.",
+        "У мамонтов именно частые эмалевые пластины служили главной режущей поверхностью.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-7-8-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. Mammuthus: «Genetic studies generally support the closer relationship of mammoths to Asian elephants (Elephas) than to the African species... Rohland et al. (2010) indicate that mammoths and Asian elephants form a clade»",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "разд. Cladistics: «(Loxodonta (Mammuthus, Elephas))... Rohland et al. 2010... corroborate the traditional hypothesis»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/mammoths-evolution-and-extinction"
+      },
+      "type": "single_choice",
+      "prompt": "Какой вывод о родстве мамонтов подтвердили крупные геномные исследования (в том числе Rohland et al., 2010)?",
+      "options": [
+        "Мамонты ближе к африканским слонам, чем к азиатским",
+        "Мамонты образуют общую кладу с азиатским слоном (Elephas)",
+        "Мамонты отделились раньше общего предка всех современных слонов",
+        "Мамонты являются прямыми потомками саванного слона Африки"
+      ],
+      "correct_index": 1,
+      "explanation": "Геномные и морфологические данные сходятся в том, что Mammuthus и Elephas — сестринские таксоны, более близкие друг к другу, чем к африканским слонам Loxodonta.",
+      "option_notes": [
+        "Ранние короткие митохондриальные фрагменты давали повод для такой гипотезы, но крупные геномные данные её опровергли.",
+        null,
+        "Первыми отделились африканские слоны Loxodonta, а не мамонты.",
+        "Мамонты зародились в Африке параллельно другим линиям, но саванный слон не является их прямым предком."
+      ]
+    },
+    {
+      "id": "ex:slon-7-8-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. Mammuthus: «yielding an age of 6.89 ± 0.60 Ma for the divergence of Elephas from Mammuthus» (Rohland et al., 2007; Murata et al., 2009)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/mammoths-evolution-and-extinction"
+      },
+      "type": "single_choice",
+      "prompt": "Когда, по молекулярным оценкам, разошлись эволюционные линии мамонтов (Mammuthus) и азиатских слонов (Elephas)?",
+      "options": [
+        "Около 6,9 миллиона лет назад в позднем миоцене",
+        "Около 2,5 миллиона лет назад при выходе в Евразию",
+        "Около 1,2 миллиона лет назад в среднем плейстоцене",
+        "Около 115 тысяч лет назад в начале последнего оледенения"
+      ],
+      "correct_index": 0,
+      "explanation": "Расхождение предков Elephas и Mammuthus оценивается примерно в 6,9 млн лет назад (6,89 ± 0,60 млн лет), вскоре после отделения от Loxodonta (~7,8 млн лет назад).",
+      "option_notes": [
+        null,
+        "Около 2,5 млн лет назад мамонты уже активно расселялись по Евразии, будучи самостоятельной линией.",
+        "К среднему плейстоцену оба рода уже давно существовали и эволюционировали раздельно.",
+        "115 тысяч лет назад — это время расцвета шерстистого мамонта, а не зарождения рода."
+      ]
+    },
+    {
+      "id": "ex:slon-7-8-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 19: «isolated population on Wrangel Island in the Arctic Ocean as late as 4000 years BP (Vartanyan et al. 1993)»",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. Mammuthus: «suffered climate-based loss of habitat... leaving them vulnerable to human hunting pressures»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/mammoths-evolution-and-extinction"
+      },
+      "type": "single_choice",
+      "prompt": "Где и до какого времени сохранялась последняя известная популяция шерстистых мамонтов?",
+      "options": [
+        "На материке в Европе — примерно до 12 000 лет назад",
+        "В Северной Сибири — примерно до 10 000 лет назад",
+        "На острове Врангеля — примерно до 4000 лет назад",
+        "В Северной Америке — примерно до 13 000 лет назад"
+      ],
+      "correct_index": 2,
+      "explanation": "После исчезновения с материка изолированная популяция относительно мелких мамонтов на арктическом острове Врангеля просуществовала примерно до 4000 лет назад.",
+      "option_notes": [
+        "Около 12 000 лет назад мамонты вымерли в Европе, но сохранялись дальше на восток.",
+        "В Северной Сибири материковые мамонты дожили до ~10 000 лет назад, но не были самыми последними.",
+        null,
+        "Около 13 000 лет назад происходил закат материковых мамонтов в Северной Америке."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-7-8",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Mammoths: Masters of the Ice Age Steppe",
+        "cards": [
+          {
+            "heading": "From Africa to the Glacial Steppes",
+            "body": "The mammoth genus (Mammuthus) originated in late Miocene Africa, then flourished after dispersing into Eurasia about 2.5 million years ago and spreading into North America. In Eurasia, the southern mammoth (M. meridionalis) was followed by the steppe mammoth (M. trogontherii)—the largest of all proboscideans, with a male reaching 450 centimeters at the shoulder—and the woolly mammoth (M. primigenius). Across North America, the imperial mammoth (M. imperator), the Columbian mammoth (M. columbi) weighing 5 to 15 metric tons, and the more northern woolly mammoth lived contemporaneously."
+          },
+          {
+            "heading": "Armor Against Cold and Grinding Teeth",
+            "body": "The woolly mammoth inhabited cold, largely treeless steppes and evolved clear adaptations to freezing climates. A long, furry coat covered its body, while small ears and a short tail protected against heat loss and frostbite. Its trunk tip bore a broad ventral flap. To grind tough grasses and sedges, the skull became tall and shortened front to back, while the molars grew much higher. In the last molar (M3), enamel plates reached 30, enamel thickness dropped below 2 millimeters, and the shearing index rose to 27 meters."
+          },
+          {
+            "heading": "What Ancient Genomes Revealed",
+            "body": "For decades, researchers debated whether mammoths were closer to Asian or African elephants. Ancient DNA and genomic studies—including work by Rohland and colleagues (2007–2010) cited in fossil proboscidean syntheses—confirmed that mammoths and Asian elephants (Elephas) form a single clade. Molecular estimates place the divergence of Loxodonta from the Elephas-Mammuthus ancestor at about 7.8 million years ago, and the split between mammoths and Asian elephants at roughly 6.9 million years ago. These genomic comparisons also confirmed a deep separation between African forest and savanna elephants."
+          },
+          {
+            "heading": "Climate, Humans, and Wrangel Island",
+            "body": "Late Pleistocene mammoth extinction is best explained by combined climatic and human pressures. Postglacial warming fragmented steppe habitats, shrinking ranges and leaving populations vulnerable to human hunting. Although the overkill hypothesis links North American extinctions to human arrival around 13,000 years ago, cut marks on bones do not prove hunting over scavenging, and tusk records indicate a two- to three-thousand-year decline. Mammoths vanished from Europe around 12,000 years ago and northern Siberia around 10,000 years ago, yet survived on Wrangel Island until about 4,000 years ago."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-8-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which mammoth species is considered the tallest of the genus (reaching 450 cm at the shoulder)?",
+        "options": [
+          "Southern mammoth (M. meridionalis)",
+          "Woolly mammoth (M. primigenius)",
+          "Steppe mammoth (M. trogontherii)",
+          "Columbian mammoth (M. columbi)"
+        ],
+        "explanation": "The steppe mammoth (M. trogontherii) reached peak body size in the Eurasian lineage, with a male skeleton in the Azov Museum measuring 450 cm at the shoulder.",
+        "option_notes": [
+          "The southern mammoth was an earlier form that did not reach the maximum height of the steppe mammoth.",
+          "The woolly mammoth was noticeably smaller in stature than both the southern and steppe mammoths.",
+          null,
+          "The Columbian mammoth was massive (5–15 metric tons), but the shoulder-height record belongs to M. trogontherii."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-8-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did the woolly mammoth evolve small ears and a shortened tail?",
+        "options": [
+          "To reduce heat loss and prevent frostbite in freezing climates",
+          "To lower wind resistance during long-distance migrations",
+          "To give predators fewer extremities to grab during an attack",
+          "To counterbalance the weight of large, curved tusks"
+        ],
+        "explanation": "In subzero environments, large exposed appendages lose heat rapidly and risk frostbite, so smaller ears and tails conserved warmth.",
+        "option_notes": [
+          null,
+          "Aerodynamics was not a selective driver for ear and tail size in slow-moving proboscideans.",
+          "Reduced ears and tails served thermoregulation rather than defense against predator bites.",
+          "Tusk weight was counterbalanced by cranial heightening and nuchal muscles, not smaller ears or tails."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-8-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the last molar (M3) of the woolly mammoth change compared to early elephantids?",
+        "options": [
+          "Plates dropped to 7 while enamel thickened to nearly 5 mm",
+          "The tooth stayed low-crowned and bunodont for crushing soft shoots",
+          "Enamel ridges disappeared in favor of a single keratinous pad",
+          "Plates rose to 30 while enamel thinned to less than 2 mm"
+        ],
+        "explanation": "Packing up to 30 thin (<2 mm) enamel lamellae into a tall crown raised the shearing index to 27 meters for grinding abrasive steppe grasses.",
+        "option_notes": [
+          "Seven plates and nearly 5 mm enamel represent the primitive condition in Primelephas, not the woolly mammoth.",
+          "Low-crowned bunodont teeth were typical of browsing mastodons and early proboscideans, not mammoths.",
+          "Closely packed enamel lamellae formed the main grinding surface in mammoths.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-8-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What evolutionary relationship did large-scale genomic studies (including Rohland et al., 2010) confirm for mammoths?",
+        "options": [
+          "Mammoths are more closely related to African elephants than Asian ones",
+          "Mammoths form a clade together with Asian elephants (Elephas)",
+          "Mammoths diverged before the common ancestor of all living elephants",
+          "Mammoths evolved directly from African savanna elephants"
+        ],
+        "explanation": "Both genomic and morphological evidence place Mammuthus and Elephas as sister taxa, closer to each other than either is to Loxodonta.",
+        "option_notes": [
+          "Some early short mtDNA studies suggested this, but larger genomic datasets refuted it.",
+          null,
+          "African elephants (Loxodonta) diverged first, not mammoths.",
+          "Mammoths originated in Africa alongside other lineages, not as descendants of modern savanna elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-8-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When do molecular estimates place the divergence between mammoths (Mammuthus) and Asian elephants (Elephas)?",
+        "options": [
+          "Around 6.9 million years ago in the late Miocene",
+          "Around 2.5 million years ago upon entering Eurasia",
+          "Around 1.2 million years ago in the middle Pleistocene",
+          "Around 115,000 years ago at the start of the last ice age"
+        ],
+        "explanation": "Molecular coalescence estimates date the Elephas–Mammuthus split to roughly 6.9 million years ago (6.89 ± 0.60 Ma), following the Loxodonta split (~7.8 Ma).",
+        "option_notes": [
+          null,
+          "By 2.5 million years ago, mammoths were already dispersing across Eurasia as a distinct genus.",
+          "By the middle Pleistocene, both genera had long been evolving separately.",
+          "115,000 years ago marks the Last Cold Stage of the woolly mammoth, not the origin of the genus."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-8-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where and until roughly when did the last known woolly mammoth population survive?",
+        "options": [
+          "Mainland Europe — until about 12,000 years ago",
+          "Northern Siberia — until about 10,000 years ago",
+          "Wrangel Island — until about 4,000 years ago",
+          "North America — until about 13,000 years ago"
+        ],
+        "explanation": "After mainland extinctions, an isolated population of relatively small woolly mammoths persisted on Arctic Wrangel Island until around 4,000 years ago.",
+        "option_notes": [
+          "Mammoths disappeared from Europe around 12,000 years ago, while surviving farther east.",
+          "Mainland Siberian mammoths lasted until ~10,000 years ago, earlier than Wrangel.",
+          null,
+          "Around 13,000 years ago marks the late Pleistocene decline in North America."
+        ]
+      }
+    }
+  ]
+}

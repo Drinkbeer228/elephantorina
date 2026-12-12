@@ -1,0 +1,509 @@
+{
+  "lesson": {
+    "id": "lsn:slon-8-5",
+    "interleave": true,
+    "title": "Масаи-Мара: люди и слоны на границе",
+    "review": {
+      "status": "draft",
+      "notes": "Волна 5, этап 8 (охрана). Собран из wall-2024-mara, nyumba-2020-mara, shaffer-2019-hec, moss-2011-amboseli (Box 19.1 — утешительные выплаты и страхование)."
+    },
+    "intro_cards": [
+      {
+        "heading": "Конфликт в Транс-Маре: прямые и скрытые издержки",
+        "body": "В округе Транс-Мара (2 900 км², где живут ~300 оседлых и >3 000 мигрирующих слонов) конфликт бьёт не только по полям. Ньюмба и коллеги (2020) опросили 367 домохозяйств в 26 пунктах и сопоставили их методом PSM по восьми индексам благополучия. После сопоставления подтвердилось значимое снижение по четырём показателям (владение активами упало до 48,43 против 58,70) и «естественный комендантский час»: слоны у дорог срывают походы детей в школу и общение. Но доступ к услугам (ASI) оказался выше (55,95 против 47,08) благодаря дорогам от туризма."
+      },
+      {
+        "heading": "49 GPS-слонов Большой Мары и «ландшафт страха»",
+        "body": "Уолл и коллеги (2024) проанализировали данные 49 GPS-слонов (из 58 помеченных в 2011–2022 гг.) в Большой экосистеме Мары (2 595 слонов) по трём зонам: нацрезерват Масаи-Мара (1 500 км²), общинные консерванси (1 394 км²) и незащищённые земли. Везде слоны избегают крутых склонов и тянутся к водотокам. Однако вне резервата они резко меняют стратегию: сильнее выбирают густой лесной полог (>70% крон) и избегают открытых лугов (<20% крон) со скотом и пастухами, теряя поведенческую пластичность в «ландшафте страха»."
+      },
+      {
+        "heading": "Коридоры Мары и компромиссы консерванси",
+        "body": "В Большой Маре стремительно растут огораживания и распашка (сельхозземли уже 9,7% изученной площади), что несовместимо со свободным передвижением слонов: за 11 лет не отмечено ни одного перехода к лесу Мау, хотя слоны ещё ходят в Танзанию и леса Лоита и Ньеквери. Общинные консерванси сочетают фототуризм и регулируемый выпас скота, принося доход владельцам, но зависят от сохранения открытых границ. Без коридоров фрагментация усиливает конкуренцию за воду и изолирует группы (Wall et al., 2024; Shaffer et al., 2019)."
+      },
+      {
+        "heading": "От пчёл и непоедаемых культур до страхования",
+        "body": "По обзору Шаффер (2019), шумовые и световые отпугиватели быстро теряют эффект, а транслокация часто ведёт к возврату слонов или их гибели. Прямые госвыплаты за урожай нередко проваливаются из-за бюрократии, коррупции и игнорирования скрытых потерь. Лучше работают комплексные меры: ульи с доходом от мёда, буферы из непоедаемых культур (мята, имбирь, цитрусовые), адресные «утешительные» выплаты за скот (в Амбосели 15 000 KES за корову и 5 000 за овцу/козу) и общинное страхование при ландшафтном планировании воды."
+      }
+    ],
+    "source_ids": [
+      "src:conservation/wall-2024-mara",
+      "src:conservation/nyumba-2020-mara",
+      "src:conservation/shaffer-2019-hec",
+      "src:ethology/moss-2011-amboseli"
+    ],
+    "exercise_ids": [
+      "ex:slon-8-5-01",
+      "ex:slon-8-5-02",
+      "ex:slon-8-5-03",
+      "ex:slon-8-5-04",
+      "ex:slon-8-5-05",
+      "ex:slon-8-5-06"
+    ],
+    "exercise_support": {
+      "ex:slon-8-5-01": [
+        {
+          "card": 0,
+          "quote": "После сопоставления подтвердилось значимое снижение по четырём показателям (владение активами упало до 48,43 против 58,70) и «естественный комендантский час»: слоны у дорог срывают походы детей в школу и общение. Но доступ к услугам (ASI) оказался выше (55,95 против 47,08) благодаря дорогам от туризма."
+        }
+      ],
+      "ex:slon-8-5-02": [
+        {
+          "card": 1,
+          "quote": "Везде слоны избегают крутых склонов и тянутся к водотокам. Однако вне резервата они резко меняют стратегию: сильнее выбирают густой лесной полог (>70% крон) и избегают открытых лугов (<20% крон) со скотом и пастухами, теряя поведенческую пластичность в «ландшафте страха»."
+        }
+      ],
+      "ex:slon-8-5-03": [
+        {
+          "card": 2,
+          "quote": "В Большой Маре стремительно растут огораживания и распашка (сельхозземли уже 9,7% изученной площади), что несовместимо со свободным передвижением слонов: за 11 лет не отмечено ни одного перехода к лесу Мау, хотя слоны ещё ходят в Танзанию и леса Лоита и Ньеквери."
+        }
+      ],
+      "ex:slon-8-5-04": [
+        {
+          "card": 2,
+          "quote": "Общинные консерванси сочетают фототуризм и регулируемый выпас скота, принося доход владельцам, но зависят от сохранения открытых границ. Без коридоров фрагментация усиливает конкуренцию за воду и изолирует группы"
+        }
+      ],
+      "ex:slon-8-5-05": [
+        {
+          "card": 3,
+          "quote": "Прямые госвыплаты за урожай нередко проваливаются из-за бюрократии, коррупции и игнорирования скрытых потерь. Лучше работают комплексные меры: ульи с доходом от мёда, буферы из непоедаемых культур (мята, имбирь, цитрусовые), адресные «утешительные» выплаты за скот (в Амбосели 15 000 KES за корову и 5 000 за овцу/козу) и общинное страхование"
+        }
+      ],
+      "ex:slon-8-5-06": [
+        {
+          "card": 3,
+          "quote": "По обзору Шаффер (2019), шумовые и световые отпугиватели быстро теряют эффект, а транслокация часто ведёт к возврату слонов или их гибели."
+        },
+        {
+          "card": 3,
+          "quote": "при ландшафтном планировании воды."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-8-5-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/nyumba-2020-mara",
+          "basis": "full_text",
+          "evidence_note": "Abstract, Results & Discussion: 367 households in 26 sub-locations; PSM showed negative impact on 4 indicators (asset ownership 48.43 vs 58.70), natural curfews on school/social life, but positive ASI (55.95 vs 47.08) due to tourism roads",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "Что выявило эмпирическое исследование Ньюмбы и соавторов (2020) о влиянии конфликта со слонами на благополучие жителей Транс-Мары?",
+      "options": [
+        "Конфликт ограничивается только потерей урожая и никак не влияет на образование или общение людей",
+        "Все восемь показателей благополучия у пострадавших семей оказались выше за счёт туризма",
+        "Снизились 4 индекса (активы 48,43 vs 58,70) и учёба из-за страха у дорог, но вырос доступ к услугам",
+        "Домохозяйства в зоне конфликта полностью отказались от скота и переехали в национальный резерват"
+      ],
+      "correct_index": 2,
+      "explanation": "Метод PSM (367 домохозяйств) выявил значимый спад по 4 из 8 индикаторов (богатство, удовлетворённость, образование, общение — из-за «естественного комендантского часа»), но положительный сдвиг доступа к услугам (ASI 55,95 vs 47,08) благодаря дорогам от туризма.",
+      "option_notes": [
+        "Исследование доказало скрытые издержки: присутствие слонов у троп и дорог срывает походы детей в школу и социальные связи.",
+        "Позитивный эффект после сопоставления подтвердился только по одному индикатору — доступу к услугам (ASI).",
+        null,
+        "Местные жители остаются агропасторалистами на общинных землях, а выпас и проживание внутри резервата запрещены."
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/wall-2024-mara",
+          "basis": "full_text",
+          "evidence_note": "Abstract & Results: 49 elephants in 3 zones; universal avoidance of slope and selection for drains; stronger selection for cover >70% and avoidance of cover <20% in Unprotected/Conservancies; reduced plasticity",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "Как меняется выбор местообитаний у 49 GPS-слонов Большой Мары при выходе из резервата на незащищённые земли (Wall et al., 2024)?",
+      "options": [
+        "Усиливается тяга к густому лесу (>70% крон), избегание открытых лугов (<20%) и падает пластичность",
+        "Слоны полностью перестают искать воду и предпочитают крутые горные склоны открытым долинам",
+        "Вне резервата слоны смело выходят на открытые пастбища днём и игнорируют лесные укрытия",
+        "Выбор ресурсов вообще не зависит от режима охраны и полностью одинаков во всех трёх зонах"
+      ],
+      "correct_index": 0,
+      "explanation": "Хотя избегание крутых склонов и тяга к водотокам (Drains) универсальны, на незащищённых землях и в консерванси слоны сильнее прячутся под пологом >70% крон и избегают открытых лугов <20% (где пасётся скот), ведя себя однообразнее («ландшафт страха»).",
+      "option_notes": [
+        null,
+        "Избегание крутых склонов и положительный выбор водотоков сохранялись одинаково во всех трёх зонах.",
+        "Напротив, именно открытые луга (<20% крон) в зоне выпаса скота вызывали самое резкое избегание (mean −1,519).",
+        "Режим землепользования значимо менял коэффициенты отбора растительности и антропогенных объектов."
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/wall-2024-mara",
+          "basis": "full_text",
+          "evidence_note": "Methods & Discussion: agriculture 9.7%; fencing and agriculture incompatible with healthy ranging; no connection to Mau forest over 11 years, though excursions to Tanzania, Loita and Nyekweri forests persist",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "Что показало 11-летнее GPS-слежение в Большой Маре относительно миграционных коридоров и угрозы огораживания?",
+      "options": [
+        "Заборы помогли слонам освоить новые горные коридоры и удвоили частоту походов к лесу Мау",
+        "Сельхозполя занимают 90% парка, поэтому слоны перешли на питание исключительно кукурузой",
+        "Сельское хозяйство (9,7%) не влияет на маршруты, пока в резервате сохраняется фототуризм",
+        "Рост заборов и пашен (9,7%) рвёт связность: связи с лесом Мау нет 11 лет, под угрозой Лоита и Ньеквери"
+      ],
+      "correct_index": 3,
+      "explanation": "Уолл и коллеги (2024) отмечают, что стремительное огораживание участков и расширение пашни (9,7% зоны) несовместимы со здоровым кочеванием: связь с лесом Мау за 11 лет не фиксировалась, а выходы в Танзанию и леса Лоита и Ньеквери под угрозой.",
+      "option_notes": [
+        "Напротив, за 11 лет слежения (2011–2022) не найдено ни одного свидетельства связи Мары с лесом Мау.",
+        "Сельское хозяйство занимает 9,7% изученной зоны (в основном на незащищённых землях), и слоны в среднем избегают пашен.",
+        "Разрыв коридоров вне резервата напрямую угрожает биологии вида, даже при охране ядра парка.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/wall-2024-mara",
+          "basis": "full_text",
+          "evidence_note": "Methods & Discussion: conservancies (1,394 km²) allow regulated livestock grazing alongside tourism; elephants show intermediate selection vs Reserve and Unprotected",
+          "verified": false
+        },
+        {
+          "source_id": "src:conservation/shaffer-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Landscape-level planning: protect ecological corridors while supporting human well-being through new economic opportunities",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "В чём состоит ключевой компромисс общинных консерванси в буферной зоне Масаи-Мары (1 394 км²)?",
+      "options": [
+        "Полное выселение всех жителей и запрет скота ради создания бетонной стены вокруг резервата",
+        "Сочетание туризма и регулируемого выпаса скота даёт доход общинам, но требует открытых границ",
+        "Разрешение неограниченной распашки и охоты на слонов внутри буфера в обмен на налоги",
+        "Передача всех земель консерванси под промышленную добычу полезных ископаемых"
+      ],
+      "correct_index": 1,
+      "explanation": "Консерванси (1 394 км²) буферизуют ядро нацрезервата (1 500 км²): они приносят доход от туризма и допускают регулируемый выпас скота, сглаживая давление на слонов (промежуточные показатели отбора), но работают лишь при сохранении открытых коридоров.",
+      "option_notes": [
+        "Смысл общинной охраны (community-based conservation) именно в совместном использовании земли, а не в отчуждении.",
+        null,
+        "Сельское хозяйство в консерванси не ведётся, а охота на слонов запрещена.",
+        "Экономика консерванси строится на экологическом туризме и пастбищном скотоводстве."
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/shaffer-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Compensation & Agriculture-based deterrents: compensation schemes face corruption/bureaucracy/hidden costs; alternative unpalatable crops (mint, ginger, citrus) & beehives",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Box 19.1 & ch. 19: consolation payments (15,000 KES cow, 5,000 sheep/goat) and community-based crop/livestock loss insurance in Amboseli-Mbirikani",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "Почему прямые схемы денежной компенсации за урожай часто проваливаются и какие экономические меры работают надёжнее?",
+      "options": [
+        "Бюрократия и коррупция срывают выплаты; лучше ульи, непоедаемые культуры, страховка и «утешение»",
+        "Фермеры отказываются брать наличные деньги из-за культурного запрета на торговлю",
+        "Государство всегда выплачивает в десять раз больше рыночной цены в день набега слонов",
+        "Замена кукурузы на сахарный тростник полностью отпугивает слонов от полей без заборов"
+      ],
+      "correct_index": 0,
+      "explanation": "По Шаффер (2019), компенсации страдают от коррупции, задержек и неучёта скрытых издержек; устойчивее связка доходных барьеров (ульи), непоедаемых культур (мята, имбирь, цитрусовые), адресных «утешительных» выплат за скот (15 000 KES в Амбосели) и общинного страхования.",
+      "option_notes": [
+        null,
+        "Отказ связан с недоверием к непрозрачным оценкам ущерба и заниженным выплатам, а не с запретом денег.",
+        "Напротив, компенсации обычно не покрывают даже транзакционных и психологических издержек.",
+        "Сахарный тростник — любимое лакомство слонов; отпугивают культуры вроде имбиря, мяты, лемонграсса и цитрусовых."
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/shaffer-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Translocation, Acoustic/Light deterrents & Conceptual Model: habituation to noise/light, translocated elephants return/die; coupled natural-human systems water & corridor planning",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "В чём, по концептуальной модели Шаффер (2019), главный недостаток отпугивания и транслокации и как решать конфликт системно?",
+      "options": [
+        "Транслокация гарантирует, что слон забудет старый дом и никогда не вернётся на поля",
+        "Шумовые пушки и прожекторы лечат корневую причину конфликта, увеличивая запасы воды в засуху",
+        "Оба метода бьют по симптомам (привыкание, возврат/гибель); нужно планировать воду и коридоры",
+        "Единственное системное решение — полный отстрел всех самцов на границах заповедников"
+      ],
+      "correct_index": 2,
+      "explanation": "Шаффер и соавторы (2019) подчёркивают, что отпугивание и переезд лечат лишь симптомы (слоны привыкают к звуку/свету или возвращаются, неся потери), тогда как системный подход объединяет интересы людей и слонов — от скважин для общин и водопоев на миграциях до охраны коридоров.",
+      "option_notes": [
+        "Исследования (например, Fernando et al., 2012) показали, что перемещённые слоны часто возвращаются и гибнут в пути.",
+        "Звуковые и световые методы действуют краткосрочно и не устраняют конкуренцию за воду и землю.",
+        null,
+        "Селективный отстрел этически и экологически спорный и не решает проблему фрагментации ландшафта."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-8-5",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Maasai Mara: People and Elephants on the Edge",
+        "cards": [
+          {
+            "heading": "Conflict in Trans Mara: Direct and Hidden Costs",
+            "body": "In Trans Mara District (2,900 km², home to ~300 resident and >3,000 transient elephants), conflict hurts far more than crops. Nyumba et al. (2020) surveyed 367 households across 26 sub-locations using propensity score matching across eight wellbeing indicators. Matched households showed significant declines in four indicators (asset ownership dropped to 48.43 vs 58.70) plus 'natural curfews' disrupting school attendance and social life. Yet access to services (ASI) rose (55.95 vs 47.08) thanks to tourism-driven roads."
+          },
+          {
+            "heading": "49 GPS Elephants in the Mara and the Landscape of Fear",
+            "body": "Wall et al. (2024) analyzed GPS data from 49 elephants (out of 58 collared in 2011–2022) across the Greater Mara Ecosystem (2,595 elephants) in three zones: Maasai Mara National Reserve (1,500 km²), community conservancies (1,394 km²), and unprotected lands. Everywhere, elephants avoided steep slopes and sought drainages. Outside the Reserve, however, they shifted sharply—strongly selecting dense canopy (>70% cover) and avoiding open grasslands (<20% cover) with livestock, losing behavioral plasticity in a 'landscape of fear.'"
+          },
+          {
+            "heading": "Mara Corridors and Conservancy Trade-Offs",
+            "body": "Rapidly expanding land-tenure fencing and agriculture (already 9.7% of the study area) in the Greater Mara are incompatible with healthy elephant ranging: zero connectivity with the Mau forest appeared over 11 years, though cross-border movements to Tanzania and the threatened Loita and Nyekweri forests continue. Community conservancies blend photo-tourism with regulated livestock grazing, generating revenue while buffering the Reserve, yet rely on keeping corridors open to prevent isolation and water competition (Wall et al., 2024; Shaffer et al., 2019)."
+          },
+          {
+            "heading": "From Beehives and Unpalatable Crops to Insurance",
+            "body": "Shaffer et al.'s (2019) review shows acoustic and light deterrents lose efficacy as elephants habituate, while translocation often ends in homing or mortality. State crop-compensation schemes frequently fail due to bureaucracy, corruption, and ignored hidden costs. Durable portfolios combine beehive fences yielding honey income, unpalatable buffer crops (mint, ginger, citrus), targeted 'consolation' livestock payments (15,000 KES per cow and 5,000 per sheep/goat in Amboseli), community loss insurance, and landscape-level water planning."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Nyumba et al.'s (2020) empirical study reveal about how HEC affects human wellbeing in Trans Mara?",
+        "options": [
+          "Conflict affects only crop yields and has zero impact on schooling or social interaction",
+          "All eight wellbeing indicators scored higher for conflict-affected families via tourism",
+          "Four indices fell (assets 48.43 vs 58.70) plus school curfews, while service access rose",
+          "Conflict-hit households abandoned all livestock and moved inside the National Reserve"
+        ],
+        "explanation": "Propensity score matching across 367 households showed negative impacts on 4 of 8 indicators (wealth, satisfaction, education, social interaction via 'natural curfews'), alongside improved access to services (55.95 vs 47.08) from tourism roads.",
+        "option_notes": [
+          "Elephants near roads impose curfews that disrupt school attendance and community life.",
+          "Positive matched impact occurred only for access to services (ASI), not all eight indicators.",
+          null,
+          "Residents remain agro-pastoralists on communal lands outside the protected Reserve."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did 49 GPS-tracked Mara elephants alter habitat selection outside the Reserve on unprotected lands (Wall et al., 2024)?",
+        "options": [
+          "Stronger selection for dense canopy (>70%), avoidance of open cover (<20%), lower plasticity",
+          "Elephants stopped seeking water and preferred steep mountain slopes over river valleys",
+          "Outside the Reserve, elephants grazed open pastures by day and ignored forest cover",
+          "Resource selection was identical across all three zones regardless of protection status"
+        ],
+        "explanation": "While slope avoidance and drainage selection held across zones, elephants in unprotected lands and conservancies strongly preferred >70% canopy cover and avoided <20% open grasslands with livestock, exhibiting reduced behavioral plasticity.",
+        "option_notes": [
+          null,
+          "Slope avoidance and drainage selection remained consistent across all three management zones.",
+          "Open grasslands (<20% cover) with livestock drew the strongest avoidance outside the Reserve.",
+          "Land-use management significantly altered selection for vegetative and anthropogenic features."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did 11 years of GPS tracking in the Greater Mara reveal about movement corridors and fencing threats?",
+        "options": [
+          "New fences helped elephants open mountain corridors and doubled trips to the Mau forest",
+          "Croplands cover 90% of the Reserve, forcing elephants to eat maize exclusively",
+          "Agriculture (9.7%) has no effect on movements as long as photo-tourism continues inside",
+          "Fencing and farming (9.7%) break connectivity: zero Mau link in 11 yrs; Loita/Nyekweri at risk"
+        ],
+        "explanation": "Wall et al. (2024) warn that surging fences and agriculture (9.7% of the study area) threaten movement: zero connectivity with Mau forest appeared over 11 years, while Loita and Nyekweri forest corridors are endangered.",
+        "option_notes": [
+          "Over 11 years (2011–2022), no evidence of movement between Mara and Mau forest was detected.",
+          "Agriculture covered 9.7% of the study area outside the Reserve and was avoided on average.",
+          "Corridor fragmentation outside the Reserve directly threatens species-level ranging needs.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the central trade-off of community wildlife conservancies (1,394 km²) buffering the Maasai Mara Reserve?",
+        "options": [
+          "Evicting all local residents and banning cattle behind a solid concrete perimeter wall",
+          "Pairing tourism with regulated grazing yields community income but requires open borders",
+          "Allowing unlimited plowing and elephant hunting inside conservancies in exchange for taxes",
+          "Converting all conservancy rangelands into industrial mining sites"
+        ],
+        "explanation": "Conservancies combine photo-tourism with regulated livestock grazing, providing community income and intermediate habitat protection, but depend on preserving open movement corridors.",
+        "option_notes": [
+          "Community-based conservation relies on land-sharing rather than fortress exclusion.",
+          null,
+          "Agriculture and elephant hunting are excluded from the conservancy model.",
+          "Conservancy economies rely on wildlife tourism alongside pastoralism."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do direct crop-compensation schemes often fail, and which economic tools prove more sustainable?",
+        "options": [
+          "Bureaucracy and corruption stall payouts; beehives, unpalatable crops, insurance, consolation work",
+          "Farmers refuse cash payments due to cultural taboos against handling money",
+          "Governments always pay ten times market crop value on the exact day of a raid",
+          "Planting sugarcane around fields naturally repels all elephants without fences"
+        ],
+        "explanation": "Shaffer et al. (2019) note compensation schemes suffer from corruption, delays, and ignored hidden costs; durable portfolios pair honey-producing beehives, unpalatable crops (mint, ginger, citrus), consolation payouts, and community insurance.",
+        "option_notes": [
+          null,
+          "Mistrust stems from opaque damage assessments and inadequate payouts, not cash taboos.",
+          "Compensation rarely covers transaction costs or psychosocial wellbeing losses.",
+          "Sugarcane attracts elephants; repellent buffers use crops like ginger, mint, or citrus."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Shaffer et al.'s (2019) conceptual model, what is the core flaw of deterrents and translocation?",
+        "options": [
+          "Translocation ensures elephants forget their home range and never return to farms",
+          "Carbide cannons and spotlights solve root drivers by creating dry-season water holes",
+          "Both treat symptoms (habituation, homing/mortality); landscape water and corridor plans work",
+          "The only systemic solution is culling every adult bull along reserve boundaries"
+        ],
+        "explanation": "Shaffer et al. (2019) argue deterrents and translocation only address symptoms—elephants habituate or home back with high mortality—whereas coupled natural-human planning secures water and ecological corridors for both species.",
+        "option_notes": [
+          "Studies (e.g., Fernando et al., 2012) show translocated elephants frequently return and suffer high mortality.",
+          "Noise and light deterrents lose effectiveness over time and do not resolve resource competition.",
+          null,
+          "Culling is ethically contested and fails to resolve habitat fragmentation."
+        ]
+      }
+    }
+  ]
+}

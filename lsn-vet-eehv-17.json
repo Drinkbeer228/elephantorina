@@ -1,0 +1,515 @@
+{
+  "lesson": {
+    "id": "lsn:vet-eehv-17",
+    "interleave": true,
+    "title": "Лабораторная диагностика: qPCR, смывы, LIPS",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V17 (EEHV-2); собран из houston-zoo-eehv-2020, karikalan-2025-eehv, woah-2021-eehv, hsu-2024-seroprevalence"
+    },
+    "intro_cards": [
+      {
+        "heading": "Что и когда брать: кровь с ЭДТА, мазки и ткани",
+        "body": "Поскольку EEHV не удаётся стабильно культивировать in vitro, прижизненное подтверждение строится на молекулярных методах. При подозрении на активную болезнь берут цельную кровь с ЭДТА (фиолетовая пробирка): по протоколу Houston Zoo (2020) первым приоритетом идёт 1 мл крови на qPCR, вторым — 0,5 мл на общий анализ крови (ОАК), далее сыворотка на биохимию и серологию. По руководству WOAH (2021) также исследуют смывы из хобота, оральные мазки, кал и замороженные ткани сердца, печени и языка при вскрытии."
+      },
+      {
+        "heading": "Смывы из хобота: техника сбора и диагностическая роль",
+        "body": "Для скрининга бессимптомных носителей и контроля выделения вируса применяют смывы из хобота. По методике Houston Zoo (2020) в хобот вводят 60 мл стерильного физраствора, собирают минимум 30 мл смыва в чистый пакет, переливают в пробирку и в тот же день доставляют в лабораторию (либо центрифугируют и замораживают осадок при −80 °F). Смывы показывают выделение вируса со слизистых, но при острой болезни не заменяют кровь в ЭДТА, так как виремия начинается раньше выделения."
+      },
+      {
+        "heading": "Цифры qPCR, «слабые плюсы» и ошибки интерпретации",
+        "body": "В протоколе Houston Zoo (2020) вирусная нагрузка 5 000–10 000 vge/мл в крови (или её быстрый рост) служит порогом для немедленного старта лечения, а уровень >1 000 000 vge/мл указывает на крайне тяжёлый прогноз. Результат «1 из 2 лунок положительна» («слабоположительный») означает низкую виремию: образец перепроверяют в паре с ОАК и клиникой. Ложноотрицательные итоги возможны на обычной ПЦР при низкой нагрузке, тогда как в смывах нагрузка может расти даже без симптомов."
+      },
+      {
+        "heading": "Серология (LIPS и ELISA) и динамика анализов у выживших",
+        "body": "Серология не подходит для экстренной диагностики острой EEHV-HD: антитела отражают прошлую встречу с вирусом, а у «наивных» телят при первичной инфекции их ещё нет. В отличие от обычной ELISA (белки gB, DNApol), типоспецифический тест LIPS (UC Davis, Hsu et al., 2024; Karikalan, 2025) с люциферазой различает антитела к типам EEHV1A, 1B, 4 и 2, 3, 6. У выживших по Houston Zoo растут лейкоциты (>20 000/мкл), моноциты (>70%) и тромбоциты (>1 000 000/мкл), а виремия крови падает."
+      }
+    ],
+    "source_ids": [
+      "src:vet/houston-zoo-eehv-2020",
+      "src:vet/karikalan-2025-eehv",
+      "src:guide/woah-2021-eehv",
+      "src:vet/hsu-2024-seroprevalence"
+    ],
+    "exercise_ids": [
+      "ex:vet-eehv-17-01",
+      "ex:vet-eehv-17-02",
+      "ex:vet-eehv-17-03",
+      "ex:vet-eehv-17-04",
+      "ex:vet-eehv-17-05",
+      "ex:vet-eehv-17-06"
+    ],
+    "exercise_support": {
+      "ex:vet-eehv-17-01": [
+        {
+          "card": 0,
+          "quote": "При подозрении на активную болезнь берут цельную кровь с ЭДТА (фиолетовая пробирка): по протоколу Houston Zoo (2020) первым приоритетом идёт 1 мл крови на qPCR, вторым — 0,5 мл на общий анализ крови (ОАК), далее сыворотка на биохимию и серологию."
+        }
+      ],
+      "ex:vet-eehv-17-02": [
+        {
+          "card": 1,
+          "quote": "По методике Houston Zoo (2020) в хобот вводят 60 мл стерильного физраствора, собирают минимум 30 мл смыва в чистый пакет, переливают в пробирку и в тот же день доставляют в лабораторию (либо центрифугируют и замораживают осадок при −80 °F). Смывы показывают выделение вируса со слизистых, но при острой болезни не заменяют кровь в ЭДТА"
+        }
+      ],
+      "ex:vet-eehv-17-03": [
+        {
+          "card": 2,
+          "quote": "вирусная нагрузка 5 000–10 000 vge/мл в крови (или её быстрый рост) служит порогом для немедленного старта лечения, а уровень >1 000 000 vge/мл указывает на крайне тяжёлый прогноз. Результат «1 из 2 лунок положительна» («слабоположительный») означает низкую виремию: образец перепроверяют в паре с ОАК и клиникой."
+        }
+      ],
+      "ex:vet-eehv-17-04": [
+        {
+          "card": 2,
+          "quote": "Ложноотрицательные итоги возможны на обычной ПЦР при низкой нагрузке"
+        },
+        {
+          "card": 3,
+          "quote": "Серология не подходит для экстренной диагностики острой EEHV-HD: антитела отражают прошлую встречу с вирусом, а у «наивных» телят при первичной инфекции их ещё нет."
+        }
+      ],
+      "ex:vet-eehv-17-05": [
+        {
+          "card": 3,
+          "quote": "В отличие от обычной ELISA (белки gB, DNApol), типоспецифический тест LIPS (UC Davis, Hsu et al., 2024; Karikalan, 2025) с люциферазой различает антитела к типам EEHV1A, 1B, 4 и 2, 3, 6."
+        }
+      ],
+      "ex:vet-eehv-17-06": [
+        {
+          "card": 3,
+          "quote": "У выживших по Houston Zoo растут лейкоциты (>20 000/мкл), моноциты (>70%) и тромбоциты (>1 000 000/мкл), а виремия крови падает."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-eehv-17-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Initial Sample Collection (p. 7–8): Purple topped tube (EDTA): 1st priority 1 ml whole blood for qPCR, 2nd priority 0.5 ml for CBC; then serum separator tube for biochemistry (1 ml) and serology (0.5 ml)",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Diagnosis (Samples): Whole/anticoagulated blood in EDTA-containing tubes; qPCR on blood, oral swab, trunk wash, or fecal samples; postmortem frozen heart, liver, tongue, intestine",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-lab-diagnostics-17"
+      },
+      "type": "single_choice",
+      "prompt": "Какой образец берут в первую очередь у телёнка при подозрении на острую EEHV-HD по протоколу Houston Zoo (2020)?",
+      "options": [
+        "Замороженную мочу и соскоб кожи уха для посева на агар с антибиотиками",
+        "Смыв из хобота и 20 мл сыворотки в пробирке без антикоагулянта для ELISA",
+        "Цельную кровь в пробирке с ЭДТА: 1 мл на qPCR (1-й приоритет) и 0,5 мл на ОАК",
+        "Мазок с поверхности бивня для выращивания живого вируса в культуре клеток"
+      ],
+      "correct_index": 2,
+      "explanation": "При ограниченном объёме крови приоритет № 1 — 1 мл цельной крови с ЭДТА на qPCR, приоритет № 2 — 0,5 мл на ОАК, и только затем набирают кровь в пробирку с разделителем для биохимии и серологии.",
+      "option_notes": [
+        "Мочу и кожные соскобы не используют для экстренного подтверждения виремии EEHV.",
+        "При острой болезни сыворотка уступает ЭДТА-крови, так как виремию и ОАК оценивают именно в цельной крови.",
+        null,
+        "Культивировать EEHV in vitro до сих пор не удаётся, а на бивнях вирус не ищут."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-17-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Trunk Wash Samples (p. 43): minimum 30 ml recovered using 60 ml sterile saline, collected into clean plastic bags, stored in 50 ml conical vials; same-day lab or spin and freeze pellet at -80 F",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-lab-diagnostics-17"
+      },
+      "type": "single_choice",
+      "prompt": "Как правильно собирают смыв из хобота и почему он не заменяет анализ крови при подозрении на острую форму EEHV?",
+      "options": [
+        "Вводят 60 мл стерильного физраствора (возврат ≥ 30 мл); смыв ловит выделение, а в крови виремия раньше",
+        "Промывают хобот 5 литрами водопроводной воды; вирус всегда появляется в хоботе на месяц раньше крови",
+        "Берут сухой ватный тампон с кончика хобота; этого достаточно для исключения виремии во всех органах",
+        "Смыв делают только после гибели слона, так как живым животным вводить физраствор в хобот запрещено"
+      ],
+      "correct_index": 0,
+      "explanation": "По протоколу Houston Zoo используют 60 мл стерильного физраствора с возвратом не менее 30 мл; смыв выявляет респираторное выделение вируса у носителей, тогда как при острой инфекции виремия в крови опережает выделение из хобота.",
+      "option_notes": [
+        null,
+        "Обычная вода даёт риск загрязнения, а виремия в крови начинается раньше респираторного выделения.",
+        "Сухие тампоны с хобота недостаточно информативны и не заменяют ПЦР цельной крови.",
+        "Слонов обучают добровольно подавать смыв из хобота при жизни (в том числе для скрининга ТБ и EEHV)."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-17-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "PCR Results (p. 47–49): '1 of 2 wells positive' = weak positive (re-run or recheck); 5,000–10,000 vge/ml triggers treatment; >1,000,000 vge/ml carries extremely poor prognosis",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-lab-diagnostics-17"
+      },
+      "type": "single_choice",
+      "prompt": "Как в протоколе Houston Zoo (2020) интерпретируют порог 5 000–10 000 vge/мл и «1 из 2 лунок положительна» в qPCR крови?",
+      "options": [
+        "Нагрузка 5 000–10 000 vge/мл считается нормой взрослых слонов и полностью исключает риск болезни",
+        "Порог >1 000 000 vge/мл означает полное выздоровление, а «1 из 2 лунок» требует немедленной эвтаназии",
+        "Любой положительный сигнал в 1 лунке всегда вызван загрязнением пробирки и не подлежит перепроверке",
+        "5 000–10 000 vge/мл запускают лечение, а «1 из 2 лунок» — низкая виремия, требующая перепроверки с ОАК"
+      ],
+      "correct_index": 3,
+      "explanation": "Нагрузка 5 000–10 000 vge/мл (или её быстрый рост) требует старта лечения, а >1 000 000 vge/мл говорит о крайне тяжёлом прогнозе. «Слабый плюс» (1 из 2 лунок) перепроверяют и оценивают вместе с ОАК и серостатусом.",
+      "option_notes": [
+        "Взрослые носители не дают такой высокой виремии в крови; 5 000–10 000 vge/мл — рабочий порог терапии.",
+        "Нагрузка >1 000 000 vge/мл связана с крайне тяжёлым прогнозом, а не с выздоровлением.",
+        "У клинически здоровых слонов описана низкоуровневая персистирующая виремия, требующая повторного анализа.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-17-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 289–290: conventional PCR cannot reliably detect low viral loads; qPCR detects early viraemia in asymptomatic elephants; ELISA/LIPS measure antibodies",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/hsu-2024-seroprevalence",
+          "basis": "full_text",
+          "evidence_note": "Introduction & Methods: clinical disease is caused by primary infection (seronegative/naive calves lack antibodies prior to exposure)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-lab-diagnostics-17"
+      },
+      "type": "single_choice",
+      "prompt": "Почему для экстренной диагностики острой EEHV-HD не полагаются на обычную качественную ПЦР или серологические тесты?",
+      "options": [
+        "Обычная ПЦР занимает два месяца, а серология выявляет антитела только после гибели животного",
+        "Обычная ПЦР пропускает низкие нагрузки, а серология показывает прошлый контакт, но не острую виремию",
+        "У слонов вообще не вырабатываются антитела класса IgG ни к одному из известных герпесвирусов",
+        "Серология способна обнаружить вирус только в навозе и полностью не работает на образцах сыворотки"
+      ],
+      "correct_index": 1,
+      "explanation": "Обычная ПЦР недостаточно чувствительна для ранней низкой виремии (в отличие от qPCR и LAMP), а серологические тесты (ELISA, LIPS) измеряют антитела от прошлых контактов, которых у «наивного» телёнка в начале первичной инфекции ещё нет.",
+      "option_notes": [
+        "Два месяца занимает посев микобактерий туберкулёза, а не ПЦР; серологию выполняют при жизни.",
+        null,
+        "Взрослые слоны в 98–100% случаев имеют выраженный IgG-ответ к ключевым типам EEHV.",
+        "Серологические тесты выполняют именно на замороженной сыворотке или плазме крови."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-17-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/hsu-2024-seroprevalence",
+          "basis": "full_text",
+          "evidence_note": "Fig. 5 & Table 2: Luciferase immunoprecipitation system (LIPS) assay using Gaussia luciferase fusion proteins distinguishes antibodies to EEHV1A, 1B, 4 and EEHV2, 3, 6",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 290: ELISA (gB, DNApol) vs LIPS (Fuery et al. 2020) differentiates primary infection vs reactivation and assesses calf susceptibility",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-lab-diagnostics-17"
+      },
+      "type": "single_choice",
+      "prompt": "Какую задачу решает система иммунопреципитации с люциферазой (LIPS) по сравнению с базовой ELISA на белок gB?",
+      "options": [
+        "Полностью заменяет переливание плазмы и самостоятельно разрушает вирус в капиллярах сердца",
+        "Позволяет выращивать живой вирус EEHV1A в куриных эмбрионах для массового производства вакцин",
+        "Измеряет точную концентрацию фамцикловира в кишечнике при ректальном введении препарата",
+        "Различает антитела к отдельным типам EEHV (1A, 1B, 4, 2, 3, 6), выявляя «наивных» телят"
+      ],
+      "correct_index": 3,
+      "explanation": "LIPS с антигенами, слитыми с люциферазой Gaussia, обеспечивает типоспецифическую оценку гуморального иммунитета (EEHV1A, 1B, 4 у азиатских и 2, 3, 6 у африканских слонов), что важно для оценки уязвимости телят и стад.",
+      "option_notes": [
+        "LIPS — лабораторный серологический анализ сыворотки, а не лечебная процедура.",
+        "LIPS использует рекомбинантные слитые белки в клетках 293T и не требует культивирования EEHV.",
+        "Уровень пенцикловира в плазме измеряют хромато-масс-спектрометрией, а не тестом LIPS.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-17-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "EEHV Case Resolution – Survivor (p. 35): Increasing WBC (>20,000/uL), monocytes (>70%), platelets (>1,000,000/uL), decreasing whole blood qPCR, increasing trunk wash qPCR",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-lab-diagnostics-17"
+      },
+      "type": "single_choice",
+      "prompt": "Какая динамика анализов крови и смывов характерна для выздоравливающего телёнка по наблюдениям Houston Zoo (2020)?",
+      "options": [
+        "Рост лейкоцитов (>20 000/мкл), моноцитов (>70%) и тромбоцитов (>1 000 000/мкл) при падении qPCR крови",
+        "Полное исчезновение всех тромбоцитов и моноцитов из крови на фоне роста виремии выше 10 млн/мл",
+        "Стойкое снижение лейкоцитов ниже 1 000/мкл и прекращение свёртывания крови в пробирке с ЭДТА",
+        "Мгновенное обнуление ПЦР в смывах из хобота при сохранении высокой нагрузки в сыворотке крови"
+      ],
+      "correct_index": 0,
+      "explanation": "У выживших телят восстановление сопровождается резким подъёмом лейкоцитов (>20 000/мкл), моноцитов (>70%) и тромбоцитов (>1 000 000/мкл) и снижением qPCR в крови, тогда как выделение вируса в смывах из хобота может временно расти.",
+      "option_notes": [
+        null,
+        "Тромбоцитопения и моноцитопения с ростом виремии характерны для прогрессирования болезни, а не выздоровления.",
+        "Угнетение лейкоцитов и гипокоагуляция (ДВС) — признаки тяжёлой декомпенсации.",
+        "Напротив, у выживших выделение вируса в смывах из хобота нередко нарастает в фазе реконвалесценции."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-eehv-17",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Laboratory Diagnostics: qPCR, Trunk Washes, and LIPS",
+        "cards": [
+          {
+            "heading": "What and When to Sample: EDTA Blood, Swabs, and Tissues",
+            "body": "Because EEHV cannot yet be stably propagated in vitro, antemortem confirmation relies on molecular assays. In suspected active cases, whole blood in EDTA (purple-top tube) is collected: under the Houston Zoo protocol (2020), priority 1 is 1 ml for qPCR, priority 2 is 0.5 ml for CBC, followed by serum for biochemistry and serology. WOAH (2021) also lists trunk washes, oral swabs, feces, and frozen heart, liver, tongue, and intestinal tissues at necropsy."
+          },
+          {
+            "heading": "Trunk Washes: Collection Technique and Diagnostic Role",
+            "body": "Trunk washes are used to screen asymptomatic shedders and monitor viral shedding. Under the Houston Zoo protocol (2020), 60 ml of sterile saline is infused into the trunk, at least 30 ml is recovered into a clean bag, transferred to conical vials, and delivered to the lab the same day (or centrifuged with the pellet frozen at −80 °F). Trunk washes detect mucosal shedding, but cannot replace EDTA blood in acute illness because viremia precedes shedding."
+          },
+          {
+            "heading": "qPCR Viral Load Thresholds, Weak Positives, and Pitfalls",
+            "body": "Under Houston Zoo guidelines (2020), a whole-blood viral load of 5,000–10,000 vge/ml (or a rapidly climbing load) triggers immediate therapy, whereas >1,000,000 vge/ml carries an extremely poor prognosis. A '1 of 2 wells positive' ('weak positive') result indicates low-level viremia and is rechecked alongside CBC and clinical signs. False-negative or missed low-level results occur with conventional PCR, whereas high trunk-wash loads can appear without any clinical illness."
+          },
+          {
+            "heading": "Serology (LIPS vs. ELISA) and Survivor Lab Trends",
+            "body": "Serology is unsuitable for emergency diagnosis of acute EEHV-HD: antibodies reflect past exposure, and naive calves undergoing primary infection have not yet mounted a response. Unlike conventional gB or DNApol ELISAs, the type-specific LIPS assay (UC Davis, Hsu et al., 2024; Karikalan, 2025) using luciferase fusion proteins distinguishes antibodies to EEHV1A, 1B, 4 and 2, 3, 6. Survivors show rising WBC (>20,000/µL), monocytes (>70%), and platelets (>1,000,000/µL) as blood viremia falls."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which sample has the highest collection priority in a calf suspected of acute EEHV-HD under the Houston Zoo protocol (2020)?",
+        "options": [
+          "Frozen urine and an ear-skin scraping for bacterial culture on antibiotic agar",
+          "A trunk wash and 20 ml of plain serum without anticoagulant for ELISA testing",
+          "Whole blood in EDTA: 1 ml for qPCR (1st priority) and 0.5 ml for CBC (2nd priority)",
+          "A tusk-surface swab to propagate live virus in laboratory cell culture"
+        ],
+        "explanation": "When blood volume is limited, priority 1 is 1 ml of EDTA whole blood for qPCR and priority 2 is 0.5 ml for CBC, followed by a serum separator tube for biochemistry and serology.",
+        "option_notes": [
+          "Urine and skin scrapings are not used for emergency confirmation of EEHV viremia.",
+          "In acute disease, EDTA whole blood is essential to quantify viremia and track CBC changes.",
+          null,
+          "EEHV still cannot be grown stably in cell culture, and tusks are not sampled."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is a trunk wash collected, and why cannot it replace blood testing in suspected acute EEHV?",
+        "options": [
+          "60 ml sterile saline (≥ 30 ml recovered); it detects shedding, while blood viremia starts earlier",
+          "5 liters of tap water are flushed; virus always appears in the trunk one month before blood",
+          "A dry cotton swab of the trunk tip suffices to rule out viremia across all internal organs",
+          "Trunk washes are taken only postmortem, as infusing saline in live elephants is prohibited"
+        ],
+        "explanation": "Houston Zoo uses 60 ml sterile saline with at least 30 ml recovered; trunk washes detect mucosal shedding in carriers, whereas in acute infection blood viremia precedes trunk-wash shedding.",
+        "option_notes": [
+          null,
+          "Non-sterile tap water risks contamination, and blood viremia rises before respiratory shedding.",
+          "Dry trunk swabs lack sensitivity and cannot substitute for whole-blood qPCR.",
+          "Elephants are trained for voluntary trunk-wash collection for both TB and EEHV monitoring."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the Houston Zoo protocol (2020) interpret 5,000–10,000 vge/ml and '1 of 2 wells positive' in blood qPCR?",
+        "options": [
+          "5,000–10,000 vge/ml is normal in healthy adults and completely excludes any disease risk",
+          "Loads >1,000,000 vge/ml mean full recovery, while '1 of 2 wells' requires immediate euthanasia",
+          "Any single-well signal is always tube contamination and never warrants a recheck sample",
+          "5,000–10,000 vge/ml triggers therapy; '1 of 2 wells' is low viremia rechecked with CBC"
+        ],
+        "explanation": "Viral loads of 5,000–10,000 vge/ml (or rapidly rising) initiate treatment, while >1,000,000 vge/ml indicates a very poor prognosis. A weak positive ('1 of 2 wells') is rechecked alongside CBC and clinical status.",
+        "option_notes": [
+          "Healthy adult carriers do not sustain such high blood viremia; 5,000–10,000 vge/ml is an action threshold.",
+          "Loads >1,000,000 vge/ml carry an extremely poor prognosis rather than signaling recovery.",
+          "Low-level persistent viremia occurs in clinically normal elephants and should be retested.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do clinicians not rely on conventional qualitative PCR or serology for emergency diagnosis of acute EEHV-HD?",
+        "options": [
+          "Conventional PCR takes two months, and serology detects antibodies only after death",
+          "Conventional PCR misses low loads, while serology reflects past exposure, not acute viremia",
+          "Elephants completely fail to produce IgG antibodies against any known herpesvirus",
+          "Serology detects virus only in feces and cannot be performed on serum samples"
+        ],
+        "explanation": "Conventional PCR lacks sensitivity for early low-level viremia (unlike qPCR or LAMP), while serology (ELISA, LIPS) detects antibodies from prior exposure—which naive calves lack at the onset of primary infection.",
+        "option_notes": [
+          "Mycobacterial TB culture takes up to two months, not PCR; serology is run on live-elephant serum.",
+          null,
+          "Adult elephants show 98–100% IgG seropositivity to their species-specific EEHV types.",
+          "Serological assays are performed specifically on frozen serum or plasma samples."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What key capability does the luciferase immunoprecipitation system (LIPS) add compared with basic gB ELISA?",
+        "options": [
+          "It replaces plasma transfusion and directly destroys virus inside cardiac capillaries",
+          "It enables live EEHV1A propagation in embryonated chicken eggs for mass vaccines",
+          "It measures exact penciclovir levels in the colon after rectal famciclovir dosing",
+          "It distinguishes antibodies to specific EEHV types (1A, 1B, 4, 2, 3, 6) to find naive calves"
+        ],
+        "explanation": "LIPS uses Gaussia luciferase-tagged fusion antigens to type-specifically detect antibodies (EEHV1A, 1B, 4 in Asian and 2, 3, 6 in African elephants), identifying susceptible naive calves and herd immunity.",
+        "option_notes": [
+          "LIPS is an in vitro serological assay on serum, not a therapeutic intervention.",
+          "LIPS relies on recombinant fusion proteins expressed in 293T cells without culturing EEHV.",
+          "Plasma penciclovir concentrations are measured by LC-MS/MS, not LIPS.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-17-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which blood and trunk-wash trends characterize a surviving calf recovering from EEHV-HD per Houston Zoo (2020)?",
+        "options": [
+          "Rising WBC (>20,000/µL), monocytes (>70%), and platelets (>1,000,000/µL) as blood qPCR falls",
+          "Complete disappearance of platelets and monocytes while blood viremia exceeds 10 million/ml",
+          "Persistent leukopenia below 1,000/µL and total loss of clotting inside EDTA tubes",
+          "Instant drop of trunk-wash PCR to zero while serum viral load remains extremely high"
+        ],
+        "explanation": "Recovering survivors show marked rebounds in WBC (>20,000/µL), monocytes (>70%), and platelets (>1,000,000/µL) alongside falling whole-blood qPCR, while trunk-wash shedding may transiently rise.",
+        "option_notes": [
+          null,
+          "Thrombocytopenia and monocytopenia with surging viremia indicate worsening disease, not recovery.",
+          "Severe leukopenia and hypocoagulability reflect decompensated DIC.",
+          "Conversely, survivors often exhibit rising trunk-wash shedding as blood viremia clears."
+        ]
+      }
+    }
+  ]
+}
