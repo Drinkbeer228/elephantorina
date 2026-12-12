@@ -1,106 +1,274 @@
 {
   "version": {
-    "date": "2026-12-12",
-    "hash": "7e4a91c"
+    "hash": "8fc304ff",
+    "date": "2026-12-12"
   },
   "items": [
     {
       "date": "2026-12-12",
-      "hash": "7e4a91c",
+      "hash": "85b2633a",
       "type": "feat",
       "scope": "ui",
-      "text": "окно «Что нового» на тропе и версия сборки в профиле"
+      "text": "обновлённые экраны урока и зачёта: панели наград, прогресс и плавные переходы"
+    },
+    {
+      "date": "2026-12-12",
+      "hash": "52bbbfc2",
+      "type": "feat",
+      "scope": "practice",
+      "text": "тамагочи «Слонёнок»: уход за малышом, мини-сценки и факты об азиатских слонах"
+    },
+    {
+      "date": "2026-12-12",
+      "hash": "16fdef70",
+      "type": "feat",
+      "scope": null,
+      "text": "support multi-biome unit plans within a single course"
+    },
+    {
+      "date": "2026-12-12",
+      "hash": "32fcde05",
+      "type": "feat",
+      "scope": "veterinary",
+      "text": "add new veterinary course content and translations"
+    },
+    {
+      "date": "2026-12-12",
+      "hash": "ff4d6ff6",
+      "type": "feat",
+      "scope": "content",
+      "text": "add course exercises and veterinary protocols"
     },
     {
       "date": "2026-12-11",
-      "hash": "3b9c24f",
+      "hash": "fd3bf528",
+      "type": "design",
+      "scope": "path",
+      "text": "savanna fauna sprites and decor on Path screen (#84)"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "bc2a1908",
+      "type": "fix",
+      "scope": "content",
+      "text": "keep id-map permanent, allow dangling targets covered by delete aliases"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "736d63a6",
+      "type": "fix",
+      "scope": "path",
+      "text": "seamless dotted trail animation"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "019da1eb",
       "type": "content",
-      "scope": "vet",
-      "text": "вторая половина ветмодуля (V15–V20: геномика, диагностика и терапия EEHV) и джунгли для курса ветеринарии"
+      "scope": "veterinary",
+      "text": "publish source-verified vet module, retire legacy lessons"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "377d2b3a",
+      "type": "content",
+      "scope": null,
+      "text": "vet module V7-V8 (EEHV latency, biosecurity), source-verified"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "ffa464d0",
+      "type": "content",
+      "scope": null,
+      "text": "vet module V5-V6 (EEHV virology, therapy), source-verified"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "1e8e23b0",
+      "type": "content",
+      "scope": null,
+      "text": "vet module V3-V4 (colic, orphan rearing), source-verified"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "26f9671e",
+      "type": "content",
+      "scope": null,
+      "text": "vet module V1-V2 (anesthesia, position), source-verified"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "71cc9f86",
+      "type": "content",
+      "scope": "slonovedenie",
+      "text": "уроки 7-5, 7-6, 7-7, 8-3, 9-6, 9-7, 9-8 — сверены, verified"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "37b36979",
+      "type": "content",
+      "scope": null,
+      "text": "verify batch-2 lessons after source check"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "4ed87111",
+      "type": "content",
+      "scope": "slonovedenie",
+      "text": "уроки 4-6, 4-7, 4-8, 4-9, 6-3, 6-4 (черновик)"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "c18c215c",
+      "type": "content",
+      "scope": null,
+      "text": "verify new lessons after source check"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "04fcae3e",
+      "type": "feat",
+      "scope": "site",
+      "text": "черновые уроки не попадают в данные сайта"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "0905ec18",
+      "type": "content",
+      "scope": "slonovedenie",
+      "text": "уроки 2-8, 2-9, 2-10, 3-4 (черновик) + 41 источник"
+    },
+    {
+      "date": "2026-12-11",
+      "hash": "eb7ac857",
+      "type": "feat",
+      "scope": "progress",
+      "text": "permanent id-alias compatibility (rev 0, no entries) (#83)"
+    },
+    {
+      "date": "2026-12-10",
+      "hash": "9299760d",
+      "type": "feat",
+      "scope": "site",
+      "text": "add biome transitions, props opacity, and lesson retry support"
+    },
+    {
+      "date": "2026-12-10",
+      "hash": "ed149371",
+      "type": "feat",
+      "scope": "path",
+      "text": "add review flow regression test"
     },
     {
       "date": "2026-12-09",
-      "hash": "91d402a",
-      "type": "content",
-      "scope": "vet",
-      "text": "ветмодуль V9–V14: подология, благополучие, транспорт, мониторинг, карантин и неотложная помощь"
+      "hash": "d21498b7",
+      "type": "feat",
+      "scope": "site",
+      "text": "add savanna biome support and course art"
     },
     {
-      "date": "2026-12-06",
-      "hash": "58a11e7",
+      "date": "2026-12-09",
+      "hash": "378a4545",
+      "type": "feat",
+      "scope": "jungle",
+      "text": "update jungle scene layout and lesson pass criteria"
+    },
+    {
+      "date": "2026-12-09",
+      "hash": "c6b69c2d",
       "type": "fix",
       "scope": "path",
-      "text": "пересечение тропы с рекой и корректный прыжок Болюса между узлами"
+      "text": "unify Bolus frontier node accent"
     },
     {
-      "date": "2026-12-04",
-      "hash": "d204b8e",
-      "type": "design",
-      "scope": "savanna",
-      "text": "сцена саванны с акациями, водопоем и деревянными указателями разделов"
+      "date": "2026-12-09",
+      "hash": "53199d60",
+      "type": "fix",
+      "scope": "path",
+      "text": "update Bolus frontier tests"
     },
     {
-      "date": "2026-12-01",
-      "hash": "4c72f19",
-      "type": "content",
-      "scope": "slonovedenie",
-      "text": "уроки 7-5…9-8 курса «Слоноведение» (физиология, экология и охрана)"
-    },
-    {
-      "date": "2026-11-28",
-      "hash": "a639d02",
-      "type": "content",
-      "scope": "vet",
-      "text": "публикация ветеринарного модуля (первые разделы V1–V8 и клиническая база)"
-    },
-    {
-      "date": "2026-11-24",
-      "hash": "1f85e3a",
+      "date": "2026-12-09",
+      "hash": "678c5f2f",
       "type": "feat",
       "scope": "path",
-      "text": "список модулей и быстрый переход к разделам с баннера курса"
+      "text": "add Bolus character and jungle scene components for path UI"
     },
     {
-      "date": "2026-11-20",
-      "hash": "6e12c44",
+      "date": "2026-12-08",
+      "hash": "dc439879",
+      "type": "feat",
+      "scope": "site",
+      "text": "add interactive Bolus character and jungle map path view"
+    },
+    {
+      "date": "2026-12-08",
+      "hash": "7a1c7608",
+      "type": "feat",
+      "scope": null,
+      "text": "add character system to path screen"
+    },
+    {
+      "date": "2026-12-08",
+      "hash": "f5c924b3",
+      "type": "feat",
+      "scope": "site",
+      "text": "open modules only by progress"
+    },
+    {
+      "date": "2026-12-08",
+      "hash": "95f3dcc3",
+      "type": "feat",
+      "scope": "site",
+      "text": "move the profile to another device with a code"
+    },
+    {
+      "date": "2026-12-07",
+      "hash": "5dc33cf9",
       "type": "fix",
-      "scope": "lesson",
-      "text": "сохранение прогресса при выходе и повтор ошибок в конце урока"
+      "scope": "site",
+      "text": "drop the glossary card from the practice page"
     },
     {
-      "date": "2026-11-16",
-      "hash": "b09f77d",
+      "date": "2026-12-07",
+      "hash": "63312452",
       "type": "content",
-      "scope": "slonovedenie",
-      "text": "слияние пилотного курса «Кто такой слон?» в общий путь обучения"
+      "scope": "en",
+      "text": "cognition article on neuroanatomy"
     },
     {
-      "date": "2026-11-12",
-      "hash": "83a512b",
-      "type": "design",
-      "scope": "guide",
-      "text": "справочник раздела с ключевыми терминами и конспектами уроков"
+      "date": "2026-12-07",
+      "hash": "c0508173",
+      "type": "content",
+      "scope": "en",
+      "text": "cognition article on death and grief"
     },
     {
-      "date": "2026-11-08",
-      "hash": "c41e905",
-      "type": "feat",
-      "scope": "quests",
-      "text": "задания дня, серии, заморозка ударного режима и ступени опыта"
+      "date": "2026-12-07",
+      "hash": "ffe75301",
+      "type": "content",
+      "scope": "en",
+      "text": "cognition article on self-awareness"
     },
     {
-      "date": "2026-11-03",
-      "hash": "27d8b11",
-      "type": "feat",
-      "scope": "i18n",
-      "text": "переключение интерфейса на английский язык и переводы курсов"
+      "date": "2026-12-07",
+      "hash": "ea3aaa7a",
+      "type": "content",
+      "scope": "en",
+      "text": "cognition article on spatial memory"
     },
     {
-      "date": "2026-10-29",
-      "hash": "f05a39e",
-      "type": "fix",
-      "scope": "review",
-      "text": "интервальное повторение терминов и счётчик ошибок в шапке"
+      "date": "2026-12-07",
+      "hash": "1bd484ad",
+      "type": "content",
+      "scope": "en",
+      "text": "cognition article on empathy and mourning"
+    },
+    {
+      "date": "2026-12-07",
+      "hash": "44c0561d",
+      "type": "content",
+      "scope": "en",
+      "text": "cognition article on cooperation"
     }
   ]
 }

@@ -9,6 +9,31 @@ export const DROPPED_TYPES = new Set(['chore', 'refactor', 'test', 'ci', 'docs',
 const COMMIT_MSG_RE = /^([a-zA-Z]+)(?:\(([^)]*)\))?:\s*(.+)$/;
 
 /**
+ * Курируемые правки по хешу коммита: переопределение текста/типа/scope
+ * или полное скрытие служебных коммитов. Хеши сравниваются по префиксу
+ * (допускаются и 7-, и 8-символьные сокращения).
+ */
+export const OVERRIDES = [
+  {
+    hash: '52bbbfc2',
+    type: 'feat',
+    scope: 'practice',
+    text: 'тамагочи «Слонёнок»: уход за малышом, мини-сценки и факты об азиатских слонах',
+  },
+  {
+    hash: '85b2633a',
+    type: 'feat',
+    scope: 'ui',
+    text: 'обновлённые экраны урока и зачёта: панели наград, прогресс и плавные переходы',
+  },
+  { hash: '8fc304ff', hidden: true },
+];
+
+function overrideFor(hash) {
+  return OVERRIDES.find((o) => hash.startsWith(o.hash) || o.hash.startsWith(hash)) ?? null;
+}
+
+/**
  * Разбирает строку вида `hash|YYYY-MM-DD|type(scope): text`.
  * Возвращает null, если строка некорректна или тип коммита отбрасывается.
  */
@@ -46,7 +71,19 @@ export function buildChangelogFromGitLog(logOutput, headOutput) {
   const items = [];
   for (const line of lines) {
     const parsed = parseCommitLine(line);
-    if (parsed) items.push(parsed);
+    if (!parsed) continue;
+    const ov = overrideFor(parsed.hash);
+    if (ov?.hidden) continue;
+    items.push(
+      ov
+        ? {
+            ...parsed,
+            type: ov.type ?? parsed.type,
+            scope: ov.scope ?? parsed.scope,
+            text: ov.text ?? parsed.text,
+          }
+        : parsed,
+    );
   }
 
   let version = { date: '', hash: '' };
