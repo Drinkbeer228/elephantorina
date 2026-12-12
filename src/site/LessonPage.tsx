@@ -321,7 +321,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, onRetry }:
     const totalXpShown = gain + info.questXp;
     return (
       <main className="page lessonpad">
-        <div className="end step-anim">
+        <div className={`end end-reward-panel step-anim${perfect ? ' perfect' : ''}`}>
           {perfect && <Confetti />}
           <Mascot pose={perfect ? 'congrats' : 'joy'} size={118} anim={perfect ? 'cheer' : 'enter'} />
           <h1>{perfect ? t('end.perfect') : t('end.title')}</h1>
@@ -913,7 +913,7 @@ function ReviewRunner({
     const remainingDue = dueForReview(progress).length;
     return (
       <main className="page lessonpad">
-        <div className="end step-anim">
+        <div className={`end end-reward-panel step-anim${perfect ? ' perfect' : ''}`}>
           {perfect && <Confetti />}
           <Mascot pose={perfect ? 'congrats' : 'joy'} size={118} anim={perfect ? 'cheer' : 'enter'} />
           <h1>{perfect ? t('review.endPerfect') : t('review.endTitle')}</h1>

@@ -172,11 +172,26 @@ function Runner({
           >
             <Icon name="x" size={16} /> Выйти
           </button>
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0">
             <span className={`tag ${practice ? 'line' : ''}`}>{practice ? 'тренировка' : 'зачёт'}</span>
-            <span className="muted text-[13px] num">
-              {session.index + 1} / {session.items.length}
-            </span>
+            <div className="test-progress-wrap">
+              <div
+                className="test-progress"
+                role="progressbar"
+                aria-label="Прогресс прохождения"
+                aria-valuemin={0}
+                aria-valuemax={session.items.length}
+                aria-valuenow={answered}
+              >
+                <div
+                  className="test-progress-fill"
+                  style={{ width: `${Math.round((answered / Math.max(1, session.items.length)) * 100)}%` }}
+                />
+              </div>
+              <span className="muted text-[12.5px] num">
+                {session.index + 1} / {session.items.length}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -201,7 +216,7 @@ function Runner({
           </div>
         </div>
 
-        <article key={q.id} className="fade-in mt-8">
+        <article key={q.id} className="q-card-enter mt-8">
           {q.kind === 'case' ? (
             <>
               <div className="flex flex-wrap items-center gap-2">
@@ -253,7 +268,7 @@ function Runner({
           </div>
 
           {g && (
-            <div className={`note fade-in mt-5 ${g.correct ? '' : 'bad'}`} aria-live="polite">
+            <div className={`note feedback-pop mt-5 ${g.correct ? 'ok' : 'bad'}`} aria-live="polite">
               <div className="font-bold mb-1.5" style={{ color: g.correct ? 'var(--sage)' : 'var(--terra)' }}>
                 {g.correct ? 'Верно' : 'Неверно'}
               </div>
@@ -316,58 +331,62 @@ function Result({
   const reread = [...new Set(wrong.map((g) => book ?? ALL_QUESTIONS.get(g.item.question.id)?.book).filter((b): b is string => !!b))];
 
   return (
-    <main className="wrap pb-24">
-      <section className="pt-10 pb-8 flex flex-col sm:flex-row sm:items-center gap-6">
-        <div className="ring shrink-0" style={{ ['--p' as string]: summary.percent, ['--ring' as string]: ringColor }}>
-          <div>
-            <div className="text-center">
-              <div className="serif text-[34px] font-semibold leading-none num">{summary.percent}%</div>
-              <div className="muted text-[12.5px] mt-1 num">
-                {summary.correct} из {summary.total}
+    <main className="wrap pb-24 pt-6">
+      <section className={`reward-panel q-card-enter ${summary.passed ? 'passed' : 'retry'}`}>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-6">
+          <div className="ring shrink-0" style={{ ['--p' as string]: summary.percent, ['--ring' as string]: ringColor }}>
+            <div>
+              <div className="text-center">
+                <div className="serif text-[34px] font-semibold leading-none num">{summary.percent}%</div>
+                <div className="muted text-[12.5px] mt-1 num">
+                  {summary.correct} из {summary.total}
+                </div>
               </div>
             </div>
           </div>
+          <div>
+            <span className={`reward-badge ${summary.passed ? 'ok' : 'warn'}`}>
+              {title} · {mode === 'exam' ? 'зачёт' : 'тренировка'}
+            </span>
+            <h1 className="h1 mt-2.5">
+              {mode === 'exam'
+                ? summary.passed
+                  ? 'Зачёт сдан'
+                  : 'Зачёт не сдан'
+                : summary.passed
+                  ? 'Тренировка пройдена'
+                  : 'Стоит повторить'}
+            </h1>
+            <p className="lead mt-2">
+              {summary.passed
+                ? wrong.length
+                  ? `Разберите ${plural(wrong.length, 'ошибку', 'ошибки', 'ошибок')} ниже — они попадут в «Работу над ошибками».`
+                  : `Около ${plural(minutes, 'минуты', 'минут', 'минут')}.`
+                : `Для зачёта нужно ${PASS_PERCENT}%. Перечитайте отмеченные места и попробуйте ещё раз.`}
+              {mode === 'practice' && book && ' Отметку «Зачёт сдан» ставит только режим зачёта.'}
+            </p>
+          </div>
         </div>
-        <div>
-          <div className="eyebrow">{title} · {mode === 'exam' ? 'зачёт' : 'тренировка'}</div>
-          <h1 className="h1 mt-2">
-            {mode === 'exam'
-              ? summary.passed
-                ? 'Зачёт сдан'
-                : 'Зачёт не сдан'
-              : summary.passed
-                ? 'Тренировка пройдена'
-                : 'Стоит повторить'}
-          </h1>
-          <p className="lead mt-2">
-            {summary.passed
-              ? wrong.length
-                ? `Разберите ${plural(wrong.length, 'ошибку', 'ошибки', 'ошибок')} ниже — они попадут в «Работу над ошибками».`
-                : `Около ${plural(minutes, 'минуты', 'минут', 'минут')}.`
-              : `Для зачёта нужно ${PASS_PERCENT}%. Перечитайте отмеченные места и попробуйте ещё раз.`}
-            {mode === 'practice' && book && ' Отметку «Зачёт сдан» ставит только режим зачёта.'}
-          </p>
+
+        <div className="reward-actions flex flex-wrap gap-2.5">
+          <button type="button" className="btn primary" onClick={onRetry}>
+            <Icon name="repeat" size={17} /> Ещё раз
+          </button>
+          {book && mode === 'practice' && summary.passed && (
+            <button type="button" className="btn" onClick={onOtherMode}>
+              Сдать зачёт
+            </button>
+          )}
+          {book && (
+            <a href={bookUrl(book)} className="btn">
+              <Icon name="book" size={17} /> Книга
+            </a>
+          )}
+          <Link to={book ? { kind: 'book', id: book } : { kind: 'home' }} className="btn ghost">
+            {book ? 'К тесту' : 'К книгам'}
+          </Link>
         </div>
       </section>
-
-      <div className="flex flex-wrap gap-2.5">
-        <button type="button" className="btn primary" onClick={onRetry}>
-          <Icon name="repeat" size={17} /> Ещё раз
-        </button>
-        {book && mode === 'practice' && summary.passed && (
-          <button type="button" className="btn" onClick={onOtherMode}>
-            Сдать зачёт
-          </button>
-        )}
-        {book && (
-          <a href={bookUrl(book)} className="btn">
-            <Icon name="book" size={17} /> Книга
-          </a>
-        )}
-        <Link to={book ? { kind: 'book', id: book } : { kind: 'home' }} className="btn ghost">
-          {book ? 'К тесту' : 'К книгам'}
-        </Link>
-      </div>
 
       {reread.length > 0 && !book && (
         <section className="mt-10">

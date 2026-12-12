@@ -366,23 +366,17 @@ describe('jungleLayout', () => {
     assert.ok(longTwo.every((l) => l.length <= 22));
   });
 
-  it('biomePlan: slonovedenie — джунгли этапов 1–3, саванна 4–9', () => {
+  it('biomePlan: slonovedenie — единая саванна (сегментные планы выключены решением)', () => {
     const segs = resolveBiomePlan('slonovedenie', 9);
-    assert.deepEqual(segs, [
-      { fromUnit: 0, toUnit: 2, biome: 'jungle' },
-      { fromUnit: 3, toUnit: 8, biome: 'savanna' },
-    ]);
+    assert.deepEqual(segs, [{ fromUnit: 0, toUnit: 8, biome: 'savanna' }]);
   });
   it('biomePlan: курс без плана — целиком fallback (savanna)', () => {
     assert.deepEqual(resolveBiomePlan('some-draft', 4), [{ fromUnit: 0, toUnit: 3, biome: 'savanna' }]);
     assert.deepEqual(resolveBiomePlan('veterinary', 2), [{ fromUnit: 0, toUnit: 1, biome: 'jungle' }]);
   });
-  it('biomePlan: частичный план, хвост добирается fallback', () => {
+  it('biomePlan: плана нет — весь курс добирается fallback (savanna)', () => {
     const segs = resolveBiomePlan('slonovedenie', 5);
-    assert.deepEqual(segs, [
-      { fromUnit: 0, toUnit: 2, biome: 'jungle' },
-      { fromUnit: 3, toUnit: 4, biome: 'savanna' },
-    ]);
+    assert.deepEqual(segs, [{ fromUnit: 0, toUnit: 4, biome: 'savanna' }]);
   });
 });
 
