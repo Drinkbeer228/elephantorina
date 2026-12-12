@@ -3,12 +3,13 @@ import { GoalBar, RankCard, WeekRow } from './Gamify';
 import { loadShown, useAsync } from './data';
 import { GOALS, goalOf } from './gamify';
 import { useT } from './i18n';
-import { IconBolt, IconFlame, IconMistake, IconMoon, IconSoundOff, IconSoundOn, IconSun, Mascot } from './icons';
+import { IconBolt, IconFlame, IconLock, IconMistake, IconMoon, IconSoundOff, IconSoundOn, IconSun, IconUnlock, Mascot } from './icons';
 import { href } from './logic';
 import { setSoundEnabled, useSoundEnabled } from './sound';
 import { updateProgress, useProgress } from './state';
 import { MAX_FREEZES, dayKey, dueForReview, mistakeCount, streak } from './store';
 import { setTheme, useTheme } from './theme';
+import { setUnlockAll, useUnlockAll } from './unlockAll';
 
 
 type Panel = 'streak' | 'xp' | 'mistakes' | null;
@@ -44,6 +45,24 @@ export function ThemeButton() {
       title={isDark ? t('theme.toLight') : t('theme.toDark')}
     >
       {isDark ? <IconSun size={18} /> : <IconMoon size={18} />}
+    </button>
+  );
+}
+
+export function UnlockAllButton() {
+  const { t } = useT();
+  const unlockAll = useUnlockAll();
+  const label = unlockAll ? t('dev.unlockAll.on') : t('dev.unlockAll.off');
+  return (
+    <button
+      type="button"
+      className={`chip soundbtn${unlockAll ? ' on' : ''}`}
+      onClick={() => setUnlockAll(!unlockAll)}
+      aria-label={label}
+      aria-pressed={unlockAll}
+      title={label}
+    >
+      {unlockAll ? <IconUnlock size={18} /> : <IconLock size={18} />}
     </button>
   );
 }

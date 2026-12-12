@@ -17,6 +17,7 @@ import { IconBolt, IconCheck, IconCross, IconNotes, Mascot, Stars5 } from './ico
 import { GoalBar, RankCard, StreakCard } from './Gamify';
 import { goalOf, quests, xpToday } from './gamify';
 import { REVIEW_PREFIX } from './Path';
+import { isCourseUnlockedView, isLessonUnlockedView, useUnlockAll } from './unlockAll';
 
 interface Opt { text: string; correct: boolean; note?: string | null }
 interface Item {
@@ -97,6 +98,7 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
   const course = useAsync(async () => ((await loadManifest()).courses.some((c) => c.slug === courseSlug) ? loadCourse(courseSlug) : null), [courseSlug]);
   const manifest = useAsync(loadManifest, []);
   const progress = useProgress();
+  const unlockAll = useUnlockAll();
   const overlay = useAsync(() => loadLangCourse(lang, courseSlug), [lang, courseSlug]);
   if (course.state === 'loading' || manifest.state === 'loading' || overlay.state === 'loading') return <Page><Loading what="lesson" /></Page>;
   if (course.state === 'error') return <Page><ErrorBox message={course.message} /></Page>;
@@ -106,10 +108,10 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
   const unit = isReview ? course.value.units.find((u) => `${REVIEW_PREFIX}${u.id}` === lessonId) : course.value.units.find((u) => u.lessons.some((l) => l.id === lessonId));
   const lesson = isReview && unit ? reviewLesson(unit, dayKey(new Date())) : unit?.lessons.find((l) => l.id === lessonId);
   if (!unit || !lesson) return <NotFound slug={courseSlug} />;
-  if (!openCourses(manifest.value.courses, progress).has(courseSlug)) return <LockedLesson slug={courseSlug} />;
+  if (!isCourseUnlockedView(openCourses(manifest.value.courses, progress), courseSlug, unlockAll)) return <LockedLesson slug={courseSlug} />;
   if (!isReview) {
     const { open, next } = unlockedLessons(course.value, (id) => !!progress.lessons[id]?.done);
-    if (!open.has(lesson.id)) return <LockedLesson slug={courseSlug} next={next} />;
+    if (!isLessonUnlockedView(open, lesson.id, unlockAll)) return <LockedLesson slug={courseSlug} next={next} />;
   }
   return <Runner key={`${lesson.id}:${lang}:${retryKey}`} course={course.value} lesson={lesson} unitId={unit.id} manifest={manifest.value} ov={overlay.state === 'ready' ? overlay.value : null} lang={lang} review={isReview} onRetry={() => setRetryKey((k) => k + 1)} />;
 }
@@ -140,6 +142,7 @@ interface FinishInfo {
 function Runner({ course, lesson, unitId, manifest, ov, lang, review, onRetry }: { course: SiteCourse; lesson: SiteLesson; unitId: string; manifest: Manifest; ov: CourseOverlay | null; lang: Lang; review: boolean; onRetry: () => void }) {
   const { t, tp } = useT();
   const progress = useProgress();
+  const unlockAll = useUnlockAll();
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const steps = useMemo(() => {
     return buildSteps(lesson, course, ov, lang, (id) => getProgress().ex[id]?.n ?? 0, (term) => t('lesson.termQ', { term }), (def) => t('lesson.termExpl', { def }));
@@ -724,6 +727,7 @@ export function ReviewSession() {
   const { t, lang } = useT();
   const [retryKey, setRetryKey] = useState(0);
   const progress = useProgress();
+  const unlockAll = useUnlockAll();
   const shown = useAsync(loadShown, []);
   const manifest = useAsync(loadManifest, []);
   const [dueSnapshot] = useState(() => {
@@ -803,6 +807,7 @@ function ReviewRunner({
 }) {
   const { t, tp } = useT();
   const progress = useProgress();
+  const unlockAll = useUnlockAll();
   const [idx, setIdx] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);

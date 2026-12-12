@@ -6,7 +6,7 @@ import { IconLeague, IconLibrary, IconPath, IconPractice, IconProfile, IconQuest
 import { useT, type Key } from './i18n';
 import { href, legacySearchToHash, type Route } from './logic';
 import { useRoute } from './state';
-import { SoundButton, StatsBar, ThemeButton } from './TopBar';
+import { SoundButton, StatsBar, ThemeButton, UnlockAllButton } from './TopBar';
 import { LangSwitch, Loading } from './ui';
 import { loadManifest, useAsync } from './data';
 import { startFriendsSync } from './friends';
@@ -103,6 +103,7 @@ export function Site() {
         <div className="side-tools">
           <LangSwitch />
           <span className="row tight" style={{ margin: 0 }}>
+            <UnlockAllButton />
             <ThemeButton />
             <SoundButton />
           </span>

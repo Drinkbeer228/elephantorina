@@ -47,6 +47,7 @@ import { setSoundEnabled, useSoundEnabled } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
 import { CHEST_XP, LESSON_XP, REPEAT_XP, mistakeCount, openChest, streak, type Progress as P } from './store';
 import { THEMES, setTheme, useTheme, type Theme } from './theme';
+import { isCourseUnlockedView, isLessonUnlockedView, useUnlockAll } from './unlockAll';
 import { CountsBar, ErrorBox, LangSwitch, Loading, Page, Sheet, StatusBadge, TransBadge } from './ui';
 
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
@@ -71,7 +72,7 @@ interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTot
 const doneExercises = (u: SiteCourse['units'][number], p: P) => u.lessons.reduce((a, l) => a + (p.lessons[l.id]?.done ? l.exercises.length : 0), 0);
 const lessonIcon = (l: SiteLesson) => (l.exercises.length ? <IconStar /> : <IconBook />);
 
-function buildPathNodes(course: SiteCourse, p: P, shut: boolean): NodeInfo[] {
+function buildPathNodes(course: SiteCourse, p: P, shut: boolean, unlockAll = false): NodeInfo[] {
   const openLessons = shut ? new Set<string>() : unlockedLessons(course, (id) => !!p.lessons[id]?.done).open;
   const out: NodeInfo[] = [];
   course.units.forEach((u, ui) => {
@@ -87,7 +88,7 @@ function buildPathNodes(course: SiteCourse, p: P, shut: boolean): NodeInfo[] {
         kind: 'lesson',
         lesson: l,
         done: !!p.lessons[l.id]?.done,
-        locked: !openLessons.has(l.id),
+        locked: !isLessonUnlockedView(openLessons, l.id, unlockAll),
       });
       if (i + 1 === chestAfter) {
         const opened = !!p.chests?.includes(u.id);
@@ -166,6 +167,7 @@ function PathObstacle({ id, kind, cleared, animateOnce, offset }: { id: string; 
 export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const { t, lang } = useT();
   const p = useProgress();
+  const unlockAll = useUnlockAll();
   const man = useAsync(loadManifest, []);
   const wanted = slug ?? p.course ?? p.last?.course ?? DEFAULT_COURSE;
   // Скрытый курс (без доступных уроков) открывать нечем: вместо ошибки показываем курс по умолчанию.
@@ -182,7 +184,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   useEffect(() => { setActiveUnitId(''); setOpen(null); }, [chosen]);
   useEffect(() => { if (open) window.setTimeout(() => document.getElementById(`pop-${open}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, [open]);
-  const shut = man.state === 'ready' && !openCourses(man.value.courses, p).has(chosen);
+  const shut = man.state === 'ready' && !isCourseUnlockedView(openCourses(man.value.courses, p), chosen, unlockAll);
   useEffect(() => { if (man.state === 'ready' && !shut && getProgress().course !== chosen) updateProgress((x) => ({ ...x, course: chosen })); }, [chosen, man.state, shut]);
   useEffect(() => {
     if (c.state !== 'ready') return;
@@ -220,7 +222,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const readyCourse = c.state === 'ready' && man.state === 'ready' ? c.value : null;
   const biome = biomeForCourse(readyCourse?.slug);
   const hasBiomeScene = biome !== null;
-  const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p, shut) : []), [readyCourse, p, shut]);
+  const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p, shut, unlockAll) : []), [readyCourse, p, shut, unlockAll]);
   const bolusPlacement = useMemo(() => getBolusPlacement(nodes), [nodes]);
   const currentLessonId = useMemo(() => getCurrentLessonId(nodes), [nodes]);
   const courseSlug = readyCourse?.slug ?? chosen;
@@ -615,7 +617,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{stripStagePrefix(activeUt.text)}</span>
         </button>
         <div className="banner-actions">
-          {activeUnit.lessons.some((l) => openLessons.has(l.id)) ? (
+          {activeUnit.lessons.some((l) => isLessonUnlockedView(openLessons, l.id, unlockAll)) ? (
             <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)}>
               <IconGuidebook size={18} />
               <span>{t('path.guidebook')}</span>
@@ -965,6 +967,7 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const ovr = useAsync(() => loadLangCourse(lang, courseSlug), [lang, courseSlug]);
   const p = useProgress();
+  const unlockAll = useUnlockAll();
   if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
   if (c.state === 'error') return <Page><ErrorBox message={c.message} /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
@@ -980,7 +983,7 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
       </Page>
     );
   }
-  if (!openCourses(man.value.courses, p).has(course.slug) || !unitReached(course, unit.id, (id) => !!p.lessons[id]?.done)) {
+  if (!unlockAll && (!openCourses(man.value.courses, p).has(course.slug) || !unitReached(course, unit.id, (id) => !!p.lessons[id]?.done))) {
     return (
       <Page back={{ to: href.course(course.slug), label: t('guide.back') }}>
         <div className="state">{t('guide.locked')}</div>

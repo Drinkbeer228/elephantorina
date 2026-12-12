@@ -10,6 +10,7 @@ import { IconLock } from './icons';
 import { displayLessonTitle, locCourseMeta, locExercise } from './localize';
 import { getProgress, updateProgress, useProgress } from './state';
 import { LEGACY_PROGRESS_KEY, articleOpen, dueForReview, migrateLegacy, mistakeCount } from './store';
+import { useUnlockAll } from './unlockAll';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
 export { GuidebookPage, PathPage, Profile } from './Path';
 
@@ -35,6 +36,7 @@ export function Library({ source, all }: { source?: string; all?: boolean }) {
 function Articles() {
   const { t, lang } = useT();
   const p = useProgress();
+  const unlockAll = useUnlockAll();
   const man = useAsync(loadManifest, []);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const en = useAsync(() => loadArticleTitles(lang), [lang]);
@@ -50,7 +52,7 @@ function Articles() {
     if (!id) return [];
     const sec = m.legacyBooks[id];
     const tr = en.state === 'ready' ? en.value[id] : undefined;
-    return [{ id, title: tr || s.title, titleLang: tr ? 'en' : 'ru', sec, course: sec?.course ?? id.split('/')[0]!, open: articleOpen(sec, p) }];
+    return [{ id, title: tr || s.title, titleLang: tr ? 'en' : 'ru', sec, course: sec?.course ?? id.split('/')[0]!, open: unlockAll || articleOpen(sec, p) }];
   });
   const groups = m.courses.map((c) => ({ slug: c.slug, list: articles.filter((a) => a.course === c.slug).sort((a, b) => (a.sec?.n ?? 0) - (b.sec?.n ?? 0)) })).filter((g) => g.list.length);
   return (
@@ -125,6 +127,7 @@ function AllSources({ source }: { source?: string }) {
 export function ArticlePage({ id }: { id: string }) {
   const { t, lang } = useT();
   const p = useProgress();
+  const unlockAll = useUnlockAll();
   const man = useAsync(loadManifest, []);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const text = useAsync(() => loadArticle(id, lang), [id, lang]);
@@ -133,7 +136,7 @@ export function ArticlePage({ id }: { id: string }) {
   if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
   const title = (text.state === 'ready' ? text.value.title : null) ?? man.value.sources.find((s) => s.library_book_id === id)?.title ?? id;
   const section = man.value.legacyBooks[id];
-  if (!articleOpen(section, p)) {
+  if (!unlockAll && !articleOpen(section, p)) {
     const c = man.value.courses.find((x) => x.slug === section!.course)!;
     return (
       <Page title={title} back={back}>

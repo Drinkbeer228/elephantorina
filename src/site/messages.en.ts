@@ -18,6 +18,8 @@ export const en: Record<Key, Msg> = {
   'transfer.confirm': 'Progress on this device will be replaced. Continue?',
   'transfer.done': 'Done: profile moved',
   'modules.locked': 'Opens after the previous module',
+  'dev.unlockAll.on': 'Dev mode: all levels unlocked (click to disable)',
+  'dev.unlockAll.off': 'Dev mode: unlock all levels',
   'nav.glossary': 'Glossary',
   'nav.practice': 'Practice',
   'nav.about': 'About the review',
