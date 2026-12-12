@@ -1412,6 +1412,19 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .stars5>span{display:inline-flex;align-items:center;opacity:.22}
 .stars5>span.on{opacity:1}
 .es .stars5,.es .stars5>span{padding:0}
+.end-reward-panel{max-width:520px;margin:12px auto 0;padding:24px 20px;border-radius:20px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);box-shadow:0 12px 28px var(--shadow)}
+.end-reward-panel.perfect{background:linear-gradient(180deg,color-mix(in srgb,var(--green) 7%,var(--surface)) 0%,var(--surface) 100%);border-color:color-mix(in srgb,var(--green) 42%,var(--line))}
+@keyframes star-pop{0%{opacity:0;transform:scale(.5) translateY(4px)}70%{opacity:1;transform:scale(1.18) translateY(-1px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.end-reward-panel .stars5>span{display:inline-flex;animation:star-pop 280ms cubic-bezier(.2,.85,.3,1.15) both}
+.end-reward-panel .stars5>span:nth-child(1){animation-delay:60ms}
+.end-reward-panel .stars5>span:nth-child(2){animation-delay:120ms}
+.end-reward-panel .stars5>span:nth-child(3){animation-delay:180ms}
+.end-reward-panel .stars5>span:nth-child(4){animation-delay:240ms}
+.end-reward-panel .stars5>span:nth-child(5){animation-delay:300ms}
+.end-reward-panel .newarticle{transition:transform .12s ease,border-color .14s ease}
+.end-reward-panel .newarticle:hover{transform:translateY(-1px);border-color:var(--blue)}
+.end-reward-panel .newarticle:focus-visible,.end-retry:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.end-reward-panel .stars5>span{animation:none!important}.end-reward-panel .newarticle{transition:none!important}}
 .pop .stars5{vertical-align:-2px;gap:2px}
 .pop .stars5>span{opacity:.4;color:#fff}
 .pop .stars5>span.on{opacity:1;color:#ffd84d;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
@@ -1682,6 +1695,63 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .jf-unit-sign-pebble{fill:var(--jf-sign-pebble);stroke:var(--jf-flora-stroke);stroke-width:1.25;stroke-linejoin:round}
 .jf-unit-sign-pebble-alt{fill:var(--jf-sign-pebble-alt);stroke:var(--jf-flora-stroke);stroke-width:1.2;stroke-linejoin:round}
 .jf-unit-sign-pebble-hi{fill:none;stroke:var(--jf-sign-pebble-hi);stroke-width:1.15;stroke-linecap:round;opacity:.72}
+
+/* ── Слонёнок (тамагочи в «Практике») ── */
+.calf-card-thumb{width:112px;height:90px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 14%,var(--surface2)),color-mix(in srgb,var(--green) 12%,var(--surface2)));flex:none;overflow:hidden}
+.calf-wrap{display:flex;flex-direction:column;gap:14px}
+.calf-top-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.calf-phase-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.calf-phase-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800;background:color-mix(in srgb,var(--green) 16%,var(--surface));color:var(--green2);border:1.5px solid color-mix(in srgb,var(--green) 40%,transparent)}
+.calf-streak-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--surface2);color:var(--mut);border:1.5px solid var(--line)}
+.calf-streak-pill.active{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--surface));border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.calf-needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;border-radius:16px;background:var(--surface);border:2px solid var(--line)}
+.calf-need{display:flex;flex-direction:column;gap:5px}
+.calf-need-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700}
+.calf-need-track{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+.calf-need-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.calf-need-fill.hunger{background:var(--gold)}
+.calf-need-fill.clean{background:var(--blue)}
+.calf-need-fill.mood{background:var(--green)}
+.calf-need-fill.empty{width:0!important}
+.calf-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 14px;border-radius:20px;border:2px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 9%,var(--surface)) 0%,color-mix(in srgb,var(--gold) 10%,var(--surface2)) 100%)}
+.calf-status{margin:0;font-size:14px;font-weight:700;color:var(--ink);text-align:center}
+.calf-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.calf-act-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);color:var(--ink);text-align:left;transition:transform .08s,border-color .14s,background-color .14s}
+.calf-act-btn:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--surface))}
+.calf-act-btn:active{transform:translateY(1px)}
+.calf-act-btn b{font-size:16px}
+.calf-xp-hint{display:flex;align-items:center;justify-content:center;gap:5px}
+.calf-scene-card{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:20px;border:2px solid var(--line);background:var(--surface)}
+.calf-scene-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.calf-scene-body{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.calf-scene-body h2,.calf-scene-body h3{margin:0}
+.calf-feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.calf-feed-opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--surface2);color:var(--ink);text-align:left}
+.calf-feed-opt:hover{border-color:var(--green)}
+.calf-board{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;border-radius:16px;border:2px dashed var(--line);background:var(--surface2);width:100%;max-width:340px}
+.calf-play-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.calf-play-box{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--surface2)}
+.calf-ball-arena{position:relative;width:100%;height:76px;border-radius:12px;background:color-mix(in srgb,var(--green) 10%,var(--surface));border:1.5px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.calf-ball{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fde047,var(--terra));border:2px solid #2c3a47;cursor:pointer;transition:transform .2s ease}
+.calf-ball.bounced{transform:translateY(-14px) scale(1.06)}
+.calf-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.56)}
+.calf-fact-card{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:20px;border:2px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 16px 40px var(--shadow)}
+.calf-fact-card h2{margin:0}
+.calf-fact-badge{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--blue) 14%,var(--surface));color:var(--blue)}
+.calf-fact-text{margin:0;line-height:1.55}
+.calf-art{display:inline-flex;line-height:0}
+@keyframes calf-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes calf-cheer{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-7px) scale(1.03,0.97)}}
+.calf-art.is-happy .calf-body-anim{animation:calf-breathe 3.2s ease-in-out infinite}
+.calf-art.is-excited .calf-body-anim{animation:calf-cheer .55s ease-in-out 2}
+.calf-art.is-sad .calf-body-anim{opacity:.9}
+@media(max-width:560px){
+  .calf-needs,.calf-actions,.calf-feed-grid,.calf-play-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .calf-art *,.calf-need-fill,.calf-ball{animation:none!important;transition:none!important}
+}
+
 
 
 

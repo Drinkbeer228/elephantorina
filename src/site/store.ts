@@ -7,6 +7,10 @@ import type { Player } from './player';
 import { ALIASES } from './aliases';
 import { normalizeProgress } from './progressAliases';
 import type { ResolvedAliases } from '../content-model/aliases';
+import {
+  applyCalfCare, decayCalf, defaultCalfState, normalizeCalfState,
+  type CalfFeedId, type CalfSceneKind, type CalfState,
+} from './calf';
 
 export const PROGRESS_KEY = 'slonolingo.progress.v1';
 export const LEGACY_PROGRESS_KEY = 'elephantorina.progress.v2';
@@ -49,6 +53,8 @@ export interface Progress {
   chests?: string[];
   /** Имя и аватарка игрока. */
   player?: Player;
+  /** Состояние слонёнка в разделе «Практика». */
+  calf?: CalfState;
   /** Прежний прогресс старого приложения уже перенесён. */
   migrated?: boolean;
   /** Ревизия карты совместимости id (content/id-aliases.json), по которой прогресс нормализован последний раз. Справочное поле: нормализация идемпотентна и от него не зависит. */
@@ -63,7 +69,11 @@ export function parseProgress(raw: string | null, aliases: ResolvedAliases = ALI
   if (!raw) return emptyProgress();
   try {
     const x = JSON.parse(raw);
-    if (x && x.v === 1 && typeof x.lessons === 'object' && typeof x.ex === 'object') return normalizeProgress({ ...emptyProgress(), ...x }, aliases);
+    if (x && x.v === 1 && typeof x.lessons === 'object' && typeof x.ex === 'object') {
+      const merged: Progress = { ...emptyProgress(), ...x };
+      if (x.calf !== undefined) merged.calf = normalizeCalfState(x.calf);
+      return normalizeProgress(merged, aliases);
+    }
   } catch {
     /* повреждённые данные: начинаем заново */
   }
@@ -226,6 +236,37 @@ export function claimQuestRewards(
 }
 
 export const CHEST_XP = 5;
+export const CALF_CARE_XP = REPEAT_XP;
+
+/** Обновляет потребности слонёнка по времени отсутствия (или инициализирует состояние при первом входе). */
+export function syncCalfDecay(p: Progress, now = new Date()): Progress {
+  const cur = p.calf ? normalizeCalfState(p.calf, now) : defaultCalfState(now);
+  const next = decayCalf(cur, now);
+  if (p.calf && next === cur) return p;
+  return { ...p, calf: next };
+}
+
+/** Завершает сценку ухода за слонёнком: обновляет потребности, стрик ухода, общую цель дня и XP. */
+export function completeCalfCare(
+  p: Progress,
+  scene: CalfSceneKind,
+  feedId?: CalfFeedId,
+  now = new Date(),
+): { progress: Progress; gained: number; shownFactIndex: number } {
+  const cur = p.calf ? normalizeCalfState(p.calf, now) : defaultCalfState(now);
+  const { state: nextCalf, shownFactIndex } = applyCalfCare(cur, scene, feedId, now);
+  const gain = CALF_CARE_XP;
+  const t = touch(p, now);
+  const k = dayKey(now);
+  const out = applyStreakFreezeMilestone({
+    ...p,
+    ...t,
+    calf: nextCalf,
+    xp: (p.xp ?? 0) + gain,
+    xpByDay: { ...(p.xpByDay ?? {}), [k]: (p.xpByDay?.[k] ?? 0) + gain },
+  }, now);
+  return { progress: out, gained: gain, shownFactIndex };
+}
 /** Сундук на пути: опыт выдаётся один раз. Серию не продлевает — это награда, а не занятие. */
 export function openChest(p: Progress, unitId: string, now = new Date()): Progress {
   if (p.chests?.includes(unitId)) return p;

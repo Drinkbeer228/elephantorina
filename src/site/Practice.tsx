@@ -1,4 +1,6 @@
 import { Atlas } from './Atlas';
+import { CalfArt } from './CalfArt';
+import { CalfGame } from './CalfGame';
 import { FindGame } from './FindGame';
 import { LottieScene } from './LottieScene';
 import { useEffect, useState } from 'react';
@@ -30,6 +32,7 @@ export function Practice({ id }: { id?: string }) {
   if (id === 'who') return <WhoGame />;
   if (id === 'atlas') return <Atlas />;
   if (id === 'find') return <FindGame />;
+  if (id === 'calf') return <CalfGame />;
   return <PracticeList id={id} t={t} tp={tp} />;
 }
 
@@ -55,6 +58,10 @@ function PracticeList({ id, t, tp }: { id?: string } & Pick<ReturnType<typeof us
         <a className="who-card" href={href.practice('atlas')}>
           <img src={`${import.meta.env.BASE_URL}img/atlas/savanna.webp`} alt="" width={1200} height={896} />
           <span><b>{t('atlas.title')}</b><span className="small mut">{t('atlas.sub')}</span></span>
+        </a>
+        <a className="who-card" href={href.practice('calf')}>
+          <span className="calf-card-thumb" aria-hidden="true"><CalfArt phase={1} size={112} /></span>
+          <span><b>{t('calf.title')}</b><span className="small mut">{t('calf.sub')}</span></span>
         </a>
         <h2>{t('practice.keepers')}</h2>
         <p className="mut">{t('practice.intro')}</p>
