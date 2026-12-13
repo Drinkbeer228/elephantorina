@@ -758,19 +758,19 @@ export function JungleScene({
             <stop offset="72%" stopColor="var(--jf-clearing)" stopOpacity="0.48" />
             <stop offset="100%" stopColor="var(--jf-clearing)" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id={`${uid}-sunbeam`} x1="0" y1="0" x2="0.45" y2="1">
-            <stop offset="0%" stopColor="var(--jf-beam)" stopOpacity="0.54" />
-            <stop offset="65%" stopColor="var(--jf-beam)" stopOpacity="0.22" />
+          <radialGradient id={`${uid}-sun-wash`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="var(--jf-beam)" stopOpacity={isSavanna ? '0.24' : '0.13'} />
+            <stop offset="55%" stopColor="var(--jf-beam)" stopOpacity={isSavanna ? '0.10' : '0.05'} />
             <stop offset="100%" stopColor="var(--jf-beam)" stopOpacity="0" />
-          </linearGradient>
+          </radialGradient>
           <radialGradient id={`${uid}-sunmote`}>
-            <stop offset="0%" stopColor="#fffbeb" stopOpacity="0.98" />
-            <stop offset="48%" stopColor="#fde68a" stopOpacity="0.55" />
+            <stop offset="0%" stopColor="#fef3c7" stopOpacity="0.72" />
+            <stop offset="50%" stopColor="#fde68a" stopOpacity="0.32" />
             <stop offset="100%" stopColor="#fde68a" stopOpacity="0" />
           </radialGradient>
           <radialGradient id={`${uid}-moon`}>
-            <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.22" />
-            <stop offset="55%" stopColor="#38bdf8" stopOpacity="0.08" />
+            <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.14" />
+            <stop offset="55%" stopColor="#38bdf8" stopOpacity="0.05" />
             <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
           </radialGradient>
           <radialGradient id={`${uid}-firefly`}>
@@ -778,9 +778,9 @@ export function JungleScene({
             <stop offset="35%" stopColor="#fde047" stopOpacity="0.65" />
             <stop offset="100%" stopColor="#fde047" stopOpacity="0" />
           </radialGradient>
-          <radialGradient id={`${uid}-sky-glow`} cx="50%" cy="6%" r="52%">
-            <stop offset="0%" stopColor="var(--jf-sky-glow)" stopOpacity="0.42" />
-            <stop offset="55%" stopColor="var(--jf-sky-glow)" stopOpacity="0.14" />
+          <radialGradient id={`${uid}-sky-glow`} cx="50%" cy="18%" r="58%">
+            <stop offset="0%" stopColor="var(--jf-sky-glow)" stopOpacity={isSavanna ? '0.22' : '0.14'} />
+            <stop offset="58%" stopColor="var(--jf-sky-glow)" stopOpacity={isSavanna ? '0.08' : '0.05'} />
             <stop offset="100%" stopColor="var(--jf-sky-glow)" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={`${uid}-vignette`} x1="0" y1="0" x2="1" y2="0">
@@ -897,8 +897,54 @@ export function JungleScene({
           )
         )}
 
-        {/* Warm sunlight / sky glow & lateral vignette */}
-        <ellipse cx={Math.round(width * 0.5)} cy={Math.min(180, Math.round(height * 0.12))} rx={Math.round(width * 0.44)} ry="220" fill={`url(#${uid}-sky-glow)`} />
+        {/* Ambient biome lighting (under foreground flora so colors stay rich and never wash out) */}
+        <ellipse
+          className="jf-sky-glow"
+          cx={Math.round(width * 0.5)}
+          cy={Math.min(200, Math.round(height * 0.14))}
+          rx={Math.round(width * 0.56)}
+          ry="240"
+          fill={`url(#${uid}-sky-glow)`}
+        />
+        <g className="jf-daylight">
+          {isSavanna ? (
+            <>
+              {/* Warm golden savanna sunlight radiating softly across the upper open plain */}
+              <ellipse
+                cx={Math.round(width * 0.24)}
+                cy={Math.min(180, Math.round(height * 0.12))}
+                rx={Math.round(width * 0.48)}
+                ry="260"
+                fill={`url(#${uid}-sun-wash)`}
+              />
+              <ellipse
+                cx={Math.round(width * 0.72)}
+                cy={Math.min(540, Math.round(height * 0.34))}
+                rx={Math.round(width * 0.42)}
+                ry="280"
+                fill={`url(#${uid}-sun-wash)`}
+              />
+            </>
+          ) : (
+            <>
+              {/* Soft diffused canopy-filtered jungle light pools (no harsh white shafts) */}
+              <ellipse
+                cx={Math.round(width * 0.34)}
+                cy={Math.min(260, Math.round(height * 0.16))}
+                rx={Math.round(width * 0.38)}
+                ry="240"
+                fill={`url(#${uid}-sun-wash)`}
+              />
+              <ellipse
+                cx={Math.round(width * 0.66)}
+                cy={Math.min(560, Math.round(height * 0.36))}
+                rx={Math.round(width * 0.34)}
+                ry="250"
+                fill={`url(#${uid}-sun-wash)`}
+              />
+            </>
+          )}
+        </g>
         <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-vignette)`} />
 
         {/* Soft feathered vertical unit tint bands inside continuous module scene */}
@@ -989,22 +1035,14 @@ export function JungleScene({
           ),
         )}
 
-        {/* Daytime golden sunbeams & drifting sunlit motes */}
+        {/* Daytime drifting sunlit motes */}
         <g className="jf-sunbeams">
-          <polygon
-            points={`0,0 ${Math.round(width * 0.32)},0 ${Math.round(width * 0.64)},${Math.min(height, 460)} ${Math.round(width * 0.14)},${Math.min(height, 460)}`}
-            fill={`url(#${uid}-sunbeam)`}
-          />
-          <polygon
-            points={`${Math.round(width * 0.54)},0 ${Math.round(width * 0.88)},0 ${width},${Math.min(height, 580)} ${Math.round(width * 0.64)},${Math.min(height, 580)}`}
-            fill={`url(#${uid}-sunbeam)`}
-          />
           {scene.fireflies.filter((_, i) => i % 2 === 0).map((f, idx) => (
             <circle
               key={`sm-${idx}`}
               cx={f.x}
               cy={f.y}
-              r={f.r * 3.2}
+              r={f.r * 2.6}
               fill={`url(#${uid}-sunmote)`}
               className="jf-sunmote"
               style={{ animationDelay: `${f.delay}s`, animationDuration: `${f.duration + 1.4}s` }}
@@ -1012,12 +1050,8 @@ export function JungleScene({
           ))}
         </g>
 
-        {/* Nighttime moonlight shafts, cool mist & glowing fireflies */}
+        {/* Nighttime soft ambient moonlight pools & glowing fireflies */}
         <g className="jf-moonwash">
-          <polygon
-            points={`${Math.round(width * 0.56)},0 ${Math.round(width * 0.96)},0 ${Math.round(width * 0.62)},${Math.min(height, 520)} ${Math.round(width * 0.2)},${Math.min(height, 520)}`}
-            fill={`url(#${uid}-moon)`}
-          />
           <ellipse cx={Math.round(width * 0.5)} cy={Math.min(260, Math.round(height * 0.18))} rx={Math.round(width * 0.48)} ry="230" fill={`url(#${uid}-moon)`} />
           <ellipse cx={Math.round(width * 0.52)} cy={Math.round(height * 0.58)} rx={Math.round(width * 0.44)} ry="240" fill={`url(#${uid}-moon)`} />
         </g>
