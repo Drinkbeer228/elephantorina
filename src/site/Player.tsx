@@ -1,7 +1,7 @@
 import { useT } from './i18n';
 import { Transfer } from './Transfer';
 import { updateProgress, useProgress } from './state';
-import { AVATARS, NAME_MAX, setPlayer, toAvatar } from './player';
+import { AVATARS, NAME_MAX, setPlayer, toAvatar } from './playerTypes';
 
 export const avatarSrc = (a: string): string => `${import.meta.env.BASE_URL}avatar/${toAvatar(a)}.webp`;
 

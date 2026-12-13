@@ -1,6 +1,6 @@
 import { weekDays, weeklyXp } from './gamify';
 import { getProgress, subscribe, updateProgress } from './state';
-import { toAvatar, type Avatar } from './player';
+import { toAvatar, type Avatar } from './playerTypes';
 import type { Progress } from './store';
 
 /** Таблица друзей в Supabase. Ключ публичный: сама таблица закрыта, открыты только три функции. */

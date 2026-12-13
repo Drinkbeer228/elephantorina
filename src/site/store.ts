@@ -3,7 +3,7 @@
  * Наружу уходят только имя, аватарка и очки — и только если вписано имя (friends.ts).
  * Чистые функции: состояние на входе, новое состояние на выходе.
  */
-import type { Player } from './player';
+import type { Player } from './playerTypes';
 import { ALIASES } from './aliases';
 import { normalizeProgress } from './progressAliases';
 import type { ResolvedAliases } from '../content-model/aliases';

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { NAME_MAX, setPlayer, toAvatar } from './player';
+import { NAME_MAX, setPlayer, toAvatar } from './playerTypes';
 import { emptyProgress, parseProgress } from './store';
 
 test('имя и аватарка меняются по отдельности и не трогают остальной прогресс', () => {
