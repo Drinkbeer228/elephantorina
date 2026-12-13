@@ -179,7 +179,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const shut = man.state === 'ready' && !isCourseUnlockedView(openCourses(man.value.courses, p), chosen, unlockAll);
   useEffect(() => { if (man.state === 'ready' && !shut && getProgress().course !== chosen) updateProgress((x) => ({ ...x, course: chosen })); }, [chosen, man.state, shut]);
   useEffect(() => {
-    if (c.state !== 'ready') return;
+    if (c.state !== 'ready' || man.state !== 'ready') return;
     if (unit) {
       document.getElementById(unit)?.scrollIntoView({ block: 'start' });
       return;
@@ -188,7 +188,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     if (!next) return;
     const activeUi = c.value.units.findIndex((u) => u.lessons.some((l) => l.id === next));
     if (activeUi > 0) document.getElementById(c.value.units[activeUi]!.id)?.scrollIntoView({ block: 'start' });
-  }, [c.state, chosen, unit]);
+  }, [c.state, man.state, chosen, unit]);
 
   const [jumpState, setJumpState] = useState<{ fromId: string; toId: string; key: string } | null>(null);
   const pathRootRef = useRef<HTMLDivElement | null>(null);
@@ -198,7 +198,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   // Активный раздел — последний, чьё начало (разделитель) уже ушло под плашку; работает в обе стороны прокрутки.
   useEffect(() => {
-    if (c.state !== 'ready') return;
+    if (c.state !== 'ready' || man.state !== 'ready') return;
     const onScroll = () => {
       const line = (document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 0) + 24;
       let id = '';
@@ -208,9 +208,30 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [c.state, chosen]);
+  }, [c.state, man.state, chosen]);
 
   const readyCourse = c.state === 'ready' && man.state === 'ready' ? c.value : null;
+  const moduleN = readyCourse && man.state === 'ready'
+    ? man.value.courses.findIndex((x) => x.slug === readyCourse.slug) + 1
+    : 0;
+  const activeUi = readyCourse ? readyCourse.units.findIndex((u) => u.id === activeUnitId) : -1;
+  const activeColor = readyCourse ? courseColor(moduleN - 1 + Math.max(0, activeUi)) : undefined;
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (activeColor) {
+      root.style.setProperty('--section-accent', activeColor);
+      root.dataset.sectionAccent = '1';
+    } else {
+      root.style.removeProperty('--section-accent');
+      delete root.dataset.sectionAccent;
+    }
+    return () => {
+      root.style.removeProperty('--section-accent');
+      delete root.dataset.sectionAccent;
+    };
+  }, [activeColor]);
+
   const biome = biomeForCourse(readyCourse?.slug);
   const hasBiomeScene = biome !== null;
   const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p, shut, unlockAll) : []), [readyCourse, p, shut, unlockAll]);
@@ -528,16 +549,10 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   // Текущий узел — ближайший непройденный основной урок (повторения не перехватывают активный фокус)
   const current = nodes.find((n) => n.id === currentLessonId);
   const ruTitle = lang !== 'ru' && !cm.translated;
-  const moduleN = man.value.courses.findIndex((x) => x.slug === course.slug) + 1;
-
-
-
   const next = man.value.courses[moduleN];
   const nm = next ? locCourseMeta(next, lm.state === 'ready' ? lm.value : null) : null;
 
-  const activeUi = course.units.findIndex((u) => u.id === activeUnitId);
   const activeUnit = course.units[Math.max(0, activeUi)] ?? course.units[0]!;
-  const activeColor = courseColor(moduleN - 1 + Math.max(0, activeUi));
   const activeUt = locUnitTitle(activeUnit, ov);
   const courseBiome = biomeForCourse(course.slug) ?? 'savanna';
   const hasCourseBiome = courseBiome !== null;
