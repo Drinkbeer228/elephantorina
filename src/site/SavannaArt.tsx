@@ -66,6 +66,168 @@ export function SavannaPropArt({ prop }: { prop: BankProp }) {
   const v = prop.variant ?? 0;
   const op = prop.opacity !== undefined && prop.opacity < 1 ? prop.opacity : undefined;
 
+  if (prop.kind === 'cactus') {
+    if (v === 1) {
+      // Asymmetrical tall saguaro with higher left arm, lower right arm, warm blossom & desert pebbles
+      return (
+        <g transform={tf} opacity={op} className="sf-prop sf-cactus" data-cactus-variant="1">
+          <ellipse cx="0" cy="19" rx="22" ry="5.6" className="sf-cast-shadow" />
+          {/* Left high upturned arm */}
+          <path
+            d="M-5 -2 C-14 -2, -19 -5, -19 -13 C-19 -18, -16 -20, -13 -20 C-10 -20, -9 -17, -9 -12 C-9 -9, -7 -8, -5 -8 Z"
+            className="sf-cactus-body"
+          />
+          <path d="M-14 -17 C-14 -11, -13 -7, -8 -6" className="sf-cactus-rib" />
+          {/* Right lower upturned arm */}
+          <path
+            d="M5 3 C13 3, 18 0, 18 -7 C18 -11, 15 -13, 12.5 -13 C10 -13, 9 -10.5, 9 -6.5 C9 -4, 7 -3, 5 -3 Z"
+            className="sf-cactus-body"
+          />
+          <path d="M13.5 -10 C13.5 -5.5, 12.5 -2, 8 -1" className="sf-cactus-rib" />
+          {/* Main ribbed trunk */}
+          <path
+            d="M-6.5 17 L-6.5 -21 C-6.5 -27.5, 6.5 -27.5, 6.5 -21 L6.5 17 C2.5 18.5, -2.5 18.5, -6.5 17 Z"
+            className="sf-cactus-body"
+          />
+          <path d="M-4.2 16 L-4.2 -20 C-4.2 -24.5, -1.5 -25.5, -0.5 -24.8 L-0.5 16.8 Z" className="sf-cactus-hi" />
+          <path d="M-2.2 -23 L-2.2 16 M2.4 -23 L2.4 16" className="sf-cactus-rib" />
+          {/* Tiny spines */}
+          <path
+            d="M-7.5 -14 L-9.5 -15 M-7.5 2 L-9.5 1.5 M7.5 -17 L9.5 -18 M7.5 9 L9.5 8.5 M-19.5 -14 L-21.5 -15 M18.5 -8 L20.5 -9"
+            className="sf-cactus-spine"
+          />
+          {/* Small desert crown blossom */}
+          <circle cx="0" cy="-27" r="3" className="sf-cactus-bloom" />
+          <circle cx="-2.4" cy="-25.5" r="2" className="sf-cactus-bloom" />
+          <circle cx="2.4" cy="-25.5" r="2" className="sf-cactus-bloom" />
+          <circle cx="0" cy="-26.3" r="1.1" fill="#fde68a" />
+          {/* Base grass & pebbles */}
+          <path d="M-15 18 Q-17 12 -20 10 M-12 18 Q-12 12 -13 9 M11 18 Q13 13 16 11" className="sf-grass-blade" />
+          <ellipse cx="-9" cy="18.5" rx="6.2" ry="3.2" className="sf-ford-stone" />
+          <ellipse cx="9" cy="19" rx="4.6" ry="2.5" className="sf-ford-stone-alt" />
+        </g>
+      );
+    }
+
+    if (v === 2) {
+      // Twin columnar cacti with single curved arm & prickly-pear pad at base
+      return (
+        <g transform={tf} opacity={op} className="sf-prop sf-cactus" data-cactus-variant="2">
+          <ellipse cx="0" cy="18.5" rx="24" ry="5.8" className="sf-cast-shadow" />
+          {/* Shorter left companion column */}
+          <path
+            d="M-15 16 L-15.5 -6 C-15.5 -11.5, -6.5 -11.5, -6.5 -6 L-6.5 16 Z"
+            className="sf-cactus-dark"
+          />
+          <path d="M-11 -9 L-11 15" className="sf-cactus-rib" />
+          {/* Right upturned arm on main stem */}
+          <path
+            d="M4 1 C12 1, 17 -2, 17 -10 C17 -14.5, 14 -16.5, 11.5 -16.5 C9 -16.5, 8 -14, 8 -9.5 C8 -6.5, 6 -5.5, 4 -5.5 Z"
+            className="sf-cactus-body"
+          />
+          <path d="M12.5 -13.5 C12.5 -8.5, 11.5 -4.5, 7 -3.5" className="sf-cactus-rib" />
+          {/* Main ribbed column */}
+          <path
+            d="M-5.5 17 L-5.5 -19 C-5.5 -25.5, 6.5 -25.5, 6.5 -19 L6.5 17 C2.5 18.5, -1.5 18.5, -5.5 17 Z"
+            className="sf-cactus-body"
+          />
+          <path d="M-3.5 16 L-3.5 -18.5 C-3.5 -22.5, -0.8 -23.5, 0.2 -22.8 L0.2 16.8 Z" className="sf-cactus-hi" />
+          <path d="M-1.5 -21.5 L-1.5 16 M2.8 -21 L2.8 16" className="sf-cactus-rib" />
+          {/* Small round offshoot bud on far right */}
+          <ellipse cx="14.5" cy="12" rx="6" ry="6.2" className="sf-cactus-body" />
+          <path d="M12.5 6.8 C12 10.5, 12.2 14, 13 17 M16.4 7 C17 10.5, 16.8 14, 16 17" className="sf-cactus-rib" />
+          {/* Spines */}
+          <path
+            d="M-16 -2 L-18 -3 M-6.5 -13 L-8.5 -14 M7.5 -15 L9.5 -16 M17.5 -11 L19.5 -12 M20.5 10 L22.5 9"
+            className="sf-cactus-spine"
+          />
+          {/* Pebbles & grass */}
+          <path d="M-21 17 Q-23 11 -25 9 M-18 17 Q-19 12 -19.5 9 M5 18 Q6.5 13 8.5 11" className="sf-grass-blade" />
+          <ellipse cx="-2" cy="18.5" rx="6.5" ry="3.2" className="sf-ford-stone" />
+          <ellipse cx="7.5" cy="19.5" rx="4.2" ry="2.2" className="sf-ford-stone-alt" />
+        </g>
+      );
+    }
+
+    if (v === 3) {
+      // Plump ribbed barrel cactus + prickly-pear pads + warm flower
+      return (
+        <g transform={tf} opacity={op} className="sf-prop sf-cactus" data-cactus-variant="3">
+          <ellipse cx="0" cy="16" rx="24" ry="5.8" className="sf-cast-shadow" />
+          {/* Left angled prickly-pear pad */}
+          <ellipse cx="-14" cy="4" rx="7.2" ry="10.5" transform="rotate(-18 -14 4)" className="sf-cactus-dark" />
+          <ellipse cx="-19" cy="-6" rx="4.4" ry="6.2" transform="rotate(-26 -19 -6)" className="sf-cactus-body" />
+          {/* Right angled pad */}
+          <ellipse cx="14" cy="6" rx="6.8" ry="9.5" transform="rotate(16 14 6)" className="sf-cactus-body" />
+          {/* Central plump ribbed barrel cactus */}
+          <ellipse cx="0" cy="4" rx="12.5" ry="13.5" className="sf-cactus-body" />
+          <path d="M-8 -4 C-9 2, -8 10, -5 16 M-3 -9 C-3.8 -1, -3.5 9, -2 17 M3 -9 C3.8 -1, 3.5 9, 2 17 M8 -4 C9 2, 8 10, 5 16" className="sf-cactus-rib" />
+          {/* Sunlit highlight */}
+          <ellipse cx="-4.2" cy="-1.5" rx="3.2" ry="6.5" className="sf-cactus-hi" />
+          {/* Spines */}
+          <path
+            d="M-12.5 2 L-15 1 M12.5 2 L15 1 M-9 -6 L-11 -8 M9 -6 L11 -8 M20 2 L22.5 1"
+            className="sf-cactus-spine"
+          />
+          {/* Blossom */}
+          <circle cx="0" cy="-10" r="3.2" className="sf-cactus-bloom" />
+          <circle cx="-2.8" cy="-8.5" r="2.1" className="sf-cactus-bloom" />
+          <circle cx="2.8" cy="-8.5" r="2.1" className="sf-cactus-bloom" />
+          <circle cx="0" cy="-9.2" r="1.2" fill="#fde68a" />
+          {/* Base pebbles & dry blades */}
+          <path d="M-22 15 Q-24 10 -26 8 M19 15 Q22 10 24 8" className="sf-grass-blade" />
+          <ellipse cx="-10" cy="16" rx="5.5" ry="2.8" className="sf-ford-stone" />
+          <ellipse cx="8" cy="16.5" rx="5" ry="2.6" className="sf-ford-stone-alt" />
+        </g>
+      );
+    }
+
+    // Variant 0 (signature cluster from user mockup): tall two-arm saguaro + small round barrel bud + pebbles & grass
+    return (
+      <g transform={tf} opacity={op} className="sf-prop sf-cactus" data-cactus-variant="0">
+        <ellipse cx="1" cy="19.5" rx="25" ry="6" className="sf-cast-shadow" />
+        {/* Left upturned arm */}
+        <path
+          d="M-6 2 C-15 2, -21 -1, -21 -10 C-21 -15, -17.5 -17.5, -14.5 -17.5 C-11.5 -17.5, -10.5 -14.5, -10.5 -9.5 C-10.5 -6.5, -8.5 -5, -6 -5 Z"
+          className="sf-cactus-body"
+        />
+        <path d="M-15.5 -14.5 C-15.5 -8.5, -14 -4, -9 -2.5" className="sf-cactus-rib" />
+        {/* Right upturned arm */}
+        <path
+          d="M6 -2 C14.5 -2, 20 -5, 20 -13.5 C20 -18, 17 -20.5, 14 -20.5 C11 -20.5, 10 -17.5, 10 -13 C10 -10, 8 -8.5, 6 -8.5 Z"
+          className="sf-cactus-body"
+        />
+        <path d="M15 -17.5 C15 -12, 13.5 -7.5, 9 -6" className="sf-cactus-rib" />
+        {/* Main ribbed saguaro column */}
+        <path
+          d="M-7.5 17 L-7.5 -21 C-7.5 -28.5, 7.5 -28.5, 7.5 -21 L7.5 17 C2.5 18.8, -2.5 18.8, -7.5 17 Z"
+          className="sf-cactus-body"
+        />
+        {/* Sunlit left highlight band */}
+        <path d="M-5 16.5 L-5 -20.5 C-5 -25.2, -1.8 -26.5, -0.5 -25.8 L-0.5 17.2 Z" className="sf-cactus-hi" />
+        {/* Vertical cactus ribs */}
+        <path d="M-2.6 -24.5 L-2.6 16.8 M2.6 -24.5 L2.6 16.8" className="sf-cactus-rib" />
+        {/* Companion small round cactus bud + tiny offshoot on lower right */}
+        <g transform="translate(14.5, 10.5)">
+          <path d="M5.5 0 C9 0, 11.5 -2, 11.5 -5.5 C11.5 -7.5, 9.8 -8.5, 8.2 -8.5 C6.8 -8.5, 6.2 -7, 6.2 -4.8 C6.2 -3.6, 5.6 -3, 4.8 -3 Z" className="sf-cactus-body" />
+          <ellipse cx="0" cy="1" rx="8.2" ry="7.8" className="sf-cactus-body" />
+          <path d="M-3.2 -5.5 C-4 -1, -3.8 4, -2.8 8 M2.8 -5.5 C3.6 -1, 3.4 4, 2.4 8" className="sf-cactus-rib" />
+          <path d="M-7 -2 L-9 -3 M7 3 L9 2 M0 -7 L0 -9" className="sf-cactus-spine" />
+        </g>
+        {/* Crisp tiny spines */}
+        <path
+          d="M-8.5 -16 L-10.5 -17 M-8.5 7 L-10.5 6.5 M8.5 -18 L10.5 -19 M-21.5 -11 L-23.5 -12 M20.5 -14 L22.5 -15 M-2 -27 L-3.2 -29.5 M3 -26.8 L4.4 -29"
+          className="sf-cactus-spine"
+        />
+        {/* Sharp grass tufts & smooth desert pebbles at base */}
+        <path d="M-18 18 Q-21 11 -24 8 M-15 18 Q-16 11 -18 7 M-12 18 Q-11 12 -10 9" className="sf-grass-blade" />
+        <ellipse cx="-10" cy="18.2" rx="7.2" ry="3.6" className="sf-ford-stone" />
+        <path d="M-13.5 16.8 Q-10 15.6 -6.5 17" className="sf-stone-hi" />
+        <ellipse cx="0.5" cy="19.8" rx="4.6" ry="2.4" className="sf-ford-stone-alt" />
+      </g>
+    );
+  }
+
   if (prop.kind === 'termiteMound') {
     return (
       <g transform={tf} opacity={op} className="sf-prop sf-termite">

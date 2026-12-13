@@ -1,7 +1,6 @@
 import { useId, useMemo } from 'react';
 import {
   buildRiverScene,
-  wrapUnitSignLines,
   type BankProp,
   type JungleNodeSpot,
   type JungleSepSpot,
@@ -384,249 +383,6 @@ function FloraProp({ prop }: { prop: BankProp }) {
   );
 }
 
-/** Wooden directional trail signpost planted at the biome boundary. */
-function TransitionSignpost({
-  x,
-  y,
-  pointRight,
-  kicker,
-  title,
-  compact,
-}: {
-  x: number;
-  y: number;
-  pointRight: boolean;
-  kicker?: string;
-  title: string;
-  compact: boolean;
-}) {
-  const words = title.trim().split(/\s+/);
-  let lines: string[] = [title];
-  if (title.length > 15 && words.length > 1) {
-    let splitIdx = 1;
-    let bestDiff = Infinity;
-    for (let i = 1; i < words.length; i++) {
-      const a = words.slice(0, i).join(' ');
-      const b = words.slice(i).join(' ');
-      const diff = Math.abs(a.length - b.length);
-      if (diff < bestDiff) {
-        bestDiff = diff;
-        splitIdx = i;
-      }
-    }
-    lines = [words.slice(0, splitIdx).join(' '), words.slice(splitIdx).join(' ')];
-  }
-
-  const maxChars = Math.max(kicker?.length ?? 0, ...lines.map((l) => l.length));
-  const halfW = Math.round(
-    Math.max(compact ? 62 : 72, Math.min(compact ? 78 : 92, maxChars * (compact ? 3.8 : 4.2) + 20)),
-  );
-  const tipExtra = compact ? 12 : 14;
-  const dir = pointRight ? 1 : -1;
-  const tilt = dir * 2.5;
-  const twoLines = lines.length > 1;
-  const topY = twoLines ? -24 : -20;
-  const botY = twoLines ? 21 : 17;
-  const textX = -dir * 4;
-
-  const plankPath = `M ${-halfW} ${topY} L ${halfW - 4} ${topY} L ${halfW + tipExtra} ${(topY + botY) / 2} L ${halfW - 4} ${botY} L ${-halfW} ${botY} Z`;
-
-  return (
-    <g transform={`translate(${x}, ${y})`} className="ev-signpost">
-      {/* Ground cast shadow */}
-      <ellipse cx="0" cy="41" rx="24" ry="6.5" className="sf-cast-shadow" />
-      {/* Wooden post anchored in the earth */}
-      <rect x="-5.5" y="-26" width="11" height="67" rx="3" className="ev-sign-post" />
-      <path d="M-2 -18 L-2 32 M2.5 -8 L2.5 26" className="ev-sign-grain" />
-      {/* Pointed directional plank */}
-      <g transform={`rotate(${tilt})`}>
-        <g transform={`scale(${dir}, 1)`}>
-          <path d={plankPath} className="ev-sign-wood" />
-          <path d={`M ${-halfW + 7} ${topY + 3.5} L ${halfW - 10} ${topY + 3.5}`} className="ev-sign-hi" />
-          <path d={`M ${-halfW + 10} ${botY - 3} L ${halfW - 14} ${botY - 3}`} className="ev-sign-grain" />
-        </g>
-        <circle cx="0" cy={topY + 4.5} r="1.4" className="ev-sign-nail" />
-        <circle cx="0" cy={botY - 4.5} r="1.4" className="ev-sign-nail" />
-        {kicker && (
-          <text
-            x={textX}
-            y={twoLines ? -8 : -4.5}
-            textAnchor="middle"
-            className="ev-sign-kicker"
-            fontSize={compact ? 8.5 : 9.5}
-          >
-            {kicker.toUpperCase()}
-          </text>
-        )}
-        <text
-          x={textX}
-          y={twoLines ? 4.5 : 7}
-          textAnchor="middle"
-          className="ev-sign-title"
-          fontSize={compact ? 10.5 : 11.5}
-        >
-          {lines[0]}
-        </text>
-        {twoLines && (
-          <text
-            x={textX}
-            y={15}
-            textAnchor="middle"
-            className="ev-sign-title"
-            fontSize={compact ? 10 : 11}
-          >
-            {lines[1]}
-          </text>
-        )}
-      </g>
-      {/* Tuft of grass around the post base */}
-      <path d="M-12 41 Q-15 33 -19 29 M-5 41 Q-7 32 -9 27 M5 41 Q7 32 10 27 M11 41 Q15 34 19 30" className="ev-sign-grass" />
-    </g>
-  );
-}
-
-/** Short wooden trailside signpost marking each section boundary (no directional arrows). */
-function UnitSignpost({
-  x,
-  y,
-  kicker,
-  title,
-  biome,
-  index,
-  compact,
-}: {
-  x: number;
-  y: number;
-  kicker?: string;
-  title: string;
-  biome: PathBiome;
-  index: number;
-  compact: boolean;
-}) {
-  const isSavanna = biome === 'savanna';
-  const lines = wrapUnitSignLines(title, compact ? 20 : 22);
-  const longest = Math.max(kicker?.length ?? 0, ...lines.map((l) => l.length));
-  // Clamp plank width strictly to ~140-156px (smaller than lesson node+label groups)
-  const halfW = Math.round(Math.max(70, Math.min(78, longest * 3.15 + 22)));
-  const threeLines = lines.length >= 3;
-  const twoLines = lines.length === 2;
-  const topY = threeLines ? -22.5 : twoLines ? -21 : -19;
-  const botY = threeLines ? 22.5 : twoLines ? 18 : 14.5;
-  const plankH = botY - topY;
-  const tilt = index % 2 === 0 ? -2.1 : 1.85;
-  const titleFontSize = threeLines ? (compact ? 8.3 : 8.8) : twoLines ? (compact ? 8.8 : 9.3) : compact ? 9.4 : 9.9;
-  const kickerSize = compact ? 7.3 : 7.8;
-
-  const kickerY = threeLines ? -12.5 : twoLines ? -10.8 : -7.2;
-  const firstLineY = threeLines ? -2.2 : twoLines ? 0.5 : 5.6;
-  const lineStep = threeLines ? 9.4 : 10.6;
-  const nailX = halfW - 6;
-  const nailY = (topY + botY) / 2;
-
-  return (
-    <g
-      transform={`translate(${x}, ${y})`}
-      className={`jf-unit-sign${isSavanna ? ' jf-unit-sign--savanna' : ''}`}
-      data-unit-sign={index + 2}
-    >
-      {/* Ground shadow beneath the wooden post */}
-      <ellipse cx="0" cy="31.5" rx="17" ry="4.6" className="jf-unit-sign-shadow" />
-
-      {/* Short tapered wooden post planted in earth */}
-      <path d="M -6.2 31 L -4.6 -18 L 4.6 -18 L 6.2 31 Q 0 32.8 -6.2 31 Z" className="jf-unit-sign-post" />
-      {isSavanna ? (
-        <path
-          d="M -2.2 -10 L -1.8 4 L -2.6 16 M 2.1 -4 L 1.6 12 L 2.5 24"
-          className="jf-unit-sign-crack"
-        />
-      ) : (
-        <path
-          d="M -1.8 -8 L -2 24 M 2 -5 L 2.2 21"
-          className="jf-unit-sign-grain"
-        />
-      )}
-
-      {/* Horizontal light wood plank (rounded rectangular ends, no arrows) */}
-      <g transform={`rotate(${tilt})`}>
-        <rect
-          x={-halfW}
-          y={topY}
-          width={halfW * 2}
-          height={plankH}
-          rx="3.4"
-          className="jf-unit-sign-wood"
-        />
-        <line
-          x1={-halfW + 6}
-          y1={topY + 2.6}
-          x2={halfW - 6}
-          y2={topY + 2.6}
-          className="jf-unit-sign-hi"
-        />
-        <path
-          d={`M ${-halfW + 12} ${botY - 2.6} L ${halfW - 16} ${botY - 2.6}`}
-          className="jf-unit-sign-plank-grain"
-        />
-
-        {/* Dark iron nails on left & right plank edges */}
-        <circle cx={-nailX} cy={nailY} r="1.65" className="jf-unit-sign-nail" />
-        <circle cx={nailX} cy={nailY} r="1.65" className="jf-unit-sign-nail" />
-
-        {/* Wood-burned SVG text surface */}
-        {kicker && (
-          <text
-            x="0"
-            y={kickerY}
-            textAnchor="middle"
-            className="jf-unit-sign-kicker"
-            fontSize={kickerSize}
-          >
-            {kicker.toUpperCase()}
-          </text>
-        )}
-        {lines.map((line, li) => (
-          <text
-            key={li}
-            x="0"
-            y={firstLineY + li * lineStep}
-            textAnchor="middle"
-            className="jf-unit-sign-title"
-            fontSize={titleFontSize}
-          >
-            {line}
-          </text>
-        ))}
-      </g>
-
-      {/* Foot accents: pebbles in Savanna, tiny toadstools & grass blades in Jungle */}
-      {isSavanna ? (
-        <g className="jf-unit-sign-accents">
-          <ellipse cx="-8.2" cy="30.2" rx="4.8" ry="2.9" className="jf-unit-sign-pebble" />
-          <path d="M -10.5 29 Q -8.2 28.2 -6 29.2" className="jf-unit-sign-pebble-hi" />
-          <ellipse cx="-2.6" cy="32.4" rx="3.1" ry="1.9" className="jf-unit-sign-pebble-alt" />
-          <ellipse cx="8.2" cy="30.8" rx="4.2" ry="2.5" className="jf-unit-sign-pebble-alt" />
-          <path d="M 6.4 29.8 Q 8.4 29.1 10.2 30" className="jf-unit-sign-pebble-hi" />
-        </g>
-      ) : (
-        <g className="jf-unit-sign-accents">
-          {/* Grass blades flanking post base */}
-          <path
-            d="M -12.5 31.2 Q -15.5 25 -18.5 22.5 M -10.5 31.2 Q -11.5 25 -12.5 21.5 M 5.5 31.2 Q 7.5 24 10 21 M 8.5 31.2 Q 11.5 25.5 14.5 23.5"
-            className="jf-grass-tuft"
-          />
-          {/* Tiny toadstool mushroom at left base */}
-          <g transform="translate(-8.5, 28) scale(0.54)">
-            <path d="M -2.5 6 L -2 -2 H 2 L 2.5 6 Z" className="jf-mush-stem" />
-            <path d="M -9 -1 C -9 -8.5, 9 -8.5, 9 -1 Q 0 0 -9 -1 Z" className="jf-mush-cap" />
-            <circle cx="-3.5" cy="-4.8" r="1.3" fill="#fff8eb" />
-            <circle cx="3.2" cy="-4.2" r="1.1" fill="#fff8eb" />
-          </g>
-        </g>
-      )}
-    </g>
-  );
-}
-
 /** Builds scalloped canopy depth silhouettes flanking the left & right edges of the forest clearing. */
 function buildCanopySilhouette(
   side: 'left' | 'right',
@@ -665,14 +421,11 @@ export function JungleScene({
   biome = 'jungle',
   nextBiome = null,
   transitionHeight = 0,
-  nextModuleKicker,
-  nextModuleTitle,
   nodes,
   seps,
   units,
   width,
   height,
-  topFade = true,
 }: JungleSceneProps) {
   const uid = useId().replace(/:/g, '');
   const compact = width <= 520;
@@ -1234,34 +987,6 @@ export function JungleScene({
           ) : (
             <FloraProp key={`prop-${idx}`} prop={prop} />
           ),
-        )}
-
-        {/* Wooden section signpost planted cleanly on the trail axis at each unit boundary */}
-        {seps.map((sep, si) =>
-          sep.x !== undefined && sep.title ? (
-            <UnitSignpost
-              key={`usign-${sep.id}`}
-              x={sep.x}
-              y={sep.y}
-              kicker={sep.kicker}
-              title={sep.title}
-              biome={biome}
-              index={si}
-              compact={compact}
-            />
-          ) : null,
-        )}
-
-        {/* Wooden directional trail signpost planted at the biome boundary */}
-        {hasTransition && scene.signpost && nextModuleTitle && (
-          <TransitionSignpost
-            x={scene.signpost.x}
-            y={scene.signpost.y}
-            pointRight={scene.signpost.pointRight}
-            kicker={nextModuleKicker}
-            title={nextModuleTitle}
-            compact={compact}
-          />
         )}
 
         {/* Daytime golden sunbeams & drifting sunlit motes */}

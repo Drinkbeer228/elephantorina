@@ -18,10 +18,6 @@ import {
   biomeForCourse,
   resolveBiomePlan,
   BIOME_TRANSITION_HEIGHT,
-  buildBoundaryTrailSegments,
-  computeRiverPoints,
-  computeUnitSignpostSpot,
-  findRiverCrossings,
   module1TagOnRight,
   module1WaveOffset,
   savannaWaveOffset,
@@ -30,6 +26,14 @@ import {
   type JungleUnitBand,
 } from './jungleLayout';
 import { JungleScene } from './JungleScene';
+import {
+  buildSproutSchedule,
+  computeNewlyUnlockedNodeIds,
+  consumePendingUnlocks,
+  SPROUT_DUST_PARTICLES,
+  sproutCascadeDurationMs,
+  type NodeSproutPlan,
+} from './nodeUnlock';
 import { PathCharacter } from './PathCharacters';
 import { planPathCast, tagOnRightForNode } from './pathCast';
 import { clearedSeen, PATH_OBSTACLES, type ObstacleKind } from './pathObstacles';
@@ -191,10 +195,13 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   }, [c.state, man.state, chosen, unit]);
 
   const [jumpState, setJumpState] = useState<{ fromId: string; toId: string; key: string } | null>(null);
+  const [sprouting, setSprouting] = useState<Map<string, NodeSproutPlan>>(() => new Map());
   const pathRootRef = useRef<HTMLDivElement | null>(null);
   const jungleWrapRef = useRef<HTMLDivElement | null>(null);
   const bolusMoverRef = useRef<HTMLSpanElement | null>(null);
   const resolvedBolusKeyRef = useRef<string>('');
+  const prevProgressRef = useRef<{ slug: string; progress: P } | null>(null);
+  const sproutTimerRef = useRef<number | null>(null);
 
   // Активный раздел — последний, чьё начало (разделитель) уже ушло под плашку; работает в обе стороны прокрутки.
   useEffect(() => {
@@ -355,15 +362,15 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           yTop: Math.round((r.top - wrapRect.top) * 10) / 10,
           yBot: Math.round((r.bottom - wrapRect.top) * 10) / 10,
         };
-        const spot =
+        const y = Math.round(((sepRect.yTop + sepRect.yBot) / 2) * 10) / 10;
+        const x =
           prevSpot && nextSpot
-            ? computeUnitSignpostSpot(prevSpot, nextSpot, sepRect, width)
-            : { x: Math.round((width / 2) * 10) / 10, y: Math.round(((sepRect.yTop + sepRect.yBot) / 2) * 10) / 10 };
+            ? Math.round(((prevSpot.x + nextSpot.x) / 2) * 10) / 10
+            : Math.round((width / 2) * 10) / 10;
         measuredSeps.push({
           ...meta,
-          x: spot.x,
-          y: spot.y,
-          ...(spot.crossingY !== undefined ? { crossingY: spot.crossingY } : {}),
+          x,
+          y,
         });
       });
 
@@ -449,6 +456,57 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     if (decision.jump) setJumpState({ ...decision.jump, key });
   }, [readyCourse, nodes, bolusPlacement]);
 
+  // Анимация появления узлов: запускается только по событию открытия нового узла
+  // (после завершения урока или живого изменения прогресса), никогда при загрузке страницы.
+  useLayoutEffect(() => {
+    if (!readyCourse) return;
+    const slugKey = readyCourse.slug;
+    const prevSnap = prevProgressRef.current;
+    prevProgressRef.current = { slug: slugKey, progress: p };
+
+    if (prevSnap && prevSnap.slug !== slugKey) {
+      if (sproutTimerRef.current !== null) {
+        window.clearTimeout(sproutTimerRef.current);
+        sproutTimerRef.current = null;
+      }
+      setSprouting((cur) => (cur.size > 0 ? new Map() : cur));
+    }
+
+    const fromQueue = consumePendingUnlocks(slugKey);
+    const fromDiff =
+      prevSnap && prevSnap.slug === slugKey && prevSnap.progress !== p
+        ? computeNewlyUnlockedNodeIds(readyCourse, prevSnap.progress, p)
+        : [];
+    const merged: string[] = [];
+    for (const id of [...fromQueue, ...fromDiff]) {
+      if (!merged.includes(id)) merged.push(id);
+    }
+    if (merged.length === 0) return;
+
+    const reduced =
+      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const schedule = buildSproutSchedule(merged, reduced);
+    if (schedule.size === 0) return;
+
+    setSprouting(schedule);
+    if (sproutTimerRef.current !== null) {
+      window.clearTimeout(sproutTimerRef.current);
+    }
+    sproutTimerRef.current = window.setTimeout(() => {
+      setSprouting(new Map());
+      sproutTimerRef.current = null;
+    }, sproutCascadeDurationMs(schedule.size));
+  }, [readyCourse, p]);
+
+  useEffect(() => {
+    return () => {
+      if (sproutTimerRef.current !== null) {
+        window.clearTimeout(sproutTimerRef.current);
+        sproutTimerRef.current = null;
+      }
+    };
+  }, []);
+
   useLayoutEffect(() => {
     if (!jumpState) return;
     const root = pathRootRef.current;
@@ -507,36 +565,24 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     if (!hasBiomeScene || jungleMetrics.width <= 0 || jungleMetrics.height <= 0 || jungleMetrics.nodes.length < 2) {
       return [];
     }
-    const { width, height, nodes: mNodes, seps: mSeps } = jungleMetrics;
-    const riverPts = computeRiverPoints(mNodes, width, height, biome ?? 'jungle', undefined, mSeps);
-    const crossings = findRiverCrossings(mNodes, riverPts, mSeps);
-    const segs: Array<{ key: string; d: string; done: boolean }> = [];
+    const { nodes: mNodes } = jungleMetrics;
+    const segs: Array<{ key: string; d: string; done: boolean; toId: string; yMin: number; yMax: number }> = [];
     for (let i = 0; i < mNodes.length - 1; i++) {
       const a = mNodes[i]!;
       const b = mNodes[i + 1]!;
       const pairDone = a.done && b.done;
-      const midSep = mSeps.find((s) => s.y > a.y && s.y < b.y);
-      if (midSep && midSep.x !== undefined) {
-        const cr = crossings.find((c) => c.y > a.y && c.y < b.y);
-        const { beforePath, afterPath } = buildBoundaryTrailSegments(
-          a,
-          b,
-          { x: midSep.x, y: midSep.y, crossingY: midSep.crossingY },
-          cr?.x,
-        );
-        if (beforePath) segs.push({ key: `${a.id}->${b.id}:pre`, d: beforePath, done: pairDone });
-        if (afterPath) segs.push({ key: `${a.id}->${b.id}:post`, d: afterPath, done: pairDone });
-      } else {
-        const midY = (a.y + b.y) / 2;
-        segs.push({
-          key: `${a.id}->${b.id}`,
-          d: `M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`,
-          done: pairDone,
-        });
-      }
+      const midY = (a.y + b.y) / 2;
+      segs.push({
+        key: `${a.id}->${b.id}`,
+        d: `M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`,
+        done: pairDone,
+        toId: b.id,
+        yMin: Math.min(a.y, b.y) - 10,
+        yMax: Math.max(a.y, b.y) + 10,
+      });
     }
     return segs;
-  }, [hasBiomeScene, biome, jungleMetrics]);
+  }, [hasBiomeScene, jungleMetrics]);
 
   if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
   if (c.state === 'error') return <Page><ErrorBox message={c.message} /></Page>;
@@ -697,9 +743,48 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             height={jungleMetrics.height}
             aria-hidden="true"
           >
-            {crossTrailSegments.map((seg) => (
-              <path key={seg.key} d={seg.d} className={seg.done ? 'trail-seg done' : 'trail-seg'} />
-            ))}
+            {sprouting.size > 0 && (
+              <defs>
+                {crossTrailSegments.map((seg, idx) => {
+                  const plan = sprouting.get(seg.toId);
+                  if (!plan) return null;
+                  const h = Math.max(20, seg.yMax - seg.yMin);
+                  return (
+                    <mask
+                      key={seg.key}
+                      id={`trail-reveal-${idx}`}
+                      maskUnits="userSpaceOnUse"
+                      x={0}
+                      y={0}
+                      width={jungleMetrics.width}
+                      height={jungleMetrics.height}
+                    >
+                      <rect
+                        className="trail-reveal-rect"
+                        x={0}
+                        y={seg.yMin}
+                        width={jungleMetrics.width}
+                        height={h}
+                        fill="#fff"
+                        style={{ ['--trail-delay' as string]: `${plan.trailDelayMs}ms` }}
+                      />
+                    </mask>
+                  );
+                })}
+              </defs>
+            )}
+            {crossTrailSegments.map((seg, idx) => {
+              const plan = sprouting.get(seg.toId);
+              return (
+                <path
+                  key={seg.key}
+                  d={seg.d}
+                  className={seg.done ? 'trail-seg done' : 'trail-seg'}
+                  mask={plan ? `url(#trail-reveal-${idx})` : undefined}
+                  data-trail-revealing={plan ? '1' : undefined}
+                />
+              );
+            })}
           </svg>
         )}
         {course.units.map((u, ui) => {
@@ -791,14 +876,19 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                     ? Math.round((off + (i + 1 < mine.length ? offsetAt(before + i + 1) : off)) / 2)
                     : 0;
                   const showStars = !n.locked && n.done && !!rec?.done;
+                  const sproutPlan = sprouting.get(n.id);
+                  const nodeBoxStyle: React.CSSProperties = sproutPlan
+                    ? { left: off, ['--sprout-delay' as string]: `${sproutPlan.nodeDelayMs}ms` }
+                    : { left: off };
                   return (
                     <Fragment key={n.id}>
                       <div
                         data-jungle-node={hasCourseBiome ? n.id : undefined}
                         data-bank={hasCourseBiome ? (off >= 0 ? 'right' : 'left') : undefined}
                         data-node-state={n.done ? 'done' : n.locked ? 'locked' : isCur ? 'current' : 'open'}
-                        className={`nodebox${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}`}
-                        style={{ left: off }}
+                        data-sprouting={sproutPlan ? '1' : undefined}
+                        className={`nodebox${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}${sproutPlan ? ' sprouting' : ''}`}
+                        style={nodeBoxStyle}
                       >
                         {nodeCast && (
                           <span className={`cast-slot side-${nodeCast.side === 'left' ? 'l' : 'r'}${isOpen ? ' dimmed' : ''}`} aria-hidden="true">
@@ -821,6 +911,21 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                         </button>
                         {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
                         {isCur && <span className="ring"><i /></span>}
+                        {sproutPlan && (
+                          <span className="node-dust" aria-hidden="true">
+                            {SPROUT_DUST_PARTICLES.map((pt) => (
+                              <i
+                                key={pt.id}
+                                className="node-dust-p"
+                                style={{
+                                  ['--dust-x' as string]: `${pt.dx}px`,
+                                  ['--dust-y' as string]: `${pt.dy}px`,
+                                  ['--dust-s' as string]: String(pt.scale),
+                                }}
+                              />
+                            ))}
+                          </span>
+                        )}
                         <button className={`node ${nodeKindClass}`} aria-label={n.locked ? t('path.lockedAria', { title }) : isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
                           {n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : n.locked ? <IconLock /> : lessonIcon(n.lesson!)}
                         </button>

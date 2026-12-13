@@ -170,6 +170,7 @@ export type BankPropKind =
   | 'grassPatch'
   | 'acacia'
   | 'baobab'
+  | 'cactus'
   | 'cliff'
   | 'termiteMound'
   | 'lizardRock'
@@ -589,10 +590,6 @@ function isPropClear(
   }
 
   for (const sep of seps) {
-    const sx = sep.x ?? width / 2;
-    if (Math.abs(x - sx) < (compact ? 88 : 96) + radius * 0.45 && y >= sep.y - 38 - radius * 0.45 && y <= sep.y + 44 + radius * 0.45) {
-      return false;
-    }
     if (sep.hasCast && sep.castSide) {
       const sepCastX = sep.castSide === 'left' ? (compact ? 58 : 74) : width - (compact ? 58 : 74);
       if (Math.hypot(x - sepCastX, y - (sep.y - 10)) < 44 + radius) return false;
@@ -847,8 +844,43 @@ export function buildJungleProps(
     }
   });
 
-  // 5. Flanking trees & ferns around unit separators
+  // 5. Lush local jungle greenery around unit boundaries (replaces removed section signposts)
+  const sepJungleKinds: readonly BankPropKind[] = ['fern', 'berryBush', 'bush', 'mushrooms'];
   seps.forEach((sep, si) => {
+    const sepX = sep.x ?? width / 2;
+    const riverX = sampleRiverXAtY(riverDense, sep.y, width / 2);
+    const dryDir = sepX < riverX ? -1 : 1;
+    const jx = (hash01(si * 23 + 5) - 0.5) * 16;
+    const jy = (hash01(si * 29 + 11) - 0.5) * 14;
+    const kind = sepJungleKinds[si % sepJungleKinds.length]!;
+    const scale = compact
+      ? r(0.92 + hash01(si * 17 + 3) * 0.16)
+      : r(1.08 + hash01(si * 17 + 3) * 0.18);
+    const radius = kind === 'mushrooms' ? 12 : 16;
+    const candidates: Array<{ x: number; y: number }> = [
+      { x: sepX + dryDir * (compact ? 42 : 66) + jx, y: sep.y + jy },
+      { x: sepX + dryDir * (compact ? 58 : 92) + jx, y: sep.y + jy },
+      { x: sepX - dryDir * (compact ? 44 : 68), y: sep.y + jy },
+      { x: riverX - dryDir * (riverHalfWidth + (compact ? 40 : 62)), y: sep.y + jy },
+    ];
+    for (const pt of candidates) {
+      if (
+        tryPlace(
+          {
+            kind,
+            x: r(clamp(pt.x, 22, width - 22)),
+            y: r(pt.y),
+            scale,
+            flip: si % 2 === 1,
+            variant: si % 2,
+          },
+          radius,
+        )
+      ) {
+        break;
+      }
+    }
+
     const leftX = compact ? 30 : 74;
     const rightX = width - (compact ? 30 : 74);
     if (sep.castSide !== 'left') {
@@ -1060,6 +1092,52 @@ export function buildSavannaProps(
       });
     }
   }
+
+  // 2b. Decorative cacti along unit boundaries (replaces removed wooden section signposts)
+  seps.forEach((sep, si) => {
+    const sepX = sep.x ?? width / 2;
+    const riverX = sampleRiverXAtY(riverDense, sep.y, width / 2);
+    const dryDir = sepX < riverX ? -1 : 1;
+    const jx = (hash01(si * 29 + 3) - 0.5) * 16;
+    const jy = (hash01(si * 31 + 7) - 0.5) * 14;
+    const variant = si % 4;
+    const scale = compact
+      ? r(0.88 + hash01(si * 17 + 1) * 0.18)
+      : r(1.04 + hash01(si * 17 + 1) * 0.2);
+    const flip = hash01(si * 43 + 9) > 0.55;
+    const cactusRadius = compact ? 15 : 19;
+
+    const candidates: Array<{ x: number; y: number }> = [
+      { x: sepX + dryDir * (compact ? 42 : 64) + jx, y: sep.y + jy },
+      { x: sepX + dryDir * (compact ? 56 : 88) + jx, y: sep.y + jy },
+      { x: sepX + dryDir * (compact ? 30 : 46), y: sep.y + jy - 8 },
+      { x: sepX + dryDir * (compact ? 30 : 46), y: sep.y + jy + 12 },
+      { x: riverX - dryDir * (riverHalfWidth + (compact ? 42 : 66)), y: sep.y + jy },
+      { x: riverX + dryDir * (riverHalfWidth + (compact ? 46 : 72)), y: sep.y + jy },
+    ];
+
+    for (const pt of candidates) {
+      const cx = r(clamp(pt.x, compact ? 28 : 42, width - (compact ? 28 : 42)));
+      const cy = r(pt.y);
+      if (
+        tryPlace(
+          {
+            kind: 'cactus',
+            x: cx,
+            y: cy,
+            scale,
+            flip,
+            variant,
+          },
+          cactusRadius,
+        )
+      ) {
+        // Keep generous visual breathing room so nearby acacias/baobabs never crowd the cactus.
+        placed[placed.length - 1]!.r = compact ? 42 : 48;
+        break;
+      }
+    }
+  });
 
   // 3. Alternating Acacia & Baobab silhouette rhythm framing both savanna flats
   const treeStep = compact ? 156 : 142;
@@ -1364,7 +1442,6 @@ function buildTransitionIncomingProps(params: {
     const maxX = allowEdgeBleed ? width + 6 : width - 16;
     if (x < minX || x > maxX || y < startY + 18 || y > endY - 18) return false;
     if (distanceToRiver(x, y, riverDense) < riverHalfWidth + radius * 0.7 + 8) return false;
-    if (Math.abs(x - signpost.x) < (compact ? 66 : 82) + radius && Math.abs(y - signpost.y) < 44 + radius) return false;
     if (Math.abs(x - width / 2) < 118 + radius && y > endY - 72) return false;
     for (const n of nodes) {
       if (Math.hypot(x - n.x, y - n.y) < 46 + radius) return false;
@@ -1402,8 +1479,9 @@ function buildTransitionIncomingProps(params: {
     tryAdd({ kind: 'cliff', x: width, y: r(startY + span * 0.42), scale: compact ? 0.84 : 1.1, flip: true, variant: 0 }, compact ? 24 : 34, true);
     tryAdd({ kind: 'cliff', x: 0, y: r(startY + span * 0.72), scale: compact ? 0.86 : 1.12, flip: false, variant: 1 }, compact ? 24 : 34, true);
 
-    // Umbrella acacias, baobabs, and sculpted termite mounds fading in across the transition strip
+    // Umbrella acacias, baobabs, cacti, and sculpted termite mounds fading in across the transition strip
     const candidates: Array<{ prop: BankProp; radius: number; edge?: boolean }> = [
+      { prop: { kind: 'cactus', x: r(signpost.x), y: r(signpost.y), scale: compact ? 0.94 : 1.1, variant: 0 }, radius: compact ? 15 : 19 },
       { prop: { kind: 'acacia', x: r(compact ? 58 : 138), y: r(startY + span * 0.24), scale: compact ? 0.9 : 1.18, variant: 0 }, radius: compact ? 22 : 28 },
       { prop: { kind: 'termiteMound', x: r(width - (compact ? 52 : 124)), y: r(startY + span * 0.56), scale: compact ? 0.92 : 1.12, flip: true, variant: 0 }, radius: compact ? 18 : 24 },
       { prop: { kind: 'acacia', x: r(width - (compact ? 64 : 156)), y: r(startY + span * 0.74), scale: compact ? 0.94 : 1.22, flip: true, variant: 1 }, radius: compact ? 22 : 28 },

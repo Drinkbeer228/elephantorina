@@ -17,6 +17,7 @@ import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from
 import { Confetti, StarBurst } from './fx';
 import { IconCheck, IconCross, IconNotes, Mascot, Stars5 } from './icons';
 import { REVIEW_PREFIX } from './Path';
+import { computeNewlyUnlockedNodeIds, enqueueUnlockedNodes } from './nodeUnlock';
 import { isCourseUnlockedView, isLessonUnlockedView, useUnlockAll } from './unlockAll';
 
 interface Opt { text: string; correct: boolean; note?: string | null }
@@ -228,6 +229,12 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
     updateProgress((p) => {
       const prevLast = p.last;
       const afterLessonRaw = completeLesson(p, lesson.id, course.slug, pct, now, perfect, 0);
+      if (!demo) {
+        const newlyUnlocked = computeNewlyUnlockedNodeIds(course, p, afterLessonRaw);
+        if (newlyUnlocked.length > 0) {
+          enqueueUnlockedNodes(course.slug, newlyUnlocked);
+        }
+      }
       return demo ? { ...afterLessonRaw, ...(prevLast ? { last: prevLast } : { last: undefined }) } : afterLessonRaw;
     });
     playFinish(perfect);

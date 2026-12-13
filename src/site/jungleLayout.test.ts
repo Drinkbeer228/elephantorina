@@ -195,7 +195,7 @@ describe('jungleLayout', () => {
     }
   });
 
-  it('builds Savanna & Sands biome props with cliffs, acacias, baobabs, lizard rocks, scrub bushes, and zero cacti or jungle props', () => {
+  it('builds Savanna & Sands biome props with cliffs, acacias, baobabs, lizard rocks, scrub bushes, boundary cacti, and zero jungle props', () => {
     clearRiverSceneCache();
     const midX = 344;
     const savannaNodes: JungleNodeSpot[] = [
@@ -206,12 +206,13 @@ describe('jungleLayout', () => {
       { id: 'lsn:slon-1-4', x: midX + savannaWaveOffset(4), y: 492, bank: 'left', kind: 'lesson', done: false, hasCast: false },
       { id: 'review:unit:slon-1', x: midX + savannaWaveOffset(5), y: 590, bank: 'left', kind: 'review', done: false, hasCast: false },
     ];
-    const props = buildSavannaProps(savannaNodes, [{ id: 'unit:slon-2', y: 690, hasCast: false }], 688, 760);
+    const props = buildSavannaProps(savannaNodes, [{ id: 'unit:slon-2', x: 298, y: 690, hasCast: false }], 688, 760);
     const kinds = new Set(props.map((p) => p.kind));
 
     assert.ok(kinds.has('cliff'));
     assert.ok(kinds.has('acacia'));
     assert.ok(kinds.has('baobab'));
+    assert.ok(kinds.has('cactus'));
     assert.ok(kinds.has('lizardRock'));
     assert.ok(kinds.has('scrubBush'));
     assert.ok(kinds.has('dryGrass'));
@@ -347,13 +348,36 @@ describe('jungleLayout', () => {
     const ptAtSignY = riverWithCrossSign.find((pt) => pt.y === crossSpot.y);
     assert.ok(ptAtSignY && crossSpot.x - ptAtSignY.x >= 80 + 21, 'River should hold clear of cross-bank signpost plank');
 
-    // 4. Props avoid off-center signpost zone
+    // 4. Unit boundary flora in jungle avoids nodes & never spawns desert cacti
     const seps = [{ id: 'u2', x: 292, y: 467, hasCast: false }];
     const props = buildJungleProps([samePrev, sameNext], seps, 688, 700);
+    assert.equal(props.some((pr) => pr.kind === 'cactus'), false);
+    assert.ok(props.some((pr) => pr.kind !== 'grassPatch' && Math.abs(pr.y - 467) < 40));
     for (const pr of props) {
       if (pr.kind === 'grassPatch') continue;
-      const inBox = Math.abs(pr.x - 292) < 88 && pr.y >= 467 - 38 && pr.y <= 467 + 44;
-      assert.equal(inBox, false, `Prop ${pr.kind} overlapped off-center signpost`);
+      assert.ok(Math.hypot(pr.x - samePrev.x, pr.y - samePrev.y) >= 42, `Prop ${pr.kind} overlapped prev node`);
+      assert.ok(Math.hypot(pr.x - sameNext.x, pr.y - sameNext.y) >= 42, `Prop ${pr.kind} overlapped next node`);
+    }
+
+    // 4b. Savanna places varied cacti cleanly near multiple unit boundaries without overlapping nodes
+    const multiSavannaNodes: JungleNodeSpot[] = [
+      { id: 's1', x: 145, y: 120, bank: 'left', kind: 'review', done: false, hasCast: false },
+      { id: 's2', x: 145, y: 310, bank: 'left', kind: 'lesson', done: false, hasCast: false },
+      { id: 's3', x: 243, y: 500, bank: 'right', kind: 'review', done: false, hasCast: false },
+      { id: 's4', x: 243, y: 690, bank: 'right', kind: 'lesson', done: false, hasCast: false },
+    ];
+    const multiSeps = [
+      { id: 'u2', x: 145, y: 215, hasCast: false },
+      { id: 'u3', x: 243, y: 595, hasCast: false },
+    ];
+    const mobSavProps = buildSavannaProps(multiSavannaNodes, multiSeps, 390, 820);
+    const cacti = mobSavProps.filter((pr) => pr.kind === 'cactus');
+    assert.equal(cacti.length, 2);
+    assert.notEqual(cacti[0]!.variant, cacti[1]!.variant);
+    for (const c of cacti) {
+      for (const n of multiSavannaNodes) {
+        assert.ok(Math.hypot(c.x - n.x, c.y - n.y) >= 52, `Cactus at (${c.x},${c.y}) too close to node ${n.id}`);
+      }
     }
 
     // 5. Title wrapping stays balanced within <= 3 lines
