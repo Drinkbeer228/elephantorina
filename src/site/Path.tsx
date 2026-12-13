@@ -37,7 +37,7 @@ import {
 import { PathCharacter } from './PathCharacters';
 import { planPathCast, tagOnRightForNode } from './pathCast';
 import { clearedSeen, PATH_OBSTACLES, type ObstacleKind } from './pathObstacles';
-import { courseColor, openCourses } from './header';
+import { openCourses, unitColor } from './header';
 import { ModulePicker } from './ModulePicker';
 import { PlayerCard } from './Player';
 import { ReviewBlock } from './ReviewBlock';
@@ -222,7 +222,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     ? man.value.courses.findIndex((x) => x.slug === readyCourse.slug) + 1
     : 0;
   const activeUi = readyCourse ? readyCourse.units.findIndex((u) => u.id === activeUnitId) : -1;
-  const activeColor = readyCourse ? courseColor(moduleN - 1 + Math.max(0, activeUi)) : undefined;
+  const activeColor = readyCourse ? unitColor(moduleN - 1, Math.max(0, activeUi)) : undefined;
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -322,7 +322,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         prevDone: prevMine[prevMine.length - 1]?.done,
         nextDone: nextMine[0]?.done,
       });
-      unitColorMap.set(u.id, courseColor(courseIdx + ui));
+      unitColorMap.set(u.id, unitColor(courseIdx, ui));
     });
 
     const measure = () => {
@@ -790,7 +790,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         {course.units.map((u, ui) => {
           const mine = nodes.filter((n) => n.unitIndex === ui);
           const before = nodes.filter((n) => n.unitIndex < ui).length;
-          const color = courseColor(moduleN - 1 + ui);
+          const color = unitColor(moduleN - 1, ui);
           const plan = castPlans[ui]!;
           const PAD_TOP = 20;
           const NODE_H = 78;
@@ -1033,7 +1033,7 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
   }
   const ut = locUnitTitle(unit, ov);
   // Тот же цвет, что у раздела на «Пути»: первый раздел — цвет модуля в списке.
-  const color = courseColor(man.value.courses.findIndex((x) => x.slug === course.slug) + ui);
+  const color = unitColor(man.value.courses.findIndex((x) => x.slug === course.slug), ui);
   const sources = new Map(man.value.sources.map((s) => [s.id, s]));
   const src = unit.library_book_id ? sources.get(`src:elephantology/${unit.library_book_id}`) : undefined;
 

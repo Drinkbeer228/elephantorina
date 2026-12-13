@@ -17,11 +17,16 @@ export const COURSE_COLORS = [
   '#e85d99',
   '#5c7cfa',
   '#e55b48',
+  '#86961a',
 ] as const;
 
 export function courseColor(index: number): string {
   const safe = Number.isFinite(index) ? Math.abs(Math.trunc(index)) : 0;
   return COURSE_COLORS[safe % COURSE_COLORS.length]!;
+}
+
+export function unitColor(courseIdx: number, unitIndex: number): string {
+  return courseColor(Math.max(0, courseIdx) + unitIndex);
 }
 
 export function courseProgress(course: Pick<ManifestCourse, 'lessons' | 'lesson_ids'>, progress: Progress): CountProgress {

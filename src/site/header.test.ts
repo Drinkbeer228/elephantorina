@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { courseColor, courseProgress, unitProgress } from './header';
+import { COURSE_COLORS, courseColor, courseProgress, unitColor, unitProgress } from './header';
 import { emptyProgress } from './store';
 
 test('courseProgress считает пройденные уроки и процент', () => {
@@ -42,6 +42,27 @@ test('unitProgress учитывает открытые уроки и завер�
 });
 
 test('courseColor циклически возвращает цвет без выхода за границы массива', () => {
-  assert.equal(courseColor(0), courseColor(8));
+  assert.equal(courseColor(0), courseColor(COURSE_COLORS.length));
   assert.equal(courseColor(-3), courseColor(3));
+});
+
+test('golden: цвета девяти этапов курса «Слоноведение»', () => {
+  const golden = [
+    '#2bb673', '#1d9bf0', '#a259e6', '#00a896', '#ea7a1a',
+    '#e85d99', '#5c7cfa', '#e55b48', '#86961a',
+  ];
+  assert.deepEqual(COURSE_COLORS, golden);
+  assert.deepEqual(golden.map((_, ui) => unitColor(0, ui)), golden);
+});
+
+test('unitColor эквивалентен courseColor для индексов курсов и этапов 0..8', () => {
+  for (let idx = 0; idx <= 8; idx++) {
+    for (let ui = 0; ui <= 8; ui++) {
+      assert.equal(unitColor(idx, ui), courseColor(idx + ui), `idx=${idx} ui=${ui}`);
+    }
+  }
+});
+
+test('unitColor использует цвета первого курса, если курс не найден', () => {
+  for (let ui = 0; ui <= 8; ui++) assert.equal(unitColor(-1, ui), unitColor(0, ui));
 });
