@@ -14,12 +14,15 @@ export const SOURCE_LANG: Lang = 'ru';
 export const TRANSLATION_LANGS = LANGS.filter((l) => l !== SOURCE_LANG);
 
 export interface CaseOptionText { text: string; feedback: string }
+export interface SortCategoryText { id: string; label: string }
+export interface SortCardText { id: string; text: string; feedback: string; image_alt?: string }
 export type TextOf =
   | { kind: 'course'; title: string; subtitle?: string }
   | { kind: 'unit'; title: string }
   | { kind: 'lesson'; title: string; cards?: { heading: string; body: string }[] }
   | { kind: 'choice'; prompt: string; options: string[]; explanation: string; option_notes?: (string | null)[] }
   | { kind: 'case'; title: string; situation: string; options: CaseOptionText[] }
+  | { kind: 'sort'; prompt: string; categories: SortCategoryText[]; cards: SortCardText[]; explanation?: string }
   | { kind: 'term'; term: string; definition: string };
 
 export interface TranslationEntry {
@@ -44,7 +47,14 @@ export function sourceText(x: Course | Unit | Lesson | Exercise | Term): TextOf 
   if ('exercise_ids' in x) return { kind: 'lesson', title: x.title, ...(x.intro_cards?.length ? { cards: x.intro_cards.map((c) => ({ heading: c.heading, body: c.body })) } : {}) };
   if ('term' in x) return { kind: 'term', term: x.term, definition: x.definition };
   if (x.type === 'single_choice') return { kind: 'choice', prompt: x.prompt, options: x.options, explanation: x.explanation, ...(x.option_notes ? { option_notes: x.option_notes } : {}) };
-  return { kind: 'case', title: x.title, situation: x.situation, options: x.options.map((o) => ({ text: o.text, feedback: o.feedback })) };
+  if (x.type === 'case_decision') return { kind: 'case', title: x.title, situation: x.situation, options: x.options.map((o) => ({ text: o.text, feedback: o.feedback })) };
+  return {
+    kind: 'sort',
+    prompt: x.prompt,
+    categories: x.categories.map((c) => ({ id: c.id, label: c.label })),
+    cards: x.cards.map((c) => ({ id: c.id, text: c.text, feedback: c.feedback, ...(c.image ? { image_alt: c.image.alt } : {}) })),
+    ...(x.explanation ? { explanation: x.explanation } : {}),
+  };
 }
 
 export const hashText = (t: TextOf): string => createHash('sha1').update(JSON.stringify(t)).digest('hex').slice(0, 12);
@@ -122,5 +132,30 @@ function checkShape(o: TextOf, t: TextOf, where: string, f: (s: 'error' | 'warni
     need('title', t.title); need('situation', t.situation);
     if (o.options.length !== t.options.length) f('error', 'i18n_options_count', where, 'число действий не совпадает с оригиналом');
     t.options.forEach((x, i) => { need(`options[${i}].text`, x.text); need(`options[${i}].feedback`, x.feedback); });
+  } else if (o.kind === 'sort' && t.kind === 'sort') {
+    need('prompt', t.prompt);
+    if (o.categories.length !== t.categories.length) {
+      f('error', 'i18n_sort_categories_count', where, `категорий ${t.categories.length}, в оригинале ${o.categories.length}`);
+    } else {
+      o.categories.forEach((c, i) => {
+        const tc = t.categories[i];
+        if (!tc || tc.id !== c.id) f('error', 'i18n_sort_category_id', where, `категория ${i + 1}: id «${tc?.id ?? ''}», ожидался «${c.id}»`);
+        else need(`categories[${i}].label`, tc.label);
+      });
+    }
+    if (o.cards.length !== t.cards.length) {
+      f('error', 'i18n_sort_cards_count', where, `карточек ${t.cards.length}, в оригинале ${o.cards.length}`);
+    } else {
+      o.cards.forEach((c, i) => {
+        const tc = t.cards[i];
+        if (!tc || tc.id !== c.id) f('error', 'i18n_sort_card_id', where, `карточка ${i + 1}: id «${tc?.id ?? ''}», ожидался «${c.id}»`);
+        else {
+          need(`cards[${i}].text`, tc.text);
+          need(`cards[${i}].feedback`, tc.feedback);
+          if (c.image_alt) need(`cards[${i}].image_alt`, tc.image_alt);
+        }
+      });
+    }
+    if (o.explanation && !nonEmpty(t.explanation)) f('error', 'i18n_empty', where, 'нет перевода объяснения');
   }
 }

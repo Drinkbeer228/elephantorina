@@ -19,12 +19,18 @@ const KEYS = {
   base: ['id', 'legacy_ids', 'source_refs', 'concept_ids', 'replaces', 'review', 'origin'],
   choice: ['type', 'prompt', 'options', 'correct_index', 'explanation', 'option_notes'],
   case: ['type', 'title', 'subject', 'situation', 'options'],
+  sort: ['type', 'prompt', 'categories', 'cards', 'explanation'],
+  sortCategory: ['id', 'label'],
+  sortCard: ['id', 'text', 'category_id', 'feedback', 'image', 'image_brief'],
+  sortImage: ['file', 'alt'],
   term: ['term', 'definition'],
   ref: ['source_id', 'section', 'anchor', 'citation_text', 'basis', 'evidence_note', 'verified'],
   review: ['status', 'level', 'reviewer', 'reviewed_at', 'notes'],
   course: ['id', 'title', 'subtitle', 'discipline', 'level', 'sources', 'units', 'review'],
   unit: ['id', 'title', 'library_book_id', 'lessons'],
   lesson: ['id', 'title', 'auto_title', 'review', 'origin', 'legacy_lesson_ids', 'intro_cards', 'source_ids', 'exercise_ids', 'exercise_support', 'interleave', 'term_ids'],
+  introCard: ['heading', 'body', 'images', 'image_brief', 'legacy_id'],
+  taughtRef: ['card', 'quote', 'card_id'],
   bank: ['schema', 'source_id', 'exercises', 'terms'],
 };
 
@@ -76,7 +82,17 @@ export function validateContent(set: ContentSet): Finding[] {
   const checkBase = (item: Exercise | Term, prefix: string, where: string, fileSource?: string) => {
     claim(item.id, where);
     if (!item.id.startsWith(prefix)) out.push(f('error', 'id_prefix', where, `id должен начинаться с «${prefix}»`));
-    unknownKeys(item, [...KEYS.base, ...('type' in item ? (item.type === 'single_choice' ? KEYS.choice : KEYS.case) : KEYS.term)], where, out);
+    const extraKeys = 'type' in item
+      ? (item.type === 'single_choice' ? KEYS.choice : item.type === 'case_decision' ? KEYS.case : KEYS.sort)
+      : KEYS.term;
+    unknownKeys(item, [...KEYS.base, ...extraKeys], where, out);
+    if ('type' in item && item.type === 'sort') {
+      for (const c of item.categories ?? []) unknownKeys(c, KEYS.sortCategory, `${where}/category:${c.id}`, out);
+      for (const card of item.cards ?? []) {
+        unknownKeys(card, KEYS.sortCard, `${where}/card:${card.id}`, out);
+        if (card.image) unknownKeys(card.image, KEYS.sortImage, `${where}/card:${card.id}/image`, out);
+      }
+    }
     if (!Array.isArray(item.legacy_ids)) out.push(f('error', 'legacy_ids', where, 'нет списка прежних id'));
     for (const l of item.legacy_ids ?? []) {
       const p = legacySeen.get(l);
@@ -158,6 +174,10 @@ export function validateContent(set: ContentSet): Finding[] {
           const e = exById.get(id);
           if (!e) out.push(f('error', 'exercise_missing', lw, `упражнения «${id}» нет`));
           else if (c.review.status === 'verified' && !isVerified(e)) out.push(f('error', 'verified_course_draft_item', lw, `проверенный курс содержит черновик «${id}»`));
+        }
+        for (const card of l.intro_cards ?? []) unknownKeys(card, KEYS.introCard, lw, out);
+        for (const refs of Object.values(l.exercise_support ?? {})) {
+          for (const ref of refs) unknownKeys(ref, KEYS.taughtRef, lw, out);
         }
         // Тест проверяет только то, чему учили в уроке (taught.ts): ошибочное подтверждение — ошибка, его отсутствие — отчёт.
         for (const p of checkSupport(l, exById)) out.push(f('error', p.code, lw, p.message));

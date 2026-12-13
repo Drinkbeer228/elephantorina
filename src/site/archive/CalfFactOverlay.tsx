@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { CALF_FACT_KEYS } from './calf';
-import { useT } from './i18n';
-import { IconBolt } from './icons';
-import { CALF_CARE_XP } from './store';
+import { CALF_FACT_KEYS } from '../calf';
+import { useT } from '../i18n';
 
 export interface CalfFactOverlayProps {
   factIndex: number | null;
@@ -11,7 +9,7 @@ export interface CalfFactOverlayProps {
 
 /**
  * Отдельный оверлей факт-карточки об азиатских слонах.
- * Рендерится вне JSX-сценок.
+ * Рендерится вне JSX-сценок, без начисления XP.
  */
 export function CalfFactOverlay({ factIndex, onClose }: CalfFactOverlayProps) {
   const { t } = useT();
@@ -34,11 +32,16 @@ export function CalfFactOverlay({ factIndex, onClose }: CalfFactOverlayProps) {
   const key = CALF_FACT_KEYS[factIndex % CALF_FACT_KEYS.length]!;
 
   return (
-    <div className="calf-overlay" role="dialog" aria-modal="true" aria-labelledby="calf-fact-title">
+    <div
+      className="calf-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="calf-fact-title"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
       <div className="calf-fact-card step-anim">
         <div className="calf-fact-badge">
-          <IconBolt size={15} />
-          <span>{t('calf.fact.badge', { xp: CALF_CARE_XP })}</span>
+          <span>{t('calf.fact.badge')}</span>
         </div>
         <h2 id="calf-fact-title">{t('calf.fact.title')}</h2>
         <p className="calf-fact-text">{t(key)}</p>

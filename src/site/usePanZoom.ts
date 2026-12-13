@@ -10,6 +10,8 @@ export function usePanZoom(max = 4) {
   const pointers = useRef(new Map<number, Point>());
   const starts = useRef(new Map<number, Point>());
   const dragged = useRef(false);
+  const scaleRef = useRef(view.scale);
+  scaleRef.current = view.scale;
 
   const fit = (v: View) => clampView(v, box.current?.clientWidth ?? 0, box.current?.clientHeight ?? 0, max);
 
@@ -62,7 +64,9 @@ export function usePanZoom(max = 4) {
     if (!prev || !el) return;
     const next = { x: e.clientX, y: e.clientY };
     const other = [...pointers.current].find(([id]) => id !== e.pointerId)?.[1];
-    const start = starts.current.get(e.pointerId)!;
+    // При масштабе 1× не перехватываем одиночный палец, чтобы страница спокойно прокручивалась на телефоне.
+    if (!other && scaleRef.current <= 1) return;
+    const start = starts.current.get(e.pointerId) ?? prev;
     // Дрожь пальца до 7 px — всё ещё нажатие.
     if (!dragged.current && !other && Math.hypot(next.x - start.x, next.y - start.y) < 7) return;
     dragged.current = true;
@@ -77,7 +81,10 @@ export function usePanZoom(max = 4) {
       setView((v) => fit({ ...v, x: v.x + next.x - prev.x, y: v.y + next.y - prev.y }));
     }
   };
-  const up = (e: ReactPointerEvent) => { pointers.current.delete(e.pointerId); };
+  const up = (e: ReactPointerEvent) => {
+    pointers.current.delete(e.pointerId);
+    starts.current.delete(e.pointerId);
+  };
 
   /** Приблизить и поставить в середину окна точку, заданную в процентах картинки. */
   const focus = (p: Point, scale: number) => {

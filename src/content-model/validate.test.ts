@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildBundle } from './bundle';
-import { checkCase, checkChoice, lengthCue } from './quality';
+import { checkCase, checkChoice, checkSort, lengthCue } from './quality';
+import { SORT_DEMO_CONTENT_SET, SORT_DEMO_EXERCISE } from './sortDemoFixture';
 import { validateContent } from './validate';
-import { SCHEMA_VERSION, type ContentSet, type Exercise, type SingleChoice, type Source } from './types';
+import { SCHEMA_VERSION, type ContentSet, type Exercise, type SingleChoice, type SortExercise, type Source } from './types';
 
 const SRC: Source = { id: 'src:t/a', kind: 'article', title: 'A', rights: 'open', bibliography_status: 'verified', doi: '10.1/x', citation: 'A. 2026.', checked_via: 'Crossref', checked_at: '2026-12-02' };
 const choice = (over: Partial<SingleChoice> = {}): SingleChoice => ({
@@ -138,4 +139,39 @@ test('verified требует уровня проверки; экспертна�
   assert.ok(codes(set([expert]), 'error').includes('expert_no_notes'));
   const ok = choice({ review: { status: 'verified', level: 'expert', reviewer: 'Имя, должность', reviewed_at: '2026-12-02', notes: 'Замечания учтены.' } });
   assert.deepEqual(validateContent(set([ok])), []);
+});
+
+test('упражнение sort: демо-фикстура NotebookLM валидна без ошибок', () => {
+  const findings = validateContent(SORT_DEMO_CONTENT_SET);
+  assert.deepEqual(findings.filter((x) => x.severity === 'error'), []);
+});
+
+test('упражнение sort: проверки категорий, карточек, объяснений, картинок и лишних ключей', () => {
+  const badSort: SortExercise = {
+    ...SORT_DEMO_EXERCISE,
+    id: 'ex:sort-bad',
+    prompt: ' ',
+    categories: [{ id: 'a', label: 'Категория А' }],
+    cards: [
+      { id: 'k1', text: 'Карточка 1', category_id: 'missing', feedback: '', image: { file: '', alt: 'x' } },
+      { id: 'k1', text: 'карточка 1!', category_id: 'a', feedback: 'Ок' },
+    ],
+  };
+  const issues = checkSort(badSort).map((i) => i.code);
+  for (const code of [
+    'prompt_empty',
+    'sort_categories_count',
+    'sort_card_duplicate',
+    'sort_card_category_missing',
+    'sort_feedback_missing',
+    'sort_image_invalid',
+  ]) {
+    assert.ok(issues.includes(code), code);
+  }
+  const sneaky = {
+    ...SORT_DEMO_EXERCISE,
+    id: 'ex:sort-sneaky',
+    cards: SORT_DEMO_EXERCISE.cards.map((c, i) => (i === 0 ? { ...c, secret_hint: 'x' } : c)),
+  } as unknown as Exercise;
+  assert.ok(codes(set([sneaky]), 'error').includes('unknown_key'));
 });

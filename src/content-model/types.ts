@@ -112,7 +112,41 @@ export interface CaseDecision extends Base {
   options: CaseOption[];
 }
 
-export type Exercise = SingleChoice | CaseDecision;
+export interface SortCategory {
+  id: string;
+  label: string;
+}
+
+export interface SortCardImage {
+  /** Путь к иллюстрации внутри `public/`. */
+  file: string;
+  /** Описание изображения для атрибута `alt`. */
+  alt: string;
+}
+
+export interface SortCard {
+  id: string;
+  text: string;
+  /** id правильной категории из `categories`. */
+  category_id: string;
+  /** Объяснение правильного отнесения карточки. */
+  feedback: string;
+  /** Необязательная иллюстрация карточки (если нет — интерфейс показывает нейтральную заглушку). */
+  image?: SortCardImage;
+  /** Авторская заметка для будущей иллюстрации; пользователю в упражнении не показывается. */
+  image_brief?: string;
+}
+
+export interface SortExercise extends Base {
+  type: 'sort';
+  prompt: string;
+  categories: SortCategory[];
+  cards: SortCard[];
+  /** Общее необязательное пояснение к упражнению. */
+  explanation?: string;
+}
+
+export type Exercise = SingleChoice | CaseDecision | SortExercise;
 export type ExerciseType = Exercise['type'];
 
 export interface Term extends Base {
@@ -126,6 +160,8 @@ export interface IntroCard {
   body: string;
   /** Рисунки под текстом: путь внутри `public/` и подпись. */
   images?: { file: string; caption: string }[];
+  /** Авторская заметка для будущей иллюстрации; пользователю не показывается. */
+  image_brief?: string;
   /** id шага теории старого курса, из которого карточка перенесена. */
   legacy_id?: string;
 }
@@ -135,6 +171,8 @@ export interface TaughtRef {
   /** Номер карточки в `intro_cards`, с нуля. */
   card: number;
   quote: string;
+  /** Для упражнений из нескольких независимых карточек (`sort`): id карточки из `cards`. */
+  card_id?: string;
 }
 
 export interface Lesson {

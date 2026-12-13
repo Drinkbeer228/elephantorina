@@ -4,7 +4,7 @@ import { hashText, sourceText, translatables, validateTranslations, type Transla
 import { buildLangData } from './siteData';
 import { allExercises } from './validate';
 import { loadContent } from '../../scripts/content/lib';
-import type { ContentSet, SingleChoice } from './types';
+import type { ContentSet, SingleChoice, SortExercise } from './types';
 
 const ex: SingleChoice = {
   id: 'ex:t1', legacy_ids: [], type: 'single_choice', prompt: 'Вопрос?', options: ['А', 'Б', 'В'], correct_index: 1, explanation: 'Потому.', option_notes: ['нет А', null, 'нет В'],
@@ -70,6 +70,73 @@ test('состояние перевода не зависит от состоя�
   s.translations = [{ path: 'x', file: file(te) }];
   const d = buildLangData(s).en!;
   assert.equal(d.courses.c.exercises['ex:t1'].status, 'draft');
+});
+
+test('перевод упражнения sort: проверка формы категорий/карточек и сборка наложения', () => {
+  const sortEx: SortExercise = {
+    id: 'ex:sort-i18n',
+    legacy_ids: [],
+    type: 'sort',
+    prompt: 'Распределите карточки.',
+    categories: [
+      { id: 'savanna', label: 'Саванный слон' },
+      { id: 'asian', label: 'Азиатский слон' },
+    ],
+    cards: [
+      { id: 'c1', text: 'Крупные уши', category_id: 'savanna', feedback: 'Признак саванного.', image: { file: 'img/a.webp', alt: 'Уши' } },
+      { id: 'c2', text: 'Два бугра на голове', category_id: 'asian', feedback: 'Признак азиатского.' },
+    ],
+    source_refs: [],
+    review: { status: 'draft' },
+    origin: { kind: 'topic-file', ref: 'x' },
+  };
+  const s: ContentSet = {
+    sources: [],
+    idMap: [],
+    courses: [{ id: 'crs:c', title: 'К', level: 'beginner', sources: [], review: { status: 'draft' }, units: [{ id: 'unit:u', title: 'Р', lessons: [{ id: 'lsn:l', title: 'У', exercise_ids: ['ex:sort-i18n'] }] }] }],
+    banks: [{ path: 'bank/a.json', file: { schema: 'slonolingo.content/1', exercises: [sortEx], terms: [] } }],
+  };
+  const validTr: TranslationEntry = {
+    id: 'ex:sort-i18n',
+    src_hash: hashText(sourceText(sortEx)),
+    review: { status: 'draft' },
+    text: {
+      kind: 'sort',
+      prompt: 'Sort the cards.',
+      categories: [
+        { id: 'savanna', label: 'Savanna elephant' },
+        { id: 'asian', label: 'Asian elephant' },
+      ],
+      cards: [
+        { id: 'c1', text: 'Large ears', feedback: 'Savanna trait.', image_alt: 'Ears' },
+        { id: 'c2', text: 'Twin domes on head', feedback: 'Asian trait.' },
+      ],
+    },
+  };
+  assert.deepEqual(validateTranslations(s, [file(validTr)]), []);
+  s.translations = [{ path: 'x', file: file(validTr) }];
+  const langData = buildLangData(s).en!;
+  assert.equal(langData.courses.c.exercises['ex:sort-i18n'].status, 'draft');
+
+  // Ошибки формы: неверный id категории и пустой alt для карточки с картинкой
+  const badTr: TranslationEntry = {
+    ...validTr,
+    text: {
+      kind: 'sort',
+      prompt: 'Sort the cards.',
+      categories: [
+        { id: 'wrong', label: 'Savanna elephant' },
+        { id: 'asian', label: 'Asian elephant' },
+      ],
+      cards: [
+        { id: 'c1', text: 'Large ears', feedback: 'Savanna trait.' },
+        { id: 'c2', text: 'Twin domes on head', feedback: '' },
+      ],
+    },
+  };
+  const badCodes = codes(s, file(badTr));
+  assert.ok(badCodes.includes('error:i18n_sort_category_id'));
+  assert.ok(badCodes.includes('error:i18n_empty'));
 });
 
 // ── английский перевод курсов ──

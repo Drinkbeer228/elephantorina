@@ -13,6 +13,7 @@ import { SCHEMA_VERSION, type ContentSet, type Exercise, type Lesson, type Singl
 import { loadContent } from '../../scripts/content/lib';
 import { readFileSync } from 'node:fs';
 import { emptyProgress, migrateLegacy, mistakeCount } from '../site/store';
+import { SORT_DEMO_EXERCISE, SORT_DEMO_LESSON } from './sortDemoFixture';
 
 const SRC: Source = { id: 'src:t/a', kind: 'article', title: 'A', rights: 'open', bibliography_status: 'unverified' };
 const ex = (n: number, correct = 'Три вида', over: Partial<SingleChoice> = {}): SingleChoice => ({
@@ -68,6 +69,47 @@ test('проверка содержимого: плохое подтвержде
   assert.deepEqual(f.filter((x) => x.code === 'exercise_not_taught').map((x) => x.where.includes('lsn:t-1')), [true]);
   const bad = lesson({ exercise_support: { 'ex:t-1': [{ card: 0, quote: 'Лесные слоны живут в Азии и Африке' }] } });
   assert.ok(validateContent(set(bad, es)).some((x) => x.severity === 'error' && x.code === 'taught_quote_not_in_card'));
+});
+
+test('sort: каждая карточка проверяется по intro_cards; пропуск одной карточки или числа — ошибка', () => {
+  const sortMap = new Map<string, Exercise>([[SORT_DEMO_EXERCISE.id, SORT_DEMO_EXERCISE]]);
+  assert.deepEqual(checkSupport(SORT_DEMO_LESSON, sortMap), []);
+  assert.deepEqual(taughtExercises(SORT_DEMO_LESSON, sortMap).map((e) => e.id), [SORT_DEMO_EXERCISE.id]);
+
+  // Убираем подтверждение только для 1 из 8 карточек — упражнение не проходит проверку и не идёт в урок
+  const missingOne: Lesson = {
+    ...SORT_DEMO_LESSON,
+    exercise_support: {
+      [SORT_DEMO_EXERCISE.id]: SORT_DEMO_LESSON.exercise_support![SORT_DEMO_EXERCISE.id]!.filter((r) => r.card_id !== 'c8'),
+    },
+  };
+  assert.deepEqual(checkSupport(missingOne, sortMap).map((p) => p.code), ['taught_sort_card_missing']);
+  assert.deepEqual(taughtExercises(missingOne, sortMap), []);
+
+  // Несуществующая карточка сортировки и выдуманная цитата
+  const badCardRef: Lesson = {
+    ...SORT_DEMO_LESSON,
+    exercise_support: {
+      [SORT_DEMO_EXERCISE.id]: [
+        ...SORT_DEMO_LESSON.exercise_support![SORT_DEMO_EXERCISE.id]!.slice(0, 7),
+        { card_id: 'c999', card: 3, quote: 'У африканского лесного слона бивни более тонкие, прямые и направлены вниз.' },
+      ],
+    },
+  };
+  const badCodes = checkSupport(badCardRef, sortMap).map((p) => p.code);
+  assert.ok(badCodes.includes('taught_sort_card_unknown'));
+  assert.ok(badCodes.includes('taught_sort_card_missing'));
+
+  // В карточке c2 есть числа 2–3, подменим цитату на цитату без этих чисел из той же вводной карточки
+  const missingNum: Lesson = {
+    ...SORT_DEMO_LESSON,
+    exercise_support: {
+      [SORT_DEMO_EXERCISE.id]: SORT_DEMO_LESSON.exercise_support![SORT_DEMO_EXERCISE.id]!.map((r) =>
+        r.card_id === 'c2' ? { ...r, quote: 'Сегодня на Земле живут три вида слонов.' } : r,
+      ),
+    },
+  };
+  assert.deepEqual(checkSupport(missingNum, sortMap).map((p) => p.code), ['taught_number_missing']);
 });
 
 test('сайт: в урок идут только подтверждённые задания; урок без материала не показывается', () => {

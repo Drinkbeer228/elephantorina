@@ -2,16 +2,18 @@ import { ArticleBody } from './article';
 import { LottieScene } from './LottieScene';
 import { useEffect, useMemo, useState } from 'react';
 import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/siteData';
-import { loadArticle, loadArticleTitles, loadCourse, loadGlossary, loadIdMap, loadShown, loadLangCourse, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
+import { loadArticle, loadArticleTitles, loadGlossary, loadIdMap, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
 import { openCourses } from './header';
-import { useT, type Key } from './i18n';
+import { useT } from './i18n';
 import { href } from './logic';
 import { IconLock } from './icons';
-import { displayLessonTitle, locCourseMeta, locExercise } from './localize';
+import { locCourseMeta } from './localize';
 import { getProgress, updateProgress, useProgress } from './state';
-import { LEGACY_PROGRESS_KEY, articleOpen, dueForReview, migrateLegacy, mistakeCount } from './store';
+import { LEGACY_PROGRESS_KEY, articleOpen, migrateLegacy } from './store';
 import { useUnlockAll } from './unlockAll';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
+import { ReviewBlock } from './ReviewBlock';
+export { ReviewBlock };
 export { GuidebookPage, PathPage, Profile } from './Path';
 
 const lessonsOf = (c: SiteCourse) => c.units.flatMap((u) => u.lessons);
@@ -217,57 +219,13 @@ export function About() {
   );
 }
 
-/** Ошибки и повторение: верхний блок раздела «Практика». */
-export function ReviewBlock() {
-  const { t, tp, lang } = useT();
-  const p = useProgress();
-  const shown = useAsync(loadShown, []);
-  // Повторяем только то, что сейчас идёт в тест; записи о скрытых заданиях хранятся, но в список и счётчик не входят.
-  const due = dueForReview(p).filter((id) => shown.state === 'ready' && shown.value.has(id));
-  const slugs = [...new Set(due.map((id) => p.ex[id].c).filter(Boolean))];
-  const courses = useAsync(async () => Promise.all(slugs.map(async (s) => ({ c: await loadCourse(s), ov: await loadLangCourse(lang, s) }))), [slugs.join('|'), lang]);
-  if (shown.state === 'loading' || courses.state === 'loading') return <Loading />;
-  if (shown.state === 'error') return <ErrorBox message={shown.message} />;
-  if (courses.state === 'error') return <ErrorBox message={courses.message} />;
-  const info = new Map<string, { course: string; lesson: string; lessonTitle: string; title: string; ru: boolean }>();
-  for (const { c, ov } of courses.value) for (const u of c.units) for (const l of u.lessons) {
-    const lti = displayLessonTitle(l, ov, Math.max(0, u.lessons.findIndex((x) => x.id === l.id)), lang, t).text;
-    for (const e of l.exercises) {
-      const le = locExercise(e, ov);
-      info.set(e.id, { course: c.slug, lesson: l.id, lessonTitle: lti, title: le.text.kind === 'choice' ? le.text.prompt : le.text.title, ru: lang !== 'ru' && !le.translated });
-    }
-  }
-  const known = due.filter((id) => info.has(id));
-  const sessionCount = Math.min(known.length, 10);
-  const row = (id: string) => {
-    const i = info.get(id)!;
-    return (
-      <a key={id} className="rv" href={href.lesson(i.course, i.lesson)}>
-        <span className={`dot ${p.ex[id].last ? 'w' : 'e'}`} aria-label={p.ex[id].last ? t('review.refresh') : t('review.mistake')} />
-        <span><b {...(i.ru ? { lang: 'ru' } : {})}>{i.title}</b><span className="small mut"> — {i.lessonTitle}</span></span>
-      </a>
-    );
-  };
-  const rest = known.slice(3, 30);
+/** Страница повторения ошибок (#/review) в контуре Пути и Профиля. */
+export function ReviewPage() {
+  const { t } = useT();
   return (
-    <section>
-      <h2>{t('review.title')}</h2>
-      <p className="mut">{t('review.intro')}</p>
-      <p><b>{known.length}</b> {tp('pending', known.length)}. {t('review.total', { n: mistakeCount(p, shown.value) })}</p>
-      {known.length > 0 && (
-        <div className="row">
-          <a className="go" style={{ textAlign: 'center' }} href={href.reviewSession}>{t('review.startBtn', { n: sessionCount })}</a>
-        </div>
-      )}
-      {known.length === 0 && <div className="state">{t('review.empty')}</div>}
-      {known.slice(0, 3).map(row)}
-      {rest.length > 0 && (
-        <details>
-          <summary>{t('review.more', { n: rest.length })}</summary>
-          {rest.map(row)}
-          <p className="small mut">{t('review.hint')}</p>
-        </details>
-      )}
-    </section>
+    <Page title={t('review.title')} back={{ to: href.home, label: t('tab.path') }} wide>
+      <ReviewBlock />
+    </Page>
   );
 }
+

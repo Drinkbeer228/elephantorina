@@ -1,21 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Exercise, IntroCard, Term } from '../content-model/types';
+import type { CaseDecision, Exercise, IntroCard, SingleChoice, SortExercise, Term } from '../content-model/types';
+import { buildSortDemoRuntime } from '../content-model/sortDemoFixture';
 import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { openCourses } from './header';
 import { useT, type Key, type Lang } from './i18n';
 import { hash, href, interleave, optionOrder, reviewPool, termPairRounds, termQuestions, unlockedLessons, type TermPair } from './logic';
-import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle } from './localize';
+import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle, type Loc, type LocExercise } from './localize';
+import { SortExerciseView } from './SortExerciseView';
 import { Markup } from './md';
 import { playBad, playFinish, playFlip, playOk, playTap } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
-import { COMBO_BONUS, LESSON_PASS_PCT, claimQuestRewards, completeLesson, completeReviewSession, dayKey, dueForReview, lessonXp, recordAnswer, streak, articleOpen, visitLesson } from './store';
+import { completeLesson, completeReviewSession, dayKey, dueForReview, recordAnswer, articleOpen, visitLesson } from './store';
 import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Confetti, StarBurst } from './fx';
-import { IconBolt, IconCheck, IconCross, IconNotes, Mascot, Stars5 } from './icons';
-import { GoalBar, RankCard, StreakCard } from './Gamify';
-import { goalOf, quests, xpToday } from './gamify';
+import { IconCheck, IconCross, IconNotes, Mascot, Stars5 } from './icons';
 import { REVIEW_PREFIX } from './Path';
 import { isCourseUnlockedView, isLessonUnlockedView, useUnlockAll } from './unlockAll';
 
@@ -23,30 +23,39 @@ interface Opt { text: string; correct: boolean; note?: string | null }
 interface Item {
   key: string; kind: 'choice' | 'case' | 'term'; title?: string; prompt: string; opts: Opt[]; explanation: string; ex?: Exercise; status: ShownStatus; exId?: string; tstatus?: ShownStatus; translated: boolean;
 }
+type SortLoc = Loc<Extract<LocExercise, { kind: 'sort' }>>;
+interface StepResult { ok: boolean; earned?: number; possible?: number }
 type Step =
   | { t: 'card'; card: IntroCard }
   | { t: 'flash'; term: Term; text: { term: string; definition: string }; tstatus?: ShownStatus; translated: boolean; retry?: boolean }
   | { t: 'pairs'; id: string; pairs: TermPair[]; status: ShownStatus; tstatus?: ShownStatus; translated: boolean }
+  | { t: 'sort'; ex: SortExercise; loc: SortLoc; status: ShownStatus; retry?: boolean }
   | { t: 'q'; item: Item; retry?: boolean };
 
-function toItem(e: Exercise, attempt: number, ov: CourseOverlay | null): Item {
+function toItem(e: SingleChoice | CaseDecision, attempt: number, ov: CourseOverlay | null): Item {
   const status = shownStatus(e.review);
   const loc = locExercise(e, ov);
   const base = { key: e.id, ex: e, status, exId: e.id, tstatus: loc.tstatus, translated: loc.translated };
-  const order = optionOrder(e.id, loc.text.options.length, attempt);
   if (loc.text.kind === 'choice' && e.type === 'single_choice') {
     const lt = loc.text;
+    const order = optionOrder(e.id, lt.options.length, attempt);
     return { ...base, kind: 'choice', prompt: lt.prompt, explanation: lt.explanation, opts: order.map((i) => ({ text: lt.options[i], correct: i === e.correct_index, note: lt.notes[i] ?? null })) };
   }
   const lt = loc.text as Extract<typeof loc.text, { kind: 'case' }>;
-  const ce = e as Extract<Exercise, { type: 'case_decision' }>;
+  const ce = e as CaseDecision;
+  const order = optionOrder(e.id, lt.options.length, attempt);
   return { ...base, kind: 'case', title: lt.title, prompt: lt.situation, explanation: '', opts: order.map((i) => ({ text: lt.options[i].text, correct: ce.options[i].correct, note: lt.options[i].feedback })) };
 }
 
 function buildSteps(lesson: SiteLesson, course: SiteCourse, ov: CourseOverlay | null, lang: Lang, attemptOf: (id: string) => number, termPrompt: (t: string) => string, termExpl: (d: string) => string): Step[] {
   const steps: Step[] = [];
   const loc = locLesson(lesson, ov);
-  const q = (e: Exercise): Step => ({ t: 'q', item: toItem(e, attemptOf(e.id), ov) });
+  const q = (e: Exercise): Step => {
+    if (e.type === 'sort') {
+      return { t: 'sort', ex: e, loc: locExercise(e, ov) as SortLoc, status: shownStatus(e.review) };
+    }
+    return { t: 'q', item: toItem(e, attemptOf(e.id), ov) };
+  };
   if (lesson.card_of) {
     for (const s of interleave(loc.text.cards, lesson.exercises, lesson.card_of)) steps.push('card' in s ? { t: 'card', card: s.card } : q(s.exercise));
   } else for (const card of loc.text.cards) steps.push({ t: 'card', card });
@@ -116,6 +125,27 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
   return <Runner key={`${lesson.id}:${lang}:${retryKey}`} course={course.value} lesson={lesson} unitId={unit.id} manifest={manifest.value} ov={overlay.state === 'ready' ? overlay.value : null} lang={lang} review={isReview} onRetry={() => setRetryKey((k) => k + 1)} />;
 }
 
+/** Демо-урок нового типа упражнения `sort` на фикстуре NotebookLM (без изменения опубликованных курсов). */
+export function SortDemoLessonPage() {
+  const { lang } = useT();
+  const [retryKey, setRetryKey] = useState(0);
+  const demo = useMemo(() => buildSortDemoRuntime(), []);
+  return (
+    <Runner
+      key={`demo-sort:${lang}:${retryKey}`}
+      course={demo.course}
+      lesson={demo.lesson}
+      unitId={demo.unitId}
+      manifest={demo.manifest}
+      ov={null}
+      lang={lang}
+      review={false}
+      demo
+      onRetry={() => setRetryKey((k) => k + 1)}
+    />
+  );
+}
+
 function LockedLesson({ slug, next }: { slug: string; next?: string }) {
   const { t } = useT();
   return (
@@ -131,30 +161,21 @@ function NotFound({ slug }: { slug: string }) {
   return <Page back={{ to: href.course(slug), label: t('lesson.openCourse') }}><div className="state err">{t('lesson.notFound')}</div></Page>;
 }
 
-interface FinishInfo {
-  streakUp: boolean;
-  goalHit: boolean;
-  comboBonus: number;
-  questXp: number;
-  questFreezes: number;
-}
-
-function Runner({ course, lesson, unitId, manifest, ov, lang, review, onRetry }: { course: SiteCourse; lesson: SiteLesson; unitId: string; manifest: Manifest; ov: CourseOverlay | null; lang: Lang; review: boolean; onRetry: () => void }) {
+function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = false, onRetry }: { course: SiteCourse; lesson: SiteLesson; unitId: string; manifest: Manifest; ov: CourseOverlay | null; lang: Lang; review: boolean; demo?: boolean; onRetry: () => void }) {
   const { t, tp } = useT();
   const progress = useProgress();
-  const unlockAll = useUnlockAll();
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const steps = useMemo(() => {
     return buildSteps(lesson, course, ov, lang, (id) => getProgress().ex[id]?.n ?? 0, (term) => t('lesson.termQ', { term }), (def) => t('lesson.termExpl', { def }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id, lang, ov]);
   // Отметка «последний урок» — побочный эффект: делаем её после отрисовки, а не в useMemo. Повтор для того же урока ничего не меняет.
-  useEffect(() => { updateProgress((p) => visitLesson(p, lesson.id, course.slug)); }, [lesson.id, course.slug]);
+  useEffect(() => { if (!demo) updateProgress((p) => visitLesson(p, lesson.id, course.slug)); }, [lesson.id, course.slug, demo]);
   const [idx, setIdx] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [flip, setFlip] = useState(false);
-  const [results, setResults] = useState<{ ok: boolean }[]>([]);
+  const [results, setResults] = useState<StepResult[]>([]);
   const [finished, setFinished] = useState(false);
   /** Ошибочные вопросы возвращаются в конец урока (по одному разу). */
   const [extra, setExtra] = useState<Step[]>([]);
@@ -163,20 +184,16 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, onRetry }:
   const [retryIntroShown, setRetryIntroShown] = useState(false);
   /** Шторка «Материал урока» во время прохождения вопросов. */
   const [showTheory, setShowTheory] = useState(false);
-  /** Верных ответов подряд: красит полосу и даёт комбо-бонус. */
+  /** Верных ответов подряд в рамках текущего урока. */
   const [run, setRun] = useState(0);
   const [bestRun, setBestRun] = useState(0);
-  const [gain, setGain] = useState(0);
-  /** Серия и опыт дня на входе в урок: ответы в уроке уже отмечают сегодняшний день. */
-  const [start] = useState(() => ({ streak: streak(getProgress()), xp: xpToday(getProgress()) }));
-  const [info, setInfo] = useState<FinishInfo>({ streakUp: false, goalHit: false, comboBonus: 0, questXp: 0, questFreezes: 0 });
   const all = useMemo(() => [...steps, ...extra], [steps, extra]);
   /** Статья раздела уже была открыта на входе в урок — тогда в конце о ней не объявляем. */
   const article = review ? undefined : course.units.find((u) => u.id === unitId)?.library_book_id;
   const [wasOpen] = useState(() => !article || articleOpen(manifest.legacyBooks[article], getProgress()));
   // Выход из урока — только с подтверждением (✕, ссылки внутри урока, кнопка «назад» браузера, закрытие страницы).
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
-  const exitTo = href.course(course.slug, unitId);
+  const exitTo = demo ? href.practice() : href.course(course.slug, unitId);
   useEffect(() => {
     if (finished) return;
     history.pushState({ lessonGuard: true }, '');
@@ -198,43 +215,27 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, onRetry }:
   const unit = course.units.find((u) => u.id === unitId)!;
   const unitTitle = locUnitTitle(unit, ov);
   const loc = review ? { text: { title: t('path.reviewTitle'), cards: [] as IntroCard[] }, translated: true, tstatus: undefined, cardsTranslated: true } : { ...locLesson(lesson, ov), text: { ...locLesson(lesson, ov).text, title: displayLessonTitle(lesson, ov, Math.max(0, unit.lessons.findIndex((l) => l.id === lesson.id)), lang, t).text } };
-  const back = { to: href.course(course.slug, unitId), label: cm.text.title };
+  const back = demo ? { to: href.practice(), label: t('lesson.sortDemoBack') } : { to: href.course(course.slug, unitId), label: cm.text.title };
   const sources = new Map(manifest.sources.map((s) => [s.id, s]));
   const ruShown = lang !== 'ru';
 
-  const finish = (rs: { ok: boolean }[], peakRun: number) => {
-    const pct = rs.length ? Math.round((rs.filter((r) => r.ok).length / rs.length) * 100) : 100;
-    const perfect = rs.length > 0 && rs.every((r) => r.ok);
-    const comboBonus = peakRun >= 5 ? COMBO_BONUS : 0;
+  const finish = (rs: StepResult[]) => {
+    const earned = rs.reduce((a, r) => a + (r.earned ?? (r.ok ? 1 : 0)), 0);
+    const possible = rs.reduce((a, r) => a + (r.possible ?? 1), 0);
+    const pct = possible ? Math.round((earned / possible) * 100) : 100;
+    const perfect = possible > 0 && earned === possible && rs.every((r) => r.ok);
     const now = new Date();
-    const alreadyDone = !!getProgress().lessons[lesson.id]?.done;
-    const lessonGain = pct >= LESSON_PASS_PCT ? lessonXp(alreadyDone, perfect, comboBonus) : 0;
-    setGain(lessonGain);
-    let claimedXp = 0;
-    let claimedFreezes = 0;
     updateProgress((p) => {
-      const afterLesson = completeLesson(p, lesson.id, course.slug, pct, now, perfect, comboBonus);
-      const doneQuestIds = quests(afterLesson, now).filter((q) => q.done).map((q) => q.id);
-      const claimed = claimQuestRewards(afterLesson, doneQuestIds, now);
-      claimedXp = claimed.xp;
-      claimedFreezes = claimed.freezes;
-      return claimed.progress;
-    });
-    const after = getProgress();
-    const goal = goalOf(after);
-    setInfo({
-      streakUp: streak(after, now) > start.streak,
-      goalHit: start.xp < goal && xpToday(after, now) >= goal,
-      comboBonus,
-      questXp: claimedXp,
-      questFreezes: claimedFreezes,
+      const prevLast = p.last;
+      const afterLessonRaw = completeLesson(p, lesson.id, course.slug, pct, now, perfect, 0);
+      return demo ? { ...afterLessonRaw, ...(prevLast ? { last: prevLast } : { last: undefined }) } : afterLessonRaw;
     });
     playFinish(perfect);
     setFinished(true);
   };
 
   const step = all[idx];
-  const next = () => {
+  const next = (overrideResults?: StepResult[], overrideBestRun?: number) => {
     setPick(null);
     setChecked(false);
     setFlip(false);
@@ -248,7 +249,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, onRetry }:
       setInRetryIntro(true);
       return;
     }
-    if (idx + 1 >= all.length) finish(results, bestRun);
+    if (idx + 1 >= all.length) finish(overrideResults ?? results);
     else setIdx(idx + 1);
   };
 
@@ -318,55 +319,55 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, onRetry }:
   if (!all.length) return <Page back={back}><div className="state">{t('lesson.empty')}</div></Page>;
 
   if (finished) {
-    const ok = results.filter((r) => r.ok).length;
-    const wrong = results.length - ok;
-    const perfect = !wrong && results.length > 0;
-    const totalXpShown = gain + info.questXp;
+    const ok = results.reduce((a, r) => a + (r.earned ?? (r.ok ? 1 : 0)), 0);
+    const total = results.reduce((a, r) => a + (r.possible ?? 1), 0);
+    const pct = total > 0 ? Math.round((ok / total) * 100) : 100;
+    const wrong = total - ok;
+    const perfect = !wrong && total > 0;
+    const nextLessonId = !demo && !review ? unlockedLessons(course, (id) => !!progress.lessons[id]?.done).next : undefined;
+    const hasNextLesson = Boolean(nextLessonId && nextLessonId !== lesson.id);
     return (
       <main className="page lessonpad">
         <div className={`end end-reward-panel step-anim${perfect ? ' perfect' : ''}`}>
           {perfect && <Confetti />}
           <Mascot pose={perfect ? 'congrats' : 'joy'} size={118} anim={perfect ? 'cheer' : 'enter'} />
           <h1>{perfect ? t('end.perfect') : t('end.title')}</h1>
-          {results.length > 0 && (
+          {total > 0 && (
             <div className="endstats">
-              <div className="es xp"><b>{t('end.xp')}</b><span><IconBolt size={20} />+{totalXpShown}</span></div>
-              <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span><Stars5 value={(ok / results.length) * 5} size={18} /></span></div>
+              <div className={`es pct${wrong ? '' : ' full'}`}><b>{t('end.scorePct')}</b><span className="tabnum">{pct}%</span></div>
+              <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span><Stars5 value={(ok / total) * 5} size={18} /></span></div>
             </div>
           )}
-          <div className="endpills">
-            {bestRun >= 3 && <span className="endpill">{t('end.combo', { n: bestRun })}</span>}
-            {info.comboBonus > 0 && <span className="endpill good">{t('end.comboBonus', { n: info.comboBonus })}</span>}
-            {info.questXp > 0 && <span className="endpill good">{t('end.questReward', { n: info.questXp })}</span>}
-            {info.questFreezes > 0 && <span className="endpill ice">{t('end.questFreeze')}</span>}
-          </div>
-          <div className="endcards">
-            {article && !wasOpen && articleOpen(manifest.legacyBooks[article], progress) && (
+          {article && !wasOpen && articleOpen(manifest.legacyBooks[article], progress) && (
+            <div className="endcards">
               <a className="newarticle" href={href.book(article)}>
                 <b>{t('end.article')}</b>
                 <span lang="ru">{manifest.sources.find((s) => s.library_book_id === article)?.title}</span>
               </a>
-            )}
-            {info.streakUp && <StreakCard n={streak(progress)} p={progress} />}
-            {(totalXpShown > 0) && <GoalBar p={progress} />}
-            {info.goalHit && <p className="goalhit">{t('goal.done')}</p>}
-            <RankCard xp={progress.xp ?? 0} />
-          </div>
-          {results.length > 0 ? <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p> : <p>{t('end.read')}</p>}
+            </div>
+          )}
+          {total > 0 ? <p>{t('end.result', { ok, total })} {wrong && !demo ? t('end.mistakes') : wrong ? '' : t('end.clean')}</p> : <p>{t('end.read')}</p>}
           {!review && <StatusBadge status={lesson.status} />}
           {!review && <p className="mut small">{t(`status.hint.${lesson.status}` as const)}</p>}
         </div>
         <div className="checkbar ok"><div className="in">
-          {wrong > 0 && (
+          {wrong > 0 && !demo && (
             <div className="row" style={{ justifyContent: 'center' }}>
               <a className="btn alt" href={href.reviewSession}>{t('end.repeat')}</a>
             </div>
           )}
-          <a className="go" style={{ textAlign: 'center' }} href={href.course(course.slug)}>{t('end.toMap')}</a>
-          {wrong > 0 && (
+          {hasNextLesson ? (
+            <>
+              <a className="go" style={{ textAlign: 'center' }} href={href.lesson(course.slug, nextLessonId!)}>{t('end.next')}</a>
+              <a className="btn alt" style={{ textAlign: 'center' }} href={href.course(course.slug, unitId)}>{t('end.toMap')}</a>
+            </>
+          ) : (
+            <a className="go" style={{ textAlign: 'center' }} href={demo ? href.practice() : href.course(course.slug)}>{demo ? t('practice.back') : t('end.toMap')}</a>
+          )}
+          {(wrong > 0 || demo) && (
             <a
               className="btn ghost end-retry"
-              href={href.lesson(course.slug, lesson.id)}
+              href={demo ? href.demoSort : href.lesson(course.slug, lesson.id)}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();
@@ -522,20 +523,68 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, onRetry }:
         withNotes={showTheory}
         ruShown={ruShown}
         onFinish={(hadMistake) => {
-          setResults((r) => [...r, { ok: !hadMistake }]);
+          const nextResults = [...results, { ok: !hadMistake }];
+          setResults(nextResults);
+          let nextBest = bestRun;
           if (!hadMistake) {
             const nextRun = run + 1;
             setRun(nextRun);
-            if (nextRun > bestRun) setBestRun(nextRun);
+            if (nextRun > nextBest) { nextBest = nextRun; setBestRun(nextBest); }
           } else {
             setRun(0);
           }
-          next();
+          next(nextResults, nextBest);
         }}
         onSkip={() => {
-          setResults((r) => [...r, { ok: false }]);
+          const nextResults = [...results, { ok: false }];
+          setResults(nextResults);
           setRun(0);
-          next();
+          next(nextResults, bestRun);
+        }}
+      />
+    );
+  }
+
+  if (step.t === 'sort') {
+    const initialAttempt = getProgress().ex[step.ex.id]?.n ?? 0;
+    return (
+      <SortExerciseView
+        key={`sort-${idx}-${step.ex.id}`}
+        exercise={step.ex}
+        loc={step.loc}
+        status={step.status}
+        retry={step.retry}
+        initialAttempt={initialAttempt}
+        bar={bar}
+        leaveBox={leaveBox}
+        theoryBox={theoryPane}
+        withNotes={showTheory}
+        ruShown={ruShown}
+        head={head}
+        sources={sources}
+        buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
+        onCheck={(grade) => {
+          updateProgress((p) => recordAnswer(p, step.ex.id, course.slug, grade.allCorrect));
+        }}
+        onContinue={(grade) => {
+          const nextResults = step.retry
+            ? results
+            : [...results, { ok: grade.allCorrect, earned: grade.correctCount, possible: grade.total }];
+          if (!step.retry) setResults(nextResults);
+          const nextRun = grade.allCorrect ? run + 1 : 0;
+          setRun(nextRun);
+          const nextBest = Math.max(bestRun, nextRun);
+          if (nextBest > bestRun) setBestRun(nextBest);
+          next(nextResults, nextBest);
+        }}
+        onSkip={() => {
+          const nextResults = step.retry
+            ? results
+            : [...results, { ok: false, earned: 0, possible: step.ex.cards.length }];
+          if (!step.retry) setResults(nextResults);
+          setRun(0);
+          updateProgress((p) => recordAnswer(p, step.ex.id, course.slug, false));
+          next(nextResults, bestRun);
         }}
       />
     );
@@ -727,7 +776,6 @@ export function ReviewSession() {
   const { t, lang } = useT();
   const [retryKey, setRetryKey] = useState(0);
   const progress = useProgress();
-  const unlockAll = useUnlockAll();
   const shown = useAsync(loadShown, []);
   const manifest = useAsync(loadManifest, []);
   const [dueSnapshot] = useState(() => {
@@ -765,11 +813,12 @@ export function ReviewSession() {
     return <Page><Loading what="lesson" /></Page>;
   }
 
-  const byEx = new Map<string, { course: string; ex: Exercise; ov: CourseOverlay | null }>();
+  const byEx = new Map<string, { course: string; ex: SingleChoice | CaseDecision; ov: CourseOverlay | null }>();
   for (const { slug, c, ov } of loaded.value) {
     for (const u of c.units) {
       for (const l of u.lessons) {
         for (const e of l.exercises) {
+          if (e.type === 'sort') continue;
           byEx.set(e.id, { course: slug, ex: e, ov });
         }
       }
@@ -807,7 +856,6 @@ function ReviewRunner({
 }) {
   const { t, tp } = useT();
   const progress = useProgress();
-  const unlockAll = useUnlockAll();
   const [idx, setIdx] = useState(0);
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
@@ -818,39 +866,14 @@ function ReviewRunner({
   const [finished, setFinished] = useState(false);
   const [run, setRun] = useState(0);
   const [bestRun, setBestRun] = useState(0);
-  const [gain, setGain] = useState(0);
-  const [start] = useState(() => ({ streak: streak(getProgress()), xp: xpToday(getProgress()) }));
-  const [info, setInfo] = useState<FinishInfo>({ streakUp: false, goalHit: false, comboBonus: 0, questXp: 0, questFreezes: 0 });
   const all = useMemo(() => [...initialItems.map((x) => ({ ...x, retry: false })), ...extra], [initialItems, extra]);
   const sources = useMemo(() => new Map(manifest.sources.map((s) => [s.id, s])), [manifest.sources]);
   const ruShown = lang !== 'ru';
 
-  const finish = (rs: { ok: boolean }[], peakRun: number) => {
+  const finish = (rs: { ok: boolean }[]) => {
     const okCount = rs.filter((r) => r.ok).length;
-    const comboBonus = peakRun >= 5 ? COMBO_BONUS : 0;
     const now = new Date();
-    let gainedXp = 0;
-    let claimedXp = 0;
-    let claimedFreezes = 0;
-    updateProgress((p) => {
-      const res = completeReviewSession(p, okCount, rs.length, now, comboBonus);
-      gainedXp = res.gained;
-      const doneQuestIds = quests(res.progress, now).filter((q) => q.done).map((q) => q.id);
-      const claimed = claimQuestRewards(res.progress, doneQuestIds, now);
-      claimedXp = claimed.xp;
-      claimedFreezes = claimed.freezes;
-      return claimed.progress;
-    });
-    const after = getProgress();
-    const goal = goalOf(after);
-    setGain(gainedXp);
-    setInfo({
-      streakUp: streak(after, now) > start.streak,
-      goalHit: start.xp < goal && xpToday(after, now) >= goal,
-      comboBonus,
-      questXp: claimedXp,
-      questFreezes: claimedFreezes,
-    });
+    updateProgress((p) => completeReviewSession(p, okCount, rs.length, now, 0).progress);
     playFinish(okCount === rs.length && rs.length > 0);
     setFinished(true);
   };
@@ -868,7 +891,7 @@ function ReviewRunner({
       setInRetryIntro(true);
       return;
     }
-    if (idx + 1 >= all.length) finish(results, bestRun);
+    if (idx + 1 >= all.length) finish(results);
     else setIdx(idx + 1);
   };
 
@@ -912,9 +935,9 @@ function ReviewRunner({
 
   if (finished) {
     const ok = results.filter((r) => r.ok).length;
+    const pct = results.length > 0 ? Math.round((ok / results.length) * 100) : 100;
     const wrong = results.length - ok;
     const perfect = !wrong && results.length > 0;
-    const totalXpShown = gain + info.questXp;
     const remainingDue = dueForReview(progress).length;
     return (
       <main className="page lessonpad">
@@ -923,20 +946,8 @@ function ReviewRunner({
           <Mascot pose={perfect ? 'congrats' : 'joy'} size={118} anim={perfect ? 'cheer' : 'enter'} />
           <h1>{perfect ? t('review.endPerfect') : t('review.endTitle')}</h1>
           <div className="endstats">
-            <div className="es xp"><b>{t('end.xp')}</b><span><IconBolt size={20} />+{totalXpShown}</span></div>
+            <div className={`es pct${wrong ? '' : ' full'}`}><b>{t('end.scorePct')}</b><span className="tabnum">{pct}%</span></div>
             <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span><Stars5 value={(ok / Math.max(1, results.length)) * 5} size={18} /></span></div>
-          </div>
-          <div className="endpills">
-            {bestRun >= 3 && <span className="endpill">{t('end.combo', { n: bestRun })}</span>}
-            {info.comboBonus > 0 && <span className="endpill good">{t('end.comboBonus', { n: info.comboBonus })}</span>}
-            {info.questXp > 0 && <span className="endpill good">{t('end.questReward', { n: info.questXp })}</span>}
-            {info.questFreezes > 0 && <span className="endpill ice">{t('end.questFreeze')}</span>}
-          </div>
-          <div className="endcards">
-            {info.streakUp && <StreakCard n={streak(progress)} p={progress} />}
-            {totalXpShown > 0 && <GoalBar p={progress} />}
-            {info.goalHit && <p className="goalhit">{t('goal.done')}</p>}
-            <RankCard xp={progress.xp ?? 0} />
           </div>
           <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p>
         </div>

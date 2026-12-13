@@ -1,59 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  CALF_FACT_KEYS, CALF_FEEDS, CALF_PLAY_GAIN, CALF_WASH_GAIN,
-  applyCalfCare, calfPhase, calfStreak, decayCalf, defaultCalfState, isCalfSad, normalizeCalfState,
+  CALF_FACT_KEYS, CALF_FEEDS,
+  applyCalfVisit, calfPhase, defaultCalfState, normalizeCalfState,
 } from './calf';
-import { CALF_CARE_XP, completeCalfCare, emptyProgress, parseProgress, syncCalfDecay } from './store';
-import { xpToday } from './gamify';
+import { en } from './messages.en';
+import { ru } from './messages.ru';
+import { completeCalfVisit, emptyProgress, parseProgress } from './store';
 
-const T0 = new Date('2026-12-01T10:00:00');
-const hours = (h: number) => new Date(T0.getTime() + h * 3_600_000);
-const days = (d: number) => new Date(T0.getTime() + d * 86_400_000);
-
-test('убыль потребностей: плавно снижается со временем, при нуле слонёнок грустный и ничего не блокирует', () => {
-  const s0 = defaultCalfState(T0);
-  const s4 = decayCalf(s0, hours(4)); // 4 * 1.25 = 5
-  assert.equal(s4.hunger, 65);
-  assert.equal(s4.cleanliness, 65);
-  assert.equal(s4.mood, 65);
-  assert.equal(isCalfSad(s4), false);
-
-  const sZero = decayCalf(s0, hours(100));
-  assert.equal(sZero.hunger, 0);
-  assert.equal(sZero.cleanliness, 0);
-  assert.equal(sZero.mood, 0);
-  assert.equal(isCalfSad(sZero), true);
-
-  // При нуле уход всё равно доступен и не штрафует XP
-  const p0 = { ...emptyProgress(), xp: 20, calf: sZero };
-  const res = completeCalfCare(p0, 'feed', 'bamboo', hours(100));
-  assert.equal(res.progress.calf!.hunger, 35);
-  assert.equal(res.progress.xp, 20 + CALF_CARE_XP);
-});
-
-test('сценки: ужин, купание и игра повышают соответствующую потребность', () => {
-  const base = { ...defaultCalfState(T0), hunger: 20, cleanliness: 20, mood: 20 };
-
-  for (const f of CALF_FEEDS) {
-    const fed = applyCalfCare(base, 'feed', f.id, T0).state;
-    assert.equal(fed.hunger, 20 + f.gain);
-    assert.equal(fed.cleanliness, 20);
-    assert.equal(fed.mood, 20);
-  }
-
-  const washed = applyCalfCare(base, 'wash', undefined, T0).state;
-  assert.equal(washed.cleanliness, 20 + CALF_WASH_GAIN);
-  assert.equal(washed.hunger, 20);
-  assert.equal(washed.mood, 20);
-
-  const played = applyCalfCare(base, 'play', undefined, T0).state;
-  assert.equal(played.mood, 20 + CALF_PLAY_GAIN);
-  assert.equal(played.hunger, 20);
-  assert.equal(played.cleanliness, 20);
-});
-
-test('фазы роста: 4 фазы зависят от суммарного числа ухаживаний', () => {
+test('спокойное взросление: 4 фазы зависят от числа встреч и никогда не убывают', () => {
   assert.equal(calfPhase(0).index, 0);
   assert.equal(calfPhase(2).index, 0);
   assert.equal(calfPhase(3).index, 1);
@@ -65,50 +20,72 @@ test('фазы роста: 4 фазы зависят от суммарного �
   assert.equal(calfPhase(30).pct, 100);
 });
 
-test('стрик дней ухода подряд и циклирование факт-карточек', () => {
-  let p = emptyProgress();
+test('существующие 4 рациона сохранены без числовых шкал сытости', () => {
+  assert.deepEqual(CALF_FEEDS.map((f) => f.id), ['acacia', 'banana', 'sugarcane', 'bamboo']);
+  for (const f of CALF_FEEDS) {
+    assert.doesNotMatch(ru[f.descKey], /\+\d+/);
+    assert.doesNotMatch(en[f.descKey], /\+\d+/);
+  }
+});
+
+test('завершение сценки продвигает взросление и факты без начисления XP и без влияния на серии', () => {
+  let p = { ...emptyProgress(), xp: 20 };
   const facts: number[] = [];
   for (let i = 0; i < CALF_FACT_KEYS.length + 2; i++) {
-    const res = completeCalfCare(p, 'play', undefined, days(i));
+    const res = completeCalfVisit(p);
     p = res.progress;
     facts.push(res.shownFactIndex);
   }
   assert.deepEqual(facts.slice(0, CALF_FACT_KEYS.length), [0, 1, 2, 3, 4, 5]);
   assert.equal(facts[CALF_FACT_KEYS.length], 0);
-  assert.equal(calfStreak(p.calf!, days(CALF_FACT_KEYS.length + 1)), CALF_FACT_KEYS.length + 2);
-
-  // Пропуск целого дня обрывает стрик ухода
-  assert.equal(calfStreak(p.calf!, days(CALF_FACT_KEYS.length + 3)), 0);
+  assert.equal(p.calf?.careCount, CALF_FACT_KEYS.length + 2);
+  assert.equal(p.xp, 20);
+  assert.equal(p.xpByDay, undefined);
+  assert.equal(p.days, undefined);
+  assert.equal(p.freezes, undefined);
 });
 
-test('персистентность и graceful migration в store.ts + общий XP цели дня', () => {
-  // Старый прогресс без поля calf корректно мигрирует при первом syncCalfDecay
-  const legacyRaw = JSON.stringify({ v: 1, lessons: {}, ex: {}, xp: 15 });
-  const parsedLegacy = parseProgress(legacyRaw);
-  assert.equal(parsedLegacy.calf, undefined);
-  const synced = syncCalfDecay(parsedLegacy, T0);
-  assert.ok(synced.calf);
-  assert.equal(synced.calf!.hunger, 70);
-
-  // Повреждённые поля calf мягко нормализуются
-  const brokenRaw = JSON.stringify({
-    v: 1, lessons: {}, ex: {},
-    calf: { hunger: 150, cleanliness: -20, mood: 'bad', careCount: -5, careDays: ['bad', '2026-12-01'], factIndex: 99 },
+test('graceful migration: старое состояние тамагочи сохраняет careCount и factIndex и отбрасывает убывающие поля', () => {
+  const legacyTamagotchi = JSON.stringify({
+    v: 1,
+    lessons: {},
+    ex: {},
+    calf: {
+      hunger: 0,
+      cleanliness: 15,
+      mood: 0,
+      careCount: 9,
+      careDays: ['2026-12-01', '2026-12-02'],
+      lastDecayAt: '2026-12-02T10:00:00.000Z',
+      factIndex: 4,
+    },
   });
-  const norm = normalizeCalfState(JSON.parse(brokenRaw).calf, T0);
-  assert.equal(norm.hunger, 100);
-  assert.equal(norm.cleanliness, 0);
-  assert.equal(norm.mood, 70);
-  assert.equal(norm.careCount, 0);
-  assert.deepEqual(norm.careDays, ['2026-12-01']);
-  assert.equal(norm.factIndex, 99 % CALF_FACT_KEYS.length);
+  const parsed = parseProgress(legacyTamagotchi);
+  assert.deepEqual(parsed.calf, { careCount: 9, factIndex: 4 });
+  assert.equal(calfPhase(parsed.calf!.careCount).index, 2);
 
-  // Завершение сценки сохраняется через JSON и идёт в общую цель дня
-  const { progress: afterCare, gained } = completeCalfCare(parsedLegacy, 'feed', 'banana', T0);
-  assert.equal(gained, CALF_CARE_XP);
-  assert.equal(xpToday(afterCare, T0), CALF_CARE_XP);
-  const roundTrip = parseProgress(JSON.stringify(afterCare));
-  assert.equal(roundTrip.calf?.hunger, 95);
-  assert.equal(roundTrip.calf?.careCount, 1);
-  assert.equal(xpToday(roundTrip, T0), CALF_CARE_XP);
+  // Повреждённые поля мягко нормализуются
+  const broken = normalizeCalfState({ careCount: -5, factIndex: 99 });
+  assert.deepEqual(broken, { careCount: 0, factIndex: 99 % CALF_FACT_KEYS.length });
+  assert.deepEqual(normalizeCalfState(null), defaultCalfState());
+
+  // applyCalfVisit идемпотентно и чисто обновляет только careCount и factIndex
+  const next = applyCalfVisit(parsed.calf!);
+  assert.equal(next.shownFactIndex, 4);
+  assert.deepEqual(next.state, { careCount: 10, factIndex: 5 });
+});
+
+test('имя Болюса остаётся на Пути, а в Практике и уголке слонёнка оно не используется', () => {
+  assert.match(ru['path.toBolus'], /Болюс/i);
+  assert.match(en['path.toBolus'], /Bolus/i);
+
+  const practiceAndCalfKeys = (Object.keys(ru) as (keyof typeof ru)[]).filter(
+    (k) => k.startsWith('calf.') || k.startsWith('practice.'),
+  );
+  for (const k of practiceAndCalfKeys) {
+    const ruVal = typeof ru[k] === 'string' ? ru[k] : Object.values(ru[k]).join(' ');
+    const enVal = typeof en[k] === 'string' ? en[k] : Object.values(en[k]).join(' ');
+    assert.doesNotMatch(ruVal, /болюс/i, `RU key "${k}" should not name the Practice calf Bolus`);
+    assert.doesNotMatch(enVal, /bolus/i, `EN key "${k}" should not name the Practice calf Bolus`);
+  }
 });

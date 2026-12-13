@@ -105,10 +105,9 @@ export type Route =
   | { page: 'glossary' }
   | { page: 'review' }
   | { page: 'review-session' }
-  | { page: 'quests' }
-  | { page: 'league' }
   | { page: 'practice'; id?: string }
   | { page: 'about' }
+  | { page: 'demo-sort' }
   | { page: 'book'; id: string };
 
 const BOOK_ID = /^[a-z]+\/[a-z0-9-]+$/;
@@ -128,10 +127,10 @@ export function parseHash(hash: string): Route {
       return { page: 'library', ...(q.get('s') ? { source: q.get('s')! } : {}), ...(q.has('all') ? { all: true } : {}) };
     case 'glossary': return { page: 'glossary' };
     case 'review': return seg[1] === 'session' ? { page: 'review-session' } : { page: 'review' };
-    case 'quests': return { page: 'quests' };
-    case 'league': return { page: 'league' };
+    case 'quests': case 'league': return { page: 'home' };
     case 'practice': case 'station': return { page: 'practice', ...(seg[1] ? { id: seg[1] } : {}) };
     case 'about': return { page: 'about' };
+    case 'demo': return seg[1] === 'sort' ? { page: 'demo-sort' } : { page: 'home' };
     // Прежние адреса старого приложения: книга, тест по книге, термины книги.
     case 'book': case 'terms': return BOOK_ID.test(rest(1)) ? { page: 'book', id: rest(1) } : { page: 'home' };
     case 'test': return seg[1] === 'book' && BOOK_ID.test(rest(2)) ? { page: 'book', id: rest(2) } : { page: 'review' };
@@ -156,6 +155,7 @@ export const href = {
   league: '#/league',
   practice: (id?: string) => `#/practice${id ? `/${id}` : ''}`,
   about: '#/about',
+  demoSort: '#/demo/sort',
 };
 
 /** Старые адреса вида `?book=<id>` и `?course=&lesson=` превращаются в адрес нового сайта. */
@@ -174,4 +174,11 @@ export function plural(n: number, one: string, few: string, many: string): strin
   if (m10 === 1 && m100 !== 11) return one;
   if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
   return many;
+}
+
+/** Включён ли dev-флаг вида `?flag=1` (доступен строго в dev-режиме сборки). */
+export function isDevToolEnabled(flag: string, isDev: boolean, searchAndHash: string): boolean {
+  if (!isDev) return false;
+  const escaped = flag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`[?&]${escaped}=1(?:[&#]|$)`).test(searchAndHash);
 }

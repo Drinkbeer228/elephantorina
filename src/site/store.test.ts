@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ALL_QUESTS_BONUS_XP, COMBO_BONUS, LESSON_PASS_PCT, LESSON_XP, PERFECT_BONUS, QUEST_XP_REWARD, REPEAT_PERFECT_BONUS, REPEAT_XP,
-  claimQuestRewards, completeLesson, completeReviewSession, dayKey, dueForReview, emptyProgress,
-  lessonXp, migrateLegacy, mistakeCount, parseProgress, recordAnswer, streak, visitLesson,
+  ALL_QUESTS_BONUS_XP, COMBO_BONUS, LESSON_PASS_PCT, LESSON_XP, PERFECT_BONUS, PROGRESS_KEY, QUEST_XP_REWARD,
+  REPEAT_PERFECT_BONUS, REPEAT_XP, TRAINER_PROGRESS_KEY,
+  claimQuestRewards, clearLegacyTrainerProgress, completeLesson, completeReviewSession, dayKey, dueForReview, emptyProgress,
+  lessonXp, loadProgress, migrateLegacy, migrateTrainerProgress, mistakeCount, parseProgress, recordAnswer, recordTrainerScore,
+  streak, visitLesson,
 } from './store';
-import { legacySearchToHash, optionOrder, parseHash, plural, termPairRounds, termQuestions } from './logic';
+import { isDevToolEnabled, legacySearchToHash, optionOrder, parseHash, plural, termPairRounds, termQuestions } from './logic';
 import type { Term } from '../content-model/types';
 
 const T0 = new Date('2026-12-01T10:00:00Z');
@@ -83,6 +85,9 @@ test('адреса: новые, прежние (книга, тест по кни
   assert.deepEqual(parseHash('#/test/book/anatomy/muscular-hydrostat-and-trunk-biomechanics?mode=exam'), { page: 'book', id: 'anatomy/muscular-hydrostat-and-trunk-biomechanics' });
   assert.deepEqual(parseHash('#/book/anatomy/x'), { page: 'book', id: 'anatomy/x' });
   assert.deepEqual(parseHash('#/station'), { page: 'practice' });
+  assert.deepEqual(parseHash('#/league'), { page: 'home' });
+  assert.deepEqual(parseHash('#/quests'), { page: 'home' });
+  assert.deepEqual(parseHash('#/review'), { page: 'review' });
   assert.deepEqual(parseHash('#/что-то'), { page: 'home' });
   assert.equal(legacySearchToHash('?book=anatomy/x'), '#/book/anatomy/x');
   assert.equal(legacySearchToHash('?book=%D0%B1%D0%B5%D0%B7'), null);
@@ -256,4 +261,84 @@ test('разбиение терминов на раунды пар и маршр
   const five = Array.from({ length: 5 }, (_, i) => ({ id: String(i), term: `T${i}`, definition: `D${i}` }));
   const rounds = termPairRounds(five, 4);
   assert.deepEqual(rounds.map((r) => r.length), [3, 2]);
+});
+
+test('dev-редакторы (?calibrate=1, ?editSlots=1) включаются только в dev-режиме', () => {
+  assert.equal(isDevToolEnabled('calibrate', false, '?calibrate=1#/practice/atlas'), false);
+  assert.equal(isDevToolEnabled('editSlots', false, '#/practice/find?editSlots=1'), false);
+  assert.equal(isDevToolEnabled('calibrate', true, '?calibrate=1#/practice/atlas'), true);
+  assert.equal(isDevToolEnabled('calibrate', true, '?lang=ru&calibrate=1#/practice/atlas'), true);
+  assert.equal(isDevToolEnabled('editSlots', true, '#/practice/find?editSlots=1&x=2'), true);
+  assert.equal(isDevToolEnabled('calibrate', true, '?calibrate=10#/practice/atlas'), false);
+  assert.equal(isDevToolEnabled('calibrate', true, '?calibrate=0#/practice/atlas'), false);
+});
+
+test('результаты практикумов киперов сохраняются в Progress с защитой лучшего балла', () => {
+  const t1 = new Date('2026-12-01T10:00:00.000Z');
+  const t2 = new Date('2026-12-02T10:00:00.000Z');
+  const t3 = new Date('2026-12-03T10:00:00.000Z');
+
+  let p = recordTrainerScore(emptyProgress(), 'ethogram-body-signals', 80, t1);
+  assert.deepEqual(p.trainers?.['ethogram-body-signals'], { score: 80, at: t1.toISOString() });
+
+  // Более слабая попытка не перезаписывает лучший результат
+  p = recordTrainerScore(p, 'ethogram-body-signals', 40, t2);
+  assert.deepEqual(p.trainers?.['ethogram-body-signals'], { score: 80, at: t1.toISOString() });
+
+  // Более сильная попытка обновляет лучший результат и дату
+  p = recordTrainerScore(p, 'ethogram-body-signals', 100, t3);
+  assert.deepEqual(p.trainers?.['ethogram-body-signals'], { score: 100, at: t3.toISOString() });
+
+  // Ограничение диапазона 0..100 и поддержка 0%
+  p = recordTrainerScore(p, 'pc-rotation-safety', 0, t1);
+  assert.equal(p.trainers?.['pc-rotation-safety']?.score, 0);
+  p = recordTrainerScore(p, 'coprology-diet-diagnostics', 140, t1);
+  assert.equal(p.trainers?.['coprology-diet-diagnostics']?.score, 100);
+});
+
+test('безопасная миграция elephantorina.trainers.v1 в slonolingo.progress.v1 и перенос профиля', () => {
+  const storeMap = new Map<string, string>();
+  const mockStorage = {
+    getItem: (k: string) => storeMap.get(k) ?? null,
+    setItem: (k: string, v: string) => { storeMap.set(k, v); },
+    removeItem: (k: string) => { storeMap.delete(k); },
+  };
+
+  const existing = completeLesson(emptyProgress(), 'lsn:a', 'c', 100, T0);
+  const existingWithTrainer = recordTrainerScore(existing, 'pc-rotation-safety', 60, T0);
+  storeMap.set(PROGRESS_KEY, JSON.stringify({ ...existingWithTrainer, player: { id: 'p1', name: 'Test', avatar: 0 } }));
+  storeMap.set(
+    TRAINER_PROGRESS_KEY,
+    JSON.stringify({
+      'ethogram-body-signals': { score: 80, at: '2026-11-20T12:00:00.000Z' },
+      'pc-rotation-safety': { score: 40, at: '2026-11-19T12:00:00.000Z' },
+      'unknown-trainer': { score: 99, at: '2026-11-19T12:00:00.000Z' },
+    }),
+  );
+
+  const loaded = loadProgress(mockStorage);
+  assert.equal(loaded.trainersMigrated, true);
+  assert.equal(loaded.lessons['lsn:a']?.done, true, 'прогресс уроков не потерян');
+  assert.equal(loaded.xp, LESSON_XP, 'XP не потерян');
+  assert.equal(loaded.trainers?.['ethogram-body-signals']?.score, 80, 'старый результат перенесён');
+  assert.equal(loaded.trainers?.['pc-rotation-safety']?.score, 60, 'более высокий новый результат не перезаписан старым');
+  assert.equal(Object.keys(loaded.trainers ?? {}).length, 2, 'неизвестные id отфильтрованы');
+
+  // Перенесённое состояние сохранено в slonolingo.progress.v1 и переживает перенос профиля (parseProgress)
+  const persistedRaw = storeMap.get(PROGRESS_KEY) ?? null;
+  assert.ok(persistedRaw);
+  const transferred = parseProgress(persistedRaw);
+  assert.deepEqual(transferred.trainers, loaded.trainers);
+  assert.equal(transferred.trainersMigrated, true);
+
+  // Повреждённый JSON в старом ключе не ломает загрузку
+  const broken = migrateTrainerProgress(emptyProgress(), '{не json');
+  assert.equal(broken.moved, 0);
+  assert.equal(broken.progress.trainersMigrated, true);
+
+  // Сброс очищает старый ключ и не воскрешает удалённый прогресс после перезагрузки
+  clearLegacyTrainerProgress(mockStorage);
+  storeMap.set(PROGRESS_KEY, JSON.stringify({ v: 1, lessons: {}, ex: {}, migrated: true, trainersMigrated: true }));
+  const afterReset = loadProgress(mockStorage);
+  assert.equal(afterReset.trainers, undefined);
 });

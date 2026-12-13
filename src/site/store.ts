@@ -8,12 +8,20 @@ import { ALIASES } from './aliases';
 import { normalizeProgress } from './progressAliases';
 import type { ResolvedAliases } from '../content-model/aliases';
 import {
-  applyCalfCare, decayCalf, defaultCalfState, normalizeCalfState,
-  type CalfFeedId, type CalfSceneKind, type CalfState,
+  applyCalfVisit, defaultCalfState, normalizeCalfState,
+  type CalfState,
 } from './calf';
+import {
+  TRAINERS,
+  TRAINER_PROGRESS_KEY,
+  type TrainerId,
+  type TrainerProgressMap,
+  type TrainerRecord,
+} from '../practice/trainers';
 
 export const PROGRESS_KEY = 'slonolingo.progress.v1';
 export const LEGACY_PROGRESS_KEY = 'elephantorina.progress.v2';
+export { TRAINER_PROGRESS_KEY };
 
 export interface ExRecord {
   /** Курс (slug), в котором лежит упражнение: нужен, чтобы подгрузить его при повторении. */
@@ -55,6 +63,10 @@ export interface Progress {
   player?: Player;
   /** Состояние слонёнка в разделе «Практика». */
   calf?: CalfState;
+  /** Лучшие результаты практикумов для киперов (0–100). */
+  trainers?: TrainerProgressMap;
+  /** Результаты практикумов из отдельного ключа `elephantorina.trainers.v1` уже перенесены. */
+  trainersMigrated?: boolean;
   /** Прежний прогресс старого приложения уже перенесён. */
   migrated?: boolean;
   /** Ревизия карты совместимости id (content/id-aliases.json), по которой прогресс нормализован последний раз. Справочное поле: нормализация идемпотентна и от него не зависит. */
@@ -65,6 +77,22 @@ export interface Progress {
 
 export const emptyProgress = (): Progress => ({ v: 1, lessons: {}, ex: {} });
 
+const KNOWN_TRAINER_IDS = new Set<string>(TRAINERS.map((tr) => tr.id));
+
+function normalizeTrainerRecords(raw: unknown): TrainerProgressMap {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out: TrainerProgressMap = {};
+  for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (!KNOWN_TRAINER_IDS.has(id) || !value || typeof value !== 'object' || Array.isArray(value)) continue;
+    const rec = value as { score?: unknown; at?: unknown };
+    if (typeof rec.score !== 'number' || !Number.isFinite(rec.score)) continue;
+    const score = Math.max(0, Math.min(100, Math.round(rec.score)));
+    const at = typeof rec.at === 'string' && rec.at.trim() ? rec.at : new Date(0).toISOString();
+    out[id as TrainerId] = { score, at };
+  }
+  return out;
+}
+
 export function parseProgress(raw: string | null, aliases: ResolvedAliases = ALIASES): Progress {
   if (!raw) return emptyProgress();
   try {
@@ -72,6 +100,12 @@ export function parseProgress(raw: string | null, aliases: ResolvedAliases = ALI
     if (x && x.v === 1 && typeof x.lessons === 'object' && typeof x.ex === 'object') {
       const merged: Progress = { ...emptyProgress(), ...x };
       if (x.calf !== undefined) merged.calf = normalizeCalfState(x.calf);
+      if (x.trainers !== undefined) {
+        const norm = normalizeTrainerRecords(x.trainers);
+        if (Object.keys(norm).length > 0) merged.trainers = norm;
+        else delete merged.trainers;
+      }
+      if (x.trainersMigrated !== undefined) merged.trainersMigrated = !!x.trainersMigrated;
       return normalizeProgress(merged, aliases);
     }
   } catch {
@@ -236,36 +270,15 @@ export function claimQuestRewards(
 }
 
 export const CHEST_XP = 5;
-export const CALF_CARE_XP = REPEAT_XP;
 
-/** Обновляет потребности слонёнка по времени отсутствия (или инициализирует состояние при первом входе). */
-export function syncCalfDecay(p: Progress, now = new Date()): Progress {
-  const cur = p.calf ? normalizeCalfState(p.calf, now) : defaultCalfState(now);
-  const next = decayCalf(cur, now);
-  if (p.calf && next === cur) return p;
-  return { ...p, calf: next };
-}
-
-/** Завершает сценку ухода за слонёнком: обновляет потребности, стрик ухода, общую цель дня и XP. */
-export function completeCalfCare(
-  p: Progress,
-  scene: CalfSceneKind,
-  feedId?: CalfFeedId,
-  now = new Date(),
-): { progress: Progress; gained: number; shownFactIndex: number } {
-  const cur = p.calf ? normalizeCalfState(p.calf, now) : defaultCalfState(now);
-  const { state: nextCalf, shownFactIndex } = applyCalfCare(cur, scene, feedId, now);
-  const gain = CALF_CARE_XP;
-  const t = touch(p, now);
-  const k = dayKey(now);
-  const out = applyStreakFreezeMilestone({
-    ...p,
-    ...t,
-    calf: nextCalf,
-    xp: (p.xp ?? 0) + gain,
-    xpByDay: { ...(p.xpByDay ?? {}), [k]: (p.xpByDay?.[k] ?? 0) + gain },
-  }, now);
-  return { progress: out, gained: gain, shownFactIndex };
+/** Завершает сценку в уголке слонёнка: спокойно обновляет фазу взросления и счётчик фактов (без XP и серий). */
+export function completeCalfVisit(p: Progress): { progress: Progress; shownFactIndex: number } {
+  const cur = p.calf ? normalizeCalfState(p.calf) : defaultCalfState();
+  const { state: nextCalf, shownFactIndex } = applyCalfVisit(cur);
+  return {
+    progress: { ...p, calf: nextCalf },
+    shownFactIndex,
+  };
 }
 /** Сундук на пути: опыт выдаётся один раз. Серию не продлевает — это награда, а не занятие. */
 export function openChest(p: Progress, unitId: string, now = new Date()): Progress {
@@ -332,9 +345,83 @@ export function articleOpen(section: { lessons: string[] } | undefined, p: Progr
   return !section || section.lessons.every((id) => p.lessons[id]?.done);
 }
 
-export function loadProgress(storage: Pick<Storage, 'getItem'> | undefined = safe()): Progress {
+/** Сохраняет результат практикума киперов, не перезаписывая более высокий лучший результат. */
+export function recordTrainerScore(p: Progress, trainerId: TrainerId, score: number, now = new Date()): Progress {
+  const cleanScore = Number.isFinite(score) ? Math.max(0, Math.min(100, Math.round(score))) : 0;
+  const prev = p.trainers?.[trainerId];
+  const best = prev ? Math.max(prev.score, cleanScore) : cleanScore;
+  const at = prev && prev.score > cleanScore ? prev.at : now.toISOString();
+  return {
+    ...p,
+    trainers: {
+      ...(p.trainers ?? {}),
+      [trainerId]: { score: best, at },
+    },
+  };
+}
+
+/**
+ * Переносит результаты практикумов из прежнего ключа `elephantorina.trainers.v1`
+ * в единое хранилище `slonolingo.progress.v1`, сохраняя лучший балл (`Math.max`).
+ */
+export function migrateTrainerProgress(
+  p: Progress,
+  legacyRaw: string | null,
+): { progress: Progress; moved: number } {
+  let parsedLegacy: unknown = null;
+  if (legacyRaw) {
+    try {
+      parsedLegacy = JSON.parse(legacyRaw);
+    } catch {
+      parsedLegacy = null;
+    }
+  }
+  const legacy = normalizeTrainerRecords(parsedLegacy);
+  const existing = normalizeTrainerRecords(p.trainers);
+  const merged: TrainerProgressMap = { ...existing };
+  let moved = 0;
+  for (const [id, rec] of Object.entries(legacy) as [TrainerId, TrainerRecord][]) {
+    const cur = merged[id];
+    if (!cur || rec.score > cur.score) {
+      merged[id] = rec;
+      moved++;
+    }
+  }
+  const hasAny = Object.keys(merged).length > 0;
+  const next: Progress = {
+    ...p,
+    ...(hasAny ? { trainers: merged } : {}),
+    trainersMigrated: true,
+  };
+  if (!hasAny) delete next.trainers;
+  return { progress: next, moved };
+}
+
+/** Удаляет прежний ключ практикумов при полном сбросе прогресса, чтобы старые записи не перенеслись повторно. */
+export function clearLegacyTrainerProgress(storage: Pick<Storage, 'removeItem'> | undefined = safe()): void {
   try {
-    return parseProgress(storage?.getItem(PROGRESS_KEY) ?? null);
+    storage?.removeItem(TRAINER_PROGRESS_KEY);
+  } catch {
+    /* хранилище недоступно */
+  }
+}
+
+export function loadProgress(
+  storage: (Pick<Storage, 'getItem'> & Partial<Pick<Storage, 'setItem'>>) | undefined = safe(),
+): Progress {
+  try {
+    const p = parseProgress(storage?.getItem(PROGRESS_KEY) ?? null);
+    if (!p.trainersMigrated) {
+      const legacyRaw = storage?.getItem(TRAINER_PROGRESS_KEY) ?? null;
+      if (legacyRaw) {
+        const { progress: migrated, moved } = migrateTrainerProgress(p, legacyRaw);
+        if (moved > 0 && storage?.setItem) {
+          saveProgress(migrated, { setItem: storage.setItem.bind(storage) });
+        }
+        return migrated;
+      }
+    }
+    return p;
   } catch {
     return emptyProgress();
   }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { ATLAS, clampView, hotspotsBlock, toPercent } from './atlas';
+import { ATLAS, adjacentZoneId, clampView, hotspotsBlock, toPercent } from './atlas';
 
 test('every picture exists and every zone has a point for every species', () => {
   const images = [...ATLAS.species.map((s) => s.image), ...ATLAS.zones.flatMap((z) => (z.deeper.insetImage ? [z.deeper.insetImage] : []))];
@@ -21,4 +21,15 @@ test('zoom stays within limits and the drawing cannot be dragged away', () => {
 test('calibration gives percents and a block ready to paste', () => {
   assert.deepEqual(toPercent(150, 90, { left: 50, top: 40, width: 400, height: 200 }), { x: 25, y: 25 });
   assert.match(hotspotsBlock('forest', { head: { x: 1, y: 2 } }), /"head": \{ "x": 1, "y": 2 \}/);
+});
+
+test('adjacentZoneId cycles forward/backward with wrap-around and respects filtered subsets', () => {
+  const keyZones = ATLAS.zones.filter((z) => z.isKeyDifference);
+  assert.ok(keyZones.length >= 2);
+  assert.equal(adjacentZoneId([], null, 1), null);
+  assert.equal(adjacentZoneId(keyZones, null, 1), keyZones[0]!.id);
+  assert.equal(adjacentZoneId(keyZones, null, -1), keyZones[keyZones.length - 1]!.id);
+  assert.equal(adjacentZoneId(keyZones, keyZones[0]!.id, 1), keyZones[1]!.id);
+  assert.equal(adjacentZoneId(keyZones, keyZones[0]!.id, -1), keyZones[keyZones.length - 1]!.id);
+  assert.equal(adjacentZoneId(keyZones, keyZones[keyZones.length - 1]!.id, 1), keyZones[0]!.id);
 });

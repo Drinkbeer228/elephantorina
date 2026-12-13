@@ -17,12 +17,22 @@ export const numbersIn = (s: string): string[] => s.match(/\d+(?:[.,]\d+)?/g) ??
 /** Минимальная длина цитаты: короткая находится где угодно и ничего не подтверждает. */
 export const MIN_QUOTE = 20;
 
-export type SupportCode = 'taught_unknown_exercise' | 'taught_card_missing' | 'taught_no_quote' | 'taught_quote_short' | 'taught_quote_not_in_card' | 'taught_number_missing';
+export type SupportCode =
+  | 'taught_unknown_exercise'
+  | 'taught_card_missing'
+  | 'taught_no_quote'
+  | 'taught_quote_short'
+  | 'taught_quote_not_in_card'
+  | 'taught_number_missing'
+  | 'taught_sort_card_missing'
+  | 'taught_sort_card_unknown';
 export interface SupportProblem { code: SupportCode; exerciseId: string; message: string }
 
-/** Текст правильного ответа (у разбора случая — всех верных вариантов). */
+/** Текст правильного ответа (у разбора случая — всех верных вариантов, у сортировки — тексты карточек). */
 export function correctText(e: Exercise): string {
-  return e.type === 'single_choice' ? e.options[e.correct_index] ?? '' : e.options.filter((o) => o.correct).map((o) => o.text).join(' ');
+  if (e.type === 'single_choice') return e.options[e.correct_index] ?? '';
+  if (e.type === 'case_decision') return e.options.filter((o) => o.correct).map((o) => o.text).join(' ');
+  return e.cards.map((c) => c.text).join(' ');
 }
 
 /** Ошибки в подтверждениях одного урока. Пустой список — все записанные подтверждения настоящие. */
@@ -34,6 +44,38 @@ export function checkSupport(lesson: Lesson, exById: Map<string, Exercise>): Sup
     const e = exById.get(id);
     if (!e || !lesson.exercise_ids.includes(id)) { p('taught_unknown_exercise', 'подтверждение есть, а задания нет в этом уроке'); continue; }
     if (!refs.length) { p('taught_no_quote', 'у подтверждения нет цитаты'); continue; }
+    if (e.type === 'sort') {
+      const sortCardsById = new Map(e.cards.map((c) => [c.id, c]));
+      const quotedByCard = new Map<string, string>();
+      for (const r of refs) {
+        if (!r.card_id || !sortCardsById.has(r.card_id)) {
+          p('taught_sort_card_unknown', `подтверждение ссылается на неизвестную карточку сортировки «${r.card_id ?? ''}»`);
+          continue;
+        }
+        const card = cards[r.card];
+        if (!card) { p('taught_card_missing', `карточка «${r.card_id}»: нет вводной карточки ${r.card}`); continue; }
+        const q = normQuote(r.quote);
+        if (q.length < MIN_QUOTE) { p('taught_quote_short', `карточка «${r.card_id}»: цитата короче ${MIN_QUOTE} знаков`); continue; }
+        if (!normQuote(`${card.heading} ${card.body}`).includes(q)) {
+          p('taught_quote_not_in_card', `карточка «${r.card_id}»: цитаты нет во вводной карточке ${r.card}: «${r.quote.slice(0, 60)}»`);
+          continue;
+        }
+        quotedByCard.set(r.card_id, `${quotedByCard.get(r.card_id) ?? ''} ${q}`);
+      }
+      for (const sc of e.cards) {
+        const quoted = quotedByCard.get(sc.id);
+        if (!quoted) {
+          p('taught_sort_card_missing', `у карточки сортировки «${sc.id}» нет подтверждения во вводных карточках`);
+          continue;
+        }
+        const have = new Set(numbersIn(quoted));
+        const lacking = numbersIn(sc.text).filter((n) => !have.has(n));
+        if (lacking.length) {
+          p('taught_number_missing', `в карточке сортировки «${sc.id}» есть число ${lacking.join(', ')}, а в цитате его нет`);
+        }
+      }
+      continue;
+    }
     let quoted = '';
     let ok = true;
     for (const r of refs) {

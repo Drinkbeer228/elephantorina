@@ -1,5 +1,5 @@
 /** Атлас тела слона: данные, тексты (только по-русски) и расчёты для масштаба и разметки точек. Материал — черновик. */
-import data from './elephantAtlasData.json';
+import data from '../site/atlas/elephantAtlasData.json';
 
 export type SpeciesId = 'savanna' | 'forest' | 'asian';
 export interface Point { x: number; y: number }
@@ -29,12 +29,24 @@ export const ATLAS_TEXT = {
   diff: 'Отличия 3 видов',
   close: 'Закрыть',
   enlarge: 'Увеличить рисунок',
+  zones: 'Зоны тела',
+  prevZone: 'Предыдущая зона',
+  nextZone: 'Следующая зона',
+  closeLightbox: 'Закрыть увеличенный рисунок',
   calibrate: 'Разметка: выберите зону и нажмите на рисунке, где должна быть точка.',
   copy: 'Скопировать точки',
   copied: 'Скопировано',
 } as const;
 
 export interface View { scale: number; x: number; y: number }
+
+/** Соседняя зона по кругу (вперёд/назад) с учётом текущего фильтра. */
+export function adjacentZoneId(zones: readonly { id: string }[], currentId: string | null, delta: 1 | -1): string | null {
+  if (!zones.length) return null;
+  const idx = currentId ? zones.findIndex((z) => z.id === currentId) : -1;
+  if (idx < 0) return (delta > 0 ? zones[0] : zones[zones.length - 1])!.id;
+  return zones[(idx + delta + zones.length) % zones.length]!.id;
+}
 
 /** Масштаб от 1 до 4; сдвиг такой, чтобы рисунок всегда закрывал всё окно. */
 export function clampView(v: View, width: number, height: number, max = 4): View {

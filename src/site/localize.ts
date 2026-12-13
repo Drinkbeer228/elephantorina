@@ -32,7 +32,14 @@ export function locLesson(l: SiteLesson, ov: CourseOverlay | null): Loc<{ title:
 
 export type LocExercise =
   | { kind: 'choice'; prompt: string; options: string[]; explanation: string; notes: (string | null)[] }
-  | { kind: 'case'; title: string; situation: string; options: { text: string; feedback: string }[] };
+  | { kind: 'case'; title: string; situation: string; options: { text: string; feedback: string }[] }
+  | {
+      kind: 'sort';
+      prompt: string;
+      categories: { id: string; label: string }[];
+      cards: { id: string; text: string; category_id: string; feedback: string; image?: { file: string; alt: string } }[];
+      explanation?: string;
+    };
 
 export function locExercise(e: Exercise, ov: CourseOverlay | null): Loc<LocExercise> {
   const it = ov?.exercises[e.id];
@@ -42,10 +49,48 @@ export function locExercise(e: Exercise, ov: CourseOverlay | null): Loc<LocExerc
     if (!t || !t.prompt || t.options?.length !== e.options.length) return { text: orig, translated: false };
     return { text: { kind: 'choice', prompt: t.prompt, options: t.options, explanation: t.explanation ?? e.explanation, notes: t.option_notes ?? orig.notes }, translated: true, tstatus: it!.status };
   }
-  const orig: LocExercise = { kind: 'case', title: e.title, situation: e.situation, options: e.options.map((o) => ({ text: o.text, feedback: o.feedback })) };
-  const t = it?.text as { title?: string; situation?: string; options?: { text: string; feedback: string }[] } | undefined;
-  if (!t || !t.situation || t.options?.length !== e.options.length) return { text: orig, translated: false };
-  return { text: { kind: 'case', title: t.title ?? e.title, situation: t.situation, options: t.options }, translated: true, tstatus: it!.status };
+  if (e.type === 'case_decision') {
+    const orig: LocExercise = { kind: 'case', title: e.title, situation: e.situation, options: e.options.map((o) => ({ text: o.text, feedback: o.feedback })) };
+    const t = it?.text as { title?: string; situation?: string; options?: { text: string; feedback: string }[] } | undefined;
+    if (!t || !t.situation || t.options?.length !== e.options.length) return { text: orig, translated: false };
+    return { text: { kind: 'case', title: t.title ?? e.title, situation: t.situation, options: t.options }, translated: true, tstatus: it!.status };
+  }
+  const orig: LocExercise = {
+    kind: 'sort',
+    prompt: e.prompt,
+    categories: e.categories.map((c) => ({ id: c.id, label: c.label })),
+    cards: e.cards.map((c) => ({ id: c.id, text: c.text, category_id: c.category_id, feedback: c.feedback, ...(c.image ? { image: c.image } : {}) })),
+    ...(e.explanation ? { explanation: e.explanation } : {}),
+  };
+  const t = it?.text as {
+    prompt?: string;
+    categories?: { id: string; label: string }[];
+    cards?: { id: string; text: string; feedback: string; image_alt?: string }[];
+    explanation?: string;
+  } | undefined;
+  const catsMatch = t?.categories?.length === e.categories.length && e.categories.every((c, i) => t!.categories![i]?.id === c.id && !!t!.categories![i]?.label?.trim());
+  const cardsMatch = t?.cards?.length === e.cards.length && e.cards.every((c, i) => t!.cards![i]?.id === c.id && !!t!.cards![i]?.text?.trim() && !!t!.cards![i]?.feedback?.trim());
+  if (!t || !t.prompt?.trim() || !catsMatch || !cardsMatch) return { text: orig, translated: false };
+  return {
+    text: {
+      kind: 'sort',
+      prompt: t.prompt,
+      categories: t.categories!,
+      cards: e.cards.map((c, i) => {
+        const tc = t.cards![i]!;
+        return {
+          id: c.id,
+          text: tc.text,
+          category_id: c.category_id,
+          feedback: tc.feedback,
+          ...(c.image ? { image: { file: c.image.file, alt: tc.image_alt ?? c.image.alt } } : {}),
+        };
+      }),
+      ...(e.explanation ? { explanation: t.explanation ?? e.explanation } : {}),
+    },
+    translated: true,
+    tstatus: it!.status,
+  };
 }
 
 export function locTerm(t: Term, ov: { terms?: CourseOverlay['terms'] } | Record<string, TItem<{ term: string; definition: string }>> | null): Loc<{ term: string; definition: string }> {

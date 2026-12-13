@@ -3,8 +3,6 @@ import type { CSSProperties } from 'react';
 export interface CalfArtProps {
   /** Фаза роста 0..3. */
   phase: number;
-  /** Грустный при нуле любой потребности. */
-  sad?: boolean;
   /** Временная анимация радости/отклика. */
   excited?: boolean;
   /** Количество мыльных пузырей при купании. */
@@ -31,13 +29,12 @@ function pivot(x: number, y: number): CSSProperties {
 }
 
 /**
- * Азиатский слонёнок Болюс в стилистике Bolus.tsx / SavannaArt.tsx:
+ * Азиатский слонёнок в уголке наблюдения (отдельный персонаж, не Болюс с экрана «Путь»):
  * два лобных бугра, округлые уши, один пальцевидный вырост на кончике хобота.
  * TODO: при необходимости заменить на финальные иллюстрации художника.
  */
 export function CalfArt({
   phase,
-  sad = false,
   excited = false,
   bubbles = 0,
   hearts = 0,
@@ -45,7 +42,7 @@ export function CalfArt({
   className = '',
 }: CalfArtProps) {
   const s = SCALE_BY_PHASE[Math.max(0, Math.min(3, phase))] ?? 1;
-  const stateCls = excited ? ' is-excited' : sad ? ' is-sad' : ' is-happy';
+  const stateCls = excited ? ' is-excited' : ' is-happy';
 
   return (
     <span className={`calf-art${stateCls}${className ? ` ${className}` : ''}`} aria-hidden="true">
@@ -113,40 +110,29 @@ export function CalfArt({
             {/* Хобот с одним пальцевидным выростом на кончике */}
             <g className="calf-trunk" style={pivot(56, 84)}>
               <path
-                d={sad
-                  ? 'M56 82 C46 94, 46 112, 52 120'
-                  : excited
-                    ? 'M56 82 C42 78, 36 62, 46 54'
-                    : 'M56 82 C44 92, 42 108, 50 112 C54 114, 57 110, 55 107'}
+                d={excited
+                  ? 'M56 82 C42 78, 36 62, 46 54'
+                  : 'M56 82 C44 92, 42 108, 50 112 C54 114, 57 110, 55 107'}
                 stroke={OUTLINE}
                 strokeWidth="12"
                 strokeLinecap="round"
               />
               <path
-                d={sad
-                  ? 'M56 82 C46 94, 46 112, 52 120'
-                  : excited
-                    ? 'M56 82 C42 78, 36 62, 46 54'
-                    : 'M56 82 C44 92, 42 108, 50 112 C54 114, 57 110, 55 107'}
+                d={excited
+                  ? 'M56 82 C42 78, 36 62, 46 54'
+                  : 'M56 82 C44 92, 42 108, 50 112 C54 114, 57 110, 55 107'}
                 stroke={BODY}
                 strokeWidth="6.8"
                 strokeLinecap="round"
               />
             </g>
 
-            {/* Глаз и выражение */}
-            {sad ? (
-              <g>
-                <path d="M64 70 Q68 74 72 70" stroke={OUTLINE} strokeWidth="2.6" strokeLinecap="round" />
-                <path d="M63 64 L72 67" stroke={OUTLINE} strokeWidth="2" strokeLinecap="round" />
-              </g>
-            ) : (
-              <g>
-                <circle cx="68" cy="70" r="3.4" fill={OUTLINE} />
-                <circle cx="67" cy="68.8" r="1.1" fill="#fff" />
-                <ellipse cx="76" cy="78" rx="4" ry="2.2" fill={EAR_INNER} opacity="0.65" />
-              </g>
-            )}
+            {/* Глаз и спокойное выражение */}
+            <g>
+              <circle cx="68" cy="70" r="3.4" fill={OUTLINE} />
+              <circle cx="67" cy="68.8" r="1.1" fill="#fff" />
+              <ellipse cx="76" cy="78" rx="4" ry="2.2" fill={EAR_INNER} opacity="0.65" />
+            </g>
           </g>
         </g>
 

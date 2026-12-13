@@ -1036,18 +1036,6 @@ export function JungleScene({
             <stop offset="91%" stopColor="var(--jf-canopy-sil)" stopOpacity="0" />
             <stop offset="100%" stopColor="var(--jf-canopy-sil)" stopOpacity={isSavanna ? '0.2' : '0.34'} />
           </linearGradient>
-          <linearGradient id={`${uid}-vfade`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--bg)" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="var(--bg)" stopOpacity="0" />
-          </linearGradient>
-          {!compact && (
-            <linearGradient id={`${uid}-hfade`} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="var(--bg)" stopOpacity="0.88" />
-              <stop offset="3.5%" stopColor="var(--bg)" stopOpacity="0" />
-              <stop offset="96.5%" stopColor="var(--bg)" stopOpacity="0" />
-              <stop offset="100%" stopColor="var(--bg)" stopOpacity="0.88" />
-            </linearGradient>
-          )}
           {units?.map((u, idx) => (
             <linearGradient key={u.id} id={`${uid}-utint-${idx}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={u.color} stopOpacity="0" />
@@ -1065,7 +1053,7 @@ export function JungleScene({
           width={width}
           height={height}
           fill={hasTransition ? `url(#${uid}-base-bg)` : 'var(--jf-canopy-bg)'}
-          rx={compact ? 0 : 28}
+          rx={0}
         />
 
         {/* Water channel drawn underneath scalloped banks */}
@@ -1323,10 +1311,6 @@ export function JungleScene({
             </g>
           ))}
         </g>
-
-        {/* Soft edge fade into application canvas */}
-        {topFade && <rect x="0" y="0" width={width} height={42} fill={`url(#${uid}-vfade)`} />}
-        {!compact && <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-hfade)`} />}
       </svg>
     </div>
   );

@@ -13,7 +13,7 @@ import {
   saveBolusAnchors,
 } from './bolusLogic';
 import { loadChangelog, loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync, type ChangelogEntry, type ChangelogType } from './data';
-import { IconArrowLeft, IconBell, IconBook, IconCheck, IconChest, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
+import { IconArrowLeft, IconBell, IconBook, IconCheck, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
 import {
   biomeForCourse,
   resolveBiomePlan,
@@ -33,22 +33,20 @@ import { JungleScene } from './JungleScene';
 import { PathCharacter } from './PathCharacters';
 import { planPathCast, tagOnRightForNode } from './pathCast';
 import { clearedSeen, PATH_OBSTACLES, type ObstacleKind } from './pathObstacles';
-import { GoalBar, HubLinks, RankCard, WeekRow } from './Gamify';
-import { GOALS, goalOf } from './gamify';
-import { courseColor, unitProgress, openCourses } from './header';
-import { LottieScene } from './LottieScene';
+import { courseColor, openCourses } from './header';
 import { ModulePicker } from './ModulePicker';
 import { PlayerCard } from './Player';
+import { ReviewBlock } from './ReviewBlock';
 import { useT } from './i18n';
 import { href, unlockedLessons, unitReached } from './logic';
 import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle, stripStagePrefix } from './localize';
 import { Markup } from './md';
 import { setSoundEnabled, useSoundEnabled } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
-import { CHEST_XP, LESSON_XP, REPEAT_XP, mistakeCount, openChest, streak, type Progress as P } from './store';
+import { clearLegacyTrainerProgress, mistakeCount, type Progress as P } from './store';
 import { THEMES, setTheme, useTheme, type Theme } from './theme';
 import { isCourseUnlockedView, isLessonUnlockedView, useUnlockAll } from './unlockAll';
-import { CountsBar, ErrorBox, LangSwitch, Loading, Page, Sheet, StatusBadge, TransBadge } from './ui';
+import { ErrorBox, LangSwitch, Loading, Page, Sheet, StatusBadge, TransBadge } from './ui';
 
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
@@ -66,18 +64,17 @@ const CHANGELOG_TYPE_KEYS: Record<ChangelogType, 'changelog.type.content' | 'cha
 const sortChangelogItems = (items: ChangelogEntry[]) =>
   [...items].sort((a, b) => b.date.localeCompare(a.date));
 
-interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review' | 'chest'; lesson?: SiteLesson; done: boolean; locked: boolean }
+export interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review'; lesson?: SiteLesson; done: boolean; locked: boolean }
 
 /** Повторение раздела появляется, когда в пройденных уроках раздела набралось достаточно заданий. */
 const doneExercises = (u: SiteCourse['units'][number], p: P) => u.lessons.reduce((a, l) => a + (p.lessons[l.id]?.done ? l.exercises.length : 0), 0);
 const lessonIcon = (l: SiteLesson) => (l.exercises.length ? <IconStar /> : <IconBook />);
 
-function buildPathNodes(course: SiteCourse, p: P, shut: boolean, unlockAll = false): NodeInfo[] {
+export function buildPathNodes(course: SiteCourse, p: P, shut: boolean, unlockAll = false): NodeInfo[] {
   const openLessons = shut ? new Set<string>() : unlockedLessons(course, (id) => !!p.lessons[id]?.done).open;
   const out: NodeInfo[] = [];
   course.units.forEach((u, ui) => {
     const hasReview = u.lessons.reduce((a, l) => a + l.exercises.length, 0) >= REVIEW_MIN;
-    const chestAfter = u.lessons.length >= 2 ? Math.ceil(u.lessons.length / 2) : 0;
     const total = u.lessons.length + (hasReview ? 1 : 0);
     u.lessons.forEach((l, i) => {
       out.push({
@@ -90,11 +87,6 @@ function buildPathNodes(course: SiteCourse, p: P, shut: boolean, unlockAll = fal
         done: !!p.lessons[l.id]?.done,
         locked: !isLessonUnlockedView(openLessons, l.id, unlockAll),
       });
-      if (i + 1 === chestAfter) {
-        const opened = !!p.chests?.includes(u.id);
-        const ready = u.lessons.slice(0, chestAfter).every((x) => p.lessons[x.id]?.done);
-        out.push({ id: `chest:${u.id}`, unitIndex: ui, indexInUnit: i, unitTotal: total, kind: 'chest', done: opened, locked: !opened && !ready });
-      }
     });
     if (hasReview) {
       const done = !!p.lessons[`${REVIEW_PREFIX}${u.id}`]?.done;
@@ -198,7 +190,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     if (activeUi > 0) document.getElementById(c.value.units[activeUi]!.id)?.scrollIntoView({ block: 'start' });
   }, [c.state, chosen, unit]);
 
-  const [bolusOffscreen, setBolusOffscreen] = useState(false);
   const [jumpState, setJumpState] = useState<{ fromId: string; toId: string; key: string } | null>(null);
   const pathRootRef = useRef<HTMLDivElement | null>(null);
   const jungleWrapRef = useRef<HTMLDivElement | null>(null);
@@ -231,48 +222,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     () => resolveBiomePlan(courseSlug, unitCount),
     [courseSlug, unitCount],
   );
-
-  useEffect(() => {
-    if (!readyCourse) {
-      setBolusOffscreen(false);
-      return;
-    }
-    const root = pathRootRef.current;
-    if (!root || typeof IntersectionObserver === 'undefined') {
-      setBolusOffscreen(false);
-      return;
-    }
-    const anchorSelector = bolusPlacement.onNode
-      ? `[data-bolus-node="${CSS.escape(bolusPlacement.anchorId)}"]`
-      : '[data-bolus-start="1"]';
-    const anchor = root.querySelector<HTMLElement>(anchorSelector);
-    const target = anchor?.querySelector<HTMLElement>('.bolus-fig') ?? anchor;
-    if (!target) {
-      setBolusOffscreen(false);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry) setBolusOffscreen(!entry.isIntersecting);
-      },
-      { threshold: 0.05 },
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [readyCourse, chosen, bolusPlacement.onNode, bolusPlacement.anchorId]);
-
-  const scrollToBolus = () => {
-    const root = pathRootRef.current;
-    if (!root) return;
-    const selector = bolusPlacement.onNode
-      ? `[data-bolus-node="${CSS.escape(bolusPlacement.anchorId)}"]`
-      : '[data-bolus-start="1"]';
-    const target = root.querySelector<HTMLElement>(selector);
-    if (!target) return;
-    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-  };
   const castPlans = useMemo(() => {
     if (!readyCourse) return [];
     let castCursor = 0;
@@ -608,35 +557,34 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       {lang !== 'ru' && !ov && <p className="mut small fallback center">{t('fallback.note')}</p>}
       {/* Название курса для программ чтения с экрана: на экране его показывает шапка и навигатор разделов. */}
       <h1 className="sr-only" {...(ruTitle ? { lang: 'ru' } : {})}>{cm.text.title}</h1>
-      <div className="banner" style={{ ['--unit' as string]: activeColor }}>
-        <button type="button" className="banner-main" onClick={() => setPicking(true)} aria-haspopup="dialog" title={t('modules.open')}>
-          <span className="banner-kicker">
-            <span>{t('path.moduleSection', { m: moduleN, n: Math.max(0, activeUi) + 1 })}</span>
-            <IconChevronDown size={14} />
-          </span>
-          <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{stripStagePrefix(activeUt.text)}</span>
-        </button>
-        <div className="banner-actions">
-          {activeUnit.lessons.some((l) => isLessonUnlockedView(openLessons, l.id, unlockAll)) ? (
-            <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)}>
-              <IconGuidebook size={18} />
-              <span>{t('path.guidebook')}</span>
-            </a>
-          ) : (
-            <button type="button" className="banner-guide locked" disabled title={t('guide.locked')} aria-label={t('path.lockedAria', { title: t('path.guidebook') })}>
-              <IconLock size={18} />
-              <span>{t('path.guidebook')}</span>
-            </button>
-          )}
-          <button
-            type="button"
-            className="banner-whatsnew"
-            onClick={() => setWhatsNewOpen(true)}
-            aria-label={t('changelog.open')}
-            title={t('changelog.open')}
-          >
-            <IconBell size={18} />
+      <div className="banner-overlay">
+        <div className="banner" style={{ ['--unit' as string]: activeColor }}>
+          <button type="button" className="banner-main" onClick={() => setPicking(true)} aria-haspopup="dialog" title={t('modules.open')}>
+            <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{stripStagePrefix(activeUt.text)}</span>
+            <IconChevronDown size={16} />
           </button>
+          <div className="banner-actions">
+            {activeUnit.lessons.some((l) => isLessonUnlockedView(openLessons, l.id, unlockAll)) ? (
+              <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)}>
+                <IconGuidebook size={18} />
+                <span>{t('path.guidebook')}</span>
+              </a>
+            ) : (
+              <button type="button" className="banner-guide locked" disabled title={t('guide.locked')} aria-label={t('path.lockedAria', { title: t('path.guidebook') })}>
+                <IconLock size={18} />
+                <span>{t('path.guidebook')}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="banner-whatsnew"
+              onClick={() => setWhatsNewOpen(true)}
+              aria-label={t('changelog.open')}
+              title={t('changelog.open')}
+            >
+              <IconBell size={18} />
+            </button>
+          </div>
         </div>
       </div>
       {picking && <ModulePicker courses={man.value.courses} current={course.slug} onClose={() => setPicking(false)} />}
@@ -683,7 +631,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             units={jungleMetrics.units}
             width={jungleMetrics.width}
             height={jungleMetrics.height}
-            topFade
+            topFade={false}
           />
         )}
         {hasCourseBiome && biomeSegments.length > 1 && jungleMetrics.units.length === course.units.length &&
@@ -721,7 +669,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                   nextModuleTitle={isLast ? nm?.text.title : undefined}
                   nodes={segNodes} seps={segSeps} units={segUnits}
                   width={jungleMetrics.width} height={h}
-                  topFade={si === 0}
+                  topFade={false}
                 />
               </div>
             );
@@ -813,12 +761,12 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                   const isCur = current?.id === n.id;
                   const nodeCast = plan.nodes[i];
                   const isOpen = open === n.id;
-                  const title = n.kind === 'chest' ? t('path.chest') : n.kind === 'review' ? t('path.reviewTitle') : displayLessonTitle(n.lesson!, ov, n.indexInUnit, lang, t).text;
+                  const title = n.kind === 'review' ? t('path.reviewTitle') : displayLessonTitle(n.lesson!, ov, n.indexInUnit, lang, t).text;
                   const ruNode = false;
                   const go = href.lesson(course.slug, n.id);
                   const rec = p.lessons[n.id];
                   const tagOnRight = hasCourseBiome ? module1TagOnRight(off, nodeCast) : tagOnRightForNode(off, nodeCast);
-                  const nodeKindClass = n.kind === 'chest' ? `chest${n.done ? ' opened' : n.locked ? ' locked' : ' ready'}` : n.kind === 'review' ? (n.locked ? 'review locked' : 'review') : n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo';
+                  const nodeKindClass = n.kind === 'review' ? (n.locked ? 'review locked' : 'review') : n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo';
                   const isFirstNode = before + i === 0;
                   const isBolusStartHere = bolusPlacement.anchorId === BOLUS_START_ID;
                   const isBolusNodeHere = bolusPlacement.onNode && bolusPlacement.anchorId === n.id;
@@ -827,7 +775,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                   const obsOffset = obstacle
                     ? Math.round((off + (i + 1 < mine.length ? offsetAt(before + i + 1) : off)) / 2)
                     : 0;
-                  const showStars = !n.locked && n.done && (n.kind === 'lesson' || n.kind === 'review') && !!rec?.done;
+                  const showStars = !n.locked && n.done && !!rec?.done;
                   return (
                     <Fragment key={n.id}>
                       <div
@@ -859,7 +807,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                         {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
                         {isCur && <span className="ring"><i /></span>}
                         <button className={`node ${nodeKindClass}`} aria-label={n.locked ? t('path.lockedAria', { title }) : isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
-                          {n.kind === 'chest' ? <IconChest open={n.done} /> : n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : n.locked ? <IconLock /> : lessonIcon(n.lesson!)}
+                          {n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : n.locked ? <IconLock /> : lessonIcon(n.lesson!)}
                         </button>
                         {showStars && <Stars best={rec.best} />}
                         {isFirstNode && (
@@ -883,12 +831,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                         {isOpen && (
                           <div className={`pop${n.locked ? ' locked' : ''}`} id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
                             <h3 {...(ruNode ? { lang: 'ru' } : {})}>{title}</h3>
-                            {n.kind === 'chest' ? (
-                              <>
-                                <p className="sub">{n.done ? t('path.chestOpened') : n.locked ? t('path.chestLocked') : t('path.chestReady')}</p>
-                                {!n.done && <button type="button" className={`btn${n.locked ? ' locked-btn' : ''}`} disabled={n.locked} onClick={() => updateProgress((x) => openChest(x, u.id))}>{n.locked ? t('path.lockedBtn') : t('path.chestOpen', { n: CHEST_XP })}</button>}
-                              </>
-                            ) : n.locked ? (
+                            {n.locked ? (
                               <>
                                 <p className="sub">{t('path.locked')}</p>
                                 <button type="button" className="btn locked-btn" disabled>{t('path.lockedBtn')}</button>
@@ -902,7 +845,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                                       ? <>{t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal })} · <Stars5 value={rec.best / 20} size={13} /></>
                                       : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
                                 </p>
-                                <a className="btn" href={go}>{rec?.done ? t('path.againXp', { n: REPEAT_XP }) : t('path.startXp', { n: LESSON_XP })}</a>
+                                <a className="btn" href={go}>{rec?.done ? t('path.again') : t('path.start')}</a>
                               </>
                             )}
                           </div>
@@ -923,39 +866,17 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             aria-hidden="true"
           />
         )}
+        {next && nm ? (
+          <div className={`next-module-cta${hasBiomeTransition ? ' in-transition' : ''}`}>
+            <a className="btn next-module-pill" href={href.course(next.slug)} onClick={() => window.scrollTo(0, 0)}>{t('path.next')}</a>
+          </div>
+        ) : (
+          <div className="path-end center">
+            <PathCharacter role="reader" side="left" attitude="sit" variant="end" biome={courseBiome ?? 'jungle'} phase={11} />
+            <p className="mut small">{t('path.end')}</p>
+          </div>
+        )}
       </div>
-      {next && nm ? (
-        <div className={`next-module-cta${hasBiomeTransition ? ' in-transition' : ''}`}>
-          <a className="btn next-module-pill" href={href.course(next.slug)} onClick={() => window.scrollTo(0, 0)}>{t('path.next')}</a>
-        </div>
-      ) : (
-        <div className="path-end center">
-          <PathCharacter role="reader" side="left" attitude="sit" variant="end" biome={courseBiome ?? 'jungle'} phase={11} />
-          <p className="mut small">{t('path.end')}</p>
-        </div>
-      )}
-      {bolusOffscreen && (
-        <div className="to-bolus">
-          <button
-            type="button"
-            className="to-bolus-btn"
-            onClick={scrollToBolus}
-            aria-label={t('path.toBolus')}
-            title={t('path.toBolus')}
-          >
-            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-              <path d="M14 6.5 C13.5 3.6, 10.6 2.2, 8.8 3.6 C10.4 5.2, 12 5.6, 14 6.5 Z" fill="#2bb673" stroke="#2c3a47" strokeWidth="1" strokeLinejoin="round" />
-              <path d="M14 6.5 C14.5 3.6, 17.4 2.2, 19.2 3.6 C17.6 5.2, 16 5.6, 14 6.5 Z" fill="#4ade80" stroke="#2c3a47" strokeWidth="1" strokeLinejoin="round" />
-              <path d="M14 5.8 L14 8.2" stroke="#2c3a47" strokeWidth="1.5" strokeLinecap="round" />
-              <ellipse cx="14" cy="16.5" rx="7.6" ry="8.4" fill="#a8a093" stroke="#2c3a47" strokeWidth="1.7" />
-              <ellipse cx="12.2" cy="12.2" rx="3.2" ry="1.8" fill="#bfb7aa" opacity="0.7" />
-              <circle cx="11.5" cy="14.8" r="1.25" fill="#1e293b" />
-              <circle cx="16.5" cy="14.8" r="1.25" fill="#1e293b" />
-              <path d="M11.6 18.6 Q14 20.6 16.4 18.6" fill="none" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </button>
-        </div>
-      )}
     </div>
   );
 }
@@ -1168,35 +1089,23 @@ export function Profile() {
   const done = Object.values(p.lessons).filter((l) => l.done).length;
   const reset = () => {
     if (window.confirm(t('profile.resetConfirm'))) {
-      updateProgress((x) => ({ v: 1, lessons: {}, ex: {}, migrated: true, player: x.player }));
+      clearLegacyTrainerProgress();
+      updateProgress((x) => ({ v: 1, lessons: {}, ex: {}, migrated: true, trainersMigrated: true, player: x.player }));
     }
   };
   return (
-    <Page title={t('profile.title')} hideTitleOn="all">
+    <Page title={t('profile.title')} wide>
       <PlayerCard />
-      <div className="stat-grid">
-        <div className="stat"><b>{p.xp ?? 0}</b><span className="small mut">{t('profile.xp')}</span></div>
-        <div className="stat"><b>{streak(p)}</b><span className="small mut">{t('profile.streak')}</span></div>
+      <div className="stat-grid two">
         <div className="stat"><b>{done}</b><span className="small mut">{t('profile.lessons')}</span></div>
         <div className="stat"><b>{shown.state === 'ready' ? mistakeCount(p, shown.value) : 0}</b><span className="small mut">{t('profile.mistakes')}</span></div>
       </div>
       <div className="profile-grid">
         <div className="profile-overview">
-          <div className="profile-hero">
-            <LottieScene src="anim/chart.json" size={160} />
-            <div className="profile-hero-cards">
-              <RankCard xp={p.xp ?? 0} />
-              <GoalBar p={p} />
-            </div>
-          </div>
-          <WeekRow p={p} />
-          {(p.freezes ?? 0) > 0 && <p className="small" title={t('streak.freezeHint')}>❄ {t('streak.freeze', { n: p.freezes ?? 0 })}</p>}
-          <HubLinks />
+          <ReviewBlock />
         </div>
         <div className="profile-settings">
           <h2>{t('profile.settings')}</h2>
-          <div className="setrow"><span>{t('goal.pick')}</span>
-            <div className="opts-seg" role="group" aria-label={t('goal.pick')}>{GOALS.map((g) => <button key={g} className={g === goalOf(p) ? 'on' : ''} aria-pressed={g === goalOf(p)} onClick={() => updateProgress((x) => ({ ...x, goal: g }))}>{t('goal.opt', { n: g })}</button>)}</div></div>
           <div className="setrow"><span>{t('profile.lang')}</span><LangSwitch /></div>
           <div className="setrow"><span>{t('profile.sound')}</span>
             <div className="opts-seg" role="group" aria-label={t('profile.sound')}>
@@ -1208,7 +1117,6 @@ export function Profile() {
             <div className="opts-seg" role="group" aria-label={t('profile.theme')}>{THEMES.map((x: Theme) => <button key={x} className={x === theme ? 'on' : ''} aria-pressed={x === theme} onClick={() => setTheme(x)}>{t(THEME_KEYS[x])}</button>)}</div></div>
           <InstallHelp />
           <div className="setrow"><a href={href.about}>{t('profile.about')}</a></div>
-          <div className="setrow"><a href={href.practice()}>{t('profile.practice')}</a></div>
           {man.state === 'ready' && <p className="small mut">{t('profile.version', { v: man.value.version })}</p>}
           {changelog.state === 'ready' && changelog.value?.version?.date && changelog.value?.version?.hash && (
             <p className="small mut tabnum">{t('profile.build', { date: changelog.value.version.date, hash: changelog.value.version.hash })}</p>

@@ -59,6 +59,13 @@ export const IconMoon = ({ size = 18 }: { size?: number }) => (
   </S>
 );
 
+export const IconUser = ({ size = 18 }: { size?: number }) => (
+  <S size={size}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6" />
+  </S>
+);
+
 export const IconBell = ({ size = 18 }: { size?: number }) => (
   <S size={size}>
     <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />

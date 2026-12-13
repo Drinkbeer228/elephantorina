@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { WHO_ALT, WHO_ROUNDS, WHO_SPECIES, shuffled, whoVerdict } from '../practice/who';
-import { useT } from './i18n';
-import { Mascot } from './icons';
-import { href } from './logic';
-import { playBad, playFinish, playOk, playTap } from './sound';
-import { Page, Progress, StatusBadge } from './ui';
+import { WHO_ALT, WHO_ROUNDS, WHO_SPECIES, shuffled, whoVerdict } from '../../practice/who';
+import { useT } from '../i18n';
+import { Mascot } from '../icons';
+import { href } from '../logic';
+import { playBad, playFinish, playOk, playTap } from '../sound';
+import { Page, Progress, StatusBadge } from '../ui';
 
 export function WhoGame() {
   const { t } = useT();

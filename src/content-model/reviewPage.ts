@@ -26,16 +26,22 @@ function refs(rs: SourceRef[], byId: Map<string, Source>): string {
 }
 
 function exercise(e: Exercise, n: number, byId: Map<string, Source>): string {
-  const head = `<div class="ex" id="${esc(e.id)}"><div class="exh"><span class="num">${n}</span><span class="kind">${e.type === 'single_choice' ? 'Выбор ответа' : 'Разбор случая'}</span><code>${esc(e.id)}</code></div>`;
+  const kindLabel = e.type === 'single_choice' ? 'Выбор ответа' : e.type === 'case_decision' ? 'Разбор случая' : 'Распределение по категориям';
+  const head = `<div class="ex" id="${esc(e.id)}"><div class="exh"><span class="num">${n}</span><span class="kind">${kindLabel}</span><code>${esc(e.id)}</code></div>`;
   let body: string;
   if (e.type === 'single_choice') {
     body = `<div class="q">${esc(e.prompt)}</div><ol class="opts">${e.options
       .map((o, i) => `<li class="${i === e.correct_index ? 'ok' : 'no'}"><span class="mark ans">${i === e.correct_index ? '✓' : '✗'}</span><div>${esc(o)}${e.option_notes?.[i] ? `<div class="note ans">${esc(e.option_notes[i]!)}</div>` : ''}</div></li>`)
       .join('')}</ol><div class="expl ans"><b>Объяснение.</b> ${esc(e.explanation)}</div>`;
-  } else {
+  } else if (e.type === 'case_decision') {
     body = `<div class="case"><b>${esc(e.title)}.</b> ${esc(e.situation)}</div><ol class="opts">${e.options
       .map((o) => `<li class="${o.correct ? 'ok' : 'no'}"><span class="mark ans">${o.correct ? '✓' : '✗'}</span><div>${esc(o.text)}<div class="note ans">${esc(o.feedback)}</div></div></li>`)
       .join('')}</ol>`;
+  } else {
+    const catName = new Map(e.categories.map((c) => [c.id, c.label]));
+    body = `<div class="q">${esc(e.prompt)}</div><div class="mut">Категории: ${e.categories.map((c) => esc(c.label)).join(' · ')}</div><ol class="opts">${e.cards
+      .map((c) => `<li class="ok"><span class="mark ans">→</span><div>${esc(c.text)}<div class="note ans"><b>${esc(catName.get(c.category_id) ?? c.category_id)}.</b> ${esc(c.feedback)}</div></div></li>`)
+      .join('')}</ol>${e.explanation ? `<div class="expl ans"><b>Объяснение.</b> ${esc(e.explanation)}</div>` : ''}`;
   }
   const replaces = e.replaces?.length ? `<div class="mut">Заменяет старый черновик: ${e.replaces.map((r) => `<code>${esc(r)}</code>`).join(', ')}</div>` : '';
   return `${head}${body}${replaces}<details class="evid" open><summary>Источники и что они подтверждают</summary>${refs(e.source_refs, byId)}</details><label class="cm">Замечание<textarea data-id="${esc(e.id)}" placeholder="Ваше замечание к этому заданию"></textarea></label></div>`;

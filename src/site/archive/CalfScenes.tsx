@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { CALF_FEEDS, type CalfFeedId } from './calf';
+import { CALF_FEEDS, type CalfFeedId } from '../calf';
 import { CalfArt } from './CalfArt';
-import { useT } from './i18n';
-import { playOk, playTap } from './sound';
+import { useT } from '../i18n';
+import { playOk, playTap } from '../sound';
 
 const CHOP_TARGET = 3;
 
@@ -15,11 +15,9 @@ const FEED_COLORS: Record<CalfFeedId, string> = {
 
 export function FeedScene({
   phase,
-  sad,
   onDone,
 }: {
   phase: number;
-  sad: boolean;
   onDone: (feedId: CalfFeedId) => void;
 }) {
   const { t } = useT();
@@ -106,7 +104,7 @@ export function FeedScene({
     <div className="calf-scene-body">
       <h2>{t('calf.feed.bowlTitle')}</h2>
       <p className="mut">{t('calf.feed.bowlHint')}</p>
-      <CalfArt phase={phase} sad={sad} excited size={170} />
+      <CalfArt phase={phase} excited size={170} />
       <svg viewBox="0 0 140 64" width={140} height={64} aria-hidden="true">
         <ellipse cx="70" cy="30" rx="44" ry="12" fill={color} stroke="#2c3a47" strokeWidth="2" />
         <path d="M22 30 Q26 56 70 56 Q114 56 118 30 Z" fill="#b45309" stroke="#2c3a47" strokeWidth="2.5" />
@@ -122,11 +120,9 @@ const WASH_TARGET = 3;
 
 export function WashScene({
   phase,
-  sad,
   onDone,
 }: {
   phase: number;
-  sad: boolean;
   onDone: () => void;
 }) {
   const { t } = useT();
@@ -166,7 +162,7 @@ export function WashScene({
           ? t('calf.wash.soapHint', { done: count, total: WASH_TARGET })
           : t('calf.wash.rinseHint', { done: count, total: WASH_TARGET })}
       </p>
-      <CalfArt phase={phase} sad={sad} excited={step === 'rinse' && count > 0} bubbles={bubbles} size={185} />
+      <CalfArt phase={phase} excited={step === 'rinse' && count > 0} bubbles={bubbles} size={185} />
       {step === 'soap' ? (
         <button type="button" className="btn" onClick={lather}>
           {t('calf.wash.soapBtn', { done: count, total: WASH_TARGET })}
@@ -184,11 +180,9 @@ const BALL_TARGET = 3;
 
 export function PlayScene({
   phase,
-  sad,
   onDone,
 }: {
   phase: number;
-  sad: boolean;
   onDone: () => void;
 }) {
   const { t } = useT();
@@ -231,14 +225,14 @@ export function PlayScene({
     <div className="calf-scene-body">
       <h2>{t('calf.play.title')}</h2>
       <p className="mut">{t('calf.play.hint')}</p>
-      <CalfArt phase={phase} sad={sad} excited={bounced || ready} hearts={hearts} size={175} />
+      <CalfArt phase={phase} excited={bounced || ready} hearts={hearts} size={175} />
 
       <div className="calf-play-grid">
         <div className="calf-play-box">
           <b>{t('calf.play.ballTitle')}</b>
           <div
             className="calf-ball-arena"
-            onPointerUp={tossBall}
+            onClick={tossBall}
           >
             <button
               type="button"

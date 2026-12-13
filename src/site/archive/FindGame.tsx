@@ -1,18 +1,18 @@
 import { useState, type MouseEvent } from 'react';
-import { toPercent } from '../practice/atlas';
-import { FIND, FIND_TEXT as T, hits, nextSlot, quarter, type Slot } from '../practice/find';
-import { Confetti } from './fx';
-import { useT } from './i18n';
-import { href } from './logic';
-import { playBad, playOk, playTap } from './sound';
-import { Page, StatusBadge } from './ui';
-import { usePanZoom } from './usePanZoom';
+import { toPercent } from '../../practice/atlas';
+import { FIND, FIND_TEXT as T, hits, nextSlot, quarter, type Slot } from '../../practice/find';
+import { Confetti } from '../fx';
+import { useT } from '../i18n';
+import { href, isDevToolEnabled } from '../logic';
+import { playBad, playOk, playTap } from '../sound';
+import { Page, StatusBadge } from '../ui';
+import { usePanZoom } from '../usePanZoom';
 
 const url = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 export function FindGame() {
   const { t } = useT();
-  const [edit] = useState(() => /[?&]editSlots=1/.test(window.location.search + window.location.hash));
+  const [edit] = useState(() => isDevToolEnabled('editSlots', import.meta.env.DEV, window.location.search + window.location.hash));
   const [index, setIndex] = useState(() => nextSlot(FIND.slots.length, -1));
   const [slot, setSlot] = useState<Slot>(FIND.slots[index]!);
   const [found, setFound] = useState(false);

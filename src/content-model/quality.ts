@@ -2,7 +2,7 @@
  * Проверки качества заданий. Чистые функции: данные на входе, список замечаний на выходе.
  * Для черновиков (`draft`) замечания — отчёт; для `verified` ошибки (`error`) недопустимы.
  */
-import type { CaseDecision, Exercise, SingleChoice } from './types';
+import type { CaseDecision, Exercise, SingleChoice, SortExercise } from './types';
 
 export type Severity = 'error' | 'warning';
 
@@ -21,6 +21,10 @@ export const MAX_OPTIONS = 5;
 /** Доля заданий, где правильный вариант строго самый длинный: больше — набор «подсказывает». */
 export const LONGEST_SHARE_MAX = 0.5;
 export const LONGEST_SHARE_MIN_SAMPLE = 10;
+export const MIN_SORT_CATEGORIES = 2;
+export const MAX_SORT_CATEGORIES = 6;
+export const MIN_SORT_CARDS = 2;
+export const MAX_SORT_CARDS = 16;
 
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const ABSOLUTES = /(^|\s)(всегда|никогда|только|исключительно|абсолютно|полностью|любой|все)(\s|$)/iu;
@@ -91,8 +95,67 @@ export function checkCase(q: CaseDecision): Issue[] {
   return out;
 }
 
+export function checkSort(q: SortExercise): Issue[] {
+  const out: Issue[] = [];
+  if (!q.prompt?.trim()) out.push(issue('error', 'prompt_empty', 'пустая формулировка'));
+  const cats = Array.isArray(q.categories) ? q.categories : [];
+  if (cats.length < MIN_SORT_CATEGORIES || cats.length > MAX_SORT_CATEGORIES) {
+    out.push(issue('error', 'sort_categories_count', `категорий ${cats.length}, нужно от ${MIN_SORT_CATEGORIES} до ${MAX_SORT_CATEGORIES}`));
+  }
+  const catIds = new Set<string>();
+  const catLabels = new Set<string>();
+  for (const c of cats) {
+    if (!c.id?.trim()) out.push(issue('error', 'sort_category_empty', 'у категории пустой id'));
+    else if (catIds.has(c.id)) out.push(issue('error', 'sort_category_duplicate', `повторяющийся id категории: «${c.id}»`));
+    else catIds.add(c.id);
+    if (!c.label?.trim()) out.push(issue('error', 'sort_category_empty', 'пустое название категории'));
+    else {
+      const k = norm(c.label);
+      if (catLabels.has(k)) out.push(issue('error', 'sort_category_duplicate', `повторяющееся название категории: «${c.label.slice(0, 40)}»`));
+      catLabels.add(k);
+    }
+  }
+  const cards = Array.isArray(q.cards) ? q.cards : [];
+  if (cards.length < MIN_SORT_CARDS || cards.length > MAX_SORT_CARDS) {
+    out.push(issue('error', 'sort_cards_count', `карточек ${cards.length}, нужно от ${MIN_SORT_CARDS} до ${MAX_SORT_CARDS}`));
+  }
+  const cardIds = new Set<string>();
+  const cardTexts = new Set<string>();
+  const usedCats = new Set<string>();
+  for (const card of cards) {
+    if (!card.id?.trim()) out.push(issue('error', 'sort_card_empty', 'у карточки сортировки пустой id'));
+    else if (cardIds.has(card.id)) out.push(issue('error', 'sort_card_duplicate', `повторяющийся id карточки: «${card.id}»`));
+    else cardIds.add(card.id);
+    if (!card.text?.trim()) out.push(issue('error', 'sort_card_empty', `у карточки «${card.id}» пустой текст`));
+    else {
+      const k = norm(card.text);
+      if (cardTexts.has(k)) out.push(issue('error', 'sort_card_duplicate', `повторяющийся текст карточки: «${card.text.slice(0, 40)}»`));
+      cardTexts.add(k);
+    }
+    if (!catIds.has(card.category_id)) {
+      out.push(issue('error', 'sort_card_category_missing', `карточка «${card.id}» ссылается на несуществующую категорию «${card.category_id}»`));
+    } else {
+      usedCats.add(card.category_id);
+    }
+    if (!card.feedback?.trim()) out.push(issue('error', 'sort_feedback_missing', `у карточки «${card.id}» нет объяснения`));
+    if (card.image !== undefined) {
+      if (!card.image.file?.trim() || !card.image.alt?.trim()) {
+        out.push(issue('error', 'sort_image_invalid', `у иллюстрации карточки «${card.id}» должны быть заполнены file и alt`));
+      }
+    }
+  }
+  for (const c of cats) {
+    if (catIds.has(c.id) && !usedCats.has(c.id)) {
+      out.push(issue('warning', 'sort_category_unused', `в категорию «${c.label}» не попадает ни одна карточка`));
+    }
+  }
+  return out;
+}
+
 export function checkExercise(e: Exercise): Issue[] {
-  return e.type === 'single_choice' ? checkChoice(e) : checkCase(e);
+  if (e.type === 'single_choice') return checkChoice(e);
+  if (e.type === 'case_decision') return checkCase(e);
+  return checkSort(e);
 }
 
 /** Набор в целом: доля заданий, где верный вариант строго длиннее остальных. Только по заданиям с выбором. */
@@ -100,6 +163,7 @@ export function longestShare(exercises: Exercise[]): { share: number; n: number 
   let n = 0;
   let longest = 0;
   for (const e of exercises) {
+    if (e.type === 'sort') continue;
     const texts = e.type === 'single_choice' ? e.options : e.options.map((o) => o.text);
     const ci = e.type === 'single_choice' ? [e.correct_index] : e.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
     if (ci.length !== 1 || !texts[ci[0]]) continue;

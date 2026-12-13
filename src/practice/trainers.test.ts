@@ -196,3 +196,40 @@ test('sendTrainerCloseRequest отправляет postMessage({ type: "ers:clos
   assert.equal(ok, true);
   assert.deepEqual(calls, [{ msg: { type: 'ers:close-request' }, origin: 'https://station.local' }]);
 });
+
+test('длины вариантов ответа выровнены: правильный ответ нельзя угадать по объёму текста', () => {
+  let correctIsStrictLongest = 0;
+  for (const t of TRAINERS) {
+    for (const c of t.cases) {
+      const lens = c.options.map((o) => o.label.length);
+      const min = Math.min(...lens);
+      const max = Math.max(...lens);
+      assert.ok(
+        max / min <= 1.3,
+        `${t.id}/${c.id}: option length spread too wide (${min}..${max})`,
+      );
+      const correctLen = lens[c.correctIndex]!;
+      const maxDistractor = Math.max(...lens.filter((_, i) => i !== c.correctIndex));
+      if (correctLen > maxDistractor) correctIsStrictLongest++;
+    }
+  }
+  // Правильный вариант не доминирует как «всегда самый длинный» (меньше половины кейсов).
+  assert.ok(correctIsStrictLongest <= 7, `correct option is strictly longest in ${correctIsStrictLongest}/15 cases`);
+});
+
+test('перемешивание вариантов распределяет правильный ответ по разным позициям и меняется при повторе', async () => {
+  const { optionOrder } = await import('../site/logic');
+  const positions = new Set<number>();
+  let changedOnRetry = 0;
+  for (const t of TRAINERS) {
+    for (const c of t.cases) {
+      const order0 = optionOrder(`${t.id}:${c.id}`, c.options.length, 0);
+      const order1 = optionOrder(`${t.id}:${c.id}`, c.options.length, 1);
+      assert.deepEqual([...order0].sort((a, b) => a - b), c.options.map((_, i) => i));
+      positions.add(order0.indexOf(c.correctIndex));
+      if (order0.join(',') !== order1.join(',')) changedOnRetry++;
+    }
+  }
+  assert.ok(positions.has(0) && positions.has(1) && positions.has(2), `expected correct option across positions 0, 1, 2; got ${[...positions]}`);
+  assert.ok(changedOnRetry >= 8, `expected retry attempt to change option order in most cases, changed: ${changedOnRetry}`);
+});

@@ -135,7 +135,7 @@ export interface CourseOverlay {
   course?: TItem<Of<'course'>>;
   units: Record<string, TItem<Of<'unit'>>>;
   lessons: Record<string, TItem<Of<'lesson'>>>;
-  exercises: Record<string, TItem<Of<'choice'> | Of<'case'>>>;
+  exercises: Record<string, TItem<Of<'choice'> | Of<'case'> | Of<'sort'>>>;
   terms: Record<string, TItem<Of<'term'>>>;
 }
 export interface Coverage { total: number; translated: number; editorial: number; expert: number }
@@ -197,7 +197,9 @@ export function buildLangData(set: ContentSet): Partial<Record<Lang, LangData>> 
         const te = fresh(e.id);
         bump(data.manifest.coverage.exercises, te ? shownStatus(te.review) : null);
         const slug = courseOfEntity.get(e.id);
-        if (te && slug && (te.text.kind === 'choice' || te.text.kind === 'case')) overlayFor(slug).exercises[e.id] = { status: shownStatus(te.review), text: strip(te.text) as Of<'choice'> | Of<'case'> };
+        if (te && slug && (te.text.kind === 'choice' || te.text.kind === 'case' || te.text.kind === 'sort')) {
+          overlayFor(slug).exercises[e.id] = { status: shownStatus(te.review), text: strip(te.text) as Of<'choice'> | Of<'case'> | Of<'sort'> };
+        }
       }
       for (const t of b.file.terms) {
         const te = fresh(t.id);
