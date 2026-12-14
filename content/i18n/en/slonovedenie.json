@@ -13391,6 +13391,354 @@
           "Open transhumant pastoralism preserved shared corridors for wildlife."
         ]
       }
+    },
+    {
+      "id": "lsn:slon-4-10",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Herd's Social Network: Roles and Bonds",
+        "cards": [
+          {
+            "heading": "Roles Within the Family and Non-Kin Coalitions",
+            "body": "Within savanna elephant family units, researchers distinguish four female roles: Matriarch, Split Matriarch, High-ranking females (who provide occasional leadership and win direct contests), and Other adult females. In Amboseli, daughters of matriarchs became matriarchs (24 vs. 2) or high-ranking (19) far more often. Yet while kinship structures group fission, Archie (2005) found a striking pattern for cooperative coalitions over resources: time spent within 5 meters predicted coalition formation better than genetic relatedness, and females lacking close kin formed coalitions just as often as those with many relatives."
+          },
+          {
+            "heading": "Population Network and Differences Across Three Species",
+            "body": "Over 30 years in Amboseli, each of the 52 studied savanna elephant families was sighted in the same group with every other family at least once, and hierarchical clustering revealed five stable social-spatial clusters. Social networks are smaller in the other species. African forest elephants average 2–4 individuals per group (typically a mother and one or two offspring) and maintain wider social ties at forest clearings (bais) and coastal strips. Asian elephant families are also smaller (1–4 reproducing females in Sri Lanka), forming separate nursing units and juvenile care units."
+          },
+          {
+            "heading": "Social Maximizers, Egalitarianism, and Personality",
+            "body": "According to Lindsay (1994), female savanna elephants act not as energy maximizers but as social maximizers: when forage quality declines, they maintain the largest possible group despite reduced energy intake, splitting only past a harsh threshold. Despite an age-graded hierarchy, their society remains egalitarian—older females do not suppress subordinates' reproduction, and decisions often involve subtle cues. Matriarch personality also shapes cohesion: tolerant leaders attract larger, more stable aggregations, whereas irritable matriarchs (such as Freda with chronic open sores) frequently separate with just their youngest calf."
+          },
+          {
+            "heading": "Column Positions and Attraction to Older Leaders",
+            "body": "In multi-family processions toward Amboseli swamps (1,040 observations), smaller families led by younger matriarchs (mean age 38 at the front) tended to walk first, while larger families with older matriarchs took up the rear. Within their own unit, matriarchs occupied the last position in 61.1% of cases (other adult non-matriarch females in 36.8%, adult daughters in only 1.1%), guarding the group's rear. Meanwhile, younger and smaller families actively seek out experience: across 709 approaches, 93% of approached families were led by matriarchs aged 44 years or older."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-10-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In Amboseli, what best predicts whether two female savanna elephants form a cooperative coalition?",
+        "options": [
+          "Shared mitochondrial DNA alone regardless of prior contact",
+          "Time spent near each other (within 5 m) and strong affiliative ties",
+          "Joint foraging exclusively with adult brothers over 30 years old",
+          "Having tusks of identical length and curvature on both sides"
+        ],
+        "explanation": "Although females favor kin for affiliation, Archie (2005) found that time spent within 5 m and affiliative bond strength predicted coalitions better than genetic relatedness, and kinless females joined coalitions just as often.",
+        "option_notes": [
+          "MtDNA predicts inter-family fusion patterns rather than dyadic coalition formation.",
+          null,
+          "Adult bulls disperse from natal families and do not form lasting family coalitions.",
+          "Tusk shape does not govern coalition partnerships between females."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-10-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What role do high-ranking females play in savanna elephant families, and how does maternal status affect daughters?",
+        "options": [
+          "They live strictly apart from the herd, and matriarchs' daughters never lead",
+          "They suppress younger sisters' fertility and expel them into other herds",
+          "They are calves under five selected by adult bulls during musth",
+          "They provide occasional leadership, and matriarchs' daughters more often become leaders"
+        ],
+        "explanation": "In Amboseli's classification, High-ranking females sit just below the matriarch, provide occasional leadership, and win direct contests, while matriarchs' daughters become matriarchs (24 vs. 2) or high-ranking (19) much more often.",
+        "option_notes": [
+          "On the contrary, matriarchs' daughters are disproportionately likely to become matriarchs themselves.",
+          "Elephant families show no reproductive suppression of subordinate females.",
+          "Leadership and high rank are acquired with age and experience rather than at age five.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-10-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the social network of African forest elephants (L. cyclotis) differ from savanna elephants?",
+        "options": [
+          "Groups average 2–4 individuals (mother and offspring), with wider ties maintained at forest bais",
+          "Groups stay permanently at 50–100 elephants and never split into smaller units",
+          "Females live strictly in pairs with musth bulls and never meet other families",
+          "Social bonds occur only among unrelated bulls with no female participation"
+        ],
+        "explanation": "In dense rainforests with dispersed forage and fewer predators, forest elephants average 2–4 animals per unit (a mother and offspring) and maintain broader social connections at mineral clearings (bais) and coastal strips.",
+        "option_notes": [
+          null,
+          "Large aggregations are temporary at clearings rather than permanent 50–100-elephant herds.",
+          "Musth bulls do not form permanent family pairs with females.",
+          "Mother-offspring units form the core of forest elephant sociality."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-10-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does Lindsay's (1994) finding that female savanna elephants in Amboseli act as 'social maximizers' mean?",
+        "options": [
+          "They immediately split into solitary individuals at the slightest drop in grass quality",
+          "They stop feeding throughout the entire wet season solely to socialize",
+          "They maintain large groups despite foraging costs until a severe scarcity threshold",
+          "They socialize exclusively with unrelated young bulls outside the family"
+        ],
+        "explanation": "Rather than splitting immediately to maximize individual energy intake as forage quality declines, Amboseli females sustain the largest feasible group size until severe dry-season scarcity forces fission.",
+        "option_notes": [
+          "Immediate splitting at small declines in forage quality would reflect an energy-maximizing strategy.",
+          "Wet-season abundance actually enables large aggregations without foraging penalties.",
+          null,
+          "The model describes female group cohesion and aggregation size rather than bull interactions."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-10-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do a matriarch's personality and condition affect family cohesion and sociability in savanna elephants?",
+        "options": [
+          "Tolerant leaders attract larger stable groups, whereas irritable ones often split away",
+          "Individual traits have no effect because territory size alone dictates grouping",
+          "Irritable matriarchs always gather the largest aggregations of dozens of families",
+          "Tolerant matriarchs strictly forbid any neighboring families from approaching swamps"
+        ],
+        "explanation": "Amboseli observations and temperament ratings show that tolerant matriarchs foster larger, more cohesive aggregations, while irritable leaders (such as Freda with open sores) frequently break away.",
+        "option_notes": [
+          null,
+          "Long-term data and Box 13.2 ratings show consistent individual differences affecting cohesion.",
+          "Irritable or disliked leaders tend to trigger fissions or travel separately.",
+          "Tolerant leaders actually facilitate peaceful mingling with other families."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-10-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Where does an Amboseli matriarch usually walk in her family's swamp procession, and who approaches whom?",
+        "options": [
+          "The matriarch walks a kilometer ahead, while older families rush to join younger ones",
+          "Adult daughters take the rear in 93% of marches while the matriarch stays behind",
+          "The matriarch walks last in 61.1% of cases, and younger units approach older ones in 93%",
+          "Column order is purely random, and young matriarchs avoid all older leaders"
+        ],
+        "explanation": "Across 1,040 swamp processions, matriarchs held the rear position in 61.1% of marches (guarding the back), while in 93% of 709 inter-family approaches, younger leaders approached units led by matriarchs aged 44 or older.",
+        "option_notes": [
+          "Smaller families with younger matriarchs (mean age 38) typically walked at the front of multi-family columns.",
+          "Adult daughters occupied the rear position in only 1.1% of observations.",
+          null,
+          "Statistical tests confirmed a strong bias for younger matriarchs to seek older ones."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-5-5",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Musth: Chemistry, Hormones, and Behavior",
+        "cards": [
+          {
+            "heading": "Not a Seasonal Rut, but a Hormonal Surge",
+            "body": "Musth in adult Asian and African bull elephants is not a seasonal rut like in deer: each male follows his own asynchronous cycle, though its duration increases with age. Outside musth, blood testosterone averages under 5 ng/ml, whereas in full musth it can exceed 100 ng/ml—more than a 20-fold rise, with the androstenedione-to-testosterone ratio flipping in favor of testosterone in Asian bulls. Luteinizing hormone pulses increase about 4 weeks before onset as the testes become hyper-responsive, yet musth signs have even been reported in castrated males."
+          },
+          {
+            "heading": "Temporal Glands and Pheromone Chemistry",
+            "body": "Midway between the eye and ear canal lies a paired temporal gland unique to elephants, a modified apocrine sweat gland. In Asian elephants, secretion is typical only of bulls in musth, whereas in African savanna elephants, females and calves from six months old also release a dark watery fluid during stress or excitement; only adult musth bulls produce a thick, pungent exudate. In Asia, young bulls emit a sweet, honey-like scent, while older bulls release malodorous frontalin and ketones that attract preovulatory females."
+          },
+          {
+            "heading": "Posture, Rumble, and Scent Trails",
+            "body": "A bull in musth transforms visually and vocally: he walks with head held high, chin tucked in, and ears waving stiffly to waft temporal gland scent, while emitting a low-frequency pulsated musth rumble. Pungent urine dribbles continuously from the sheathed penis—bulls may lose up to 300 liters per day, staining the inner hind legs black and turning the sheath greenish. Females sniff these scent trails excitedly, whereas a younger musth bull encountering an older dominant bull's trail looks around anxiously and reduces his own dribbling."
+          },
+          {
+            "heading": "An Honest Signal and Its Cost",
+            "body": "In the wild, first musth usually occurs at 25–30 years of age, with peak reproductive success after 40—an age reached by only about a quarter of Amboseli males. While searching for and guarding estrous cows, a musth bull sharply cuts feeding, burns stored fat, and risks fatal fights that can last hours and snap tusks (at least four deaths recorded in Amboseli). When older bulls are absent, as in Pilanesberg, young males entered musth as early as 18 years old for up to five months."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does elephant musth fundamentally differ from a seasonal deer rut?",
+        "options": [
+          "Musth occurs only once in a bull's lifetime at age 25",
+          "Males have asynchronous cycles not tied to one shared season",
+          "Testosterone drops below 5 ng/ml during full musth",
+          "Musth signs are completely impossible in castrated males"
+        ],
+        "explanation": "Unlike a seasonal rut, each adult bull enters musth on his own asynchronous schedule (while testosterone surges from <5 to >100 ng/ml), and signs can still occur in castrated males.",
+        "option_notes": [
+          "Adult bulls experience musth annually, not just once in a lifetime.",
+          null,
+          "On the contrary, testosterone surges more than 20-fold, from under 5 ng/ml to over 100 ng/ml.",
+          "Fowler's ZAWM notes that musth still occurs in castrated males, suggesting additional unknown factors."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did temporal gland secretions long obscure the recognition of musth in African elephants?",
+        "options": [
+          "African bull elephants completely lack temporal glands",
+          "Temporal gland fluid in African elephants is entirely odorless",
+          "Asian elephants secrete from these glands more often than African ones",
+          "African females and calves also secrete fluid when stressed or aroused"
+        ],
+        "explanation": "In African savanna elephants, females and calves frequently release watery temporal fluid during stress or arousal, whereas in Asian elephants secretion is almost exclusively a sign of musth in bulls.",
+        "option_notes": [
+          "Both species and both sexes possess paired temporal glands.",
+          "Temporal gland secretions serve chemical communication in both species.",
+          "In fact, secretions are seen more frequently in African elephants because females and calves secrete too.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the chemistry of temporal gland secretions change with age in Asian bull elephants?",
+        "options": [
+          "From a sweet honey-like scent in young bulls to malodorous frontalin in older bulls",
+          "From pungent frontalin in young bulls to a completely odorless fluid in old age",
+          "The chemical composition remains identical from infancy through old age",
+          "Young bulls secrete pure adrenaline, whereas older bulls secrete only insulin"
+        ],
+        "explanation": "Young Asian bulls secrete a sweet, honey-like exudate, whereas mature bulls release malodorous frontalin and bioactive ketones that signal status to other bulls and preovulatory females.",
+        "option_notes": [
+          null,
+          "On the contrary, frontalin is found specifically in the foul-smelling secretions of older bulls.",
+          "Chemical composition shifts markedly as a male matures.",
+          "The temporal gland releases volatile pheromones and steroids, not insulin."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a younger bull in musth react when he crosses the scent trail of an older dominant musth bull?",
+        "options": [
+          "He immediately tracks the trail to challenge the older bull to a duel",
+          "He increases his own urine dribbling and trumpets at full volume",
+          "He looks around anxiously and reduces his own dribbling and secretion",
+          "He completely ignores the trail, just as older dominant bulls do"
+        ],
+        "explanation": "In Amboseli, a younger musth bull encountering an older dominant bull's urine trail stops, looks around anxiously, and may decrease his own dribbling and temporal gland secretion.",
+        "option_notes": [
+          "Escalated tracking occurs between closely matched rivals, not when a young bull meets a clear dominant.",
+          "Amplifying his own signals would invite an attack from the dominant bull.",
+          null,
+          "It is the older dominant bull that ignores a younger bull's trail, not the reverse."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is musth considered an 'honest' (costly) signal of a bull's quality?",
+        "options": [
+          "A musth bull doubles his fat reserves and never engages in fights",
+          "He eats little, loses body condition, and risks death in fights",
+          "Females bring food to the bull throughout his musth period",
+          "Musth lasts exactly 3 days and carries no energetic cost"
+        ],
+        "explanation": "Only large, well-conditioned, experienced bulls can sustain long musth: the bull cuts feeding time, burns stored fat, and risks fatal injuries in prolonged fights.",
+        "option_notes": [
+          "Bulls accumulate fat outside musth and lose condition rapidly while in musth.",
+          null,
+          "Females do not provision bulls; the bull spends his own reserves searching and guarding.",
+          "In mature bulls, musth lasts several months and imposes severe energetic and mortality costs."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-5-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened to young bulls in Pilanesberg that grew up without older adult bulls?",
+        "options": [
+          "They stopped entering musth altogether and became sterile",
+          "Their musth duration automatically shrank to 1–2 days per year",
+          "They delayed their first musth until after age 45, as usual",
+          "They entered musth as early as age 18 for up to five months"
+        ],
+        "explanation": "Without older dominant bulls to suppress them, young males entered musth abnormally early (at 18) and stayed in musth up to 5 months; introducing older bulls curtailed this hyperaggression.",
+        "option_notes": [
+          "On the contrary, lacking older bulls led to earlier and longer musth, not sterility.",
+          "Shortening of musth only occurred after older bulls were introduced.",
+          "Normally first musth begins around 25–30 years, peaking after age 40.",
+          null
+        ]
+      }
     }
   ]
 }
