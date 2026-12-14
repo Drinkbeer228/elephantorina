@@ -1,15 +1,13 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { About, Glossary, ArticlePage, GuidebookPage, Library, PathPage, Profile, ReviewPage, useLegacyMigration } from './Pages';
 import { LessonPage, ReviewSession, SortDemoLessonPage } from './LessonPage';
-import { IconLibrary, IconPath, IconPractice, IconUser } from './icons';
+import { IconLibrary, IconPath, IconUser } from './icons';
 import { useT, type Key } from './i18n';
 import { href, legacySearchToHash, type Route } from './logic';
 import { useRoute } from './state';
 import { UnlockAllButton } from './TopBar';
 import { Loading } from './ui';
 import { loadManifest, useAsync } from './data';
-
-const Practice = lazy(() => import('./Practice').then((m) => ({ default: m.Practice })));
 
 function routeKey(r: Route): string {
   switch (r.page) {
@@ -18,7 +16,6 @@ function routeKey(r: Route): string {
     case 'lesson': return `lesson:${r.course}:${r.id}`;
     case 'library': return `library:${r.source ?? ''}:${r.all ? 'all' : 'cur'}`;
     case 'article': return `article:${r.id}`;
-    case 'practice': return `practice:${r.id ?? ''}`;
     case 'book': return `book:${r.id}`;
     default: return r.page;
   }
@@ -36,7 +33,6 @@ function BookRedirect({ id }: { id: string }) {
 
 const TABS = [
   { to: '#/', key: 'tab.path', pages: ['home', 'course', 'guide', 'review', 'review-session'], icon: <IconPath /> },
-  { to: '#/practice', key: 'tab.practice', pages: ['practice'], icon: <IconPractice /> },
   { to: '#/library', key: 'tab.library', pages: ['library', 'article', 'glossary'], icon: <IconLibrary /> },
 ] as const;
 
@@ -65,7 +61,6 @@ export function Site() {
     case 'glossary': page = <Glossary />; break;
     case 'review-session': page = <ReviewSession />; break;
     case 'review': page = <ReviewPage />; break;
-    case 'practice': page = <Suspense fallback={<Loading />}><Practice id={route.id} /></Suspense>; break;
     case 'profile': page = <Profile />; break;
     case 'about': page = <About />; break;
     case 'demo-sort': page = isDevSort ? <SortDemoLessonPage /> : <PathPage />; break;

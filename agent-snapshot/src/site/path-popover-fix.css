@@ -1,0 +1,6 @@
+/* Keep an open lesson popover above the following section separator.
+   Each unit is a stacking context; without this, a later unit can cover the
+   popover and intercept its buttons even though the popover has a high z-index. */
+.jungle-scene .unit:has(.pop) {
+  z-index: 2;
+}

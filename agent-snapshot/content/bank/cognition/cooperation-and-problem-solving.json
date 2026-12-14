@@ -1,0 +1,171 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+  "exercises": [
+    {
+      "id": "ex:step-5-26-1-4",
+      "legacy_ids": [
+        "step-5-26-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:foerder-2011",
+          "basis": "abstract",
+          "evidence_note": "Аннотация: 7-летний самец без проб и ошибок подкатил куб, встал на него и достал еду.",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": "Claude Sonnet 5.5: сверка утверждений с аннотациями источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-04",
+        "notes": "Задание переписано под карточку урока; прежний id и тема сохранены. Источники сверены разработчиком по аннотации источника; это не независимая экспертная рецензия. Статус остаётся «черновик», пока автор или специалист не проверит выборочно (как и весь курс)."
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое поведение азиатского слона в исследовании Foerder и соавторов (2011) соответствовало определению инсайта?",
+      "options": [
+        "Много раз пробовал достать еду хоботом и случайно её сбил",
+        "Без предшествующих проб и ошибок подкатил большой пластиковый куб, встал на него и достал еду",
+        "Подождал, пока человек подаст еду",
+        "Достал еду палкой, удерживаемой хоботом"
+      ],
+      "correct_index": 1,
+      "explanation": "Слон без предшествующих проб и ошибок подкатил большой пластиковый куб, встал на него и достал еду.",
+      "option_notes": [
+        "Решение пришло без заметных проб и ошибок.",
+        null,
+        "Слон решил задачу сам.",
+        "Палки хоботом как раз мешают использованию хобота как органа чувств."
+      ]
+    },
+    {
+      "id": "ex:step-5-26-1-6",
+      "legacy_ids": [
+        "step-5-26-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "type": "case_decision",
+      "title": "Этологический симулятор: Проектирование кооперативного обогащения среды",
+      "subject": {
+        "name": "Пара азиатских слонов (Самка 24 года, Самец 19 лет)",
+        "age": 24,
+        "role": "Разработка когнитивного тренажера для снижения стереотипий"
+      },
+      "situation": "Для группы слонов разрабатывается новый игровой вольер. Инженер предлагает установить автоматическую кормушку, выдающую бананы по кнопке таймера каждые 2 часа. Этолог предлагает установку с двойным канатом (Loose-String), где кормушка открывается только при одновременном натяжении двух канатов с противоположных сторон вольера. Какое решение предпочтительнее?",
+      "options": [
+        {
+          "text": "Установить таймерную кормушку, чтобы слоны не тратили силы на кооперацию",
+          "correct": false,
+          "feedback": "Ошибка! Таймерная выгрузка корма пассивна и быстро приводит к апатии и угасанию когнитивных функций ЦНС."
+        },
+        {
+          "text": "Установить систему с двойным канатом Loose-String! Это активирует кооперативную коммуникацию, планирование и естественные навыки решения социальных задач",
+          "correct": true,
+          "feedback": "Научно верно! Парный кооперативный тренажер стимулирует коммуникацию, подкрепляет аффилиативные связи и развивает просоциальное поведение."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-5-26-1-5#0",
+      "legacy_ids": [
+        "step-5-26-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "term": "Loose-String Task",
+      "definition": "Экспериментальный тест кооперации: требование синхронного натяжения двух концов каната двумя особями для выдвижения платформы."
+    },
+    {
+      "id": "tm:step-5-26-1-5#1",
+      "legacy_ids": [
+        "step-5-26-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "term": "Insight Problem Solving",
+      "definition": "Спонтанное решение задачи («Аха-момент») путем ментального планирования без предварительных хаотических проб и ошибок."
+    },
+    {
+      "id": "tm:step-5-26-1-5#2",
+      "legacy_ids": [
+        "step-5-26-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "term": "Step Tool Concept",
+      "definition": "Использование и транспортировка сторонних предметов (кубов, шин, брусков) в качестве опоры для достижения высокой цели."
+    },
+    {
+      "id": "tm:step-5-26-1-5#3",
+      "legacy_ids": [
+        "step-5-26-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-26-1"
+      },
+      "term": "Fly-Swat Modification",
+      "definition": "Осмысленное обрывание боковых веток и листьев для создания легкого и эффективного опахала от мух."
+    }
+  ]
+}

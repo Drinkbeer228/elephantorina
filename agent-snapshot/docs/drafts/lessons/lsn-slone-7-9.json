@@ -1,0 +1,492 @@
+{
+  "lesson": {
+    "id": "lsn:slon-7-9",
+    "interleave": true,
+    "title": "Островные карлики: слоны наоборот",
+    "review": {
+      "status": "draft",
+      "notes": "Собрано из источников эволюционного блока (Shoshani 1996, Sanders 2023)."
+    },
+    "intro_cards": [
+      {
+        "heading": "Пловцы открытых морей и «правило острова»",
+        "body": "Современные слоны — отличные пловцы, и их вымершие родичи не раз преодолевали морские проливы или переходили по сухопутным мостам. Оказавшись на изолированных островах, крупные млекопитающие подчиняются «правилу острова»: гиганты резко мельчают. У хоботных островная карликовость возникала независимо много раз — и в семействе слоновых, и у стегодонов. При этом на некоторых островах (например, на Крите, Сицилии и Мальте) слоны заселялись не один раз, и процесс уменьшения тела повторялся заново."
+      },
+      {
+        "heading": "Средиземноморье, Флорес и Калифорния",
+        "body": "Самые миниатюрные формы известны на Сицилии и Мальте: карликовый слон Elephas falconeri достигал в холке не более 90 сантиметров и обладал неотеническим черепом с крупной мозговой коробкой. Сходный по размерам E. cypriotes обитал на Кипре, карликовые палеолоксодоны жили на Крите и Тилосе, а на Сардинии обитал единственный средиземноморский карлик из линии мамонтов — Mammuthus lamarmorae. В Юго-Восточной Азии (Флорес, Тимор, Сулавеси, Минданао) мельчали стегодоны. На острове Санта-Роза у берегов Калифорнии обитал Mammuthus exilis высотой 1,5 метра и массой 0,2–2 тонны против 5–15 тонн у материкового предка M. columbi."
+      },
+      {
+        "heading": "Зачем великану становиться крошкой",
+        "body": "На материке огромный рост защищает от хищников, но на островах без крупных плотоядных это преимущество теряет смысл. В условиях ограниченных ресурсов мелкий размер даёт сразу три выгоды: требуется меньше корма, возрастает подвижность на пересечённой местности и сокращается нужная животному территория. Исследования скелета калифорнийского M. exilis показали более согнутую постановку конечностей для большей ловкости. При этом анализ костей опроверг мутацию-ахондроплазию: карликовость возникала за счёт сочетания задержки роста, сдвигов сроков развития (прогенеза) и отбора на малый размер."
+      },
+      {
+        "heading": "Хрупкий финал: приход человека",
+        "body": "Островные карликовые слоны и стегодоны процветали тысячелетиями, пока на островах не появлялись люди. Из-за медленного размножения и отсутствия страха перед крупными хищниками эти животные становились лёгкой добычей для палеолитических охотников. На острове Флорес в Индонезии слои с костями карликового Stegodon и гигантской черепахи Geochelone сменяются уровнями, где рядом с фауной встречаются каменные орудия: появление человека ускорило их исчезновение. На Кипре следы человека возрастом около 10 000 лет также совпадают с вымиранием островных карликовых гиппопотамов."
+      }
+    ],
+    "source_ids": [
+      "src:evolution/shoshani-1996-proboscidea",
+      "src:evolution/sanders-2023-fossil",
+      "src:evolution/kingdon-2013-proboscidea"
+    ],
+    "exercise_ids": [
+      "ex:slon-7-9-01",
+      "ex:slon-7-9-02",
+      "ex:slon-7-9-03",
+      "ex:slon-7-9-04",
+      "ex:slon-7-9-05",
+      "ex:slon-7-9-06"
+    ],
+    "exercise_support": {
+      "ex:slon-7-9-01": [
+        {
+          "card": 0,
+          "quote": "на некоторых островах (например, на Крите, Сицилии и Мальте) слоны заселялись не один раз, и процесс уменьшения тела повторялся заново"
+        }
+      ],
+      "ex:slon-7-9-02": [
+        {
+          "card": 1,
+          "quote": "карликовый слон Elephas falconeri достигал в холке не более 90 сантиметров"
+        }
+      ],
+      "ex:slon-7-9-03": [
+        {
+          "card": 1,
+          "quote": "на Сардинии обитал единственный средиземноморский карлик из линии мамонтов — Mammuthus lamarmorae"
+        }
+      ],
+      "ex:slon-7-9-04": [
+        {
+          "card": 1,
+          "quote": "обитал Mammuthus exilis высотой 1,5 метра и массой 0,2–2 тонны против 5–15 тонн у материкового предка M. columbi"
+        }
+      ],
+      "ex:slon-7-9-05": [
+        {
+          "card": 2,
+          "quote": "анализ костей опроверг мутацию-ахондроплазию: карликовость возникала за счёт сочетания задержки роста, сдвигов сроков развития (прогенеза) и отбора на малый размер"
+        }
+      ],
+      "ex:slon-7-9-06": [
+        {
+          "card": 3,
+          "quote": "Из-за медленного размножения и отсутствия страха перед крупными хищниками эти животные становились лёгкой добычей для палеолитических охотников."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-7-9-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 22: «on some islands, there was more than one colonization and the dwarfing processes were repeated. This hypothesis has been demonstrated on the island of Crete... and also on Sicily and Malta.»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Что доказали находки разновозрастных карликовых слонов на Крите, Сицилии и Мальте?",
+      "options": [
+        "Слоны заселяли эти острова неоднократно, и карликовость возникала повторно",
+        "Островные карлики возвращались на материк и снова вырастали до гигантов",
+        "Все средиземноморские карлики произошли от одного предка, приплывшего с Кипра",
+        "Карликовость на островах возникала мгновенно за одно поколение после шторма"
+      ],
+      "correct_index": 0,
+      "explanation": "Биостратиграфия и морфология показывают, что на Крит, Сицилию и Мальту хоботные проникали несколько раз, и каждая новая волна колонистов заново проходила путь уменьшения.",
+      "option_notes": [
+        null,
+        "Ископаемых свидетельств возвращения средиземноморских карликовых слонов на материк не найдено.",
+        "Колонизации шли с материка разными волнами, а на Сардинии карлик вообще относился к линии мамонтов.",
+        "Уменьшение размеров — результат длительного отбора и сдвигов развития, а не мгновенной мутации за одно поколение."
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 22: «reaching, at most, 90 cm withers height... Fig. 22.1... Elephas falconeri... shoulder height 90 cm»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Какого роста в холке достигали самые миниатюрные слоны Сицилии и Мальты (Elephas falconeri)?",
+      "options": [
+        "Около 2,2 метра — как крупный индийский носорог",
+        "Не более 90 сантиметров — ниже метра в холке",
+        "Около 1,5 метра — как карликовый мамонт Калифорнии",
+        "Не более 40 сантиметров — размером с домашнюю кошку"
+      ],
+      "correct_index": 1,
+      "explanation": "Взрослые особи E. falconeri с Сицилии и Мальты достигали в холке максимум 90 см, оставаясь одними из самых маленьких слонов в истории Земли.",
+      "option_notes": [
+        "Высота свыше 2 метров характерна для более крупных материковых и ранних островных форм.",
+        null,
+        "Высота около 1,5 метра соответствует калифорнийскому Mammuthus exilis, а не E. falconeri.",
+        "Слонов высотой 40 см не существовало — минимальная высота взрослых E. falconeri составляла около 90 см."
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 22: «SARDINIA: The only endemic elephant belonging to the mammoth line has been found in Sardinia: Mammuthus lamarmorae (Major).»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Чем среди средиземноморских островных слонов уникален сардинский Mammuthus lamarmorae?",
+      "options": [
+        "Он единственный среди них принадлежал к линии мамонтов",
+        "Он сохранил гигантский рост в 4 метра вопреки изоляции",
+        "Он был ближайшим родичем стегодонов Юго-Восточной Азии",
+        "Он пережил появление человека и дожил до эпохи бронзы"
+      ],
+      "correct_index": 0,
+      "explanation": "Большинство средиземноморских карликов относятся к группе палеолоксодонов, и только сардинский M. lamarmorae представляет линию мамонтов.",
+      "option_notes": [
+        null,
+        "Как и другие островные формы, M. lamarmorae был карликовым эндемиком.",
+        "Стегодоны образовывали островных карликов в Юго-Восточной Азии, а не в Средиземноморье.",
+        "До голоцена в Средиземноморье дожила форма с острова Тилос, а не сардинский мамонт."
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 18 & 27: «shoulder height of 1.5 m (Mammuthus exilis, of Santa Rosa Island, California)... adult M. exilis ranged in weight between 200 kg and 2 metric tons, by contrast with M. columbi at 5 to 15 metric tons»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Как изменились масса и рост калифорнийского Mammuthus exilis на острове Санта-Роза относительно предкового M. columbi?",
+      "options": [
+        "Масса снизилась с 5–15 тонн до 3–4 тонн, а рост составил 2,8 метра",
+        "Масса выросла до 20 тонн, а рост остался на уровне 4 метров",
+        "Масса снизилась с 5–15 тонн до 0,2–2 тонн при росте 1,5 метра",
+        "Масса уменьшилась ровно вдвое при сохранении исходного роста"
+      ],
+      "correct_index": 2,
+      "explanation": "На острове Санта-Роза взрослые M. exilis весили от 200 кг до 2 тонн при росте около 1,5 метра в холке, тогда как предковый колумбийский мамонт весил 5–15 тонн.",
+      "option_notes": [
+        "3–4 тонны и 2,8 метра — слишком высокие оценки; M. exilis был вдвое ниже и намного легче.",
+        "На островах хоботные не увеличивались до 20 тонн, а уменьшались.",
+        null,
+        "При росте 1,5 метра масса упала в несколько раз (с 5–15 т до 0,2–2 т), а не просто вдвое."
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 27: «achondroplasia... was not involved (Roth 1993)... reveals a combination of ontogenetic and geometric scaling... paedomorphic heterochrony, and progenesis... stunting combined with progressive selection»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Какой механизм эволюции объясняет уменьшение размеров у островных карликовых мамонтов?",
+      "options": [
+        "Единичная доминантная мутация ахондроплазии в скелете конечностей",
+        "Случайное вырождение из-за близкородственного скрещивания в стаде",
+        "Болезнь костей, вызванная нехваткой кальция в островной растительности",
+        "Сочетание задержки роста, сдвигов сроков развития и отбора на малый размер"
+      ],
+      "correct_index": 3,
+      "explanation": "Пропорции костей M. exilis исключают ахондроплазию и указывают на педоморфную гетерохронию (в частности прогенез) вкупе с отбором на экономичный малый размер.",
+      "option_notes": [
+        "Анализ формы отдельных костей прямо опроверг участие ахондроплазии.",
+        "Инбридинг не объясняет адаптивные изменения пропорций и подвижности конечностей.",
+        "Карликовость была устойчивой адаптацией к ограниченным ресурсам, а не патологией от дефицита кальция.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 23: «this mammal had a low reproduction rate and may have been an easy prey for the palaeolithic hunter (Sondaar 1989)... Arrival of humans on this island would have accelerated the extinction of the dwarf Stegodon»",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Почему приход людей на острова (например, на Флорес) ускорял вымирание карликовых стегодонов и слонов?",
+      "options": [
+        "У них была низкая скорость размножения, и они становились лёгкой добычей",
+        "Они не умели плавать и тонули при попытке уплыть от береговых стоянок",
+        "Люди вырубали мангровые леса, где карликовые слоны откладывали детёнышей",
+        "Привезённые людьми грызуны вытеснили стегодонов с пастбищ за пару лет"
+      ],
+      "correct_index": 0,
+      "explanation": "При медленном воспроизводстве и отсутствии опыта защиты от крупных хищников островные карликовые хоботные не выдерживали пресса палеолитических охотников.",
+      "option_notes": [
+        null,
+        "Слоны как раз отлично плавают — именно благодаря этому их предки и заселили острова.",
+        "Слоны и стегодоны — живородящие млекопитающие, а мангровые леса не были их единственной средой.",
+        "Гигантские крысы на Флоресе лишь обеспечивали охотникам стабильный фон пищи, а не вытесняли стегодонов."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-7-9",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Island Dwarfs: Elephants in Reverse",
+        "cards": [
+          {
+            "heading": "Ocean Swimmers and the Island Rule",
+            "body": "Modern elephants are strong swimmers, and their extinct relatives repeatedly crossed sea barriers or used land bridges to reach islands. Once isolated, large mammals follow the island rule: giants shrink dramatically. Insular dwarfism evolved independently multiple times in both Elephantidae and Stegodontidae. On several islands—such as Crete, Sicily, and Malta—proboscideans colonized more than once, and the dwarfing process repeated itself across successive waves."
+          },
+          {
+            "heading": "Mediterranean, Flores, and California",
+            "body": "The smallest forms lived on Sicily and Malta: Elephas falconeri reached at most 90 centimeters at the shoulder and had a neotenic skull with an enlarged braincase. Similarly sized E. cypriotes inhabited Cyprus, dwarf palaeoloxodonts lived on Crete and Tilos, and Sardinia hosted the only Mediterranean dwarf from the mammoth lineage, Mammuthus lamarmorae. In Southeast Asia (Flores, Timor, Sulawesi, Mindanao), Stegodon species shrank. On California's Santa Rosa Island, Mammuthus exilis stood 1.5 meters tall and weighed 0.2 to 2 metric tons, versus 5 to 15 metric tons in mainland M. columbi."
+          },
+          {
+            "heading": "Why a Giant Shrinks",
+            "body": "On mainlands, massive size deters predators, but on islands lacking large carnivores that advantage disappears. Under limited resources, small size offers three benefits: lower food demand, greater agility on rugged terrain, and smaller home ranges. Skeletal studies of California's M. exilis revealed a more flexed limb posture suited for agile movement. Bone proportions also ruled out achondroplasia: dwarfing arose through stunted growth, developmental shifts (progenesis), and progressive natural selection for smaller body size."
+          },
+          {
+            "heading": "A Fragile Ending: Human Arrival",
+            "body": "Insular dwarf elephants and stegodons thrived for millennia until humans arrived. With low reproductive rates and no evolved fear of large predators, these animals were easy prey for Paleolithic hunters. On Flores in Indonesia, layers with dwarf Stegodon and giant tortoise Geochelone are succeeded by deposits containing stone tools, where human arrival accelerated their extinction. On Cyprus, human cultural remains roughly 10,000 years old similarly coincide with the disappearance of dwarf island hippopotamuses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did fossil layers of differently aged dwarf elephants on Crete, Sicily, and Malta demonstrate?",
+        "options": [
+          "Elephants colonized these islands multiple times and dwarfed repeatedly",
+          "Island dwarfs swam back to the mainland and regrew into giants",
+          "All Mediterranean dwarfs descended from a single ancestor from Cyprus",
+          "Insular dwarfism appeared instantly in one generation after a storm"
+        ],
+        "explanation": "Biostratigraphy and morphology show that elephants reached Crete, Sicily, and Malta in multiple waves, each undergoing dwarfing anew.",
+        "option_notes": [
+          null,
+          "There is no fossil evidence of Mediterranean dwarf elephants returning to the mainland.",
+          "Colonizations came from the mainland in separate waves, and Sardinia's dwarf belonged to the mammoth line.",
+          "Size reduction resulted from sustained selection and developmental shifts, not a single-generation event."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What maximum shoulder height did the smallest elephants of Sicily and Malta (Elephas falconeri) reach?",
+        "options": [
+          "About 2.2 meters — roughly the size of an Indian rhinoceros",
+          "At most 90 centimeters — under one meter at the shoulder",
+          "About 1.5 meters — matching the California dwarf mammoth",
+          "At most 40 centimeters — roughly the size of a house cat"
+        ],
+        "explanation": "Adult E. falconeri from Sicily and Malta stood at most 90 cm at the shoulder, making them among the smallest elephants ever known.",
+        "option_notes": [
+          "Heights above 2 meters belong to larger mainland or less-dwarfed forms.",
+          null,
+          "A 1.5-meter shoulder height matches California's Mammuthus exilis, not E. falconeri.",
+          "No 40-cm elephants existed; the smallest adult E. falconeri reached around 90 cm."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What makes Sardinia's Mammuthus lamarmorae unique among Mediterranean island elephants?",
+        "options": [
+          "It was the only Mediterranean dwarf belonging to the mammoth lineage",
+          "It kept a giant 4-meter stature despite long island isolation",
+          "It was the closest relative of Southeast Asian stegodons",
+          "It survived human arrival and lasted into the Bronze Age"
+        ],
+        "explanation": "While most Mediterranean dwarf elephants belonged to the palaeoloxodontine group, Sardinia's M. lamarmorae came from the mammoth lineage.",
+        "option_notes": [
+          null,
+          "Like other insular forms, M. lamarmorae was a dwarfed endemic species.",
+          "Stegodons produced island dwarfs in Southeast Asia, not in the Mediterranean.",
+          "Late Pleistocene-to-early Holocene survival in the Mediterranean is documented on Tilos, not Sardinia."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did California's Mammuthus exilis on Santa Rosa Island compare in mass and height to its ancestor M. columbi?",
+        "options": [
+          "Mass fell from 5–15 tons to 3–4 tons, with a 2.8-meter height",
+          "Mass rose to 20 tons, while shoulder height stayed near 4 meters",
+          "Mass fell from 5–15 tons to 0.2–2 tons, with a 1.5-meter height",
+          "Mass dropped exactly by half while keeping the same height"
+        ],
+        "explanation": "Adult M. exilis weighed between 200 kg and 2 metric tons at 1.5 meters tall, compared with 5 to 15 metric tons in mainland M. columbi.",
+        "option_notes": [
+          "3–4 tons and 2.8 meters are far too large; M. exilis was much shorter and lighter.",
+          "On islands, proboscideans shrank rather than growing to 20 tons.",
+          null,
+          "At 1.5 meters tall, mass dropped many-fold (from 5–15 tons to 0.2–2 tons), not merely by half."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which evolutionary mechanism explains size reduction in insular dwarf mammoths?",
+        "options": [
+          "A single dominant achondroplasia mutation in limb bones",
+          "Random degeneration caused by inbreeding within small herds",
+          "Bone disease triggered by calcium-poor island vegetation",
+          "Stunted growth, timing shifts, and selection for small size"
+        ],
+        "explanation": "Limb bone shapes in M. exilis rule out achondroplasia and point to paedomorphic heterochrony (progenesis) combined with selection for small size.",
+        "option_notes": [
+          "Analysis of individual limb bone shapes explicitly ruled out achondroplasia.",
+          "Inbreeding does not explain adaptive shifts in limb posture and agility.",
+          "Dwarfism was a stable adaptation to limited resources, not a calcium-deficiency disorder.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did human arrival on islands such as Flores accelerate the extinction of dwarf stegodons and elephants?",
+        "options": [
+          "They had low reproductive rates and were easy prey for hunters",
+          "They could not swim and drowned trying to flee coastal camps",
+          "Humans cleared mangrove forests where dwarf elephants laid eggs",
+          "Human-introduced rodents outcompeted stegodons within two years"
+        ],
+        "explanation": "With slow reproduction and no experience with major predators, insular dwarf proboscideans were vulnerable to Paleolithic hunters.",
+        "option_notes": [
+          null,
+          "Elephants are strong swimmers—that is how their ancestors colonized the islands in the first place.",
+          "Elephants and stegodons are viviparous mammals, and mangroves were not their sole habitat.",
+          "Giant rats on Flores sustained human hunter-gatherers rather than outcompeting stegodons."
+        ]
+      }
+    }
+  ]
+}

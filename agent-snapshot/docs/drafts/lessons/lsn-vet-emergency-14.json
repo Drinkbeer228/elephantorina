@@ -1,0 +1,525 @@
+{
+  "lesson": {
+    "id": "lsn:vet-emergency-14",
+    "interleave": true,
+    "title": "Неотложная помощь в поле",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V14; собран из fowler-mikota-2006-bms (гл. 9–10, 15, 17–18, 34–35), west-2014-ch51, eaza-2020-bpg (гл. 2.6.5, 2.7), woah-2021-eehv"
+    },
+    "intro_cards": [
+      {
+        "heading": "Полевые ЧП, безопасность и алгоритм первых минут",
+        "body": "В природе и на работах слоны страдают от петель-силок на хоботе и ногах (даже потеряв дистальные 20 см хобота, слон способен научиться есть), огнестрельных и минных ран, перегрева, засухи, зыбучих песков и падений со склонов. Первые шаги: оценить угрозы для команды (линии электропередачи не трогают даже сухой палкой — ждут отключения тока), отогнать сородичей и детёнышей при подходе к упавшему дикому слону, вызвать бригаду и при признаках заразной болезни (EEHV, ящур) изолировать особь и уведомить ветвласти по правилам WOAH."
+      },
+      {
+        "heading": "Стабилизация до приезда: кровотечение и перегрев",
+        "body": "У слона около 8% массы составляет кровь (~240 л при 3000 кг), но на нижней части ноги толстая кожа мешает обычному жгуту — используют пневмоманжету или верёвочную закрутку (12,7–19 мм не-нейлоновую верёвку с палкой 0,5 м выше запястья). Раны орошают под давлением 9–25 psi (≥ 250 мл), но редко зашивают из-за расхождения швов; при глубоких ранах вводят столбнячный анатоксин. При тепловом ударе (порог >38,9 °C; при 41 °C дыхание отказывает) работу сразу прекращают, дают тень, льют холодную воду на уши, пах и подмышки и ставят обильные холодные клизмы с 1% солью."
+      },
+      {
+        "heading": "Экстренная полевая иммобилизация и её цена",
+        "body": "Обездвиживание эторфином (10–12 мг самкам, до 20 мг самцам) в поле даёт первые эффекты через 3–5 минут, пока слон ещё способен быстро убегать и упасть в воду, овраг или на грудину (переворот на бок обязателен за ≤ 15–20 минут). Главные риски — гипоксемия (PaO₂ 40–60 мм рт. ст., нужен кислород), гипертензия с «розовой пеной» (смягчают азапероном), перегрев из-за потери махания ушами (при >38,9 °C нужна немедленная реверсия), а при долгой погоне — миопатия напряжения (capture shock за 15 мин – 6 ч). Не работают в одиночку: минимум двое с налоксоном и навыками СЛР."
+      },
+      {
+        "heading": "Эвакуация, уход за ранами и роль учебных тревог",
+        "body": "После реверсии слона не оставляют, пока он не восстановит равновесие и контроль хобота; при транслокации сочетают механическое удержание и седацию с послевыпускным наблюдением. Нелеченые раны от дротиков за недели или месяцы грозят смертельным некротизирующим фасциитом, поэтому раны регулярно промывают и оставляют заживать вторичным натяжением. Чтобы команда не терялась в кризис, руководство EAZA (2.6.5, 2.7) требует письменных планов ЧП, оценки рисков, маршрутов отхода и регулярных тренировок, а также готового набора антидотов и мониторинга до выезда."
+      }
+    ],
+    "source_ids": [
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/west-2014-ch51",
+      "src:guide/eaza-2020-bpg",
+      "src:guide/woah-2021-eehv"
+    ],
+    "exercise_ids": [
+      "ex:vet-emergency-14-01",
+      "ex:vet-emergency-14-02",
+      "ex:vet-emergency-14-03",
+      "ex:vet-emergency-14-04",
+      "ex:vet-emergency-14-05",
+      "ex:vet-emergency-14-06"
+    ],
+    "exercise_support": {
+      "ex:vet-emergency-14-01": [
+        {
+          "card": 0,
+          "quote": "Первые шаги: оценить угрозы для команды (линии электропередачи не трогают даже сухой палкой — ждут отключения тока), отогнать сородичей и детёнышей при подходе к упавшему дикому слону, вызвать бригаду и при признаках заразной болезни (EEHV, ящур) изолировать особь и уведомить ветвласти"
+        }
+      ],
+      "ex:vet-emergency-14-02": [
+        {
+          "card": 1,
+          "quote": "на нижней части ноги толстая кожа мешает обычному жгуту — используют пневмоманжету или верёвочную закрутку (12,7–19 мм не-нейлоновую верёвку с палкой 0,5 м выше запястья). Раны орошают под давлением 9–25 psi (≥ 250 мл), но редко зашивают из-за расхождения швов"
+        }
+      ],
+      "ex:vet-emergency-14-03": [
+        {
+          "card": 1,
+          "quote": "При тепловом ударе (порог >38,9 °C; при 41 °C дыхание отказывает) работу сразу прекращают, дают тень, льют холодную воду на уши, пах и подмышки и ставят обильные холодные клизмы с 1% солью."
+        }
+      ],
+      "ex:vet-emergency-14-04": [
+        {
+          "card": 2,
+          "quote": "Главные риски — гипоксемия (PaO₂ 40–60 мм рт. ст., нужен кислород), гипертензия с «розовой пеной» (смягчают азапероном), перегрев из-за потери махания ушами (при >38,9 °C нужна немедленная реверсия)"
+        }
+      ],
+      "ex:vet-emergency-14-05": [
+        {
+          "card": 2,
+          "quote": "а при долгой погоне — миопатия напряжения (capture shock за 15 мин – 6 ч)"
+        },
+        {
+          "card": 3,
+          "quote": "После реверсии слона не оставляют, пока он не восстановит равновесие и контроль хобота"
+        },
+        {
+          "card": 3,
+          "quote": "Нелеченые раны от дротиков за недели или месяцы грозят смертельным некротизирующим фасциитом"
+        }
+      ],
+      "ex:vet-emergency-14-06": [
+        {
+          "card": 3,
+          "quote": "Чтобы команда не терялась в кризис, руководство EAZA (2.6.5, 2.7) требует письменных планов ЧП, оценки рисков, маршрутов отхода и регулярных тренировок, а также готового набора антидотов и мониторинга до выезда."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-emergency-14-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17 (с. 249, Management of Electrocution): never touch downed wires even with dry stick, wait for utility shutoff; гл. 34: human safety first",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/west-2014-ch51",
+          "basis": "full_text",
+          "evidence_note": "гл. 51: while approaching the darted elephant, remaining members of the herd, including offspring, must be frightened off",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "WOAH WAHIS-Wild & Sanitary prophylaxis: isolate sick animals and report/notify authorities for listed/contagious diseases",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/field-emergency-care-14"
+      },
+      "type": "single_choice",
+      "prompt": "Каков правильный порядок первых действий при оказании помощи слону на месте ЧП в поле?",
+      "options": [
+        "Оценить угрозы (ток, стадо), вызвать команду и изолировать при подозрении на инфекцию",
+        "Сразу оттолкнуть оборванный провод сухой палкой и подойти к упавшему слону в одиночку",
+        "Немедленно провести СЛР грудной клетки слона, не дожидаясь отгона защищающего его стада",
+        "Привязать пострадавшего дикого слона к дереву за хобот и уехать за инструментами без охраны"
+      ],
+      "correct_index": 0,
+      "explanation": "Сначала обеспечивают безопасность людей (не касаются проводов под током даже сухой палкой, отгоняют сородичей от упавшего дикого слона), вызывают бригаду, а при признаках заразной болезни (EEHV, ящур) изолируют животное и уведомляют ветслужбу.",
+      "option_notes": [
+        null,
+        "Fowler & Mikota (гл. 17) прямо запрещают сдвигать высоковольтный провод сухой палкой или кусачками.",
+        "По F&M (гл. 17) СЛР у взрослого слона физически невозможна, а подход без отгона стада смертельно опасен.",
+        "Фиксация за хобот травматична, а оставлять ослабленное животное без наблюдения нельзя."
+      ]
+    },
+    {
+      "id": "ex:vet-emergency-14-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 10 (с. 120): inflatable cuff or 12.7–19 mm non-nylon rope loop with 0.5 m stick proximal to carpus; гл. 15 (с. 216): lavage 9–25 psi ≥250 ml; гл. 18 (с. 256): suturing not generally indicated due to dehiscence",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/field-emergency-care-14"
+      },
+      "type": "single_choice",
+      "prompt": "Как останавливают кровотечение на конечности слона и почему кожные раны в поле обычно не ушивают?",
+      "options": [
+        "Туго затягивают нейлоновый шнур на пальце и наглухо зашивают рану тонкой нитью без дренажа",
+        "Прижигают всю ногу паяльной лампой, а промывание считают вредным для грануляции",
+        "Используют пневмоманжету или верёвочную закрутку выше запястья; раны моют и ведут открыто",
+        "Вводят внутривенно 3% перекись водорода в полость раны и оставляют её под герметичным сапогом"
+      ],
+      "correct_index": 2,
+      "explanation": "Из-за толстой кожи на дистальной конечности применяют пневмоманжету или не-нейлоновую верёвочную закрутку (12,7–19 мм) с палкой выше запястья; раны орошают (9–25 psi, ≥ 250 мл) и оставляют заживать открыто, так как швы расходятся.",
+      "option_notes": [
+        "Нейлоновая верёвка слишком тянется, а глухие швы на коже слона почти всегда расходятся.",
+        "Бережное орошение под умеренным давлением — основа заживления без травмы тканей.",
+        null,
+        "Fowler & Mikota (табл. 15.5) запрещают вводить 3% перекись в закрытые полости и колотые раны."
+      ]
+    },
+    {
+      "id": "ex:vet-emergency-14-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 9 (с. 95): >38.9°C reverse narcosis; гл. 17 (с. 246): +1°C = +10% O2, 41°C respiratory failure; гл. 35 (с. 458): stop activity, shade, cold water on ears/axilla/belly, copious cold enemas with 1% salt",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/field-emergency-care-14"
+      },
+      "type": "single_choice",
+      "prompt": "Каковы критические пороги перегрева у слона и что делают в первые минуты при тепловом ударе?",
+      "options": [
+        "Порог 45 °C; слона накрывают тёплым брезентом и колют адреналин в ушную вену",
+        "Пороги >38,9 °C и 41 °C; тень, холодная вода на уши и пах, холодные клизмы с 1% солью",
+        "Порог 37 °C; слону дают сухое зерно и запрещают пить воду в течение 24 часов",
+        "Перегрев не опасен для слонов, так как они эффективно охлаждаются потовыми железами тела"
+      ],
+      "correct_index": 1,
+      "explanation": "При температуре выше 38,9 °C нужна срочная помощь (к 41 °C дыхание не справляется с ростом потребности в O₂ на 10% за каждый +1 °C): работу прекращают, уводят в тень, обливают уши, пах и подмышки и ставят холодные клизмы с 1% солью.",
+      "option_notes": [
+        "Уже при 41 °C дыхательная система не способна снабжать ткани кислородом.",
+        null,
+        "36–37 °C — нормальная температура тела слона, а лишение воды при тепловом ударе усугубит шок.",
+        "У слонов практически нет потовых желёз на теле, главный теплоотвод — уши, вода и грязь."
+      ]
+    },
+    {
+      "id": "ex:vet-emergency-14-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 9 (с. 94–95, 98–99, 107): 3–5 min running hazard, drowning/ravine, sternal ≤15–20 min, hyperthermia >38.9°C reverse narcosis, fat/fascia delayed absorption; never work alone",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/west-2014-ch51",
+          "basis": "full_text",
+          "evidence_note": "гл. 51: 10–12 mg etorphine (bulls up to 20 mg), PaO2 40–60 mmHg hypoxemia, pink foam syndrome, azaperone",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/field-emergency-care-14"
+      },
+      "type": "single_choice",
+      "prompt": "Каковы главные риски полевой иммобилизации эторфином и при каком условии наркоз немедленно реверсируют?",
+      "options": [
+        "Риск мгновенной диареи; наркоз отменяют, если слон моргнул хотя бы один раз за минуту",
+        "Гипогликемия и глухота; наркоз отменяют только при температуре тела ниже 36 °C",
+        "Риск замерзания крови; при температуре 38 °C немедленно вводят повторную полную дозу эторфина",
+        "Падение в воду или на грудину, гипоксемия, «розовая пена»; реверсия при росте T > 38,9 °C"
+      ],
+      "correct_index": 3,
+      "explanation": "После дротика слон 3–5 мин способен убегать к воде или обрыву, падение на грудину грозит удушьем за >15–20 мин, а также возможны гипоксемия (PaO₂ 40–60 мм рт. ст.) и «розовая пена»; при подъёме температуры >38,9 °C наркоз реверсируют.",
+      "option_notes": [
+        "Сохранение лёгкого пальпебрального рефлекса допустимо при седации и не требует экстренной реверсии.",
+        "Для слонов в поле характерна именно гипертермия из-за отключения махания ушами, а не гипотермия.",
+        "Повторная доза при сомнительном попадании в жир или при перегреве грозит передозировкой и гибелью.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-emergency-14-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 9 (с. 107): never leave sedated elephant until equilibrium & trunk control restored; гл. 17 (с. 249): capture shock (15 min–6 h) and myoglobinuria; гл. 35 (с. 456): untreated dart wounds -> fatal necrotizing fasciitis",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/field-emergency-care-14"
+      },
+      "type": "single_choice",
+      "prompt": "Какие отсроченные опасности угрожают слону после полевой погони и даже после удачной реверсии наркоза?",
+      "options": [
+        "Миопатия напряжения (capture shock), ренаркотизация при раннем уходе и фасциит от дротика",
+        "Потеря всех четырёх бивней в течение суток и необратимая перестройка формы моляров",
+        "Полное зарастание носовых ходов хобота соединительной тканью за тридцать минут сна",
+        "Превращение слона в ночного хищника и отказ от грубого корма на ближайшие пять лет"
+      ],
+      "correct_index": 0,
+      "explanation": "После тяжёлой погони может развиться capture shock (за 15 мин – 6 ч) и некроз мышц; кроме того, слона нельзя оставлять до восстановления равновесия и контроля хобота, а нелеченая рана от дротика грозит смертельным некротизирующим фасциитом.",
+      "option_notes": [
+        null,
+        "Бивни (два верхних резца) не выпадают от кратковременной седации, а смена моляров идёт годами.",
+        "Оротрахеальная интубация и реверсия не вызывают зарастания ходов хобота.",
+        "Физиология пищеварения травоядного слона не меняется после иммобилизации."
+      ]
+    },
+    {
+      "id": "ex:vet-emergency-14-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "sections 2.6.5 & 2.7: risk assessments, escape routes, emergency procedures, anaesthesia emergency plan with drugs immediately available",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 9 (с. 93, 99, 107): written safety and emergency response protocols, human antagonists ready, minimum two trained persons",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/field-emergency-care-14"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем руководство EAZA (2020) и ветеринарные протоколы требуют письменных планов ЧП и учебных тревог?",
+      "options": [
+        "Чтобы заменить ветеринарного врача на автоматическую систему видеонаблюдения без персонала",
+        "Чтобы сократить расходы на покупку кислорода, антидотов и средств индивидуальной защиты",
+        "Чтобы команда знала пути отхода, роли и дозы антидотов ещё до выезда и начала процедуры",
+        "Исключительно для показательных выступлений перед посетителями зоопарка в выходные дни"
+      ],
+      "correct_index": 2,
+      "explanation": "Оценка рисков, маршруты эвакуации, распределение ролей и регулярные тренировки гарантируют, что при побеге, падении или случайном уколе человека антидоты (налоксон/налтрексон) и помощь будут применены в считанные минуты.",
+      "option_notes": [
+        "Камеры не заменяют обученную команду — при работе с опиоидами минимум двое должны владеть СЛР и в/в доступом.",
+        "Подготовка наоборот требует полного комплекта экстренных препаратов и кислорода до начала работы.",
+        null,
+        "EAZA (Appendix IV) прямо запрещает выводить слонов и проводить аварийные манёвры ради шоу."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-emergency-14",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Field Emergency Care",
+        "cards": [
+          {
+            "heading": "Field Emergencies, Safety, and Initial Response",
+            "body": "In the wild and working camps, elephants suffer snare injuries to the trunk and limbs (even losing 20 cm of the distal trunk, elephants learn to feed), gunshot and land-mine wounds, heatstroke, drought exhaustion, quicksand entrapment, and falls from cliffs. First steps: assess team hazards (never touch downed power lines even with a dry stick—wait for shutoff), frighten off herd mates and calves before approaching a darted wild elephant, summon the team, and isolate and notify authorities under WOAH rules if contagious disease (EEHV, FMD) is suspected."
+          },
+          {
+            "heading": "Pre-Arrival Stabilization: Bleeding and Heatstroke",
+            "body": "Blood volume equals roughly 8% of body mass (~240 L in a 3,000-kg elephant), yet thick skin on the lower limb resists standard tourniquets; an inflatable cuff or non-nylon rope loop (12.7–19 mm) twisted with a 0.5-m stick proximal to the carpus is used. Wounds are lavaged at 9–25 psi (≥ 250 ml) and rarely sutured because dehiscence is common; deep wounds warrant tetanus toxoid. For heatstroke (>38.9 °C threshold; respiratory failure at 41 °C), stop work immediately, provide shade, douse ears, axillae, and belly with cold water, and give copious cold 1% saline enemas."
+          },
+          {
+            "heading": "Emergency Field Immobilization and Its Risks",
+            "body": "Field immobilization with etorphine (10–12 mg for cows, up to 20 mg for bulls) shows effects in 3–5 minutes while the elephant can still run into water, ravines, or sternal recumbency (roll onto its side within ≤ 15–20 minutes). Major risks include hypoxemia (PaO₂ 40–60 mmHg, requiring oxygen), hypertension with 'pink foam syndrome' (mitigated by azaperone), hyperthermia from lost ear-flapping (reverse immediately if >38.9 °C), and capture shock (15 min–6 h) after prolonged pursuit. Never work alone: at least two people with naloxone and CPR skills are mandatory."
+          },
+          {
+            "heading": "Evacuation, Wound Follow-Up, and Emergency Drills",
+            "body": "After reversal, never leave an elephant until equilibrium and trunk control return; field translocations combine mechanical restraint with sedation and post-release monitoring. Untreated dart wounds can progress over weeks or months to fatal necrotizing fasciitis, so wounds are flushed regularly and left to heal by secondary intention rather than sutured. To prevent panic in a crisis, EAZA guidelines (2.6.5, 2.7) mandate written emergency plans, risk assessments, escape routes, regular drills, and having antagonists and monitoring ready beforehand."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the correct first-response sequence when attending an injured or downed elephant in the field?",
+        "options": [
+          "Assess hazards (power lines, herd), summon the team, and isolate/report if infectious",
+          "Push aside downed power lines with a dry stick and approach the downed elephant alone",
+          "Immediately start chest CPR on the elephant before chasing away its protective herd",
+          "Tie the injured wild elephant by its trunk to a tree and leave unguarded for tools"
+        ],
+        "explanation": "Human safety comes first: never touch live wires even with a dry stick, frighten off herd mates around a downed wild elephant, call the response team, and isolate plus notify veterinary authorities if contagious disease (EEHV, FMD) is suspected.",
+        "option_notes": [
+          null,
+          "Fowler & Mikota (Ch. 17) strictly warn against moving high-voltage wires with dry sticks or cutters.",
+          "Chest CPR is physically impossible in adult elephants (Ch. 17), and approaching an unguarded herd is lethal.",
+          "Trunk tethering causes severe injury, and weakened animals cannot be left unattended."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is severe limb bleeding controlled in elephants, and why are field skin lacerations rarely sutured?",
+        "options": [
+          "Tie a thin nylon cord around a toe and close the skin tightly without any drainage",
+          "Cauterize the entire leg with a blowtorch and avoid flushing to protect granulation",
+          "Use a cuff or rope windlass above the carpus; flush wounds and leave open to heal",
+          "Inject 3% hydrogen peroxide into deep pockets and seal inside a waterproof boot"
+        ],
+        "explanation": "Thick distal skin requires an inflatable cuff or 12.7–19 mm non-nylon rope windlass proximal to the carpus; wounds are lavaged (9–25 psi, ≥ 250 ml) and managed open because sutures commonly dehisce.",
+        "option_notes": [
+          "Nylon rope stretches excessively, and tight skin sutures in elephants routinely fail and dehisce.",
+          "Gentle moderate-pressure irrigation is essential to remove debris and lower bacterial load.",
+          null,
+          "Fowler & Mikota warn never to inject 3% hydrogen peroxide into puncture wounds or closed cavities."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the critical hyperthermia thresholds in elephants, and what immediate steps treat heatstroke?",
+        "options": [
+          "Threshold 45 °C; cover the elephant with warm tarps and inject epinephrine IV",
+          "Thresholds >38.9 °C and 41 °C; shade, cold water on ears/belly, cold 1% saline enemas",
+          "Threshold 37 °C; feed dry grain and withhold all drinking water for 24 hours",
+          "Overheating is harmless because elephants cool down efficiently via body sweat glands"
+        ],
+        "explanation": "Above 38.9 °C requires urgent action (at 41 °C respiration fails as O₂ demand rises 10% per °C): stop activity, provide shade, douse ears, axillae, and belly with cold water, and give copious cold 1% saline enemas.",
+        "option_notes": [
+          "At 41 °C the respiratory system can no longer supply adequate oxygen to tissues.",
+          null,
+          "36–37 °C is normal core body temperature, and withholding water worsens shock.",
+          "Elephants lack sweat glands over the body and rely on ears, water, and mud."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the main risks of field etorphine immobilization, and when must narcosis be reversed immediately?",
+        "options": [
+          "Sudden diarrhea; reverse immediately if the elephant blinks once within a minute",
+          "Hypoglycemia and deafness; reverse only if core temperature drops below 36 °C",
+          "Blood freezing; at 38 °C immediately inject a second full induction dose of etorphine",
+          "Water/ravine or sternal falls, hypoxemia, pink foam; reverse if temperature rises >38.9 °C"
+        ],
+        "explanation": "Darted elephants can run 3–5 min toward water or ravines, sternal recumbency risks asphyxia past 15–20 min, and hypoxemia (PaO₂ 40–60 mmHg) or pink foam can occur; rising temperature >38.9 °C requires immediate reversal.",
+        "option_notes": [
+          "A mild palpebral reflex is normal during light sedation and does not require emergency reversal.",
+          "Field immobilization risks hyperthermia from lost ear-flapping rather than hypothermia.",
+          "Redosing during hyperthermia or suspected fat injection risks fatal overdose.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which delayed hazards threaten an elephant after prolonged pursuit and even after successful reversal?",
+        "options": [
+          "Capture shock/myopathy, renarcotization if left early, and fasciitis from dart wounds",
+          "Shedding all four tusks within 24 hours and irreversible molar reshaping",
+          "Complete fibrous closure of both trunk nasal passages after 30 minutes of sleep",
+          "Turning into a nocturnal carnivore and refusing all forage for five years"
+        ],
+        "explanation": "Prolonged pursuit can trigger capture shock (15 min–6 h) and muscle necrosis; leaving a sedated elephant before equilibrium and trunk control return risks renarcotization, and untreated dart wounds can cause fatal necrotizing fasciitis.",
+        "option_notes": [
+          null,
+          "Tusks (two upper incisors) do not shed from brief sedation, and molar progression spans years.",
+          "Oral intubation and anesthetic reversal do not obstruct the nasal passages.",
+          "Herbivorous digestive physiology is unchanged after chemical immobilization."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-emergency-14-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do EAZA guidelines (2020) and veterinary protocols mandate written emergency plans and drills?",
+        "options": [
+          "To replace veterinarians with automated CCTV cameras and eliminate on-site staff",
+          "To cut facility budgets by skipping oxygen cylinders, antagonists, and protective gear",
+          "So teams know escape routes, roles, and antidote doses before any procedure begins",
+          "Solely for weekend public entertainment shows inside the outdoor elephant yard"
+        ],
+        "explanation": "Risk assessments, escape routes, role assignments, and regular drills ensure that during an escape, collapse, or accidental human opioid exposure, antidotes (naloxone/naltrexone) and aid are delivered within minutes.",
+        "option_notes": [
+          "Cameras cannot replace trained responders; at least two people trained in CPR/IV access are required for opioids.",
+          "Preparedness requires assembling emergency drugs and oxygen beforehand, not skipping them.",
+          null,
+          "EAZA (Appendix IV) forbids moving elephants or staging emergency maneuvers for public shows."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/taxonomy/deinotheriidae-evolution-and-functional-morphology",
+  "exercises": [
+    {
+      "id": "ex:step-8-40-1-4",
+      "legacy_ids": [
+        "step-8-40-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/deinotheriidae-evolution-and-functional-morphology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-40-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое уникальное сочетание краниодентальных признаков принципиально отличает представителей семейства Deinotheriidae от всех остальных хоботных (Elephantimorpha)?",
+      "options": [
+        "Полное отсутствие верхних бивней, загнутые вниз и назад нижние резцы (i₂) и сохранение примитивной вертикальной смены зубов",
+        "Спирально закрученные верхние бивни длиной 5 метров и 25 пластин на молярах",
+        "Отсутствие челюстей и питание через дыхательное отверстие",
+        "Наличие 8 бивней и гипсодонтные зубы с толстым цементом"
+      ],
+      "correct_index": 0,
+      "explanation": "Deinotheriidae отличаются утерей верхних бивней, наличием нижних резцов, загнутых вниз-назад, и вертикальной сменой зубного ряда, когда все зубы функционируют одновременно.",
+      "option_notes": [
+        null,
+        "Неверно! Спиральные бивни и 25 пластин характерны для мамонтов (Elephantidae).",
+        "Неверно! Дейнотерии обладали нормальными мощными челюстями.",
+        "Неверно! Никаких 8 бивней и гипсодонтии у дейнотериев не было."
+      ]
+    },
+    {
+      "id": "ex:step-8-40-1-6",
+      "legacy_ids": [
+        "step-8-40-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/deinotheriidae-evolution-and-functional-morphology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-40-1"
+      },
+      "type": "case_decision",
+      "title": "Палеонтологический симулятор: Диагностика ископаемого моляра из плейстоцена Огайо",
+      "subject": {
+        "name": "Фрагмент крупного моляра из торфяного болота Огайо",
+        "age": 2026,
+        "role": "Палеонтологическая экспертиза зуба плейстоценового мегагербивора"
+      },
+      "situation": "На раскопках в США найден тяжелый моляр. Зуб имеет 4 высоких острых поперечных гребня, образующих эмалевые V-образные вершины. Межгребневые долины полностью свободны от цемента. Исследователь утверждают, что найден зуб шерстистого мамонта (Mammuthus primigenius). Каково правильное научное заключение?",
+      "options": [
+        {
+          "text": "Поддержать эксперта: V-образные гребни — это типичные ламеллы шерстистого мамонта",
+          "correct": false,
+          "feedback": "Ошибка! Зубы мамонта состоят из плоских эмалевых пластин, скрепленных толстым слоем цемента, без глубоких свободных V-долин."
+        },
+        {
+          "text": "Опровергнуть! Острые V-образные гребни без цемента — классический зиголофодонтный зуб американского мастодонта (Mammut americanum)",
+          "correct": true,
+          "feedback": "Научно верно! Зиголофодонтный рельеф моляра без цемента — главный диагностический маркер мастодонтов семейства Mammutidae."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-8-40-1-5#0",
+      "legacy_ids": [
+        "step-8-40-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/deinotheriidae-evolution-and-functional-morphology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-40-1"
+      },
+      "term": "Зиголофодонтия (Zygolophodonty)",
+      "definition": "Тип моляров у Mammutidae с острыми поперечными V-образными гребнями без цемента для разрезания веток и хвои."
+    },
+    {
+      "id": "tm:step-8-40-1-5#1",
+      "legacy_ids": [
+        "step-8-40-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/deinotheriidae-evolution-and-functional-morphology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-40-1"
+      },
+      "term": "Vertical Tooth Replacement",
+      "definition": "Примитивная вертикальная смена зубов у Deinotheriidae, при которой все коренные зубы сидят в челюсти одновременно."
+    },
+    {
+      "id": "tm:step-8-40-1-5#2",
+      "legacy_ids": [
+        "step-8-40-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/deinotheriidae-evolution-and-functional-morphology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-40-1"
+      },
+      "term": "Mammut americanum",
+      "definition": "Американский мастодонт — плейстоценовый лесной хоботный Северной Америки с приземистым коренастым скелетом."
+    },
+    {
+      "id": "tm:step-8-40-1-5#3",
+      "legacy_ids": [
+        "step-8-40-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/deinotheriidae-evolution-and-functional-morphology",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-40-1"
+      },
+      "term": "Deinotherium giganteum",
+      "definition": "Гигантский миоценовый хоботный Евразии (высота в плечах до 4.0 м, вес до 12 т) с загнутыми вниз нижними резцами."
+    }
+  ]
+}

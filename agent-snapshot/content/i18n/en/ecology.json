@@ -1,0 +1,1818 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:ecology/climate-change-and-range-dynamics-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. MaxEnt (Maximum Entropy) algorithms and range forecasting…",
+        "cards": [
+          {
+            "heading": "1. MaxEnt (Maximum Entropy) algorithms and range forecasts to 2070",
+            "body": "### Spatial ecological niche modelling (ENM)\nAssessing the vulnerability of proboscideans to global climate change relies on maximum entropy algorithms (**MaxEnt modeling**), which match GPS points of species presence with bioclimatic predictors (**BioClim 1–19**).\n\n* **Key BioClim predictors:**\n  * *Bio1 (Mean annual temperature):* limits the range through the heat stress threshold.\n  * *Bio12 (Annual precipitation):* determines primary productivity of plant biomass.\n  * *Bio15 (Precipitation seasonality):* sets the length of the dry season and the drying of surface water.\n* **Forecasts to 2070 (IPCC scenarios SSP2-4.5 and SSP5-8.5):**\n  * Modelling shows suitable ecosystem niches of the Asian elephant (*Elephas maximus*) shrinking by **41–58%** in India and Nepal.\n  * African savanna elephants (*Loxodonta africana*) lose up to **50% of their traditional range** in southern Africa through aridification and desertification.\n\n    Presence points + BioClim (1–19) ──► MaxEnt modelling (SSP5-8.5)\n                                                      │\n                                                      ▼\n    Loss of 41–58% of suitable niches by 2070 ──► Smaller water and food budget"
+          },
+          {
+            "heading": "2. Altitudinal shift and temperature-water stress",
+            "body": "### Thermal migration and shifting climate envelopes\nRising mean annual temperature forces populations to move into cooler, wetter ecosystems.\n\n* **Altitudinal shift of the range:** in the Western Ghats and the Himalayan ecotone, elephant ranges have been recorded moving uphill at **12–18 metres of elevation per decade**.\n* **Heat stress (>35 °C):** the lack of sweat glands (except between the toes) makes elephants very sensitive to overheating. Above +35 °C elephants have to switch to night activity, covering up to **70% of the daily distance in the dark**.\n* **Water shortage:** less precipitation (Bio15) lowers groundwater, widening daily trips to water from 5–10 km to **30–45 km**, which leads to weaker calves being born.\n\n| BioClim predictor | State in the 21st century | Forecast for 2070 | Ecological consequence |\n| :--- | :--- | :--- | :--- |\n| **Bio1 (Mean temp.)** | +24...+28 °C | +27...+32 °C (+2.5...+4.0 °C) | Nocturnal life, heat stroke. |\n| **Bio12 (Precipitation)** | 1500–3500 mm/year | Down 15–30% | Less grass and browse biomass. |\n| **Elevation range** | 200–1200 m a.s.l. | Shift up to 1800–2200 m | Fragmentation into mountain isolates. |"
+          },
+          {
+            "heading": "3. Climate-smart corridors and microclimatic refugia",
+            "body": "### Designing adaptive protection networks\nTo prevent the extinction of isolated populations, we need to move from static protected areas to dynamic climate corridors.\n\n* **Microclimatic refugia:** tall evergreen forests and riverside gallery forests lower local temperature by **3–6 °C** compared with open savanna, forming vital buffer zones.\n* **Climate-smart corridors:** wide protected strips of land linking lowland reserves with high mountain massifs along river networks.\n\n[CLINICAL GUIDANCE]\n**Protocol for conservation planning of protected areas:**\nNew reserves must not be limited to the present range boundaries. The plan must include elevation gradients and microclimatic refugia sized for the climate shift of species 50–70 years ahead."
+          }
+        ]
+      },
+      "src_hash": "25cafb3348b7"
+    },
+    {
+      "id": "ex:step-6-30-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What key ecological consequence do MaxEnt algorithms (scenario SSP5-8.5) predict for Asian elephant populations in the Himalayan ecotone by 2070?",
+        "options": [
+          "An altitudinal shift of the range into cooler mountain areas (up to 1800–2200 m) with considerable fragmentation of lowland niches",
+          "A complete switch of elephants to sea water and ocean coast living",
+          "A 200% increase in the area of suitable lowland niches",
+          "An end to night activity and constant exposure to the open sun"
+        ],
+        "explanation": "MaxEnt modelling points to a shift of the climate envelope into higher, cooler mountain areas, with fragmentation of traditional lowland habitat.",
+        "option_notes": [
+          null,
+          "Wrong! Elephants cannot drink sea water because of the high osmolarity of the salt.",
+          "Wrong! Models predict not growth but a 41–58% loss of suitable lowland niches.",
+          "Wrong! Under heat stress (>35 °C) elephants, on the contrary, reduce daytime activity and switch to night foraging."
+        ]
+      },
+      "src_hash": "480a900e6dbe"
+    },
+    {
+      "id": "ex:step-6-30-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Ecology simulator: designing a reserve under warming",
+        "situation": "An ecological commission is planning the borders of a new national park. Project A would fix the borders strictly around the present lowland forest. Project B would include an elevation corridor up to 2000 m a.s.l. and riverside gallery forests. Which project is scientifically justified for 2070?",
+        "options": [
+          {
+            "text": "Approve Project A, since elephants now live in the lowlands and do not climb the mountains",
+            "feedback": "Mistake! By 2070 the lowland will heat above the critical threshold (+35 °C), and without access to the mountains the population will be caught in a thermal trap."
+          },
+          {
+            "text": "Approve Project B! The elevation corridor and riverside microclimatic refugia will give survival routes during the altitudinal shift",
+            "feedback": "Scientifically correct! Climate-adaptive design of protected areas (Climate-Smart Corridors) will keep the species as temperatures shift."
+          }
+        ]
+      },
+      "src_hash": "504db9f6a9bf"
+    },
+    {
+      "id": "ex:mini-clim-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what does the MaxEnt algorithm compare to assess elephants' vulnerability to climate?",
+        "options": [
+          "The weight and age of individual elephants with food stocks",
+          "Noise level and number of tourists in reserves with how often elephants appear",
+          "The number of tusks of elephants with annual precipitation",
+          "The places where elephants were seen with the climate indicators of those places"
+        ],
+        "explanation": "The model links the points where the species is found with climate indicators and uses them to estimate where the environment will suit it in the future."
+      },
+      "src_hash": "2d480b75244f"
+    },
+    {
+      "id": "ex:mini-clim-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, why do elephants in strong heat more often switch to night activity?",
+        "options": [
+          "At night it is easier for them to find predators",
+          "They have no sweat glands, so they are very sensitive to overheating",
+          "At night the trails grow over and walking is easier",
+          "By day they cannot digest food because of the heat, while at night their digestion works"
+        ],
+        "explanation": "Elephants have almost no sweat glands, so heat is dangerous for them and they try to move in the cool part of the day."
+      },
+      "src_hash": "0e82cb8bf331"
+    },
+    {
+      "id": "ex:mini-clim-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what are microclimatic refugia for?",
+        "options": [
+          "They are fenced zones that elephants are not let into",
+          "They are places where elephants are fed in drought",
+          "Forests and shade lower the temperature and act as a buffer against heat",
+          "They are areas where elephants get medical examinations"
+        ],
+        "explanation": "Riverside and tall forests are cooler than open savanna and give elephants shelter from the heat."
+      },
+      "src_hash": "efa18c6f606e"
+    },
+    {
+      "id": "lsn:ecology/climate-change-and-range-dynamics-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:ecology/comparative-genomics-and-cancer-resistance-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Resolving Peto's paradox and the molecular genomics of cancer protection…",
+        "cards": [
+          {
+            "heading": "1. Resolving Peto's paradox and the molecular genomics of cancer protection",
+            "body": "### Theoretical basis of Peto's paradox\nAccording to multistage kinetic models of carcinogenesis (Peto, 1977), the probability of neoplastic transformation is calculated as:\n\n**P(cancer) = 1 − exp(−λ·N·t^k)**\n\nwhere *N* is the total number of somatic cells, *λ* the rate of somatic mutation, *t* age, and *k* the number of driver mutations required.\n\n* **Scale of somatic mass:** at a mass of 4–6 tonnes, an elephant's body holds ~1×10¹⁴–1×10¹⁵ somatic cells, **2 orders of magnitude more** than a human (1×10¹³).\n* **Cancer statistics:** based on an audit of necropsies, mortality from neoplasia in elephants is only **< 4.8%** (against 20–25% in humans). This phenomenon is described as **Peto's paradox**.\n\n```\nElephant cell mass (>10¹⁴ cells) ──► Theoretical cancer risk > 90%\n                                                   │\n                                                   ▼\n20 copies of TP53 + retrogene LIF6 ──► Actual mortality < 4.8% (Peto's paradox)\n```\n\n| Molecular parameter | Elephantidae | Homo sapiens | Evolutionary effect |\n| :--- | :--- | :--- | :--- |\n| **Number of somatic cells** | **10¹⁴–10¹⁵** | **10¹³** | DNA repair load 2 orders of magnitude higher. |\n| **Mortality from cancer** | **< 4.8%** | **20–25%** | Resolution of Peto's paradox. |\n| **Copies of TP53 (alleles)** | **20 copies (40 alleles)** | **1 copy (2 alleles)** | 1 canonical gene + 19 *TP53RT* retrogenes. |\n| **Retrogene LIF6 (\"zombie gene\")** | **Active (7–11 copies)** | **Absent (1 canonical LIF)** | Mitochondrial apoptosis of damaged cells. |"
+          },
+          {
+            "heading": "2. Architecture of 20 TP53 copies and the TP53RT retrogenes",
+            "body": "### Genomic structure of TP53 duplications\nThe diploid genome of elephants contains **20 copies of the TP53 gene (40 alleles)**:\n1. **1 canonical *TP53* gene:** has the classic intron-exon structure with a normal promoter.\n2. **19 processed retrogenes (*TP53RT*):** arose by reverse transcription of p53 mRNA and insertion into the genome without introns.\n\n```\nGenotoxic stress (DNA double-strand breaks) ──► p53 protein builds up in the nucleus\n                                                           │\n                                                           ▼\n   p53RT retrogenes bind MDM2 ──► Canonical p53 is stabilised\n                                                           │\n                                                           ▼\nHypersensitive lymphocyte apoptosis (85% of cells lost at 2 Gy in 48 h)\n```\n\n#### How p53RT proteins act:\n* **Protection from MDM2 degradation:** *TP53RT* proteins compete for the E3 ubiquitin ligase MDM2, keeping it from destroying canonical p53.\n* **Hypersensitive DNA damage response:** when double-strand breaks appear and are marked by phosphorylated histone γ-H2AX, elephant lymphocytes start apoptosis **2.4 times faster** than human cells. 48 hours after a 2 Gy dose of radiation, **85% of elephant lymphocytes** die (the principle \"better to die than to mutate\")."
+          },
+          {
+            "heading": "3. The \"zombie gene\" LIF6 and the evolution of mitochondrial AEM genes",
+            "body": "### The molecular killer LIF6 and AEM genomics\nIf *TP53* is the damage sensor, the main executor of apoptosis is the retrogene **LIF6**.\n\n```\np53 activation ──► Transcription of retrogene LIF6 ──► LIF6 migrates to mitochondria\n                                                              │\n                                                              ▼\nBAX/BAK oligomerisation ──► Membrane permeability (MOMP) ──► Cell lysis (2–4 h)\n```\n\n1. **Revival of a pseudogene (*LIF6*):** about 30 million years ago an inactive retrogene of leukaemia inhibitory factor gained a promoter with 3 p53 binding sites and a hydrophobic mitochondrial targeting signal.\n2. **Induction of MOMP:** the LIF6 protein moves to the outer mitochondrial membrane, activates BAX/BAK pores and causes membrane permeability (*MOMP — Mitochondrial Outer Membrane Permeabilization*), leading to cytochrome c release and cell death in **2–4 hours**.\n3. **Genomics of aerobic metabolism (AEM):** in elephants, accelerated adaptive evolution (dN/dS > 1) has been recorded in 15 nuclear genes of mitochondrial aerobic energy metabolism (AEM), which lowers production of reactive oxygen species (ROS) and protects long-lived brain neurons.\n\n[CLINICAL GUIDANCE]\n**Cancer diagnostic guidance for Elephantidae:**\nWhen any nodular growth is found in captive elephants, the high apoptotic potential of their tissues should be considered. Biopsy is done by fine needle under ultrasound guidance with mandatory immunohistochemical analysis of p53 expression and γ-H2AX markers to tell benign hyperplasia from atypical neoplasia."
+          },
+          {
+            "heading": "1. Peto's paradox and the mathematics of cancer risk in megafauna",
+            "body": "### The evolutionary riddle of cancer resistance in large mammals\nAccording to Richard Peto's mathematical models of carcinogenesis (1977), the probability of cancerous transformation is proportional to the number of somatic cells and of cell divisions over a lifetime.\n\n* **Mathematical mismatch:** with somatic mass 100 times that of a human (~10¹⁵ cells against ~10¹³) and a lifespan of up to 60–70 years, the calculated cancer risk for elephants should be about 100%.\n* **Real cancer mortality:** actual lethality from neoplasia in elephants, according to a necropsy audit, is below **4.8%** (against 20–25% in people).\n* **Resolving Peto's paradox:** during the evolution of gigantism, Proboscidea formed a duplicated molecular shield based on high expression of the tumour suppressor gene TP53 and revival of the retrogene LIF6.\n\n```\n Somatic mass x100 (10¹⁵ cells) ──► Mathematical cancer risk >90% (Peto model)\n                                                        │\n                                                        ▼\n TP53 multiplication (20 copies) + LIF6 ──► Real cancer mortality <4.8%\n```"
+          },
+          {
+            "heading": "2. Genomic architecture of TP53: 20 canonical and intronless copies",
+            "body": "### Expansion of the guardian of the genome, TP53\nThe human diploid genome has only 1 copy of TP53 (2 alleles), while Asian and African elephants have **20 genomic copies of TP53** (40 alleles).\n\n1. **Make-up of the TP53 copies:**\n   * *1 canonical TP53 gene:* has the full set of introns and produces the classic p53 protein.\n   * *19 intronless retrogenes (TP53RT):* arose by reverse transcription and insertion into the genome, forming a reserve pool of transcripts.\n2. **Hypersensitive DNA damage response (DDR):**\n   * Under ionising radiation, elephant lymphocytes quickly accumulated γ-H2AX proteins and activated p53.\n   * 48 hours after a 2 Gy dose only **15% of elephant lymphocytes** survive (against 50% in humans).\n3. **The principle \"better to die than to mutate\":** instead of potentially dangerous, mutagenic DNA repair, elephant cells prefer rapid apoptosis, eliminating even a minimally damaged clone.\n\n| Cancer genomics parameter | Elephantidae | Homo sapiens | Evolutionary mechanism |\n| :--- | :--- | :--- | :--- |\n| **Number of TP53 copies** | **20 copies (40 alleles)** | **1 copy (2 alleles)** | 1 canonical gene + 19 TP53RT retrogenes. |\n| **Cancer mortality** | **< 4.8%** | **20–25%** | Full resolution of Peto's paradox. |\n| **Cell response to radiation (2 Gy)** | **Hypersensitive apoptosis (85% die)** | Attempted repair (50% survive) | Uncompromising removal of mutant cells. |"
+          },
+          {
+            "heading": "3. The molecular \"killer\": zombie retrogene LIF6 and mitochondrial apoptosis",
+            "body": "### Activation of the LIF6 pseudogene by the p53 protein complex\nWhile TP53 works as the damage sensor, the direct executor of mutant cell death is the restored retrogene **LIF6 (the \"zombie gene\")**.\n\n* **Evolutionary reactivation:** about 30 million years ago the retrogene LIF6 accumulated promoter mutations with 3 binding sites for p53 and gained a mitochondrial targeting signal.\n* **How the LIF6 protein acts:** when activated by p53, LIF6 moves into the outer mitochondrial membrane, forms pores, induces cytochrome c release and causes immediate caspase apoptosis.\n* **Protection from toxicity:** in healthy cells LIF6 is completely silent, preventing accidental lysis of healthy tissue.\n\n[CLINICAL GUIDANCE]\n**Cancer genomics in comparative medicine:**\nThe unique TP53/LIF6 mechanism makes elephants a key model for translational oncology. Mutations in human cancer genes cannot be easily compensated because there is only one copy of TP53, while the genomic duplication in elephants guarantees one hundred percent suppression of tumour growth."
+          }
+        ]
+      },
+      "src_hash": "822d3daabee7"
+    },
+    {
+      "id": "ex:step-3-16-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What role do the 19 processed TP53RT retrogenes of the elephant genome play in the response to DNA damage?",
+        "options": [
+          "They compete for the ligase MDM2, preventing degradation of canonical p53 and keeping its level high in the nucleus",
+          "They block transcription of the LIF6 gene, preventing death of healthy cells",
+          "They speed up DNA repair by directly joining double-strand breaks",
+          "They inhibit γ-H2AX histones, lowering sensitivity to radiation"
+        ],
+        "explanation": "TP53RT proteins bind the E3 ubiquitin ligase MDM2, shielding canonical p53 from degradation and allowing apoptosis to start at once.",
+        "option_notes": [
+          null,
+          "Wrong! TP53RT retrogenes, on the contrary, stimulate LIF6 expression by raising free p53.",
+          "Wrong! p53/TP53RT proteins direct the cell to apoptosis, not to lengthy repair.",
+          "Wrong! γ-H2AX is a marker of DNA breaks, and its build-up in elephants is extremely sensitive."
+        ]
+      },
+      "src_hash": "c8a21badccc6"
+    },
+    {
+      "id": "ex:step-3-16-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Assessing the genotoxic response and biopsy",
+        "situation": "An elephant has a fast-growing nodular skin mass (6 cm) behind the temporal gland. A junior vet proposes a traumatic surgical resection with long healing. A blood test showed high γ-H2AX phosphorylation and lymphocyte hyper-apoptosis. What is the right decision?",
+        "options": [
+          {
+            "text": "Do an immediate radical wide resection without fine needle biopsy and histology",
+            "feedback": "Mistake! Surgical trauma without biopsy is risky, since because of the elephant's hyper-apoptotic profile nodules are often reactive inflammatory hyperplasia."
+          },
+          {
+            "text": "Do a fine needle aspiration biopsy (FNA) under ultrasound guidance with immunohistochemistry for p53 and γ-H2AX to confirm inflammatory hyperergy",
+            "feedback": "Clinically correct! High γ-H2AX and p53-mediated apoptosis often reflect an intense local immune response, which histology can distinguish."
+          }
+        ]
+      },
+      "src_hash": "4e88b5b029e8"
+    },
+    {
+      "id": "ex:step-7-33-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which molecular mechanism resolves Peto's paradox effectively in elephants when cells are exposed to ionising radiation or mutagens?",
+        "options": [
+          "20 copies of TP53 activate the retrogene LIF6, causing rapid mitochondrial apoptosis of damaged cells instead of risky DNA repair",
+          "Elephants slowly repair damaged DNA over several years without apoptosis",
+          "Elephants block oxygen supply to cells to prevent division",
+          "Elephants neutralise mutagens only through a thickened skin layer"
+        ],
+        "explanation": "Instead of repair with the risk of accumulating mutations, elephant cells under TP53 and retrogene LIF6 start immediate mitochondrial apoptosis (the principle \"better to die than to mutate\").",
+        "option_notes": [
+          null,
+          "Wrong! Elephants do not stretch repair over years; their cells die by apoptosis within 24–48 hours.",
+          "Wrong! Cell hypoxia is not a mechanism of cancer resistance.",
+          "Wrong! Skin does not protect deep somatic cells from internal somatic mutations."
+        ]
+      },
+      "src_hash": "a0f6d65fb64a"
+    },
+    {
+      "id": "ex:step-7-33-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Translational cancer genomics and radiobiology",
+        "situation": "A study compares the response of human and elephant lymphocytes to radiation damage (2 Gy). After 48 hours 85% of elephant lymphocytes died by apoptosis, while 50% of human cells survived and tried to repair their DNA. A lab technician reads the death of elephant cells as \"low radioresistance\". What is the correct scientific explanation?",
+        "options": [
+          {
+            "text": "Agree with the technician: elephant cells are weaker and die from radiation faster than human cells",
+            "feedback": "Mistake! High cell death is not weakness but an evolutionary advantage: destroying damaged clones prevents cancer."
+          },
+          {
+            "text": "Disprove the technician! This is the work of 20 copies of TP53 and LIF6: removing 85% of damaged cells protects a 5-tonne body from carcinogenesis",
+            "feedback": "Scientifically correct! Hypersensitive apoptosis under TP53/LIF6 control is a key mechanism resolving Peto's paradox."
+          }
+        ]
+      },
+      "src_hash": "6022778dfb4f"
+    },
+    {
+      "id": "ex:mini-cgen-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what is Peto's paradox?",
+        "options": [
+          "Elephants often get cancer although they have very few cells",
+          "Cancer in elephants appears only at a very early age",
+          "Elephants hardly age, so they have no tumours",
+          "Elephants have a great many cells, but cancer is rare in them"
+        ],
+        "explanation": "The more cells and divisions, the higher the cancer risk, yet in elephants with their huge body mass cancer mortality is low according to these data."
+      },
+      "src_hash": "0dc5f7803366"
+    },
+    {
+      "id": "ex:mini-cgen-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, how does the elephant genome differ from the human one as regards TP53?",
+        "options": [
+          "Elephants lack this gene, so they adapted differently",
+          "Elephants have many copies of TP53, humans one",
+          "Elephants have one TP53 gene like humans, but it is more active",
+          "In elephants TP53 is damaged, while in humans it works normally"
+        ],
+        "explanation": "According to the lesson, elephants have about twenty copies of TP53 and humans one: this strengthens cell protection against tumours."
+      },
+      "src_hash": "35d430da0c1c"
+    },
+    {
+      "id": "ex:mini-cgen-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what does the principle \"better to die than to mutate\" mean?",
+        "options": [
+          "Cells with damaged DNA try to repair themselves at any cost in order to survive",
+          "Elephants with damaged cells more often die young",
+          "Damaged cells die quickly instead of trying to repair themselves",
+          "Elephant cells divide more slowly so as not to build up errors"
+        ],
+        "explanation": "Instead of risky DNA repair, elephant cells start quick death; this removes dangerous mutant clones. The mechanism is described in the lesson material and has not yet been verified."
+      },
+      "src_hash": "959cefbc3d57"
+    },
+    {
+      "id": "lsn:ecology/comparative-genomics-and-cancer-resistance-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:ecology/ecosystem-breakdown-syndrome-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Trophic cascades of defaunation and the \"empty forest\" phenomenon…",
+        "cards": [
+          {
+            "heading": "1. Trophic cascades of defaunation and the \"empty forest\" phenomenon (Empty Forest Syndrome)",
+            "body": "### Defaunation syndrome and ecosystem decay\nThe disappearance of elephants from natural ecosystems starts destructive cascades described by Rodolfo Dirzo (*Dirzo et al., 2014*) as **Anthropocene *defaunation***.\n\n* **The \"empty forest\" phenomenon (*Empty Forest Syndrome*):** a forest that looks intact but has no elephants loses the ability to regenerate. The end of zoochory leads to the loss of up to **40% of relict tree species** whose fruits no one swallows and spreads.\n* **Change of plant communities:** large-seeded shade-tolerant (*late successional*) species are replaced by fast-growing wind-pollinated weedy trees and lianas with low wood density.\n\n```\n   Elephant extinction (defaunation) ──► Seed scarification and transport stop\n                                                     │\n                                                     ▼\n Loss of 40% of relict tree species ──► Small-seeded weedy species dominate\n```"
+          },
+          {
+            "heading": "2. Bush encroachment and the breakdown of fire cycles",
+            "body": "### Degradation of grass savannas and change of fire regime\nIn savanna ecosystems, removing elephants breaks the balance between woody layers and grass cover.\n\n1. **Bush encroachment:** without elephants browsing and felling them, thorny shrubs (*Acacia*, *Dichrostachys*) form impassable thickets in 5–10 years, crowding out light-loving grasses.\n2. **Collapse of herbivore populations:** loss of grass cover reduces numbers of zebra, wildebeest, gazelles and the large predators that depend on them (lions, cheetahs).\n3. **Catastrophic crown fires:** the build-up of dry woody biomass instead of its use by elephants changes the fire regime from light ground burns to destructive high-intensity crown fires that burn out soil humus.\n\n| Ecological parameter | Ecosystem WITH elephants | Ecosystem WITHOUT elephants (defaunation) |\n| :--- | :--- | :--- |\n| **Vegetation structure** | Mosaic grassland + sparse woodland patches | Impassable shrubland (*bush encroachment*) |\n| **Ungulate diversity** | High (zebra, wildebeest, impala, topi) | Depressed (grazers pushed out) |\n| **Fire character** | Low-intensity ground burns | Destructive high-temperature crown fires |"
+          },
+          {
+            "heading": "3. Carbon sink loss and elephants as climate agents",
+            "body": "### Research by Fabio Berzaghi (Berzaghi et al., 2019, Nature Geoscience)\nForest elephants (*Loxodonta cyclotis*) play a key role in building long-term carbon stocks on the planet.\n\n* **Biomass thinning:** moving through the forest, elephants eat and trample small trees $<30$ cm in diameter, reducing competition for light and water for giant slow-growing trees with dense wood.\n* **Carbon deficit after extinction:** modelling by Berzaghi et al. showed that the loss of forest elephants from the Congo basin would reduce above-ground forest carbon stocks by **7–10%** (equivalent to emitting **3 billion tonnes of $CO_2$**).\n\n[CLINICAL GUIDANCE]\n**Rewilding protocol:**\nReturning elephants to their historical ranges is a priority tool of international climate compensation (Carbon Credit Standards). Elephant population restoration programmes qualify as direct investment in preserving the planet's carbon sink."
+          }
+        ]
+      },
+      "src_hash": "13aa82756044"
+    },
+    {
+      "id": "ex:step-6-32-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Fabio Berzaghi's research (Berzaghi et al., 2019), how do forest elephants (Loxodonta cyclotis) increase the ability of tropical forests to hold carbon (carbon sink)?",
+        "options": [
+          "They selectively thin small trees (<30 cm), reducing competition for resources and promoting the growth of giant dense-wooded carbon-storing trees",
+          "They bury charcoal deep underground after forest fires",
+          "They breathe out pure oxygen during night sleep",
+          "They coat tree leaves with a protective layer of clay"
+        ],
+        "explanation": "By removing fast-growing small trees, elephants take away competition from slow-growing giant trees with dense wood, which store carbon.",
+        "option_notes": [
+          null,
+          "Wrong! Elephants do not put out fires or bury charcoal.",
+          "Wrong! Elephants, like all mammals, use O₂ and release CO₂.",
+          "Wrong! Coating leaves with clay would block photosynthesis, not increase carbon storage."
+        ]
+      },
+      "src_hash": "c05feee5061a"
+    },
+    {
+      "id": "ex:step-6-32-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Ecology simulator: rewilding and restoring the carbon balance",
+        "situation": "A reserve has been through 20 years of poaching: the elephants are all gone. The forest shows a 35% fall in the share of large-seeded trees, a spread of soft-wooded lianas and an 8.5% drop in above-ground carbon stocks. The administration is choosing between buying chemical fertiliser for the trees and a programme to reintroduce (rewild) forest elephants. What is the right scientific decision?",
+        "options": [
+          {
+            "text": "Buy mineral fertiliser and spray it from helicopters",
+            "feedback": "Mistake! Chemical fertiliser will not replace megazoochory, will worsen soil chemical imbalance and will not make seeds germinate."
+          },
+          {
+            "text": "Start a programme to reintroduce a group of forest elephants (rewilding)! Elephants will restore natural zoochory, thin the undergrowth and in 10–15 years bring back the forest carbon balance",
+            "feedback": "Scientifically correct! Returning the ecosystem engineers will end the \"empty forest\" syndrome and restore the climate carbon sink effect."
+          }
+        ]
+      },
+      "src_hash": "417ce93036f5"
+    },
+    {
+      "id": "ex:mini-ebs-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what happens in savanna when there are no elephants?",
+        "options": [
+          "Thorny shrubs form impassable thickets and crowd out grasses",
+          "Grasses spread so strongly that all shrubs disappear completely within a few years",
+          "Numbers of zebra and wildebeest grow quickly along with the food",
+          "Fires become rarer and weaker because there is nothing to burn"
+        ],
+        "explanation": "Without elephants eating and felling shrubs, shrubs spread fast and crowd out light-loving grasses, on which grazers also depend."
+      },
+      "src_hash": "53d62d5d86e0"
+    },
+    {
+      "id": "ex:mini-ebs-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, how do forest elephants affect forest carbon stocks?",
+        "options": [
+          "They carry carbon from food into the soil with savanna dung",
+          "They grow small fast-growing trees with light wood and almost no carbon",
+          "They trample the forest completely and it never regrows",
+          "By thinning small trees, they leave room for large dense trees"
+        ],
+        "explanation": "According to the lesson, elephants reduce competition for light and water for large slow-growing trees with dense wood, and these store most of the carbon."
+      },
+      "src_hash": "00d230ac4133"
+    },
+    {
+      "id": "lsn:ecology/ecosystem-breakdown-syndrome-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:ecology/ecosystem-engineers-and-keystone-ecology-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Allogenic landscape engineering and keeping the savanna mosaic…",
+        "cards": [
+          {
+            "heading": "1. Allogenic landscape engineering and keeping the savanna mosaic",
+            "body": "### The keystone species concept and allogenic engineering\nProboscideans are classed as **keystone species** and *allogenic ecosystem engineers*: organisms whose mechanical action radically transforms the physical structure of the habitat.\n\n* **How vegetation is transformed:** by felling trees, stripping bark (*debarking*) and uprooting shrubs, elephants keep mosaic savannas from turning into solid impassable thickets (*bush encroachment*).\n* **Creating microhabitats:** large trees felled by elephants give shelter from sun and large predators to small mammals, reptiles and shaded herbs.\n* **Keeping light gaps in tropical forests:** in the rainforests of the Congo and Southeast Asia, the passages of forest elephants (*Loxodonta cyclotis*) form light corridors that stimulate regrowth of the understorey.\n\n```\n  Tree felling and debarking ──► Prevention of bush encroachment\n                                                   │\n                                                   ▼\n   Light gaps in the forest ──► Formation of mosaic microhabitats\n```"
+          },
+          {
+            "heading": "2. Forest megazoochory: elephants as the \"chief gardeners of the forest\" (Campos-Arceiz & Blake, 2011)",
+            "body": "### The biology of dispersing large-seeded fruits (megazoochory)\nElephants are the only effective seed dispersers (*megagardeners*) for dozens of relict tree species with fruits **>5–10 cm** in diameter and a hard stone.\n\n1. **Scarification in the gut:** passage through the long 25-metre intestinal tract over **24–48 hours** treats the hard coat with digestive juices, raising seed germination by **200–300%**.\n2. **Very long-distance transport (*Seed Dispersal Distance*):** elephant movements carry seeds up to **50–65 km** from the parent tree, an absolute record among land mammals.\n3. **Nutrient substrate:** dung serves as an ideal first fertiliser that protects seedlings from drying out.\n\n| Ecological indicator | Forest elephants (L. cyclotis) | Other forest mammals |\n| :--- | :--- | :--- |\n| **Max. diameter of swallowed seeds** | **Up to 10–12 cm** | < 2–3 cm |\n| **Seed transport distance** | **Up to 50–65 km** | < 1–2 km |\n| **Germination boost after the gut** | **+200...300%** | Neutral or destructive |"
+          },
+          {
+            "heading": "3. Water digging, mineral caves and beehive fences",
+            "body": "### Water engineering, micro-pools and beehive fence deterrence\n* **Water digging:** in the dry season elephants dig sandy beds of dried rivers with tusks and trunk to a depth of **1.0–1.5 metres**, opening clean groundwater to dozens of species of birds and ungulates.\n* **Micro-pools in footprints:** deep footprints in firm ground hold up to **0.5–1.0 litres of water** in the wet season, forming unique microhabitats where amphibians and water insects breed.\n* **Excavating salt licks:** in caves (for example Mount Elgon) elephants break off sodium-rich volcanic rock with their tusks and eat it, enlarging the cave complexes.\n\n[CLINICAL GUIDANCE]\n**Protocol for humane conflict prevention (beehive fences):**\nBeehive fences (King et al., 2011) are used to protect farmland from elephant raids. Elephants fear stings of African honey bees around the sensitive trunk and eyes; the sound of a buzzing swarm makes a herd retreat at once without any violence."
+          },
+          {
+            "heading": "1. Habitat-shaping role and ecosystem engineering",
+            "body": "### Mosaic transformation of landscapes and the architecture of light gaps\nElephants (*Elephantidae*) are classic ***ecosystem engineers*** and ***keystone species*** whose activity determines the structure and function of whole communities.\n\n* **Turning forest into savanna (*Bush Clearing / Tree Felling*):** by eating branches, stripping bark and felling trees, elephants stop savannas from growing into continuous woodland. This creates a mosaic landscape dominated by rich $C_4$ grasslands.\n* **Making canopy gaps:** in tropical forests (Congo basin, Southeast Asia) felling giant trees opens the canopy, letting sunlight reach young growth.\n* **Creating microhabitats:** damaged trunks, hollows and deep footprints fill with water, becoming micro-refugia where amphibians, lizards, molluscs and invertebrates breed.\n\n```\n   Tree felling and bark stripping ──► Canopy gaps open\n                                                │\n                                                ▼\n   Growth of the $C_4$ grass layer + micro-pools in footprints ──► High biodiversity\n```"
+          },
+          {
+            "heading": "2. Long-distance endozoochory and gut scarification of seeds",
+            "body": "### Elephants as key megafaunal seed dispersers (Campos-Arceiz & Blake, 2011)\nElephants are the most effective megafaunal vector of long-distance seed dispersal (**endozoochory**) in tropical ecosystems.\n\n1. **Transport distance (up to 50–100+ km):** because food takes long to pass through the gut (24 to 45 hours) and daily marches are long, seeds are carried record distances, giving gene flow between isolated plant micro-populations.\n2. **Mechanical and chemical scarification:** the acid stomach and gut enzymes soften the dense woody coat of large-seeded fruits (*Balanites maughamii*, *Sclerocarya birrea* / marula, *Panda oleosa*), raising germination **3–10 times**.\n3. **Dung as nutrient substrate:** elephant dung gives seeds moisture, nitrogen and phosphorus, protects seedlings from drying and serves as natural compost.\n\n| Ecological process | Mechanism | Ecological effect | Consequences of losing elephants |\n| :--- | :--- | :--- | :--- |\n| **Endozoochory** | Swallowing fruit and carrying seeds | Long-distance sowing (up to 100 km) | Plant gene exchange stops |\n| **Scarification** | Treatment by gastric juice in the gut | Germination up 3–10 times | Regrowth of valuable trees fades |\n| **Landscape felling** | Uprooting trees with tusks | Savanna mosaic forms | Savannas overgrown by uniform shrub |"
+          },
+          {
+            "heading": "3. Sand river digging, geophagy and ecosystem breakdown syndrome",
+            "body": "### Creating water oases and the tragic effect of extirpation\n* **Sand river digging:** in the dry season elephants dig water holes (up to 1–2 metres deep) with tusks and feet in the sandy beds of dry rivers (*sand rivers*), opening access to groundwater lenses. Dozens of animal species (antelopes, zebra, predators, birds) then use these holes.\n* **Mineral geophagy:** elephants break off and eat sodium- and calcium-bearing clay layers at salt licks (*bais*), enriching their own bodies with minerals and also spreading salt in dung across the forest.\n* **Ecosystem breakdown syndrome:**\n  The disappearance (extirpation) of elephants degrades the community:\n  1. Large-seeded trees that depend on endozoochory vanish.\n  2. Savannas grow over with dense impassable shrub (*bush encroachment*), pushing out medium-sized grazers (zebra, gazelles).\n  3. In the dry season small species die in numbers for lack of water holes dug by elephants.\n\n[FIELD GUIDANCE]\n**Criterion of keystone species status:**\nThe disappearance of elephants triggers cascading extinction of dozens of plant and animal species. In biodiversity assessment of protected areas, the elephant is treated as an *umbrella species* whose protection automatically preserves the whole landscape complex."
+          }
+        ]
+      },
+      "src_hash": "b09bffb5fef8"
+    },
+    {
+      "id": "ex:step-6-31-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Ecology simulator: resolving human-elephant conflict (HEC) at farm fields",
+        "situation": "Family groups of elephants regularly leave the park to forage at night in maize fields. Residents propose a high-voltage electric fence or shooting the leaders. An ecologist proposes beehive fences (protective hives with live bees along the field edge). Which solution is the most effective and ecologically safe?",
+        "options": [
+          {
+            "text": "Support shooting the leaders to make the herd fear the fields",
+            "feedback": "Mistake! Shooting experienced animals destroys social structure, provokes aggression in orphans and increases raids."
+          },
+          {
+            "text": "Introduce beehive fences! The sound of the swarm and fear of stings will make elephants retreat, and the hives will bring the community extra income from honey",
+            "feedback": "Scientifically correct! Beehive fences deter 80–90% of raids, save elephants' lives and give local people an economic return."
+          }
+        ]
+      },
+      "src_hash": "36c32cb59dd9"
+    },
+    {
+      "id": "ex:step-9-50-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which community-level consequence, known as ecosystem breakdown syndrome, is seen in tropical forests and savannas when elephants are completely extirpated?",
+        "options": [
+          "Large-seeded trees stop regenerating, savannas grow over with uniform shrub, and animals die in the dry season for lack of water holes",
+          "A tropical forest turns into sandy desert within 24 hours",
+          "Numbers of all herbivore species rise 100 times",
+          "Oxygen disappears completely from the atmosphere"
+        ],
+        "explanation": "Losing elephants ends seed scarification, blocks long-distance endozoochory, leads to shrub succession in savannas and deprives animals of a dry-season water source.",
+        "option_notes": [
+          null,
+          "Wrong! A forest does not become desert in a day but degrades gradually as plant species are lost.",
+          "Wrong! Numbers of medium-sized herbivores fall because food worsens and water is lacking.",
+          "Wrong! The loss of elephants does not wipe out atmospheric oxygen."
+        ]
+      },
+      "src_hash": "70624e9b7011"
+    },
+    {
+      "id": "ex:step-9-50-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Ecology simulator: diagnosing ecosystem breakdown in a forest reserve",
+        "situation": "Twenty years ago poachers wiped out all the forest elephants (Loxodonta cyclotis) in a reserve. A botanical audit showed that old valuable Panda oleosa trees are living out their lives and new seedlings are totally absent. The forester says the trees stopped growing because of insect pests. What is the correct scientific conclusion?",
+        "options": [
+          {
+            "text": "Agree with the forester: the whole forest must be treated with insecticides",
+            "feedback": "Mistake! Chemicals will poison the community and will not solve the germination of hard seeds."
+          },
+          {
+            "text": "Disprove it! The cause is ecosystem breakdown from the loss of elephants: Panda oleosa seeds have a thick stone and need gastric scarification and endozoochory by elephants to germinate",
+            "feedback": "Scientifically correct! Without passing through the elephant gut the hard Panda oleosa seeds cannot germinate, so the tree populations fade."
+          }
+        ]
+      },
+      "src_hash": "5a7ce9a734cc"
+    },
+    {
+      "id": "lsn:ecology/ecosystem-engineers-and-keystone-ecology-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The forest elephant, sower of trees",
+        "cards": [
+          {
+            "heading": "Why this was tested",
+            "body": "Numbers of large vertebrates are falling fast, especially in the tropics, where overhunting leaves forests structurally intact but without large animals. The question remains whether such \"empty\" forests can keep their biodiversity. The role of seed dispersal by forest elephants in keeping tree community structure was studied in the Ndoki forest in northern Congo."
+          },
+          {
+            "heading": "Elephants and seeds",
+            "body": "Analysis of 855 dung piles showed that forest elephants disperse more intact seeds than any other species or genus of large vertebrate in African forests. GPS telemetry showed that elephants regularly carry seeds unprecedented distances compared with other dispersers."
+          },
+          {
+            "heading": "Elephants and trees",
+            "body": "Analysis of the spatial distribution of 5667 trees showed that dispersal mode is closely linked with the scale of clumping. The more seeds elephants disperse, the less clumping there is. At distances under 200 m, trees whose seeds are dispersed only by elephants were less clumped than under random distribution."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "The authors suggest that the loss of forest elephants and other large dispersers could lead to a wave of failed tree regeneration."
+          }
+        ]
+      },
+      "src_hash": "75a540cae1ec"
+    },
+    {
+      "id": "ex:step-6-31-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did dung analysis and GPS telemetry of forest elephants in the Ndoki forest (Blake and co-authors, 2009) show about seed dispersal?",
+        "options": [
+          "Elephants destroy almost all seeds in the gut and so disperse few",
+          "Elephants scatter seeds only near parent trees, a few metres away",
+          "Elephants disperse more intact seeds than other large vertebrates and carry them unprecedented distances",
+          "Elephants carry seeds no farther than other large animals"
+        ],
+        "explanation": "Forest elephants disperse more intact seeds than any other species or genus of large vertebrate in African forests and regularly carry seeds unprecedented distances.",
+        "option_notes": [
+          "Many intact seeds were found in the dung.",
+          "GPS showed transport over long distances.",
+          null,
+          "The distances proved unprecedented."
+        ]
+      },
+      "src_hash": "4ab53a263e0b"
+    },
+    {
+      "id": "ex:eco-seed-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is seed dispersal by elephants linked with the spatial distribution of trees in the Ndoki forest?",
+        "options": [
+          "The more seeds elephants disperse, the more clumped the trees",
+          "The more seeds elephants disperse, the less clumped the trees",
+          "There is no link: trees grow at random",
+          "Elephants gather trees into dense groups near water holes"
+        ],
+        "explanation": "A greater share of seed dispersal by elephants went with less clumping of trees.",
+        "option_notes": [
+          "The link is the opposite.",
+          null,
+          "Dispersal mode is closely linked with clumping.",
+          "The study says nothing about water holes."
+        ]
+      },
+      "src_hash": "87b6e45250db"
+    },
+    {
+      "id": "ex:eco-seed-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What, according to Blake and co-authors, could the loss of forest elephants lead to?",
+        "options": [
+          "A quick rise in the number of large trees",
+          "Higher diversity: trees will colonise the freed places faster",
+          "A wave of failed tree regeneration",
+          "No change in forest structure"
+        ],
+        "explanation": "The authors suggest that the loss of forest elephants and other large dispersers could lead to a wave of failed tree regeneration.",
+        "option_notes": [
+          "The authors predict the opposite.",
+          "The authors predict the opposite.",
+          null,
+          "The authors expect noticeable changes."
+        ]
+      },
+      "src_hash": "728eca06fb24"
+    },
+    {
+      "id": "lsn:ecology/ecosystem-engineers-and-keystone-ecology-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:ecology/feeding-ecology-nutrition-and-geophagy-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. The browse vs graze diet spectrum and the efficiency of hindgut fermentation…",
+        "cards": [
+          {
+            "heading": "1. The browse vs graze diet spectrum and the efficiency of hindgut fermentation",
+            "body": "### Feeding ecology and the hindgut fermentation strategy\nElephants are **non-ruminant herbivores with hindgut fermentation (*Hindgut Fermenters*)**. An adult eats **1.5–2.5% of body mass** in dry biomass a day (150 to 300 kg of fresh food daily).\n\n* **Browse vs graze gradient:**\n  * *Asian elephant (Elephas maximus):* up to **60–85% of the diet** is herbaceous vegetation (grasses, bamboo, sedge).\n  * *Savanna elephant (Loxodonta africana):* a flexible mixed feeder, switching from grasses in the wet season to branches, bark and tree roots (*browse*) in the dry season.\n  * *Forest elephant (Loxodonta cyclotis):* up to **40–50% of the diet** is fruit of tropical trees (a high degree of fruit eating).\n* **Digestive efficiency:** because food passes quickly through the gut (**24–45 hours**), fibre digestibility is only **30–45%** (against 60–70% in ruminants). The elephant's strategy rests not on deep extraction but on processing a huge volume of biomass.\n\n    150–300 kg of food a day ──► Fast gut transit (24–45 h)\n                                                     │\n                                                     ▼\n    30–45% fibre digested ──► Constant flow of plant mass through the caecum"
+          },
+          {
+            "heading": "2. The physiology of geophagy: mineral balance and toxin adsorption",
+            "body": "### Sodium hunger, trace elements and neutralising secondary metabolites\n***Geophagy*** is the deliberate eating of soil, clay and mineral deposits from natural salt licks and caves (for example the Elgon caves in Kenya).\n\n1. **Making up sodium shortage (Na⁺):** a plant diet is rich in potassium (K⁺) but very poor in sodium. Eating clay restores the potassium-sodium balance and plasma osmotic pressure.\n2. **Adsorbing plant secondary metabolites:** bark and twigs contain high levels of tannins, alkaloids and phenols. Clay minerals (montmorillonite, kaolinite) bind plant toxins in the gut, preventing necrotic enteritis.\n3. **Buffering acidity:** smectite clays neutralise organic acids formed by very active fermentation in the caecum.\n\n| Mineral / need | Biological role | Natural source | Sign of shortage |\n| :--- | :--- | :--- | :--- |\n| **Sodium (Na⁺)** | Blood osmolarity, nerve impulse | Salt licks, mineral soils | Loss of appetite, search for soil to eat |\n| **Calcium and phosphorus (Ca/P)** | Strength of skeleton and tusks | Acacia bark, salt lick clay | Osteomalacia, tusk fractures |\n| **Clay (kaolin/smectite)** | Adsorbs tannins and alkaloids | River bluffs, caves | Toxic hepatitis, colic |"
+          },
+          {
+            "heading": "3. Water balance, drinking mechanics and the dehydration limit",
+            "body": "### Watering hydrodynamics and thermoregulatory cost\nAn adult elephant drinks **150 to 220 litres of water a day**. With heavy water loss through the vascular skin, water spent on thermoregulation rises to **300 L/day**.\n\n* **Mechanics of drawing water:** an elephant draws up to **8–10 litres of water** into the nasal passages of the trunk at once, then puts the trunk tip into the mouth and squirts the liquid into the throat.\n* **Dehydration tolerance:** an elephant can lose up to **10–12% of body mass** as water without fatal consequences, but a loss >15% leads to hypovolaemic shock and kidney failure.\n* **Finding subsurface water:** when open water dries up, elephants dig holes with forefeet and tusks in sandy beds of dry rivers to a depth of **1.2–1.5 metres** to reach groundwater.\n\n[CLINICAL GUIDANCE]\n**Protocol for composing a captive diet:**\nGrass and legume hay should make up at least **70–80%** of the daily ration. Too much juicy fruit and sugar leads to caecal acidosis, laminitis and dysbiosis. Salt licks with trace elements (Na, Cu, Zn, Se) must always be available."
+          }
+        ]
+      },
+      "src_hash": "eea90ab6613d"
+    },
+    {
+      "id": "ex:step-6-29-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the main physiological function of eating clay and soil minerals (geophagy) in elephants that feed on bark and branches rich in tannins?",
+        "options": [
+          "Adsorption of toxic secondary metabolites (tannins and alkaloids) by clay minerals and making up sodium (Na⁺) shortage",
+          "Gaining body mass by depositing heavy metals",
+          "Completely replacing drinking water in the dry season",
+          "Mechanical grinding down of generation VI molars"
+        ],
+        "explanation": "Clay minerals (kaolinite, montmorillonite) bind plant toxins and tannins in the gut and supply sodium, making up the Na⁺ shortage of a plant diet.",
+        "option_notes": [
+          null,
+          "Wrong! Eating clay is not aimed at depositing heavy metals.",
+          "Wrong! Clay does not replace water; it only buffers acidity and supplies minerals.",
+          "Wrong! Molars wear from grass phytoliths and sand, but the aim of geophagy is biochemical neutralisation of toxins."
+        ]
+      },
+      "src_hash": "feda680ad50b"
+    },
+    {
+      "id": "ex:step-6-29-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Correcting the diet and preventing caecal acidosis",
+        "situation": "At a zoo a 14-year-old elephant was given up to 40 kg of apples and bananas a day as a reward. It developed bloating, sour-smelling dung, poor appetite and mild lameness (signs of early laminitis). An assistant proposes adding even more sweet fruit to improve appetite. What is the right action?",
+        "options": [
+          {
+            "text": "Increase the banana portion and give a laxative brew",
+            "feedback": "Mistake! More sugar worsens caecal acidosis, damages the microbiome and provokes separation of the hoof horn."
+          },
+          {
+            "text": "Cut juicy fruit sharply to 5%, base the ration on timothy hay and browse, add salt licks and buffer supplements",
+            "feedback": "Clinically correct! A high-fibre ration will restore caecal pH, normalise the symbiotic microbiome and stop the laminitis."
+          }
+        ]
+      },
+      "src_hash": "f25edb94f95f"
+    },
+    {
+      "id": "ex:mini-feed-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what type of digestion do elephants have?",
+        "options": [
+          "Ruminants with a multi-chambered stomach",
+          "Non-ruminant herbivores with hindgut fermentation",
+          "Omnivores with a short gut",
+          "Plant eaters that digest everything in the small intestine"
+        ],
+        "explanation": "Elephants are non-ruminant herbivores: they process fibre in the large intestine, where fermentation works."
+      },
+      "src_hash": "ee42933afe80"
+    },
+    {
+      "id": "ex:mini-feed-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, why do elephants eat clay and soil from natural salt licks?",
+        "options": [
+          "To grind down their tusks and make them shorter",
+          "To warm up in cold weather",
+          "To make up a shortage of sodium and bind plant toxins",
+          "To fill the stomach and not feel hunger when there is no other food"
+        ],
+        "explanation": "A plant diet is poor in sodium, and clay restores the balance and binds plant toxins in the gut."
+      },
+      "src_hash": "ea0481cdaf72"
+    },
+    {
+      "id": "ex:mini-feed-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, how do elephants reach water when open water dries up?",
+        "options": [
+          "They dig holes with forefeet and tusks in sandy beds of dry rivers",
+          "They wait for rain on the spot and hardly move, saving strength until the rainy season",
+          "They take water only from leaves and tree bark",
+          "They go to the sea, where they drink salt water"
+        ],
+        "explanation": "According to the lesson, in dry river beds elephants dig holes and reach groundwater."
+      },
+      "src_hash": "a21ef7300caf"
+    },
+    {
+      "id": "lsn:ecology/feeding-ecology-nutrition-and-geophagy-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:ecology/ontogeny-and-life-history-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:ontog-life-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long is physiological gestation (pregnancy) in the African elephant (Loxodonta africana) and the Asian elephant (Elephas maximus), a record among living placental land mammals?",
+        "options": [
+          "21–22 months (on average 640–660 days).",
+          "11–12 months (about 365 days).",
+          "30–32 months (more than 900 days)."
+        ],
+        "explanation": "Elephant gestation lasts about 22 months (630–670 days). This exceptional length is needed for full maturation of the massive fetal brain (a newborn weighs 90–120 kg), the complex sensory system and the locomotor apparatus that lets the calf stand within the first hour after birth (Fowler & Mikota 2006; Hodges 1998).\n\nSources: Fowler & Mikota (2006); Biology, Medicine, and Surgery of Elephants; Hodges (1998)."
+      },
+      "src_hash": "54a0377a5527"
+    },
+    {
+      "id": "ex:ontog-life-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which hormonal feature of pregnancy maintenance in elephants is unique to proboscideans and absent in most other placentals?",
+        "options": [
+          "Progesterone is practically absent from the circulation, and the luteal phase and gestation are maintained by 5α-reduced pregnanes (dihydroprogesterone / 5α-DHP) secreted by multiple accessory corpora lutea.",
+          "Gestation is maintained only by placental oestrogens without the ovaries.",
+          "Progesterone level is regulated by hormones of the temporal gland."
+        ],
+        "explanation": "In elephants classic progesterone is found in negligible amounts. The main gestagens are 5α-reduced metabolites (5α-DHP) made by the luteal tissue of multiple induced corpora lutea (up to 10–12 CL in both ovaries), which arise from a two-peak preovulatory LH surge (Hodges 1998; Meyer et al. 2004).\n\nSources: Hodges (1998); Meyer et al. (2004); Fowler & Mikota (2006)."
+      },
+      "src_hash": "32ca7011a954"
+    },
+    {
+      "id": "ex:ontog-life-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the basic sexual dimorphism of somatic growth curves in elephants according to long-term morphometric studies in Amboseli (Lee & Moss 1995; Sukumar et al. 1988)?",
+        "options": [
+          "Females reach a growth plateau (asymptote) by 20–25 years, while males show continuous bimodal asymptotic growth throughout life (to 50+ years), almost doubling body mass after sexual maturity.",
+          "Males stop growing at 12, and females grow until death.",
+          "Growth of both sexes stops strictly at age 10, right after the change of the third molar."
+        ],
+        "explanation": "Elephants show a marked divergence of life strategies: female growth slows by first birth (12–15 years) and practically stops by 25. In males, thanks to selection for size under contest competition for females, somatic growth continues up to 50–55 years (bone length and mass reach 6 tonnes against 3–3.5 tonnes in females) (Lee & Moss 1995; Sukumar et al. 1988).\n\nSources: Lee & Moss (1995); Statural growth in known-age African elephants; Sukumar et al. (1988)."
+      },
+      "src_hash": "eea171289d36"
+    },
+    {
+      "id": "ex:ontog-life-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What evolutionary and demographic function does alloparental care (\"allomothering\") by young immature (nulliparous) females within the family group serve (Lee 1987)?",
+        "options": [
+          "It raises survival of calves in the first year (protection from predators, help after falls) and is also a practical school of motherhood that lowers mortality of the young females' own offspring later.",
+          "It exhausts the food base and artificially suppresses the matriarch's reproduction.",
+          "It serves to push the mother out of the family and take over her social status."
+        ],
+        "explanation": "Phyllis Lee (Lee 1987) showed that allomothers aged 5–11 benefit both sides: the mother gets more time to forage, calf mortality falls, and young females gain critical experience with newborns, which reliably lowers the later risk of rejecting offspring.\n\nSources: Lee (1987); Allomothering among African elephants; Animal Behaviour."
+      },
+      "src_hash": "196d38b23f4c"
+    },
+    {
+      "id": "lsn:ecology/ontogeny-and-life-history-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:ontog-life-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the average inter-birth interval (IBI) of wild African and Asian elephants in stable ecological conditions?",
+        "options": [
+          "3.5–5 years.",
+          "9–10 months.",
+          "12–14 years."
+        ],
+        "explanation": "Because of the 22-month pregnancy and long lactation (suckling lasts up to 3–4 years), a female's reproductive cycle is 3.5 to 5 years. In droughts the interval may stretch to 6–8 years through lactational anoestrus and a fall in energy balance (Moss 1988; Sukumar 1989; Fowler & Mikota 2006).\n\nSources: Moss (1988); Sukumar (1989); Fowler & Mikota (2006)."
+      },
+      "src_hash": "b458675ad9d8"
+    },
+    {
+      "id": "ex:ontog-life-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what age does the physiological limit of natural lifespan of wild elephants come, and with which anatomical factor is it fatally linked (Laws 1966; Moss 2001)?",
+        "options": [
+          "At 60–65 years; the last, sixth set of cheek teeth (molars M3/VI) wears away completely and falls out, so fibrous food can no longer be ground and the animal dies of starvation.",
+          "At 30 years, because of genetically programmed apoptosis of heart muscle cells.",
+          "At 120 years, because of spontaneous destruction of the hip joints."
+        ],
+        "explanation": "The elephant dentition consists of six successive sets of teeth in each jaw quadrant (three milk premolars and three true molars). The last tooth (M3) erupts at about 30–35 years and is finally worn to the roots by 60–65. Without teeth an elephant cannot grind grass and dies of cachexia (Laws 1966; Fowler & Mikota 2006).\n\nSources: Laws (1966); Age criteria for the African elephant; Fowler & Mikota (2006)."
+      },
+      "src_hash": "20d54c03b7bb"
+    },
+    {
+      "id": "ex:ontog-life-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the dry matter composition of elephant milk in mid-lactation compared with ruminant milk (Fowler & Mikota 2006; Osthoff et al. 2007)?",
+        "options": [
+          "A high content of fat (up to 15–20%) and protein (up to 4–6%) with relatively low free lactose and predominance of isomaltose and specific oligosaccharides.",
+          "The milk consists mainly of water and sucrose with no casein.",
+          "Fat content does not exceed 0.5%, and the protein is entirely albumin."
+        ],
+        "explanation": "Elephant milk is extremely energy-rich: fat reaches 15–20% (capric and lauric acids predominate) and protein up to 5%. The low lactose level is made up by complex oligosaccharides, which makes feeding cow's milk to orphaned calves deadly dangerous because of diarrhoea and malabsorption (Osthoff et al. 2007; Fowler & Mikota 2006).\n\nSources: Osthoff et al. (2007); Comparison of the composition of elephant, cow and human milk; Fowler & Mikota (2006)."
+      },
+      "src_hash": "b31e4592f244"
+    },
+    {
+      "id": "ex:ontog-life-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Do female elephants have a true physiological menopause (post-reproductive ageing), as humans and some killer whales do (Moss 2001; Lee et al. 2016)?",
+        "options": [
+          "No; healthy females keep ovarian cycling and the ability to conceive and carry offspring into old age (up to 60–65 years), although fertility falls moderately.",
+          "Yes; menopause comes at exactly 30, after which a female lives another 40 years without ovulating.",
+          "In female elephants the ovaries atrophy right after the birth of the third calf."
+        ],
+        "explanation": "Long-term demographic databases of the Amboseli populations (Moss 2001; Lee et al. 2016) and Myanmar working elephants showed no marked menopause: females successfully bear healthy calves at 55–60+ years. Their reproductive life is limited only by molar wear and death of the body.\n\nSources: Moss (2001); The Amboseli Elephant Research Project; Lee et al. (2016)."
+      },
+      "src_hash": "53c2d103998f"
+    },
+    {
+      "id": "lsn:ecology/paleoecology-and-megafaunal-extinction-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Collapse of the mammoth steppe (tundra-steppe) and the Holocene hydroclimatic shift…",
+        "cards": [
+          {
+            "heading": "1. Collapse of the mammoth steppe (tundra-steppe) and the Holocene hydroclimatic shift",
+            "body": "### The tundra-steppe biome and the climatic water shift\nThe late Pleistocene megafaunal extinction at the Pleistocene-Holocene boundary (~12–10 thousand years ago) leads to the catastrophic breakdown of the highly productive **mammoth steppe (tundra-steppe)** biome.\n\n* **Features of the Pleistocene mammoth steppe:** a dry, cold, periglacial biome dominated by a nutritious layer of grasses and herbs. Great numbers of large herbivores trampled the snow and drove a fast nitrogen cycle.\n* **Holocene reversal of aridity:** warming brought a sharp rise in air humidity, waterlogged soils and deeper snow.\n* **Loss of firm footing and winter grazing:**\n  1. Deep loose snow made winter pawing (getting grass from under snow with feet and tusks) impossible.\n  2. Waterlogged ground deprived 5-tonne giants of firm footing, replacing grasses with moss-lichen tundra and inedible taiga.\n\n```\n  Warming + rising Holocene humidity ──► Waterlogged soils + deep snow\n                                                               │\n                                                               ▼\n Loss of winter grazing and firm footing ──► Grasses replaced by moss, lichen and taiga\n```"
+          },
+          {
+            "heading": "2. Human overkill (Paul Martin's Overkill/Blitzkrieg) vs climate collapse",
+            "body": "### The great palaeoecological debate: humans vs climate\nPalaeoecology is split between two main concepts explaining the disappearance of megafauna.\n\n1. **The overkill / blitzkrieg hypothesis (Paul Martin, 1967):**\n   * The spread of *Homo sapiens* went with the extermination of the \"ecologically naive\" megafauna of America and Australia, which had no evolved fear of two-legged hunters.\n   * The survival of elephants in Africa and Asia is explained by their long co-evolution with hominids over millions of years, which formed a strong defensive reflex.\n2. **Critical analysis of the blitzkrieg model:**\n   * Daniel Fisher's analysis of annual growth rings in tusk dentine showed that the decline of mastodon and mammoth populations in North America took 2000 to 3000 years, which refutes instant destruction.\n   * Signs that mastodons were well fed in autumn and hunted in late autumn confirm selective human hunting superimposed on climatic reorganisation.\n\n| Extinction model | Author / supporters | Main mechanism | Weak point |\n| :--- | :--- | :--- | :--- |\n| **Overkill / Blitzkrieg** | Paul Martin | Extermination of naive megafauna by Clovis hunters | Length of the process (2000–3000 years by tusks) |\n| **Climate Collapse** | Lister, Stuart, Zimov | Waterlogging of tundra-steppe, deep snow, loss of grasses | Megafauna survived earlier interglacials without extinction |\n| **Synergy model** | Current consensus | Climate stress + human hunting pressure | Hard to separate the share of each factor |"
+          },
+          {
+            "heading": "3. Isotope geochemistry (13C, 15N, 18O) and Pleistocene rewilding",
+            "body": "### Multi-isotope indicators and ecosystem rewilding (Zimov et al.)\nBiogeochemical analysis of proboscidean enamel and dentine allows diet and climate context to be reconstructed with high precision.\n\n* **Isotope markers of enamel and collagen:**\n  * $\\delta^{13}C$ (from $-21\\text{‰}$ to $-25\\text{‰}$): clearly separates $C_3$ diets (leaves, needles) from $C_4$ (steppe grasses).\n  * $\\delta^{15}N$ (the mammoth nitrogen anomaly, $+8\\text{‰} \\dots +12\\text{‰}$): points to dry soils of the mammoth steppe; a sharp fall in $\\delta^{15}N$ before extinction records waterlogging by meltwater.\n  * $^{87}Sr/^{86}Sr$: maps annual migration routes of elephants (up to 200–600 km a year) across geological layers.\n* ***Pleistocene rewilding:***\n  Sergey Zimov's research (Pleistocene Park) showed that returning large herbivores to the Arctic leads to trampling of snow in winter. Thinner snow lets the ground freeze deeper, halting permafrost thaw and preventing the release of billions of tonnes of methane and $CO_2$.\n\n[PALEONTOLOGICAL GUIDANCE]\n**Synthesis of palaeoecology and climatology:**\nProboscideans were a main factor in the thermal stability of the planet's frozen ground. Their extinction led to moss overgrowing the tundra-steppe, heat being held under snow and the start of permafrost thaw in the Holocene."
+          }
+        ]
+      },
+      "src_hash": "c773c504f40d"
+    },
+    {
+      "id": "ex:step-8-45-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which change in the nitrogen-15 isotope value (δ¹⁵N) in bone collagen of late woolly mammoths before extinction (Lister & Sher, 2013) supported the hypothesis of waterlogging and degradation of the mammoth steppe?",
+        "options": [
+          "A sharp fall in δ¹⁵N caused by over-wetting of soils, permafrost thaw and replacement of grassland by moss bogs",
+          "A rise of δ¹⁵N to +50‰ because mammoths turned to predation",
+          "The nitrogen isotope turning into radioactive uranium",
+          "A complete absence of nitrogen in the bones of extinct animals"
+        ],
+        "explanation": "The drop of the high nitrogen anomaly (δ¹⁵N) in late mammoths points to over-wetting of the landscape by meltwater and the collapse of the dry grassy tundra-steppe.",
+        "option_notes": [
+          null,
+          "Wrong! Mammoths were strictly herbivorous mammals.",
+          "Wrong! Nitrogen isotopes do not turn into heavy radioactive metals.",
+          "Wrong! Bone collagen always contains organic nitrogen."
+        ]
+      },
+      "src_hash": "83d8e32378ef"
+    },
+    {
+      "id": "ex:step-8-45-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Palaeoecology simulator: reconstructing the causes of mastodon extinction at the Great Lakes",
+        "situation": "Analysis of annual growth layers of dentine in mastodon tusks from the Great Lakes region (Fisher et al.) showed that males died in late autumn in good condition, and the age of female maturity fell from 14 to 10 years. A student says mastodons died out only from winter starvation because of drought. What is the correct scientific conclusion?",
+        "options": [
+          {
+            "text": "Agree with the student: death in late autumn proves there was no food",
+            "feedback": "Mistake! In natural starvation animals die in late winter or early spring in an emaciated state."
+          },
+          {
+            "text": "Disprove it! The autumn season of death of healthy animals and early female maturity point to pressure from human hunters (overkill) masked by climate change",
+            "feedback": "Scientifically correct! Good autumn condition and faster maturity are typical signs of a population's compensatory response to human hunting pressure."
+          }
+        ]
+      },
+      "src_hash": "9b039bbd9782"
+    },
+    {
+      "id": "ex:mini-pale-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what made winter pawing (getting food from under snow) impossible after the warming?",
+        "options": [
+          "A sharp cooling and an ice crust that could not be broken",
+          "Deep loose snow after the rise in air humidity",
+          "The appearance of huge packs of new predators in the tundra-steppe",
+          "Lack of water as rivers and lakes of the steppe dried up"
+        ],
+        "explanation": "Warming brought higher humidity and deep loose snow, and getting grass from under it became impossible."
+      },
+      "src_hash": "6fddec642f69"
+    },
+    {
+      "id": "ex:mini-pale-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what did analysis of annual rings of tusk dentine (Fisher) show about the extinction of mastodons and mammoths in North America?",
+        "options": [
+          "It happened instantly, within a few years",
+          "It began only after the first hunters appeared",
+          "It was slow and took two to three thousand years",
+          "It affected neither of these species"
+        ],
+        "explanation": "The decline of populations took millennia, which, according to the lesson, does not fit the idea of instant extermination."
+      },
+      "src_hash": "918b9bb3b31c"
+    },
+    {
+      "id": "ex:mini-pale-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what can analysis of carbon isotopes (δ13C) in enamel and collagen tell apart?",
+        "options": [
+          "Diets of leaves and needles and diets of steppe grasses",
+          "The exact age of the animal at death and the cause of death",
+          "The season in which the elephant died",
+          "The relationship of mammoths to living elephants"
+        ],
+        "explanation": "Carbon isotopes separate diets of leaves and needles (C3) from steppe grasses (C4); this is how the feeding of ancient animals is reconstructed from teeth."
+      },
+      "src_hash": "89c1ce346516"
+    },
+    {
+      "id": "lsn:ecology/paleoecology-and-megafaunal-extinction-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:ecology/thermoregulation-and-climate-stress-biophysics-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:thermo-biophys-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the basic allometric paradox of elephant thermoregulation that follows from Bergmann's surface rule and the geometric ratio SA/V (surface area to volume)?",
+        "options": [
+          "An elephant has the lowest ratio of body surface to mass (volume) among land mammals, so heat production of the huge core biomass exceeds passive radiative and convective heat loss through the skin by orders of magnitude.",
+          "An elephant has excess skin surface, causing constant hypothermia even at equatorial noon.",
+          "An elephant's heat production is zero, since it is a cold-blooded animal."
+        ],
+        "explanation": "By the square-cube law, as linear size grows, volume (and metabolic mass) grows with the cube while the cooling skin surface grows only with the square. In a 4-tonne elephant the SA/V ratio is very unfavourable for shedding heat, creating a critical risk of internal hyperthermia during exercise in direct sun (Benedict 1936; Phillips & Heath 1992; Weissenböck et al. 2010).\n\nSources: Benedict (1936); The Physiology of the Elephant; Phillips & Heath (1992); Weissenböck et al. (2010)."
+      },
+      "src_hash": "fb6fd68e4c8e"
+    },
+    {
+      "id": "ex:thermo-biophys-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of total metabolic heat can the ears of an African elephant (Loxodonta africana) dissipate at air temperatures of 25–30 °C through vasodilation and flapping, according to infrared thermography (Phillips & Heath 1992)?",
+        "options": [
+          "From 20% to 75% of all internally produced heat.",
+          "No more than 1–2%; the ears serve only to catch sounds.",
+          "Exactly 100%; the ears completely replace the kidneys and lungs in heat loss."
+        ],
+        "explanation": "Elephant ears are vasomotor radiators with an adaptive surface (up to 20% of total skin area in L. africana). Through opening arteriovenous anastomoses and flapping (2–3 flaps per minute), blood cools convectively by 0.5–1.5 °C and returns to the core, shedding from a fifth to three quarters of metabolic heat (Phillips & Heath 1992; Weissenböck et al. 2010).\n\nSources: Phillips & Heath (1992); Heat exchange in African elephants; Weissenböck et al. (2010)."
+      },
+      "src_hash": "87f2ae23b0a2"
+    },
+    {
+      "id": "ex:thermo-biophys-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What physical effect underlies the \"thermal windows\" found by thermal imaging on the surface of elephants' bodies (Weissenböck et al. 2010)?",
+        "options": [
+          "Uneven vasodilation of dermal capillary networks: local patches of skin increase blood flow and warm 4–6 °C above their surroundings, shedding heat by radiation and convection even without ear flapping.",
+          "Opening of micropores in skull bones to release hot steam under pressure.",
+          "Chemical glow of skin carotenoids in the infrared range."
+        ],
+        "explanation": "Weissenböck et al. (2010) showed that elephants regulate heat loss not only with the ears but also through dynamic \"thermal windows\" on the flanks and thighs. Vessel tone in these zones drops selectively, bringing hot blood to the skin surface as ambient temperature rises, which greatly increases radiative heat exchange.\n\nSources: Weissenböck et al. (2010); Taking the heat: thermal imaging of African elephants."
+      },
+      "src_hash": "e9e881bcea4f"
+    },
+    {
+      "id": "ex:thermo-biophys-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the physical and chemical properties of the dried mud crust (mud wallowing) on elephant skin as regards sun protection and evaporative cooling?",
+        "options": [
+          "The mud crust has high albedo (reflects up to 40–50% of short-wave solar radiation) and slows drying of moisture in microcracks, prolonging cooling by latent heat of evaporation for 2–4 hours.",
+          "Mud instantly heats the skin to 60 °C through the greenhouse effect of clay.",
+          "Mud seals the skin completely, causing a sharp 5 °C jump in body temperature."
+        ],
+        "explanation": "Mud and dust baths are an irreplaceable buffer against extreme sun. Water bound in the clay in the microcracks of the epidermis evaporates gradually, absorbing a huge amount of heat (2.4 kJ per 1 g of water), and the mineral crust acts as a filter against UV damage and infrared radiation (Lillywhite & Stein 1987; Martins et al. 2018).\n\nSources: Lillywhite & Stein (1987); Surface sculpturing and water retention of elephant skin; Martins et al. (2018)."
+      },
+      "src_hash": "6e0abf2ac893"
+    },
+    {
+      "id": "lsn:ecology/thermoregulation-and-climate-stress-biophysics-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephants in the heat: behaviour and body temperature",
+        "cards": [
+          {
+            "heading": "Study conditions",
+            "body": "Most elephants of southern Africa live where ambient temperature exceeds body temperature. The study used tame savanna elephants that walked freely in natural habitat in the hot part of the day; thermoregulatory behaviour was compared with ambient, skin and core temperature."
+          },
+          {
+            "heading": "Behaviour",
+            "body": "Ambient temperature determined the elephants' behaviour through the day. At a black globe temperature of about 30 °C, elephants changed behaviour to lower heat load and increase heat loss: they used shade and sprayed themselves with water. Resting, walking and feeding were also affected by ambient temperature."
+          },
+          {
+            "heading": "Homeothermy",
+            "body": "Through behavioural and autonomic regulation, elephants kept homeothermy even at ambient temperatures above 40 °C. Elephants can cope with extreme heat, at least where food, water and shade are sufficient. Conservation must take into account the thermoregulatory, resource and space needs of elephants."
+          }
+        ]
+      },
+      "src_hash": "d4784848a009"
+    },
+    {
+      "id": "ex:thermo-biophys-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the study of free-ranging tame savanna elephants in the heat (Mole and co-authors, 2016) show about their body temperature?",
+        "options": [
+          "Body temperature rose with ambient temperature without any regulation",
+          "Elephants kept homeothermy even at ambient temperatures above 40 °C",
+          "Elephants endured heat only in water and did not leave it at all by day",
+          "Elephants kept a constant temperature only up to 30 °C and overheated above it"
+        ],
+        "explanation": "Through behavioural and autonomic regulation, elephants kept homeothermy even when ambient temperature exceeded 40 °C.",
+        "option_notes": [
+          "Elephants did regulate body temperature.",
+          null,
+          "The elephants walked freely in the hot part of the day.",
+          "Homeothermy was kept above 40 °C too."
+        ]
+      },
+      "src_hash": "4c3f9243b023"
+    },
+    {
+      "id": "ex:thermo-biophys-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What adaptive advantage of the Asian elephant's (Elephas maximus) smaller ears, compared with the African savanna elephant (Loxodonta africana), reflects the ecology of its habitat?",
+        "options": [
+          "Evolution in shady closed monsoon and tropical rain forests with high humidity and little direct sun, where heat is lost mainly by bathing in rivers and avoiding the midday sun.",
+          "The need to crawl through burrows in limestone rocks.",
+          "Asian elephants' ears shrank because the head has no blood vessels."
+        ],
+        "explanation": "The African savanna elephant evolved under the scorching sun of open arid landscapes, where radiator ears are vital. The Asian elephant formed as a forest species sheltered by the canopy from direct sun; high forest humidity lowers the efficiency of ear convection, shifting thermoregulation to obligatory bathing and movement into river valleys (Shoshani & Tassy 1996; Fowler & Mikota 2006).\n\nSources: Shoshani & Tassy (1996); The Proboscidea; Fowler & Mikota (2006)."
+      },
+      "src_hash": "b05a7121f557"
+    },
+    {
+      "id": "ex:thermo-biophys-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What daily volume of water does an adult elephant drink in the dry season in extreme heat (>38 °C), covering both metabolism and water loss through the skin?",
+        "options": [
+          "150–220 litres a day (up to 5–8% of body mass).",
+          "No more than 10–15 litres a day.",
+          "Over 800–1000 litres a day."
+        ],
+        "explanation": "In the heat, transepidermal water loss (TEWL) through the large skin surface and respiratory tract rises sharply. To make up dehydration and keep circulating blood volume for ear capillary flow, an adult needs 150 to 220 L of fresh water daily (Benedict 1936; Fowler & Mikota 2006).\n\nSources: Benedict (1936); Fowler & Mikota (2006); Biology, Medicine, and Surgery of Elephants."
+      },
+      "src_hash": "8cf041aafef3"
+    },
+    {
+      "id": "ex:thermo-biophys-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did elephants change behaviour already at a black globe temperature of about 30 °C (Mole and co-authors, 2016)?",
+        "options": [
+          "They switched to night walking across open savanna",
+          "They gathered into tight groups in the open",
+          "They used shade and sprayed themselves with water to lower heat load",
+          "They fed more on open pastures at noon"
+        ],
+        "explanation": "At a black globe temperature of about 30 °C, elephants changed behaviour to lower heat load and increase heat loss: they used shade and sprayed themselves with water.",
+        "option_notes": [
+          "The study concerned daytime behaviour in the heat.",
+          "Tight groups in the open are not reported.",
+          null,
+          "Heat affected feeding but did not increase it at noon."
+        ]
+      },
+      "src_hash": "4262cd648cc1"
+    },
+    {
+      "id": "ex:eco-heat-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What determined the elephants' behaviour through the day in the study by Mole and co-authors?",
+        "options": [
+          "Only the time of day, regardless of temperature",
+          "The presence of other elephant herds nearby",
+          "Ambient temperature, which affected resting, walking and feeding",
+          "Moon phase and wind direction"
+        ],
+        "explanation": "Ambient temperature determined the elephants' behaviour through the day; it affected resting, walking and feeding.",
+        "option_notes": [
+          "Temperature mattered more than time of day as such.",
+          "The authors do not write about other herds.",
+          null,
+          "Moon and wind are not discussed."
+        ]
+      },
+      "src_hash": "7c3522b6efaf"
+    },
+    {
+      "id": "ex:eco-heat-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the authors, which needs of elephants must be considered in conservation?",
+        "options": [
+          "Only the need for food",
+          "Thermoregulatory, resource and space needs",
+          "Only the need for water",
+          "Only the need for protection from poachers"
+        ],
+        "explanation": "The authors write that conservation must take into account the thermoregulatory, resource and space needs of elephants.",
+        "option_notes": [
+          "The list of needs is wider.",
+          null,
+          "The list of needs is wider.",
+          "Poaching is not discussed in this work."
+        ]
+      },
+      "src_hash": "084884d0144c"
+    },
+    {
+      "id": "tm:step-6-30-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "MaxEnt Modeling",
+        "definition": "Maximum entropy algorithm for predicting range suitability from presence points and BioClim predictors."
+      },
+      "src_hash": "8ed6ff232c80"
+    },
+    {
+      "id": "tm:step-6-30-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Altitudinal Shift",
+        "definition": "Vertical movement of a species range up mountains (12–18 m of elevation per decade) following the retreating temperature envelope."
+      },
+      "src_hash": "219042675284"
+    },
+    {
+      "id": "tm:step-6-30-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Microclimatic Refugia",
+        "definition": "Patches of dense forest or gorges that stay 3–6 °C cooler than their surroundings and save animals from overheating."
+      },
+      "src_hash": "a43d30a20ade"
+    },
+    {
+      "id": "tm:step-6-30-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Climate-Smart Corridors",
+        "definition": "Protected migration corridors along elevation gradients that let animals move as the climate warms."
+      },
+      "src_hash": "33ad8d3a3713"
+    },
+    {
+      "id": "tm:step-3-16-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Peto's paradox",
+        "definition": "The absence of a direct correlation between somatic mass and cancer risk: in elephants with 10¹⁴ cells, cancer mortality is <4.8%."
+      },
+      "src_hash": "e3bed0078c10"
+    },
+    {
+      "id": "tm:step-3-16-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "TP53RT",
+        "definition": "19 processed p53 retrogenes in the elephant genome that neutralise the ligase MDM2 and protect canonical p53 from degradation."
+      },
+      "src_hash": "0d03f9d05fd7"
+    },
+    {
+      "id": "tm:step-3-16-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Retrogene LIF6",
+        "definition": "A \"zombie gene\" activated by p53 that causes mitochondrial permeability (MOMP) and immediate lysis of damaged cells."
+      },
+      "src_hash": "2f1d07c5c749"
+    },
+    {
+      "id": "tm:step-3-16-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "AEM genes",
+        "definition": "Mitochondrial aerobic metabolism genes with dN/dS > 1 that optimise ATP synthesis and minimise oxidative stress from ROS."
+      },
+      "src_hash": "5d9e67925493"
+    },
+    {
+      "id": "tm:step-7-33-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Peto's Paradox",
+        "definition": "The absence of a direct relation between a mammal's body mass (cell number) and cancer incidence."
+      },
+      "src_hash": "25e093e00d61"
+    },
+    {
+      "id": "tm:step-7-33-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "TP53RT retrogenes",
+        "definition": "19 intronless genomic copies of TP53 in elephants that keep continuous watch over DNA integrity."
+      },
+      "src_hash": "26cdd9e1244e"
+    },
+    {
+      "id": "tm:step-7-33-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Zombie retrogene LIF6",
+        "definition": "A reactivated pseudogene that perforates mitochondria and causes cell apoptosis on a signal from p53."
+      },
+      "src_hash": "a68099293760"
+    },
+    {
+      "id": "tm:step-7-33-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Hypersensitive apoptosis",
+        "definition": "The principle of uncompromising destruction of a cell with minimal DNA damage for the safety of the whole body."
+      },
+      "src_hash": "6390b04b4277"
+    },
+    {
+      "id": "tm:step-6-32-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Empty Forest Syndrome",
+        "definition": "The state of a forest that has lost key megafauna: a seemingly dense forest loses the ability to regenerate from seed."
+      },
+      "src_hash": "c7c564146e11"
+    },
+    {
+      "id": "tm:step-6-32-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Bush Encroachment",
+        "definition": "Thorny shrub overgrowing open grass savanna when elephants no longer fell trees."
+      },
+      "src_hash": "076727d69326"
+    },
+    {
+      "id": "tm:step-6-32-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Carbon Sink Loss",
+        "definition": "A 7–10% fall in stored carbon in rain forests when engineer elephants disappear."
+      },
+      "src_hash": "9e0afd781072"
+    },
+    {
+      "id": "tm:step-6-32-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Trophic Cascade",
+        "definition": "A chain of changes in the food web and community structure when a keystone species is removed."
+      },
+      "src_hash": "3c57110be083"
+    },
+    {
+      "id": "tm:step-6-31-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Keystone Species",
+        "definition": "A species whose presence determines the structure and stability of the whole community."
+      },
+      "src_hash": "caa4db1cba0d"
+    },
+    {
+      "id": "tm:step-6-31-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Megazoochory",
+        "definition": "Dispersal of large seeds (>5 cm) over long distances through the gut of megafauna."
+      },
+      "src_hash": "7d8a784c707d"
+    },
+    {
+      "id": "tm:step-6-31-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Water digging",
+        "definition": "Digging sandy beds of dry rivers to a depth of 1.0–1.5 m to reach groundwater."
+      },
+      "src_hash": "2c846f803349"
+    },
+    {
+      "id": "tm:step-6-31-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Beehive Fences",
+        "definition": "Fences with African bee hives that use elephants' natural fear of stings to protect fields."
+      },
+      "src_hash": "0db19cbbb9f9"
+    },
+    {
+      "id": "tm:step-9-50-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Ecosystem Engineer",
+        "definition": "An organism that physically transforms landscape structures and creates new microhabitats for other species."
+      },
+      "src_hash": "1c31a08fbbe5"
+    },
+    {
+      "id": "tm:step-9-50-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Sand River Digging",
+        "definition": "Elephants digging water holes in sandy river beds that supply the whole ecosystem with water in the dry season."
+      },
+      "src_hash": "8e8453101b49"
+    },
+    {
+      "id": "tm:step-9-50-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Endozoochory",
+        "definition": "Dispersal of plant seeds by eating fruit and passing the seeds through the digestive tract."
+      },
+      "src_hash": "19a1d3886b76"
+    },
+    {
+      "id": "tm:step-9-50-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Bush Encroachment",
+        "definition": "Open savanna overgrown by uniform thorny shrub when elephants no longer fell trees."
+      },
+      "src_hash": "40afe0362700"
+    },
+    {
+      "id": "tm:step-6-29-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Hindgut Fermenter",
+        "definition": "An organism that ferments fibre in the large intestine and caecum with fast passage of biomass."
+      },
+      "src_hash": "4f7aad283c72"
+    },
+    {
+      "id": "tm:step-6-29-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Geophagy",
+        "definition": "Deliberate eating of clay and minerals to neutralise tannins and remove sodium shortage."
+      },
+      "src_hash": "b5d48bdd587b"
+    },
+    {
+      "id": "tm:step-6-29-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Browse vs Graze",
+        "definition": "The feeding gradient from branches, bark and fruit (browse) to meadow grasses (graze)."
+      },
+      "src_hash": "04fb9f4a8aa3"
+    },
+    {
+      "id": "tm:step-6-29-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Secondary metabolites",
+        "definition": "Plant defence compounds (tannins, alkaloids) neutralised by binding to smectite clay."
+      },
+      "src_hash": "d8d20cf9e0c2"
+    },
+    {
+      "id": "tm:step-8-45-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Overkill / Blitzkrieg Hypothesis",
+        "definition": "Paul Martin's hypothesis of rapid extermination of megafauna by humans because the animals were ecologically naive."
+      },
+      "src_hash": "9fed9ce3c2cb"
+    },
+    {
+      "id": "tm:step-8-45-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Mammoth steppe (tundra-steppe)",
+        "definition": "The lost dry periglacial biome of the Pleistocene with a highly productive grass layer."
+      },
+      "src_hash": "16fa23b550e0"
+    },
+    {
+      "id": "tm:step-8-45-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Pleistocene Rewilding",
+        "definition": "Zimov's concept of restoring tundra-steppe ecosystems by reintroducing herbivores to protect permafrost."
+      },
+      "src_hash": "08fe2313bd4e"
+    },
+    {
+      "id": "tm:step-8-45-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Nitrogen anomaly (δ¹⁵N)",
+        "definition": "A high nitrogen isotope value in mammoth bones reflecting the dryness and rich nitrogen cycle of tundra-steppe soils."
+      },
+      "src_hash": "c0c2756c0dbb"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Elephantorina",
+  "description": "Экзаменационный зал Elephant Research Station: тесты, случаи и термины по книгам библиотеки «Слонологии».",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

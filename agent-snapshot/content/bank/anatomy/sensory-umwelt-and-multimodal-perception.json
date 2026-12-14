@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/anatomy/sensory-umwelt-and-multimodal-perception",
+  "exercises": [
+    {
+      "id": "ex:step-3-17-1-4",
+      "legacy_ids": [
+        "step-3-17-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/sensory-umwelt-and-multimodal-perception",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-17-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой нейроанатомический путь передачи сейсмических сигналов позволяет слону воспринимать вибрации грунта напрямую слуховой корой, минуя подкожные механорецепторы стопы?",
+      "options": [
+        "Костная проводимость через скелетный каркас стопы, большеберцовую и височную кости к слуховым косточкам",
+        "Зрительный нерв через фоторецепторы сетчатки",
+        "Ольфакторная проводимость через вомероназальный орган",
+        "Блуждающий нерв через рецепторы растяжения желудка"
+      ],
+      "correct_index": 0,
+      "explanation": "Костная проводимость передает сейсмические волны от таранной и большеберцовой костей прямо на слуховые косточки среднего уха и улитку.",
+      "option_notes": [
+        null,
+        "Неверно! Фоторецепторы сетчатки воспринимают световой спектр, а не сейсмические волны Рэлея.",
+        "Неверно! Вомероназальный орган отвечает за химическую коммуникацию феромонами, а не за акустику.",
+        "Неверно! Блуждающий нерв иннервирует внутренние органы, но не участвует в передаче сейсмического аудиосигнала."
+      ]
+    },
+    {
+      "id": "ex:step-3-17-1-6",
+      "legacy_ids": [
+        "step-3-17-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/sensory-umwelt-and-multimodal-perception",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-17-1"
+      },
+      "type": "case_decision",
+      "title": "Сенсорный дистресс от строительных вибраций",
+      "subject": {
+        "name": "Группа азиатских слонов (3 особи)",
+        "age": 22,
+        "role": "Острый сенсорный дистресс и стереотипии"
+      },
+      "situation": "В 100 метрах от вольера началось забивание свай (вибрация грунта 15–30 Гц). Слоны демонстрируют постоянный «Seismic Freezing», замирают, проявляют тревогу, отказываются от корма и совершают стереотипные покачивания. Как купировать сенсорную травму?",
+      "options": [
+        {
+          "text": "Дать слонам седативные препараты и оставить их в том же вольере на время стройки",
+          "correct": false,
+          "feedback": "Ошибка! Седация не снижает сейсмическое воздействие, а лишь угнетает ЦНС. Хроническая вибрация вызовет невроз и истощение."
+        },
+        {
+          "text": "Остановить строительные работы, перевести слонов в закрытый вольер с виброизолированным песчаным полом (слой 1.5 м) и провести акустический аудит",
+          "correct": true,
+          "feedback": "Клинически верно! Толстый слой рыхлого сухого песка и демпфирующие подушки гасят волны Рэлея, ликвидируя источник сенсорного дистресса."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-17-1-5#0",
+      "legacy_ids": [
+        "step-3-17-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/sensory-umwelt-and-multimodal-perception",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-17-1"
+      },
+      "term": "Волны Рэлея",
+      "definition": "Сейсмические поверхностные волны (10–20 Гц), возникающие в почве при вокализации слона и распространяющиеся со скоростью 248–264 м/с."
+    },
+    {
+      "id": "tm:step-3-17-1-5#1",
+      "legacy_ids": [
+        "step-3-17-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/sensory-umwelt-and-multimodal-perception",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-17-1"
+      },
+      "term": "Тельца Пачини",
+      "definition": "Механорецепторы вибрации (20–300 Гц), расположенные в жировой подушке стопы и кончике хобота слона."
+    },
+    {
+      "id": "tm:step-3-17-1-5#2",
+      "legacy_ids": [
+        "step-3-17-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/sensory-umwelt-and-multimodal-perception",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-17-1"
+      },
+      "term": "Seismic Freezing",
+      "definition": "Поведенческое замирание слона с переносом массы на 3 ноги и прижатием хобота к земле для приема сейсмического сигнала."
+    },
+    {
+      "id": "tm:step-3-17-1-5#3",
+      "legacy_ids": [
+        "step-3-17-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/sensory-umwelt-and-multimodal-perception",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-17-1"
+      },
+      "term": "Vocal Names",
+      "definition": "Индивидуально адресованные инфразвуковые рокоты, используемые африканскими слонами для вызова конкретных членов группы."
+    }
+  ]
+}

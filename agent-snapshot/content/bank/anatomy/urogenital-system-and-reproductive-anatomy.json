@@ -1,0 +1,132 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/anatomy/urogenital-system-and-reproductive-anatomy",
+  "exercises": [
+    {
+      "id": "ex:step-3-13-1-3",
+      "legacy_ids": [
+        "step-3-13-1-3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:hodges-1998",
+          "basis": "abstract",
+          "evidence_note": "Аннотация: общая продолжительность цикла 15–16 недель, лютеиновая фаза 8–11 недель, межлютеиновый период 4–6 недель.",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": "Claude Sonnet 5.5: сверка утверждений с аннотациями и открытыми текстами источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-04",
+        "notes": "Источники сверены разработчиком по аннотации источника; это не независимая экспертная рецензия. Задание переписано под проверенную карточку; прежний id и тема сохранены. Статус остаётся «черновик», пока автор или специалист не проверит выборочно (как и весь курс)."
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-13-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какова продолжительность эстрального цикла у слоних?",
+      "options": [
+        "4–6 недель",
+        "8–11 недель",
+        "15–16 недель",
+        "20–24 недели"
+      ],
+      "correct_index": 2,
+      "explanation": "По обзору 1998 года весь цикл длится около 15–16 недель: лютеиновая фаза занимает 8–11 недель, межлютеиновый (фолликулярный) период — 4–6 недель.",
+      "option_notes": [
+        "Столько длится межлютеиновый период, а не весь цикл.",
+        "Это длина лютеиновой фазы, а не всего цикла.",
+        null,
+        "Слишком долго для всего цикла."
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-13-1-4#0",
+      "legacy_ids": [
+        "step-3-13-1-4#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/urogenital-system-and-reproductive-anatomy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-13-1"
+      },
+      "term": "anLH (Anovulatory LH peak)",
+      "definition": "Первая волна выброса ЛГ на 1–2 неделе фолликулярной фазы. Стимулирует рост фолликулов, но не приводит к овуляции."
+    },
+    {
+      "id": "tm:step-3-13-1-4#1",
+      "legacy_ids": [
+        "step-3-13-1-4#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/urogenital-system-and-reproductive-anatomy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-13-1"
+      },
+      "term": "ovLH (Ovulatory LH peak)",
+      "definition": "Вторая волна выброса ЛГ через 21 день после anLH. Вызывает истинную овуляцию доминантного фолликула."
+    },
+    {
+      "id": "tm:step-3-13-1-4#2",
+      "legacy_ids": [
+        "step-3-13-1-4#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/urogenital-system-and-reproductive-anatomy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-13-1"
+      },
+      "term": "Accessory Corpora Lutea",
+      "definition": "Вспомогательные желтые тела (2–26 штук), формирующиеся под действием волн лютеинизации. Поддерживают беременность 22 месяца."
+    },
+    {
+      "id": "tm:step-3-13-1-4#3",
+      "legacy_ids": [
+        "step-3-13-1-4#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/urogenital-system-and-reproductive-anatomy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-13-1"
+      },
+      "term": "5α-прегнаны",
+      "definition": "Основные прогестагены слоних (5α-прегнан-3,20-дион). Базальный уровень 5–15 нг/мл на протяжении всей беременности."
+    }
+  ]
+}

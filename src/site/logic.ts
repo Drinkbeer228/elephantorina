@@ -105,7 +105,6 @@ export type Route =
   | { page: 'glossary' }
   | { page: 'review' }
   | { page: 'review-session' }
-  | { page: 'practice'; id?: string }
   | { page: 'about' }
   | { page: 'demo-sort' }
   | { page: 'book'; id: string };
@@ -128,7 +127,6 @@ export function parseHash(hash: string): Route {
     case 'glossary': return { page: 'glossary' };
     case 'review': return seg[1] === 'session' ? { page: 'review-session' } : { page: 'review' };
     case 'quests': case 'league': return { page: 'home' };
-    case 'practice': case 'station': return { page: 'practice', ...(seg[1] ? { id: seg[1] } : {}) };
     case 'about': return { page: 'about' };
     case 'demo': return seg[1] === 'sort' ? { page: 'demo-sort' } : { page: 'home' };
     // Прежние адреса старого приложения: книга, тест по книге, термины книги.
@@ -153,7 +151,6 @@ export const href = {
   reviewSession: '#/review/session',
   quests: '#/quests',
   league: '#/league',
-  practice: (id?: string) => `#/practice${id ? `/${id}` : ''}`,
   about: '#/about',
   demoSort: '#/demo/sort',
 };

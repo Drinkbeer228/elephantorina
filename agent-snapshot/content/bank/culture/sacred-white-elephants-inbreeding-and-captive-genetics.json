@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+  "exercises": [
+    {
+      "id": "ex:step-9-48-1-4",
+      "legacy_ids": [
+        "step-9-48-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-48-1"
+      },
+      "type": "single_choice",
+      "prompt": "В чем заключается главное генетическое и клиническое отличие лейцизма (характерного для большинства сакральных \"белых слонов\" Chang Samkhan) от истинного окулокожного альбинизма (OCA)?",
+      "options": [
+        "Лейцизм вызовет частичную потерю меланоцитов кожи при сохранении пигментации глаз, а альбинизм — это блог синтеза меланина (мутация TYR) с розовой радужкой и тяжелой фотофобией",
+        "Лейцизм бывает только у птиц, а альбинизм — только у слонов",
+        "Альбиносы живут до 150 лет, а лейцисты гибнут в день рождения",
+        "Между ними нет никаких генетических и клинических различий"
+      ],
+      "correct_index": 0,
+      "explanation": "Лейцизм связан с нарушением миграции меланоцитов в кожу (глаза остаются пигментированными), тогда как альбинизм блокирует фермент тирозиназу (TYR), полностью лишая пигмента глаза и кожу.",
+      "option_notes": [
+        null,
+        "Неверно! Лейцизм широко распространен у всех классов млекопитающих.",
+        "Неверно! Альбинизм не увеличивает продолжительность жизни.",
+        "Неверно! Это два принципиально разных генетических состояния."
+      ]
+    },
+    {
+      "id": "ex:step-9-48-1-6",
+      "legacy_ids": [
+        "step-9-48-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-48-1"
+      },
+      "type": "case_decision",
+      "title": "Ветеринарный симулятор: Содержание гипопигментированного слоненка в неволе",
+      "subject": {
+        "name": "Слоненок-сирота с лейцизмом в центре реабилитации",
+        "age": 2026,
+        "role": "Разработка протокола содержания и ветеринарного ухода"
+      },
+      "situation": "В центр реабилитации поступил слоненок со светлой розоватой кожей (лейцизм). Старый смотритель предлагает дрессировать его с помощью крюка (акуша) и держать на открытом солнце для \"закаливания\" кожи. Ветеринарный врач настаивает на переводе на протокол Protected Contact с грязевыми ваннами. Кто прав?",
+      "options": [
+        {
+          "text": "Согласиться со смотрителем: солнце закалит розоватую кожу, а крюк обучит дисциплине",
+          "correct": false,
+          "feedback": "Ошибка! Прямой ультрафиолет вызовет ожоги и дерматит гипопигментированной кожи, а анкуш нанесет психологическую травму."
+        },
+        {
+          "text": "Поддержать ветеринара! Перевести на Protected Contact с кликер-тренингом и обеспечить грязевые ванны и навесы для защиты чувствительной кожи от солнца",
+          "correct": true,
+          "feedback": "Научно верно! Грязевые ванны служат натуральным SPF-барьером для лейцистической кожи, а Protected Contact гарантирует психологическое благополучие."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-9-48-1-5#0",
+      "legacy_ids": [
+        "step-9-48-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-48-1"
+      },
+      "term": "Chang Samkhan",
+      "definition": "Священный «белый слон» в культуре Юго-Восточной Азии, символ благочестия и легитимности правителя."
+    },
+    {
+      "id": "tm:step-9-48-1-5#1",
+      "legacy_ids": [
+        "step-9-48-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-48-1"
+      },
+      "term": "Лейцизм (Leucism)",
+      "definition": "Мутация миграции меланоцитов, приводящая к розовато-мраморной коже при сохранном зрении и пигменте глаз."
+    },
+    {
+      "id": "tm:step-9-48-1-5#2",
+      "legacy_ids": [
+        "step-9-48-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-48-1"
+      },
+      "term": "Protected Contact (PC)",
+      "definition": "Современный гуманный стандарт содержания слонов без прямых контактов и анкушей, на положительном подкреплении."
+    },
+    {
+      "id": "tm:step-9-48-1-5#3",
+      "legacy_ids": [
+        "step-9-48-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-48-1"
+      },
+      "term": "Окулокожный альбинизм (OCA)",
+      "definition": "Автосомно-рецессивный дефект синтеза меланина (ген TYR), вызывающий полнокровное отсутствие пигмента и фотофобию."
+    }
+  ]
+}

@@ -1,9 +1,58 @@
 {
   "version": {
-    "hash": "8fc304ff",
-    "date": "2026-12-12"
+    "hash": "446dbdb6",
+    "date": "2026-12-14"
   },
   "items": [
+    {
+      "date": "2026-12-14",
+      "hash": "446dbdb6",
+      "type": "fix",
+      "scope": "path",
+      "text": "assign distinct colors to all nine units"
+    },
+    {
+      "date": "2026-12-14",
+      "hash": "97e9c95e",
+      "type": "fix",
+      "scope": "site",
+      "text": "avoid Player module casing collision on Windows"
+    },
+    {
+      "date": "2026-12-13",
+      "hash": "61f04f5e",
+      "type": "feat",
+      "scope": "path",
+      "text": "add node unlock sprouting animations and course progress tracking"
+    },
+    {
+      "date": "2026-12-13",
+      "hash": "f3e9a7b3",
+      "type": "feat",
+      "scope": "site",
+      "text": "prevent document overscroll and pull-to-refresh"
+    },
+    {
+      "date": "2026-12-13",
+      "hash": "79712ad0",
+      "type": "feat",
+      "scope": "lessons",
+      "text": "add draft lesson content and living library docs"
+    },
+    {
+      "date": "2026-12-13",
+      "hash": "7771d440",
+      "type": "feat",
+      "scope": "content-model",
+      "text": "add support for sort exercises"
+    },
+    {
+      "date": "2026-12-12",
+      "hash": "70b3498d",
+      "type": "fix",
+      "scope": "ci",
+      "text": "полная история в CI и курируемые записи ченджлога"
+    },
     {
       "date": "2026-12-12",
       "hash": "85b2633a",
@@ -220,55 +269,6 @@
       "type": "feat",
       "scope": "site",
       "text": "move the profile to another device with a code"
-    },
-    {
-      "date": "2026-12-07",
-      "hash": "5dc33cf9",
-      "type": "fix",
-      "scope": "site",
-      "text": "drop the glossary card from the practice page"
-    },
-    {
-      "date": "2026-12-07",
-      "hash": "63312452",
-      "type": "content",
-      "scope": "en",
-      "text": "cognition article on neuroanatomy"
-    },
-    {
-      "date": "2026-12-07",
-      "hash": "c0508173",
-      "type": "content",
-      "scope": "en",
-      "text": "cognition article on death and grief"
-    },
-    {
-      "date": "2026-12-07",
-      "hash": "ffe75301",
-      "type": "content",
-      "scope": "en",
-      "text": "cognition article on self-awareness"
-    },
-    {
-      "date": "2026-12-07",
-      "hash": "ea3aaa7a",
-      "type": "content",
-      "scope": "en",
-      "text": "cognition article on spatial memory"
-    },
-    {
-      "date": "2026-12-07",
-      "hash": "1bd484ad",
-      "type": "content",
-      "scope": "en",
-      "text": "cognition article on empathy and mourning"
-    },
-    {
-      "date": "2026-12-07",
-      "hash": "44c0561d",
-      "type": "content",
-      "scope": "en",
-      "text": "cognition article on cooperation"
     }
   ]
 }

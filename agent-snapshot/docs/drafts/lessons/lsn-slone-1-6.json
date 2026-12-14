@@ -1,0 +1,543 @@
+{
+  "lesson": {
+    "id": "lsn:slon-1-6",
+    "interleave": true,
+    "title": "От рождения до великана: рост и масса",
+    "review": {
+      "status": "draft",
+      "notes": "Волна 8, этап 1 (A1). Собран из fowler-mikota-2006-bms (гл. 1, 13, 17, 19), kingdon-2013-proboscidea, moss-2011-amboseli (гл. 6, 12, 14, 18), eaza-2020-bpg (гл. 1.2, 1.4, 2.2.1, 2.4). Без дублирования родов из lsn:slon-5-6."
+    },
+    "intro_cards": [
+      {
+        "heading": "Старт с 90–120 кг: первые годы и удвоение массы",
+        "body": "Новорождённый слонёнок весит в среднем 100–120 кг у африканского вида (диапазон 53–153 кг) и 90–110 кг у азиатского (50–148 кг) при высоте в холке около 0,9 м; двойни крайне редки (0,08% в Амбосели — 1 случай на 1 192 рождения). Темп роста максимален в первые пять лет: в Амбосели высота увеличивается на 10–12 см/год, а затем замедляется до 4,5 см/год (5–10 лет) и 3 см/год (10–15 лет). Между 24 и 55 месяцами масса тела телёнка почти удваивается, а высота вырастает на 50 см."
+      },
+      {
+        "heading": "Размеры трёх видов и ранний половой диморфизм",
+        "body": "Взрослые слоны заметно различаются по видам и полу: саванный африканский слон достигает 3–4 м в холке и 4 000–7 000 кг массы (самки 2,4–3,0 м и 2 400–3 500 кг), лесной — 2–3 м и 2 000–4 500 кг, а азиатский — 2–3,5 м и 2 000–5 500 кг. Темпы роста самцов и самок расходятся уже после двух лет, а к 5–6 годам самцы устойчиво крупнее. Во взрослом возрасте самцы более чем на 30% выше и вдвое тяжелее самок."
+      },
+      {
+        "heading": "Половая зрелость, эпифизы и когда рост замирает",
+        "body": "Физиологическая фертильность у самок возможна с 7–10 лет (в неволе иногда с 5–8 лет), но первые роды в природе обычно приходятся на 11–14 лет; у самцов сперматогенез начинается в 10–12 лет, а к конкурентному мусту они приходят к 25–30 годам. Длительный рост объясняется поздним срастанием эпифизов длинных костей: у самок они полностью закрываются к 30 годам (рост замирает к 25–35 годам), у самцов — к 35–40 годам, причём их рост продолжается за 45–50 лет. Засухи в первые годы тормозят рост минимум до 10 лет."
+      },
+      {
+        "heading": "Контроль роста и массы в зоопарках",
+        "body": "По стандартам EAZA (2020) взрослых слонов взвешивают и оценивают по шкале упитанности (BCS) не реже 4 раз в год, а телят рекомендуется взвешивать еженедельно, сохраняя всю историю в системе ZIMS. Отслеживать нужно оба показателя: зоопарковые слоны на богатом рационе тяжелее диких и склонны к ожирению, что ведёт к дистоции и болезням стоп. Если весов нет (нужны на 3 175–7 000 кг), массу оценивают по обхвату груди за локтями (точность ±8%) или по обхвату стопы (±6%)."
+      }
+    ],
+    "source_ids": [
+      "src:vet/fowler-mikota-2006-bms",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:ethology/moss-2011-amboseli",
+      "src:guide/eaza-2020-bpg"
+    ],
+    "exercise_ids": [
+      "ex:slon-1-6-01",
+      "ex:slon-1-6-02",
+      "ex:slon-1-6-03",
+      "ex:slon-1-6-04",
+      "ex:slon-1-6-05",
+      "ex:slon-1-6-06"
+    ],
+    "exercise_support": {
+      "ex:slon-1-6-01": [
+        {
+          "card": 0,
+          "quote": "Новорождённый слонёнок весит в среднем 100–120 кг у африканского вида (диапазон 53–153 кг) и 90–110 кг у азиатского (50–148 кг) при высоте в холке около 0,9 м; двойни крайне редки (0,08% в Амбосели — 1 случай на 1 192 рождения)."
+        },
+        {
+          "card": 0,
+          "quote": "Между 24 и 55 месяцами масса тела телёнка почти удваивается, а высота вырастает на 50 см."
+        }
+      ],
+      "ex:slon-1-6-02": [
+        {
+          "card": 1,
+          "quote": "саванный африканский слон достигает 3–4 м в холке и 4 000–7 000 кг массы (самки 2,4–3,0 м и 2 400–3 500 кг), лесной — 2–3 м и 2 000–4 500 кг, а азиатский — 2–3,5 м и 2 000–5 500 кг."
+        }
+      ],
+      "ex:slon-1-6-03": [
+        {
+          "card": 1,
+          "quote": "Темпы роста самцов и самок расходятся уже после двух лет, а к 5–6 годам самцы устойчиво крупнее. Во взрослом возрасте самцы более чем на 30% выше и вдвое тяжелее самок."
+        }
+      ],
+      "ex:slon-1-6-04": [
+        {
+          "card": 2,
+          "quote": "Физиологическая фертильность у самок возможна с 7–10 лет (в неволе иногда с 5–8 лет), но первые роды в природе обычно приходятся на 11–14 лет; у самцов сперматогенез начинается в 10–12 лет, а к конкурентному мусту они приходят к 25–30 годам."
+        }
+      ],
+      "ex:slon-1-6-05": [
+        {
+          "card": 2,
+          "quote": "Длительный рост объясняется поздним срастанием эпифизов длинных костей: у самок они полностью закрываются к 30 годам (рост замирает к 25–35 годам), у самцов — к 35–40 годам, причём их рост продолжается за 45–50 лет."
+        }
+      ],
+      "ex:slon-1-6-06": [
+        {
+          "card": 3,
+          "quote": "По стандартам EAZA (2020) взрослых слонов взвешивают и оценивают по шкале упитанности (BCS) не реже 4 раз в год, а телят рекомендуется взвешивать еженедельно, сохраняя всю историю в системе ZIMS."
+        },
+        {
+          "card": 3,
+          "quote": "массу оценивают по обхвату груди за локтями (точность ±8%) или по обхвату стопы (±6%)."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-1-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17 (с. 233): average birth weight 100–120 kg (African) and 90–110 kg (Asian), height ~0.9 m",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 14: body mass almost doubles between 24 months and 55 months; shoulder height +50 cm",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Reproduction: 1 case of twins in 1192 live births in Amboseli (0.08%)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "Какова нормальная масса слонёнка при рождении, как часто бывают двойни и когда масса удваивается на этапе отъёма?",
+      "options": [
+        "Масса при рождении 250–300 кг; двойни в 15% родов; масса удваивается лишь к 12 годам",
+        "Масса 90–120 кг; двойни крайне редки (0,08% в Амбосели); масса почти удваивается между 24 и 55 мес.",
+        "Масса 30–40 кг; рождается по 2–3 телёнка сразу; удвоение массы происходит за первую неделю",
+        "Масса 180–220 кг; двойни составляют половину родов; к 55 месяцам вес падает вдвое"
+      ],
+      "correct_index": 1,
+      "explanation": "При рождении телята весят в среднем 90–110 кг (азиатские) или 100–120 кг (африканские), двойни редки (0,08% в Амбосели), а между 24 и 55 месяцами масса тела телёнка почти удваивается.",
+      "option_notes": [
+        "250–300 кг весит слонёнок в несколько месяцев, а не при рождении.",
+        null,
+        "Столь мелкие детёныши и многоплодные помёты не свойственны хоботным.",
+        "Между 2 и 4,5 годами идёт один из самых быстрых наборов массы, а не её падение."
+      ]
+    },
+    {
+      "id": "ex:slon-1-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Table 1.3 (p. 7): L. africana 3–4 m & 4000–7000 kg; L. cyclotis 2–3 m & 2000–4500 kg; E. maximus 2–3.5 m & 2000–5500 kg",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Loxodonta africana reaches 4 m and 6 tonnes; EAZA Table 2: L. africana female 2.4–3.0 m, 2400–3500 kg",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "Как соотносятся высота в холке и масса тела трёх современных видов слонов?",
+      "options": [
+        "Лесной африканский слон крупнее саванного и достигает 4,5 м в холке и 9 000 кг массы",
+        "Все три вида абсолютно одинаковы по росту (ровно 2,5 м) и массе (3 000 кг)",
+        "Саванный 3–4 м (4–7 т), азиатский 2–3,5 м (2–5,5 т), лесной самый мелкий — 2–3 м (2–4,5 т)",
+        "Азиатский слон вдвое выше саванного африканского и весит до 10 000 кг в среднем"
+      ],
+      "correct_index": 2,
+      "explanation": "Самым крупным является саванный африканский слон (3–4 м, 4–7 т), за ним следует азиатский (2–3,5 м, 2–5,5 т), а лесной африканский слон — самый компактный (2–3 м, 2–4,5 т).",
+      "option_notes": [
+        "Напротив, лесной слон (L. cyclotis) заметно мельче саванного.",
+        "У трёх видов выраженные различия по габаритам и массе.",
+        null,
+        "Азиатские слоны в среднем ниже и легче саванных африканских."
+      ]
+    },
+    {
+      "id": "ex:slon-1-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "growth rates of M and F diverge after age two; males consistently larger by 5–6 yr; males >30% taller and double weight",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 14: males grow faster than females in first 10 yr and carry on growing twice as long",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "Когда расходятся темпы роста самцов и самок и каков итоговый половой диморфизм у взрослых слонов?",
+      "options": [
+        "Темпы роста расходятся после 2 лет (к 5–6 годам самцы крупнее); взрослые самцы >30% выше и вдвое тяжелее",
+        "Самки растут вдвое быстрее самцов всю жизнь и во взрослом возрасте тяжелее самцов на 40%",
+        "Самцы и самки растут строго одинаково до 30 лет и не отличаются по массе тела",
+        "Самцы опережают самок только после 45 лет, а до этого возраста они вдвое легче самок"
+      ],
+      "correct_index": 0,
+      "explanation": "Расхождение кривых роста начинается уже после двух лет, к 5–6 годам самцы устойчиво крупнее, а за счёт более долгого роста взрослые самцы более чем на 30% выше и примерно вдвое тяжелее самок.",
+      "option_notes": [
+        null,
+        "У слонов ярко выражен половой диморфизм в пользу самцов.",
+        "Уже к 5–6 годам самцы устойчиво крупнее сверстниц.",
+        "Самцы опережают самок в скорости роста уже в первые 10 лет жизни."
+      ]
+    },
+    {
+      "id": "ex:slon-1-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 12 & 18: physiological fertility 7–10 yr, first birth 11–14 yr; male spermatogenesis ~10–12 yr, competitive musth ~25–30+ yr",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Conception: mean first birth 13.8 yr in wild; captive Asian females may cycle at 5–8 yr",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "В каком возрасте наступает половая зрелость и когда самки и самцы в природе реально вступают в размножение?",
+      "options": [
+        "Оба пола размножаются сразу в 2 года, как только прекращают пить материнское молоко",
+        "У самок зачатие возможно с 7–10 лет, но первые роды в 11–14 лет; самцы идут в конкурентный муст к 25–30 годам",
+        "Самки не способны к зачатию до 35 лет, а самцы становятся половозрелыми только после 50 лет",
+        "У слонов нет зависимости от питания: и в неволе, и при засухе все рожают ровно в 10 лет"
+      ],
+      "correct_index": 1,
+      "explanation": "Хотя физиологическая зрелость у самок наступает к 7–10 годам (в неволе порой в 5–8 лет), в природе первые роды приходятся в среднем на 11–14 лет; у самцов сперматогенез стартует в 10–12 лет, но до реального спаривания в мусте они дорастают к 25–30 годам.",
+      "option_notes": [
+        "В 2 года слонята ещё только переходят к самостоятельному питанию и далеки от половой зрелости.",
+        null,
+        "К 35 годам самки уже имеют нескольких детёнышей.",
+        "Упитанность и плотность популяции сдвигают возраст первых родов (от 9–11 до 22 лет при перенаселении)."
+      ]
+    },
+    {
+      "id": "ex:slon-1-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "late epiphyseal fusion of long bones (~30 yr in females, 35–40 yr in males) and absent fusion of vertebrae/scapula; males grow into 50s",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Table A & ch. 18: end of growth female 25–35 yr, male >50 yr (slows after 30s, continues past 45 yr)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "Почему слоны растут так долго и в каком возрасте окончательно закрываются эпифизы длинных костей?",
+      "options": [
+        "Эпифизы закрываются уже к 3 годам у обоих полов, а дальнейшее увеличение роста идёт лишь за счёт жира",
+        "У слонов вообще нет костных эпифизов, поэтому и самки, и самцы удваивают свой рост каждый год до 70 лет",
+        "Задержка закрытия эпифизов длинных костей: у самок они срастаются к 30 годам, а у самцов — к 35–40 годам",
+        "Эпифизы срастаются только у самцов в 12 лет, а у самок кости остаются хрящевыми до самой старости"
+      ],
+      "correct_index": 2,
+      "explanation": "Слоны растут десятки лет из-за позднего закрытия зон роста: эпифизы длинных костей срастаются к ~30 годам у самок (рост замирает к 25–35 годам) и к 35–40 годам у самцов, у которых позвонки и лопатка могут расти ещё дольше (до 50+ лет).",
+      "option_notes": [
+        "В 3 года слонёнок ещё продолжает быстрый скелетный рост.",
+        "Темпы роста резко замедляются после первых 5–15 лет, а у самок высота стабилизируется к 25–35 годам.",
+        null,
+        "Напротив, именно у самок закрытие эпифизов и остановка линейного роста происходят раньше, чем у самцов."
+      ]
+    },
+    {
+      "id": "ex:slon-1-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Diet monitoring & Weighing: weigh + BCS at least 4x/yr in adults, weekly in calves; lifelong records in ZIMS; obesity risks",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 13 (с. 191–192): scales (3175 kg cows, 7 t bulls) or girth formula (±8%) and foot circumference (±6%)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "Как в неволе контролируют рост и массу слонов по стандартам EAZA и чем заменяют весы при их отсутствии?",
+      "options": [
+        "Взвешивают раз в 5 лет без оценки упитанности; без весов массу оценивают по длине хвоста и ушей",
+        "Измеряют только высоту при рождении и больше не следят за весом, так как ожирение слонам не грозит",
+        "Взвешивают ежедневно под общим наркозом, чтобы исключить погрешность от движения животного",
+        "Взрослым — вес + BCS ≥ 4 раза/год, телятам — еженедельно в ZIMS; без весов по обхвату груди (±8%) или стопы (±6%)"
+      ],
+      "correct_index": 3,
+      "explanation": "EAZA (2020) требует сочетать взвешивание и оценку упитанности (BCS) не реже 4 раз в год у взрослых и еженедельно у телят с фиксацией в ZIMS; при отсутствии весов используют промеры обхвата груди (±8%) или стопы (±6%).",
+      "option_notes": [
+        "Хвост и уши не входят в валидированные формулы оценки массы, а интервал в 5 лет слишком велик.",
+        "В неволе ожирение — одна из главных угроз, повышающая риск дистоции и болезней суставов и стоп.",
+        "Для взвешивания слонов обучают спокойно заходить на платформу без наркоза.",
+        null
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-1-6",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "From Newborn to Giant: Growth and Body Mass",
+        "cards": [
+          {
+            "heading": "Starting at 90–120 kg: Early Years and Doubling Mass",
+            "body": "A newborn elephant weighs on average 100–120 kg in African elephants (range 53–153 kg) and 90–110 kg in Asian elephants (50–148 kg), standing roughly 0.9 m at the shoulder; twins are exceedingly rare (0.08% in Amboseli—1 in 1,192 live births). Growth is fastest during the first five years: shoulder height rises by 10–12 cm/year in Amboseli before slowing to 4.5 cm/year (ages 5–10) and 3 cm/year (10–15). Between 24 and 55 months, calf body mass almost doubles and height increases by 50 cm."
+          },
+          {
+            "heading": "Sizes Across Three Species and Early Sexual Dimorphism",
+            "body": "Adult elephants differ markedly by species and sex: African savanna elephants reach 3–4 m at the shoulder and 4,000–7,000 kg (females 2.4–3.0 m and 2,400–3,500 kg), forest elephants measure 2–3 m and 2,000–4,500 kg, and Asian elephants reach 2–3.5 m and 2,000–5,500 kg. Growth trajectories of males and females diverge after age two, and males are consistently larger by 5–6 years. As adults, bulls stand over 30% taller and weigh roughly double what cows weigh."
+          },
+          {
+            "heading": "Sexual Maturity, Epiphyses, and When Growth Stops",
+            "body": "Physiological fertility in females can begin at 7–10 years (sometimes 5–8 years in captivity), though first births in the wild typically occur at 11–14 years; males start spermatogenesis at 10–12 years but enter competitive musth around 25–30. Prolonged growth stems from delayed epiphyseal fusion of long bones: female epiphyses fuse around age 30 (height plateaus at 25–35), whereas male epiphyses fuse at 35–40 while growth continues past 45–50. Early droughts stunt growth for at least 10 years."
+          },
+          {
+            "heading": "Monitoring Growth and Body Mass in Zoos",
+            "body": "Under EAZA (2020) standards, adult elephants must undergo weighing and body condition scoring (BCS) at least four times a year, while calves should be weighed weekly with lifelong records kept in ZIMS. Pairing mass with BCS is critical because zoo elephants on rich diets grow heavier than wild peers and face obesity, dystocia, and foot lesions. When scales (3,175–7,000 kg capacity) are unavailable, weight is estimated from heart girth (±8%) or foot circumference (±6%)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is a newborn elephant's typical mass, how rare are twins, and when does mass double around weaning?",
+        "options": [
+          "250–300 kg at birth; twins in 15% of births; mass doubles only around age 12",
+          "90–120 kg at birth; twins are rare (0.08% in Amboseli); mass almost doubles from 24 to 55 mo",
+          "30–40 kg at birth; litters of 2–3 calves; body mass doubles within the first week",
+          "180–220 kg at birth; twins make up half of births; weight drops by half by 55 mo"
+        ],
+        "explanation": "Newborns average 90–110 kg (Asian) or 100–120 kg (African), twinning is very rare (0.08% in Amboseli), and calf body mass almost doubles between 24 and 55 months.",
+        "option_notes": [
+          "A calf reaches 250–300 kg several months after birth, not as a newborn.",
+          null,
+          "Such small newborns and multi-calf litters do not occur in proboscideans.",
+          "Ages 2 to 4.5 years represent rapid weight gain, not weight loss."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do shoulder height and body mass compare across the three living elephant species?",
+        "options": [
+          "Forest elephants are larger than savanna elephants, reaching 4.5 m and 9,000 kg",
+          "All three species share identical adult dimensions (2.5 m tall and 3,000 kg)",
+          "Savanna 3–4 m (4–7 t), Asian 2–3.5 m (2–5.5 t), and forest is smallest at 2–3 m (2–4.5 t)",
+          "Asian elephants are twice as tall as savanna elephants and average 10,000 kg"
+        ],
+        "explanation": "African savanna elephants are the largest (3–4 m, 4–7 t), Asian elephants are intermediate (2–3.5 m, 2–5.5 t), and African forest elephants are the smallest (2–3 m, 2–4.5 t).",
+        "option_notes": [
+          "African forest elephants (L. cyclotis) are considerably smaller than savanna elephants.",
+          "Marked size differences distinguish all three extant species.",
+          null,
+          "Asian elephants are generally shorter and lighter than savanna elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When do male and female growth rates diverge, and what is the resulting adult sexual dimorphism?",
+        "options": [
+          "Rates diverge after age 2 (males larger by 5–6 yr); adult bulls >30% taller and double weight",
+          "Females grow twice as fast throughout life and outweigh adult males by 40%",
+          "Males and females grow at identical rates until age 30 with no weight difference",
+          "Males outgrow females only after age 45 and weigh half as much before then"
+        ],
+        "explanation": "Sex-specific growth diverges after age two, males are consistently larger by ages 5–6, and prolonged growth leaves adult bulls over 30% taller and roughly double the mass of cows.",
+        "option_notes": [
+          null,
+          "Elephants exhibit strong male-biased sexual size dimorphism.",
+          "By ages 5–6, males are already consistently larger than female peers.",
+          "Males grow faster than females right through the first decade of life."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When does sexual maturity occur, and when do wild females and males actually enter breeding competition?",
+        "options": [
+          "Both sexes breed at age 2 immediately upon stopping maternal milk intake",
+          "Females can conceive at 7–10 yr but first give birth at 11–14; bulls enter musth at 25–30 yr",
+          "Females cannot conceive before age 35, and males only mature sexually after age 50",
+          "Nutrition has no effect: captive and drought-stressed cows always first give birth at age 10"
+        ],
+        "explanation": "Although females reach physiological fertility around 7–10 years (earlier at 5–8 in some captive settings), wild first births average 11–14 years; males start spermatogenesis at 10–12 but enter competitive musth around 25–30.",
+        "option_notes": [
+          "Two-year-olds are still juveniles years away from sexual maturity.",
+          null,
+          "By age 35, wild females have typically reared multiple calves.",
+          "Diet and density shift age at first birth from ~9–11 up to 22 years."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do elephants keep growing for decades, and when do long-bone epiphyses finally fuse?",
+        "options": [
+          "Epiphyses fuse by age 3 in both sexes, and later size increases come only from fat",
+          "Elephants lack bone epiphyses altogether and double their height yearly until age 70",
+          "Delayed epiphyseal fusion: female long bones fuse around 30 yr, male bones around 35–40 yr",
+          "Epiphyses fuse only in males at age 12, while female bones stay cartilaginous for life"
+        ],
+        "explanation": "Extended growth reflects late epiphyseal fusion: long-bone epiphyses fuse around age 30 in females (growth stops at 25–35) and 35–40 in males, who continue growing past 45–50.",
+        "option_notes": [
+          "Three-year-old calves are still in their fastest skeletal growth phase.",
+          "Growth velocity slows sharply after early years and plateaus in adult females.",
+          null,
+          "Females fuse epiphyses and stop statural growth earlier than males."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do zoos track growth under EAZA standards, and how is mass estimated without scales?",
+        "options": [
+          "Weigh every 5 years without BCS; estimate weight from tail and ear length",
+          "Measure only birth weight and skip tracking, since elephants never become obese",
+          "Weigh daily under general anesthesia to eliminate movement artifacts on scales",
+          "Adults weight + BCS ≥4x/yr, calves weekly in ZIMS; heart girth (±8%) or foot (±6%) if no scale"
+        ],
+        "explanation": "EAZA (2020) requires combining weight and BCS at least 4 times yearly in adults and weekly in calves (logged in ZIMS); without scales, heart girth (±8%) or foot circumference (±6%) estimates mass.",
+        "option_notes": [
+          "Tail and ear lengths are not validated weight formulas, and 5-year gaps miss health shifts.",
+          "Obesity in captivity is a major risk factor for dystocia and joint/foot disease.",
+          "Elephants are trained via operant conditioning to step onto scales voluntarily.",
+          null
+        ]
+      }
+    }
+  ]
+}

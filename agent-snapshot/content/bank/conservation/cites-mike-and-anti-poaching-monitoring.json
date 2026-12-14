@@ -1,0 +1,210 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/conservation/cites-mike-and-anti-poaching-monitoring",
+  "exercises": [
+    {
+      "id": "ex:step-4-3-1-2",
+      "legacy_ids": [
+        "step-4-3-1-2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/cites-mike-and-anti-poaching-monitoring",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-3-1"
+      },
+      "type": "case_decision",
+      "title": "Клинико-экологический сценарий",
+      "subject": {
+        "name": "Популяционный анализ ареала",
+        "age": 2026,
+        "role": "Мониторинг CITES / MIKE"
+      },
+      "situation": "При анализе популяционных данных дикого заповедника зафиксировано возрастание доли безбивневых самок свыше 50% и рост показателя PIKE > 54%. Какие меры необходимы?",
+      "options": [
+        {
+          "text": "Игнорировать сдвиг, так как безбивневость — это случайная мутация",
+          "correct": false,
+          "feedback": "Неверно! Показатель PIKE > 54% указывает на сокращение популяции из-за браконьерского давления, вызывающего микроэволюционный сдвиг."
+        },
+        {
+          "text": "Усилить антибраконьерский патруль и задействовать ДНК-дактилоскопию изъятой кости",
+          "correct": true,
+          "feedback": "Верно! Показатель PIKE > 54% требует незамедлительного усиления охраны и генетического картирования нелегальных партий бивней."
+        }
+      ]
+    },
+    {
+      "id": "ex:step-9-47-1-4",
+      "legacy_ids": [
+        "step-9-47-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:schlossberg-2020",
+          "basis": "abstract",
+          "evidence_note": "Аннотация: нет значимых трендов для юга, центра и запада Африки в 2011–2018; снижение браконьерства по континенту целиком связано с Восточной Африкой.",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": "Claude Sonnet 5.5: сверка утверждений с аннотациями источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-04",
+        "notes": "Источники сверены разработчиком по аннотации источника; это не независимая экспертная рецензия. Задание переписано под карточку урока; прежний id и тема сохранены. Статус остаётся «черновик», пока автор или специалист не проверит выборочно (как и весь курс)."
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-47-1"
+      },
+      "type": "single_choice",
+      "prompt": "Что показал пересчёт данных MIKE моделями пространства состояний (Schlossberg и соавторы, 2020) для 2011–2018 годов?",
+      "options": [
+        "Браконьерство снизилось во всех регионах Африки примерно одинаково",
+        "Браконьерство выросло по всему континенту, особенно в Восточной Африке",
+        "Снижение по Африке в целом обеспечила Восточная Африка, а в других регионах значимого тренда нет",
+        "Данные MIKE непригодны, поэтому судить о трендах браконьерства нельзя"
+      ],
+      "correct_index": 2,
+      "explanation": "Для Африки в целом браконьерство снижалось, но снижение целиком обеспечили участки Восточной Африки; на юге, в центре и на западе значимых трендов не нашли.",
+      "option_notes": [
+        "В большинстве регионов снижения не было.",
+        "Рост на континенте не показан: в Восточной Африке браконьерство снизилось.",
+        null,
+        "Авторы как раз улучшили анализ этих данных."
+      ]
+    },
+    {
+      "id": "ex:step-9-47-1-6",
+      "legacy_ids": [
+        "step-9-47-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/cites-mike-and-anti-poaching-monitoring",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-47-1"
+      },
+      "type": "case_decision",
+      "title": "Оценка браконьерского пресса в экосистеме Селус",
+      "subject": {
+        "name": "Антибраконьерский отдел заповедника Селус (Танзания)",
+        "age": 2026,
+        "role": "Расчет популяционного баланса и отчета CITES MIKE"
+      },
+      "situation": "За год мониторинговой службой в заповеднике обнаружено 100 туш слонов: 75 из них имели спиленные бивни и пулевые ранения (браконьерство), а 25 умерли от старости и засухи. Рассчитайте показатель PIKE. Какой вывод должен сделать директор заповедника?",
+      "options": [
+        {
+          "text": "PIKE = 0.25 (25%). Популяция находится в полной безопасности и растет",
+          "correct": false,
+          "feedback": "Ошибка! По формуле PIKE делятся браконьерские туши (75) на общее число (100), а не туши естественной смертности."
+        },
+        {
+          "text": "PIKE = 0.75 (75%). Популяция находится в критической красной зоне (PIKE > 0.50) и стремительно сокращается, требуя срочного усиления патрулей",
+          "correct": true,
+          "feedback": "Научно верно! PIKE = 75 / 100 = 0.75 (75%), что существенно выше порога 0.50 и указывает на популяционную катастрофу."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-9-47-1-5#0",
+      "legacy_ids": [
+        "step-9-47-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/cites-mike-and-anti-poaching-monitoring",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-47-1"
+      },
+      "term": "PIKE (Proportion of Illegally Killed Elephants)",
+      "definition": "Отношение количества туш браконьерски убитых слонов к общему числу обнаруженных туш."
+    },
+    {
+      "id": "tm:step-9-47-1-5#1",
+      "legacy_ids": [
+        "step-9-47-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/cites-mike-and-anti-poaching-monitoring",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-47-1"
+      },
+      "term": "Приложение I CITES (Appendix I)",
+      "definition": "Высший уровень защиты CITES, полностью запрещающий международную коммерческую торговлю слоновой костью."
+    },
+    {
+      "id": "tm:step-9-47-1-5#2",
+      "legacy_ids": [
+        "step-9-47-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/cites-mike-and-anti-poaching-monitoring",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-47-1"
+      },
+      "term": "ETIS",
+      "definition": "Elephant Trade Information System — международная база данных CITES по изъятиям конфискованной кости."
+    },
+    {
+      "id": "tm:step-9-47-1-5#3",
+      "legacy_ids": [
+        "step-9-47-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/cites-mike-and-anti-poaching-monitoring",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-47-1"
+      },
+      "term": "SMART",
+      "definition": "Spatial Monitoring and Reporting Tool — программный комплекс для координации и аудита работы антибраконьерских патрулей."
+    }
+  ]
+}

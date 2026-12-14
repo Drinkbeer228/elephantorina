@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/ecology/climate-change-and-range-dynamics",
+  "exercises": [
+    {
+      "id": "ex:step-6-30-1-4",
+      "legacy_ids": [
+        "step-6-30-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/climate-change-and-range-dynamics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-30-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое ключевое экологическое последствие прогнозируют алгоритмы MaxEnt (сценарий SSP5-8.5) для популяций азиатского слона в Гималайском экотоне к 2070 году?",
+      "options": [
+        "Высотный сдвиг ареала в более прохладные горные районы (до 1800–2200 м) со значительной фрагментацией равнинных ниш",
+        "Полный переход слонов на морскую воду и океаническое прибрежное обитание",
+        "Увеличение площади равнинных пригодных ниш на 200%",
+        "Прекращение ночной активности и постоянное пребывание на открытом солнце"
+      ],
+      "correct_index": 0,
+      "explanation": "Моделирование MaxEnt указывает на сдвиг климатического конверта в более высокие и прохладные горные районы с фрагментацией традиционных равнинных обитаний.",
+      "option_notes": [
+        null,
+        "Неверно! Слоны не способны пить морскую воду из-за высокой осмолярности соли.",
+        "Неверно! Модели прогнозируют не рост, а сокращение равнинных пригодных ниш на 41–58%.",
+        "Неверно! При термическом стрессе (>35 °C) слоны, напротив, снижают дневную активность и переходят на ночной фуражировка."
+      ]
+    },
+    {
+      "id": "ex:step-6-30-1-6",
+      "legacy_ids": [
+        "step-6-30-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/climate-change-and-range-dynamics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-30-1"
+      },
+      "type": "case_decision",
+      "title": "Экологический симулятор: Проектирование резервата в условиях потепления",
+      "subject": {
+        "name": "Популяция азиатского слона (Западные Гаты)",
+        "age": 2070,
+        "role": "Оценка миграционных путей при потеплении на +3 °C"
+      },
+      "situation": "Экологическая комиссия планирует границы нового национального парка. Проект A предлагает зафиксировать границы строго по текущему равнинному лесному массиву. Проект B предлагает включить в парк высотный коридор до 2000 м н.у.м. и прибрежные галерейные леса. Каковой проект научно обоснован на 2070 год?",
+      "options": [
+        {
+          "text": "Утвердить Проект A, так как слоны сейчас живут на равнине и в горы не поднимаются",
+          "correct": false,
+          "feedback": "Ошибка! К 2070 году равнина разогреется выше критического порога (+35 °C), и без доступа к горам популяция окажется в термической ловушке."
+        },
+        {
+          "text": "Утвердить Проект B! Высотный коридор и прибрежные микроклиматические убежища обеспечат пути выживания при Altitudinal Shift",
+          "correct": true,
+          "feedback": "Научно верно! Климатически-адаптивный дизайн ООПТ (Climate-Smart Corridors) сохранит вид при температурном сдвиге."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-6-30-1-5#0",
+      "legacy_ids": [
+        "step-6-30-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/climate-change-and-range-dynamics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-30-1"
+      },
+      "term": "MaxEnt Modeling",
+      "definition": "Алгоритм максимальной энтропии для прогнозирования пригодности ареала на основе точек присутствия и BioClim предикторов."
+    },
+    {
+      "id": "tm:step-6-30-1-5#1",
+      "legacy_ids": [
+        "step-6-30-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/climate-change-and-range-dynamics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-30-1"
+      },
+      "term": "Altitudinal Shift",
+      "definition": "Вертикальное смещение ареала вида в горы (12–18 м по высоте за десятилетие) вслед за уходящим температурным конвертом."
+    },
+    {
+      "id": "tm:step-6-30-1-5#2",
+      "legacy_ids": [
+        "step-6-30-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/climate-change-and-range-dynamics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-30-1"
+      },
+      "term": "Microclimatic Refugia",
+      "definition": "Участки густого леса или ущелий, удерживающие температуру на 3–6 °C ниже окружающей среды и спасающие от перегрева."
+    },
+    {
+      "id": "tm:step-6-30-1-5#3",
+      "legacy_ids": [
+        "step-6-30-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/climate-change-and-range-dynamics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-6-ecology/lesson-6-30-1"
+      },
+      "term": "Climate-Smart Corridors",
+      "definition": "Охраняемые миграционные коридоры вдоль высотных градиентов, позволяющие животным перемещаться при потеплении."
+    }
+  ]
+}

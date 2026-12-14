@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice",
+  "exercises": [
+    {
+      "id": "ex:step-7-34-1-4",
+      "legacy_ids": [
+        "step-7-34-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-34-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой главный результат генотипического исследования Элизабет Арчи (Archie et al., 2007) подтвердил наличие поведенческих механизмов предотвращения инбридинга у африканских слонов?",
+      "options": [
+        "Самцы участвовали в копуляциях и зачинали потомство с близкими родственниками (R > 0.25) существенно реже, чем с неродственными самками (менее 3.85% зачатий)",
+        "Самцы спаривались исключительно со своими матерями для укрепления структуры стада",
+        "Уровень инбридинга в диких популяциях составлял 95% из-за отсутствия расселения",
+        "Самки отказывались от размножения с любыми самцами старше 30 лет"
+      ],
+      "correct_index": 0,
+      "explanation": "Исследование Archie et al. (2007) показало, что слоны избегают сексуальных контактов с близкими родственниками (R > 0.25), снижая процент зачатий от родственников до <3.85%.",
+      "option_notes": [
+        null,
+        "Неверно! Спаривания с матерями практически отсутствуют благодаря поведенческому и ольфакторному блоку.",
+        "Неверно! Уровень инбридинга в диких свободных популяциях крайне низок (<4%).",
+        "Неверно! Самки, напротив, предпочитают крупных зрелых самцов старше 35 лет в состоянии муста."
+      ]
+    },
+    {
+      "id": "ex:step-7-34-1-6",
+      "legacy_ids": [
+        "step-7-34-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-34-1"
+      },
+      "type": "case_decision",
+      "title": "Популяционный симулятор: Фрагментация ареала и генетический мониторинг",
+      "subject": {
+        "name": "Изолированная резерватная популяция (40 особей)",
+        "age": 2026,
+        "role": "Оценка генетического разнообразия и риска инбридинга"
+      },
+      "situation": "Резерват был полностью огорожен 30 лет назад. Молекулярный анализ показал снижение разнообразия аллелей MHC DQA на 40% и рост коэффициента инбридинга (F > 0.125) у 25% телят. Директор предлагает ничего не предпринимать, считая, что слоны сами избегут инбридинга. Каково научное ветеринарное решение?",
+      "options": [
+        {
+          "text": "Согласиться с директором: естественные механизмы избегания инбридинга сработают даже в замкнутом заборе",
+          "correct": false,
+          "feedback": "Ошибка! В маленьком замкнутом резервате без притока свежих генов поведенческий заслон ломается из-за отсутствия неродственных партнеров, приводя к деградации популяции."
+        },
+        {
+          "text": "Срочно организовать программу транслокации (ввезти неродственных половозрелых самок и мустовых быков из внешних популяций) для восстановления аллельного разнообразия MHC",
+          "correct": true,
+          "feedback": "Научно верно! Искусственный генетический обмен ликвидирует инбредную депрессию и восстановит иммуногенетический потенциал резервата."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-7-34-1-5#0",
+      "legacy_ids": [
+        "step-7-34-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-34-1"
+      },
+      "term": "Phenotype Matching",
+      "definition": "Распознавание генетических родственников без предварительного знакомства путем сопоставления ольфакторного профиля MHC."
+    },
+    {
+      "id": "tm:step-7-34-1-5#1",
+      "legacy_ids": [
+        "step-7-34-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-34-1"
+      },
+      "term": "MHC DQA Locus",
+      "definition": "Высокополиморфный локус гистосовместимости (d_N/d_S = 3.18), формирующий индивидуальный иммунологический и химический код."
+    },
+    {
+      "id": "tm:step-7-34-1-5#2",
+      "legacy_ids": [
+        "step-7-34-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-34-1"
+      },
+      "term": "Natal Dispersal",
+      "definition": "Уход молодых самцов из родительской семейной группы в возрасте 12–14 лет при сохранении контакта с натальным ареалом."
+    },
+    {
+      "id": "tm:step-7-34-1-5#3",
+      "legacy_ids": [
+        "step-7-34-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-34-1"
+      },
+      "term": "Inbreeding Depression",
+      "definition": "Снижение жизнеспособности и иммунитета потомства при накоплении гомозиготных вредных мутаций."
+    }
+  ]
+}

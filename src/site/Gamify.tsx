@@ -165,7 +165,6 @@ export function HubLinks() {
     <div className="hub">
       <a className="hubcard" href={href.quests}><b>{t('quests.title')}</b><span className="small mut">{left ? t('quests.left', { n: left }) : t('quests.allDone')}</span></a>
       <a className="hubcard" href={href.league}><b>{t('league.title')}</b><span className="small mut">{t(rankOf(p.xp ?? 0).key)}</span></a>
-      <a className="hubcard" href={href.practice()}><b>{t('nav.practice')}</b><span className="small mut">{t('hub.practice')}</span></a>
       <a className="hubcard" href={href.glossary}><b>{t('nav.glossary')}</b><span className="small mut">{t('hub.glossary')}</span></a>
     </div>
   );

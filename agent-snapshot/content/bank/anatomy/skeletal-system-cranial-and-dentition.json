@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/anatomy/skeletal-system-cranial-and-dentition",
+  "exercises": [
+    {
+      "id": "ex:step-3-19-1-4",
+      "legacy_ids": [
+        "step-3-19-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-cranial-and-dentition",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-19-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой угол пересечения линий Шрегера во внешнем слое дентина бивня служит юридическим и судебно-ветеринарным маркером для отнесения образца кости к современным слонам (Loxodonta/Elephas), а не к шерстистому мамонту (Mammuthus)?",
+      "options": [
+        "Тупой угол более 105°–115°",
+        "Острый угол менее 70°–82°",
+        "Строго прямой угол 90°",
+        "Углы отсутствуют — дентин монолитен"
+      ],
+      "correct_index": 0,
+      "explanation": "У современных слонов углы пересечения линий Шрегера во внешних зонах дентина являются тупыми (>105°–115°), в отличие от острых углов (<70°–82°) у мамонтов.",
+      "option_notes": [
+        null,
+        "Неверно! Острый угол (менее 70°–82°) характерен для дентина шерстистого мамонта (Mammuthus primigenius).",
+        "Неверно! Прямой угол 90° не является диагностическим показателем для дентинных канальцев хоботных.",
+        "Неверно! Линии Шрегера четко визуализируются на поперечном срезе бивня у всех представителей Elephantidae."
+      ]
+    },
+    {
+      "id": "ex:step-3-19-1-6",
+      "legacy_ids": [
+        "step-3-19-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-cranial-and-dentition",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-19-1"
+      },
+      "type": "case_decision",
+      "title": "Острый травматический пульпит бивня",
+      "subject": {
+        "name": "Самец азиатского слона (22 года, масса 3.9 тонны)",
+        "age": 22,
+        "role": "Поперечный перелом правого бивня со вскрытием пульпы"
+      },
+      "situation": "При неудачном ударе о металлическую конструкцию вольера произошел слом правого бивня в средней трети. Отмечается кровотечение из открытой пульпарной камеры (диаметр вскрытия 4 см). Слон проявляет сильную боль, отказывается от корма. Каков правильный ветеринарный протокол?",
+      "options": [
+        {
+          "text": "Забить пульпарную камеру сухой строительной замазкой и спилить оставшийся бивень насухо высокооборотистой пилой",
+          "correct": false,
+          "feedback": "Катастрофическая ошибка! Опиливание насухо нагреет дентин >+42 °C, вызвав термический некроз одонтобластов, а строительный материал приведет к остеомиелиту черепа."
+        },
+        {
+          "text": "Провести антисептическую кюретную санацию, лаваж 2% хлоргексидином, подрезку бивня бензопилой под непрерывным водяным охлаждением и герметичную обтюрацию оксид-цинковым цементом с акриловой смолой",
+          "correct": true,
+          "feedback": "Клинически верно! Водяное охлаждение предотвратит остеонекроз, а стерильный лаваж и эндодонтическая обтюрация закроют путь восходящей инфекции к синусам черепа."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-19-1-5#0",
+      "legacy_ids": [
+        "step-3-19-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-cranial-and-dentition",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-19-1"
+      },
+      "term": "Пневматизация диплоэ",
+      "definition": "Разрастание ячеистого костного вещества черепа толщиной до 30–40 см, снижающее массу головы при сохранении площади мышц."
+    },
+    {
+      "id": "tm:step-3-19-1-5#1",
+      "legacy_ids": [
+        "step-3-19-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-cranial-and-dentition",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-19-1"
+      },
+      "term": "Узор Шрегера",
+      "definition": "Перекрещивающийся рисунок дентинных канальцев бивня с углами >105°–115° у слонов и <70°–82° у мамонтов."
+    },
+    {
+      "id": "tm:step-3-19-1-5#2",
+      "legacy_ids": [
+        "step-3-19-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-cranial-and-dentition",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-19-1"
+      },
+      "term": "Mesial Drift",
+      "definition": "Горизонтальный конвейер последовательного замещения 6 генераций моляров по мере их абразивного износа."
+    },
+    {
+      "id": "tm:step-3-19-1-5#3",
+      "legacy_ids": [
+        "step-3-19-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/skeletal-system-cranial-and-dentition",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-19-1"
+      },
+      "term": "Сенильная кахексия",
+      "definition": "Естественный предел жизни слона (60–65 лет) при полном истирании VI набора моляров M3."
+    }
+  ]
+}

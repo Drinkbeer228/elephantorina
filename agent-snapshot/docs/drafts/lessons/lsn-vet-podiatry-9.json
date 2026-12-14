@@ -1,0 +1,533 @@
+{
+  "lesson": {
+    "id": "lsn:vet-podiatry-9",
+    "interleave": true,
+    "title": "Подология: уход за стопами",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V9; собран из fowler-mikota-2006-bms, eaza-2020-bpg, fowler-zawm-ch53, steel-1885-manual"
+    },
+    "intro_cards": [
+      {
+        "heading": "Анатомия стопы: жировая подушка и тонкий «башмачок»",
+        "body": "На каждой ноге слона пять костных пальцев, но ногтей обычно меньше: у азиатского пять спереди и четыре сзади, у африканского — четыре и три. Пальцы опираются на упругую пальцевую подушку из жира и соединительной ткани, усиленную хрящевым шестым лучом. При каждом шаге подушка сжимается, гасит удар и как гидравлический насос выталкивает венозную кровь вверх по ноге. Снизу стопу закрывает роговая подошва («башмачок») толщиной всего 4–12 миллиметров. Она растёт со скоростью 0,5–1,0 сантиметра в месяц, а неглубокие бороздки обеспечивают сцепление."
+      },
+      {
+        "heading": "Ежедневный осмотр, мытьё и подача ноги за барьером",
+        "body": "В неволе слоны меньше ходят, поэтому рог не стачивается и образует складки, где застревают камни и навоз. По протоколу EAZA (2020) стопы осматривают ежедневно, но увидеть синяки и проколы можно только после мытья, чистки жёсткой щёткой и при ярком свете. Показательно, что слон меняет позу стоя раньше, чем появляется явная хромота. Для безопасного осмотра в защищённом контакте слона обучают добровольно за пищевое вознаграждение ставить ногу в регулируемое окно стены или на подставку. Пожилых слонов с артритом обслуживают короткими подходами."
+      },
+      {
+        "heading": "Абсцессы, случаи Стила и главная ошибка при уходе",
+        "body": "Ещё в XIX веке ветеринар Джон Стил (1885) описал тяжёлые абсцессы подошвы («канди») от колючек, острых камней и сырости на привязи, гнойные свищи на вершине ногтя, а также случай Нанна (1882), когда вросший боковой ноготь поранил соседний палец и его пришлось спилить пилой. Главное в лечении абсцесса — полностью вскрыть и дренировать все чёрные ходы; без дренажа ванночки и антибиотики бесполезны. Долгое отмачивание при открытой дерме затягивает микробов глубже, а герметичный сапог создаёт анаэробную среду; при проколах нужна прививка от столбняка."
+      },
+      {
+        "heading": "Клиновидная обработка краёв, инструменты и минусы песка",
+        "body": "Глубокие трещины ногтя и щели подошвы очищают копытным ножом и скашивают их края клином (feathering), чтобы убрать распирание при шаге и не дать грязи набиваться внутрь; при боли применяют тампон с 2% лидокаином. Ручные ножи и рашпили предпочтительнее электрошлифовок для скота, которые перегревают более мягкий рог слона. Мягкие грунты берегут суставы, но у чисто песчаных площадок есть минусы: мелкий песок пылит, слёживается, копит бактерий без рыхления, вызывает песчаные колики при поедании с кормом и сам по себе слабо стачивает ногти."
+      }
+    ],
+    "source_ids": [
+      "src:vet/fowler-mikota-2006-bms",
+      "src:guide/eaza-2020-bpg",
+      "src:vet/fowler-zawm-ch53",
+      "src:vet/steel-1885-manual"
+    ],
+    "exercise_ids": [
+      "ex:vet-podiatry-9-01",
+      "ex:vet-podiatry-9-02",
+      "ex:vet-podiatry-9-03",
+      "ex:vet-podiatry-9-04",
+      "ex:vet-podiatry-9-05",
+      "ex:vet-podiatry-9-06"
+    ],
+    "exercise_support": {
+      "ex:vet-podiatry-9-01": [
+        {
+          "card": 0,
+          "quote": "При каждом шаге подушка сжимается, гасит удар и как гидравлический насос выталкивает венозную кровь вверх по ноге. Снизу стопу закрывает роговая подошва («башмачок») толщиной всего 4–12 миллиметров."
+        }
+      ],
+      "ex:vet-podiatry-9-02": [
+        {
+          "card": 1,
+          "quote": "увидеть синяки и проколы можно только после мытья, чистки жёсткой щёткой и при ярком свете. Показательно, что слон меняет позу стоя раньше, чем появляется явная хромота."
+        }
+      ],
+      "ex:vet-podiatry-9-03": [
+        {
+          "card": 2,
+          "quote": "Главное в лечении абсцесса — полностью вскрыть и дренировать все чёрные ходы; без дренажа ванночки и антибиотики бесполезны. Долгое отмачивание при открытой дерме затягивает микробов глубже, а герметичный сапог создаёт анаэробную среду"
+        }
+      ],
+      "ex:vet-podiatry-9-04": [
+        {
+          "card": 3,
+          "quote": "Глубокие трещины ногтя и щели подошвы очищают копытным ножом и скашивают их края клином (feathering), чтобы убрать распирание при шаге и не дать грязи набиваться внутрь"
+        },
+        {
+          "card": 3,
+          "quote": "Ручные ножи и рашпили предпочтительнее электрошлифовок для скота, которые перегревают более мягкий рог слона."
+        }
+      ],
+      "ex:vet-podiatry-9-05": [
+        {
+          "card": 3,
+          "quote": "у чисто песчаных площадок есть минусы: мелкий песок пылит, слёживается, копит бактерий без рыхления, вызывает песчаные колики при поедании с кормом и сам по себе слабо стачивает ногти."
+        }
+      ],
+      "ex:vet-podiatry-9-06": [
+        {
+          "card": 1,
+          "quote": "Для безопасного осмотра в защищённом контакте слона обучают добровольно за пищевое вознаграждение ставить ногу в регулируемое окно стены или на подставку. Пожилых слонов с артритом обслуживают короткими подходами."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-podiatry-9-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: digital cushion composed of fat and connective tissue acts as shock absorber and fluid pump; slipper rarely more than 4 to 12 mm thick",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 20 (с. 283–284): normal soles are 4–12 mm thick; growth is 0.5 to 1.0 cm per month",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/podiatry-foot-care-9"
+      },
+      "type": "single_choice",
+      "prompt": "Какую двойную функцию выполняет пальцевая (жировая) подушка стопы слона и какова нормальная толщина роговой подошвы?",
+      "options": [
+        "Вырабатывает пот и защищает пальцы от переохлаждения; подошва достигает 8–10 сантиметров",
+        "Удерживает когти на весу как у хищников; толщина подошвы не превышает 1 миллиметра",
+        "Гасит удар при шаге и качает венозную кровь вверх; толщина подошвы — всего 4–12 мм",
+        "Служит резервуаром воды для питья при ходьбе; роговой слой достигает 4–5 сантиметров"
+      ],
+      "correct_index": 2,
+      "explanation": "Жировая подушка амортизирует массу тела и при сжатии работает как насос для венозного возврата крови, а роговой «башмачок» под ней очень тонкий — всего 4–12 мм.",
+      "option_notes": [
+        "Потовые железы расположены у кутикулы, а нормальная подошва гораздо тоньше — 4–12 мм.",
+        "Подошва слона имеет толщину 4–12 мм (менее 1 см), но не 1 мм.",
+        null,
+        "Запас воды хранится в глоточном мешке, а не в стопе; толщина подошвы — 4–12 мм."
+      ]
+    },
+    {
+      "id": "ex:vet-podiatry-9-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.8.1 (с. 109–110): daily monitoring feasible only after washing and under good lighting; alterations in standing posture seen earlier than gait changes",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 20 (с. 277): brush/wash feet daily; bruises or puncture may not be visible unless sole is clean",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/podiatry-foot-care-9"
+      },
+      "type": "single_choice",
+      "prompt": "Какое условие необходимо для выявления ранних поражений при ежедневном осмотре стоп и какой признак появляется раньше хромоты?",
+      "options": [
+        "Чистая вымытая подошва при ярком свете; раньше хромоты меняется поза стояния слона",
+        "Рентген всех четырёх ног каждое утро; раньше хромоты полностью пропадает аппетит",
+        "Смазывание сухой подошвы маслом без мытья; первым признаком всегда служит отёк ушей",
+        "Осмотр только раз в месяц в темноте; хромота наступает задолго до изменения позы"
+      ],
+      "correct_index": 0,
+      "explanation": "Синяки и проколы скрыты под грязью в бороздках, поэтому осмотр проводят ежедневно после мытья и чистки щёткой при хорошем свете; изменение позы стояния заметно раньше хромоты.",
+      "option_notes": [
+        null,
+        "Базовый рентген делают ежегодно или по показаниям, а не каждое утро.",
+        "Сначала стопу нужно вымыть и вычистить щёткой; масло без очистки собирает грязь.",
+        "EAZA требует ежедневного осмотра при ярком свете, а изменение позы опережает хромоту."
+      ]
+    },
+    {
+      "id": "ex:vet-podiatry-9-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 20 (с. 278, 284): adequate drainage of all pockets is key; prolonged soaking superfluous without drainage; tetanus toxoid required",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.8.1 (с. 111–112): extended soaking transfers microorganisms deeper via dermal papillae; boot creates warm anaerobic substrate",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "basis": "full_text",
+          "evidence_note": "с. 59–61: kandi (abscess), quittor, Nunn 1882 sawed ingrown curved nail",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/podiatry-foot-care-9"
+      },
+      "type": "single_choice",
+      "prompt": "Что является главным условием лечения подошвенного абсцесса и почему опасны долгое отмачивание или герметичный сапог?",
+      "options": [
+        "Тугая повязка без вскрытия; она мгновенно рассасывает гной внутри жировой подушки",
+        "Ежедневный массаж щёткой без расчистки; дренаж при абсцессе только мешает заживлению",
+        "Наложение горячего гудрона поверх гнойника; сухой воздух разрушает роговой слой",
+        "Полный дренаж чёрных ходов; долгое отмачивание тянет микробы глубже, а сапог даёт анаэробную среду"
+      ],
+      "correct_index": 3,
+      "explanation": "Без полноценного вскрытия и дренажа ванночки и антибиотики не работают; при открытой дерме сосочки затягивают инфекцию глубже как фитиль, а закрытый сапог создаёт тёплую анаэробную среду.",
+      "option_notes": [
+        "Закрытый гнойник под давлением распространяется в глубокие ткани и вплоть до септического остеита.",
+        "Главная ошибка в подологии — недостаточная агрессивность при обеспечении дренажа.",
+        "Гудронирование применяли исторически для защиты от износа, а не для лечения гнойников; EAZA как раз рекомендует контакт с воздухом.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-podiatry-9-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 20 (с. 281) & Appendix 6: feathering/dovetailing bevels crack edges to relieve pressure; 2% lidocaine near corium",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.8.1 (с. 110–111): manual devices preferred over cattle electric grinders due to heat and softer elephant horn",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/podiatry-foot-care-9"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем при глубоких трещинах ногтя края скашивают клином (feathering) и почему ручные ножи лучше электрошлифовки?",
+      "options": [
+        "Чтобы утолщить ноготь вдвое для ускорения роста; электрошлифовка не даёт опилок",
+        "Чтобы снять распирание при шаге и не копить грязь; электрошлифовка перегревает мягкий рог",
+        "Чтобы полностью удалить весь ноготь до фаланги; ручной нож стерилизует рану сам",
+        "Чтобы приклеить металлические скобы к краям; электрошлифовка слишком тихая для слона"
+      ],
+      "correct_index": 1,
+      "explanation": "Клиновидное истончение краёв (feathering) снимает механическую нагрузку при расширении стопы и не даёт грязи набиваться в щель, а ручные инструменты позволяют точно чувствовать глубину и не перегревать мягкий рог.",
+      "option_notes": [
+        "Клиновидная обработка истончает, а не утолщает края, и не ускоряет рост ногтя.",
+        null,
+        "Крайне важно не задеть чувствительный кориум и не снимать рог без нужды.",
+        "Металлические скобы на ногах слона не держатся, а электрошлифовки как раз шумные и вибрируют."
+      ]
+    },
+    {
+      "id": "ex:vet-podiatry-9-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.1.2 (с. 26–28): sand provides drainage, but fine sand dusts/compacts, breeds anoxic bacteria if not turned, causes gut impaction, and mixed hard/soft surfaces needed for wear",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/podiatry-foot-care-9"
+      },
+      "type": "single_choice",
+      "prompt": "В чём состоят главные минусы чисто песчаного грунта в вольере слона, несмотря на пользу для суставов?",
+      "options": [
+        "Песок полностью сжигает роговой слой за неделю и вызывает мгновенное выпадение ногтей",
+        "Песок делает слона агрессивным и полностью блокирует его способность лежать на боку",
+        "Он пылит, слёживается, копит бактерий, вызывает колики при поедании и слабо стачивает рог",
+        "Он не пропускает мочу вглубь, поэтому на песчаном полу всегда стоят глубокие лужи"
+      ],
+      "correct_index": 2,
+      "explanation": "Однородный песок хорош как «биопол», но без рыхления и сочетания с твёрдыми грунтами он пылит, уплотняется, накапливает бактерий, грозит песчаным завалом ЖКТ и недостаточно стачивает подошву и ногти.",
+      "option_notes": [
+        "Песок, наоборот, мягкий и недостаточно стачивает рог; агрессивным абразивом бывает лишь угловатый гравий.",
+        "Песчаные насыпи, напротив, помогают слонам ложиться и вставать.",
+        null,
+        "Главный плюс чистого песка — как раз хороший дренаж мочи при условии отсутствия глины и уплотнения."
+      ]
+    },
+    {
+      "id": "ex:vet-podiatry-9-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "section 2.8.1 (с. 108–109, Fig. 35): adaptable openings in training wall in protected contact; geriatric/DJD individuals treated in short bouts",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 5 (с. 53–54) & гл. 20 (с. 276–277): train with positive reinforcement to present foot on pedestal/bar; winch/force not recommended",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/podiatry-foot-care-9"
+      },
+      "type": "single_choice",
+      "prompt": "Как организуют обучение подаче ноги для расчистки в защищённом контакте, особенно у пожилых слонов с артритом?",
+      "options": [
+        "Ногу насильно поднимают лебёдкой к потолку и фиксируют цепью на несколько часов подряд",
+        "Слона приучают без барьера падать на бок по удару анкуса в лоб и держат по два часа",
+        "Животное всегда вводят в общий наркоз эторфином перед каждой рутинной проверкой подошвы",
+        "Слон добровольно за корм ставит ногу в окно стены или на тумбу; старых лечат короткими сессиями"
+      ],
+      "correct_index": 3,
+      "explanation": "В защищённом контакте слон добровольно подаёт ногу за пищевое подкрепление в регулируемое окно стены или на подставку, а для пожилых слонов с болезнями суставов уход дробят на короткие подходы.",
+      "option_notes": [
+        "Применение лебёдки и силы против воли слона прямо не рекомендуется руководством F&M.",
+        "Удары анкусом и принудительное укладывание недопустимы в защищённом контакте.",
+        "Ежедневный осмотр под наркозом невозможен и опасен; тренинг как раз позволяет избежать анестезии.",
+        null
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-podiatry-9",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Podiatry: Elephant Foot Care",
+        "cards": [
+          {
+            "heading": "Foot Anatomy: The Digital Cushion and Thin Slipper",
+            "body": "Every elephant foot has five bony digits, though toenails are usually fewer: five front and four hind in Asian elephants, and four front and three hind in African elephants. The digits rest on an elastic digital cushion of fat and fibrous tissue supported by a cartilaginous sixth ray. With every step, the cushion compresses, absorbs shock, and acts as a hydraulic pump pushing venous blood back up the leg. Underneath, the keratinized sole ('slipper') is only 4–12 millimeters thick, growing at 0.5–1.0 centimeters per month with shallow traction grooves."
+          },
+          {
+            "heading": "Daily Inspection, Washing, and Protected-Contact Foot Care",
+            "body": "Because captive elephants walk less, horn wears unevenly and forms pockets that trap stones and feces. Under EAZA (2020) protocols, feet are inspected daily, yet bruises and punctures are only visible after washing, scrubbing with a stiff brush, and checking under good lighting. Notably, standing posture changes appear before obvious lameness. For safe access in protected contact, elephants are trained with food rewards to voluntarily present each foot through an adjustable wall opening or onto a pedestal; geriatric animals are trimmed in short bouts."
+          },
+          {
+            "heading": "Abscesses, Steel's Cases, and Key Treatment Pitfalls",
+            "body": "In 1885, veterinarian John Steel documented severe sole abscesses ('kandi') from thorns, sharp flints, and damp standings, pus tracts breaking out above nails, and Nunn's (1882) case where an ingrown outer nail wounded the adjacent toe and required sawing off. The key to treating an abscess is full opening and drainage of all black tracts; without drainage, soaking and antibiotics fail. Prolonged soaking with exposed dermis wicks microbes deeper, while sealed boots create anaerobic conditions; puncture wounds require tetanus prophylaxis."
+          },
+          {
+            "heading": "Feathering Cracks, Hand Tools, and Drawbacks of Sand",
+            "body": "Deep nail cracks and sole crevices are pared out with a hoof knife and beveled into a wedge (feathering) to relieve spreading forces during walking and prevent dirt impaction; a 2% lidocaine swab eases pain near the corium. Hand knives and rasps are preferred over cattle electric grinders, which overheat softer elephant horn. Soft substrates protect joints, yet pure sand yards have drawbacks: fine sand gets dusty, compacts, harbors bacteria unless turned, causes sand colic if ingested with feed, and fails to wear nails down enough."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What dual role does the elephant's digital cushion play, and how thick is a normal keratinized sole?",
+        "options": [
+          "It secretes sweat and insulates toes from frost; the sole reaches 8–10 centimeters",
+          "It retracts claws off the ground like in carnivores; the sole is under 1 millimeter",
+          "It absorbs impact and pumps venous blood upward; the sole is only 4–12 mm thick",
+          "It stores drinking water during marches; the horny sole reaches 4–5 centimeters"
+        ],
+        "explanation": "The digital cushion absorbs impact and compresses to pump venous blood upward, while the keratinized slipper beneath it is remarkably thin at just 4–12 mm.",
+        "option_notes": [
+          "Sweat glands sit near the cuticle, and a normal sole is much thinner at 4–12 mm.",
+          "Elephant soles are 4–12 mm thick (<1 cm), not 1 mm.",
+          null,
+          "Water is stored in the pharyngeal pouch, not the foot; sole thickness is 4–12 mm."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What condition is required to spot early lesions during daily foot checks, and what sign appears before lameness?",
+        "options": [
+          "A clean, washed sole under bright light; standing posture changes before lameness",
+          "Radiographs of all four feet every morning; total anorexia appears before lameness",
+          "Coating dry soles with oil without washing; ear swelling is always the first sign",
+          "Monthly inspection in dim light; obvious lameness appears long before posture shifts"
+        ],
+        "explanation": "Bruises and punctures hide beneath dirt in sole grooves, so daily checks require washing and brushing under good lighting; standing posture changes precede obvious lameness.",
+        "option_notes": [
+          null,
+          "Baseline radiographs are taken annually or as needed, not every morning.",
+          "Washing and brushing must come first; ointments on uncleaned soles trap dirt.",
+          "EAZA mandates daily checks in good lighting, and posture shifts precede gait changes."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the key requirement for treating a subsolar abscess, and why are prolonged soaking or sealed boots risky?",
+        "options": [
+          "Tight bandaging without opening; it instantly dissolves pus inside the cushion",
+          "Daily dry brushing without paring; drainage actually slows down abscess healing",
+          "Sealing the abscess with hot tar; dry air destroys healthy keratinized tissue",
+          "Full drainage of black tracts; long soaking wicks microbes deeper and boots breed anaerobes"
+        ],
+        "explanation": "Without thorough opening and drainage, footbaths and antibiotics fail; prolonged soaking wicks bacteria deeper through exposed dermal papillae, while sealed boots create warm anaerobic conditions.",
+        "option_notes": [
+          "Trapped pus spreads into deep tissues and can cause septic osteitis.",
+          "The biggest mistake in elephant foot care is failing to establish adequate drainage.",
+          "EAZA specifically recommends air contact and drainage rather than sealing lesions.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are deep nail cracks beveled into a wedge (feathering), and why are hand tools preferred over electric grinders?",
+        "options": [
+          "To double nail thickness and speed up growth; electric grinders produce no dust",
+          "To relieve spreading forces and dirt impaction; grinders overheat softer elephant horn",
+          "To strip the entire nail down to the phalanx; hand knives self-sterilize wounds",
+          "To bolt metal clamps onto the edges; electric grinders are too quiet for elephants"
+        ],
+        "explanation": "Feathering relieves mechanical forces that pry cracks open and prevents debris impaction, while manual knives and rasps avoid heat damage and over-trimming softer elephant horn.",
+        "option_notes": [
+          "Feathering thins rather than thickens edges and does not speed horn growth.",
+          null,
+          "Clinicians must carefully avoid cutting into the sensitive corium.",
+          "Clamps fail under elephant weight, and grinders are actually noisy and vibrating."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the main drawbacks of a pure sand substrate in an elephant enclosure despite its benefits for joints?",
+        "options": [
+          "Sand burns away the entire horn layer in a week and causes immediate nail sloughing",
+          "Sand triggers aggression and completely prevents elephants from lying on their sides",
+          "It dusts, compacts, harbors bacteria, risks sand colic if eaten, and under-wears nails",
+          "It blocks urine drainage completely, leaving permanent deep puddles on the surface"
+        ],
+        "explanation": "While sand cushions joints and drains urine, pure sand can dust, compact, breed bacteria without turning, cause sand colic if ingested, and fails to wear nails without harder surfaces.",
+        "option_notes": [
+          "Sand is actually soft and provides insufficient wear unless combined with firmer surfaces.",
+          "Sand mounds actually help elderly or arthritic elephants lie down and get up.",
+          null,
+          "Good drainage is a key benefit of clean, rounded sand unless compacted with silt or clay."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-podiatry-9-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is foot presentation for trimming organized in protected contact, especially for geriatric elephants with arthritis?",
+        "options": [
+          "A leg is forcibly hoisted by a winch and chained up for several hours at a time",
+          "The elephant is cued without a barrier by forehead ankus blows to lie down for two hours",
+          "The animal is anesthetized with etorphine before every routine sole inspection",
+          "The elephant voluntarily presents its foot for food at a wall port; seniors get short bouts"
+        ],
+        "explanation": "In protected contact, elephants are trained with food rewards to voluntarily place a foot in an adjustable wall opening or on a pedestal, with short bouts used for arthritic individuals.",
+        "option_notes": [
+          "Hoisting a leg against the elephant's will with a winch is explicitly discouraged.",
+          "Protected contact uses barriers and positive reinforcement rather than physical coercion.",
+          "Routine daily checks rely on voluntary cooperation so anesthesia is unnecessary.",
+          null
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "lesson": {
+    "id": "lsn:slon-6-5",
+    "interleave": true,
+    "title": "Обучение и решение задач",
+    "review": {
+      "status": "draft",
+      "notes": "Слоноведение, Волна 4 (этап 6, S1); собран из byrne-bates-2009-cognition и moss-2011-amboseli (гл. 11)"
+    },
+    "intro_cards": [
+      {
+        "heading": "Опыт Ренша: установка на обучение и обобщение",
+        "body": "В одном из первых систематических опытов Бернхард Ренш (1957) обучал молодую азиатскую слониху различать 20 пар зрительных и 6 пар звуковых стимулов. На первую пару ушло 330 попыток, но к четвёртой и следующим парам ей требовалось лишь 10 попыток — слониха выработала установку на обучение (learning set), как обезьяны Старого Света и человекообразные. Спустя год она сохранила точность 73–100%. Кроме того, она показала обобщение по ориентации (привыкнув к «+», сразу выбирала «×») и по размеру (после 2 см против 4 см выбрала более тонкие полосы 1,5 см против 2 см), хотя два примера требуют осторожных выводов."
+      },
+      {
+        "heading": "Возраст, дрессировка и «провал» рабочих слонов",
+        "body": "В крупном тесте Ниссани с соавторами (2005) на 20 рабочих азиатских слонах часть животных так и не освоила зрительное различение, особенно особи старше 20–30 лет. В другом опыте (Nissani, 2006) рабочих слонов приучили брать корм из ведра, сначала коснувшись лежащей сверху крышки. Когда в тесте крышку положили рядом с ведром, слоны лишь в 3 из 77 проб сразу тянулись за едой, а в остальных всё равно трогали или отбрасывали крышку. Бирн и Бейтс отмечают: дело может быть не в нехватке ума, а в жёсткой выучке, где любое отклонение от приказа наказывается."
+      },
+      {
+        "heading": "Причинность: верёвка, трубка и задача на опору",
+        "body": "Доказательства понимания физических причинно-следственных связей у слонов неоднозначны. В опытах Ниссани (2004) две зоопарковые азиатские слонихи вытягивали втягивающуюся верёвку с наградой и вдували или втягивали корм через трубку: одна справилась лучше другой, но анализ показал обучение методом проб и ошибок, а не понимание механики. Напротив, в классической задаче Пиаже на физическую опору (Irie-Sugimoto et al., 2008) корм лежал вне досягаемости на одном из подносов, которые можно было подтянуть. Одна из двух слоних стабильно выбирала поднос с опорой выше случайного уровня, применив подход «средство — цель»."
+      },
+      {
+        "heading": "Сенсорный мир слона и кооперация в природе",
+        "body": "Прямое копирование зрительных тестов, созданных для приматов, часто плохо подходит слонам. Даже в тесте на внимание человека (Nissani, 2004) две слонихи учитывали поворот лица сбоку (6/8 и 7/8 верных проб), но статистически значимых различий не набралось: у слонов главные чувства — слух и обоняние, а зрительная кора относительно мала. Зато в естественной среде, например в Амбосели, слоны регулярно демонстрируют кооперативное решение задач: две и более особи сообща вытягивают сородича из топкого русла или канавы, отгоняют машины при усыплении сородича и поддерживают упавшую самку с двух сторон."
+      }
+    ],
+    "source_ids": [
+      "src:ethology/byrne-bates-2009-cognition",
+      "src:ethology/moss-2011-amboseli"
+    ],
+    "exercise_ids": [
+      "ex:slon-6-5-01",
+      "ex:slon-6-5-02",
+      "ex:slon-6-5-03",
+      "ex:slon-6-5-04",
+      "ex:slon-6-5-05",
+      "ex:slon-6-5-06"
+    ],
+    "exercise_support": {
+      "ex:slon-6-5-01": [
+        {
+          "card": 0,
+          "quote": "На первую пару ушло 330 попыток, но к четвёртой и следующим парам ей требовалось лишь 10 попыток — слониха выработала установку на обучение (learning set), как обезьяны Старого Света и человекообразные. Спустя год она сохранила точность 73–100%."
+        }
+      ],
+      "ex:slon-6-5-02": [
+        {
+          "card": 0,
+          "quote": "она показала обобщение по ориентации (привыкнув к «+», сразу выбирала «×») и по размеру (после 2 см против 4 см выбрала более тонкие полосы 1,5 см против 2 см)"
+        }
+      ],
+      "ex:slon-6-5-03": [
+        {
+          "card": 1,
+          "quote": "Когда в тесте крышку положили рядом с ведром, слоны лишь в 3 из 77 проб сразу тянулись за едой, а в остальных всё равно трогали или отбрасывали крышку. Бирн и Бейтс отмечают: дело может быть не в нехватке ума, а в жёсткой выучке, где любое отклонение от приказа наказывается."
+        }
+      ],
+      "ex:slon-6-5-04": [
+        {
+          "card": 2,
+          "quote": "одна справилась лучше другой, но анализ показал обучение методом проб и ошибок, а не понимание механики."
+        }
+      ],
+      "ex:slon-6-5-05": [
+        {
+          "card": 2,
+          "quote": "Напротив, в классической задаче Пиаже на физическую опору (Irie-Sugimoto et al., 2008) корм лежал вне досягаемости на одном из подносов, которые можно было подтянуть. Одна из двух слоних стабильно выбирала поднос с опорой выше случайного уровня, применив подход «средство — цель»."
+        }
+      ],
+      "ex:slon-6-5-06": [
+        {
+          "card": 3,
+          "quote": "у слонов главные чувства — слух и обоняние, а зрительная кора относительно мала. Зато в естественной среде, например в Амбосели, слоны регулярно демонстрируют кооперативное решение задач: две и более особи сообща вытягивают сородича из топкого русла или канавы"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-6-5-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "Rensch (1957), p. 69: 330 trials on first visual discrimination, only 10 trials by 4th pair (learning set); 73–100% accuracy after 1-year delay",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: Rensch (1957) 330 trials -> 10 trials; retested after one-year delay with 73 to 100 percent accuracy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "Что показал опыт Бернхарда Ренша (1957) о скорости формирования установки на обучение (learning set) и памяти слона?",
+      "options": [
+        "Число попыток упало с 330 до 10 к четвёртой паре, а через год точность составила 73–100%",
+        "На каждую из 20 пар уходило ровно по 500 попыток, а через неделю память полностью стиралась",
+        "Слониха усвоила только звуковые сигналы, но не смогла различить ни одной зрительной пары",
+        "Для обучения слона потребовалось 10 лет, после чего точность снизилась ниже случайной (25%)"
+      ],
+      "correct_index": 0,
+      "explanation": "Первую зрительную задачу слониха осваивала 330 попыток, но уже к четвёртой и последующим парам ей хватало 10 попыток (как приматам Старого Света), а спустя год она давала 73–100% верных ответов.",
+      "option_notes": [
+        null,
+        "Напротив, скорость обучения резко выросла к четвёртой паре, а долговременная память сохранилась спустя год.",
+        "Слониха успешно освоила все 20 зрительных и 6 акустических пар.",
+        "Обучение шло быстро по мере накопления опыта, а годовой ретест показал высокую точность."
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 69: generalize over orientation (+ -> x) and over size (2 cm vs 4 cm -> chose 1.5 cm over 2 cm)",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: generalization over orientation (+ to ×) and size (thinnest stripes 1.5 cm over 2 cm)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "Как в опыте Ренша проявился перенос усвоенного правила (обобщение) по ориентации и размеру?",
+      "options": [
+        "Слониха выбирала только старые карточки, отвергая любые новые рисунки и ширину полос",
+        "Положительный стимул работал лишь при повороте карточки на 180 градусов строго в темноте",
+        "Слониха сразу приняла «×» после «+» и выбрала более тонкие полосы 1,5 см против прежних 2 см",
+        "Она выбирала самую широкую полосу в 4 см независимо от того, за какой стимул давали награду"
+      ],
+      "correct_index": 2,
+      "explanation": "Слониха перенесла принцип на новые стимулы: узнала в «×» повёрнутый «+», а после обучения на паре 2 см против 4 см выбрала более тонкие полосы 1,5 см вместо прежних 2 см.",
+      "option_notes": [
+        "В обоих тестах ей предъявляли именно новые стимулы, и она с первого раза применяла общее правило.",
+        "Условием обобщения была смена ориентации с «+» на «×» при дневном предъявлении.",
+        null,
+        "Напротив, верным признаком в серии полос было «более тонкие полосы» (2 см < 4 см, затем 1,5 см < 2 см)."
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "Nissani (2006), p. 68–69: lid placed next to bucket -> only 3 of 77 trials ignored lid; working elephants punished for any deviation",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: only 3 of 77 trials ignored lid; working elephants trained to follow precise sequences and punished for deviation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "Почему рабочие слоны в тесте Ниссани (2006) почти всегда трогали крышку, даже когда она лежала рядом с ведром?",
+      "options": [
+        "У рабочих слонов полностью отсутствует зрение, и они не видели открытый верх ведра",
+        "Они привыкли к жёсткой дрессировке с наказанием за отход от заученной схемы (лишь 3 из 77 проб без крышки)",
+        "Крышка была пропитана привлекательным феромоном, который слоны обязаны слизывать перед едой",
+        "Потому что в 74 пробах из 77 ведро было физически заварено и корм находился под самой крышкой"
+      ],
+      "correct_index": 1,
+      "explanation": "Хотя Ниссани трактовал это как непонимание причинности, Бирн и Бейтс указывают, что рабочих слонов с детства наказывают за любое отступление от команды, поэтому в 74 из 77 проб они воспроизводили выученный ритуал.",
+      "option_notes": [
+        "Слоны прекрасно видели крышку и ведро — они намеренно подходили и касались или отбрасывали крышку.",
+        null,
+        "На крышке не было феромонов; она служила условным стимулом в предыдущей фазе обучения.",
+        "Ведро было полностью открыто, так что корм можно было брать сразу."
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "Nissani (2004), p. 68: string pulling and tube task with two zoo female Asian elephants -> trial and error learning rather than causal understanding",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "К какому выводу пришли авторы при анализе опытов Ниссани (2004) с вытягиванием верёвки и трубкой?",
+      "options": [
+        "Обе слонихи мгновенно решили обе задачи с первой попытки за счёт чистого инсайта",
+        "Слоны не способны пользоваться хоботом для вдувания или втягивания предметов в трубке",
+        "Результаты объяснялись обучением методом проб и ошибок, а не пониманием причинной связи",
+        "Эксперимент доказал, что слоны понимают физику рычага лучше, чем взрослые шимпанзе"
+      ],
+      "correct_index": 2,
+      "explanation": "Хотя одна из двух слоних справлялась неплохо, детальный разбор траектории ошибок показал, что успех строился на пробах и ошибках, а не на осознании причинно-следственной механики.",
+      "option_notes": [
+        "Одна слониха справлялась заметно хуже, а успех не был мгновенным инсайтом.",
+        "Слоны физически способны вдувать и втягивать через трубку — речь шла о когнитивном анализе ошибок.",
+        null,
+        "Напротив, на этих задачах ясного понимания причинности зафиксировать не удалось."
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "Irie-Sugimoto et al. (2008), p. 68: Piagetian support task; one of two elephants performed above chance using means-end approach",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: Irie-Sugimoto et al. 2008a concept of 'support' -> means-end approach",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "Что продемонстрировал тест Ириэ-Сугимото (2008) с подносами на понимание физической опоры (means-end)?",
+      "options": [
+        "Слоны всегда тянули ближайший пустой поднос, полностью игнорируя положение приманки",
+        "Ни одна из слоних не смогла догадаться подтянуть поднос и оставила еду нетронутой",
+        "Обе слонихи выбирали поднос случайно ровно в 50% случаев без признаков анализа опоры",
+        "Одна из двух слоних стабильно выбирала поднос с едой выше случайного уровня, понимая опору"
+      ],
+      "correct_index": 3,
+      "explanation": "В пиажетианской задаче на опору корм находился на подносе или рядом с ним вне досягаемости; одна из двух азиатских слоних во всех сериях выбирала правильный поднос чаще случайного, показав подход «средство — цель».",
+      "option_notes": [
+        "Успешная слониха различала, лежит ли корм на подносе или за его пределами.",
+        "По крайней мере одна из двух испытанных особей успешно подтягивала нужный поднос.",
+        "Показатели одной слонихи достоверно превышали случайный уровень во всех условиях.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 72–73: audition and olfaction more important than vision; cooperative problem solving (muddy riverbanks, drainage ditches)",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: cooperative problem solving (muddy riverbanks, chasing vehicles when darted, holding up a darted female)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "Почему тесты приматов не всегда выявляют интеллект слонов и как слоны решают задачи в природе?",
+      "options": [
+        "У слонов меньше нейронов, чем у крыс, поэтому в природе они всегда действуют поодиночке",
+        "Главные чувства слонов — слух и обоняние, а в природе они сообща вытаскивают сородичей из ям",
+        "Слоны воспринимают мир почти исключительно зрением и в природе не способны к кооперации",
+        "Приматы и слоны принадлежат к одному отряду, поэтому все зрительные тесты для них одинаковы"
+      ],
+      "correct_index": 1,
+      "explanation": "Зрительная кора у слонов относительно невелика по сравнению со слуховыми и обонятельными отделами, поэтому копии зрительных тестов приматов неполны; в природе же слоны нередко кооперируются при спасении увязших сородичей.",
+      "option_notes": [
+        "У слонов огромный мозг и сложная социальная кооперация, а не одиночный образ жизни.",
+        null,
+        "Напротив, для слонов ведущими каналами служат слух и обоняние, а кооперация в поле хорошо описана.",
+        "Слоны относятся к Afrotheria (конвергентная эволюция с приматами), а их сенсорные приоритеты иные."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-6-5",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Learning and Problem Solving",
+        "cards": [
+          {
+            "heading": "Rensch's Study: Learning Set and Generalization",
+            "body": "In one of the earliest systematic tests, Bernhard Rensch (1957) trained a juvenile Asian female on 20 visual and 6 acoustic discrimination pairs. She needed 330 trials to master the first visual pair, yet by the fourth and subsequent pairs took only 10 trials—developing a learning set comparable to Old World monkeys and apes. After a one-year delay, she retained 73–100% accuracy. She also transferred rules across orientation (immediately choosing '×' after '+') and size (picking 1.5 cm over 2 cm stripes after training on 2 cm vs 4 cm), though two examples warrant caution."
+          },
+          {
+            "heading": "Age, Training Regime, and Working Elephant 'Failures'",
+            "body": "In a study by Nissani and colleagues (2005) on 20 working Asian elephants, some individuals never learned visual discriminations, especially animals over 20–30 years old. In a modified bucket task (Nissani, 2006), elephants were trained to touch a lid atop a bucket before taking food. When the lid was placed beside the bucket in testing, subjects reached straight for food in only 3 of 77 trials, touching or tossing the lid on all others. Byrne and Bates note this reflects strict obedience training—where deviations are punished—rather than a lack of intelligence."
+          },
+          {
+            "heading": "Causality: String, Tube, and Support Tasks",
+            "body": "Evidence for physical causal reasoning in elephants is mixed. In Nissani's (2004) string-pulling and tube experiments with two zoo-based Asian females, one performed reasonably well and the other less so, but error analysis indicated trial-and-error learning rather than causal comprehension. By contrast, in a classic Piagetian support task (Irie-Sugimoto et al., 2008), food lay out of reach on one of two pullable trays. One of the two tested elephants consistently chose the supporting tray above chance, demonstrating a means-end strategy and some grasp of physical support."
+          },
+          {
+            "heading": "Sensory World and Cooperative Problem Solving",
+            "body": "Direct copies of primate visual paradigms often mismeasure elephant minds. Even in a human visual-attention test (Nissani, 2004), two elephants tracked sideways face orientation (6/8 and 7/8 trials), yet results lacked individual significance: elephants rely far more on audition and olfaction than on a relatively small visual cortex. In the wild, however, Amboseli elephants regularly exhibit cooperative problem solving—two or more individuals working together to pull companions from muddy riverbanks or ditches, chase off vehicles during darting, or prop up an immobilized female."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Bernhard Rensch's (1957) experiment reveal about learning-set formation and long-term memory in elephants?",
+        "options": [
+          "Trials dropped from 330 to 10 by the fourth pair, with 73–100% accuracy after one year",
+          "Every single pair required exactly 500 trials, and retention vanished within one week",
+          "The elephant mastered only acoustic cues and failed every visual discrimination pair",
+          "Training took 10 years, after which accuracy fell below chance level (25%)"
+        ],
+        "explanation": "The young female needed 330 trials for her first visual discrimination, but by the fourth pair took only 10 trials (forming a learning set like monkeys and apes) and scored 73–100% a year later.",
+        "option_notes": [
+          null,
+          "On the contrary, learning accelerated sharply by the fourth pair and memory lasted a full year.",
+          "She mastered all 20 visual pairs as well as 6 acoustic discrimination pairs.",
+          "Learning sped up with experience and one-year retesting showed high retention."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did rule transfer (generalization) over orientation and size appear in Rensch's test?",
+        "options": [
+          "The elephant picked only familiar cards and rejected any novel shapes or stripe widths",
+          "Positive choices worked only when cards were rotated 180 degrees in complete darkness",
+          "She immediately picked '×' after '+' and chose thinner 1.5-cm stripes over prior 2-cm ones",
+          "She consistently chose the widest 4-cm stripe regardless of which pattern was rewarded"
+        ],
+        "explanation": "She transferred learned features to novel stimuli—recognizing '×' after training on '+', and choosing thinner 1.5-cm stripes over 2-cm ones after earlier training on 2 cm versus 4 cm.",
+        "option_notes": [
+          "Both transfer tests used novel stimuli, and she applied the rule immediately.",
+          "Orientation transfer involved '+' to '×' under normal daytime testing.",
+          null,
+          "The rewarded rule in the stripe task was the thinner spacing (2 cm < 4 cm, then 1.5 cm < 2 cm)."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did working elephants in Nissani's (2006) bucket test usually touch the lid even when it lay beside the bucket?",
+        "options": [
+          "Working elephants are completely blind and could not see the open top of the bucket",
+          "Strict obedience training punishes deviations, so only 3 of 77 trials skipped the lid",
+          "The lid was coated with an attractive pheromone that elephants must lick before eating",
+          "In 74 of 77 trials the bucket was welded shut and food was hidden beneath the lid"
+        ],
+        "explanation": "While Nissani inferred poor causal reasoning, Byrne and Bates note that working elephants are punished for deviating from trained sequences, explaining why they touched or tossed the irrelevant lid in 74 of 77 trials.",
+        "option_notes": [
+          "The elephants clearly saw both lid and bucket, deliberately touching or throwing the lid aside.",
+          null,
+          "No pheromones were applied; the lid had simply been a conditioned cue in training.",
+          "The bucket was open and food was directly accessible."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did researchers conclude from Nissani's (2004) string-pulling and tube tasks with two zoo elephants?",
+        "options": [
+          "Both elephants solved every task on the very first attempt through pure insight",
+          "Elephants are physically unable to blow or suck air through a hollow tube",
+          "Performance reflected trial-and-error learning rather than causal understanding",
+          "The study proved elephants understand lever mechanics better than adult chimpanzees"
+        ],
+        "explanation": "Although one female performed reasonably well, detailed error patterns showed performance relied on trial-and-error learning rather than grasping cause-and-effect relationships.",
+        "option_notes": [
+          "One subject performed poorly, and success did not reflect immediate insight.",
+          "Elephants can use their trunks to blow or suck; the issue was cognitive error analysis.",
+          null,
+          "No clear causal understanding was demonstrated in these two tasks."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Irie-Sugimoto et al.'s (2008) tray test demonstrate about physical support (means-end reasoning)?",
+        "options": [
+          "Elephants always pulled the nearest empty tray while ignoring where the bait sat",
+          "Neither elephant figured out how to pull a tray and left the food untouched",
+          "Both elephants chose trays randomly at exactly 50% with no grasp of support",
+          "One of two elephants chose the baited tray above chance, showing means-end reasoning"
+        ],
+        "explanation": "In the Piagetian support task with food out of reach, one of two Asian elephants consistently selected the tray supporting the bait above chance, showing a means-end approach.",
+        "option_notes": [
+          "The successful subject distinguished whether the bait rested on or off the tray.",
+          "One subject reliably pulled the correct supporting tray across problem sets.",
+          "One elephant performed significantly above chance in all test conditions.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do primate tests often miss elephant abilities, and how do wild elephants solve problems?",
+        "options": [
+          "Elephants have fewer neurons than rats and therefore always act alone in the wild",
+          "Elephants rely primarily on hearing and smell, and cooperate to rescue trapped herd mates",
+          "Elephants navigate almost solely by vision and show no cooperation in natural habitats",
+          "Primates and elephants belong to the same order, so identical visual tests work equally well"
+        ],
+        "explanation": "Because elephants have a relatively small visual cortex compared with auditory and olfactory areas, primate visual tests are often unsuitable; in the wild, elephants cooperate to free trapped companions from mud or ditches.",
+        "option_notes": [
+          "Elephants possess huge brains and complex cooperative behavior rather than solitary habits.",
+          null,
+          "Audition and olfaction dominate elephant perception, and wild cooperation is well documented.",
+          "Elephants belong to Afrotheria (convergent evolution with primates) with distinct sensory priorities."
+        ]
+      }
+    }
+  ]
+}

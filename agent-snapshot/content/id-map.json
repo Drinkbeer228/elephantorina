@@ -1,0 +1,4165 @@
+{
+  "schema": "slonolingo.content/1",
+  "entries": [
+    {
+      "legacy_id": "aggr-dom-01",
+      "new_id": "ex:aggr-dom-01",
+      "kind": "question",
+      "book": "ethogram/aggression-dominance-and-reconciliation"
+    },
+    {
+      "legacy_id": "aggr-dom-02",
+      "new_id": "ex:aggr-dom-02",
+      "kind": "question",
+      "book": "ethogram/aggression-dominance-and-reconciliation"
+    },
+    {
+      "legacy_id": "aggr-dom-03",
+      "new_id": "ex:aggr-dom-03",
+      "kind": "question",
+      "book": "ethogram/aggression-dominance-and-reconciliation"
+    },
+    {
+      "legacy_id": "aggr-dom-04",
+      "new_id": "ex:aggr-dom-04",
+      "kind": "question",
+      "book": "ethogram/aggression-dominance-and-reconciliation"
+    },
+    {
+      "legacy_id": "aggr-dom-05",
+      "new_id": "ex:aggr-dom-05",
+      "kind": "question",
+      "book": "ethogram/aggression-dominance-and-reconciliation"
+    },
+    {
+      "legacy_id": "aggr-dom-06",
+      "new_id": "ex:aggr-dom-06",
+      "kind": "question",
+      "book": "ethogram/aggression-dominance-and-reconciliation"
+    },
+    {
+      "legacy_id": "aggr-dom-07",
+      "new_id": "ex:aggr-dom-07",
+      "kind": "question",
+      "book": "ethogram/aggression-dominance-and-reconciliation"
+    },
+    {
+      "legacy_id": "aggr-dom-08",
+      "new_id": "ex:aggr-dom-08",
+      "kind": "question",
+      "book": "ethogram/aggression-dominance-and-reconciliation"
+    },
+    {
+      "legacy_id": "cardio-hemo-01",
+      "new_id": "ex:cardio-hemo-01",
+      "kind": "question",
+      "book": "anatomy/cardiovascular-system-and-hemodynamics"
+    },
+    {
+      "legacy_id": "cardio-hemo-02",
+      "new_id": "ex:cardio-hemo-02",
+      "kind": "question",
+      "book": "anatomy/cardiovascular-system-and-hemodynamics"
+    },
+    {
+      "legacy_id": "cardio-hemo-03",
+      "new_id": "ex:cardio-hemo-03",
+      "kind": "question",
+      "book": "anatomy/cardiovascular-system-and-hemodynamics"
+    },
+    {
+      "legacy_id": "cardio-hemo-04",
+      "new_id": "ex:cardio-hemo-04",
+      "kind": "question",
+      "book": "anatomy/cardiovascular-system-and-hemodynamics"
+    },
+    {
+      "legacy_id": "cardio-hemo-05",
+      "new_id": "ex:cardio-hemo-05",
+      "kind": "question",
+      "book": "anatomy/cardiovascular-system-and-hemodynamics"
+    },
+    {
+      "legacy_id": "cardio-hemo-06",
+      "new_id": "ex:cardio-hemo-06",
+      "kind": "question",
+      "book": "anatomy/cardiovascular-system-and-hemodynamics"
+    },
+    {
+      "legacy_id": "cardio-hemo-07",
+      "new_id": "ex:cardio-hemo-07",
+      "kind": "question",
+      "book": "anatomy/cardiovascular-system-and-hemodynamics"
+    },
+    {
+      "legacy_id": "cardio-hemo-08",
+      "new_id": "ex:cardio-hemo-08",
+      "kind": "question",
+      "book": "anatomy/cardiovascular-system-and-hemodynamics"
+    },
+    {
+      "legacy_id": "chemo-vomer-01",
+      "new_id": "ex:chemo-vomer-01",
+      "kind": "question",
+      "book": "ethogram/chemosensory-communication-and-vomeronasal-system"
+    },
+    {
+      "legacy_id": "chemo-vomer-02",
+      "new_id": "ex:chemo-vomer-02",
+      "kind": "question",
+      "book": "ethogram/chemosensory-communication-and-vomeronasal-system"
+    },
+    {
+      "legacy_id": "chemo-vomer-03",
+      "new_id": "ex:chemo-vomer-03",
+      "kind": "question",
+      "book": "ethogram/chemosensory-communication-and-vomeronasal-system"
+    },
+    {
+      "legacy_id": "chemo-vomer-04",
+      "new_id": "ex:chemo-vomer-04",
+      "kind": "question",
+      "book": "ethogram/chemosensory-communication-and-vomeronasal-system"
+    },
+    {
+      "legacy_id": "chemo-vomer-05",
+      "new_id": "ex:chemo-vomer-05",
+      "kind": "question",
+      "book": "ethogram/chemosensory-communication-and-vomeronasal-system"
+    },
+    {
+      "legacy_id": "chemo-vomer-06",
+      "new_id": "ex:chemo-vomer-06",
+      "kind": "question",
+      "book": "ethogram/chemosensory-communication-and-vomeronasal-system"
+    },
+    {
+      "legacy_id": "chemo-vomer-07",
+      "new_id": "ex:chemo-vomer-07",
+      "kind": "question",
+      "book": "ethogram/chemosensory-communication-and-vomeronasal-system"
+    },
+    {
+      "legacy_id": "chemo-vomer-08",
+      "new_id": "ex:chemo-vomer-08",
+      "kind": "question",
+      "book": "ethogram/chemosensory-communication-and-vomeronasal-system"
+    },
+    {
+      "legacy_id": "clim-shift-01",
+      "new_id": "ex:clim-shift-01",
+      "kind": "question",
+      "book": "conservation/climate-change-and-range-shift-projections"
+    },
+    {
+      "legacy_id": "clim-shift-02",
+      "new_id": "ex:clim-shift-02",
+      "kind": "question",
+      "book": "conservation/climate-change-and-range-shift-projections"
+    },
+    {
+      "legacy_id": "clim-shift-03",
+      "new_id": "ex:clim-shift-03",
+      "kind": "question",
+      "book": "conservation/climate-change-and-range-shift-projections"
+    },
+    {
+      "legacy_id": "clim-shift-04",
+      "new_id": "ex:clim-shift-04",
+      "kind": "question",
+      "book": "conservation/climate-change-and-range-shift-projections"
+    },
+    {
+      "legacy_id": "clim-shift-05",
+      "new_id": "ex:clim-shift-05",
+      "kind": "question",
+      "book": "conservation/climate-change-and-range-shift-projections"
+    },
+    {
+      "legacy_id": "clim-shift-06",
+      "new_id": "ex:clim-shift-06",
+      "kind": "question",
+      "book": "conservation/climate-change-and-range-shift-projections"
+    },
+    {
+      "legacy_id": "clim-shift-07",
+      "new_id": "ex:clim-shift-07",
+      "kind": "question",
+      "book": "conservation/climate-change-and-range-shift-projections"
+    },
+    {
+      "legacy_id": "clim-shift-08",
+      "new_id": "ex:clim-shift-08",
+      "kind": "question",
+      "book": "conservation/climate-change-and-range-shift-projections"
+    },
+    {
+      "legacy_id": "epi-clock-01",
+      "new_id": "ex:epi-clock-01",
+      "kind": "question",
+      "book": "genomics/epigenetic-clocks-dna-methylation-and-aging"
+    },
+    {
+      "legacy_id": "epi-clock-02",
+      "new_id": "ex:epi-clock-02",
+      "kind": "question",
+      "book": "genomics/epigenetic-clocks-dna-methylation-and-aging"
+    },
+    {
+      "legacy_id": "epi-clock-03",
+      "new_id": "ex:epi-clock-03",
+      "kind": "question",
+      "book": "genomics/epigenetic-clocks-dna-methylation-and-aging"
+    },
+    {
+      "legacy_id": "epi-clock-04",
+      "new_id": "ex:epi-clock-04",
+      "kind": "question",
+      "book": "genomics/epigenetic-clocks-dna-methylation-and-aging"
+    },
+    {
+      "legacy_id": "epi-clock-05",
+      "new_id": "ex:epi-clock-05",
+      "kind": "question",
+      "book": "genomics/epigenetic-clocks-dna-methylation-and-aging"
+    },
+    {
+      "legacy_id": "epi-clock-06",
+      "new_id": "ex:epi-clock-06",
+      "kind": "question",
+      "book": "genomics/epigenetic-clocks-dna-methylation-and-aging"
+    },
+    {
+      "legacy_id": "epi-clock-07",
+      "new_id": "ex:epi-clock-07",
+      "kind": "question",
+      "book": "genomics/epigenetic-clocks-dna-methylation-and-aging"
+    },
+    {
+      "legacy_id": "epi-clock-08",
+      "new_id": "ex:epi-clock-08",
+      "kind": "question",
+      "book": "genomics/epigenetic-clocks-dna-methylation-and-aging"
+    },
+    {
+      "legacy_id": "etho-cat-01",
+      "new_id": "ex:etho-cat-01",
+      "kind": "question",
+      "book": "ethogram/comprehensive-ethogram-behavioral-catalogue"
+    },
+    {
+      "legacy_id": "etho-cat-02",
+      "new_id": "ex:etho-cat-02",
+      "kind": "question",
+      "book": "ethogram/comprehensive-ethogram-behavioral-catalogue"
+    },
+    {
+      "legacy_id": "etho-cat-03",
+      "new_id": "ex:etho-cat-03",
+      "kind": "question",
+      "book": "ethogram/comprehensive-ethogram-behavioral-catalogue"
+    },
+    {
+      "legacy_id": "etho-cat-04",
+      "new_id": "ex:etho-cat-04",
+      "kind": "question",
+      "book": "ethogram/comprehensive-ethogram-behavioral-catalogue"
+    },
+    {
+      "legacy_id": "etho-cat-05",
+      "new_id": "ex:etho-cat-05",
+      "kind": "question",
+      "book": "ethogram/comprehensive-ethogram-behavioral-catalogue"
+    },
+    {
+      "legacy_id": "etho-cat-06",
+      "new_id": "ex:etho-cat-06",
+      "kind": "question",
+      "book": "ethogram/comprehensive-ethogram-behavioral-catalogue"
+    },
+    {
+      "legacy_id": "etho-cat-07",
+      "new_id": "ex:etho-cat-07",
+      "kind": "question",
+      "book": "ethogram/comprehensive-ethogram-behavioral-catalogue"
+    },
+    {
+      "legacy_id": "etho-cat-08",
+      "new_id": "ex:etho-cat-08",
+      "kind": "question",
+      "book": "ethogram/comprehensive-ethogram-behavioral-catalogue"
+    },
+    {
+      "legacy_id": "fiss-fus-01",
+      "new_id": "ex:fiss-fus-01",
+      "kind": "question",
+      "book": "ethogram/fission-fusion-social-structure"
+    },
+    {
+      "legacy_id": "fiss-fus-02",
+      "new_id": "ex:fiss-fus-02",
+      "kind": "question",
+      "book": "ethogram/fission-fusion-social-structure"
+    },
+    {
+      "legacy_id": "fiss-fus-03",
+      "new_id": "ex:fiss-fus-03",
+      "kind": "question",
+      "book": "ethogram/fission-fusion-social-structure"
+    },
+    {
+      "legacy_id": "fiss-fus-04",
+      "new_id": "ex:fiss-fus-04",
+      "kind": "question",
+      "book": "ethogram/fission-fusion-social-structure"
+    },
+    {
+      "legacy_id": "fiss-fus-05",
+      "new_id": "ex:fiss-fus-05",
+      "kind": "question",
+      "book": "ethogram/fission-fusion-social-structure"
+    },
+    {
+      "legacy_id": "fiss-fus-06",
+      "new_id": "ex:fiss-fus-06",
+      "kind": "question",
+      "book": "ethogram/fission-fusion-social-structure"
+    },
+    {
+      "legacy_id": "fiss-fus-07",
+      "new_id": "ex:fiss-fus-07",
+      "kind": "question",
+      "book": "ethogram/fission-fusion-social-structure"
+    },
+    {
+      "legacy_id": "fiss-fus-08",
+      "new_id": "ex:fiss-fus-08",
+      "kind": "question",
+      "book": "ethogram/fission-fusion-social-structure"
+    },
+    {
+      "legacy_id": "hist-anthro-01",
+      "new_id": "ex:hist-anthro-01",
+      "kind": "question",
+      "book": "culture/historical-anthropology-and-cultural-domestication"
+    },
+    {
+      "legacy_id": "hist-anthro-02",
+      "new_id": "ex:hist-anthro-02",
+      "kind": "question",
+      "book": "culture/historical-anthropology-and-cultural-domestication"
+    },
+    {
+      "legacy_id": "hist-anthro-03",
+      "new_id": "ex:hist-anthro-03",
+      "kind": "question",
+      "book": "culture/historical-anthropology-and-cultural-domestication"
+    },
+    {
+      "legacy_id": "hist-anthro-04",
+      "new_id": "ex:hist-anthro-04",
+      "kind": "question",
+      "book": "culture/historical-anthropology-and-cultural-domestication"
+    },
+    {
+      "legacy_id": "hist-anthro-05",
+      "new_id": "ex:hist-anthro-05",
+      "kind": "question",
+      "book": "culture/historical-anthropology-and-cultural-domestication"
+    },
+    {
+      "legacy_id": "hist-anthro-06",
+      "new_id": "ex:hist-anthro-06",
+      "kind": "question",
+      "book": "culture/historical-anthropology-and-cultural-domestication"
+    },
+    {
+      "legacy_id": "hist-anthro-07",
+      "new_id": "ex:hist-anthro-07",
+      "kind": "question",
+      "book": "culture/historical-anthropology-and-cultural-domestication"
+    },
+    {
+      "legacy_id": "hist-anthro-08",
+      "new_id": "ex:hist-anthro-08",
+      "kind": "question",
+      "book": "culture/historical-anthropology-and-cultural-domestication"
+    },
+    {
+      "legacy_id": "integ-skin-01",
+      "new_id": "ex:integ-skin-01",
+      "kind": "question",
+      "book": "anatomy/integumentary-system-and-skin-morphology"
+    },
+    {
+      "legacy_id": "integ-skin-02",
+      "new_id": "ex:integ-skin-02",
+      "kind": "question",
+      "book": "anatomy/integumentary-system-and-skin-morphology"
+    },
+    {
+      "legacy_id": "integ-skin-03",
+      "new_id": "ex:integ-skin-03",
+      "kind": "question",
+      "book": "anatomy/integumentary-system-and-skin-morphology"
+    },
+    {
+      "legacy_id": "integ-skin-04",
+      "new_id": "ex:integ-skin-04",
+      "kind": "question",
+      "book": "anatomy/integumentary-system-and-skin-morphology"
+    },
+    {
+      "legacy_id": "integ-skin-05",
+      "new_id": "ex:integ-skin-05",
+      "kind": "question",
+      "book": "anatomy/integumentary-system-and-skin-morphology"
+    },
+    {
+      "legacy_id": "integ-skin-06",
+      "new_id": "ex:integ-skin-06",
+      "kind": "question",
+      "book": "anatomy/integumentary-system-and-skin-morphology"
+    },
+    {
+      "legacy_id": "integ-skin-07",
+      "new_id": "ex:integ-skin-07",
+      "kind": "question",
+      "book": "anatomy/integumentary-system-and-skin-morphology"
+    },
+    {
+      "legacy_id": "integ-skin-08",
+      "new_id": "ex:integ-skin-08",
+      "kind": "question",
+      "book": "anatomy/integumentary-system-and-skin-morphology"
+    },
+    {
+      "legacy_id": "iso-paleo-01",
+      "new_id": "ex:iso-paleo-01",
+      "kind": "question",
+      "book": "paleontology/isotopic-paleoecology-of-pleistocene-megafauna"
+    },
+    {
+      "legacy_id": "iso-paleo-02",
+      "new_id": "ex:iso-paleo-02",
+      "kind": "question",
+      "book": "paleontology/isotopic-paleoecology-of-pleistocene-megafauna"
+    },
+    {
+      "legacy_id": "iso-paleo-03",
+      "new_id": "ex:iso-paleo-03",
+      "kind": "question",
+      "book": "paleontology/isotopic-paleoecology-of-pleistocene-megafauna"
+    },
+    {
+      "legacy_id": "iso-paleo-04",
+      "new_id": "ex:iso-paleo-04",
+      "kind": "question",
+      "book": "paleontology/isotopic-paleoecology-of-pleistocene-megafauna"
+    },
+    {
+      "legacy_id": "iso-paleo-05",
+      "new_id": "ex:iso-paleo-05",
+      "kind": "question",
+      "book": "paleontology/isotopic-paleoecology-of-pleistocene-megafauna"
+    },
+    {
+      "legacy_id": "iso-paleo-06",
+      "new_id": "ex:iso-paleo-06",
+      "kind": "question",
+      "book": "paleontology/isotopic-paleoecology-of-pleistocene-megafauna"
+    },
+    {
+      "legacy_id": "iso-paleo-07",
+      "new_id": "ex:iso-paleo-07",
+      "kind": "question",
+      "book": "paleontology/isotopic-paleoecology-of-pleistocene-megafauna"
+    },
+    {
+      "legacy_id": "iso-paleo-08",
+      "new_id": "ex:iso-paleo-08",
+      "kind": "question",
+      "book": "paleontology/isotopic-paleoecology-of-pleistocene-megafauna"
+    },
+    {
+      "legacy_id": "ivory-hist-01",
+      "new_id": "ex:ivory-hist-01",
+      "kind": "question",
+      "book": "culture/historical-ivory-trade-and-exploitation"
+    },
+    {
+      "legacy_id": "ivory-hist-02",
+      "new_id": "ex:ivory-hist-02",
+      "kind": "question",
+      "book": "culture/historical-ivory-trade-and-exploitation"
+    },
+    {
+      "legacy_id": "ivory-hist-03",
+      "new_id": "ex:ivory-hist-03",
+      "kind": "question",
+      "book": "culture/historical-ivory-trade-and-exploitation"
+    },
+    {
+      "legacy_id": "ivory-hist-04",
+      "new_id": "ex:ivory-hist-04",
+      "kind": "question",
+      "book": "culture/historical-ivory-trade-and-exploitation"
+    },
+    {
+      "legacy_id": "ivory-hist-05",
+      "new_id": "ex:ivory-hist-05",
+      "kind": "question",
+      "book": "culture/historical-ivory-trade-and-exploitation"
+    },
+    {
+      "legacy_id": "ivory-hist-06",
+      "new_id": "ex:ivory-hist-06",
+      "kind": "question",
+      "book": "culture/historical-ivory-trade-and-exploitation"
+    },
+    {
+      "legacy_id": "ivory-hist-07",
+      "new_id": "ex:ivory-hist-07",
+      "kind": "question",
+      "book": "culture/historical-ivory-trade-and-exploitation"
+    },
+    {
+      "legacy_id": "ivory-hist-08",
+      "new_id": "ex:ivory-hist-08",
+      "kind": "question",
+      "book": "culture/historical-ivory-trade-and-exploitation"
+    },
+    {
+      "legacy_id": "mam-ele-01",
+      "new_id": "ex:mam-ele-01",
+      "kind": "question",
+      "book": "taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+    },
+    {
+      "legacy_id": "mam-ele-02",
+      "new_id": "ex:mam-ele-02",
+      "kind": "question",
+      "book": "taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+    },
+    {
+      "legacy_id": "mam-ele-03",
+      "new_id": "ex:mam-ele-03",
+      "kind": "question",
+      "book": "taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+    },
+    {
+      "legacy_id": "mam-ele-04",
+      "new_id": "ex:mam-ele-04",
+      "kind": "question",
+      "book": "taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+    },
+    {
+      "legacy_id": "mam-ele-05",
+      "new_id": "ex:mam-ele-05",
+      "kind": "question",
+      "book": "taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+    },
+    {
+      "legacy_id": "mam-ele-06",
+      "new_id": "ex:mam-ele-06",
+      "kind": "question",
+      "book": "taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+    },
+    {
+      "legacy_id": "mam-ele-07",
+      "new_id": "ex:mam-ele-07",
+      "kind": "question",
+      "book": "taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+    },
+    {
+      "legacy_id": "mam-ele-08",
+      "new_id": "ex:mam-ele-08",
+      "kind": "question",
+      "book": "taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+    },
+    {
+      "legacy_id": "mhc-eehv-01",
+      "new_id": "ex:mhc-eehv-01",
+      "kind": "question",
+      "book": "genomics/mhc-immunogenomics-and-eehv-resistance"
+    },
+    {
+      "legacy_id": "mhc-eehv-02",
+      "new_id": "ex:mhc-eehv-02",
+      "kind": "question",
+      "book": "genomics/mhc-immunogenomics-and-eehv-resistance"
+    },
+    {
+      "legacy_id": "mhc-eehv-03",
+      "new_id": "ex:mhc-eehv-03",
+      "kind": "question",
+      "book": "genomics/mhc-immunogenomics-and-eehv-resistance"
+    },
+    {
+      "legacy_id": "mhc-eehv-04",
+      "new_id": "ex:mhc-eehv-04",
+      "kind": "question",
+      "book": "genomics/mhc-immunogenomics-and-eehv-resistance"
+    },
+    {
+      "legacy_id": "mhc-eehv-05",
+      "new_id": "ex:mhc-eehv-05",
+      "kind": "question",
+      "book": "genomics/mhc-immunogenomics-and-eehv-resistance"
+    },
+    {
+      "legacy_id": "mhc-eehv-06",
+      "new_id": "ex:mhc-eehv-06",
+      "kind": "question",
+      "book": "genomics/mhc-immunogenomics-and-eehv-resistance"
+    },
+    {
+      "legacy_id": "mhc-eehv-07",
+      "new_id": "ex:mhc-eehv-07",
+      "kind": "question",
+      "book": "genomics/mhc-immunogenomics-and-eehv-resistance"
+    },
+    {
+      "legacy_id": "mhc-eehv-08",
+      "new_id": "ex:mhc-eehv-08",
+      "kind": "question",
+      "book": "genomics/mhc-immunogenomics-and-eehv-resistance"
+    },
+    {
+      "legacy_id": "micro-hindgut-01",
+      "new_id": "ex:micro-hindgut-01",
+      "kind": "question",
+      "book": "anatomy/microbiome-and-hindgut-fermentation"
+    },
+    {
+      "legacy_id": "micro-hindgut-02",
+      "new_id": "ex:micro-hindgut-02",
+      "kind": "question",
+      "book": "anatomy/microbiome-and-hindgut-fermentation"
+    },
+    {
+      "legacy_id": "micro-hindgut-03",
+      "new_id": "ex:micro-hindgut-03",
+      "kind": "question",
+      "book": "anatomy/microbiome-and-hindgut-fermentation"
+    },
+    {
+      "legacy_id": "micro-hindgut-04",
+      "new_id": "ex:micro-hindgut-04",
+      "kind": "question",
+      "book": "anatomy/microbiome-and-hindgut-fermentation"
+    },
+    {
+      "legacy_id": "micro-hindgut-05",
+      "new_id": "ex:micro-hindgut-05",
+      "kind": "question",
+      "book": "anatomy/microbiome-and-hindgut-fermentation"
+    },
+    {
+      "legacy_id": "micro-hindgut-06",
+      "new_id": "ex:micro-hindgut-06",
+      "kind": "question",
+      "book": "anatomy/microbiome-and-hindgut-fermentation"
+    },
+    {
+      "legacy_id": "micro-hindgut-07",
+      "new_id": "ex:micro-hindgut-07",
+      "kind": "question",
+      "book": "anatomy/microbiome-and-hindgut-fermentation"
+    },
+    {
+      "legacy_id": "micro-hindgut-08",
+      "new_id": "ex:micro-hindgut-08",
+      "kind": "question",
+      "book": "anatomy/microbiome-and-hindgut-fermentation"
+    },
+    {
+      "legacy_id": "neuro-brain-01",
+      "new_id": "ex:neuro-brain-01",
+      "kind": "question",
+      "book": "cognition/neuroanatomy-brain-architecture-and-memory"
+    },
+    {
+      "legacy_id": "neuro-brain-02",
+      "new_id": "ex:neuro-brain-02",
+      "kind": "question",
+      "book": "cognition/neuroanatomy-brain-architecture-and-memory"
+    },
+    {
+      "legacy_id": "neuro-brain-03",
+      "new_id": "ex:neuro-brain-03",
+      "kind": "question",
+      "book": "cognition/neuroanatomy-brain-architecture-and-memory"
+    },
+    {
+      "legacy_id": "neuro-brain-04",
+      "new_id": "ex:neuro-brain-04",
+      "kind": "question",
+      "book": "cognition/neuroanatomy-brain-architecture-and-memory"
+    },
+    {
+      "legacy_id": "neuro-brain-05",
+      "new_id": "ex:neuro-brain-05",
+      "kind": "question",
+      "book": "cognition/neuroanatomy-brain-architecture-and-memory"
+    },
+    {
+      "legacy_id": "neuro-brain-06",
+      "new_id": "ex:neuro-brain-06",
+      "kind": "question",
+      "book": "cognition/neuroanatomy-brain-architecture-and-memory"
+    },
+    {
+      "legacy_id": "neuro-brain-07",
+      "new_id": "ex:neuro-brain-07",
+      "kind": "question",
+      "book": "cognition/neuroanatomy-brain-architecture-and-memory"
+    },
+    {
+      "legacy_id": "neuro-brain-08",
+      "new_id": "ex:neuro-brain-08",
+      "kind": "question",
+      "book": "cognition/neuroanatomy-brain-architecture-and-memory"
+    },
+    {
+      "legacy_id": "ontog-life-01",
+      "new_id": "ex:ontog-life-01",
+      "kind": "question",
+      "book": "ecology/ontogeny-and-life-history"
+    },
+    {
+      "legacy_id": "ontog-life-02",
+      "new_id": "ex:ontog-life-02",
+      "kind": "question",
+      "book": "ecology/ontogeny-and-life-history"
+    },
+    {
+      "legacy_id": "ontog-life-03",
+      "new_id": "ex:ontog-life-03",
+      "kind": "question",
+      "book": "ecology/ontogeny-and-life-history"
+    },
+    {
+      "legacy_id": "ontog-life-04",
+      "new_id": "ex:ontog-life-04",
+      "kind": "question",
+      "book": "ecology/ontogeny-and-life-history"
+    },
+    {
+      "legacy_id": "ontog-life-05",
+      "new_id": "ex:ontog-life-05",
+      "kind": "question",
+      "book": "ecology/ontogeny-and-life-history"
+    },
+    {
+      "legacy_id": "ontog-life-06",
+      "new_id": "ex:ontog-life-06",
+      "kind": "question",
+      "book": "ecology/ontogeny-and-life-history"
+    },
+    {
+      "legacy_id": "ontog-life-07",
+      "new_id": "ex:ontog-life-07",
+      "kind": "question",
+      "book": "ecology/ontogeny-and-life-history"
+    },
+    {
+      "legacy_id": "ontog-life-08",
+      "new_id": "ex:ontog-life-08",
+      "kind": "question",
+      "book": "ecology/ontogeny-and-life-history"
+    },
+    {
+      "legacy_id": "pop-gen-01",
+      "new_id": "ex:pop-gen-01",
+      "kind": "question",
+      "book": "conservation/population-genetics-and-phylogeography"
+    },
+    {
+      "legacy_id": "pop-gen-02",
+      "new_id": "ex:pop-gen-02",
+      "kind": "question",
+      "book": "conservation/population-genetics-and-phylogeography"
+    },
+    {
+      "legacy_id": "pop-gen-03",
+      "new_id": "ex:pop-gen-03",
+      "kind": "question",
+      "book": "conservation/population-genetics-and-phylogeography"
+    },
+    {
+      "legacy_id": "pop-gen-04",
+      "new_id": "ex:pop-gen-04",
+      "kind": "question",
+      "book": "conservation/population-genetics-and-phylogeography"
+    },
+    {
+      "legacy_id": "pop-gen-05",
+      "new_id": "ex:pop-gen-05",
+      "kind": "question",
+      "book": "conservation/population-genetics-and-phylogeography"
+    },
+    {
+      "legacy_id": "pop-gen-06",
+      "new_id": "ex:pop-gen-06",
+      "kind": "question",
+      "book": "conservation/population-genetics-and-phylogeography"
+    },
+    {
+      "legacy_id": "pop-gen-07",
+      "new_id": "ex:pop-gen-07",
+      "kind": "question",
+      "book": "conservation/population-genetics-and-phylogeography"
+    },
+    {
+      "legacy_id": "pop-gen-08",
+      "new_id": "ex:pop-gen-08",
+      "kind": "question",
+      "book": "conservation/population-genetics-and-phylogeography"
+    },
+    {
+      "legacy_id": "prob-evol-01",
+      "new_id": "ex:prob-evol-01",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-paleontology-and-trunk-evolution"
+    },
+    {
+      "legacy_id": "prob-evol-02",
+      "new_id": "ex:prob-evol-02",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-paleontology-and-trunk-evolution"
+    },
+    {
+      "legacy_id": "prob-evol-03",
+      "new_id": "ex:prob-evol-03",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-paleontology-and-trunk-evolution"
+    },
+    {
+      "legacy_id": "prob-evol-04",
+      "new_id": "ex:prob-evol-04",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-paleontology-and-trunk-evolution"
+    },
+    {
+      "legacy_id": "prob-evol-05",
+      "new_id": "ex:prob-evol-05",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-paleontology-and-trunk-evolution"
+    },
+    {
+      "legacy_id": "prob-evol-06",
+      "new_id": "ex:prob-evol-06",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-paleontology-and-trunk-evolution"
+    },
+    {
+      "legacy_id": "prob-evol-07",
+      "new_id": "ex:prob-evol-07",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-paleontology-and-trunk-evolution"
+    },
+    {
+      "legacy_id": "prob-evol-08",
+      "new_id": "ex:prob-evol-08",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-paleontology-and-trunk-evolution"
+    },
+    {
+      "legacy_id": "q-defense",
+      "new_id": "ex:q-defense",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "q-diet",
+      "new_id": "ex:q-diet",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "q-dust",
+      "new_id": "ex:q-dust",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "q-ears",
+      "new_id": "ex:q-ears",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "q-gestation",
+      "new_id": "ex:q-gestation",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "q-order",
+      "new_id": "ex:q-order",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "q-seismic",
+      "new_id": "ex:q-seismic",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "q-species",
+      "new_id": "ex:q-species",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "q-threat",
+      "new_id": "ex:q-threat",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "q-trunk",
+      "new_id": "ex:q-trunk",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "q-water",
+      "new_id": "ex:q-water",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "resp-vocal-01",
+      "new_id": "ex:resp-vocal-01",
+      "kind": "question",
+      "book": "anatomy/respiratory-system-and-vocal-tract"
+    },
+    {
+      "legacy_id": "resp-vocal-02",
+      "new_id": "ex:resp-vocal-02",
+      "kind": "question",
+      "book": "anatomy/respiratory-system-and-vocal-tract"
+    },
+    {
+      "legacy_id": "resp-vocal-03",
+      "new_id": "ex:resp-vocal-03",
+      "kind": "question",
+      "book": "anatomy/respiratory-system-and-vocal-tract"
+    },
+    {
+      "legacy_id": "resp-vocal-04",
+      "new_id": "ex:resp-vocal-04",
+      "kind": "question",
+      "book": "anatomy/respiratory-system-and-vocal-tract"
+    },
+    {
+      "legacy_id": "resp-vocal-05",
+      "new_id": "ex:resp-vocal-05",
+      "kind": "question",
+      "book": "anatomy/respiratory-system-and-vocal-tract"
+    },
+    {
+      "legacy_id": "resp-vocal-06",
+      "new_id": "ex:resp-vocal-06",
+      "kind": "question",
+      "book": "anatomy/respiratory-system-and-vocal-tract"
+    },
+    {
+      "legacy_id": "resp-vocal-07",
+      "new_id": "ex:resp-vocal-07",
+      "kind": "question",
+      "book": "anatomy/respiratory-system-and-vocal-tract"
+    },
+    {
+      "legacy_id": "resp-vocal-08",
+      "new_id": "ex:resp-vocal-08",
+      "kind": "question",
+      "book": "anatomy/respiratory-system-and-vocal-tract"
+    },
+    {
+      "legacy_id": "step-0-1-2",
+      "new_id": "ex:step-0-1-2",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "step-1-1-2",
+      "new_id": "ex:step-1-1-2",
+      "kind": "question",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "step-1-1-3#0",
+      "new_id": "tm:step-1-1-3#0",
+      "kind": "term",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "step-1-1-3#1",
+      "new_id": "tm:step-1-1-3#1",
+      "kind": "term",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "step-1-1-3#2",
+      "new_id": "tm:step-1-1-3#2",
+      "kind": "term",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "step-2-1-1-2",
+      "new_id": "ex:step-2-1-1-2",
+      "kind": "question",
+      "book": "ethogram/seismic-and-infrasonic-communication"
+    },
+    {
+      "legacy_id": "step-2-1-2",
+      "new_id": "ex:step-2-1-2",
+      "kind": "question",
+      "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-3-1-1-3",
+      "new_id": "ex:step-3-1-1-3",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-1-1-4#0",
+      "new_id": "tm:step-3-1-1-4#0",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-1-1-4#1",
+      "new_id": "tm:step-3-1-1-4#1",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-1-1-4#2",
+      "new_id": "tm:step-3-1-1-4#2",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-1-2",
+      "new_id": "ex:step-3-1-2",
+      "kind": "question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-5",
+      "new_id": "ex:step-3-10-1-5",
+      "kind": "question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-6#0",
+      "new_id": "tm:step-3-10-1-6#0",
+      "kind": "term",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-6#1",
+      "new_id": "tm:step-3-10-1-6#1",
+      "kind": "term",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-6#2",
+      "new_id": "tm:step-3-10-1-6#2",
+      "kind": "term",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-6#3",
+      "new_id": "tm:step-3-10-1-6#3",
+      "kind": "term",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-10-1-7",
+      "new_id": "ex:step-3-10-1-7",
+      "kind": "question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "step-3-11-1-4",
+      "new_id": "ex:step-3-11-1-4",
+      "kind": "question",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "step-3-11-1-5#0",
+      "new_id": "tm:step-3-11-1-5#0",
+      "kind": "term",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "step-3-11-1-5#1",
+      "new_id": "tm:step-3-11-1-5#1",
+      "kind": "term",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "step-3-11-1-5#2",
+      "new_id": "tm:step-3-11-1-5#2",
+      "kind": "term",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "step-3-11-1-5#3",
+      "new_id": "tm:step-3-11-1-5#3",
+      "kind": "term",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "step-3-11-1-5#4",
+      "new_id": "tm:step-3-11-1-5#4",
+      "kind": "term",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "step-3-11-1-6",
+      "new_id": "ex:step-3-11-1-6",
+      "kind": "question",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "step-3-12-1-4",
+      "new_id": "ex:step-3-12-1-4",
+      "kind": "question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-5#0",
+      "new_id": "tm:step-3-12-1-5#0",
+      "kind": "term",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-5#1",
+      "new_id": "tm:step-3-12-1-5#1",
+      "kind": "term",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-5#2",
+      "new_id": "tm:step-3-12-1-5#2",
+      "kind": "term",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-5#3",
+      "new_id": "tm:step-3-12-1-5#3",
+      "kind": "term",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-5#4",
+      "new_id": "tm:step-3-12-1-5#4",
+      "kind": "term",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-12-1-6",
+      "new_id": "ex:step-3-12-1-6",
+      "kind": "question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "step-3-13-1-3",
+      "new_id": "ex:step-3-13-1-3",
+      "kind": "question",
+      "book": "anatomy/urogenital-system-and-reproductive-anatomy"
+    },
+    {
+      "legacy_id": "step-3-13-1-4#0",
+      "new_id": "tm:step-3-13-1-4#0",
+      "kind": "term",
+      "book": "anatomy/urogenital-system-and-reproductive-anatomy"
+    },
+    {
+      "legacy_id": "step-3-13-1-4#1",
+      "new_id": "tm:step-3-13-1-4#1",
+      "kind": "term",
+      "book": "anatomy/urogenital-system-and-reproductive-anatomy"
+    },
+    {
+      "legacy_id": "step-3-13-1-4#2",
+      "new_id": "tm:step-3-13-1-4#2",
+      "kind": "term",
+      "book": "anatomy/urogenital-system-and-reproductive-anatomy"
+    },
+    {
+      "legacy_id": "step-3-13-1-4#3",
+      "new_id": "tm:step-3-13-1-4#3",
+      "kind": "term",
+      "book": "anatomy/urogenital-system-and-reproductive-anatomy"
+    },
+    {
+      "legacy_id": "step-3-14-1-3",
+      "new_id": "ex:step-3-14-1-3",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "step-3-14-1-5",
+      "new_id": "ex:step-3-14-1-5",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "step-3-15-1-4",
+      "new_id": "ex:step-3-15-1-4",
+      "kind": "question",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-15-1-5#0",
+      "new_id": "tm:step-3-15-1-5#0",
+      "kind": "term",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-15-1-5#1",
+      "new_id": "tm:step-3-15-1-5#1",
+      "kind": "term",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-15-1-5#2",
+      "new_id": "tm:step-3-15-1-5#2",
+      "kind": "term",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-15-1-5#3",
+      "new_id": "tm:step-3-15-1-5#3",
+      "kind": "term",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-15-1-6",
+      "new_id": "ex:step-3-15-1-6",
+      "kind": "question",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "step-3-16-1-4",
+      "new_id": "ex:step-3-16-1-4",
+      "kind": "question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-3-16-1-5#0",
+      "new_id": "tm:step-3-16-1-5#0",
+      "kind": "term",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-3-16-1-5#1",
+      "new_id": "tm:step-3-16-1-5#1",
+      "kind": "term",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-3-16-1-5#2",
+      "new_id": "tm:step-3-16-1-5#2",
+      "kind": "term",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-3-16-1-5#3",
+      "new_id": "tm:step-3-16-1-5#3",
+      "kind": "term",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-3-16-1-6",
+      "new_id": "ex:step-3-16-1-6",
+      "kind": "question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-3-17-1-4",
+      "new_id": "ex:step-3-17-1-4",
+      "kind": "question",
+      "book": "anatomy/sensory-umwelt-and-multimodal-perception"
+    },
+    {
+      "legacy_id": "step-3-17-1-5#0",
+      "new_id": "tm:step-3-17-1-5#0",
+      "kind": "term",
+      "book": "anatomy/sensory-umwelt-and-multimodal-perception"
+    },
+    {
+      "legacy_id": "step-3-17-1-5#1",
+      "new_id": "tm:step-3-17-1-5#1",
+      "kind": "term",
+      "book": "anatomy/sensory-umwelt-and-multimodal-perception"
+    },
+    {
+      "legacy_id": "step-3-17-1-5#2",
+      "new_id": "tm:step-3-17-1-5#2",
+      "kind": "term",
+      "book": "anatomy/sensory-umwelt-and-multimodal-perception"
+    },
+    {
+      "legacy_id": "step-3-17-1-5#3",
+      "new_id": "tm:step-3-17-1-5#3",
+      "kind": "term",
+      "book": "anatomy/sensory-umwelt-and-multimodal-perception"
+    },
+    {
+      "legacy_id": "step-3-17-1-6",
+      "new_id": "ex:step-3-17-1-6",
+      "kind": "question",
+      "book": "anatomy/sensory-umwelt-and-multimodal-perception"
+    },
+    {
+      "legacy_id": "step-3-18-1-4",
+      "new_id": "ex:step-3-18-1-4",
+      "kind": "question",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "step-3-18-1-5#1",
+      "new_id": "tm:step-3-18-1-5#1",
+      "kind": "term",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "step-3-18-1-5#2",
+      "new_id": "tm:step-3-18-1-5#2",
+      "kind": "term",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "step-3-18-1-6",
+      "new_id": "ex:step-3-18-1-6",
+      "kind": "question",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "step-3-19-1-4",
+      "new_id": "ex:step-3-19-1-4",
+      "kind": "question",
+      "book": "anatomy/skeletal-system-cranial-and-dentition"
+    },
+    {
+      "legacy_id": "step-3-19-1-5#0",
+      "new_id": "tm:step-3-19-1-5#0",
+      "kind": "term",
+      "book": "anatomy/skeletal-system-cranial-and-dentition"
+    },
+    {
+      "legacy_id": "step-3-19-1-5#1",
+      "new_id": "tm:step-3-19-1-5#1",
+      "kind": "term",
+      "book": "anatomy/skeletal-system-cranial-and-dentition"
+    },
+    {
+      "legacy_id": "step-3-19-1-5#2",
+      "new_id": "tm:step-3-19-1-5#2",
+      "kind": "term",
+      "book": "anatomy/skeletal-system-cranial-and-dentition"
+    },
+    {
+      "legacy_id": "step-3-19-1-5#3",
+      "new_id": "tm:step-3-19-1-5#3",
+      "kind": "term",
+      "book": "anatomy/skeletal-system-cranial-and-dentition"
+    },
+    {
+      "legacy_id": "step-3-19-1-6",
+      "new_id": "ex:step-3-19-1-6",
+      "kind": "question",
+      "book": "anatomy/skeletal-system-cranial-and-dentition"
+    },
+    {
+      "legacy_id": "step-3-2-1-3",
+      "new_id": "ex:step-3-2-1-3",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-2-1-4#0",
+      "new_id": "tm:step-3-2-1-4#0",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-2-1-4#1",
+      "new_id": "tm:step-3-2-1-4#1",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-20-1-4",
+      "new_id": "ex:step-3-20-1-4",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "step-3-20-1-5#0",
+      "new_id": "tm:step-3-20-1-5#0",
+      "kind": "term",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "step-3-20-1-5#1",
+      "new_id": "tm:step-3-20-1-5#1",
+      "kind": "term",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "step-3-20-1-5#2",
+      "new_id": "tm:step-3-20-1-5#2",
+      "kind": "term",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "step-3-20-1-5#3",
+      "new_id": "tm:step-3-20-1-5#3",
+      "kind": "term",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "step-3-20-1-6",
+      "new_id": "ex:step-3-20-1-6",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "step-3-21-1-4",
+      "new_id": "ex:step-3-21-1-4",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-21-1-5#0",
+      "new_id": "tm:step-3-21-1-5#0",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-21-1-5#1",
+      "new_id": "tm:step-3-21-1-5#1",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-21-1-5#2",
+      "new_id": "tm:step-3-21-1-5#2",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-21-1-5#3",
+      "new_id": "tm:step-3-21-1-5#3",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-21-1-6",
+      "new_id": "ex:step-3-21-1-6",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-3-1-3",
+      "new_id": "ex:step-3-3-1-3",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-3-1-4#0",
+      "new_id": "tm:step-3-3-1-4#0",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-3-1-4#1",
+      "new_id": "tm:step-3-3-1-4#1",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-3-1-4#2",
+      "new_id": "tm:step-3-3-1-4#2",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-4",
+      "new_id": "ex:step-3-4-1-4",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-5#0",
+      "new_id": "tm:step-3-4-1-5#0",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-5#1",
+      "new_id": "tm:step-3-4-1-5#1",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-5#2",
+      "new_id": "tm:step-3-4-1-5#2",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-5#3",
+      "new_id": "tm:step-3-4-1-5#3",
+      "kind": "term",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-4-1-6",
+      "new_id": "ex:step-3-4-1-6",
+      "kind": "question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "step-3-5-1-3",
+      "new_id": "ex:step-3-5-1-3",
+      "kind": "question",
+      "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-3-5-1-4#0",
+      "new_id": "tm:step-3-5-1-4#0",
+      "kind": "term",
+      "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-3-5-1-4#1",
+      "new_id": "tm:step-3-5-1-4#1",
+      "kind": "term",
+      "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-3-5-1-4#2",
+      "new_id": "tm:step-3-5-1-4#2",
+      "kind": "term",
+      "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-3-6-1-4",
+      "new_id": "ex:step-3-6-1-4",
+      "kind": "question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-6-1-5#0",
+      "new_id": "tm:step-3-6-1-5#0",
+      "kind": "term",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-6-1-5#1",
+      "new_id": "tm:step-3-6-1-5#1",
+      "kind": "term",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-6-1-5#2",
+      "new_id": "tm:step-3-6-1-5#2",
+      "kind": "term",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-6-1-5#3",
+      "new_id": "tm:step-3-6-1-5#3",
+      "kind": "term",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-6-1-6",
+      "new_id": "ex:step-3-6-1-6",
+      "kind": "question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "step-3-7-1-3",
+      "new_id": "ex:step-3-7-1-3",
+      "kind": "question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-7-1-4#0",
+      "new_id": "tm:step-3-7-1-4#0",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-7-1-4#1",
+      "new_id": "tm:step-3-7-1-4#1",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-7-1-4#2",
+      "new_id": "tm:step-3-7-1-4#2",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-7-1-4#3",
+      "new_id": "tm:step-3-7-1-4#3",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-7-1-5",
+      "new_id": "ex:step-3-7-1-5",
+      "kind": "question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-3",
+      "new_id": "ex:step-3-8-1-3",
+      "kind": "question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-4#0",
+      "new_id": "tm:step-3-8-1-4#0",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-4#1",
+      "new_id": "tm:step-3-8-1-4#1",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-4#2",
+      "new_id": "tm:step-3-8-1-4#2",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-4#3",
+      "new_id": "tm:step-3-8-1-4#3",
+      "kind": "term",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-8-1-5",
+      "new_id": "ex:step-3-8-1-5",
+      "kind": "question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "step-3-9-1-4",
+      "new_id": "ex:step-3-9-1-4",
+      "kind": "question",
+      "book": "anatomy/digestive-system-macroanatomy-and-vascularization"
+    },
+    {
+      "legacy_id": "step-3-9-1-5#0",
+      "new_id": "tm:step-3-9-1-5#0",
+      "kind": "term",
+      "book": "anatomy/digestive-system-macroanatomy-and-vascularization"
+    },
+    {
+      "legacy_id": "step-3-9-1-5#1",
+      "new_id": "tm:step-3-9-1-5#1",
+      "kind": "term",
+      "book": "anatomy/digestive-system-macroanatomy-and-vascularization"
+    },
+    {
+      "legacy_id": "step-3-9-1-5#2",
+      "new_id": "tm:step-3-9-1-5#2",
+      "kind": "term",
+      "book": "anatomy/digestive-system-macroanatomy-and-vascularization"
+    },
+    {
+      "legacy_id": "step-3-9-1-5#3",
+      "new_id": "tm:step-3-9-1-5#3",
+      "kind": "term",
+      "book": "anatomy/digestive-system-macroanatomy-and-vascularization"
+    },
+    {
+      "legacy_id": "step-3-9-1-6",
+      "new_id": "ex:step-3-9-1-6",
+      "kind": "question",
+      "book": "anatomy/digestive-system-macroanatomy-and-vascularization"
+    },
+    {
+      "legacy_id": "step-4-1-1-2",
+      "new_id": "ex:step-4-1-1-2",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "step-4-1-1-3#0",
+      "new_id": "tm:step-4-1-1-3#0",
+      "kind": "term",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "step-4-1-1-3#1",
+      "new_id": "tm:step-4-1-1-3#1",
+      "kind": "term",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "step-4-2-1-2",
+      "new_id": "ex:step-4-2-1-2",
+      "kind": "question",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "step-4-3-1-2",
+      "new_id": "ex:step-4-3-1-2",
+      "kind": "question",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "step-4-4-1-2",
+      "new_id": "ex:step-4-4-1-2",
+      "kind": "question",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-4-4-1-3#0",
+      "new_id": "tm:step-4-4-1-3#0",
+      "kind": "term",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-4-4-1-3#1",
+      "new_id": "tm:step-4-4-1-3#1",
+      "kind": "term",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-4-4-1-3#2",
+      "new_id": "tm:step-4-4-1-3#2",
+      "kind": "term",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-4-5-1-4",
+      "new_id": "ex:step-4-5-1-4",
+      "kind": "question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-4-5-1-5#0",
+      "new_id": "tm:step-4-5-1-5#0",
+      "kind": "term",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-4-5-1-5#1",
+      "new_id": "tm:step-4-5-1-5#1",
+      "kind": "term",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-4-5-1-5#2",
+      "new_id": "tm:step-4-5-1-5#2",
+      "kind": "term",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-4-5-1-5#3",
+      "new_id": "tm:step-4-5-1-5#3",
+      "kind": "term",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-4-5-1-6",
+      "new_id": "ex:step-4-5-1-6",
+      "kind": "question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-4-6-1-3",
+      "new_id": "ex:step-4-6-1-3",
+      "kind": "question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-4-6-1-4#0",
+      "new_id": "tm:step-4-6-1-4#0",
+      "kind": "term",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-4-6-1-4#1",
+      "new_id": "tm:step-4-6-1-4#1",
+      "kind": "term",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-4-6-1-4#2",
+      "new_id": "tm:step-4-6-1-4#2",
+      "kind": "term",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-4-6-1-4#3",
+      "new_id": "tm:step-4-6-1-4#3",
+      "kind": "term",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-4-7-1-3",
+      "new_id": "ex:step-4-7-1-3",
+      "kind": "question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-4-7-1-4#0",
+      "new_id": "tm:step-4-7-1-4#0",
+      "kind": "term",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-4-7-1-4#1",
+      "new_id": "tm:step-4-7-1-4#1",
+      "kind": "term",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-4-7-1-4#2",
+      "new_id": "tm:step-4-7-1-4#2",
+      "kind": "term",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-4-7-1-4#3",
+      "new_id": "tm:step-4-7-1-4#3",
+      "kind": "term",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-4-7-1-5",
+      "new_id": "ex:step-4-7-1-5",
+      "kind": "question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-4-8-1-3",
+      "new_id": "ex:step-4-8-1-3",
+      "kind": "question",
+      "book": "conservation/translocation-reintroduction-and-metapopulations"
+    },
+    {
+      "legacy_id": "step-4-8-1-4#0",
+      "new_id": "tm:step-4-8-1-4#0",
+      "kind": "term",
+      "book": "conservation/translocation-reintroduction-and-metapopulations"
+    },
+    {
+      "legacy_id": "step-4-8-1-4#1",
+      "new_id": "tm:step-4-8-1-4#1",
+      "kind": "term",
+      "book": "conservation/translocation-reintroduction-and-metapopulations"
+    },
+    {
+      "legacy_id": "step-4-8-1-4#2",
+      "new_id": "tm:step-4-8-1-4#2",
+      "kind": "term",
+      "book": "conservation/translocation-reintroduction-and-metapopulations"
+    },
+    {
+      "legacy_id": "step-4-8-1-4#3",
+      "new_id": "tm:step-4-8-1-4#3",
+      "kind": "term",
+      "book": "conservation/translocation-reintroduction-and-metapopulations"
+    },
+    {
+      "legacy_id": "step-4-8-1-5",
+      "new_id": "ex:step-4-8-1-5",
+      "kind": "question",
+      "book": "conservation/translocation-reintroduction-and-metapopulations"
+    },
+    {
+      "legacy_id": "step-5-25-1-4",
+      "new_id": "ex:step-5-25-1-4",
+      "kind": "question",
+      "book": "cognition/cognitive-architecture-and-self-awareness"
+    },
+    {
+      "legacy_id": "step-5-25-1-5#0",
+      "new_id": "tm:step-5-25-1-5#0",
+      "kind": "term",
+      "book": "cognition/cognitive-architecture-and-self-awareness"
+    },
+    {
+      "legacy_id": "step-5-25-1-5#1",
+      "new_id": "tm:step-5-25-1-5#1",
+      "kind": "term",
+      "book": "cognition/cognitive-architecture-and-self-awareness"
+    },
+    {
+      "legacy_id": "step-5-25-1-5#2",
+      "new_id": "tm:step-5-25-1-5#2",
+      "kind": "term",
+      "book": "cognition/cognitive-architecture-and-self-awareness"
+    },
+    {
+      "legacy_id": "step-5-25-1-5#3",
+      "new_id": "tm:step-5-25-1-5#3",
+      "kind": "term",
+      "book": "cognition/cognitive-architecture-and-self-awareness"
+    },
+    {
+      "legacy_id": "step-5-25-1-6",
+      "new_id": "ex:step-5-25-1-6",
+      "kind": "question",
+      "book": "cognition/cognitive-architecture-and-self-awareness"
+    },
+    {
+      "legacy_id": "step-5-26-1-4",
+      "new_id": "ex:step-5-26-1-4",
+      "kind": "question",
+      "book": "cognition/cooperation-and-problem-solving"
+    },
+    {
+      "legacy_id": "step-5-26-1-5#0",
+      "new_id": "tm:step-5-26-1-5#0",
+      "kind": "term",
+      "book": "cognition/cooperation-and-problem-solving"
+    },
+    {
+      "legacy_id": "step-5-26-1-5#1",
+      "new_id": "tm:step-5-26-1-5#1",
+      "kind": "term",
+      "book": "cognition/cooperation-and-problem-solving"
+    },
+    {
+      "legacy_id": "step-5-26-1-5#2",
+      "new_id": "tm:step-5-26-1-5#2",
+      "kind": "term",
+      "book": "cognition/cooperation-and-problem-solving"
+    },
+    {
+      "legacy_id": "step-5-26-1-5#3",
+      "new_id": "tm:step-5-26-1-5#3",
+      "kind": "term",
+      "book": "cognition/cooperation-and-problem-solving"
+    },
+    {
+      "legacy_id": "step-5-26-1-6",
+      "new_id": "ex:step-5-26-1-6",
+      "kind": "question",
+      "book": "cognition/cooperation-and-problem-solving"
+    },
+    {
+      "legacy_id": "step-5-27-1-4",
+      "new_id": "ex:step-5-27-1-4",
+      "kind": "question",
+      "book": "cognition/empathy-and-mourning-rituals"
+    },
+    {
+      "legacy_id": "step-5-27-1-5#0",
+      "new_id": "tm:step-5-27-1-5#0",
+      "kind": "term",
+      "book": "cognition/empathy-and-mourning-rituals"
+    },
+    {
+      "legacy_id": "step-5-27-1-5#1",
+      "new_id": "tm:step-5-27-1-5#1",
+      "kind": "term",
+      "book": "cognition/empathy-and-mourning-rituals"
+    },
+    {
+      "legacy_id": "step-5-27-1-5#2",
+      "new_id": "tm:step-5-27-1-5#2",
+      "kind": "term",
+      "book": "cognition/empathy-and-mourning-rituals"
+    },
+    {
+      "legacy_id": "step-5-27-1-5#3",
+      "new_id": "tm:step-5-27-1-5#3",
+      "kind": "term",
+      "book": "cognition/empathy-and-mourning-rituals"
+    },
+    {
+      "legacy_id": "step-5-27-1-6",
+      "new_id": "ex:step-5-27-1-6",
+      "kind": "question",
+      "book": "cognition/empathy-and-mourning-rituals"
+    },
+    {
+      "legacy_id": "step-5-28-1-4",
+      "new_id": "ex:step-5-28-1-4",
+      "kind": "question",
+      "book": "cognition/spatial-cognition-mental-maps-and-navigation"
+    },
+    {
+      "legacy_id": "step-5-28-1-5#0",
+      "new_id": "tm:step-5-28-1-5#0",
+      "kind": "term",
+      "book": "cognition/spatial-cognition-mental-maps-and-navigation"
+    },
+    {
+      "legacy_id": "step-5-28-1-5#1",
+      "new_id": "tm:step-5-28-1-5#1",
+      "kind": "term",
+      "book": "cognition/spatial-cognition-mental-maps-and-navigation"
+    },
+    {
+      "legacy_id": "step-5-28-1-5#2",
+      "new_id": "tm:step-5-28-1-5#2",
+      "kind": "term",
+      "book": "cognition/spatial-cognition-mental-maps-and-navigation"
+    },
+    {
+      "legacy_id": "step-5-28-1-5#3",
+      "new_id": "tm:step-5-28-1-5#3",
+      "kind": "term",
+      "book": "cognition/spatial-cognition-mental-maps-and-navigation"
+    },
+    {
+      "legacy_id": "step-5-28-1-6",
+      "new_id": "ex:step-5-28-1-6",
+      "kind": "question",
+      "book": "cognition/spatial-cognition-mental-maps-and-navigation"
+    },
+    {
+      "legacy_id": "step-6-29-1-4",
+      "new_id": "ex:step-6-29-1-4",
+      "kind": "question",
+      "book": "ecology/feeding-ecology-nutrition-and-geophagy"
+    },
+    {
+      "legacy_id": "step-6-29-1-5#0",
+      "new_id": "tm:step-6-29-1-5#0",
+      "kind": "term",
+      "book": "ecology/feeding-ecology-nutrition-and-geophagy"
+    },
+    {
+      "legacy_id": "step-6-29-1-5#1",
+      "new_id": "tm:step-6-29-1-5#1",
+      "kind": "term",
+      "book": "ecology/feeding-ecology-nutrition-and-geophagy"
+    },
+    {
+      "legacy_id": "step-6-29-1-5#2",
+      "new_id": "tm:step-6-29-1-5#2",
+      "kind": "term",
+      "book": "ecology/feeding-ecology-nutrition-and-geophagy"
+    },
+    {
+      "legacy_id": "step-6-29-1-5#3",
+      "new_id": "tm:step-6-29-1-5#3",
+      "kind": "term",
+      "book": "ecology/feeding-ecology-nutrition-and-geophagy"
+    },
+    {
+      "legacy_id": "step-6-29-1-6",
+      "new_id": "ex:step-6-29-1-6",
+      "kind": "question",
+      "book": "ecology/feeding-ecology-nutrition-and-geophagy"
+    },
+    {
+      "legacy_id": "step-6-30-1-4",
+      "new_id": "ex:step-6-30-1-4",
+      "kind": "question",
+      "book": "ecology/climate-change-and-range-dynamics"
+    },
+    {
+      "legacy_id": "step-6-30-1-5#0",
+      "new_id": "tm:step-6-30-1-5#0",
+      "kind": "term",
+      "book": "ecology/climate-change-and-range-dynamics"
+    },
+    {
+      "legacy_id": "step-6-30-1-5#1",
+      "new_id": "tm:step-6-30-1-5#1",
+      "kind": "term",
+      "book": "ecology/climate-change-and-range-dynamics"
+    },
+    {
+      "legacy_id": "step-6-30-1-5#2",
+      "new_id": "tm:step-6-30-1-5#2",
+      "kind": "term",
+      "book": "ecology/climate-change-and-range-dynamics"
+    },
+    {
+      "legacy_id": "step-6-30-1-5#3",
+      "new_id": "tm:step-6-30-1-5#3",
+      "kind": "term",
+      "book": "ecology/climate-change-and-range-dynamics"
+    },
+    {
+      "legacy_id": "step-6-30-1-6",
+      "new_id": "ex:step-6-30-1-6",
+      "kind": "question",
+      "book": "ecology/climate-change-and-range-dynamics"
+    },
+    {
+      "legacy_id": "step-6-31-1-4",
+      "new_id": "ex:step-6-31-1-4",
+      "kind": "question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-6-31-1-5#0",
+      "new_id": "tm:step-6-31-1-5#0",
+      "kind": "term",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-6-31-1-5#1",
+      "new_id": "tm:step-6-31-1-5#1",
+      "kind": "term",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-6-31-1-5#2",
+      "new_id": "tm:step-6-31-1-5#2",
+      "kind": "term",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-6-31-1-5#3",
+      "new_id": "tm:step-6-31-1-5#3",
+      "kind": "term",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-6-31-1-6",
+      "new_id": "ex:step-6-31-1-6",
+      "kind": "question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-6-32-1-4",
+      "new_id": "ex:step-6-32-1-4",
+      "kind": "question",
+      "book": "ecology/ecosystem-breakdown-syndrome"
+    },
+    {
+      "legacy_id": "step-6-32-1-5#0",
+      "new_id": "tm:step-6-32-1-5#0",
+      "kind": "term",
+      "book": "ecology/ecosystem-breakdown-syndrome"
+    },
+    {
+      "legacy_id": "step-6-32-1-5#1",
+      "new_id": "tm:step-6-32-1-5#1",
+      "kind": "term",
+      "book": "ecology/ecosystem-breakdown-syndrome"
+    },
+    {
+      "legacy_id": "step-6-32-1-5#2",
+      "new_id": "tm:step-6-32-1-5#2",
+      "kind": "term",
+      "book": "ecology/ecosystem-breakdown-syndrome"
+    },
+    {
+      "legacy_id": "step-6-32-1-5#3",
+      "new_id": "tm:step-6-32-1-5#3",
+      "kind": "term",
+      "book": "ecology/ecosystem-breakdown-syndrome"
+    },
+    {
+      "legacy_id": "step-6-32-1-6",
+      "new_id": "ex:step-6-32-1-6",
+      "kind": "question",
+      "book": "ecology/ecosystem-breakdown-syndrome"
+    },
+    {
+      "legacy_id": "step-7-33-1-4",
+      "new_id": "ex:step-7-33-1-4",
+      "kind": "question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-7-33-1-5#0",
+      "new_id": "tm:step-7-33-1-5#0",
+      "kind": "term",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-7-33-1-5#1",
+      "new_id": "tm:step-7-33-1-5#1",
+      "kind": "term",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-7-33-1-5#2",
+      "new_id": "tm:step-7-33-1-5#2",
+      "kind": "term",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-7-33-1-5#3",
+      "new_id": "tm:step-7-33-1-5#3",
+      "kind": "term",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-7-33-1-6",
+      "new_id": "ex:step-7-33-1-6",
+      "kind": "question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "step-7-34-1-4",
+      "new_id": "ex:step-7-34-1-4",
+      "kind": "question",
+      "book": "ethogram/inbreeding-avoidance-and-mate-choice"
+    },
+    {
+      "legacy_id": "step-7-34-1-5#0",
+      "new_id": "tm:step-7-34-1-5#0",
+      "kind": "term",
+      "book": "ethogram/inbreeding-avoidance-and-mate-choice"
+    },
+    {
+      "legacy_id": "step-7-34-1-5#1",
+      "new_id": "tm:step-7-34-1-5#1",
+      "kind": "term",
+      "book": "ethogram/inbreeding-avoidance-and-mate-choice"
+    },
+    {
+      "legacy_id": "step-7-34-1-5#2",
+      "new_id": "tm:step-7-34-1-5#2",
+      "kind": "term",
+      "book": "ethogram/inbreeding-avoidance-and-mate-choice"
+    },
+    {
+      "legacy_id": "step-7-34-1-5#3",
+      "new_id": "tm:step-7-34-1-5#3",
+      "kind": "term",
+      "book": "ethogram/inbreeding-avoidance-and-mate-choice"
+    },
+    {
+      "legacy_id": "step-7-34-1-6",
+      "new_id": "ex:step-7-34-1-6",
+      "kind": "question",
+      "book": "ethogram/inbreeding-avoidance-and-mate-choice"
+    },
+    {
+      "legacy_id": "step-7-35-1-4",
+      "new_id": "ex:step-7-35-1-4",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "step-7-35-1-6",
+      "new_id": "ex:step-7-35-1-6",
+      "kind": "question"
+    },
+    {
+      "legacy_id": "step-7-36-1-4",
+      "new_id": "ex:step-7-36-1-4",
+      "kind": "question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-7-36-1-5#0",
+      "new_id": "tm:step-7-36-1-5#0",
+      "kind": "term",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-7-36-1-5#1",
+      "new_id": "tm:step-7-36-1-5#1",
+      "kind": "term",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-7-36-1-5#2",
+      "new_id": "tm:step-7-36-1-5#2",
+      "kind": "term",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-7-36-1-5#3",
+      "new_id": "tm:step-7-36-1-5#3",
+      "kind": "term",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-7-36-1-6",
+      "new_id": "ex:step-7-36-1-6",
+      "kind": "question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "step-8-37-1-4",
+      "new_id": "ex:step-8-37-1-4",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-early-evolution-and-stem-groups"
+    },
+    {
+      "legacy_id": "step-8-37-1-5#0",
+      "new_id": "tm:step-8-37-1-5#0",
+      "kind": "term",
+      "book": "taxonomy/proboscidea-early-evolution-and-stem-groups"
+    },
+    {
+      "legacy_id": "step-8-37-1-5#1",
+      "new_id": "tm:step-8-37-1-5#1",
+      "kind": "term",
+      "book": "taxonomy/proboscidea-early-evolution-and-stem-groups"
+    },
+    {
+      "legacy_id": "step-8-37-1-5#2",
+      "new_id": "tm:step-8-37-1-5#2",
+      "kind": "term",
+      "book": "taxonomy/proboscidea-early-evolution-and-stem-groups"
+    },
+    {
+      "legacy_id": "step-8-37-1-5#3",
+      "new_id": "tm:step-8-37-1-5#3",
+      "kind": "term",
+      "book": "taxonomy/proboscidea-early-evolution-and-stem-groups"
+    },
+    {
+      "legacy_id": "step-8-37-1-6",
+      "new_id": "ex:step-8-37-1-6",
+      "kind": "question",
+      "book": "taxonomy/proboscidea-early-evolution-and-stem-groups"
+    },
+    {
+      "legacy_id": "step-8-38-1-4",
+      "new_id": "ex:step-8-38-1-4",
+      "kind": "question",
+      "book": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution"
+    },
+    {
+      "legacy_id": "step-8-38-1-5#0",
+      "new_id": "tm:step-8-38-1-5#0",
+      "kind": "term",
+      "book": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution"
+    },
+    {
+      "legacy_id": "step-8-38-1-5#1",
+      "new_id": "tm:step-8-38-1-5#1",
+      "kind": "term",
+      "book": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution"
+    },
+    {
+      "legacy_id": "step-8-38-1-5#2",
+      "new_id": "tm:step-8-38-1-5#2",
+      "kind": "term",
+      "book": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution"
+    },
+    {
+      "legacy_id": "step-8-38-1-5#3",
+      "new_id": "tm:step-8-38-1-5#3",
+      "kind": "term",
+      "book": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution"
+    },
+    {
+      "legacy_id": "step-8-38-1-6",
+      "new_id": "ex:step-8-38-1-6",
+      "kind": "question",
+      "book": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution"
+    },
+    {
+      "legacy_id": "step-8-40-1-4",
+      "new_id": "ex:step-8-40-1-4",
+      "kind": "question",
+      "book": "taxonomy/deinotheriidae-evolution-and-functional-morphology"
+    },
+    {
+      "legacy_id": "step-8-40-1-5#0",
+      "new_id": "tm:step-8-40-1-5#0",
+      "kind": "term",
+      "book": "taxonomy/deinotheriidae-evolution-and-functional-morphology"
+    },
+    {
+      "legacy_id": "step-8-40-1-5#1",
+      "new_id": "tm:step-8-40-1-5#1",
+      "kind": "term",
+      "book": "taxonomy/deinotheriidae-evolution-and-functional-morphology"
+    },
+    {
+      "legacy_id": "step-8-40-1-5#2",
+      "new_id": "tm:step-8-40-1-5#2",
+      "kind": "term",
+      "book": "taxonomy/deinotheriidae-evolution-and-functional-morphology"
+    },
+    {
+      "legacy_id": "step-8-40-1-5#3",
+      "new_id": "tm:step-8-40-1-5#3",
+      "kind": "term",
+      "book": "taxonomy/deinotheriidae-evolution-and-functional-morphology"
+    },
+    {
+      "legacy_id": "step-8-40-1-6",
+      "new_id": "ex:step-8-40-1-6",
+      "kind": "question",
+      "book": "taxonomy/deinotheriidae-evolution-and-functional-morphology"
+    },
+    {
+      "legacy_id": "step-8-41-1-4",
+      "new_id": "ex:step-8-41-1-4",
+      "kind": "question",
+      "book": "taxonomy/palaeoloxodon-evolution-and-gigantism"
+    },
+    {
+      "legacy_id": "step-8-41-1-5#0",
+      "new_id": "tm:step-8-41-1-5#0",
+      "kind": "term",
+      "book": "taxonomy/palaeoloxodon-evolution-and-gigantism"
+    },
+    {
+      "legacy_id": "step-8-41-1-5#1",
+      "new_id": "tm:step-8-41-1-5#1",
+      "kind": "term",
+      "book": "taxonomy/palaeoloxodon-evolution-and-gigantism"
+    },
+    {
+      "legacy_id": "step-8-41-1-5#2",
+      "new_id": "tm:step-8-41-1-5#2",
+      "kind": "term",
+      "book": "taxonomy/palaeoloxodon-evolution-and-gigantism"
+    },
+    {
+      "legacy_id": "step-8-41-1-5#3",
+      "new_id": "tm:step-8-41-1-5#3",
+      "kind": "term",
+      "book": "taxonomy/palaeoloxodon-evolution-and-gigantism"
+    },
+    {
+      "legacy_id": "step-8-41-1-6",
+      "new_id": "ex:step-8-41-1-6",
+      "kind": "question",
+      "book": "taxonomy/palaeoloxodon-evolution-and-gigantism"
+    },
+    {
+      "legacy_id": "step-8-42-1-4",
+      "new_id": "ex:step-8-42-1-4",
+      "kind": "question",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "step-8-42-1-5#0",
+      "new_id": "tm:step-8-42-1-5#0",
+      "kind": "term",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "step-8-42-1-5#1",
+      "new_id": "tm:step-8-42-1-5#1",
+      "kind": "term",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "step-8-42-1-5#2",
+      "new_id": "tm:step-8-42-1-5#2",
+      "kind": "term",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "step-8-42-1-5#3",
+      "new_id": "tm:step-8-42-1-5#3",
+      "kind": "term",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "step-8-42-1-6",
+      "new_id": "ex:step-8-42-1-6",
+      "kind": "question",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "step-8-43-1-4",
+      "new_id": "ex:step-8-43-1-4",
+      "kind": "question",
+      "book": "paleontology/paleogenomics-vs-paleoproteomics-systematics"
+    },
+    {
+      "legacy_id": "step-8-43-1-5#0",
+      "new_id": "tm:step-8-43-1-5#0",
+      "kind": "term",
+      "book": "paleontology/paleogenomics-vs-paleoproteomics-systematics"
+    },
+    {
+      "legacy_id": "step-8-43-1-5#1",
+      "new_id": "tm:step-8-43-1-5#1",
+      "kind": "term",
+      "book": "paleontology/paleogenomics-vs-paleoproteomics-systematics"
+    },
+    {
+      "legacy_id": "step-8-43-1-5#2",
+      "new_id": "tm:step-8-43-1-5#2",
+      "kind": "term",
+      "book": "paleontology/paleogenomics-vs-paleoproteomics-systematics"
+    },
+    {
+      "legacy_id": "step-8-43-1-5#3",
+      "new_id": "tm:step-8-43-1-5#3",
+      "kind": "term",
+      "book": "paleontology/paleogenomics-vs-paleoproteomics-systematics"
+    },
+    {
+      "legacy_id": "step-8-43-1-6",
+      "new_id": "ex:step-8-43-1-6",
+      "kind": "question",
+      "book": "paleontology/paleogenomics-vs-paleoproteomics-systematics"
+    },
+    {
+      "legacy_id": "step-8-44-1-4",
+      "new_id": "ex:step-8-44-1-4",
+      "kind": "question",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-8-44-1-5#0",
+      "new_id": "tm:step-8-44-1-5#0",
+      "kind": "term",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-8-44-1-5#1",
+      "new_id": "tm:step-8-44-1-5#1",
+      "kind": "term",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-8-44-1-5#2",
+      "new_id": "tm:step-8-44-1-5#2",
+      "kind": "term",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-8-44-1-5#3",
+      "new_id": "tm:step-8-44-1-5#3",
+      "kind": "term",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-8-44-1-6",
+      "new_id": "ex:step-8-44-1-6",
+      "kind": "question",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "step-8-45-1-4",
+      "new_id": "ex:step-8-45-1-4",
+      "kind": "question",
+      "book": "ecology/paleoecology-and-megafaunal-extinction"
+    },
+    {
+      "legacy_id": "step-8-45-1-5#0",
+      "new_id": "tm:step-8-45-1-5#0",
+      "kind": "term",
+      "book": "ecology/paleoecology-and-megafaunal-extinction"
+    },
+    {
+      "legacy_id": "step-8-45-1-5#1",
+      "new_id": "tm:step-8-45-1-5#1",
+      "kind": "term",
+      "book": "ecology/paleoecology-and-megafaunal-extinction"
+    },
+    {
+      "legacy_id": "step-8-45-1-5#2",
+      "new_id": "tm:step-8-45-1-5#2",
+      "kind": "term",
+      "book": "ecology/paleoecology-and-megafaunal-extinction"
+    },
+    {
+      "legacy_id": "step-8-45-1-5#3",
+      "new_id": "tm:step-8-45-1-5#3",
+      "kind": "term",
+      "book": "ecology/paleoecology-and-megafaunal-extinction"
+    },
+    {
+      "legacy_id": "step-8-45-1-6",
+      "new_id": "ex:step-8-45-1-6",
+      "kind": "question",
+      "book": "ecology/paleoecology-and-megafaunal-extinction"
+    },
+    {
+      "legacy_id": "step-9-46-1-4",
+      "new_id": "ex:step-9-46-1-4",
+      "kind": "question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-9-46-1-5#0",
+      "new_id": "tm:step-9-46-1-5#0",
+      "kind": "term",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-9-46-1-5#2",
+      "new_id": "tm:step-9-46-1-5#2",
+      "kind": "term",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-9-46-1-5#3",
+      "new_id": "tm:step-9-46-1-5#3",
+      "kind": "term",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-9-46-1-6",
+      "new_id": "ex:step-9-46-1-6",
+      "kind": "question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "step-9-47-1-4",
+      "new_id": "ex:step-9-47-1-4",
+      "kind": "question",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "step-9-47-1-5#0",
+      "new_id": "tm:step-9-47-1-5#0",
+      "kind": "term",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "step-9-47-1-5#1",
+      "new_id": "tm:step-9-47-1-5#1",
+      "kind": "term",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "step-9-47-1-5#2",
+      "new_id": "tm:step-9-47-1-5#2",
+      "kind": "term",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "step-9-47-1-5#3",
+      "new_id": "tm:step-9-47-1-5#3",
+      "kind": "term",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "step-9-47-1-6",
+      "new_id": "ex:step-9-47-1-6",
+      "kind": "question",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "step-9-48-1-4",
+      "new_id": "ex:step-9-48-1-4",
+      "kind": "question",
+      "book": "culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+    },
+    {
+      "legacy_id": "step-9-48-1-5#0",
+      "new_id": "tm:step-9-48-1-5#0",
+      "kind": "term",
+      "book": "culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+    },
+    {
+      "legacy_id": "step-9-48-1-5#1",
+      "new_id": "tm:step-9-48-1-5#1",
+      "kind": "term",
+      "book": "culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+    },
+    {
+      "legacy_id": "step-9-48-1-5#2",
+      "new_id": "tm:step-9-48-1-5#2",
+      "kind": "term",
+      "book": "culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+    },
+    {
+      "legacy_id": "step-9-48-1-5#3",
+      "new_id": "tm:step-9-48-1-5#3",
+      "kind": "term",
+      "book": "culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+    },
+    {
+      "legacy_id": "step-9-48-1-6",
+      "new_id": "ex:step-9-48-1-6",
+      "kind": "question",
+      "book": "culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+    },
+    {
+      "legacy_id": "step-9-49-1-4",
+      "new_id": "ex:step-9-49-1-4",
+      "kind": "question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-9-49-1-5#0",
+      "new_id": "tm:step-9-49-1-5#0",
+      "kind": "term",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-9-49-1-5#1",
+      "new_id": "tm:step-9-49-1-5#1",
+      "kind": "term",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-9-49-1-5#2",
+      "new_id": "tm:step-9-49-1-5#2",
+      "kind": "term",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-9-49-1-5#3",
+      "new_id": "tm:step-9-49-1-5#3",
+      "kind": "term",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-9-49-1-6",
+      "new_id": "ex:step-9-49-1-6",
+      "kind": "question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "step-9-50-1-4",
+      "new_id": "ex:step-9-50-1-4",
+      "kind": "question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-9-50-1-5#0",
+      "new_id": "tm:step-9-50-1-5#0",
+      "kind": "term",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-9-50-1-5#1",
+      "new_id": "tm:step-9-50-1-5#1",
+      "kind": "term",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-9-50-1-5#2",
+      "new_id": "tm:step-9-50-1-5#2",
+      "kind": "term",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-9-50-1-5#3",
+      "new_id": "tm:step-9-50-1-5#3",
+      "kind": "term",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-9-50-1-6",
+      "new_id": "ex:step-9-50-1-6",
+      "kind": "question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "step-9-51-1-4",
+      "new_id": "ex:step-9-51-1-4",
+      "kind": "question",
+      "book": "culture/china-elephant-retreat-and-environmental-history"
+    },
+    {
+      "legacy_id": "step-9-51-1-5#0",
+      "new_id": "tm:step-9-51-1-5#0",
+      "kind": "term",
+      "book": "culture/china-elephant-retreat-and-environmental-history"
+    },
+    {
+      "legacy_id": "step-9-51-1-5#1",
+      "new_id": "tm:step-9-51-1-5#1",
+      "kind": "term",
+      "book": "culture/china-elephant-retreat-and-environmental-history"
+    },
+    {
+      "legacy_id": "step-9-51-1-5#2",
+      "new_id": "tm:step-9-51-1-5#2",
+      "kind": "term",
+      "book": "culture/china-elephant-retreat-and-environmental-history"
+    },
+    {
+      "legacy_id": "step-9-51-1-5#3",
+      "new_id": "tm:step-9-51-1-5#3",
+      "kind": "term",
+      "book": "culture/china-elephant-retreat-and-environmental-history"
+    },
+    {
+      "legacy_id": "step-9-51-1-6",
+      "new_id": "ex:step-9-51-1-6",
+      "kind": "question",
+      "book": "culture/china-elephant-retreat-and-environmental-history"
+    },
+    {
+      "legacy_id": "term:step-1-1-3#0",
+      "new_id": "tm:step-1-1-3#0",
+      "kind": "term_question",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-1-1-3#1",
+      "new_id": "tm:step-1-1-3#1",
+      "kind": "term_question",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-1-1-3#2",
+      "new_id": "tm:step-1-1-3#2",
+      "kind": "term_question",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-3-1-1-4#0",
+      "new_id": "tm:step-3-1-1-4#0",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-1-1-4#1",
+      "new_id": "tm:step-3-1-1-4#1",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-1-1-4#2",
+      "new_id": "tm:step-3-1-1-4#2",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-10-1-6#0",
+      "new_id": "tm:step-3-10-1-6#0",
+      "kind": "term_question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "term:step-3-10-1-6#1",
+      "new_id": "tm:step-3-10-1-6#1",
+      "kind": "term_question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "term:step-3-10-1-6#2",
+      "new_id": "tm:step-3-10-1-6#2",
+      "kind": "term_question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "term:step-3-10-1-6#3",
+      "new_id": "tm:step-3-10-1-6#3",
+      "kind": "term_question",
+      "book": "veterinary/gastrointestinal-physiology-and-colic"
+    },
+    {
+      "legacy_id": "term:step-3-11-1-5#0",
+      "new_id": "tm:step-3-11-1-5#0",
+      "kind": "term_question",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "term:step-3-11-1-5#1",
+      "new_id": "tm:step-3-11-1-5#1",
+      "kind": "term_question",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "term:step-3-11-1-5#2",
+      "new_id": "tm:step-3-11-1-5#2",
+      "kind": "term_question",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "term:step-3-11-1-5#3",
+      "new_id": "tm:step-3-11-1-5#3",
+      "kind": "term_question",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "term:step-3-11-1-5#4",
+      "new_id": "tm:step-3-11-1-5#4",
+      "kind": "term_question",
+      "book": "ethogram/musth-ethology-and-endocrinology"
+    },
+    {
+      "legacy_id": "term:step-3-12-1-5#0",
+      "new_id": "tm:step-3-12-1-5#0",
+      "kind": "term_question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "term:step-3-12-1-5#1",
+      "new_id": "tm:step-3-12-1-5#1",
+      "kind": "term_question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "term:step-3-12-1-5#2",
+      "new_id": "tm:step-3-12-1-5#2",
+      "kind": "term_question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "term:step-3-12-1-5#3",
+      "new_id": "tm:step-3-12-1-5#3",
+      "kind": "term_question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "term:step-3-12-1-5#4",
+      "new_id": "tm:step-3-12-1-5#4",
+      "kind": "term_question",
+      "book": "veterinary/clinical-welfare-and-protected-contact"
+    },
+    {
+      "legacy_id": "term:step-3-13-1-4#0",
+      "new_id": "tm:step-3-13-1-4#0",
+      "kind": "term_question",
+      "book": "anatomy/urogenital-system-and-reproductive-anatomy"
+    },
+    {
+      "legacy_id": "term:step-3-13-1-4#1",
+      "new_id": "tm:step-3-13-1-4#1",
+      "kind": "term_question",
+      "book": "anatomy/urogenital-system-and-reproductive-anatomy"
+    },
+    {
+      "legacy_id": "term:step-3-13-1-4#2",
+      "new_id": "tm:step-3-13-1-4#2",
+      "kind": "term_question",
+      "book": "anatomy/urogenital-system-and-reproductive-anatomy"
+    },
+    {
+      "legacy_id": "term:step-3-13-1-4#3",
+      "new_id": "tm:step-3-13-1-4#3",
+      "kind": "term_question",
+      "book": "anatomy/urogenital-system-and-reproductive-anatomy"
+    },
+    {
+      "legacy_id": "term:step-3-15-1-5#0",
+      "new_id": "tm:step-3-15-1-5#0",
+      "kind": "term_question",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "term:step-3-15-1-5#1",
+      "new_id": "tm:step-3-15-1-5#1",
+      "kind": "term_question",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "term:step-3-15-1-5#2",
+      "new_id": "tm:step-3-15-1-5#2",
+      "kind": "term_question",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "term:step-3-15-1-5#3",
+      "new_id": "tm:step-3-15-1-5#3",
+      "kind": "term_question",
+      "book": "veterinary/elephant-neonatology-and-calves"
+    },
+    {
+      "legacy_id": "term:step-3-16-1-5#0",
+      "new_id": "tm:step-3-16-1-5#0",
+      "kind": "term_question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "term:step-3-16-1-5#1",
+      "new_id": "tm:step-3-16-1-5#1",
+      "kind": "term_question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "term:step-3-16-1-5#2",
+      "new_id": "tm:step-3-16-1-5#2",
+      "kind": "term_question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "term:step-3-16-1-5#3",
+      "new_id": "tm:step-3-16-1-5#3",
+      "kind": "term_question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "term:step-3-17-1-5#0",
+      "new_id": "tm:step-3-17-1-5#0",
+      "kind": "term_question",
+      "book": "anatomy/sensory-umwelt-and-multimodal-perception"
+    },
+    {
+      "legacy_id": "term:step-3-17-1-5#1",
+      "new_id": "tm:step-3-17-1-5#1",
+      "kind": "term_question",
+      "book": "anatomy/sensory-umwelt-and-multimodal-perception"
+    },
+    {
+      "legacy_id": "term:step-3-17-1-5#2",
+      "new_id": "tm:step-3-17-1-5#2",
+      "kind": "term_question",
+      "book": "anatomy/sensory-umwelt-and-multimodal-perception"
+    },
+    {
+      "legacy_id": "term:step-3-17-1-5#3",
+      "new_id": "tm:step-3-17-1-5#3",
+      "kind": "term_question",
+      "book": "anatomy/sensory-umwelt-and-multimodal-perception"
+    },
+    {
+      "legacy_id": "term:step-3-18-1-5#1",
+      "new_id": "tm:step-3-18-1-5#1",
+      "kind": "term_question",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-3-18-1-5#2",
+      "new_id": "tm:step-3-18-1-5#2",
+      "kind": "term_question",
+      "book": "anatomy/muscular-hydrostat-and-trunk-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-3-19-1-5#0",
+      "new_id": "tm:step-3-19-1-5#0",
+      "kind": "term_question",
+      "book": "anatomy/skeletal-system-cranial-and-dentition"
+    },
+    {
+      "legacy_id": "term:step-3-19-1-5#1",
+      "new_id": "tm:step-3-19-1-5#1",
+      "kind": "term_question",
+      "book": "anatomy/skeletal-system-cranial-and-dentition"
+    },
+    {
+      "legacy_id": "term:step-3-19-1-5#2",
+      "new_id": "tm:step-3-19-1-5#2",
+      "kind": "term_question",
+      "book": "anatomy/skeletal-system-cranial-and-dentition"
+    },
+    {
+      "legacy_id": "term:step-3-19-1-5#3",
+      "new_id": "tm:step-3-19-1-5#3",
+      "kind": "term_question",
+      "book": "anatomy/skeletal-system-cranial-and-dentition"
+    },
+    {
+      "legacy_id": "term:step-3-2-1-4#0",
+      "new_id": "tm:step-3-2-1-4#0",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-2-1-4#1",
+      "new_id": "tm:step-3-2-1-4#1",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-20-1-5#0",
+      "new_id": "tm:step-3-20-1-5#0",
+      "kind": "term_question",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "term:step-3-20-1-5#1",
+      "new_id": "tm:step-3-20-1-5#1",
+      "kind": "term_question",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "term:step-3-20-1-5#2",
+      "new_id": "tm:step-3-20-1-5#2",
+      "kind": "term_question",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "term:step-3-20-1-5#3",
+      "new_id": "tm:step-3-20-1-5#3",
+      "kind": "term_question",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "term:step-3-21-1-5#0",
+      "new_id": "tm:step-3-21-1-5#0",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-21-1-5#1",
+      "new_id": "tm:step-3-21-1-5#1",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-21-1-5#2",
+      "new_id": "tm:step-3-21-1-5#2",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-21-1-5#3",
+      "new_id": "tm:step-3-21-1-5#3",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-3-1-4#0",
+      "new_id": "tm:step-3-3-1-4#0",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-3-1-4#1",
+      "new_id": "tm:step-3-3-1-4#1",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-3-1-4#2",
+      "new_id": "tm:step-3-3-1-4#2",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-4-1-5#0",
+      "new_id": "tm:step-3-4-1-5#0",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-4-1-5#1",
+      "new_id": "tm:step-3-4-1-5#1",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-4-1-5#2",
+      "new_id": "tm:step-3-4-1-5#2",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-4-1-5#3",
+      "new_id": "tm:step-3-4-1-5#3",
+      "kind": "term_question",
+      "book": "veterinary/eehv-endotheliotropic-herpesvirus-protocols"
+    },
+    {
+      "legacy_id": "term:step-3-5-1-4#0",
+      "new_id": "tm:step-3-5-1-4#0",
+      "kind": "term_question",
+      "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-3-5-1-4#1",
+      "new_id": "tm:step-3-5-1-4#1",
+      "kind": "term_question",
+      "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-3-5-1-4#2",
+      "new_id": "tm:step-3-5-1-4#2",
+      "kind": "term_question",
+      "book": "anatomy/skeletal-system-appendicular-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-3-6-1-5#0",
+      "new_id": "tm:step-3-6-1-5#0",
+      "kind": "term_question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "term:step-3-6-1-5#1",
+      "new_id": "tm:step-3-6-1-5#1",
+      "kind": "term_question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "term:step-3-6-1-5#2",
+      "new_id": "tm:step-3-6-1-5#2",
+      "kind": "term_question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "term:step-3-6-1-5#3",
+      "new_id": "tm:step-3-6-1-5#3",
+      "kind": "term_question",
+      "book": "veterinary/clinical-podiatry-and-foot-care"
+    },
+    {
+      "legacy_id": "term:step-3-7-1-4#0",
+      "new_id": "tm:step-3-7-1-4#0",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-7-1-4#1",
+      "new_id": "tm:step-3-7-1-4#1",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-7-1-4#2",
+      "new_id": "tm:step-3-7-1-4#2",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-7-1-4#3",
+      "new_id": "tm:step-3-7-1-4#3",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-8-1-4#0",
+      "new_id": "tm:step-3-8-1-4#0",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-8-1-4#1",
+      "new_id": "tm:step-3-8-1-4#1",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-8-1-4#2",
+      "new_id": "tm:step-3-8-1-4#2",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-8-1-4#3",
+      "new_id": "tm:step-3-8-1-4#3",
+      "kind": "term_question",
+      "book": "veterinary/chemical-immobilization-and-anesthesia"
+    },
+    {
+      "legacy_id": "term:step-3-9-1-5#0",
+      "new_id": "tm:step-3-9-1-5#0",
+      "kind": "term_question",
+      "book": "anatomy/digestive-system-macroanatomy-and-vascularization"
+    },
+    {
+      "legacy_id": "term:step-3-9-1-5#1",
+      "new_id": "tm:step-3-9-1-5#1",
+      "kind": "term_question",
+      "book": "anatomy/digestive-system-macroanatomy-and-vascularization"
+    },
+    {
+      "legacy_id": "term:step-3-9-1-5#2",
+      "new_id": "tm:step-3-9-1-5#2",
+      "kind": "term_question",
+      "book": "anatomy/digestive-system-macroanatomy-and-vascularization"
+    },
+    {
+      "legacy_id": "term:step-3-9-1-5#3",
+      "new_id": "tm:step-3-9-1-5#3",
+      "kind": "term_question",
+      "book": "anatomy/digestive-system-macroanatomy-and-vascularization"
+    },
+    {
+      "legacy_id": "term:step-4-1-1-3#0",
+      "new_id": "tm:step-4-1-1-3#0",
+      "kind": "term_question",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "term:step-4-1-1-3#1",
+      "new_id": "tm:step-4-1-1-3#1",
+      "kind": "term_question",
+      "book": "taxonomy/proboscidea-evolution-and-phylogeny"
+    },
+    {
+      "legacy_id": "term:step-4-4-1-3#0",
+      "new_id": "tm:step-4-4-1-3#0",
+      "kind": "term_question",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-4-4-1-3#1",
+      "new_id": "tm:step-4-4-1-3#1",
+      "kind": "term_question",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-4-4-1-3#2",
+      "new_id": "tm:step-4-4-1-3#2",
+      "kind": "term_question",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-4-5-1-5#0",
+      "new_id": "tm:step-4-5-1-5#0",
+      "kind": "term_question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "term:step-4-5-1-5#1",
+      "new_id": "tm:step-4-5-1-5#1",
+      "kind": "term_question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "term:step-4-5-1-5#2",
+      "new_id": "tm:step-4-5-1-5#2",
+      "kind": "term_question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "term:step-4-5-1-5#3",
+      "new_id": "tm:step-4-5-1-5#3",
+      "kind": "term_question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "term:step-4-6-1-4#0",
+      "new_id": "tm:step-4-6-1-4#0",
+      "kind": "term_question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "term:step-4-6-1-4#1",
+      "new_id": "tm:step-4-6-1-4#1",
+      "kind": "term_question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "term:step-4-6-1-4#2",
+      "new_id": "tm:step-4-6-1-4#2",
+      "kind": "term_question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "term:step-4-6-1-4#3",
+      "new_id": "tm:step-4-6-1-4#3",
+      "kind": "term_question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "term:step-4-7-1-4#0",
+      "new_id": "tm:step-4-7-1-4#0",
+      "kind": "term_question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "term:step-4-7-1-4#1",
+      "new_id": "tm:step-4-7-1-4#1",
+      "kind": "term_question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "term:step-4-7-1-4#2",
+      "new_id": "tm:step-4-7-1-4#2",
+      "kind": "term_question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "term:step-4-7-1-4#3",
+      "new_id": "tm:step-4-7-1-4#3",
+      "kind": "term_question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "term:step-4-8-1-4#0",
+      "new_id": "tm:step-4-8-1-4#0",
+      "kind": "term_question",
+      "book": "conservation/translocation-reintroduction-and-metapopulations"
+    },
+    {
+      "legacy_id": "term:step-4-8-1-4#1",
+      "new_id": "tm:step-4-8-1-4#1",
+      "kind": "term_question",
+      "book": "conservation/translocation-reintroduction-and-metapopulations"
+    },
+    {
+      "legacy_id": "term:step-4-8-1-4#2",
+      "new_id": "tm:step-4-8-1-4#2",
+      "kind": "term_question",
+      "book": "conservation/translocation-reintroduction-and-metapopulations"
+    },
+    {
+      "legacy_id": "term:step-4-8-1-4#3",
+      "new_id": "tm:step-4-8-1-4#3",
+      "kind": "term_question",
+      "book": "conservation/translocation-reintroduction-and-metapopulations"
+    },
+    {
+      "legacy_id": "term:step-5-25-1-5#0",
+      "new_id": "tm:step-5-25-1-5#0",
+      "kind": "term_question",
+      "book": "cognition/cognitive-architecture-and-self-awareness"
+    },
+    {
+      "legacy_id": "term:step-5-25-1-5#1",
+      "new_id": "tm:step-5-25-1-5#1",
+      "kind": "term_question",
+      "book": "cognition/cognitive-architecture-and-self-awareness"
+    },
+    {
+      "legacy_id": "term:step-5-25-1-5#2",
+      "new_id": "tm:step-5-25-1-5#2",
+      "kind": "term_question",
+      "book": "cognition/cognitive-architecture-and-self-awareness"
+    },
+    {
+      "legacy_id": "term:step-5-25-1-5#3",
+      "new_id": "tm:step-5-25-1-5#3",
+      "kind": "term_question",
+      "book": "cognition/cognitive-architecture-and-self-awareness"
+    },
+    {
+      "legacy_id": "term:step-5-26-1-5#0",
+      "new_id": "tm:step-5-26-1-5#0",
+      "kind": "term_question",
+      "book": "cognition/cooperation-and-problem-solving"
+    },
+    {
+      "legacy_id": "term:step-5-26-1-5#1",
+      "new_id": "tm:step-5-26-1-5#1",
+      "kind": "term_question",
+      "book": "cognition/cooperation-and-problem-solving"
+    },
+    {
+      "legacy_id": "term:step-5-26-1-5#2",
+      "new_id": "tm:step-5-26-1-5#2",
+      "kind": "term_question",
+      "book": "cognition/cooperation-and-problem-solving"
+    },
+    {
+      "legacy_id": "term:step-5-26-1-5#3",
+      "new_id": "tm:step-5-26-1-5#3",
+      "kind": "term_question",
+      "book": "cognition/cooperation-and-problem-solving"
+    },
+    {
+      "legacy_id": "term:step-5-27-1-5#0",
+      "new_id": "tm:step-5-27-1-5#0",
+      "kind": "term_question",
+      "book": "cognition/empathy-and-mourning-rituals"
+    },
+    {
+      "legacy_id": "term:step-5-27-1-5#1",
+      "new_id": "tm:step-5-27-1-5#1",
+      "kind": "term_question",
+      "book": "cognition/empathy-and-mourning-rituals"
+    },
+    {
+      "legacy_id": "term:step-5-27-1-5#2",
+      "new_id": "tm:step-5-27-1-5#2",
+      "kind": "term_question",
+      "book": "cognition/empathy-and-mourning-rituals"
+    },
+    {
+      "legacy_id": "term:step-5-27-1-5#3",
+      "new_id": "tm:step-5-27-1-5#3",
+      "kind": "term_question",
+      "book": "cognition/empathy-and-mourning-rituals"
+    },
+    {
+      "legacy_id": "term:step-5-28-1-5#0",
+      "new_id": "tm:step-5-28-1-5#0",
+      "kind": "term_question",
+      "book": "cognition/spatial-cognition-mental-maps-and-navigation"
+    },
+    {
+      "legacy_id": "term:step-5-28-1-5#1",
+      "new_id": "tm:step-5-28-1-5#1",
+      "kind": "term_question",
+      "book": "cognition/spatial-cognition-mental-maps-and-navigation"
+    },
+    {
+      "legacy_id": "term:step-5-28-1-5#2",
+      "new_id": "tm:step-5-28-1-5#2",
+      "kind": "term_question",
+      "book": "cognition/spatial-cognition-mental-maps-and-navigation"
+    },
+    {
+      "legacy_id": "term:step-5-28-1-5#3",
+      "new_id": "tm:step-5-28-1-5#3",
+      "kind": "term_question",
+      "book": "cognition/spatial-cognition-mental-maps-and-navigation"
+    },
+    {
+      "legacy_id": "term:step-6-29-1-5#0",
+      "new_id": "tm:step-6-29-1-5#0",
+      "kind": "term_question",
+      "book": "ecology/feeding-ecology-nutrition-and-geophagy"
+    },
+    {
+      "legacy_id": "term:step-6-29-1-5#1",
+      "new_id": "tm:step-6-29-1-5#1",
+      "kind": "term_question",
+      "book": "ecology/feeding-ecology-nutrition-and-geophagy"
+    },
+    {
+      "legacy_id": "term:step-6-29-1-5#2",
+      "new_id": "tm:step-6-29-1-5#2",
+      "kind": "term_question",
+      "book": "ecology/feeding-ecology-nutrition-and-geophagy"
+    },
+    {
+      "legacy_id": "term:step-6-29-1-5#3",
+      "new_id": "tm:step-6-29-1-5#3",
+      "kind": "term_question",
+      "book": "ecology/feeding-ecology-nutrition-and-geophagy"
+    },
+    {
+      "legacy_id": "term:step-6-30-1-5#0",
+      "new_id": "tm:step-6-30-1-5#0",
+      "kind": "term_question",
+      "book": "ecology/climate-change-and-range-dynamics"
+    },
+    {
+      "legacy_id": "term:step-6-30-1-5#1",
+      "new_id": "tm:step-6-30-1-5#1",
+      "kind": "term_question",
+      "book": "ecology/climate-change-and-range-dynamics"
+    },
+    {
+      "legacy_id": "term:step-6-30-1-5#2",
+      "new_id": "tm:step-6-30-1-5#2",
+      "kind": "term_question",
+      "book": "ecology/climate-change-and-range-dynamics"
+    },
+    {
+      "legacy_id": "term:step-6-30-1-5#3",
+      "new_id": "tm:step-6-30-1-5#3",
+      "kind": "term_question",
+      "book": "ecology/climate-change-and-range-dynamics"
+    },
+    {
+      "legacy_id": "term:step-6-31-1-5#0",
+      "new_id": "tm:step-6-31-1-5#0",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "term:step-6-31-1-5#1",
+      "new_id": "tm:step-6-31-1-5#1",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "term:step-6-31-1-5#2",
+      "new_id": "tm:step-6-31-1-5#2",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "term:step-6-31-1-5#3",
+      "new_id": "tm:step-6-31-1-5#3",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "term:step-6-32-1-5#0",
+      "new_id": "tm:step-6-32-1-5#0",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-breakdown-syndrome"
+    },
+    {
+      "legacy_id": "term:step-6-32-1-5#1",
+      "new_id": "tm:step-6-32-1-5#1",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-breakdown-syndrome"
+    },
+    {
+      "legacy_id": "term:step-6-32-1-5#2",
+      "new_id": "tm:step-6-32-1-5#2",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-breakdown-syndrome"
+    },
+    {
+      "legacy_id": "term:step-6-32-1-5#3",
+      "new_id": "tm:step-6-32-1-5#3",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-breakdown-syndrome"
+    },
+    {
+      "legacy_id": "term:step-7-33-1-5#0",
+      "new_id": "tm:step-7-33-1-5#0",
+      "kind": "term_question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "term:step-7-33-1-5#1",
+      "new_id": "tm:step-7-33-1-5#1",
+      "kind": "term_question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "term:step-7-33-1-5#2",
+      "new_id": "tm:step-7-33-1-5#2",
+      "kind": "term_question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "term:step-7-33-1-5#3",
+      "new_id": "tm:step-7-33-1-5#3",
+      "kind": "term_question",
+      "book": "ecology/comparative-genomics-and-cancer-resistance"
+    },
+    {
+      "legacy_id": "term:step-7-34-1-5#0",
+      "new_id": "tm:step-7-34-1-5#0",
+      "kind": "term_question",
+      "book": "ethogram/inbreeding-avoidance-and-mate-choice"
+    },
+    {
+      "legacy_id": "term:step-7-34-1-5#1",
+      "new_id": "tm:step-7-34-1-5#1",
+      "kind": "term_question",
+      "book": "ethogram/inbreeding-avoidance-and-mate-choice"
+    },
+    {
+      "legacy_id": "term:step-7-34-1-5#2",
+      "new_id": "tm:step-7-34-1-5#2",
+      "kind": "term_question",
+      "book": "ethogram/inbreeding-avoidance-and-mate-choice"
+    },
+    {
+      "legacy_id": "term:step-7-34-1-5#3",
+      "new_id": "tm:step-7-34-1-5#3",
+      "kind": "term_question",
+      "book": "ethogram/inbreeding-avoidance-and-mate-choice"
+    },
+    {
+      "legacy_id": "term:step-7-36-1-5#0",
+      "new_id": "tm:step-7-36-1-5#0",
+      "kind": "term_question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "term:step-7-36-1-5#1",
+      "new_id": "tm:step-7-36-1-5#1",
+      "kind": "term_question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "term:step-7-36-1-5#2",
+      "new_id": "tm:step-7-36-1-5#2",
+      "kind": "term_question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "term:step-7-36-1-5#3",
+      "new_id": "tm:step-7-36-1-5#3",
+      "kind": "term_question",
+      "book": "conservation/ivory-trade-and-forensic-genetics"
+    },
+    {
+      "legacy_id": "term:step-8-37-1-5#0",
+      "new_id": "tm:step-8-37-1-5#0",
+      "kind": "term_question",
+      "book": "taxonomy/proboscidea-early-evolution-and-stem-groups"
+    },
+    {
+      "legacy_id": "term:step-8-37-1-5#1",
+      "new_id": "tm:step-8-37-1-5#1",
+      "kind": "term_question",
+      "book": "taxonomy/proboscidea-early-evolution-and-stem-groups"
+    },
+    {
+      "legacy_id": "term:step-8-37-1-5#2",
+      "new_id": "tm:step-8-37-1-5#2",
+      "kind": "term_question",
+      "book": "taxonomy/proboscidea-early-evolution-and-stem-groups"
+    },
+    {
+      "legacy_id": "term:step-8-37-1-5#3",
+      "new_id": "tm:step-8-37-1-5#3",
+      "kind": "term_question",
+      "book": "taxonomy/proboscidea-early-evolution-and-stem-groups"
+    },
+    {
+      "legacy_id": "term:step-8-38-1-5#0",
+      "new_id": "tm:step-8-38-1-5#0",
+      "kind": "term_question",
+      "book": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution"
+    },
+    {
+      "legacy_id": "term:step-8-38-1-5#1",
+      "new_id": "tm:step-8-38-1-5#1",
+      "kind": "term_question",
+      "book": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution"
+    },
+    {
+      "legacy_id": "term:step-8-38-1-5#2",
+      "new_id": "tm:step-8-38-1-5#2",
+      "kind": "term_question",
+      "book": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution"
+    },
+    {
+      "legacy_id": "term:step-8-38-1-5#3",
+      "new_id": "tm:step-8-38-1-5#3",
+      "kind": "term_question",
+      "book": "taxonomy/gomphotheriidae-and-amebelodontidae-evolution"
+    },
+    {
+      "legacy_id": "term:step-8-40-1-5#0",
+      "new_id": "tm:step-8-40-1-5#0",
+      "kind": "term_question",
+      "book": "taxonomy/deinotheriidae-evolution-and-functional-morphology"
+    },
+    {
+      "legacy_id": "term:step-8-40-1-5#1",
+      "new_id": "tm:step-8-40-1-5#1",
+      "kind": "term_question",
+      "book": "taxonomy/deinotheriidae-evolution-and-functional-morphology"
+    },
+    {
+      "legacy_id": "term:step-8-40-1-5#2",
+      "new_id": "tm:step-8-40-1-5#2",
+      "kind": "term_question",
+      "book": "taxonomy/deinotheriidae-evolution-and-functional-morphology"
+    },
+    {
+      "legacy_id": "term:step-8-40-1-5#3",
+      "new_id": "tm:step-8-40-1-5#3",
+      "kind": "term_question",
+      "book": "taxonomy/deinotheriidae-evolution-and-functional-morphology"
+    },
+    {
+      "legacy_id": "term:step-8-41-1-5#0",
+      "new_id": "tm:step-8-41-1-5#0",
+      "kind": "term_question",
+      "book": "taxonomy/palaeoloxodon-evolution-and-gigantism"
+    },
+    {
+      "legacy_id": "term:step-8-41-1-5#1",
+      "new_id": "tm:step-8-41-1-5#1",
+      "kind": "term_question",
+      "book": "taxonomy/palaeoloxodon-evolution-and-gigantism"
+    },
+    {
+      "legacy_id": "term:step-8-41-1-5#2",
+      "new_id": "tm:step-8-41-1-5#2",
+      "kind": "term_question",
+      "book": "taxonomy/palaeoloxodon-evolution-and-gigantism"
+    },
+    {
+      "legacy_id": "term:step-8-41-1-5#3",
+      "new_id": "tm:step-8-41-1-5#3",
+      "kind": "term_question",
+      "book": "taxonomy/palaeoloxodon-evolution-and-gigantism"
+    },
+    {
+      "legacy_id": "term:step-8-42-1-5#0",
+      "new_id": "tm:step-8-42-1-5#0",
+      "kind": "term_question",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "term:step-8-42-1-5#1",
+      "new_id": "tm:step-8-42-1-5#1",
+      "kind": "term_question",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "term:step-8-42-1-5#2",
+      "new_id": "tm:step-8-42-1-5#2",
+      "kind": "term_question",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "term:step-8-42-1-5#3",
+      "new_id": "tm:step-8-42-1-5#3",
+      "kind": "term_question",
+      "book": "taxonomy/mammuthus-evolution-and-island-dwarfism"
+    },
+    {
+      "legacy_id": "term:step-8-43-1-5#0",
+      "new_id": "tm:step-8-43-1-5#0",
+      "kind": "term_question",
+      "book": "paleontology/paleogenomics-vs-paleoproteomics-systematics"
+    },
+    {
+      "legacy_id": "term:step-8-43-1-5#1",
+      "new_id": "tm:step-8-43-1-5#1",
+      "kind": "term_question",
+      "book": "paleontology/paleogenomics-vs-paleoproteomics-systematics"
+    },
+    {
+      "legacy_id": "term:step-8-43-1-5#2",
+      "new_id": "tm:step-8-43-1-5#2",
+      "kind": "term_question",
+      "book": "paleontology/paleogenomics-vs-paleoproteomics-systematics"
+    },
+    {
+      "legacy_id": "term:step-8-43-1-5#3",
+      "new_id": "tm:step-8-43-1-5#3",
+      "kind": "term_question",
+      "book": "paleontology/paleogenomics-vs-paleoproteomics-systematics"
+    },
+    {
+      "legacy_id": "term:step-8-44-1-5#0",
+      "new_id": "tm:step-8-44-1-5#0",
+      "kind": "term_question",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-8-44-1-5#1",
+      "new_id": "tm:step-8-44-1-5#1",
+      "kind": "term_question",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-8-44-1-5#2",
+      "new_id": "tm:step-8-44-1-5#2",
+      "kind": "term_question",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-8-44-1-5#3",
+      "new_id": "tm:step-8-44-1-5#3",
+      "kind": "term_question",
+      "book": "paleontology/skeletal-paleopathology-and-biomechanics"
+    },
+    {
+      "legacy_id": "term:step-8-45-1-5#0",
+      "new_id": "tm:step-8-45-1-5#0",
+      "kind": "term_question",
+      "book": "ecology/paleoecology-and-megafaunal-extinction"
+    },
+    {
+      "legacy_id": "term:step-8-45-1-5#1",
+      "new_id": "tm:step-8-45-1-5#1",
+      "kind": "term_question",
+      "book": "ecology/paleoecology-and-megafaunal-extinction"
+    },
+    {
+      "legacy_id": "term:step-8-45-1-5#2",
+      "new_id": "tm:step-8-45-1-5#2",
+      "kind": "term_question",
+      "book": "ecology/paleoecology-and-megafaunal-extinction"
+    },
+    {
+      "legacy_id": "term:step-8-45-1-5#3",
+      "new_id": "tm:step-8-45-1-5#3",
+      "kind": "term_question",
+      "book": "ecology/paleoecology-and-megafaunal-extinction"
+    },
+    {
+      "legacy_id": "term:step-9-46-1-5#0",
+      "new_id": "tm:step-9-46-1-5#0",
+      "kind": "term_question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "term:step-9-46-1-5#2",
+      "new_id": "tm:step-9-46-1-5#2",
+      "kind": "term_question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "term:step-9-46-1-5#3",
+      "new_id": "tm:step-9-46-1-5#3",
+      "kind": "term_question",
+      "book": "conservation/human-elephant-conflict-mitigation"
+    },
+    {
+      "legacy_id": "term:step-9-47-1-5#0",
+      "new_id": "tm:step-9-47-1-5#0",
+      "kind": "term_question",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "term:step-9-47-1-5#1",
+      "new_id": "tm:step-9-47-1-5#1",
+      "kind": "term_question",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "term:step-9-47-1-5#2",
+      "new_id": "tm:step-9-47-1-5#2",
+      "kind": "term_question",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "term:step-9-47-1-5#3",
+      "new_id": "tm:step-9-47-1-5#3",
+      "kind": "term_question",
+      "book": "conservation/cites-mike-and-anti-poaching-monitoring"
+    },
+    {
+      "legacy_id": "term:step-9-48-1-5#0",
+      "new_id": "tm:step-9-48-1-5#0",
+      "kind": "term_question",
+      "book": "culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+    },
+    {
+      "legacy_id": "term:step-9-48-1-5#1",
+      "new_id": "tm:step-9-48-1-5#1",
+      "kind": "term_question",
+      "book": "culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+    },
+    {
+      "legacy_id": "term:step-9-48-1-5#2",
+      "new_id": "tm:step-9-48-1-5#2",
+      "kind": "term_question",
+      "book": "culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+    },
+    {
+      "legacy_id": "term:step-9-48-1-5#3",
+      "new_id": "tm:step-9-48-1-5#3",
+      "kind": "term_question",
+      "book": "culture/sacred-white-elephants-inbreeding-and-captive-genetics"
+    },
+    {
+      "legacy_id": "term:step-9-49-1-5#0",
+      "new_id": "tm:step-9-49-1-5#0",
+      "kind": "term_question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "term:step-9-49-1-5#1",
+      "new_id": "tm:step-9-49-1-5#1",
+      "kind": "term_question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "term:step-9-49-1-5#2",
+      "new_id": "tm:step-9-49-1-5#2",
+      "kind": "term_question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "term:step-9-49-1-5#3",
+      "new_id": "tm:step-9-49-1-5#3",
+      "kind": "term_question",
+      "book": "conservation/spatial-ecology-and-connectivity-corridors"
+    },
+    {
+      "legacy_id": "term:step-9-50-1-5#0",
+      "new_id": "tm:step-9-50-1-5#0",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "term:step-9-50-1-5#1",
+      "new_id": "tm:step-9-50-1-5#1",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "term:step-9-50-1-5#2",
+      "new_id": "tm:step-9-50-1-5#2",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "term:step-9-50-1-5#3",
+      "new_id": "tm:step-9-50-1-5#3",
+      "kind": "term_question",
+      "book": "ecology/ecosystem-engineers-and-keystone-ecology"
+    },
+    {
+      "legacy_id": "term:step-9-51-1-5#0",
+      "new_id": "tm:step-9-51-1-5#0",
+      "kind": "term_question",
+      "book": "culture/china-elephant-retreat-and-environmental-history"
+    },
+    {
+      "legacy_id": "term:step-9-51-1-5#1",
+      "new_id": "tm:step-9-51-1-5#1",
+      "kind": "term_question",
+      "book": "culture/china-elephant-retreat-and-environmental-history"
+    },
+    {
+      "legacy_id": "term:step-9-51-1-5#2",
+      "new_id": "tm:step-9-51-1-5#2",
+      "kind": "term_question",
+      "book": "culture/china-elephant-retreat-and-environmental-history"
+    },
+    {
+      "legacy_id": "term:step-9-51-1-5#3",
+      "new_id": "tm:step-9-51-1-5#3",
+      "kind": "term_question",
+      "book": "culture/china-elephant-retreat-and-environmental-history"
+    },
+    {
+      "legacy_id": "thanat-empathy-01",
+      "new_id": "ex:thanat-empathy-01",
+      "kind": "question",
+      "book": "cognition/cognitive-thanatology-empathy-and-grief-rituals"
+    },
+    {
+      "legacy_id": "thanat-empathy-02",
+      "new_id": "ex:thanat-empathy-02",
+      "kind": "question",
+      "book": "cognition/cognitive-thanatology-empathy-and-grief-rituals"
+    },
+    {
+      "legacy_id": "thanat-empathy-03",
+      "new_id": "ex:thanat-empathy-03",
+      "kind": "question",
+      "book": "cognition/cognitive-thanatology-empathy-and-grief-rituals"
+    },
+    {
+      "legacy_id": "thanat-empathy-04",
+      "new_id": "ex:thanat-empathy-04",
+      "kind": "question",
+      "book": "cognition/cognitive-thanatology-empathy-and-grief-rituals"
+    },
+    {
+      "legacy_id": "thanat-empathy-05",
+      "new_id": "ex:thanat-empathy-05",
+      "kind": "question",
+      "book": "cognition/cognitive-thanatology-empathy-and-grief-rituals"
+    },
+    {
+      "legacy_id": "thanat-empathy-06",
+      "new_id": "ex:thanat-empathy-06",
+      "kind": "question",
+      "book": "cognition/cognitive-thanatology-empathy-and-grief-rituals"
+    },
+    {
+      "legacy_id": "thanat-empathy-07",
+      "new_id": "ex:thanat-empathy-07",
+      "kind": "question",
+      "book": "cognition/cognitive-thanatology-empathy-and-grief-rituals"
+    },
+    {
+      "legacy_id": "thanat-empathy-08",
+      "new_id": "ex:thanat-empathy-08",
+      "kind": "question",
+      "book": "cognition/cognitive-thanatology-empathy-and-grief-rituals"
+    },
+    {
+      "legacy_id": "thermo-biophys-01",
+      "new_id": "ex:thermo-biophys-01",
+      "kind": "question",
+      "book": "ecology/thermoregulation-and-climate-stress-biophysics"
+    },
+    {
+      "legacy_id": "thermo-biophys-02",
+      "new_id": "ex:thermo-biophys-02",
+      "kind": "question",
+      "book": "ecology/thermoregulation-and-climate-stress-biophysics"
+    },
+    {
+      "legacy_id": "thermo-biophys-03",
+      "new_id": "ex:thermo-biophys-03",
+      "kind": "question",
+      "book": "ecology/thermoregulation-and-climate-stress-biophysics"
+    },
+    {
+      "legacy_id": "thermo-biophys-04",
+      "new_id": "ex:thermo-biophys-04",
+      "kind": "question",
+      "book": "ecology/thermoregulation-and-climate-stress-biophysics"
+    },
+    {
+      "legacy_id": "thermo-biophys-05",
+      "new_id": "ex:thermo-biophys-05",
+      "kind": "question",
+      "book": "ecology/thermoregulation-and-climate-stress-biophysics"
+    },
+    {
+      "legacy_id": "thermo-biophys-06",
+      "new_id": "ex:thermo-biophys-06",
+      "kind": "question",
+      "book": "ecology/thermoregulation-and-climate-stress-biophysics"
+    },
+    {
+      "legacy_id": "thermo-biophys-07",
+      "new_id": "ex:thermo-biophys-07",
+      "kind": "question",
+      "book": "ecology/thermoregulation-and-climate-stress-biophysics"
+    },
+    {
+      "legacy_id": "thermo-biophys-08",
+      "new_id": "ex:thermo-biophys-08",
+      "kind": "question",
+      "book": "ecology/thermoregulation-and-climate-stress-biophysics"
+    },
+    {
+      "legacy_id": "trauma-learn-01",
+      "new_id": "ex:trauma-learn-01",
+      "kind": "question",
+      "book": "ethogram/trauma-and-social-learning-breakdown"
+    },
+    {
+      "legacy_id": "trauma-learn-02",
+      "new_id": "ex:trauma-learn-02",
+      "kind": "question",
+      "book": "ethogram/trauma-and-social-learning-breakdown"
+    },
+    {
+      "legacy_id": "trauma-learn-03",
+      "new_id": "ex:trauma-learn-03",
+      "kind": "question",
+      "book": "ethogram/trauma-and-social-learning-breakdown"
+    },
+    {
+      "legacy_id": "trauma-learn-04",
+      "new_id": "ex:trauma-learn-04",
+      "kind": "question",
+      "book": "ethogram/trauma-and-social-learning-breakdown"
+    },
+    {
+      "legacy_id": "trauma-learn-05",
+      "new_id": "ex:trauma-learn-05",
+      "kind": "question",
+      "book": "ethogram/trauma-and-social-learning-breakdown"
+    },
+    {
+      "legacy_id": "trauma-learn-06",
+      "new_id": "ex:trauma-learn-06",
+      "kind": "question",
+      "book": "ethogram/trauma-and-social-learning-breakdown"
+    },
+    {
+      "legacy_id": "trauma-learn-07",
+      "new_id": "ex:trauma-learn-07",
+      "kind": "question",
+      "book": "ethogram/trauma-and-social-learning-breakdown"
+    },
+    {
+      "legacy_id": "trauma-learn-08",
+      "new_id": "ex:trauma-learn-08",
+      "kind": "question",
+      "book": "ethogram/trauma-and-social-learning-breakdown"
+    },
+    {
+      "legacy_id": "war-eleph-01",
+      "new_id": "ex:war-eleph-01",
+      "kind": "question",
+      "book": "culture/war-elephants-history-tactics-and-veterinary"
+    },
+    {
+      "legacy_id": "war-eleph-02",
+      "new_id": "ex:war-eleph-02",
+      "kind": "question",
+      "book": "culture/war-elephants-history-tactics-and-veterinary"
+    },
+    {
+      "legacy_id": "war-eleph-03",
+      "new_id": "ex:war-eleph-03",
+      "kind": "question",
+      "book": "culture/war-elephants-history-tactics-and-veterinary"
+    },
+    {
+      "legacy_id": "war-eleph-04",
+      "new_id": "ex:war-eleph-04",
+      "kind": "question",
+      "book": "culture/war-elephants-history-tactics-and-veterinary"
+    },
+    {
+      "legacy_id": "war-eleph-05",
+      "new_id": "ex:war-eleph-05",
+      "kind": "question",
+      "book": "culture/war-elephants-history-tactics-and-veterinary"
+    },
+    {
+      "legacy_id": "war-eleph-06",
+      "new_id": "ex:war-eleph-06",
+      "kind": "question",
+      "book": "culture/war-elephants-history-tactics-and-veterinary"
+    },
+    {
+      "legacy_id": "war-eleph-07",
+      "new_id": "ex:war-eleph-07",
+      "kind": "question",
+      "book": "culture/war-elephants-history-tactics-and-veterinary"
+    },
+    {
+      "legacy_id": "war-eleph-08",
+      "new_id": "ex:war-eleph-08",
+      "kind": "question",
+      "book": "culture/war-elephants-history-tactics-and-veterinary"
+    }
+  ]
+}

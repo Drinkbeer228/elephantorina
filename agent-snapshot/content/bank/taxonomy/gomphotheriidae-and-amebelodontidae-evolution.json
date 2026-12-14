@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+  "exercises": [
+    {
+      "id": "ex:step-8-38-1-4",
+      "legacy_ids": [
+        "step-8-38-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-38-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какое геологическое событие раннего миоцена (~19–18 млн лет назад) вызвало первую глобальную миграцию хоботных за пределы Африки в Евразию и Америку?",
+      "options": [
+        "Закрытие океана Тетис и формирование сухопутного моста Gomphothere Land Bridge из-за столкновения Афро-Аравии с Евразией",
+        "Падение астероида на территории современного Египта",
+        "Образование Панамского перешейка между Северной и Южной Америкой",
+        "Полное замерзание Северного Ледовитого океана"
+      ],
+      "correct_index": 0,
+      "explanation": "Столкновение Афро-Аравийской плиты с Евразией около 19–18 млн лет назад закрыло океан Тетис и создало Gomphothere Land Bridge, открыв путь для расселения Gomphotheriidae и Deinotheriidae.",
+      "option_notes": [
+        null,
+        "Неверно! Падение астероида не имело места в раннем миоцене.",
+        "Неверно! Панамский перешеек сформировался значительно позже, в плиоцене (~3 млн лет назад).",
+        "Неверно! Замерзание Арктики не связано с миоценовым выходом хоботных из Африки."
+      ]
+    },
+    {
+      "id": "ex:step-8-38-1-6",
+      "legacy_ids": [
+        "step-8-38-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-38-1"
+      },
+      "type": "case_decision",
+      "title": "Палеонтологический симулятор: Анализ зубного аппарата миоценового гомфотерия",
+      "subject": {
+        "name": "Ископаемый моляр из отложений миоцена Анатолии",
+        "age": 2026,
+        "role": "Определение экологической ниши и типа питания вымершего вида"
+      },
+      "situation": "На раскопках в Турции найден крупный моляр с тремя поперечными гребнями (трилофодонтия), низким уровнем коронки (брахиодонтия) и отсутствием цемента между гребнями. Анализ изотопов показывает δ¹³C = -12‰ (C₃-растительность). Палеонтолог-любитель заявляет, что этот слон жил в открытой степи и питался исключительно сухими злаками. Каково правильное научное заключение?",
+      "options": [
+        {
+          "text": "Согласиться: трилофодонтные моляры предназначены строго для перетирания сухих злаков",
+          "correct": false,
+          "feedback": "Ошибка! Низкокорончатые брахиодонтные зубы без цемента быстро стерлись бы от злаков и песка."
+        },
+        {
+          "text": "Опровергнуть! Сочетание брахиодонтии, отсутствия цемента и изотопной подписи C₃ указывает на лесного фуражира, питавшегося мягкой листвой и ветками деревьев",
+          "correct": true,
+          "feedback": "Научно верно! Брахиодонтные трилофодонтные зубы и изотопный профиль C₃ характерны для лесных обитателей раннего миоцена."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-8-38-1-5#0",
+      "legacy_ids": [
+        "step-8-38-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-38-1"
+      },
+      "term": "Gomphothere Land Bridge",
+      "definition": "Сухопутный палеогеографический мост между Африкой и Евразией (~19–18 млн лет), запустивший глобальное расселение Proboscidea."
+    },
+    {
+      "id": "tm:step-8-38-1-5#1",
+      "legacy_ids": [
+        "step-8-38-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-38-1"
+      },
+      "term": "Гипсодонтия (Hypsodonty)",
+      "definition": "Высококорончатые зубы с толстым цементом для перетирания жестких степных злаков (C₄-растительности)."
+    },
+    {
+      "id": "tm:step-8-38-1-5#2",
+      "legacy_ids": [
+        "step-8-38-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-38-1"
+      },
+      "term": "Трилофодонтия",
+      "definition": "Строение моляров с 3 поперечными эмалевыми гребнями, характерное для базовых миоценовых гомфотериев."
+    },
+    {
+      "id": "tm:step-8-38-1-5#3",
+      "legacy_ids": [
+        "step-8-38-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-38-1"
+      },
+      "term": "Гравипортальный скелет",
+      "definition": "Столбчатая анатомия конечностей для эффективного удержания гигантской массы тела без перерасхода энергии."
+    }
+  ]
+}

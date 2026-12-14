@@ -1,0 +1,514 @@
+{
+  "lesson": {
+    "id": "lsn:slon-3-6",
+    "interleave": true,
+    "title": "Кормление в неволе: сено, ветки, головоломки",
+    "review": {
+      "status": "draft",
+      "notes": "Волна 6, этап 3 (анатомия и физиология). Собран из eaza-2020-bpg, fowler-mikota-2006-bms (гл. 5, 6), byrne-bates-2009-cognition. Без дублирования lsn:slon-3-4 (брожение/микробиом) и lsn:slon-6-5 (когнитивные тесты)."
+    },
+    "intro_cards": [
+      {
+        "heading": "Грубый корм как основа рациона в неволе",
+        "body": "В природе слоны тратят 50–75% суточного времени на поиск корма, поедая более 100 видов растений. По руководству EAZA (2020) основой рациона в неволе должны быть трава, сено и ветки — не менее 80% сухого вещества, тогда как доля гранулированных концентратов не должна превышать ~20%. Чтобы избежать перекорма при постоянном доступе к корму, сено должно быть низкой питательной ценности, позднего укоса (сырой протеин 5–8%, НДК 60–70%, КДК 40–50%). В обзоре 17 зоопарков США (56 слонов) слоны получали в среднем 50 кг сухого вещества в сутки, где сено составляло 40–80%."
+      },
+      {
+        "heading": "Опасность фруктов, хлеба и избытка концентратов",
+        "body": "Главные болезни питания слонов в неволе — ожирение и колики. Избыток веса повышает риск поражения стоп и суставов, нарушений обмена веществ, бесплодия, перегрева и тяжёлых родов с гибелью матери и телёнка. В 13 зоопарках Нидерландов избыток концентратов вызвал частую диарею и ожирение. По стандартам EAZA зерно, хлеб, сладкие фрукты и маловолокнистые гранулы нельзя давать в значимых объёмах: овощей и фруктов дают менее 1 кг в сутки, заменяя сладкие плоды листовой зеленью при тренинге, а крупные фрукты режут во избежание удушья."
+      },
+      {
+        "heading": "Ветки, головоломки и ночной режим кормления",
+        "body": "Веточный корм (ветви, побеги, брёвна, а зимой вечнозелёные растения) обязателен круглый год: он продлевает кормёжку и полезен для зубов. Чтобы стимулировать ходьбу и работу хобота, корм рассыпают по траве, закапывают в песок или прячут в подвесные трубы с отверстиями и переплетённые пожарные шланги. Как отмечают Бирн и Бейтс (2009), слоны естественно модифицируют ветки и лучше всего проявляют навыки в задачах, опирающихся на их природное поведение. Вечером корм закладывают заранее, но с 00:00 до 06:00 пищу не добавляют, чтобы шум не нарушал сон."
+      },
+      {
+        "heading": "Потребность в воде и гигиена поилок",
+        "body": "В дикой природе африканские слоны иногда пьют лишь раз в двое суток, однако в зоопарках чистая питьевая вода должна быть доступна постоянно. Чтобы слоны не загрязняли её кормом и помётом, Фаулер и Микота рекомендуют поднимать поилки минимум на 0,6 м (2 фута) над полом или выносить их за ограждение в пределах досягаемости хобота. Поилки с поплавковым клапаном должны вмещать не менее 7,6 л (один хобот воды), заполняться примерно за 30 секунд и регулярно осушаться для мытья и дезинфекции."
+      }
+    ],
+    "source_ids": [
+      "src:guide/eaza-2020-bpg",
+      "src:vet/fowler-mikota-2006-bms",
+      "src:ethology/byrne-bates-2009-cognition"
+    ],
+    "exercise_ids": [
+      "ex:slon-3-6-01",
+      "ex:slon-3-6-02",
+      "ex:slon-3-6-03",
+      "ex:slon-3-6-04",
+      "ex:slon-3-6-05",
+      "ex:slon-3-6-06"
+    ],
+    "exercise_support": {
+      "ex:slon-3-6-01": [
+        {
+          "card": 0,
+          "quote": "По руководству EAZA (2020) основой рациона в неволе должны быть трава, сено и ветки — не менее 80% сухого вещества, тогда как доля гранулированных концентратов не должна превышать ~20%. Чтобы избежать перекорма при постоянном доступе к корму, сено должно быть низкой питательной ценности, позднего укоса (сырой протеин 5–8%, НДК 60–70%, КДК 40–50%)."
+        }
+      ],
+      "ex:slon-3-6-02": [
+        {
+          "card": 1,
+          "quote": "Избыток веса повышает риск поражения стоп и суставов, нарушений обмена веществ, бесплодия, перегрева и тяжёлых родов с гибелью матери и телёнка."
+        },
+        {
+          "card": 1,
+          "quote": "овощей и фруктов дают менее 1 кг в сутки, заменяя сладкие плоды листовой зеленью при тренинге"
+        }
+      ],
+      "ex:slon-3-6-03": [
+        {
+          "card": 2,
+          "quote": "Веточный корм (ветви, побеги, брёвна, а зимой вечнозелёные растения) обязателен круглый год: он продлевает кормёжку и полезен для зубов."
+        }
+      ],
+      "ex:slon-3-6-04": [
+        {
+          "card": 2,
+          "quote": "корм рассыпают по траве, закапывают в песок или прячут в подвесные трубы с отверстиями и переплетённые пожарные шланги. Как отмечают Бирн и Бейтс (2009), слоны естественно модифицируют ветки и лучше всего проявляют навыки в задачах, опирающихся на их природное поведение."
+        }
+      ],
+      "ex:slon-3-6-05": [
+        {
+          "card": 2,
+          "quote": "Вечером корм закладывают заранее, но с 00:00 до 06:00 пищу не добавляют, чтобы шум не нарушал сон."
+        }
+      ],
+      "ex:slon-3-6-06": [
+        {
+          "card": 3,
+          "quote": "поднимать поилки минимум на 0,6 м (2 фута) над полом или выносить их за ограждение в пределах досягаемости хобота. Поилки с поплавковым клапаном должны вмещать не менее 7,6 л (один хобот воды), заполняться примерно за 30 секунд и регулярно осушаться для мытья и дезинфекции."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-3-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "2.2.1 Basic Diet: forage (grass, hay, browse) minimum 80% total DM, pellets <=~20% DM; low nutritional quality late-cut hay (CP 5-8%, NDF 60-70%, ADF 40-50%)",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "ch. 5, 6: US survey 17 zoos (56 elephants) avg 50 kg DM/day, hay 40-80% DM; lower nutrient quality hay better overall",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Какое соотношение грубых кормов и концентратов рекомендует EAZA (2020) и какое сено подходит слонам лучше всего?",
+      "options": [
+        "Не менее 80% гранул и не более 20% сена; оптимально молодое люцерновое сено раннего укоса",
+        "Не менее 80% грубых кормов (сухое вещество) и до 20% гранул; сено позднего укоса с низкой калорийностью",
+        "Равные доли по 50% зерна и свежего клевера при полном отказе от грубых стеблей",
+        "Около 30% сена и 70% сладких фруктов с концентратами для поддержания высокой энергии"
+      ],
+      "correct_index": 1,
+      "explanation": "По стандарту EAZA (2020) трава, сено и ветки должны составлять минимум 80% сухого вещества рациона, а гранулы — не более ~20%. Сено выбирают низкопитательное и позднего укоса (протеин 5–8%, НДК 60–70%), чтобы избежать ожирения.",
+      "option_notes": [
+        "Такая доля концентратов и молодое питательное сено вызывают тяжёлое ожирение и диарею.",
+        null,
+        "Зерно и высокопитательные корма не должны заменять грубую клетчатку.",
+        "Именно грубые корма, а не фрукты и концентраты, являются основой рациона."
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "2.2.1 & Diet monitoring: obesity and colic major problems; fruits/veg <1 kg/elephant/day; replace high-sugar fruits with leafy greens; dystocia, foot/joint lesions",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "ch. 6: Dutch zoos diarrhea & obesity from excess concentrates; obesity infertility & hyperthermia; whole oranges choking",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Почему сладкие фрукты, хлеб и избыток концентратов опасны для слонов в неволе и как их ограничивает EAZA?",
+      "options": [
+        "Они не перевариваются вообще и выходят неизменёнными, вызывая лишь лёгкий запор",
+        "Они полезны как основа тренинга до 15 кг в сутки, если запивать их холодной водой",
+        "Они вызывают резкий рост бивней и агрессию, поэтому их дают только молодым самцам",
+        "Они ведут к ожирению, коликам, диарее и проблемам при родах; норма плодов — менее 1 кг в сутки"
+      ],
+      "correct_index": 3,
+      "explanation": "Легкоусвояемые углеводы (хлеб, фрукты, зерно, лишние гранулы) вызывают ожирение (риск для стоп, суставов, фертильности и родов), диарею и колики. EAZA ограничивает плоды и овощи <1 кг/сутки и советует заменять сладкие фрукты листовой зеленью.",
+      "option_notes": [
+        "Проблема как раз в слишком быстрой ферментации и избытке легкоусвояемой энергии.",
+        "Даже небольшие порции сладких фруктов резко повышают калорийность и формируют вредную пищевую привычку.",
+        "Прямая связь с ростом бивней отсутствует; опасность — в метаболизме, ЖКТ и ожирении.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "2.2.1 Browse: essential nutritionally and behaviourally; fed daily throughout the year (twigs, branches, logs; evergreens/conifers in winter); increases foraging time and dental health",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем в рацион слонов в зоопарке круглогодично включают веточный корм (ветки, побеги, брёвна)?",
+      "options": [
+        "Он продлевает время кормёжки и поддерживает здоровье зубов, в том числе зимой за счёт хвойных",
+        "Он заменяет питьевую воду зимой, полностью избавляя от необходимости ставить поилки",
+        "Он нужен только летом как украшение вольера, а зимой от веток полностью отказываются",
+        "Он заменяет все витаминно-минеральные добавки и позволяет убрать из рациона сено"
+      ],
+      "correct_index": 0,
+      "explanation": "По руководству EAZA (2020) веточный корм должен выдаваться ежедневно весь год (включая голые ветви, вечнозелёные и хвойные породы зимой): он увеличивает время добывания пищи и приносит пользу здоровью зубов.",
+      "option_notes": [
+        null,
+        "Доступ к чистой питьевой воде обязателен в любое время года.",
+        "EAZA прямо требует плана круглогодичной заготовки веток, включая зимние месяцы.",
+        "Веточный корм дополняет сено и траву, но не отменяет сбалансированный базовый рацион."
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Enrichment table: hanging tubes with holes, fire hose weaver, scatter feed, bury food in sand to stimulate trunk use, walking, digging",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "Branch modification (fly switches) & Conclusions: tests based on natural wild abilities yield strongest positive results",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Какие приёмы обогащения кормлением и когнитивный принцип Бирна и Бейтса (2009) помогают занять слона в вольере?",
+      "options": [
+        "Выдача всей суточной порции в одной низкой миске у входа для экономии времени киперов",
+        "Обучение слонов работе с компьютерным джойстиком вместо поиска растительного корма",
+        "Разбрасывание, закапывание и подвесные кормушки-головоломки, опирающиеся на природные навыки",
+        "Полная замена грубого сена на сладкие шарики, спрятанные только в бетонных углах"
+      ],
+      "correct_index": 2,
+      "explanation": "EAZA рекомендует подвесные трубы, плетёные пожарные шланги, разбрасывание и закапывание корма в песок для стимуляции ходьбы, копания и работы хоботом; это согласуется с выводом Бирна и Бейтса (2009) о пользе задач, близких к природному поведению.",
+      "option_notes": [
+        "Единая куча у пола быстро загрязняется и не стимулирует ни ходьбу, ни поиск корма.",
+        "Искусственные лабораторные задания хуже раскрывают способности слонов, чем природные манипуляции.",
+        null,
+        "Сладкие приманки в больших объёмах провоцируют ожирение и колики."
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "2.2.1 Feeding: complex feeding opportunities throughout day and night; no extra food added between midnight and 6.00 am to avoid sleep disturbance with noise",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Какое правило ночного кормления устанавливает руководство EAZA (2020) для защиты сна слонов?",
+      "options": [
+        "Кормушки полностью убирают в 18:00, запрещая слонам есть до 09:00 следующего утра",
+        "В период с 00:00 до 06:00 дополнительный корм не подкладывают, чтобы шум не будил слонов",
+        "Ночью дежурный кипер каждые два часа завозит в зал свежие ветки с громким сигналом",
+        "Единственный приём пищи в сутки переносят строго на интервал с 02:00 до 04:00 ночи"
+      ],
+      "correct_index": 1,
+      "explanation": "EAZA (2020) требует обеспечивать слонов кормом на вечер и раннее утро заранее, но не добавлять новую пищу между полуночью и 06:00 утра, чтобы шум персонала или механизмов не нарушал основной период сна.",
+      "option_notes": [
+        "Слоны должны иметь доступ к сену круглосуточно; запрещено лишь шумное пополнение корма ночью.",
+        null,
+        "Шумное добавление корма в это окно прямо запрещено стандартом EAZA.",
+        "Кормление должно быть распределено на весь день и ночь, а не сведено к ночному окну."
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "ch. 5: clean potable water at all times; elevated at least 0.6 m (2 ft) off floor or outside enclosure; min 7.6 l (2 gal) per trunkful, refill ~30 sec; regular cleaning/disinfection",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Как по рекомендациям Фаулера и Микоты (гл. 5) должны быть устроены поилки в вольере для поддержания чистоты воды?",
+      "options": [
+        "Неглубокие напольные лотки на уровне пола без слива, куда удобно сбрасывать сено",
+        "Открытые канавы с непрерывным сбросом воды в канализацию без поплавкового клапана",
+        "Закрытые краны, которые кипер включает вручную лишь один раз в двое суток",
+        "Поднятые минимум на 0,6 м (или вынесенные за решётку) чаши от 7,6 л с пополнением за ~30 с"
+      ],
+      "correct_index": 3,
+      "explanation": "Чтобы слоны не загрязняли воду кормом и фекалиями, поилку поднимают минимум на 0,6 м над полом (или ставят за оградой в пределах досягаемости хобота). Чаша с поплавковым клапаном вмещает от 7,6 л (один хобот воды), наполняется за ~30 с и легко моется.",
+      "option_notes": [
+        "Напольные лотки моментально загрязняются мочой, помётом и остатками сена.",
+        "Постоянно текущая вода признана расточительной и неэкологичной; нужен поплавковый ограничитель.",
+        "В неволе чистая питьевая вода должна быть доступна постоянно.",
+        null
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-3-6",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Captive Feeding: Hay, Browse, and Puzzles",
+        "cards": [
+          {
+            "heading": "Forage as the Foundation of Captive Diets",
+            "body": "Wild elephants spend 50–75% of their daily activity budget foraging on over 100 plant species. Under EAZA (2020) guidelines, grass, hay, and browse must form at least 80% of total dry matter (DM), while concentrate pellets should not exceed ~20%. To prevent obesity during ad libitum feeding, hay should be late-cut and low in nutritional quality (5–8% crude protein, 60–70% NDF, 40–50% ADF). Across 17 U.S. zoos (56 elephants), intake averaged 50 kg DM daily, with hay providing 40–80%."
+          },
+          {
+            "heading": "Why Fruits, Bread, and Excess Concentrates Harm",
+            "body": "Obesity and colic are the leading nutrition-related health problems in captive elephants. Excess weight increases foot and joint lesions, metabolic disorders, infertility, hyperthermia, and dystocia causing cow and calf death. In 13 Dutch zoos, excessive concentrates caused frequent diarrhea and obesity. EAZA standards advise against significant grains, bread, sweet fruits, or low-fiber pellets: produce must stay below 1 kg per elephant daily, swapping sugary fruits for leafy greens in training and chopping large items to prevent choking."
+          },
+          {
+            "heading": "Browse, Puzzle Feeders, and Nighttime Rules",
+            "body": "Daily browse—twigs, branches, logs, and winter evergreens—is essential year-round to extend foraging time and support dental health. To stimulate walking and trunk use, food is scattered on grass, buried in sand, or placed in hanging perforated tubes and woven fire-hose feeders. As Byrne and Bates (2009) note, elephants naturally modify branches and perform best on tasks grounded in wild behavior. Evening rations are stocked ahead, but no extra food is added between 00:00 and 06:00 to avoid disturbing sleep."
+          },
+          {
+            "heading": "Water Requirements and Drinker Hygiene",
+            "body": "Although wild African elephants may drink only every other day, clean potable water must be continuously available in captivity. To prevent contamination by food or feces, Fowler and Mikota recommend elevating water basins at least 0.6 m (2 ft) off the floor or placing them outside the enclosure within trunk reach. Float-controlled basins should hold at least 7.6 L (2 gal) for a single trunkful, refill within roughly 30 seconds, and drain easily for regular cleaning and disinfection."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What forage-to-pellet ratio does EAZA (2020) recommend, and what hay quality suits elephants best?",
+        "options": [
+          "At least 80% pellets and up to 20% hay, ideally soft early-cut alfalfa hay",
+          "At least 80% forage (dry matter) and up to 20% pellets, using late-cut low-energy hay",
+          "Equal 50% shares of grain and fresh clover with no coarse woody stems",
+          "About 30% hay and 70% sweet fruits plus concentrates to sustain high energy"
+        ],
+        "explanation": "EAZA (2020) specifies at least 80% of total dry matter from grass, hay, and browse, with pellets at no more than ~20%. Late-cut, low-nutrient hay (5–8% crude protein, 60–70% NDF) prevents excessive calorie intake.",
+        "option_notes": [
+          "High concentrate ratios and rich early-cut hay promote obesity and diarrhea.",
+          null,
+          "Grains and rich feeds must never replace fibrous roughage.",
+          "Coarse forage—not fruit or concentrates—must form the dietary staple."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are sugary fruits, bread, and excess concentrates harmful to captive elephants, and how does EAZA restrict produce?",
+        "options": [
+          "They pass through completely undigested without any impact beyond mild constipation",
+          "They make ideal training staples up to 15 kg daily when washed down with cold water",
+          "They accelerate tusk growth and aggression, so only young bulls should receive them",
+          "They drive obesity, colic, diarrhea, and dystocia; produce is capped below 1 kg daily"
+        ],
+        "explanation": "Readily digestible carbohydrates (bread, fruit, grain, excess pellets) cause obesity—raising risks of foot/joint lesions, infertility, and dystocia—plus diarrhea and colic. EAZA caps produce under 1 kg/day and favors leafy greens for training.",
+        "option_notes": [
+          "The danger lies precisely in rapid fermentation and excess digestible energy.",
+          "Even small amounts of sugary fruit add excess calories and create hard-to-reverse conditioning.",
+          "They do not drive tusk growth; the hazards involve GI upset, metabolic disease, and obesity.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is browse (twigs, branches, and logs) included daily year-round in captive elephant diets?",
+        "options": [
+          "It extends foraging time and benefits dental health, using evergreens or conifers in winter",
+          "It replaces drinking water in winter so water basins can be removed completely",
+          "It serves only as summer enclosure decor and is dropped completely during winter",
+          "It replaces all vitamin-mineral supplements and eliminates the need for grass hay"
+        ],
+        "explanation": "EAZA (2020) mandates daily browse year-round (including leafless twigs, evergreens, and conifers in winter) because it lengthens foraging time and supports dental health.",
+        "option_notes": [
+          null,
+          "Clean drinking water must remain available year-round.",
+          "EAZA explicitly requires a year-round browse plan covering winter months.",
+          "Browse complements hay and grass rather than replacing the balanced base diet."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which feeding enrichment methods and cognitive principle from Byrne & Bates (2009) best engage captive elephants?",
+        "options": [
+          "Dumping the entire daily ration in one low trough near the gate to save keeper time",
+          "Training elephants to operate computer joysticks instead of searching for plant food",
+          "Scatter feeding, burying food, and hanging puzzle feeders aligned with natural wild skills",
+          "Replacing coarse hay entirely with sweet treats hidden strictly in concrete corners"
+        ],
+        "explanation": "EAZA recommends hanging perforated tubes, fire-hose weavers, scatter feeding, and burying food in sand to promote walking, digging, and trunk manipulation—aligning with Byrne & Bates (2009) on natural-behavior tasks.",
+        "option_notes": [
+          "A single ground pile soils quickly and fails to encourage walking or foraging.",
+          "Arbitrary lab tasks reveal less than tasks built on natural foraging manipulations.",
+          null,
+          "Large amounts of sweet treats cause obesity and colic."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What nighttime feeding rule does EAZA (2020) set to protect elephant sleep?",
+        "options": [
+          "Remove all feeders at 18:00 and forbid any eating until 09:00 the next morning",
+          "Add no extra food between 00:00 and 06:00 so noise does not disturb main sleep",
+          "Have night keepers deliver fresh branches with loud alarms every two hours",
+          "Schedule the sole daily meal strictly between 02:00 and 04:00 in the morning"
+        ],
+        "explanation": "EAZA (2020) requires stocking evening/early-morning food in advance while adding no extra food between midnight and 6:00 am so noise does not disrupt major sleep periods.",
+        "option_notes": [
+          "Hay should remain available continuously; only noisy nighttime restocking is avoided.",
+          null,
+          "Noisy nighttime food delivery is explicitly discouraged by EAZA.",
+          "Feeding should span day and night rather than being compressed into two night hours."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How should captive water basins be designed according to Fowler & Mikota (Ch. 5) to keep water clean?",
+        "options": [
+          "Shallow floor-level troughs without drains where hay can easily soak",
+          "Open floor channels with continuously running water and no float valve",
+          "Locked taps turned on manually by keepers only once every two days",
+          "Elevated ≥0.6 m (or placed outside bars), ≥7.6 L capacity, ~30 s float refill"
+        ],
+        "explanation": "To prevent fecal and food contamination, basins are elevated at least 0.6 m (2 ft) or placed outside the enclosure within trunk reach, hold at least 7.6 L (one trunkful), refill in ~30 s via float valves, and drain for regular disinfection.",
+        "option_notes": [
+          "Floor-level troughs are rapidly fouled with urine, feces, and wasted hay.",
+          "Continuously running water is wasteful; float-controlled basins are preferred.",
+          "Clean potable water must be available continuously in captivity.",
+          null
+        ]
+      }
+    }
+  ]
+}

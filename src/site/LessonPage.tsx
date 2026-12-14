@@ -194,7 +194,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const [wasOpen] = useState(() => !article || articleOpen(manifest.legacyBooks[article], getProgress()));
   // Выход из урока — только с подтверждением (✕, ссылки внутри урока, кнопка «назад» браузера, закрытие страницы).
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
-  const exitTo = demo ? href.practice() : href.course(course.slug, unitId);
+  const exitTo = demo ? href.home : href.course(course.slug, unitId);
   useEffect(() => {
     if (finished) return;
     history.pushState({ lessonGuard: true }, '');
@@ -216,7 +216,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const unit = course.units.find((u) => u.id === unitId)!;
   const unitTitle = locUnitTitle(unit, ov);
   const loc = review ? { text: { title: t('path.reviewTitle'), cards: [] as IntroCard[] }, translated: true, tstatus: undefined, cardsTranslated: true } : { ...locLesson(lesson, ov), text: { ...locLesson(lesson, ov).text, title: displayLessonTitle(lesson, ov, Math.max(0, unit.lessons.findIndex((l) => l.id === lesson.id)), lang, t).text } };
-  const back = demo ? { to: href.practice(), label: t('lesson.sortDemoBack') } : { to: href.course(course.slug, unitId), label: cm.text.title };
+  const back = demo ? { to: href.home, label: t('end.toMap') } : { to: href.course(course.slug, unitId), label: cm.text.title };
   const sources = new Map(manifest.sources.map((s) => [s.id, s]));
   const ruShown = lang !== 'ru';
 
@@ -369,7 +369,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
               <a className="btn alt" style={{ textAlign: 'center' }} href={href.course(course.slug, unitId)}>{t('end.toMap')}</a>
             </>
           ) : (
-            <a className="go" style={{ textAlign: 'center' }} href={demo ? href.practice() : href.course(course.slug)}>{demo ? t('practice.back') : t('end.toMap')}</a>
+            <a className="go" style={{ textAlign: 'center' }} href={demo ? href.home : href.course(course.slug)}>{t('end.toMap')}</a>
           )}
           {(wrong > 0 || demo) && (
             <a

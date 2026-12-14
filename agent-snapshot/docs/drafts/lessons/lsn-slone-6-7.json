@@ -1,0 +1,524 @@
+{
+  "lesson": {
+    "id": "lsn:slon-6-7",
+    "interleave": true,
+    "title": "Общение на расстоянии: инфразвук и сейсмика",
+    "review": {
+      "status": "draft",
+      "notes": "Слоноведение этап 6 (S3); собран из byrne-bates-2009-cognition, moss-2011-amboseli (гл. 9–10), kingdon-2013-proboscidea"
+    },
+    "intro_cards": [
+      {
+        "heading": "Зачем слону инфразвук и каков его диапазон",
+        "body": "Слоны издают звуки от 5 Гц до более 9000 Гц, но специализируются на низкочастотном рокоте. Его инфразвуковая основа лежит на 1–2 октавы ниже порога слуха человека (20 Гц), а к низким частотам слоны чувствительнее любого другого протестированного млекопитающего. Такой канал жизненно необходим в саванне: стадо обычно растягивается на 100 метров и шире, а родственные подгруппы в обществе деления-слияния расходятся на километры. Низкие волны слабо гасятся кустарником и в идеальных условиях разносятся более чем на 10 километров."
+      },
+      {
+        "heading": "Сейсмические волны Рэлея: как слон слышит землёй",
+        "body": "При низкочастотном рокоте в грунте бежит точная копия воздушного сигнала — сейсмические волны Рэлея. В воздухе звук слона идёт со скоростью 309 м/с, а в земле — 248–264 м/с. Учёные описали два механизма приёма этих колебаний: костную проводимость через ноги к массивным слуховым косточкам среднего уха и механорецепторы — тельца Пачини, плотно расположенные по краю стопы и на кончике хобота. Заметив такой сигнал, слон замирает, поднимает голову и отводит уши минимум на 45 градусов."
+      },
+      {
+        "heading": "Физика контактных криков и носовые раковины",
+        "body": "Мощный контактный рокот (до 115 дБ, длительность 4–6,5 с) работает по принципу «источник — фильтр»: огромные голосовые складки задают низкую основную частоту около 20 Гц, а голосовой тракт длиной около 2,8 метра (от опускающейся гортани через хобот) создаёт резонансы-форманты. Главная «визитная карточка» на дистанции — вторая форманта (F2) около 115 Гц: по её гармоникам слоны узнают сородичей на 1–2,5 км. При этом в носу слона 7 обонятельных раковин (у собаки — 5), что дополняет связь запахами."
+      },
+      {
+        "heading": "Контексты связи, ветер и температурные инверсии",
+        "body": "Дальние сигналы решают разные задачи: контактные переклички собирают семью, призыв «идём» запускает переход группы, посткоитальный рокот до 45 минут созывает самцов издалека, а мощный рокот муста одновременно привлекает самок и отпугивает соперников. Однако дальность сигнала резко зависит от погоды: ветер и фоновый шум стирают тонкие детали голоса уже за 1,5–3 км, оставляя лишь сам факт зова. Напротив, ночные температурные инверсии от заката до рассвета более чем вдвое увеличивают дальность инфразвука."
+      }
+    ],
+    "source_ids": [
+      "src:ethology/byrne-bates-2009-cognition",
+      "src:ethology/moss-2011-amboseli",
+      "src:evolution/kingdon-2013-proboscidea"
+    ],
+    "exercise_ids": [
+      "ex:slon-6-7-01",
+      "ex:slon-6-7-02",
+      "ex:slon-6-7-03",
+      "ex:slon-6-7-04",
+      "ex:slon-6-7-05",
+      "ex:slon-6-7-06"
+    ],
+    "exercise_support": {
+      "ex:slon-6-7-01": [
+        {
+          "card": 0,
+          "quote": "Слоны издают звуки от 5 Гц до более 9000 Гц, но специализируются на низкочастотном рокоте. Его инфразвуковая основа лежит на 1–2 октавы ниже порога слуха человека (20 Гц)"
+        },
+        {
+          "card": 0,
+          "quote": "стадо обычно растягивается на 100 метров и шире, а родственные подгруппы в обществе деления-слияния расходятся на километры. Низкие волны слабо гасятся кустарником и в идеальных условиях разносятся более чем на 10 километров."
+        }
+      ],
+      "ex:slon-6-7-02": [
+        {
+          "card": 1,
+          "quote": "При низкочастотном рокоте в грунте бежит точная копия воздушного сигнала — сейсмические волны Рэлея. В воздухе звук слона идёт со скоростью 309 м/с, а в земле — 248–264 м/с."
+        }
+      ],
+      "ex:slon-6-7-03": [
+        {
+          "card": 1,
+          "quote": "костную проводимость через ноги к массивным слуховым косточкам среднего уха и механорецепторы — тельца Пачини, плотно расположенные по краю стопы и на кончике хобота."
+        }
+      ],
+      "ex:slon-6-7-04": [
+        {
+          "card": 2,
+          "quote": "Главная «визитная карточка» на дистанции — вторая форманта (F2) около 115 Гц: по её гармоникам слоны узнают сородичей на 1–2,5 км."
+        },
+        {
+          "card": 2,
+          "quote": "При этом в носу слона 7 обонятельных раковин (у собаки — 5)"
+        }
+      ],
+      "ex:slon-6-7-05": [
+        {
+          "card": 3,
+          "quote": "ветер и фоновый шум стирают тонкие детали голоса уже за 1,5–3 км, оставляя лишь сам факт зова. Напротив, ночные температурные инверсии от заката до рассвета более чем вдвое увеличивают дальность инфразвука."
+        }
+      ],
+      "ex:slon-6-7-06": [
+        {
+          "card": 3,
+          "quote": "посткоитальный рокот до 45 минут созывает самцов издалека, а мощный рокот муста одновременно привлекает самок и отпугивает соперников."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-6-7-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 66–67: 5 Hz to >9,000 Hz; 1–2 octaves below human limit; groups >100 m diameter, kin sub-groups km apart; >10 km in optimal conditions",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "9 Hz to >9000 Hz; travel >10 km in Etosha dry season",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/infrasound-and-seismic-communication"
+      },
+      "type": "single_choice",
+      "prompt": "Каков общий диапазон голоса слонов и почему им критически важен инфразвук на 1–2 октавы ниже порога человека?",
+      "options": [
+        "От 5 Гц до >9000 Гц; связывает группы >100 м и родню на километры, проходя >10 км",
+        "От 20 до 45 кГц; работает как эхолокация для ночной охоты на мелких грызунов",
+        "Строго от 500 до 2000 Гц; позволяет переговариваться только при касании хоботами",
+        "От 100 Гц до 15 кГц; полностью гасится первым же кустом на расстоянии 50 метров"
+      ],
+      "correct_index": 0,
+      "explanation": "По Byrne & Bates (2009), голосовой диапазон слонов охватывает от 5 Гц до >9000 Гц; низкие инфразвуковые волны слабо затухают в кустарнике и связывают рассеянные на >100 м стада и далёкие подгруппы (в оптимуме >10 км).",
+      "option_notes": [
+        null,
+        "Ультразвук (20–45 кГц) используют летучие мыши и дельфины; слоны хуже всех слышат высокие частоты.",
+        "Инфразвук лежит ниже 20 Гц и как раз создан для связи на километровых дистанциях.",
+        "Напротив, длинные низкочастотные волны почти не рассеиваются растительностью."
+      ]
+    },
+    {
+      "id": "ex:slon-6-7-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: airborne 309 m/s vs ground Rayleigh waves 248–264 m/s (O'Connell-Rodwell et al., 2000)",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 9 (p. 122–125): replica seismic Rayleigh wave transmitted in ground",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/infrasound-and-seismic-communication"
+      },
+      "type": "single_choice",
+      "prompt": "Какой второй сигнал сопровождает рокот слона и с какой скоростью он идёт в воздухе и в грунте?",
+      "options": [
+        "Ультразвуковой импульс в воде; в воздухе 100 м/с, в земле ровно 1500 м/с",
+        "Электромагнитная волна в хоботе; в воздухе 30 м/с, в земле не распространяется",
+        "Сейсмические волны Рэлея в земле; 309 м/с в воздухе и 248–264 м/с в грунте",
+        "Инфракрасное тепловое эхо от ушей; в воздухе 500 м/с, в земле 800 м/с"
+      ],
+      "correct_index": 2,
+      "explanation": "При низкочастотном рокоте в почве возникает точная сейсмическая копия — волны Рэлея: в воздухе сигнал слона измерен на скорости 309 м/с, а в земле — 248–264 м/с.",
+      "option_notes": [
+        "Речь идёт о низкочастотных поверхностных волнах Рэлея, и скорость в воздухе выше, чем в рыхлом грунте.",
+        "Слоны не используют электромагнитную локацию, а грунт как раз проводит копию рокота.",
+        null,
+        "Инфракрасное излучение не создаёт механических колебаний почвы."
+      ]
+    },
+    {
+      "id": "ex:slon-6-7-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: bone conduction + massive middle-ear ossicles (Reuter 1998) and Pacinian corpuscles in toes/feet (O'Connell 1998)",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 9 (p. 122): Pacinian corpuscles in trunk tip and front/edges of foot; freezing/listening posture",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/infrasound-and-seismic-communication"
+      },
+      "type": "single_choice",
+      "prompt": "С помощью каких двух анатомических механизмов слоны способны улавливать сейсмические колебания грунта?",
+      "options": [
+        "Через вибриссы на хвосте и боковую линию вдоль брюха, как у костистых рыб",
+        "Через костную проводимость к косточкам уха и тельца Пачини в стопе и хоботе",
+        "Через чувствительные пластинки на концах бивней и роговые подошвенные щитки",
+        "Через воздушные мешки в горле, которые улавливают только магнитное поле Земли"
+      ],
+      "correct_index": 1,
+      "explanation": "Сейсмические волны Рэлея улавливаются за счёт костной проводимости через ноги к массивным слуховым косточкам среднего уха и благодаря высокой плотности телец Пачини по краю стопы и на кончике хобота.",
+      "option_notes": [
+        "Боковая линия характерна для водных позвоночных и отсутствует у слонов.",
+        null,
+        "Бивни не служат главным рецептором сейсмики; тельца Пачини лежат в мягких тканях стопы и хобота.",
+        "Глоточный мешок работает как резонатор и резервуар, но не как магниторецептор."
+      ]
+    },
+    {
+      "id": "ex:slon-6-7-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 10 (p. 165–170): vocal tract ~2.8 m, second formant F2 ~115 Hz resists wind noise best for 1–2.5 km recognition",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: seven nasal turbinates vs five in dogs",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/infrasound-and-seismic-communication"
+      },
+      "type": "single_choice",
+      "prompt": "Какая часть спектра контактного крика доносит индивидуальность на 1–2,5 км и сколько раковин в носу у слона?",
+      "options": [
+        "Только ультразвук 25 кГц; в носу слона всего 2 раковины, как у приматов",
+        "Первая форманта 5 Гц; у слона 3 носовые раковины против 10 у домашних собак",
+        "Верхние шумы 8–9 кГц; носовых раковин у слона нет из-за слияния с хоботом",
+        "Вторая форманта (F2 ~115 Гц) с гармониками; в носу 7 раковин против 5 у собак"
+      ],
+      "correct_index": 3,
+      "explanation": "По McComb et al. (гл. 10), именно вторая форманта около 115 Гц (слышимые гармоники, устойчивые к шуму ветра) сохраняет черты особи до 1–2,5 км, а 7 носовых раковин (против 5 у собак) усиливают обонятельный канал.",
+      "option_notes": [
+        "Слоны не общаются на 25 кГц, а обонятельных раковин у них больше, чем у собак.",
+        "Около 5–20 Гц лежит основная частота F0 (она быстро тонет в шуме ветра), а не вторая форманта.",
+        "Частоты в килогерцах быстро затухают в саванне, а 7 костных свитков в носу обеспечивают острое обоняние.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-7-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 9 (p. 125) & ch. 10 (p. 168–170): night temperature inversions more than double range to ~10 km; wind/noise erase identity cues beyond 1.5–3 km",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/infrasound-and-seismic-communication"
+      },
+      "type": "single_choice",
+      "prompt": "Как ветер и ночная смена температуры влияют на дальность слышимости и узнавания голоса слона?",
+      "options": [
+        "Днём в полуденный ветер голос слышно за 20 км, а ночью инверсия глушит его до 100 м",
+        "Ветер стирает детали голоса за 1,5–3 км, а ночная инверсия удваивает общую дальность",
+        "Погода не влияет на инфразвук: узнавание конкретной самки всегда возможно за 10 км",
+        "Только сильный дождь переносит инфразвук на 10 км, а в сухую ночь звук не идёт"
+      ],
+      "correct_index": 1,
+      "explanation": "Ночные температурные инверсии (от заката до рассвета) более чем вдвое увеличивают физическую дальность распространения инфразвука (до >10 км), однако шум ветра стирает индивидуальные признаки уже на 1,5–3 км.",
+      "option_notes": [
+        "Всё наоборот: днём турбулентность и ветер мешают, а ночная инверсия загибает звуковые волны к земле.",
+        null,
+        "МакКомб и соавт. доказали разницу между обнаружением звука (до 10 км) и узнаванием особи (обычно 1–2,5 км).",
+        "Рекордная дальность >10 км описана как раз в сухой сезон (например, в Этоше при ночной инверсии)."
+      ]
+    },
+    {
+      "id": "ex:slon-6-7-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 9 (Poole): let's-go rumble; post-copulatory/estrous rumbles up to 45 min; musth rumble attracts females and warns subordinate males",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/infrasound-and-seismic-communication"
+      },
+      "type": "single_choice",
+      "prompt": "Какую двойную функцию выполняют длинные брачные крики (рокот после спаривания до 45 минут и рокот муста)?",
+      "options": [
+        "Сигнализируют об уходе всей семьи к воде и строго запрещают самцам приближаться к стаду",
+        "Призывают детёнышей к кормлению молоком и отпугивают львов от места водопоя",
+        "Посткоитальный рокот созывает самцов издалека, а муст-рокот манит самок и отпугивает самцов",
+        "Служат исключительно для калибровки слуха у телят первого года жизни без брачной роли"
+      ],
+      "correct_index": 2,
+      "explanation": "По Джойс Пул (гл. 9), длинная серия посткоитального рокота самки (до 45 мин) привлекает далёких самцов для конкуренции, а мощный низкий рокот самца в мусте одновременно притягивает самок в эструсе и предупреждает подчинённых самцов.",
+      "option_notes": [
+        "Для согласования маршрута ухода самки подают плоский призыв «let's-go», а не брачный рокот.",
+        "Уход за телятами и защита от хищников используют отдельные типы рокота (coo и anti-predator).",
+        null,
+        "Оба сигнала напрямую регулируют выбор партнёров и пространственное расхождение самцов."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-6-7",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Long-Distance Communication: Infrasound and Seismics",
+        "cards": [
+          {
+            "heading": "Why Elephants Need Infrasound and Its Range",
+            "body": "Elephants produce sounds spanning from 5 Hz to over 9,000 Hz, specializing in low-frequency rumbles. Their infrasonic fundamentals lie one to two octaves below the human hearing limit (20 Hz), and elephants are more sensitive to low frequencies than any other mammal tested. This channel is vital in the savanna: herds often spread over 100 meters in diameter, while fission-fusion kin sub-groups separate by kilometers. Low waves attenuate little in vegetation and can travel over 10 kilometers in optimal conditions."
+          },
+          {
+            "heading": "Rayleigh Seismic Waves: Hearing Through the Ground",
+            "body": "Whenever an elephant rumbles, an exact replica propagates through the ground as seismic Rayleigh waves. Elephant calls travel at 309 m/s through air and 248–264 m/s through soil. Researchers proposed two reception pathways: bone conduction through the limbs to the massive middle-ear ossicles, and vibration-sensitive mechanoreceptors—Pacinian corpuscles—densely packed along foot edges and in the trunk tip. When detecting a distant signal, an elephant freezes, raises its head, and extends its ears by at least 45 degrees."
+          },
+          {
+            "heading": "Physics of Contact Calls and Nasal Turbinates",
+            "body": "Powerful contact rumbles (up to 115 dB, lasting 4–6.5 s) follow a source-filter design: huge vocal folds generate a low fundamental (~20 Hz), while a ~2.8-m vocal tract (from a mobile larynx through the trunk) shapes resonances called formants. The key long-range identity cue is the second formant (F2) around 115 Hz: its harmonics enable individual recognition across 1–2.5 km. Inside the nasal cavity, seven turbinate scrolls (versus five in dogs) complement acoustic contact with acute olfaction."
+          },
+          {
+            "heading": "Social Contexts, Wind Noise, and Temperature Inversions",
+            "body": "Long-range calls serve distinct roles: contact exchanges reunite families, 'let's-go' rumbles coordinate departures, post-copulatory sequences lasting up to 45 minutes attract distant males, and musth rumbles simultaneously draw estrous females and warn rivals. Weather strongly governs range: wind and background noise strip away identity cues beyond 1.5–3 km, leaving only call detection. Conversely, nocturnal temperature inversions from sunset to sunrise more than double infrasound propagation distance."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-7-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the overall vocal range of elephants, and why is infrasound 1–2 octaves below human hearing vital?",
+        "options": [
+          "5 Hz to >9,000 Hz; links >100-m herds and distant kin across >10 km in optimal air",
+          "20 to 45 kHz; functions strictly as ultrasonic echolocation for night foraging",
+          "Strictly 500 to 2,000 Hz; works only during direct physical trunk-to-trunk contact",
+          "100 Hz to 15 kHz; is completely absorbed by the first bush within 50 meters"
+        ],
+        "explanation": "Per Byrne & Bates (2009), elephant calls span 5 Hz to >9,000 Hz; infrasonic rumbles suffer little attenuation in bushland and link >100-m groups and separated kin sub-groups over >10 km under optimal conditions.",
+        "option_notes": [
+          null,
+          "Ultrasonic frequencies (20–45 kHz) are used by bats and dolphins; elephants hear high frequencies poorly.",
+          "Infrasound lies below 20 Hz and evolved specifically for multi-kilometer communication.",
+          "Long low-frequency wavelengths actually resist scattering by vegetation."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-7-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which secondary signal accompanies an elephant rumble, and at what speeds does it travel in air and ground?",
+        "options": [
+          "An ultrasonic water pulse; 100 m/s in air and exactly 1,500 m/s in dry sand",
+          "An electromagnetic trunk wave; 30 m/s in air and zero transmission in soil",
+          "Seismic Rayleigh waves in soil; 309 m/s in air and 248–264 m/s in the ground",
+          "Infrared thermal ear echoes; 500 m/s in air and 800 m/s through bedrock"
+        ],
+        "explanation": "Each low-frequency rumble launches a ground-borne replica as seismic Rayleigh waves: elephant sounds travel at 309 m/s in air and 248–264 m/s in soil.",
+        "option_notes": [
+          "The signal consists of low-frequency surface Rayleigh waves, moving faster in air than in loose soil.",
+          "Elephants do not use electromagnetic signaling, and ground does transmit rumble replicas.",
+          null,
+          "Thermal radiation does not produce mechanical seismic vibrations."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-7-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two anatomical mechanisms allow elephants to detect seismic vibrations in the ground?",
+        "options": [
+          "Tail vibrissae and a bony lateral-line canal along the abdomen like in teleost fish",
+          "Bone conduction to massive middle-ear ossicles and Pacinian corpuscles in feet and trunk",
+          "Sensory enamel plates on tusk tips combined with keratinized sole shields",
+          "Pharyngeal air pouches tuned exclusively to shifts in Earth's magnetic field"
+        ],
+        "explanation": "Seismic Rayleigh waves can be detected via bone conduction through the limbs to massive middle-ear ossicles and via dense Pacinian corpuscles along the foot margins and trunk tip.",
+        "option_notes": [
+          "Lateral-line organs belong to aquatic vertebrates, not elephants.",
+          null,
+          "Tusks are not primary seismic organs; Pacinian corpuscles sit in soft foot and trunk tissues.",
+          "The pharyngeal pouch acts as a resonator and water reservoir, not a magnetoreceptor."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-7-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which spectral region preserves caller identity over 1–2.5 km, and how many turbinates are in the nose?",
+        "options": [
+          "Only 25 kHz ultrasound; elephants have just 2 nasal turbinates like primates",
+          "The first formant at 5 Hz; elephants have 3 turbinates versus 10 in domestic dogs",
+          "High-frequency noise at 8–9 kHz; nasal turbinates are absent due to trunk fusion",
+          "The second formant (F2 ~115 Hz) harmonics; 7 nasal turbinates versus 5 in dogs"
+        ],
+        "explanation": "McComb et al. (Ch. 10) showed that the second formant around 115 Hz resists wind noise best for 1–2.5 km social recognition, while 7 nasal turbinates (vs. 5 in dogs) support acute olfaction.",
+        "option_notes": [
+          "Elephants do not use 25 kHz calls and possess more turbinates than dogs.",
+          "Around 5–20 Hz lies the fundamental F0 (easily masked by wind), not the second formant.",
+          "Kilohertz frequencies attenuate rapidly, whereas seven bony nasal scrolls power olfaction.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-7-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do wind and nocturnal temperature shifts affect call detection range and individual recognition?",
+        "options": [
+          "Midday winds carry calls 20 km, whereas night inversions cut range down to 100 m",
+          "Wind erases identity cues beyond 1.5–3 km; night inversions double total detection range",
+          "Weather has no effect on infrasound: caller identity is always clear at 10 km",
+          "Only heavy rain carries infrasound 10 km; dry nights block all low frequencies"
+        ],
+        "explanation": "Nocturnal temperature inversions (sunset to sunrise) more than double physical call propagation (>10 km), yet wind and ambient noise mask individual identity cues beyond 1.5–3 km.",
+        "option_notes": [
+          "The opposite occurs: daytime turbulence scatters sound while night inversions refract waves downward.",
+          null,
+          "McComb et al. distinguished mere call detection (up to 10 km) from social recognition (1–2.5 km).",
+          "Record >10 km propagation was modeled and observed in dry-season nights (e.g., Etosha)."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-7-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What dual functions do long reproductive rumbles (45-min post-copulatory and musth rumbles) serve?",
+        "options": [
+          "They signal family departure to water and strictly forbid all males from approaching",
+          "They summon calves to nurse and deter lions from approaching open waterholes",
+          "Post-copulatory rumbles draw distant males; musth rumbles attract females and warn rivals",
+          "They serve solely to calibrate calf hearing during the first year without mating roles"
+        ],
+        "explanation": "Per Poole (Ch. 9), long post-copulatory female rumbles (up to 45 min) attract distant mates, while musth rumbles simultaneously attract estrous females and warn subordinate bulls to stay clear.",
+        "option_notes": [
+          "Group departure uses flat 'let's-go' rumbles, not reproductive calls.",
+          "Nursing and predator defense use separate call types (coo and anti-predator rumbles).",
+          null,
+          "Both calls directly mediate mate choice and spatial avoidance among competing bulls."
+        ]
+      }
+    }
+  ]
+}

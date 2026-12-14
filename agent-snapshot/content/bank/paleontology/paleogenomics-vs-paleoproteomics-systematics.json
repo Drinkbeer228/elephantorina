@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/paleontology/paleogenomics-vs-paleoproteomics-systematics",
+  "exercises": [
+    {
+      "id": "ex:step-8-43-1-4",
+      "legacy_ids": [
+        "step-8-43-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/paleogenomics-vs-paleoproteomics-systematics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-43-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой революционный вывод о филогенетическом родстве прямобивневого слона (Palaeoloxodon antiquus) сделали ученые на основе секвенирования ядерной aDNA (Meyer et al., 2017), опровергнув столетнюю морфологическую гипотезу?",
+      "options": [
+        "Palaeoloxodon antiquus оказался генетически наиболее близок к современному африканскому лесному слону (Loxodonta cyclotis), а не к азиатскому слону",
+        "Palaeoloxodon antiquus оказался прямым предком шерстистого мамонта",
+        "Palaeoloxodon antiquus был сумчатым млекопитающим, приплывшим из Австралии",
+        "Palaeoloxodon antiquus не имел генетического родства с отрядом Proboscidea"
+      ],
+      "correct_index": 0,
+      "explanation": "Секвенирование ядерного генома Meyer et al. (2017) показало, что Palaeoloxodon antiquus образует общую кладу с африканским лесным слоном (Loxodonta cyclotis), а не с Elephas maximus.",
+      "option_notes": [
+        null,
+        "Неверно! Мамонты и палеолоксодоны — две разные эволюционные линии, хотя между ними происходила частичная гибридизация.",
+        "Неверно! Палеолоксодоны — плацентарные млекопитающие из макроклады Afrotheria.",
+        "Неверно! Palaeoloxodon — классический представитель семейства Elephantidae."
+      ]
+    },
+    {
+      "id": "ex:step-8-43-1-6",
+      "legacy_ids": [
+        "step-8-43-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/paleogenomics-vs-paleoproteomics-systematics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-43-1"
+      },
+      "type": "case_decision",
+      "title": "Палеогеномный симулятор: Идентификация костного фрагмента из Греции",
+      "subject": {
+        "name": "Неопределимый фрагмент трубчатой кости из плейстоцена Греции (возраст 180 000 лет)",
+        "age": 2026,
+        "role": "Молекулярно-таксономическая атрибуция измельченной окаменелости"
+      },
+      "situation": "В плейстоценовых отложениях найден осколок кости без зубов и диагностических костных признаков. ДНК сильно деградировала из-за жаркого средиземноморского климата. Морфолог заявляет, что образцу невозможно присвоить таксономический статус. Палеопротеомик предлагает провести ZooMS-анализ коллагена I типа. Каково правильное научное решение?",
+      "options": [
+        {
+          "text": "Согласиться с морфологом: без зубов и черепа определить принадлежность к виду невозможно",
+          "correct": false,
+          "feedback": "Ошибка! Палеопротеомические методы пептидного дактилоскопирования ZooMS не требуют сохранения морфологических признаков кости."
+        },
+        {
+          "text": "Провести ZooMS-анализ коллагена I типа! Последовательности COL1A1/COL1A2 определят родовую и видовую принадлежность кости даже при отсутствии aDNA",
+          "correct": true,
+          "feedback": "Научно верно! Масс-спектрометрия белка коллагена (ZooMS) надежно идентифицирует виды вымершей мегафауны из термически деградировавших костей."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-8-43-1-5#0",
+      "legacy_ids": [
+        "step-8-43-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/paleogenomics-vs-paleoproteomics-systematics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-43-1"
+      },
+      "term": "ZooMS (Zooarchaeology by Mass Spectrometry)",
+      "definition": "Метод идентификации видов по масс-спектрометрическому профилю пептидов устойчивого белка Коллагена I."
+    },
+    {
+      "id": "tm:step-8-43-1-5#1",
+      "legacy_ids": [
+        "step-8-43-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/paleogenomics-vs-paleoproteomics-systematics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-43-1"
+      },
+      "term": "Reticulate Evolution (Сетчатая эволюция)",
+      "definition": "Эволюционный процесс, при котором новые виды и линии формируются за счет регулярной межвидовой гибридизации."
+    },
+    {
+      "id": "tm:step-8-43-1-5#2",
+      "legacy_ids": [
+        "step-8-43-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/paleogenomics-vs-paleoproteomics-systematics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-43-1"
+      },
+      "term": "aDNA (Древняя ДНК)",
+      "definition": "Фрагментированная ДНК, извлекаемая из окаменелостей (ограничена возрастом и температурой окружающей среды)."
+    },
+    {
+      "id": "tm:step-8-43-1-5#3",
+      "legacy_ids": [
+        "step-8-43-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/paleontology/paleogenomics-vs-paleoproteomics-systematics",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-43-1"
+      },
+      "term": "Интрогрессия генома",
+      "definition": "Перенос генетического материала от одного вида к другому в результате межвидового скрещивания."
+    }
+  ]
+}

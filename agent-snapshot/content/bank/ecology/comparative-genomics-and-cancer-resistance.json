@@ -1,0 +1,324 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+  "exercises": [
+    {
+      "id": "ex:step-3-16-1-4",
+      "legacy_ids": [
+        "step-3-16-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-16-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какую роль выполняют 19 процессированных ретрогенов TP53RT в геноме слонов при ответе на повреждения ДНК?",
+      "options": [
+        "Конкурентно связывают лигазу MDM2, предотвращая деградацию канонического белка p53 и поддерживая его высокий уровень в ядре",
+        "Блокируют транскрипцию гена LIF6, предотвращая гибель здоровых клеток",
+        "Ускоряют репарацию ДНК путем прямого сшивания двунитевых разрывов",
+        "Ингибируют работу гистонов γ-H2AX, снижая чувствительность к радиации"
+      ],
+      "correct_index": 0,
+      "explanation": "Белки TP53RT связывают E3-убиквитинлигазу MDM2, экранируя канонический p53 от деградации и обеспечивая мгновенный запуск апоптоза.",
+      "option_notes": [
+        null,
+        "Неверно! Ретрогены TP53RT, наоборот, стимулируют экспрессию LIF6 через подъем уровня свободного p53.",
+        "Неверно! Белки p53/TP53RT направляют клетку на апоптоз, а не на затяжную репарацию.",
+        "Неверно! γ-H2AX является маркером разрывов ДНК, и его аккумуляция у слонов проходит сверхчувствительно."
+      ]
+    },
+    {
+      "id": "ex:step-3-16-1-6",
+      "legacy_ids": [
+        "step-3-16-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-16-1"
+      },
+      "type": "case_decision",
+      "title": "Оценка генотоксического ответа и биопсия",
+      "subject": {
+        "name": "Азиатский слон (38 лет, масса 4.5 тонны)",
+        "age": 38,
+        "role": "Подозрение на неоплазию кожи в области височной ямки"
+      },
+      "situation": "У слона выявлено быстрорастущее узловое образование (6 см) кожи за височной железой. Младший ветеринар предлагает провести травматичную хирургическую резекцию с затяжной репарацией. Лабораторная проба крови показала высокое фосфорилирование γ-H2AX и гиперапоптоз лимфоцитов. Каково правильное решение?",
+      "options": [
+        {
+          "text": "Провести немедленную радикальную широкую резекцию без тонкоигольной биопсии и гистологии",
+          "correct": false,
+          "feedback": "Ошибка! Хирургическая травма без биопсии опасна, так как из-за гиперапоптотического профиля слонов узлы часто являются реактивной воспалительной гиперплазией."
+        },
+        {
+          "text": "Выполнить тонкоигольную пункционную биопсию (ТАБ) под УЗИ-контролем с ИГХ-анализом на p53 и γ-H2AX для подтверждения воспалительной гиперергии",
+          "correct": true,
+          "feedback": "Клинически верно! Высокий уровень γ-H2AX и p53-опосредованного апоптоза часто отражает интенсивный локальный иммунный ответ, дифференцируемый гистологией."
+        }
+      ]
+    },
+    {
+      "id": "ex:step-7-33-1-4",
+      "legacy_ids": [
+        "step-7-33-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-33-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой молекулярный механизм обеспечивает эффективное разрешение парадокса Пето у слонов при воздействии ионизирующего излучения или мутагенов на клетки?",
+      "options": [
+        "20 копий гена TP53 активируют ретроген LIF6, вызывая молниеносный митохондриальный апоптоз поврежденных клеток вместо опасной репарации ДНК",
+        "Слоны медленно ремонтируют поврежденную ДНК в течение нескольких лет без апоптоза",
+        "Слоны блокируют поступление кислорода в клетки для предотвращения деления",
+        "Слоны нейтрализуют мутагены исключительно за счет утолщенного слоя кожи"
+      ],
+      "correct_index": 0,
+      "explanation": "Вместо репарации с риском накопления мутаций клетки слонов под действием TP53 и ретрогена LIF6 запускают немедленный митохондриальный апоптоз (принцип \"лучше умереть, чем мутировать\").",
+      "option_notes": [
+        null,
+        "Неверно! Слоны не замедляют репарацию на года; их клетки погибают апоптозом за 24–48 часов.",
+        "Неверно! Гипоксия клеток не является механизмом онкорезистентности.",
+        "Неверно! Кожа не защищает глубокие соматические клетки от внутренних соматических мутаций."
+      ]
+    },
+    {
+      "id": "ex:step-7-33-1-6",
+      "legacy_ids": [
+        "step-7-33-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-33-1"
+      },
+      "type": "case_decision",
+      "title": "Трансляционная онкогеномика и радиобиология",
+      "subject": {
+        "name": "Лабораторная культура лимфоцитов азиатского слона",
+        "age": 2026,
+        "role": "Сравнительный радиобиологический эксперимент (Доза облучения 2 Гр)"
+      },
+      "situation": "В исследовании сравнивается реакция лимфоцитов человека и слона на радиационное поражение (2 Гр). Через 48 часов 85% лимфоцитов слона погибли путем апоптоза, тогда как 50% человеческих клеток выжили и попытались восстановить ДНК. Лаборант трактует гибель клеток слона как \"низкую радиорезистентность\". Каково верное научное объяснение?",
+      "options": [
+        {
+          "text": "Согласиться с лаборантом: клетки слона слабее и гибнут от радиации быстрее человеческих",
+          "correct": false,
+          "feedback": "Ошибка! Высокая гибель клеток — это не слабость, а эволюционное преимущество: уничтожение поврежденных клонов предотвращает развитие рака."
+        },
+        {
+          "text": "Опровергнуть лаборанта! Это проявление работы 20 копий TP53 и LIF6: элиминация 85% поврежденных клеток защищает 5-тонный организм от онкогенеза",
+          "correct": true,
+          "feedback": "Научно верно! Гиперчувствительный апоптоз под контролем TP53/LIF6 — ключевой механизм разрешения парадокса Пето."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-16-1-5#0",
+      "legacy_ids": [
+        "step-3-16-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-16-1"
+      },
+      "term": "Парадокс Пето",
+      "definition": "Отсутствие прямой корреляции между соматической массой и риском рака: у слонов с 10¹⁴ клеток смертность от онкологии составляет <4.8%."
+    },
+    {
+      "id": "tm:step-3-16-1-5#1",
+      "legacy_ids": [
+        "step-3-16-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-16-1"
+      },
+      "term": "TP53RT",
+      "definition": "19 процессированных ретрогенов p53 в геноме слонов, нейтрализующих лигазу MDM2 и защищающих канонический p53 от деградации."
+    },
+    {
+      "id": "tm:step-3-16-1-5#2",
+      "legacy_ids": [
+        "step-3-16-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-16-1"
+      },
+      "term": "Ретроген LIF6",
+      "definition": "«Зомби-ген», активируемый белком p53 и вызывающий митохондриальную проницаемость MOMP и мгновенный лизис поврежденных клеток."
+    },
+    {
+      "id": "tm:step-3-16-1-5#3",
+      "legacy_ids": [
+        "step-3-16-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-3-16-1"
+      },
+      "term": "AEM-гены",
+      "definition": "Гены аэробного метаболизма митохондрий с dN/dS > 1, оптимизирующие синтез АТФ и минимизирующие окислительный стресс АФК."
+    },
+    {
+      "id": "tm:step-7-33-1-5#0",
+      "legacy_ids": [
+        "step-7-33-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-33-1"
+      },
+      "term": "Парадокс Пето (Peto's Paradox)",
+      "definition": "Отсутствие прямой зависимости между массой тела (числом клеток) млекопитающего и частотой заболеваемости раком."
+    },
+    {
+      "id": "tm:step-7-33-1-5#1",
+      "legacy_ids": [
+        "step-7-33-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-33-1"
+      },
+      "term": "Ретрогены TP53RT",
+      "definition": "19 беспазных геномных копий TP53 у слонов, обеспечивающих непрерывный надзор за целостностью ДНК."
+    },
+    {
+      "id": "tm:step-7-33-1-5#2",
+      "legacy_ids": [
+        "step-7-33-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-33-1"
+      },
+      "term": "Зомби-ретроген LIF6",
+      "definition": "Реактивированный псевдоген, вызывающий перфорацию митохондрий и апоптоз клетки при сигнале от p53."
+    },
+    {
+      "id": "tm:step-7-33-1-5#3",
+      "legacy_ids": [
+        "step-7-33-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-7-genomics/lesson-7-33-1"
+      },
+      "term": "Гиперчувствительный апоптоз",
+      "definition": "Принцип бескомпромиссного уничтожения клетки при минимальном повреждении ДНК ради безопасности всего организма."
+    }
+  ]
+}

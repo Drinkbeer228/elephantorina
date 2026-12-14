@@ -108,7 +108,7 @@ const manifest = await page.evaluate(async (b) => (await fetch(b + 'content/mani
 // Главный экран — путь выбранного курса.
 ok((await page.textContent('h1')).includes('Слоноведение'), 'путь: открыт курс «Слоноведение»');
 ok((await page.locator('.unit').count()) === 9 && (await page.locator('.banner').count()) === 1, 'путь: 9 разделов и общая плашка');
-ok((await page.locator('.tabbar .tab:visible').count()) === 5, 'нижняя панель: 5 вкладок');
+ok((await page.locator('.tabbar .tab:visible').count()) === 3, 'нижняя панель: 3 вкладки');
 await page.locator('.node.cur').click();
 await page.waitForSelector('.pop');
 ok((await page.textContent('.pop')).includes('+10 XP'), 'путь: карточка урока с опытом');
@@ -266,17 +266,6 @@ ok((await page.locator('.term').count()) === manifest.stats.terms.draft + manife
 await goto(page, BASE + '#/about');
 ok((await page.textContent('main')).includes('Проверено редакционно'), 'о проверке: описаны состояния');
 
-await goto(page, BASE + '#/practice');
-await page.waitForSelector('.course');
-await page.locator('.course').first().click();
-await page.waitForSelector('.opt');
-for (let i = 0; i < 12; i++) {
-  if (await page.locator(END).count()) break;
-  await page.locator('.opt').first().click();
-  await page.locator('.go').click();
-}
-ok((await page.locator(END).count()) > 0, 'практика: тренажёр проходится');
-
 // Прежние ссылки без ошибок открывают приложение (для скрытых книг — перенаправление на главную пути).
 await goto(page, BASE + '?book=anatomy/muscular-hydrostat-and-trunk-biomechanics');
 await page.waitForSelector('.unit');
@@ -303,7 +292,7 @@ en.on('console', (m) => { if (m.type() === 'error') enErrors.push(m.text()); });
 await goto(en, BASE);
 await en.waitForSelector('.node');
 ok((await en.getAttribute('html', 'lang')) === 'en', 'английский: язык по умолчанию для чужого браузера');
-ok((await en.textContent('.tabbar')).includes('Path') && (await en.textContent('.tabbar')).includes('Practice'), 'английский: нижняя панель');
+ok((await en.textContent('.tabbar')).includes('Path') && (await en.textContent('.tabbar')).includes('Library'), 'английский: нижняя панель');
 await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Elephant Studies', null, { timeout: 15000 }).catch(() => undefined);
 ok((await en.textContent('h1')) === 'Elephant Studies', 'английский: название курса переведено');
 // На телефоне переключатель языка живёт в профиле.
@@ -363,11 +352,11 @@ ok(!/[А-Яа-я]/.test(await en.locator('.pop h3').textContent()), 'англи�
 const pop = await en.locator('.pop').boundingBox();
 const z = await en.evaluate(() => [getComputedStyle(document.querySelector('.pop')).zIndex, getComputedStyle(document.querySelector('.banner')).zIndex]);
 ok(Number(z[0]) > Number(z[1]), `карточка урока выше плашек разделов (z ${z[0]} > ${z[1]})`);
-for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/practice', '#/profile']) {
+for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/profile']) {
   await goto(en, BASE + p);
   await en.waitForSelector('main');
   const ruText = await en.locator('main').evaluate((m) => [...m.querySelectorAll('*')].filter((x) => !x.closest('[lang="ru"]') && x.children.length === 0).map((x) => x.textContent).join(' ').replace(/«[^»]*»/g, ''));
-  const ruAllowed = ['#/library', '#/glossary', '#/review', '#/practice'].includes(p);
+  const ruAllowed = ['#/library', '#/glossary', '#/review'].includes(p);
   ok(ruAllowed || !/[А-Яа-я]{4}/.test(ruText), `английский: ${p} без русского интерфейсного текста`);
 }
 ok(enErrors.length === 0, `английский: ошибок в консоли: ${enErrors.length} ${enErrors.slice(0, 3).join(' | ')}`);

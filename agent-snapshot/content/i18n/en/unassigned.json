@@ -1,0 +1,582 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:lesson-0-1-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Scale, systematics and evolutionary success",
+        "cards": [
+          {
+            "heading": "Scale, systematics and evolutionary success",
+            "body": "### Living members of the family Elephantidae\nThere are **3 living species of elephants** on the planet, in two genera:\n\n* **$Loxodonta\\ africana$** — the African savanna elephant. The largest land mammal, males up to 6 tonnes, up to 4 m at the withers. Lives in savannas and woodland of sub-Saharan Africa.\n* **$Loxodonta\\ cyclotis$** — the African forest elephant. Smaller than the savanna one (up to 3 tonnes), darker skin, rounded ears. Lives in tropical forests of Central and West Africa.\n* **$Elephas\\ maximus$** — the Asian elephant. Up to 5 tonnes, a typical double-domed head. Found from India to Southeast Asia.\n\n### Super-adaptations of giants\nElephants are unique megaherbivores combining extreme size with very complex social organisation:\n\n* **Body mass:** up to 6 tonnes in African savanna males.\n* **Food intake:** 150–200 kg of plant matter a day (up to 8% of body mass).\n* **Water intake:** 100–200 litres of water daily.\n* **Social matrix:** a multilevel *fission-fusion* system with a matriarchal structure. The oldest female (matriarch) holds knowledge of water holes, migration routes and social ties.\n\n[CLINICAL GUIDANCE]\n**Importance of individual identification:**\nWhen working with a herd it is critical to tell animals apart by age, sex and social rank. Young calves (1–8 years) are most vulnerable to the viral endotheliotropic disease EEHV. Adult males in musth (a period of raised testosterone) need a special safety protocol for contact."
+          }
+        ]
+      },
+      "src_hash": "12f41bd0bd47"
+    },
+    {
+      "id": "ex:step-0-1-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many living species of elephants are there on Earth?",
+        "options": [
+          "1 species (all elephants are one species)",
+          "2 species (African and Asian)",
+          "3 species (2 African and 1 Asian)",
+          "5 species (including extinct ones)"
+        ],
+        "explanation": "There are 3 living species: the African savanna elephant ($Loxodonta\\ africana$), the African forest elephant ($Loxodonta\\ cyclotis$) and the Asian elephant ($Elephas\\ maximus$). The African species were separated into two after genetic studies in 2001."
+      },
+      "src_hash": "e38571986cbf"
+    },
+    {
+      "id": "lsn:unassigned/three-species",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Two African species and the Asian elephant",
+        "cards": [
+          {
+            "heading": "Forest and savanna elephants",
+            "body": "African forest elephants of tropical forests differ morphologically from savanna, or bush, elephants. Dart biopsy samples were taken from 195 free-ranging African elephants from 21 populations."
+          },
+          {
+            "heading": "What was compared",
+            "body": "Sequence variation of four nuclear genes totalling 1732 base pairs was studied. The differences between forest and savanna elephants amounted to 58 % of the differences in the same genes between the genera *Loxodonta* (African) and *Elephas* (Asian)."
+          },
+          {
+            "heading": "Two species in Africa",
+            "body": "The large genetic distance, several fixed nucleotide differences, differences in morphology and habitat and very limited gene flow support recognising two African species: *Loxodonta africana* and *Loxodonta cyclotis*."
+          },
+          {
+            "heading": "How many species in all",
+            "body": "Adding the Asian elephant (*Elephas maximus*) gives 3 species: 2 African and 1 Asian."
+          }
+        ]
+      },
+      "src_hash": "8356f3aadd21"
+    },
+    {
+      "id": "ex:una-roca-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many free-ranging African elephants from how many populations did Roca and co-authors (2001) study?",
+        "options": [
+          "195 elephants from 21 populations",
+          "21 elephants from 195 populations",
+          "58 elephants from 4 populations",
+          "1732 elephants from 21 populations"
+        ],
+        "explanation": "Dart biopsy samples were taken from 195 free-ranging African elephants from 21 populations.",
+        "option_notes": [
+          null,
+          "The numbers are swapped.",
+          "58 % and 4 genes refer to other quantities.",
+          "1732 is the number of base pairs, not elephants."
+        ]
+      },
+      "src_hash": "080667ecbb80"
+    },
+    {
+      "id": "ex:una-roca-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of the differences between the genera Loxodonta and Elephas did the differences between forest and savanna elephants in the same genes correspond to?",
+        "options": [
+          "58 %",
+          "8 %",
+          "100 %",
+          "They were indistinguishable"
+        ],
+        "explanation": "The phylogenetic differences between forest and savanna elephants amounted to 58 % of the differences in the same genes between the genera Loxodonta and Elephas.",
+        "option_notes": [
+          null,
+          "The differences were much greater.",
+          "The differences did not reach the level between genera.",
+          "This contradicts the conclusion of two species."
+        ]
+      },
+      "src_hash": "ede9dfe3406d"
+    },
+    {
+      "id": "ex:una-roca-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two species of African elephants were recognised as a result of this work?",
+        "options": [
+          "Loxodonta africana and Loxodonta cyclotis",
+          "Loxodonta africana and Elephas maximus",
+          "Loxodonta cyclotis and Mammuthus primigenius",
+          "Elephas maximus and Palaeoloxodon antiquus"
+        ],
+        "explanation": "The authors supported recognising two African species: Loxodonta africana (savanna) and Loxodonta cyclotis (forest).",
+        "option_notes": [
+          null,
+          "Elephas maximus is the Asian elephant.",
+          "The mammoth is an extinct species of another genus.",
+          "Neither species is African."
+        ]
+      },
+      "src_hash": "18dc1f6dba7c"
+    },
+    {
+      "id": "lsn:lesson-3-14-1-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Morphology of the reproductive tract and signs of approaching birth"
+      },
+      "src_hash": "c785eb7b9025"
+    },
+    {
+      "id": "ex:step-3-14-1-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "To what level must serum progestagens fall before birth?",
+        "options": [
+          "Below 10 ng/ml",
+          "Below 5 ng/ml",
+          "Below 1–2 ng/ml",
+          "Below 0.1 ng/ml"
+        ],
+        "explanation": "The main objective hormonal marker of approaching calving is luteolysis and a systemic drop of serum progestagens from 5–15 ng/ml to a baseline below 1–2 ng/ml 24–48 hours before birth.",
+        "option_notes": [
+          "Wrong! Below 10 ng/ml is still a pregnancy level. Birth begins at much lower values.",
+          "Wrong! Below 5 ng/ml is the lower limit of a normal pregnancy level, not a sign of birth.",
+          null,
+          "Wrong! Below 0.1 ng/ml is practically zero, seen only after birth, not before it."
+        ]
+      },
+      "src_hash": "d940e0bc052f"
+    },
+    {
+      "id": "lsn:lesson-7-35-1-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Rapid evolutionary selection in Gorongosa (Campbell-Staton et al., 2021, Science)",
+        "cards": [
+          {
+            "heading": "1. Rapid evolutionary selection in Gorongosa (Campbell-Staton et al., 2021, Science)",
+            "body": "### Poaching pressure as a driver of microevolution\nIntense poaching during the Mozambican Civil War (1977–1992), in which about 90% of the elephants of Gorongosa National Park were killed for ivory, caused a very fast evolutionary shift.\n\n* **Demographic shift of phenotypes:** before the war, inborn *tusklessness* among females was **18.5%**. Among females that survived the war, the share of tuskless animals rose to **50.9%**.\n* **Inheritance by newborns:** among females born after the war, **33% grew up tuskless**, which proved the genetic nature of the trait rather than a bodily defect.\n* **Sex specificity:** inborn tusklessness is seen **only in females**. Newborn males do not show it: they die during development in the womb.\n\n```\n Intense poaching (1977–1992) ──► 90% of tusked animals destroyed\n                                                                      │\n                                                                      ▼\n Tuskless females rise from 18.5% to 50.9% ──► X-linked dominant selection\n```"
+          },
+          {
+            "heading": "2. The AMELX and MEP1A genome loci: X-linked dominant inheritance",
+            "body": "### Molecular architecture of tusk agenesis\nWhole-genome sequencing (*WGS*) identified two key candidate loci responsible for development of dentine and enamel.\n\n1. **The AMELX locus (amelogenin on the X chromosome):**\n   * The *AMELX* gene codes for amelogenin, a protein that determines enamel biomineralisation and tooth root formation.\n   * In humans, *AMELX* mutations cause X-linked *amelogenesis imperfecta* and microdontia.\n2. **Model of male lethality:**\n   * Tusklessness is inherited as an **X-linked dominant trait** with a lethal effect in hemizygous males (XY).\n   * Females with one mutant X chromosome ($X^{Tusk-}X^+$) develop without tusks and survive.\n   * Males inheriting $X^{Tusk-}Y$ die as fetuses early in embryonic development because of the pleiotropic effect of neighbouring critical genes (for example *ZFX* or *AMELX*).\n\n| Genotype | Sex | Tusks | Viability |\n| :--- | :--- | :--- | :--- |\n| **X⁺X⁺** | Female | **Present (normal)** | Viable |\n| **Xᵀᵘˢᵏ⁻X⁺** | Female | **ABSENT (tuskless)** | Viable |\n| **X⁺Y** | Male | **Present (normal)** | Viable |\n| **Xᵀᵘˢᵏ⁻Y** | Male | — | **EMBRYONIC LETHALITY** |"
+          },
+          {
+            "heading": "3. Ecological and functional consequences of tusklessness",
+            "body": "### The ecosystem cost of an evolutionary trade-off\nAlthough the lack of tusks saves females from poachers, it imposes serious ecological limits.\n\n* **Change of diet:** tuskless females cannot strip bark (*debarking*) or dig up roots. Isotope analysis ($delta^{13}C$) showed their diet shifting towards grasses (*graze*), which makes them dependent on competition in the dry season.\n* **Skewed sex ratio:** because the $X^{Tusk-}Y$ genotype is lethal, the offspring of tuskless females ($X^{Tusk-}X^+$) have a skewed sex ratio: for every 2 females born, only 1 male survives.\n\n[CLINICAL GUIDANCE]\n**Protocol for accounting for tusklessness in reintroduction:**\nWhen forming new populations in reserves, tuskless females must not be allowed to predominate. A high share of the tuskless phenotype lowers male births by 25–33% and limits the ecosystem functions of tree felling and water digging."
+          }
+        ]
+      },
+      "src_hash": "f7eb1f932e80"
+    },
+    {
+      "id": "ex:step-7-35-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Evolution simulator: assessing population dynamics under poaching pressure",
+        "situation": "In a reserve, 50% of breeding females are tuskless (Xᵀᵘˢᵏ⁻X⁺). A geneticist warns that the next generation will show a shortage of surviving males and slower population growth. An observer says male births will not change. Who is right?",
+        "options": [
+          {
+            "text": "The observer is right: the mother's phenotype has no effect on the sex and survival of embryos",
+            "feedback": "Mistake! The AMELX mutation in tuskless females causes death of 50% of their male embryos (Xᵀᵘˢᵏ⁻Y), reducing male births."
+          },
+          {
+            "text": "The geneticist is right! In tuskless females half of the male embryos die in the womb, which shifts the sex ratio of offspring to 2 females per 1 male",
+            "feedback": "Scientifically correct! Embryonic lethality of the Xᵀᵘˢᵏ⁻Y genotype lowers male births in groups of tuskless females."
+          }
+        ]
+      },
+      "src_hash": "dd5338199e40"
+    },
+    {
+      "id": "lsn:unassigned/tusklessness-genes",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Tusklessness: inheritance and genes",
+        "cards": [
+          {
+            "heading": "Gorongosa",
+            "body": "The effect of ivory poaching during the Mozambican civil war (1977–1992) was studied in African savanna elephants of Gorongosa National Park. Poaching caused strong selection for tusklessness amid a rapid population decline."
+          },
+          {
+            "heading": "How it is inherited",
+            "body": "Survey data showed a pattern of tusk inheritance consistent with a dominant, X-linked, male-lethal trait."
+          },
+          {
+            "heading": "Candidate genes",
+            "body": "Genome scans pointed to two candidate genes with known roles in mammalian tooth development: AMELX and MEP1a. They take part in forming enamel, dentine, cementum and periodontium."
+          },
+          {
+            "heading": "A human parallel",
+            "body": "In humans AMELX is associated with an X-linked dominant, male-lethal syndrome that slows the growth of the upper lateral incisors. These teeth are homologous to elephant tusks."
+          }
+        ]
+      },
+      "src_hash": "91ce60d098aa"
+    },
+    {
+      "id": "ex:step-7-35-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did survey data show about tusk inheritance in Gorongosa elephants (Campbell-Staton and co-authors, 2021)?",
+        "options": [
+          "A pattern consistent with a dominant, X-linked, male-lethal trait",
+          "A trait linked to the Y chromosome and suppressed by testosterone",
+          "A recessive autosomal trait unrelated to sex",
+          "An acquired trait: tusks break because of injuries"
+        ],
+        "explanation": "The survey data are consistent with a dominant, X-linked, male-lethal trait. Two candidate genes were found in the genomes, AMELX and MEP1a.",
+        "option_notes": [
+          null,
+          "The work points to the X chromosome, not the Y.",
+          "The work points to X linkage and dominance.",
+          "This is about an inherited trait that was selected, not an injury."
+        ]
+      },
+      "src_hash": "11e6824f835e"
+    },
+    {
+      "id": "ex:una-tusk-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which human syndrome is the AMELX gene, one of the candidates in elephants, associated with?",
+        "options": [
+          "A dominant, X-linked, male-lethal syndrome that slows the growth of the upper lateral incisors",
+          "A recessive autosomal form of blindness",
+          "A syndrome affecting only the Y chromosome",
+          "A syndrome unrelated to tooth development"
+        ],
+        "explanation": "In humans AMELX is associated with a dominant, X-linked, male-lethal syndrome that slows the growth of the upper lateral incisors.",
+        "option_notes": [
+          null,
+          "The abstract does not say this.",
+          "AMELX is linked to the X chromosome.",
+          "The gene is associated with tooth development."
+        ]
+      },
+      "src_hash": "1fc7b31cb757"
+    },
+    {
+      "id": "ex:una-tusk-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to this work, which human tooth are elephant tusks homologous to?",
+        "options": [
+          "Upper lateral incisors",
+          "Lower canines",
+          "Molars",
+          "Wisdom teeth"
+        ],
+        "explanation": "The human syndrome slows the growth of the upper lateral incisors, and these are homologous to elephant tusks.",
+        "option_notes": [
+          null,
+          "The abstract does not say this.",
+          "The abstract does not say this.",
+          "The abstract does not say this."
+        ]
+      },
+      "src_hash": "d99fafe3d1c5"
+    },
+    {
+      "id": "lsn:general-quiz-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:q-trunk",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which organ combines the functions of smell, breathing, grasping food and producing sounds?",
+        "options": [
+          "The trunk",
+          "The tusk",
+          "The ear",
+          "The lower jaw"
+        ],
+        "explanation": "The trunk is formed by the fused nose and upper lip. It has no bones, but tens of thousands of muscle bundles let the elephant pick up a blade of grass precisely or lift water to its mouth."
+      },
+      "src_hash": "e039f6d7f476"
+    },
+    {
+      "id": "ex:q-seismic",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do elephants pick up low-frequency signals from others several kilometres away?",
+        "options": [
+          "Through ground vibrations sensed with their feet",
+          "By echolocation",
+          "Through their tusks, which work as antennae",
+          "By a smell that stays in the air for weeks"
+        ],
+        "explanation": "Elephant soles contain Pacinian corpuscles, which are sensitive to vibration. Infrasound travels through the ground, and the animals feel it with their feet even when the sound is barely audible in the air."
+      },
+      "src_hash": "ebd8c312450a"
+    },
+    {
+      "id": "ex:q-species",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which elephant species is the largest land animal?",
+        "options": [
+          "The Asian elephant",
+          "The African savanna elephant",
+          "The African forest elephant"
+        ],
+        "explanation": "The African savanna elephant is larger than the others: males weigh up to 6-7 tonnes and reach about 4 metres at the shoulder. The African forest elephant is smaller and lives in dense tropical forests."
+      },
+      "src_hash": "7bdf6e001c59"
+    },
+    {
+      "id": "ex:q-order",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which order do living elephants belong to?",
+        "options": [
+          "Proboscidea",
+          "Ungulates",
+          "Pinnipeds",
+          "Rodents"
+        ],
+        "explanation": "Elephants belong to the order Proboscidea (proboscideans). The order also includes extinct groups such as mammoths and mastodons, which lived in different epochs on all continents except Australia."
+      },
+      "src_hash": "1c89b5063465"
+    },
+    {
+      "id": "lsn:general-quiz-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:q-defense",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does the herd do when a threat appears near the young?",
+        "options": [
+          "Scatters in different directions",
+          "Forms a circle: calves in the centre and adults on the outside",
+          "Lines up in front of the calves",
+          "Trumpets and leaves without looking back"
+        ],
+        "explanation": "The defensive circle is typical of elephants. Adults face outwards and see danger from all sides, while calves are protected in the centre. This way the herd guards the young without losing the ability to retreat."
+      },
+      "src_hash": "ceda6ab835b6"
+    },
+    {
+      "id": "ex:q-water",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do elephants find water in a drought?",
+        "options": [
+          "From the memory of old water holes passed on by older females",
+          "They wait for rain",
+          "They navigate by the stars and head for a river at random"
+        ],
+        "explanation": "Older females keep a map of water holes and the routes to them in memory, passing the knowledge to the young. This collective memory helps the herd survive droughts."
+      },
+      "src_hash": "58bedd118698"
+    },
+    {
+      "id": "ex:q-gestation",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long does pregnancy last in the African elephant?",
+        "options": [
+          "About 6 months",
+          "About 12 months",
+          "About 22 months",
+          "About 36 months"
+        ],
+        "explanation": "Pregnancy in the African elephant lasts about 22 months, one of the longest among land mammals. The newborn weighs about 100 kg and tries to stand within the first hours."
+      },
+      "src_hash": "46292e735429"
+    },
+    {
+      "id": "ex:q-diet",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much plant food does an adult elephant eat a day?",
+        "options": [
+          "About 5 kg",
+          "About 30 kg",
+          "About 150 kg",
+          "About 500 kg"
+        ],
+        "explanation": "An adult elephant eats about 100-150 kilograms of plants a day. Digestion in elephants is incomplete, so feeding takes about 16 hours a day."
+      },
+      "src_hash": "5c35c62d4b0a"
+    },
+    {
+      "id": "lsn:general-quiz-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 9–11"
+      },
+      "src_hash": "76d86f49ca1f"
+    },
+    {
+      "id": "ex:q-dust",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do elephants take dust baths?",
+        "options": [
+          "They protect delicate skin from the sun and parasites",
+          "They are preparing for a moult, which they do not have",
+          "This is how they scent-mark territory",
+          "Dust helps them hear infrasound better"
+        ],
+        "explanation": "Elephant skin is thick but sensitive and almost hairless. A layer of dust or mud protects it from ultraviolet light and blood-sucking insects and also helps it cool. The dried crust eventually falls off together with parasites."
+      },
+      "src_hash": "dab697ed9e1b"
+    },
+    {
+      "id": "ex:q-threat",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which threat is the most serious for Asian elephants today?",
+        "options": [
+          "Habitat loss and conflict with people",
+          "Natural predators such as lions",
+          "Epidemics striking all herds at once",
+          "Overcrowding within the population"
+        ],
+        "explanation": "Farming and infrastructure break up ranges, and elephants move into fields, where conflicts with people arise. Ivory poaching remains a separate threat."
+      },
+      "src_hash": "3ed521e70d09"
+    },
+    {
+      "id": "ex:q-ears",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do elephants use their large ears for?",
+        "options": [
+          "Cooling: excess heat leaves through the fine blood vessels of the ears",
+          "Only for hearing, like other mammals",
+          "To scare insects away with sound",
+          "To store water during drought"
+        ],
+        "explanation": "The ears of African elephants are covered with a dense network of blood vessels. When the animal flaps its ears, air flows over them and carries heat away. This is one of the main ways of regulating temperature in a hot climate."
+      },
+      "src_hash": "e677e6aea220"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/anatomy/digestive-system-macroanatomy-and-vascularization",
+  "exercises": [
+    {
+      "id": "ex:step-3-9-1-4",
+      "legacy_ids": [
+        "step-3-9-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/digestive-system-macroanatomy-and-vascularization",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-9-1"
+      },
+      "type": "single_choice",
+      "prompt": "Каков объём слепой кишки у взрослого слона?",
+      "options": [
+        "50–80 литров",
+        "100–120 литров",
+        "150–200 литров",
+        "300–400 литров"
+      ],
+      "correct_index": 2,
+      "explanation": "Слепая кишка слона имеет объёмную вместимость 150–200 литров. Масса органа с содержимым составляет до 12% от массы тела животного. Это главный локус целлюлозолитического гидролиза."
+    },
+    {
+      "id": "ex:step-3-9-1-6",
+      "legacy_ids": [
+        "step-3-9-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/digestive-system-macroanatomy-and-vascularization",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-9-1"
+      },
+      "type": "case_decision",
+      "title": "Нарушение диетологического протокола",
+      "subject": {
+        "name": "Взрослый азиатский слон",
+        "age": 22,
+        "role": "Содержание в зоопарке"
+      },
+      "situation": "Обеденный перерыв (13:00). Новый кипер решает выдать слону оставшуюся с утра сухую овсяную кашу с ячменём, не замачивая её жидким мэшем. Слон стоит у кормушки, переминается с ноги на ногу. Ваши действия?",
+      "options": [
+        {
+          "text": "Выдать сухую овсяную кашу — животное всё равно съест, не пропадать же продукту",
+          "correct": false,
+          "feedback": "КРИТИЧЕСКАЯ ОШИБКА! Сухой крахмал, не прошедший термическую обработку (клейстеризацию), не усвоится в тонком кишечнике и в неизменном виде сбросится в слепую кишку. Это вызовет стремительный лактатный ацидоз (pH < 5.5), гибель целлюлозолитической нормофлоры, пенистую тимпанию (газовые колики) и острый ламинит. Животное может погибнуть в течение 12–24 часов."
+        },
+        {
+          "text": "Категорически отменить зерно, приготовить жидкую пропойку из свекловичного жома и ВТМ (+25 °C, соотношение 1:6)",
+          "correct": true,
+          "feedback": "ВЕРНО! Жом и ВТМ содержат растворимую клетчатку (пектины), которая ферментируется в слепой кишке без риска ацидоза. Тёплая пропойка (+25 °C) поддерживает оптимальную температуру биореактора и стимулирует перистальтику. Вы предотвратили закисление слепой кишки и спасли животное от колик."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-3-9-1-5#0",
+      "legacy_ids": [
+        "step-3-9-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/digestive-system-macroanatomy-and-vascularization",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-9-1"
+      },
+      "term": "Hindgut Fermentation",
+      "definition": "Заднекишечная ферментация — стратегия переваривания клетчатки в слепой и ободочной кишках после тонкого кишечника."
+    },
+    {
+      "id": "tm:step-3-9-1-5#1",
+      "legacy_ids": [
+        "step-3-9-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/digestive-system-macroanatomy-and-vascularization",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-9-1"
+      },
+      "term": "Лактатный ацидоз",
+      "definition": "Падение pH слепой кишки ниже 5.5 из-за накопления D/L-лактата при сбросе крахмала. Вызывает гибель целлюлозолитиков и эндотоксемию."
+    },
+    {
+      "id": "tm:step-3-9-1-5#2",
+      "legacy_ids": [
+        "step-3-9-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/digestive-system-macroanatomy-and-vascularization",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-9-1"
+      },
+      "term": "Клейстеризация крахмала",
+      "definition": "Термическая обработка зерна при +100 °C в течение 2.5–3 часов для разрушения кристаллической структуры крахмала и обеспечения его всасывания в тонком кишечнике."
+    },
+    {
+      "id": "tm:step-3-9-1-5#3",
+      "legacy_ids": [
+        "step-3-9-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/anatomy/digestive-system-macroanatomy-and-vascularization",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-3-veterinary/lesson-3-9-1"
+      },
+      "term": "ЛЖК",
+      "definition": "Летучие жирные кислоты (ацетат 65–70%, пропионат 15–20%, бутират 10–12%) — основной энергетический субстрат, покрывающий 50–70% базальной потребности слона."
+    }
+  ]
+}

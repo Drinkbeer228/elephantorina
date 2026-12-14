@@ -1,0 +1,520 @@
+{
+  "lesson": {
+    "id": "lsn:vet-eehv-16",
+    "interleave": true,
+    "title": "Иммунопатогенез: почему гибнут телята",
+    "review": {
+      "status": "draft",
+      "notes": "Ветмодуль V16 (EEHV-2); собран из karikalan-2025-eehv, woah-2021-eehv, houston-zoo-eehv-2020"
+    },
+    "intro_cards": [
+      {
+        "heading": "Путь вируса: вход, моноциты (PECAM-1) и эндотелиотропизм",
+        "body": "Вирус передаётся при прямом контакте слизистых, через секрет хобота, слюну и фомиты. Гликопротеин gB (с сайтом расщепления фурином) связывается с гепарансульфат-протеогликанами клетки, и первичная репликация идёт в слюнных железах и эпителии ЖКТ. Затем вирус попадает в циркулирующие моноциты и через адгезию с участием PECAM-1 передаётся исключительно эндотелиальным клеткам мелких капилляров. Наивысшая вирусная нагрузка отмечена в капиллярах сердца и печени, а также языка, лёгких и кишечника."
+      },
+      {
+        "heading": "Поломка сосудов: цитокиновый шторм, vWF и ДВС-синдром",
+        "body": "Гибель эндотелия капилляров обнажает коллаген и вызывает выброс фактора фон Виллебранда (vWF), резко повышая сосудистую проницаемость и утечку жидкости в ткани. В органах с высокой нагрузкой вируса взлетает экспрессия провоспалительных цитокинов IFN-γ, IL-6 и IL-10 (а также IL-1, IL-8, TNF-α), формируя цитокиновый шторм. Массивный расход тромбоцитов при сохранных мегакариоцитах костного мозга ведёт к тромбоцитопении потребления, отёкам, кровоизлияниям, ДВС-синдрому и гиповолемическому шоку."
+      },
+      {
+        "heading": "Почему гибнут телята 1–8 лет, а взрослые переносят инфекцию",
+        "body": "Новорождённых до года защищают материнские антитела, переданные через плаценту и молозиво, а взрослые имеют собственный иммунитет и остаются носителями. Когда в 1–8 лет (особенно в 1–5 лет после отъёма и начала тренинга) материнские антитела угасают, первая встреча со штаммом становится первичной инфекцией у серонегативного («наивного») телёнка. При фатальном EEHV1A-HD развиваются апоптоз мононуклеаров крови (PBMC), лимфо- и моноцитопения, что срывает контроль виремии до формирования Т-клеточного ответа."
+      },
+      {
+        "heading": "Хронология острой фазы по дням и патология (WOAH, Houston Zoo)",
+        "body": "Доклиническая виремия по qPCR и сдвиги ОАК (снижение лейкоцитов, моноцитов и тромбоцитов) выявляются до 28 дней до симптомов. В продроме при нагрузке ~10 000 vge/мл возникают вялость, анорексия, лёгкие колики, тахикардия и отёк головы. В острой фазе нарастают отёки, диарея и поздний цианоз языка (признак ДВС); на вскрытии видны петехии, экхимозы, отёк ЖКТ, гидроперикард и гепатомегалия. Без лечения смерть наступает за 24 часа – 5 дней; у выживших пик нагрузки приходится на 2–13-й день."
+      }
+    ],
+    "source_ids": [
+      "src:vet/karikalan-2025-eehv",
+      "src:guide/woah-2021-eehv",
+      "src:vet/houston-zoo-eehv-2020"
+    ],
+    "exercise_ids": [
+      "ex:vet-eehv-16-01",
+      "ex:vet-eehv-16-02",
+      "ex:vet-eehv-16-03",
+      "ex:vet-eehv-16-04",
+      "ex:vet-eehv-16-05",
+      "ex:vet-eehv-16-06"
+    ],
+    "exercise_support": {
+      "ex:vet-eehv-16-01": [
+        {
+          "card": 0,
+          "quote": "первичная репликация идёт в слюнных железах и эпителии ЖКТ. Затем вирус попадает в циркулирующие моноциты и через адгезию с участием PECAM-1 передаётся исключительно эндотелиальным клеткам мелких капилляров."
+        }
+      ],
+      "ex:vet-eehv-16-02": [
+        {
+          "card": 1,
+          "quote": "В органах с высокой нагрузкой вируса взлетает экспрессия провоспалительных цитокинов IFN-γ, IL-6 и IL-10 (а также IL-1, IL-8, TNF-α), формируя цитокиновый шторм. Массивный расход тромбоцитов при сохранных мегакариоцитах костного мозга ведёт к тромбоцитопении потребления, отёкам, кровоизлияниям, ДВС-синдрому и гиповолемическому шоку."
+        }
+      ],
+      "ex:vet-eehv-16-03": [
+        {
+          "card": 2,
+          "quote": "Новорождённых до года защищают материнские антитела, переданные через плаценту и молозиво, а взрослые имеют собственный иммунитет и остаются носителями. Когда в 1–8 лет (особенно в 1–5 лет после отъёма и начала тренинга) материнские антитела угасают, первая встреча со штаммом становится первичной инфекцией у серонегативного («наивного») телёнка."
+        }
+      ],
+      "ex:vet-eehv-16-04": [
+        {
+          "card": 2,
+          "quote": "При фатальном EEHV1A-HD развиваются апоптоз мононуклеаров крови (PBMC), лимфо- и моноцитопения, что срывает контроль виремии до формирования Т-клеточного ответа."
+        }
+      ],
+      "ex:vet-eehv-16-05": [
+        {
+          "card": 3,
+          "quote": "Доклиническая виремия по qPCR и сдвиги ОАК (снижение лейкоцитов, моноцитов и тромбоцитов) выявляются до 28 дней до симптомов. В продроме при нагрузке ~10 000 vge/мл возникают вялость, анорексия, лёгкие колики, тахикардия и отёк головы."
+        },
+        {
+          "card": 3,
+          "quote": "Без лечения смерть наступает за 24 часа – 5 дней; у выживших пик нагрузки приходится на 2–13-й день."
+        }
+      ],
+      "ex:vet-eehv-16-06": [
+        {
+          "card": 3,
+          "quote": "В острой фазе нарастают отёки, диарея и поздний цианоз языка (признак ДВС); на вскрытии видны петехии, экхимозы, отёк ЖКТ, гидроперикард и гепатомегалия."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:vet-eehv-16-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 287–288: replication in salivary glands and GI epithelium; spread via monocytes (PECAM-1) exclusively to capillary endothelial cells; highest load in heart and liver",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-immunopathogenesis-16"
+      },
+      "type": "single_choice",
+      "prompt": "Каким путём EEHV перемещается из первичных очагов в сосуды сердца, печени и других органов?",
+      "options": [
+        "Движется по блуждающему нерву из спинного мозга, минуя кровь и лимфатическую систему",
+        "Переносится исключительно зрелыми безъядерными эритроцитами прямо в костную ткань",
+        "Из слюнных желёз и ЖКТ через моноциты и адгезию PECAM-1 в эндотелий капилляров",
+        "Разносится личинками гельминтов из песка через толстый кишечник в плевру"
+      ],
+      "correct_index": 2,
+      "explanation": "После репликации в слюнных железах и эпителии ЖКТ вирус заражает моноциты крови и при адгезии с участием молекулы PECAM-1 передаётся в эндотелий капилляров (с наибольшей нагрузкой в сердце и печени).",
+      "option_notes": [
+        "Для EEHV характерен гематогенный путь через моноциты к эндотелию, а не нейрональный транспорт.",
+        "Безъядерные эритроциты не поддерживают репликацию вируса; переносчиками служат моноциты.",
+        null,
+        "Передача вируса происходит при прямом контакте со слизистыми и секретами, без участия гельминтов."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-16-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 288: vWF release, elevated IFN-γ, IL-6, IL-10 (cytokine storm), platelet consumption with unchanged megakaryocytes, DIC and hypovolemic shock",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-immunopathogenesis-16"
+      },
+      "type": "single_choice",
+      "prompt": "Что запускает цитокиновый шторм и ДВС-синдром при повреждении сосудов у телёнка с EEHV-HD?",
+      "options": [
+        "Рост IFN-γ, IL-6 и IL-10, выброс vWF и массовое потребление тромбоцитов при норме в костном мозге",
+        "Полная гибель мегакариоцитов костного мозга с прекращением выработки всех белков крови",
+        "Резкое сужение ушных вен от холода без повышения проницаемости капилляров и утечки плазмы",
+        "Блокировка выработки любых провоспалительных цитокинов и избыток тромбоцитов в крови"
+      ],
+      "correct_index": 0,
+      "explanation": "Разрушение эндотелия и выброс vWF активируют свёртывание, а высокий уровень IFN-γ, IL-6 и IL-10 запускает цитокиновый шторм; тромбоциты расходуются на микротромбы (мегакариоциты в норме), что ведёт к ДВС и шоку.",
+      "option_notes": [
+        null,
+        "Количество мегакариоцитов в костном мозге при EEHV-HD остаётся неизменным — это тромбоцитопения потребления.",
+        "Напротив, ключевым звеном служит генерализованная утечка жидкости и плазмы через повреждённый эндотелий.",
+        "При EEHV-HD фиксируется именно избыточный провоспалительный цитокиновый ответ, а не его блокада."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-16-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 286–287: calves <1 yr protected by maternal antibodies; 1–5 yrs most susceptible; primary infection in seronegative calves",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "p. 6: affects calves 1–8 years when maternal antibodies wane and calf encounters primary infection without immunocompetency",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-immunopathogenesis-16"
+      },
+      "type": "single_choice",
+      "prompt": "Почему пик смертности от EEHV-HD приходится на возраст 1–8 лет, а не на новорождённых или взрослых слонов?",
+      "options": [
+        "У новорождённых до года вообще отсутствуют капилляры в сердце и печени для входа вируса",
+        "Взрослые слоны теряют рецепторы моноцитов и больше не могут быть носителями EEHV",
+        "Вакцинация всех взрослых слонов в зоопарках полностью прекращает выделение вируса",
+        "К 1–8 годам угасают материнские антитела, и встреча с вирусом становится первичной инфекцией"
+      ],
+      "correct_index": 3,
+      "explanation": "До года телят прикрывают пассивные материнские антитела, а взрослые обладают собственным иммунитетом; после угасания материнской защиты в 1–8 лет (особенно в 1–5 лет) первичная инфекция у «наивного» телёнка вызывает EEHV-HD.",
+      "option_notes": [
+        "Эндотелий капилляров у новорождённых сформирован; их защищают пассивные антитела матери.",
+        "Напротив, взрослые слоны остаются пожизненными носителями и периодически выделяют вирус.",
+        "Коммерческой вакцины против EEHV до сих пор не существует.",
+        null
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-16-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 287–288: apoptosis of PBMCs in fatal EEHV-1A-HD; lymphopenia and monocytopenia; naive immune response fails to control viremia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-immunopathogenesis-16"
+      },
+      "type": "single_choice",
+      "prompt": "Что происходит с клетками иммунной системы крови при остром фатальном течении EEHV1A-HD?",
+      "options": [
+        "Количество Т-клеток и моноцитов возрастает в десять раз с первых часов инфицирования",
+        "Апоптоз PBMC, лимфопения и моноцитопения срывают контроль виремии до Т-клеточного ответа",
+        "Эозинофилы превращаются в антитела и мгновенно нейтрализуют вирус в плазме",
+        "Клеточный иммунитет полностью замещается фагоцитозом эритроцитов в лимфоузлах"
+      ],
+      "correct_index": 1,
+      "explanation": "При тяжёлой первичной инфекции у «наивных» телят развиваются апоптоз мононуклеаров крови (PBMC), лимфопения и моноцитопения, поэтому иммунная система не успевает подавить виремию до поражения сосудов.",
+      "option_notes": [
+        "Резкий подъём лейкоцитов и моноцитов (rebound >70%) наблюдается только при выздоровлении, а не при гибели.",
+        null,
+        "Эозинофилы не вырабатывают антитела — это функция В-лимфоцитов и плазматических клеток.",
+        "Механизм связан с гибелью PBMC и сосудистым шоком, а не с фагоцитозом эритроцитов."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-16-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "p. 6, 48–49: DNA & CBC changes up to 28 days before clinical signs; signs near ~10,000 vge/ml; viral load peaks 2–13 days after onset in survivors",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/karikalan-2025-eehv",
+          "basis": "full_text",
+          "evidence_note": "с. 288: rapid progression resulting in death within 1–5 days; early nonspecific signs (lethargy, anorexia, fever)",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Aetiology & Diagnosis: severe EEHV can result in death within 24 hours; early signs lethargy, anorexia, mild colic, tachycardia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-immunopathogenesis-16"
+      },
+      "type": "single_choice",
+      "prompt": "Как развивается EEHV-HD по дням от доклинической виремии до разгара острой фазы?",
+      "options": [
+        "Симптомы появляются в первые 10 минут заражения, а виремия в крови возникает только через месяц",
+        "Острая фаза тянется ровно 60 дней без каких-либо изменений в общем анализе крови",
+        "Виремия и сдвиги ОАК видны до 28 дней до симптомов; продрома при ~10 000 vge/мл, гибель за 1–5 дней",
+        "У всех выживших телят вирусная нагрузка падает до нуля ещё за две недели до появления вялости"
+      ],
+      "correct_index": 2,
+      "explanation": "По протоколу Houston Zoo ДНК вируса и сдвиги ОАК опережают симптомы до 28 дней; в продроме (~10 000 vge/мл) появляются вялость и отёки, а в острой фазе гибель наступает за 24 ч – 5 дней (у выживших пик на 2–13-й день).",
+      "option_notes": [
+        "Клинические признаки — самый поздний индикатор инфекции; виремия появляется значительно раньше.",
+        "Снижение тромбоцитов, лейкоцитов и моноцитов предшествует симптомам, а болезнь развивается молниеносно.",
+        null,
+        "У выживших телят пик виремии, наоборот, регистрировался через 2–13 дней после начала симптомов."
+      ]
+    },
+    {
+      "id": "ex:vet-eehv-16-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/woah-2021-eehv",
+          "basis": "full_text",
+          "evidence_note": "Clinical diagnosis & Lesions: petechial/ecchymotic haemorrhages, GI submucosa/subserosa oedema, lingual cyanosis, hepatomegaly, subacute myocarditis",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/houston-zoo-eehv-2020",
+          "basis": "full_text",
+          "evidence_note": "Gross Lesions: hydropericardium, petechial and ecchymotic hemorrhages in heart, hepatomegaly, lingual cyanosis, oral/intestinal ulcers",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-11",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/veterinary/eehv-immunopathogenesis-16"
+      },
+      "type": "single_choice",
+      "prompt": "Какие патологоанатомические изменения по карточке WOAH и протоколу Houston Zoo характерны для острой фазы EEHV-HD?",
+      "options": [
+        "Петехии и экхимозы, отёк стенки ЖКТ, гидроперикард, гепатомегалия и цианоз языка",
+        "Образование твёрдых песчаных камней в ободочной кишке без поражения сердца и печени",
+        "Обызвествление моляров и сухой некроз кончиков ушных раковин без кровоизлияний",
+        "Заполнение свободной плевральной полости гноем при полном отсутствии отёков тканей"
+      ],
+      "correct_index": 0,
+      "explanation": "Генерализованное поражение капилляров вызывает петехиальные и экхимозные кровоизлияния во внутренних органах и миокарде, гидроперикард, отёк ЖКТ, увеличение печени и синюшность (цианоз) языка.",
+      "option_notes": [
+        null,
+        "Завал песком и разрыв слепой кишки относятся к неинфекционным коликам, а не к EEHV-HD.",
+        "Сухой некроз края уха бывает при флебите от утечки лекарств, а при EEHV преобладают отёки и геморрагии.",
+        "У слонов нет свободной плевральной полости — она заполнена соединительной тканью."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:vet-eehv-16",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Immunopathogenesis: Why Calves Die",
+        "cards": [
+          {
+            "heading": "Viral Route: Entry, Monocytes (PECAM-1), and Endotheliotropism",
+            "body": "Transmission occurs through direct mucosal contact, trunk secretions, saliva, and fomites. Viral glycoprotein B (with a conserved furin cleavage site) binds host heparan sulfate proteoglycans, and primary replication takes place in salivary glands and gastrointestinal epithelium. The virus then enters circulating monocytes and transfers via PECAM-1-mediated adhesion exclusively to small-vessel capillary endothelial cells. The highest viral loads are observed in capillaries of the heart and liver, as well as the tongue, lungs, and intestines."
+          },
+          {
+            "heading": "Vascular Failure: Cytokine Storm, vWF, and DIC",
+            "body": "Capillary endothelial death exposes subendothelial collagen and triggers von Willebrand factor (vWF) release, sharply increasing vascular permeability and fluid leakage into tissues. In organs with high viral loads, pro-inflammatory cytokines IFN-γ, IL-6, and IL-10 (alongside IL-1, IL-8, and TNF-α) surge into a cytokine storm. Massive platelet consumption despite unchanged bone marrow megakaryocyte counts drives consumptive thrombocytopenia, generalized edema, hemorrhage, disseminated intravascular coagulation (DIC), and hypovolemic shock."
+          },
+          {
+            "heading": "Why Calves Aged 1–8 Years Die While Adults Recover",
+            "body": "Calves under one year are shielded by maternal antibodies transferred transplacentally and via colostrum, whereas adults maintain adaptive immunity as asymptomatic carriers. When maternal antibodies wane at 1–8 years (especially 1–5 years around weaning and training), first exposure becomes a primary infection in a seronegative ('naive') calf. Fatal EEHV1A-HD induces peripheral blood mononuclear cell (PBMC) apoptosis, lymphopenia, and monocytopenia, preventing viremia control before effective T-cell immunity develops."
+          },
+          {
+            "heading": "Acute Timeline by Days and Gross Pathology (WOAH, Houston Zoo)",
+            "body": "Subclinical qPCR viremia and CBC drops (leukopenia, monocytopenia, thrombocytopenia) appear up to 28 days before symptoms. In the prodromal phase near ~10,000 vge/ml, nonspecific lethargy, anorexia, mild colic, tachycardia, and head edema emerge. The acute phase brings worsening edema, diarrhea, and late lingual cyanosis (DIC); necropsy shows petechiae, ecchymoses, GI edema, hydropericardium, and hepatomegaly. Untreated calves die within 24 hours to 5 days; survivors peak at days 2–13."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does EEHV travel from primary replication sites to the blood vessels of the heart, liver, and other organs?",
+        "options": [
+          "Along the vagus nerve from the spinal cord, bypassing blood and lymphatics",
+          "Carried exclusively by mature anucleate red blood cells directly into bone",
+          "From salivary glands and GI tract via monocytes and PECAM-1 into capillary endothelium",
+          "Transported by sand-borne helminth larvae from the colon into the pleura"
+        ],
+        "explanation": "After replicating in salivary glands and GI epithelium, EEHV infects blood monocytes and transfers via PECAM-1-mediated adhesion to capillary endothelial cells, reaching highest loads in heart and liver.",
+        "option_notes": [
+          "EEHV spreads hematogenously via monocytes to endothelium rather than by axonal transport.",
+          "Anucleate erythrocytes do not support viral replication; monocytes act as carriers.",
+          null,
+          "Transmission occurs through mucosal secretions and close contact without helminth vectors."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What drives the cytokine storm and DIC following endothelial injury in calves with EEHV-HD?",
+        "options": [
+          "Surging IFN-γ, IL-6, IL-10, vWF release, and platelet consumption with normal marrow",
+          "Complete destruction of bone marrow megakaryocytes halting all blood protein synthesis",
+          "Sudden cold-induced ear-vein constriction without capillary leakage or plasma loss",
+          "Total blockade of all pro-inflammatory cytokines alongside excessive platelet counts"
+        ],
+        "explanation": "Endothelial damage and vWF release activate clotting, while elevated IFN-γ, IL-6, and IL-10 drive a cytokine storm; platelet consumption despite intact megakaryocytes leads to DIC and shock.",
+        "option_notes": [
+          null,
+          "Bone marrow megakaryocytes remain unchanged in EEHV-HD, confirming consumptive thrombocytopenia.",
+          "Generalized capillary leakage and plasma loss into tissues are central to EEHV-HD.",
+          "Fatal cases show excessive pro-inflammatory cytokine expression rather than suppression."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does fatal EEHV-HD peak in calves aged 1–8 years rather than newborns or adult elephants?",
+        "options": [
+          "Newborns under one year lack capillaries in the heart and liver for viral entry",
+          "Adult elephants lose monocyte receptors and can no longer carry latent EEHV",
+          "Routine zoo vaccination of all adult elephants completely stops viral shedding",
+          "Maternal antibodies wane by 1–8 years, making exposure a naive primary infection"
+        ],
+        "explanation": "Passive maternal antibodies protect infants under one year, and adults maintain adaptive immunity; once maternal protection fades at 1–8 years (peak 1–5 years), primary infection in naive calves causes EEHV-HD.",
+        "option_notes": [
+          "Newborn capillaries are intact; passive maternal antibodies provide early protection.",
+          "Adults remain lifelong asymptomatic carriers that intermittently shed the virus.",
+          "No commercial protective EEHV vaccine is available yet.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happens to circulating immune cells during acute fatal EEHV1A-HD?",
+        "options": [
+          "T cells and monocytes surge tenfold within the first few hours of infection",
+          "PBMC apoptosis, lymphopenia, and monocytopenia prevent viremia control before T-cell help",
+          "Eosinophils convert into antibodies and instantly neutralize virus in plasma",
+          "Cellular immunity is replaced by erythrocyte phagocytosis inside lymph nodes"
+        ],
+        "explanation": "In naive calves, severe primary infection triggers PBMC apoptosis, lymphopenia, and monocytopenia, leaving the host unable to contain viremia before widespread endothelial damage occurs.",
+        "option_notes": [
+          "Marked leukocyte and monocyte rebound (>70%) occurs during recovery, not in fatal collapse.",
+          null,
+          "Eosinophils do not produce antibodies; B lymphocytes and plasma cells do.",
+          "Pathogenesis involves PBMC death and vascular shock rather than red-cell phagocytosis."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does EEHV-HD progress over days from subclinical viremia to the acute crisis?",
+        "options": [
+          "Signs appear within 10 minutes of exposure, while viremia emerges only a month later",
+          "The acute phase lasts 60 days with no detectable changes in complete blood counts",
+          "Viremia and CBC drops appear up to 28 days early; prodrome near 10,000 vge/ml, death 1–5 d",
+          "In all survivors, viral load drops to zero two weeks before lethargy begins"
+        ],
+        "explanation": "Houston Zoo data show qPCR viremia and CBC changes precede clinical signs by up to 28 days; prodromal signs emerge near ~10,000 vge/ml, and untreated calves die within 24 h–5 days (survivors peak days 2–13).",
+        "option_notes": [
+          "Clinical signs are the last indicator to appear, well after viremia begins.",
+          "Platelet, WBC, and monocyte drops precede symptoms, and progression is rapid.",
+          null,
+          "In survivors, viral loads actually peaked 2–13 days after clinical onset."
+        ]
+      }
+    },
+    {
+      "id": "ex:vet-eehv-16-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which necropsy lesions in WOAH and Houston Zoo protocols are hallmarks of acute EEHV-HD?",
+        "options": [
+          "Petechiae, ecchymoses, GI wall edema, hydropericardium, hepatomegaly, lingual cyanosis",
+          "Hard sand stones packed in the colon without any heart or liver involvement",
+          "Molar calcification and dry necrosis of ear pinna tips without internal bleeding",
+          "Pus filling the free pleural space with complete absence of tissue edema"
+        ],
+        "explanation": "Widespread capillary injury produces petechial and ecchymotic hemorrhages in viscera and myocardium, hydropericardium, GI edema, hepatomegaly, and cyanosis of the tongue.",
+        "option_notes": [
+          null,
+          "Colonic sand impaction is a noninfectious cause of colic, unrelated to EEHV-HD.",
+          "Pinna sloughing results from perivascular drug leakage, whereas EEHV causes edema and hemorrhage.",
+          "Elephants have no free pleural space; connective tissue obliterates it."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1823 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:cognition/cognitive-architecture-and-self-awareness-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Encephalisation, the neuroanatomical substrate and the EQ index",
+        "cards": [
+          {
+            "heading": "1. Encephalisation, the neuroanatomical substrate and the EQ index",
+            "body": "### Neuromorphology and encephalisation of Elephantidae\nThe brain of adult elephants has the largest absolute mass of all land mammals: **from 4.5 to 5.5 kg**.\n\n* **Encephalisation quotient (EQ):** Calculated as $EQ = E_a / E_p = E_a / (0.12 \\times W^{0.67})$, where $E_a$ is actual brain mass and $W$ body mass. In elephants $EQ \\approx 1.3 - 2.3$. Although the human $EQ$ is higher (~7.5), the absolute neocortex volume and temporal lobe structure of elephants exceed the human.\n* **A highly developed hippocampus and temporal lobe:** The elephant hippocampus holds a huge number of pyramidal neurons, forming a capacious topographic and social long-term memory (the ability to recognise group members and water sources after **30–40 years**).\n* **Complexity of the cerebellum:** It holds up to **97.5% of all brain neurons** (~251 billion of 257 billion), providing millisecond micromotor control of the 150 000 muscle bundles of the trunk.\n\n```\n   Absolute brain mass (4.5–5.5 kg) ──► 257 billion neurons (97.5% in cerebellum)\n                                                     │\n                                                     ▼\n Micromotor control of 150 000 trunk muscles + Hippocampal spatial memory (40+ years)\n```"
+          },
+          {
+            "heading": "2. The mirror test (MSR) of Plotnik et al. (2006) and the stages of self-knowledge",
+            "body": "### The mirror self-recognition protocol\nThe ability to recognise one's reflection (*MSR*) is a fundamental marker of mirror self-awareness, found only in hominids, bottlenose dolphins, magpies and elephants.\n\n```\n Stage 1: Social response ──► Stage 2: Physical exploration of the mirror\n                                                  │\n                                                  ▼\n Stage 3: Testing behaviour ──► Stage 4: Self-directed touch test (MSR)\n```\n\n1. **Mark test protocol:** A visual mark with no smell or tactile trace (white paint) and an invisible control (clear gel) are applied to the elephant's forehead.\n2. **Four phases of the behavioural response (Plotnik et al., 2006):**\n   * *Phase 1 (social):* The reflection is treated as a stranger (threat postures with the trunk).\n   * *Phase 2 (physical check):* Looking behind the mirror frame, exploring around the structure with the trunk.\n   * *Phase 3 (testing):* Repeated unusual limb movements in front of the mirror.\n   * *Phase 4 (self-directed exploration):* The elephant looks in the mirror and repeatedly touches the white mark on its own forehead with its trunk, ignoring the clear control mark."
+          },
+          {
+            "heading": "3. Von Economo neurons (VENs) and the cognitive-emotional profile",
+            "body": "### Histophysiology of spindle neurons\n**Von Economo neurons (*VENs*)** are a direct neural correlate of higher self-awareness and empathy.\n\n* **VEN morphology:** Large bipolar spindle-shaped cells with one apical and one basal dendrite, in **layer Vb** of the anterior cingulate (*ACC*) and frontoinsular (*FI*) cortex.\n* **Fast integration:** VENs conduct emotional-cognitive signals **3–5 times faster** than ordinary pyramidal neurons, linking the limbic system with association areas of the cortex.\n* **Evolutionary convergence:** Found only in species of high social complexity (humans, great apes, cetaceans and elephants).\n\n| Morphofunctional marker | Elephantidae | Homo sapiens | Biological meaning |\n| :--- | :--- | :--- | :--- |\n| **Location of VENs** | Layer Vb of ACC and FI cortex | Layer Vb of ACC and FI cortex | Fast appraisal of social stimuli. |\n| **Density and shape of VENs** | High, spindle-shaped | High, spindle-shaped | Empathy, mirroring a companion's feelings. |\n| **MSR test passed** | **Confirmed (Plotnik 2006)** | **Confirmed (18–24 months)** | Presence of a body *self-schema*. |\n\n[CLINICAL GUIDANCE]\n**Cognitive-ecological rules for environmental enrichment:**\nGiven elephants' high intelligence and self-awareness, keeping them in barren enclosures without complex cognitive tasks (food puzzles, mirrors, flexible social groups) causes degeneration of dendritic spines in the ACC and leads to severe stereotypies and depressive states."
+          }
+        ]
+      },
+      "src_hash": "7e8a5b9f69fa"
+    },
+    {
+      "id": "ex:step-5-25-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Deprivation depressive syndrome in captivity",
+        "situation": "A female elephant is kept alone in a concrete box without enrichment objects. She sways her head monotonously (12 hours a day), refuses to interact with keepers and is indifferent to food. Brain MRI indicates reduced activity in the anterior cingulate cortex (ACC). What is the correct scientific rehabilitation protocol?",
+        "options": [
+          {
+            "text": "Increase the dose of sedatives and chain the elephant to stop the swaying",
+            "feedback": "A catastrophic error! Chaining and sedatives will deepen cognitive deprivation and cause complete mental breakdown."
+          },
+          {
+            "text": "Introduce dynamic environmental enrichment (foraging puzzles, hidden feeders), start daily positive reinforcement training and unite her with a socialised group",
+            "feedback": "Clinically correct! Activating the VEN neurons of the ACC through complex cognitive tasks and social contact removes the depressive stereotypy."
+          }
+        ]
+      },
+      "src_hash": "529d5e1b93ff"
+    },
+    {
+      "id": "lsn:cognition/cognitive-architecture-and-self-awareness-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The mirror and the elephant: the mark test",
+        "cards": [
+          {
+            "heading": "Why would an elephant need a mirror",
+            "body": "Recognising oneself in a mirror is considered a sign of self-awareness. It long seemed available only to humans and great apes. After the ability was found in bottlenose dolphins (*Tursiops truncatus*), elephants became the next logical candidates. In both evolution and child development, such recognition is thought to be linked with higher forms of empathy and altruistic behaviour."
+          },
+          {
+            "heading": "How the experiment went",
+            "body": "Three Asian elephants (*Elephas maximus*) were introduced to a large mirror and their reactions watched. Animals able to recognise themselves usually pass through four stages of behaviour before a mirror: social reactions, physical exploration (for example looking behind the mirror), repetitive testing of the mirror and realising that one is seeing oneself."
+          },
+          {
+            "heading": "The mark test",
+            "body": "Visible marks and invisible \"sham\" marks were applied to the elephants' heads. The mark test is passed by an animal that spontaneously uses the mirror to touch a mark on its own body that it could not otherwise notice."
+          },
+          {
+            "heading": "What the authors concluded",
+            "body": "The authors report successful mirror self-recognition in an elephant and note striking parallels in the progression of mirror reactions in great apes, dolphins and elephants. In their view such similarity points to convergent cognitive evolution, most likely linked to complex sociality and cooperation."
+          }
+        ]
+      },
+      "src_hash": "3d6810e27d97"
+    },
+    {
+      "id": "ex:step-5-25-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What counts as passing the \"mark test\" in the study by Plotnik and colleagues (2006)?",
+        "options": [
+          "The elephant spontaneously uses the mirror to touch a mark on its own head that it would not otherwise notice",
+          "The elephant attacks its reflection as a strange elephant and rumbles",
+          "The elephant looks behind the mirror for another elephant and does not find it",
+          "The elephant stops paying attention to the mirror after first meeting it"
+        ],
+        "explanation": "The mark test is passed by an animal that spontaneously uses the mirror to touch a mark on its own body that it could not otherwise notice.",
+        "option_notes": [
+          null,
+          "A social reaction to the reflection belongs to the first stage, not to passing the test.",
+          "Looking behind the mirror is physical exploration, the second stage.",
+          "Indifference to the mirror does not show self-recognition."
+        ]
+      },
+      "src_hash": "5fa7a3098d66"
+    },
+    {
+      "id": "ex:cogn-mirror-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Plotnik and colleagues, which stage of mirror behaviour comes right after social reactions?",
+        "options": [
+          "Repetitive testing of the mirror",
+          "Physical exploration, for example looking behind the mirror",
+          "Realising that one is seeing oneself",
+          "Ignoring the mirror"
+        ],
+        "explanation": "The sequence is: social reactions, physical exploration, repetitive testing of the mirror, realising that one is seeing oneself.",
+        "option_notes": [
+          "This is the third stage.",
+          null,
+          "This is the last, fourth stage.",
+          "There is no such stage in the sequence."
+        ]
+      },
+      "src_hash": "b066b4e66c2f"
+    },
+    {
+      "id": "ex:cogn-mirror-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the authors explain the similar mirror reactions of great apes, dolphins and elephants?",
+        "options": [
+          "All three groups inherited the ability from a common ancestor",
+          "Convergent cognitive evolution, most likely linked to complex sociality and cooperation",
+          "Elephants were taught this by the people caring for them",
+          "Elephants merely copy the reflection's movements without understanding"
+        ],
+        "explanation": "The parallels point to convergent cognitive evolution, most likely linked to complex sociality and cooperation.",
+        "option_notes": [
+          "The authors write of convergent evolution, not a common ancestor.",
+          null,
+          "The abstract says nothing about training by people.",
+          "The authors describe successful self-recognition, not mere copying of movements."
+        ]
+      },
+      "src_hash": "bdea5051b997"
+    },
+    {
+      "id": "lsn:cognition/cognitive-architecture-and-self-awareness-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The elephant through a primatologist's eyes",
+        "cards": [
+          {
+            "heading": "Ordinary tests and unusual results",
+            "body": "On many standard measures of comparative psychology elephants do not clearly differ from other mammals such as primates: discrimination learning, memory, spontaneous tool use. However, several more natural measures that have appeared recently show that elephant cognition may be rather special."
+          },
+          {
+            "heading": "People and numbers",
+            "body": "Wild elephants sort people into groups, and do so independently by smell and by colour. In quantity discrimination tasks elephants show neither the absolute magnitude effect nor the relative size difference effect when judging numbers."
+          },
+          {
+            "heading": "The social world",
+            "body": "In the social sphere elephants show concern for others' problems and give hints of special abilities for cooperation, vocal imitation and possibly teaching."
+          },
+          {
+            "heading": "An elephant's memory",
+            "body": "Field data suggest that the fame of elephant memory has a factual basis, in two respects. The ability to remember large areas over long periods speaks of good cognitive mapping skills. The ability to keep track of the current whereabouts of many family members means that working memory may be unusually developed, which agrees with the laboratory finding that elephants' quantity judgements do not show the usual magnitude effects."
+          }
+        ]
+      },
+      "src_hash": "e7ec4868532f"
+    },
+    {
+      "id": "ex:cogn-review-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Byrne and colleagues (2009), in which two respects may \"elephant memory\" have a real basis?",
+        "options": [
+          "Long memory for large areas and tracking the current position of many relatives",
+          "Memorising long number series and exact dates of past events",
+          "Memorising keepers' faces and the feeding timetable in captivity",
+          "Memory for food smells and the sounds of thunder"
+        ],
+        "explanation": "Field data speak of good cognitive mapping (long memory for large areas) and unusually developed working memory (tracking the positions of many family members).",
+        "option_notes": [
+          null,
+          "The review does not claim this.",
+          "This is about field data, not captivity.",
+          "The review says nothing about this."
+        ]
+      },
+      "src_hash": "55602d376523"
+    },
+    {
+      "id": "ex:cogn-review-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What sets elephants' results in quantity judgement tasks apart?",
+        "options": [
+          "They cope only with very small numbers",
+          "They show neither the absolute magnitude effect nor the relative size difference effect",
+          "The greater the difference between numbers, the more often they err",
+          "They do not tell quantities apart at all"
+        ],
+        "explanation": "Elephants show no absolute magnitude effect and no relative size difference effect when judging numbers.",
+        "option_notes": [
+          "The review reports no such limit.",
+          null,
+          "That is the usual difference effect, which was not found in elephants.",
+          "Elephants do judge quantities, but not in the usual way."
+        ]
+      },
+      "src_hash": "a93741911712"
+    },
+    {
+      "id": "lsn:cognition/cognitive-architecture-and-self-awareness-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:cognition/cognitive-thanatology-empathy-and-grief-rituals-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:thanat-empathy-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which typical set of behaviours (epimeletic, or care-giving, display) do elephants show towards a dying companion (Moss 1988; Douglas-Hamilton et al. 2006)?",
+        "options": [
+          "Trying to get tusks and trunk under its belly and shoulders to lift the fallen animal to its feet, putting bunches of grass into its mouth and constantly touching its temporal glands and wounds with the trunk.",
+          "Leaving the dying animal's area at once and fleeing at least 20 km.",
+          "Aggressively kicking the fallen companion until it stops breathing."
+        ],
+        "explanation": "Cynthia Moss's observations of the matriarch Eleanor (Douglas-Hamilton et al. 2006; Moss 1988) documented deliberate attempts by companions to give physical help: elephants get their tusks under the fallen animal, try to force it to its feet, stroke its mouth and eyes with their trunks and stay by the body for hours after clinical death.\n\nSources: Douglas-Hamilton et al. (2006); Behavioural reactions of elephants to a dying and deceased matriarch."
+      },
+      "src_hash": "b1b8d23b663a"
+    },
+    {
+      "id": "ex:thanat-empathy-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the \"quasi-burial\" behaviour repeatedly recorded in African and Asian elephants on finding the bodies of companions and of people?",
+        "options": [
+          "Elephants deliberately break off branches, pull up grass, gather clods of earth and carefully lay them over the body, covering it wholly or partly with vegetation.",
+          "Elephants dig a pit 3 metres deep with their tusks and drop the body in.",
+          "Elephants burn the remains by rubbing dry sticks."
+        ],
+        "explanation": "Covering bodies with vegetation and soil has been described in detail by biologists (Moss 1988; Fowler & Mikota 2006; Poole & Granli 2021). Elephants break branches, gather dust and cover the dead body, making a mound of branches and earth, and then keep a \"silent vigil\" beside it.\n\nSources: Moss (1988); Elephant Memories; Poole & Granli (2021)."
+      },
+      "src_hash": "23a8ace03304"
+    },
+    {
+      "id": "lsn:cognition/cognitive-thanatology-empathy-and-grief-rituals-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:thanat-empathy-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What classification of empathy levels in elephants did Bates et al. (2008, Do elephants show empathy?) propose from comparison with higher primates?",
+        "options": [
+          "Elephants show all three levels of empathy: emotional contagion, sympathetic concern and targeted helping.",
+          "Elephants have no empathy at all; their behaviour is a set of simple unconditioned reflexes.",
+          "Elephants have only selfish envy without any sign of sympathy."
+        ],
+        "explanation": "Bates et al. (2008) made a detailed ethological audit of hundreds of cases of elephant behaviour in the wild. It showed that elephant cognition includes targeted helping (helping stuck calves, pulling out others' arrows and tranquilliser darts with the trunk), comparable to the level of chimpanzees and dolphins.\n\nSources: Bates et al. (2008); Do elephants show empathy?; Journal of Consciousness Studies."
+      },
+      "src_hash": "1e4a6430765a"
+    },
+    {
+      "id": "ex:thanat-empathy-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do elephants react to the other bones of a skeleton (vertebrae, ribs, shoulder blades) compared with the skull and tusks when they meet a weathered skeleton?",
+        "options": [
+          "Elephants pay moderate attention to long bones, but the longest tactile exploration with the trunk is consistently drawn by the tusks and the jaw-joint region of the skull.",
+          "Elephants chew up vertebrae and ribs to get phosphorus salts.",
+          "They ignore skulls completely and touch only tail vertebrae."
+        ],
+        "explanation": "The experiments of McComb et al. (2006) showed a clear hierarchy of attention: contact with tusks (ivory) and the tooth socket area of the skull lasts 3–4 times longer than sniffing shoulder blades or limbs. This is linked with the great social importance of tusks and their scent traces during the animal's life.\n\nSources: McComb et al. (2006); Biology Letters."
+      },
+      "src_hash": "4f88b27fed84"
+    },
+    {
+      "id": "ex:thanat-empathy-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What change in the acoustic repertoire of a group of elephants is seen as it approaches the place of a companion's recent death or its remains?",
+        "options": [
+          "Almost complete silence (hush) falls: contact rumbles and social play stop, the elephants move slowly, making only rare quiet throaty sobs or deep rumbling.",
+          "All members of the herd start deafening trumpeting above 5 kHz.",
+          "The elephants imitate the growls of predators."
+        ],
+        "explanation": "Approaching bones or a body, elephants enter deep social subdual: the group falls quiet, calves stop playing and press against their mothers, adults slowly and soundlessly feel the remains, behaviour functionally like mourning (Moss 1988; Poole 1999).\n\nSources: Moss (1988); Poole (1999); Signals and Assessment."
+      },
+      "src_hash": "5f218a4ba3d2"
+    },
+    {
+      "id": "ex:thanat-empathy-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a mother react to the body of her newborn calf that died at birth (Moss 1988; Lee 1987)?",
+        "options": [
+          "The mother may carry the dead calf on her tusks or in her trunk for several days, now and then putting it down and trying to rouse it with trunk touches to its chest and face, before finally leaving it.",
+          "The mother immediately eats the dead calf to make up a protein shortage.",
+          "The female abandons the dead calf in the first second after birth and never returns."
+        ],
+        "explanation": "The death of a newborn causes marked distress in the mother. Cynthia Moss documented cases in which females carried dead calves on their tusks for more than 3–4 days under a scorching sun, until the body began to decay, repeatedly trying to lift it and put the nipple into its mouth (Moss 1988; Lee 1987).\n\nSources: Moss (1988); Elephant Memories; Lee (1987)."
+      },
+      "src_hash": "23e4a49ef2a2"
+    },
+    {
+      "id": "lsn:cognition/cognitive-thanatology-empathy-and-grief-rituals-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Skulls and tusks: elephants' interest in remains",
+        "cards": [
+          {
+            "heading": "Why it matters",
+            "body": "The bodies of the dead, especially close relatives, and burial rites matter to people. Most animals show only limited interest in the bodies and remains of their own species. African elephants (*Loxodonta africana*) are unusual: they not only react strongly to the bodies of dead elephants but are reported to investigate bones and tusks systematically, and have sometimes been thought to visit the bones of relatives."
+          },
+          {
+            "heading": "The experiment",
+            "body": "The authors systematically presented elephants with sets of objects: elephant skulls and ivory, natural objects and skulls of other large land mammals."
+          },
+          {
+            "heading": "The result",
+            "body": "Elephants showed more interest in elephant skulls and ivory than in natural objects or the skulls of other large land mammals."
+          },
+          {
+            "heading": "What was not found",
+            "body": "The elephants apparently did not specially select the skulls of their own relatives. So \"visits\" to dead relatives are probably explained by a more general attraction to elephant remains."
+          }
+        ]
+      },
+      "src_hash": "e332a5305d33"
+    },
+    {
+      "id": "ex:thanat-empathy-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did McComb and colleagues' (2006) experiments presenting skulls and other objects to elephants show?",
+        "options": [
+          "Elephants are equally interested in any bones and natural objects",
+          "Elephants are interested only in predators' bones",
+          "Elephants are more interested in elephant skulls and ivory than in natural objects and the skulls of other large land mammals",
+          "Elephants are frightened by any remains and run away"
+        ],
+        "explanation": "Elephants showed more interest in elephant skulls and ivory than in natural objects or the skulls of other large land mammals.",
+        "option_notes": [
+          "The interest was selective.",
+          "The study says nothing about predators' bones.",
+          null,
+          "The elephants showed interest, not panic."
+        ]
+      },
+      "src_hash": "2deeedee0578"
+    },
+    {
+      "id": "ex:thanat-empathy-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Did the elephants in these experiments choose the skulls of their own relatives?",
+        "options": [
+          "Yes, they unfailingly found the skull of their family's matriarch",
+          "No, no special choice of relatives' skulls was found",
+          "Yes, but only the skull of their own calf",
+          "The experiments did not test this"
+        ],
+        "explanation": "The elephants apparently did not specially select the skulls of their relatives.",
+        "option_notes": [
+          "The authors got no such result.",
+          null,
+          "The authors got no such result.",
+          "The authors concluded that elephants do not select relatives' skulls."
+        ]
+      },
+      "src_hash": "b6d53b542501"
+    },
+    {
+      "id": "ex:cogn-skull-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the authors explain elephants' \"visits\" to the bones of dead relatives?",
+        "options": [
+          "By recognising a particular relative's skull",
+          "By a more general attraction to elephant remains",
+          "By searching for minerals in the bones",
+          "By young elephants learning from their elders"
+        ],
+        "explanation": "Visits to dead relatives are probably explained by a more general attraction to elephant remains.",
+        "option_notes": [
+          "The elephants did not select relatives' skulls.",
+          null,
+          "The authors do not write about this.",
+          "The abstract says nothing about learning."
+        ]
+      },
+      "src_hash": "e12cb33d508d"
+    },
+    {
+      "id": "lsn:cognition/cooperation-and-problem-solving-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. The cooperation paradigm: the loose-string task",
+        "cards": [
+          {
+            "heading": "1. The cooperation paradigm: the loose-string task",
+            "body": "### Experimental biomechanics of joint action (Plotnik et al., 2011)\nStudies by Joshua Plotnik and Frans de Waal with Asian elephants (*Elephas maximus*) showed that proboscideans understand a partner's role and the physical mechanics of working together.\n\n* **The apparatus:** A heavy sliding platform with bait stands outside the enclosure. A loose rope is threaded through it. If one elephant pulls an end before the other, the rope slides through the pulley and the bait stays out of reach.\n* **Results with a delayed partner:**\n  1. *Understanding the partner's role:* When one elephant was let onto the area before the other, it **stopped at the rope and waited for the partner** (delays of up to 45 seconds), not touching its end until the companion arrived.\n  2. *Understanding the tool's mechanics:* If the partner's end of the rope was blocked or hidden, the elephant refused to pull its own end at all, realising that effort alone was useless.\n\n```\n One elephant released ──► Waiting at the rope (up to 45 s)\n                                         │\n                                         ▼\n Partner arrives ──► Both ends grasped together ──► Platform pulled out\n```"
+          },
+          {
+            "heading": "2. Spontaneous insight and Kandula's \"aha\" effect",
+            "body": "### Mental representation and searching for a solution (Foerder et al., 2011)\nElephants were long thought inferior to primates in tests of drawing in food with sticks. However, Preston Foerder showed that the lack of results was due to anatomy: the trunk is an organ of smell and touch, and holding a stick in it blocks the nostrils.\n\n#### Experiment with the young male Kandula (7 years old):\n1. **The task:** Fresh bananas and bamboo shoots were hung **3.0 metres** high under the roof of the enclosure (out of reach of the trunk).\n2. **A support object:** A heavy plastic cube (*step tool*) lay away from the hanging point.\n3. **Mental planning phase:** After unsuccessful direct attempts Kandula moved off, stood still and looked at the bait and the cube without random trial and error.\n4. **Spontaneous solution (\"aha moment\"):** The elephant went to the cube, rolled it with trunk and feet **right under the bait**, stood on it with his forelegs and easily reached the bananas.\n5. **Generalising the skill:** In later tests Kandula spontaneously used other objects as supports: tractor tyres, wooden blocks and pressed balls.\n\n```\n Hanging bait (3.0 m) ──► Pause and mental planning\n                                                │\n                                                ▼\n Moving the cube into place ──► Stepping up on the tool ──► Taking the bait\n```"
+          },
+          {
+            "heading": "3. Tool use in the wild: making fly swatters and plugging wells",
+            "body": "### Making and adapting objects (Hart et al., 2001)\nElephants not only use ready-made objects but deliberately modify them for a particular task.\n\n* **Making fly swatters:** Asian elephants break tree branches to a suitable length (60–90 cm), step on side shoots and pull off surplus leaves with the trunk to make an effective switch against flies.\n* **Sealing wells:** In dry parts of Africa elephants dig holes with their tusks down to water, drink the clean water, then chew dry tree bark into a fibrous plug and stop up the well against evaporation and sand.\n* **Neural control:** The fine two-fingered (*Loxodonta*) or one-fingered (*Elephas*) grip of the trunk tip handles objects with millimetre precision.\n\n[CLINICAL GUIDANCE]\n**Protocol for stimulating insight:**\nZoo enrichment programmes should replace simply handing out food with cognitive tasks: hanging branches higher than 3 metres with movable blocks nearby, or requiring two animals to act together to open feeders."
+          }
+        ]
+      },
+      "src_hash": "2c5905578ce5"
+    },
+    {
+      "id": "ex:step-5-26-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Ethology simulator: designing cooperative enrichment",
+        "situation": "A new play enclosure is being designed for a group of elephants. An engineer proposes an automatic feeder that releases bananas on a timer every 2 hours. An ethologist proposes a loose-string device where the feeder opens only when two ropes on opposite sides of the enclosure are pulled at the same time. Which is better?",
+        "options": [
+          {
+            "text": "Install the timer feeder so the elephants need not spend effort on cooperating",
+            "feedback": "Wrong! Timed food release is passive and quickly leads to apathy and fading cognitive function."
+          },
+          {
+            "text": "Install the loose-string double rope system! It activates cooperative communication, planning and natural social problem-solving skills",
+            "feedback": "Scientifically correct! A paired cooperative device stimulates communication, strengthens affiliative bonds and develops prosocial behaviour."
+          }
+        ]
+      },
+      "src_hash": "77eaadd68153"
+    },
+    {
+      "id": "lsn:cognition/cooperation-and-problem-solving-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A rope for two: cooperation in elephants",
+        "cards": [
+          {
+            "heading": "An old experiment on a new animal",
+            "body": "Elephants are considered among the cleverest animals, but there is little systematic evidence: experiments with the largest land animal are dangerous and difficult. The authors took a classic cooperation paradigm of the 1930s, usually tested on monkeys and apes, and applied to Asian elephants (*Elephas maximus*) a procedure developed for chimpanzees."
+          },
+          {
+            "heading": "The task",
+            "body": "To get a reward, two animals have to pull the two ends of one rope at the same time. The elephants learned to coordinate with a partner."
+          },
+          {
+            "heading": "What the elephants showed",
+            "body": "The elephants did not merely act together: if the partner's arrival was delayed, they held back from pulling for up to 45 seconds. They also understood that pulling was pointless if the partner had no access to the rope."
+          },
+          {
+            "heading": "How it is interpreted",
+            "body": "Such results were interpreted as understanding of cooperation. The authors suggest that through convergent evolution elephants may have reached a level of cooperative skill comparable to chimpanzees."
+          }
+        ]
+      },
+      "src_hash": "b21be4ec13ad"
+    },
+    {
+      "id": "ex:cogn-rope-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did two elephants have to do to get a reward in the experiment by Plotnik and colleagues (2011)?",
+        "options": [
+          "Take turns pulling one end of a rope",
+          "Pull the two ends of one rope at the same time",
+          "Lift a heavy platform together with their tusks",
+          "Wait until a person removed an obstacle"
+        ],
+        "explanation": "The reward came when two elephants pulled the two ends of one rope at the same time.",
+        "option_notes": [
+          "The pulling has to be simultaneous.",
+          null,
+          "No platform is mentioned in the description.",
+          "The elephants solved the task themselves, together."
+        ]
+      },
+      "src_hash": "bbae5fe9b593"
+    },
+    {
+      "id": "ex:cogn-rope-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long could the elephants hold back from pulling if the partner was late?",
+        "options": [
+          "Up to 5 seconds",
+          "Up to 45 seconds",
+          "Up to 10 minutes",
+          "They did not hold back at all"
+        ],
+        "explanation": "If the partner was late, the elephants held back from pulling for up to 45 seconds.",
+        "option_notes": [
+          "The elephants held back noticeably longer.",
+          null,
+          "That time far exceeds the result.",
+          "The elephants did hold back."
+        ]
+      },
+      "src_hash": "fdcdbcfd891d"
+    },
+    {
+      "id": "ex:cogn-rope-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the elephants do when the partner had no access to the rope?",
+        "options": [
+          "Pulled with all their strength to attract the partner",
+          "Understood that pulling was pointless if the partner had no access to the rope",
+          "Left the apparatus and never came back",
+          "Tried to get the reward with the trunk, bypassing the rope"
+        ],
+        "explanation": "The elephants understood that pulling was pointless if the partner had no access to the rope.",
+        "option_notes": [
+          "The elephants precisely did not pull in vain.",
+          null,
+          "The abstract says nothing about leaving the apparatus.",
+          "The abstract says nothing about bypassing the rope."
+        ]
+      },
+      "src_hash": "4dc0783d746a"
+    },
+    {
+      "id": "lsn:cognition/cooperation-and-problem-solving-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A cube under the treat: insight in an elephant",
+        "cards": [
+          {
+            "heading": "What is insight",
+            "body": "The \"aha\" moment, the sudden appearance of a solution, is familiar to people. Solving a problem spontaneously without noticeable trial and error, in people or other animals, is called insight. Surprisingly, earlier cognitive studies had not found insight in elephants, which are considered very clever."
+          },
+          {
+            "heading": "The experiment",
+            "body": "Researchers tested whether three Asian elephants would use sticks or other objects to reach food placed out of reach overhead."
+          },
+          {
+            "heading": "The solution",
+            "body": "Without prior trial and error, a 7-year-old male Asian elephant solved the problem spontaneously: he rolled a large plastic cube, stood on it and got the food. In further tests he was flexible: he applied the same method to other objects and brought the cube from different places. When the cube was absent, he transferred the method to other objects, and given smaller objects he stacked them trying to reach the food."
+          },
+          {
+            "heading": "Why it had not worked before",
+            "body": "Earlier failures may have been due not to a lack of ability but to tasks requiring sticks held in the trunk. This hampers using the trunk as a sense organ to locate the target."
+          }
+        ]
+      },
+      "src_hash": "aad08c12c143"
+    },
+    {
+      "id": "ex:step-5-26-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What behaviour of an Asian elephant in the study by Foerder and colleagues (2011) fitted the definition of insight?",
+        "options": [
+          "It tried many times to reach the food with its trunk and knocked it down by chance",
+          "Without prior trial and error it rolled a large plastic cube, stood on it and got the food",
+          "It waited for a person to hand over the food",
+          "It got the food with a stick held in its trunk"
+        ],
+        "explanation": "Without prior trial and error the elephant rolled a large plastic cube, stood on it and got the food.",
+        "option_notes": [
+          "The solution came without noticeable trial and error.",
+          null,
+          "The elephant solved the task itself.",
+          "Sticks in the trunk are exactly what hampers using the trunk as a sense organ."
+        ]
+      },
+      "src_hash": "b07ccf69f379"
+    },
+    {
+      "id": "ex:cogn-cube-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the authors explain elephants' earlier failures in tool experiments?",
+        "options": [
+          "Elephants cannot solve problems at all",
+          "The tasks required sticks in the trunk, which hampered using the trunk as a sense organ",
+          "Elephants' eyesight is too poor",
+          "The elephants lacked motivation for treats"
+        ],
+        "explanation": "Earlier failures may have been due to tasks requiring sticks held in the trunk: this hampers using the trunk as a sense organ.",
+        "option_notes": [
+          "The authors link the failures with how the tasks were set.",
+          null,
+          "The abstract says nothing about eyesight.",
+          "The abstract says nothing about motivation."
+        ]
+      },
+      "src_hash": "4fb216e41b89"
+    },
+    {
+      "id": "lsn:cognition/cooperation-and-problem-solving-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The matriarch's age and the threat of predators",
+        "cards": [
+          {
+            "heading": "The question",
+            "body": "Among people age is valued: elders often become leaders in tasks requiring special knowledge. But what role do such individuals play in other social species? The role of older leaders in decision-making has rarely been tested experimentally."
+          },
+          {
+            "heading": "The lion roar experiment",
+            "body": "The authors used a new playback design to test how African elephant (*Loxodonta africana*) families assess the threat from predators. Groups consistently increased defensive behaviour to the roaring of three lions compared with one."
+          },
+          {
+            "heading": "The matriarch's age",
+            "body": "Families with young matriarchs usually under-reacted to the roars of male lions, although these are very dangerous. Sensitivity to this threat grows with the matriarch's age and is greatest in the oldest, who have the most experience."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "This is the first empirical evidence that individuals in a social group may benefit considerably from the influence of an older leader thanks to the leader's better ability to make crucial decisions about predator threat."
+          }
+        ]
+      },
+      "src_hash": "8900052bddea"
+    },
+    {
+      "id": "ex:cogn-lead-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did elephant families react to lion roars in the experiment by McComb and colleagues (2011)?",
+        "options": [
+          "They reacted the same to the roars of one and of three lions",
+          "They increased defensive behaviour more to the roars of three lions than of one",
+          "They always ran from the recording",
+          "They did not react to the recordings"
+        ],
+        "explanation": "Groups consistently increased defensive behaviour to the roaring of three lions compared with one.",
+        "option_notes": [
+          "The reaction depended on the number of lions.",
+          null,
+          "The abstract says nothing about this.",
+          "The elephants did react to the recordings."
+        ]
+      },
+      "src_hash": "737ec449ab94"
+    },
+    {
+      "id": "ex:cogn-lead-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did a family's reaction to male lion roars depend on the matriarch's age?",
+        "options": [
+          "Families with young matriarchs reacted most strongly",
+          "Families with young matriarchs usually under-reacted, and sensitivity grew with the matriarch's age",
+          "The matriarch's age did not affect the reaction",
+          "The older the matriarch, the weaker the family's reaction"
+        ],
+        "explanation": "Families with young matriarchs usually under-reacted to male lion roars; sensitivity grew with the matriarch's age.",
+        "option_notes": [
+          "It was families with young matriarchs that under-reacted.",
+          null,
+          "The dependence on age was noticeable.",
+          "The link is the opposite: sensitivity rises with age."
+        ]
+      },
+      "src_hash": "758ed533f4f3"
+    },
+    {
+      "id": "lsn:cognition/cooperation-and-problem-solving-5",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Human voices: elephants tell the Maasai apart by speech",
+        "cards": [
+          {
+            "heading": "Why tell people apart",
+            "body": "Animals benefit if they accurately judge a predator's threat by its type and level of risk. Humans are an especially interesting challenge: different groups of people are dangerous to animals to different degrees. Some species can tell categories of people apart by sight and smell, and the voice potentially gives far more information."
+          },
+          {
+            "heading": "The experiment",
+            "body": "The authors played recordings of speech to families of free-ranging African elephants (*Loxodonta africana*) in Amboseli National Park (Kenya) and tested whether the elephants distinguish human subcategories differing in ethnic group, sex and age."
+          },
+          {
+            "heading": "The result",
+            "body": "The elephants reliably distinguished two ethnic groups posing different levels of threat: after recordings of Maasai voices they bunched defensively and sniffed the air significantly more often. The reactions depended on sex and age: the voices of Maasai women and boys, who are usually little danger, caused such reactions significantly less often."
+          }
+        ]
+      },
+      "src_hash": "85d0a7be4498"
+    },
+    {
+      "id": "ex:cogn-voice-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did McComb and colleagues (2014) test whether elephants distinguish people by voice?",
+        "options": [
+          "They played speech recordings to elephant families and watched the reactions",
+          "They trained elephants to tell voices apart for a food reward",
+          "They measured the elephants' pulse while people talked nearby",
+          "They asked people of different groups to walk right up to the elephants"
+        ],
+        "explanation": "They used speech recordings played to families of free-ranging elephants and recorded their reactions.",
+        "option_notes": [
+          null,
+          "No reward training is described in the study.",
+          "Pulse was not measured.",
+          "The experiment used recordings, not approaching people."
+        ]
+      },
+      "src_hash": "9e8b032bf6da"
+    },
+    {
+      "id": "ex:cogn-voice-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did elephants react to the voices of Maasai women and boys?",
+        "options": [
+          "They caused defensive bunching and sniffing significantly less often than other Maasai voices",
+          "They caused the strongest defensive reaction",
+          "They caused the same reaction as men's voices",
+          "They caused no reaction at all"
+        ],
+        "explanation": "The voices of Maasai women and boys caused such reactions significantly less often.",
+        "option_notes": [
+          null,
+          "It was these voices that caused defensive behaviour less often.",
+          "The reactions depended on sex and age.",
+          "There was a reaction, but noticeably less often."
+        ]
+      },
+      "src_hash": "131654a04981"
+    },
+    {
+      "id": "lsn:cognition/cooperation-and-problem-solving-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:cognition/empathy-and-mourning-rituals-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Evolutionary thanatology: attitude to remains and the silent vigil",
+        "cards": [
+          {
+            "heading": "1. Evolutionary thanatology: attitude to remains and the silent vigil",
+            "body": "### The thanatological ethogram of Elephantidae (McComb 2006, Douglas-Hamilton 2006)\nProboscideans are among the few mammals (along with humans and chimpanzees) that show a specific, highly organised set of behaviour towards dead companions and their remains.\n\n* **Selective interest in bones (*McComb et al., 2006*):** In controlled experiments presenting skulls of elephants, buffalo and rhinoceros, African elephants showed a statistically significant selective interest precisely in skulls and tusks of their own species.\n* **Mode of examination:** The animals approach in silence, feel the remains with the finger-like tip of the trunk, examine tooth sockets and tusks and carefully rock the bones with a foot.\n* **Mourning guard:** When family members die (especially the matriarch), the herd stays by the body for **3–7 days**. The group stops moving, drives off scavengers and covers the body with broken branches, turf and earth.\n\n```\n Selective interest in skulls/tusks ──► Feeling with trunk and foot\n                                                         │\n                                                         ▼\n Covering the body with branches/earth ──► Vigil of several days (3–7) + Guarding from predators\n```"
+          },
+          {
+            "heading": "2. Targeted helping and consolation (Bates et al., 2008)",
+            "body": "### Classification of empathic acts (Bates, Lee & Byrne, 2008)\nFrom analysis of 255 documented observations in Amboseli National Park (Kenya), Lucy Bates and colleagues identified 5 categories of cognitive empathy in elephants:\n\n1. **Protection:** Pre-emptive shielding by adult females that protects calves from falling into gullies, predator attacks or sinking in mud before any distress signal.\n2. **Consolation:** *Trunk-to-mouth* or *trunk-to-temporal-gland* touch with a soft affiliative rumble to an individual that has had a fright or social aggression.\n3. **Assisting mobility:** Physical support of weakened or injured companions with tusks and trunk (placing tusks under the chest and armpits).\n4. **Removing foreign objects:** Pulling tranquilliser darts, spears or veterinary needles out of a companion's body with trunk and teeth.\n5. **Retrieval:** Recovering and protecting calves when other family groups try to lead a calf away.\n\n| Category of empathy | Physical expression | Cognitive attribution | Authors / sources |\n| :--- | :--- | :--- | :--- |\n| **Consolation** | Trunk-to-mouth contact, soothing rumble | Attributing emotion and stress to a companion | Plotnik & de Waal, 2014 |\n| **Assisting Mobility** | Lifting with tusks, propping with the body | Attributing physical incapacity | Bates et al., 2008 |\n| **Removing Objects** | Pulling out darts/spears | Attributing harm to an object | Bates & Byrne, 2007 |"
+          },
+          {
+            "heading": "3. Allomothering and social support of calves",
+            "body": "### Allomaternal care and passing on culture (Lee, 1987)\nCare of the young in matriarchal family groups is based on cooperative rearing (*allomothering*).\n\n* **Role of allomothers:** Young females that have not yet given birth (aged 5–12) take on up to **30–50% of the care time** for newborn calves (sisters, brothers, cousins).\n* **Functions of allomothering:**\n  1. *For the calf:* Better survival, protection from rough ground and deep water, comforting \"*comfort suckling*\".\n  2. *For the allomother:* Social learning and mothering experience before her own first calf is born.\n* **Response to another's pain:** Elephants show a wincing reaction when they see a companion approaching a dangerous object (for example a rocky drop or an electric fence).\n\n[CLINICAL GUIDANCE]\n**Protocol for treating psychological trauma and PTSD in orphaned calves:**\nWhen the mother dies from poaching or drought, calves suffer the severe stress of attachment loss, shown by anorexia, stereotypic swaying and a fall in immunity. In rehabilitation centres each orphan is given a permanent round-the-clock human carer (*surrogate allomother*) who provides continuous touch and emotional support."
+          }
+        ]
+      },
+      "src_hash": "63e94b8014e7"
+    },
+    {
+      "id": "ex:step-5-27-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What key conclusion did Karen McComb and Cynthia Moss (McComb et al., 2006) draw from studying African elephants' reactions to the skulls of different animal species?",
+        "options": [
+          "Elephants show a statistically significant selective interest in, and prolonged feeling of, the skulls and tusks of their own species (Loxodonta africana)",
+          "Elephants were equally aggressive to the skulls of elephants, rhinoceros and buffalo",
+          "Elephants were frightened of dry bones and fled the experiment area",
+          "Elephants were interested only in the skulls of predators (lions and hyenas)"
+        ],
+        "explanation": "The experiment of McComb et al. (2006) showed that elephants selectively examine skulls and ivory of their own species, ignoring skulls of other large mammals.",
+        "option_notes": [
+          null,
+          "Wrong! The elephants showed not aggression but quiet, attentive examination of their own species' bones.",
+          "Wrong! The elephants did not run away; they approached the remains deliberately to smell and touch them.",
+          "Wrong! Rhinoceros and buffalo skulls drew minimal interest compared with elephant remains."
+        ]
+      },
+      "src_hash": "ac0bcc20e0ff"
+    },
+    {
+      "id": "ex:step-5-27-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Rehabilitating an orphaned calf with acute PTSD",
+        "situation": "A 1.5-year-old calf whose mother was killed by poachers has been brought to a shelter. It refuses milk formula, huddles in a corner, gives mournful separation calls (*lost rumbles*) and sways monotonously. An assistant suggests putting the calf alone in an isolation cage and giving nutrient solution by tube. What is the correct scientific protocol?",
+        "options": [
+          {
+            "text": "Lock the calf alone in a dark box and feed it only by tube",
+            "feedback": "Wrong! Solitary isolation blocks social needs, deepens PTSD and leads to the calf's death from a perforated gut ulcer or exhaustion."
+          },
+          {
+            "text": "Assign the calf its own keeper-carer for round-the-clock contact, house it with older socialised orphans and give formula from a bottle with a model udder",
+            "feedback": "Scientifically correct! Imitating allomaternal care, constant touch and support from peers make up for the broken attachment and save its life."
+          }
+        ]
+      },
+      "src_hash": "876a287f5c0f"
+    },
+    {
+      "id": "lsn:cognition/empathy-and-mourning-rituals-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Consolation: elephants calm one another",
+        "cards": [
+          {
+            "heading": "What is consolation",
+            "body": "Contact that uninvolved bystanders direct at individuals in distress is often called consolation. It is rare among animals: it had been shown only in great apes, canids and corvids."
+          },
+          {
+            "heading": "Observations in Thailand",
+            "body": "Observations were made at an elephant camp in Thailand. After a distressing event, elephants made affiliative contact with others (direct physical contact and vocalisation) significantly more often than in control periods."
+          },
+          {
+            "heading": "Emotional contagion",
+            "body": "Bystanders also made affiliative contact with one another and matched the behaviour and emotional state of the first individual, which suggests emotional contagion."
+          },
+          {
+            "heading": "Caveat and conclusion",
+            "body": "The initial distress reactions were mostly to ambiguous stimuli, so it is hard to tell whether bystanders were responding to the distressed individual or, with a delay, to the same stimulus. Still, the direction and nature of the contacts point to attention to companions' emotional states. The authors class the elephants' behaviour with the consoling responses of great apes, possibly through convergent evolution of empathic abilities."
+          }
+        ]
+      },
+      "src_hash": "af58b4630093"
+    },
+    {
+      "id": "ex:cogn-console-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which groups of animals had consolation been shown before the work of Plotnik and de Waal (2014)?",
+        "options": [
+          "In all mammals with developed sociality",
+          "Only in great apes",
+          "In great apes, canids and corvids",
+          "Only in humans and dolphins"
+        ],
+        "explanation": "Consolation had previously been shown only in great apes, canids and corvids.",
+        "option_notes": [
+          "Consolation is rare in animals.",
+          "The range of species was wider.",
+          null,
+          "Dolphins are not named in this list."
+        ]
+      },
+      "src_hash": "fbf94f937a1a"
+    },
+    {
+      "id": "ex:cogn-console-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened to elephants after a distressing event?",
+        "options": [
+          "They scattered and avoided contact",
+          "They made physical and vocal contact with others significantly more often than in control periods",
+          "They contacted others as often as in control periods",
+          "They only made low sounds but did not touch one another"
+        ],
+        "explanation": "The elephants made affiliative contact (direct physical contact and vocalisation) significantly more often than in control periods.",
+        "option_notes": [
+          "Contacts increased.",
+          null,
+          "The difference from the control period was significant.",
+          "The contacts were both physical and vocal."
+        ]
+      },
+      "src_hash": "0a8e3095efaf"
+    },
+    {
+      "id": "ex:cogn-console-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What caveat do the authors make in interpreting these reactions?",
+        "options": [
+          "Elephants had no reactions to distress at all",
+          "The initial reactions were to ambiguous stimuli, so it is unclear whether bystanders were responding to the distressed individual",
+          "Contacts were seen only in young elephants",
+          "Observations were made only in the wild"
+        ],
+        "explanation": "The initial distress reactions were mostly to ambiguous stimuli, and it is hard to tell whether bystanders were responding to the distressed individual.",
+        "option_notes": [
+          "There were reactions.",
+          null,
+          "The authors do not write this.",
+          "The observations were made at an elephant camp."
+        ]
+      },
+      "src_hash": "69cf9e5921ec"
+    },
+    {
+      "id": "lsn:cognition/empathy-and-mourning-rituals-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:cognition/neuroanatomy-brain-architecture-and-memory-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:neuro-brain-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What histological feature of neuron packing density and layer structure in the elephant neocortex distinguishes it from primate cortex (Hakeem et al. 2005)?",
+        "options": [
+          "Very low neuron density, no clearly differentiated granular layer IV in most areas (agranular/dysgranular cortex) and a predominance of broad giant pyramidal neurons in the deep layers.",
+          "An extremely high density of small granule cells, 10 times that of chimpanzee cortex.",
+          "A complete absence of pyramidal neurons and glutamate synapses."
+        ],
+        "explanation": "The cytoarchitecture of elephant cortex keeps archaic afrotherian traits: layering is blurred, layer IV is very weak, neurons are sparse and surrounded by a huge volume of neuropil and astroglia. Yet the dendritic trees of pyramidal cells branch over an enormous radius (Hakeem et al. 2005; Jacobs et al. 2011).\n\nSources: Hakeem et al. (2005); Brain of the African elephant: cytoarchitecture of the neocortex."
+      },
+      "src_hash": "d75b37fb3afd"
+    },
+    {
+      "id": "lsn:cognition/neuroanatomy-brain-architecture-and-memory-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:neuro-brain-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the gyrification index (GI, the degree of folding of the cortex) of Asian and African elephants compared with humans?",
+        "options": [
+          "The elephant's gyrification index exceeds the human one (elephant GI ≈ 3.7–4.1 against 2.5–2.7 in humans), the most folded cortex of all land mammals studied.",
+          "Elephant cortex is smooth (lissencephalic), as in mice (GI = 1.0).",
+          "The index is identical to the dog's and does not exceed 1.4."
+        ],
+        "explanation": "Elephant cortex has an enormous surface area thanks to narrow, tightly packed folds (gyrification). Its folding index (GI > 3.7) exceeds the human one, which compensates for the low density of neuron bodies and provides a huge volume of associative neuropil (Hof et al. 2005; Shoshani et al. 2006).\n\nSources: Hof et al. (2005); Shoshani et al. (2006)."
+      },
+      "src_hash": "77c381959de4"
+    },
+    {
+      "id": "ex:neuro-brain-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which cranial nerve nuclei of the elephant brainstem reach record enlargement to serve sensation and motor control of the trunk?",
+        "options": [
+          "The principal sensory and spinal nuclei of the trigeminal nerve (nucleus sensorius principalis n. trigemini) and the motor nucleus of the facial nerve (nucleus n. facialis).",
+          "The nucleus of the trochlear nerve (n. trochlearis).",
+          "The nucleus of the hypoglossal nerve (n. hypoglossus), with the trigeminal completely reduced."
+        ],
+        "explanation": "Sensory input from hundreds of thousands of trunk mechanoreceptors and the trunk's fine movements require enormous computing power in the brainstem. The elephant's trigeminal sensory complex and facial motor nucleus visibly distort the ventral surface of the brainstem, forming prominent giant nuclei (Shoshani 1998; Fowler & Mikota 2006).\n\nSources: Shoshani (1998); Fowler & Mikota (2006)."
+      },
+      "src_hash": "44eb02acda62"
+    },
+    {
+      "id": "ex:neuro-brain-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What sign of motor lateralisation (\"handedness\" or \"trunkedness\") has been documented in wild elephants' use of trunk and tusks?",
+        "options": [
+          "A marked individual side preference: elephants are \"right-tusked\" or \"left-tusked\" (master tusk); the working tusk is more worn, and the trunk tip curls mainly to the dominant side.",
+          "Elephants are strictly symmetrical animals with no sign of hemispheric lateralisation.",
+          "Lateralisation changes every 12 hours with the position of the sun."
+        ],
+        "explanation": "As in people, elephants have a stable functional asymmetry of brain and body. Each animal has a dominant \"master tusk\", which takes the greatest load when stripping bark or digging and ends up shorter and more rounded, and a preferred side for gripping and curling the trunk (Poole 1999; Fowler & Mikota 2006).\n\nSources: Poole (1999); Fowler & Mikota (2006)."
+      },
+      "src_hash": "d323cf88bbbe"
+    },
+    {
+      "id": "ex:neuro-brain-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the encephalisation quotient (EQ) of elephants compared with other mammal groups?",
+        "options": [
+          "EQ is about 1.8–2.3, far above the average of ungulates (0.8–1.2) and comparable to most higher apes (non-human primates).",
+          "EQ is 0.2, as in ancient sauropod dinosaurs.",
+          "EQ is 7.5, above that of anatomically modern humans."
+        ],
+        "explanation": "Although the elephant's relative brain size is small because of its huge body mass (the brain is about 0.1% of weight), the allometric encephalisation quotient EQ (actual brain mass relative to that expected for a mammal of that weight) is 1.8–2.3, which ranks elephants with apes and toothed whales (Jerison 1973; Roth & Dicke 2005).\n\nSources: Jerison (1973); Roth & Dicke (2005); Evolution of the brain and intelligence."
+      },
+      "src_hash": "891b7fbdd611"
+    },
+    {
+      "id": "lsn:cognition/neuroanatomy-brain-architecture-and-memory-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The elephant brain in numbers",
+        "cards": [
+          {
+            "heading": "The question",
+            "body": "What explains the exceptional cognitive abilities of the human brain compared with other, larger brains? The authors tested whether the human brain contains more neurons than even larger brains, and determined the cellular make-up of the African elephant brain."
+          },
+          {
+            "heading": "More neurons than humans",
+            "body": "The African elephant brain is about three times the size of the human brain and contains 257 billion neurons, three times more than the average human brain. But 97.5 % of the elephant brain's neurons (251 billion) are in the cerebellum."
+          },
+          {
+            "heading": "The cortex",
+            "body": "The elephant's cerebral cortex is twice the mass of the human one but contains only 5.6 billion neurons, about a third of the number in the human cortex."
+          },
+          {
+            "heading": "Conclusion",
+            "body": "The finding supports the hypothesis that the larger absolute number of neurons in the human cortex (but not in the whole brain) is linked with the superiority of human cognitive abilities over those of elephants and other large-brained mammals. The huge number of cerebellar neurons in the elephant may, the authors suggest, be related to sensorimotor specialisations."
+          }
+        ]
+      },
+      "src_hash": "47812178c83c"
+    },
+    {
+      "id": "ex:neuro-brain-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Herculano-Houzel and colleagues (2014), what is the overall neuron make-up of the African elephant brain?",
+        "options": [
+          "About 86 billion neurons, as in humans, mostly in the cortex",
+          "About 257 billion neurons, 97.5 % of them (251 billion) in the cerebellum",
+          "About 257 billion neurons, 97.5 % of them in the cerebral cortex",
+          "About 25 billion neurons, split equally between cortex and cerebellum"
+        ],
+        "explanation": "The African elephant brain contains 257 billion neurons, and 97.5 % of them (251 billion) are in the cerebellum.",
+        "option_notes": [
+          "The elephant brain has three times more neurons than the human brain.",
+          null,
+          "Almost all the neurons lie in the cerebellum, not the cortex.",
+          "Both the number of neurons and their distribution are wrong."
+        ]
+      },
+      "src_hash": "0278a3c06a68"
+    },
+    {
+      "id": "ex:cogn-numbers-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many neurons are in the elephant's cerebral cortex compared with humans?",
+        "options": [
+          "Three times more than in the human cortex, as in the whole brain",
+          "About as many as in the human cortex",
+          "About 5.6 billion, roughly a third of the number in the human cortex",
+          "About 251 billion, almost all the brain's neurons"
+        ],
+        "explanation": "The elephant cortex is twice the mass of the human one but contains about 5.6 billion neurons, roughly a third of the number in the human cortex.",
+        "option_notes": [
+          "The elephant has three times more neurons in the whole brain, but not in the cortex.",
+          "The number of neurons in elephant cortex is noticeably smaller.",
+          null,
+          "The 251 billion neurons are in the cerebellum."
+        ]
+      },
+      "src_hash": "09cdbe6f133e"
+    },
+    {
+      "id": "lsn:cognition/neuroanatomy-brain-architecture-and-memory-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Von Economo neurons in the elephant brain",
+        "cards": [
+          {
+            "heading": "What these cells are",
+            "body": "Von Economo neurons (VEN) had previously been found in humans, in all great ape species and in four cetacean species. The study showed that they are present in African and Indian elephants too."
+          },
+          {
+            "heading": "Where they are",
+            "body": "The elephant has most VEN in the frontoinsular cortex (area FI) and fewer in the anterior cingulate cortex. They are also found in a dorsolateral prefrontal area and, in smaller numbers, near the frontal pole."
+          },
+          {
+            "heading": "Where they came from",
+            "body": "The VEN form seems to have arisen independently in hominids, cetaceans and elephants. The authors suggest it may reflect specialisation for fast transmission of important social information in very large brains."
+          }
+        ]
+      },
+      "src_hash": "57d564c8847e"
+    },
+    {
+      "id": "ex:neuro-brain-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which part of the elephant cortex are von Economo neurons most numerous (Hakeem and colleagues)?",
+        "options": [
+          "In the visual cortex of the occipital lobe",
+          "In the frontoinsular cortex (area FI)",
+          "In the anterior cingulate cortex, where they are most numerous",
+          "In the cortex of the cerebellum"
+        ],
+        "explanation": "The elephant has most VEN in the frontoinsular cortex; there are fewer in the anterior cingulate cortex.",
+        "option_notes": [
+          "The visual cortex is not named among the areas with VEN.",
+          null,
+          "There are fewer in the anterior cingulate cortex than in area FI.",
+          "The areas named are in the cerebral cortex, not the cerebellum."
+        ]
+      },
+      "src_hash": "1f6224e948e6"
+    },
+    {
+      "id": "ex:cogn-ven-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which animals besides elephants had von Economo neurons been found before?",
+        "options": [
+          "Only in humans",
+          "In humans, all great ape species and four cetacean species",
+          "In all primates and all carnivores",
+          "In all large-brained mammals except elephants"
+        ],
+        "explanation": "VEN had been found in humans, all great ape species and four cetacean species.",
+        "option_notes": [
+          "They had been found in other species too.",
+          null,
+          "The source does not name such a wide distribution.",
+          "Elephants are among the species with VEN."
+        ]
+      },
+      "src_hash": "4213d57c1c63"
+    },
+    {
+      "id": "ex:cogn-ven-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the authors explain the independent appearance of VEN in hominids, cetaceans and elephants?",
+        "options": [
+          "Elephants inherited these cells from a common ancestor with primates",
+          "Elephants need them only to control the trunk",
+          "It may reflect specialisation for fast transmission of important social information in very large brains",
+          "They appeared because of the aquatic way of life of ancestors"
+        ],
+        "explanation": "The authors suggest VEN may reflect specialisation for fast transmission of important social information in very large brains.",
+        "option_notes": [
+          "The form arose independently, not by inheritance.",
+          "The abstract says nothing about trunk control.",
+          null,
+          "The authors give no such explanation."
+        ]
+      },
+      "src_hash": "530f2618d741"
+    },
+    {
+      "id": "lsn:cognition/neuroanatomy-brain-architecture-and-memory-5",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "MRI of the elephant brain and the hippocampus",
+        "cards": [
+          {
+            "heading": "How it was studied",
+            "body": "The authors obtained magnetic resonance images of the brain of an adult African elephant (*Loxodonta africana*) in axial and parasagittal planes and produced anatomically labelled images. They measured the volume of the whole brain (3886.7 cm³) and of the grey and white matter of the neocortex and cerebellum."
+          },
+          {
+            "heading": "The corpus callosum",
+            "body": "The ratio of white to grey matter in the elephant's neocortex and cerebellum is as expected for a brain of this size. The ratio of neocortical grey matter volume to corpus callosum cross-sectional area is similar in elephants and humans (108 and 93.7). This sets land mammals apart from cetaceans, whose corpus callosum is very small relative to neocortical grey matter volume (ratio 181–287)."
+          },
+          {
+            "heading": "The hippocampus",
+            "body": "The elephant has an unusually large and convoluted hippocampus compared with primates and especially cetaceans. The authors suggest this may be related to the extremely long social and chemical memory of elephants."
+          }
+        ]
+      },
+      "src_hash": "a142e279c581"
+    },
+    {
+      "id": "ex:neuro-brain-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did MRI of an African elephant brain (Hakeem and colleagues, 2005) show about the hippocampus?",
+        "options": [
+          "It is unusually large and convoluted compared with primates and especially cetaceans",
+          "It is smaller than in primates and almost without folds",
+          "It is the same in size and structure as in primates",
+          "It is less developed than in cetaceans"
+        ],
+        "explanation": "The elephant has an unusually large and convoluted hippocampus compared with primates and especially cetaceans.",
+        "option_notes": [
+          null,
+          "The elephant hippocampus is larger than that of primates.",
+          "It differs from the primate hippocampus.",
+          "It differs most from cetaceans, whose hippocampus is smaller."
+        ]
+      },
+      "src_hash": "596adcd460e1"
+    },
+    {
+      "id": "ex:cogn-mri-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do the authors tentatively link the elephant's large hippocampus with?",
+        "options": [
+          "With the extremely long social and chemical memory of elephants",
+          "With the need to control the trunk",
+          "With a nocturnal way of life",
+          "With a large number of neurons in the cerebral cortex"
+        ],
+        "explanation": "The authors suggest a link with the extremely long social and chemical memory of elephants.",
+        "option_notes": [
+          null,
+          "This conclusion says nothing about trunk control.",
+          "The authors do not write about a nocturnal way of life.",
+          "Cortical neuron numbers are not discussed in this study."
+        ]
+      },
+      "src_hash": "dcdfe9946a17"
+    },
+    {
+      "id": "ex:cogn-mri-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What was the whole brain volume by MRI of the adult African elephant in this study?",
+        "options": [
+          "1350 cm³",
+          "3886.7 cm³",
+          "250 cm³",
+          "8000 cm³"
+        ],
+        "explanation": "The whole brain volume was 3886.7 cm³.",
+        "option_notes": [
+          "That is the volume of a human brain, not of the elephant in the study.",
+          null,
+          "That is much less than the measured volume.",
+          "That is much more than the measured volume."
+        ]
+      },
+      "src_hash": "6548e60ac560"
+    },
+    {
+      "id": "lsn:cognition/spatial-cognition-mental-maps-and-navigation-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. The hippocampal complex, topographic memory and migrations of 600+ km",
+        "cards": [
+          {
+            "heading": "1. The hippocampal complex, topographic memory and migrations of 600+ km",
+            "body": "### Neuroanatomy of spatial analysis and the ecology of long journeys\nThe proboscidean central nervous system includes a proportionally enlarged hippocampus and expanded temporal lobes, which process multidimensional spatial and temporal information.\n\n* **Scale of the cognitive map:** Elephants keep in memory a detailed mental map of landscape covering **thousands of square kilometres**. GPS monitoring in the Namib Desert and Mali recorded purposeful straight journeys of groups of **600+ km** to rare water sources after the first rains, along routes unused for decades.\n* **Matriarchs as keepers of ecological knowledge (*Foley et al., 2008; McComb et al., 2001*):** In catastrophic droughts (for example in the Tarangire ecosystem), calf survival in families with old matriarchs (>45–50 years) is **28–35% higher** than in groups with young females.\n* **How the route is chosen:** Old matriarchs lead families beyond their usual range straight to isolated reliable water sources that they visited in similar droughts 30–40 years before.\n\n```\n Extreme drought ──► Retrieval of the matriarch's long-term cognitive map (30+ years)\n                                                                 │\n                                                                 ▼\n Purposeful march of 600 km ──► Reaching an isolated water source ──► Family saved\n```"
+          },
+          {
+            "heading": "2. Object permanence (Bates et al., 2008) and very large working memory",
+            "body": "### The expectancy-violation paradigm\nLucy Bates and colleagues (*Bates et al., 2008*) showed that elephants have a remarkable working memory that lets them continuously track where companions are.\n\n```\n Soil sample with a companion's urine collected ──► Secretly moved onto the path ahead\n                                                                 │\n                                                                 ▼\n Smell of a group member walking behind is found ──► Expectation violated (surprise)\n                                                                 │\n                                                                 ▼\n Long exploration of the smell with the trunk (trunk reaching) ──► Map updated\n```\n\n1. **The experiment:** Researchers secretly placed soil samples soaked in family members' urine on the path of a moving group.\n2. **Surprise:** If an elephant found on the path ahead the smell of a relative who was physically walking **behind** it at that moment, it stopped and examined the soil at length with its trunk (*trunk reaching*).\n3. **Size of working memory:** An African elephant can hold in mind and continuously update the positions of at least **17–30 family members** (ahead, behind, absent). This considerably exceeds Miller's classic limit of human working memory (7 ± 2 items).\n4. **Person permanence:** The elephant understands that a companion goes on existing beyond direct sight and hearing, and works out its path."
+          },
+          {
+            "heading": "3. Scent \"boulevards\" (public information) and least energy cost",
+            "body": "### Chemical communication on trails and navigation (Mutinda et al., 2011)\nElephants' movements rest on a network of age-old trails that serve as an information highway.\n\n* **Types of trail (*Vanleeuwé & Gautier-Hion, 1998*):**\n  * *Boulevards:* Wide main routes between habitats, open to all families.\n  * *Foraging paths:* Narrow local routes within a particular patch.\n* **Public scent network:** Stepping on the ground, an elephant leaves the secretion of the interdigital glands of its feet, as well as urine and dung. Those following read the identity, reproductive status, group size and time of passage of those before.\n* **Least-cost path:** In mountainous and broken country elephants choose with great accuracy the routes with the least slope, reducing the energy cost of raising a mass of 4–6 tonnes.\n\n[CLINICAL GUIDANCE]\n**Protocol to prevent fragmentation of cognitive routes:**\nWhen roads and fences are built in elephant range, the age-old corridors must be preserved. Blocking a \"boulevard\" stops the passing on of spatial traditions, causes mass stress and provokes damage to structures (pushing trees onto fences)."
+          }
+        ]
+      },
+      "src_hash": "ebd81925581f"
+    },
+    {
+      "id": "ex:step-5-28-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Navigation decisions in a catastrophic drought",
+        "situation": "A catastrophic drought has begun in a national park: the nearby marsh water holes have dried up completely. A young 22-year-old female suggests staying by the dried-up source. The 52-year-old matriarch Echo turns the family round and leads it 180 km into a mountain area unknown to the young ones. What scientific explanation describes the matriarch's actions?",
+        "options": [
+          {
+            "text": "Echo's actions are random and caused by panicky senile dementia",
+            "feedback": "Wrong! Experienced matriarchs show the highest level of ecological knowledge, which ensures the survival of the whole group."
+          },
+          {
+            "text": "Echo is using a long-term hippocampal cognitive map: she remembers an isolated, lasting water source she visited during a similar drought 35 years ago",
+            "feedback": "Scientifically correct! The long-term spatial memory of old matriarchs preserves rare survival routes and lowers the death rate of the young."
+          }
+        ]
+      },
+      "src_hash": "238c26d27bde"
+    },
+    {
+      "id": "lsn:cognition/spatial-cognition-mental-maps-and-navigation-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The smell of kin: where is my family now",
+        "cards": [
+          {
+            "heading": "The question",
+            "body": "It may be important for social mammals to keep track of where their companions are. The authors tested the ability of African elephants to follow their social partners by smell."
+          },
+          {
+            "heading": "The expectancy-violation method",
+            "body": "Elephants were presented with samples of earth mixed with females' urine. The females were either relatives of the subject or not, and their presence at that spot was either unexpected or quite predictable. The elephants' behaviour was analysed."
+          },
+          {
+            "heading": "The result",
+            "body": "Elephants can recognise up to 17 females, and possibly up to 30 family members, from cues in the urine–earth mix, and keep track of where these individuals are relative to themselves."
+          }
+        ]
+      },
+      "src_hash": "052175a844ba"
+    },
+    {
+      "id": "ex:step-5-28-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the experiments of Bates and colleagues (2008) with earth and urine samples show?",
+        "options": [
+          "Elephants recognise up to 17 females (possibly up to 30 family members) by smell and track their position relative to themselves",
+          "Elephants do not tell relatives' urine from that of strange females",
+          "Elephants recognise only their mother by smell",
+          "Elephants did not react to samples if the smell was unexpected"
+        ],
+        "explanation": "Elephants can recognise up to 17 females, possibly up to 30 family members, from a urine–earth mix and track their position relative to themselves.",
+        "option_notes": [
+          null,
+          "The elephants did recognise females by these cues.",
+          "The range of individuals recognised is much wider.",
+          "The unexpectedness of the smell is exactly what caused a reaction."
+        ]
+      },
+      "src_hash": "bf49adcbe80f"
+    },
+    {
+      "id": "ex:cogn-expect-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What method did the authors use to test whether elephants track their companions' positions?",
+        "options": [
+          "The expectancy-violation paradigm: the smell at a given spot was either unexpected or predictable",
+          "Training elephants to find relatives by smell for a reward",
+          "GPS collars on related females",
+          "Video of elephant meetings at a water hole"
+        ],
+        "explanation": "They used the expectancy-violation paradigm: the females' smell at the spot was either unexpected or quite predictable.",
+        "option_notes": [
+          null,
+          "No reward training is described.",
+          "The abstract says nothing about GPS collars.",
+          "They used earth samples with urine, not observations at a water hole."
+        ]
+      },
+      "src_hash": "cb0b63742df6"
+    },
+    {
+      "id": "lsn:cognition/spatial-cognition-mental-maps-and-navigation-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "tm:step-5-25-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "MSR (mirror self-recognition)",
+        "definition": "The mirror test of self-knowledge: the ability to identify a mark on one's own body using a mirror."
+      },
+      "src_hash": "e386d2c08711"
+    },
+    {
+      "id": "tm:step-5-25-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Von Economo neurons (VENs)",
+        "definition": "Giant spindle-shaped neurons of layer V of the ACC and FI cortex providing very fast social and empathic processing."
+      },
+      "src_hash": "020ef8c8268b"
+    },
+    {
+      "id": "tm:step-5-25-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "EQ index",
+        "definition": "The encephalisation quotient (1.3–2.3 in elephants): actual brain mass relative to that expected from body mass."
+      },
+      "src_hash": "9effb21e6646"
+    },
+    {
+      "id": "tm:step-5-25-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Self-schema",
+        "definition": "A mental model of one's own body that lets an animal separate itself from the surroundings and companions."
+      },
+      "src_hash": "4d4a0c16d1ce"
+    },
+    {
+      "id": "tm:step-5-26-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Loose-string task",
+        "definition": "A cooperation test: two animals must pull both ends of a rope at once to draw out a platform."
+      },
+      "src_hash": "370fcac1fd65"
+    },
+    {
+      "id": "tm:step-5-26-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Insight problem solving",
+        "definition": "Solving a problem spontaneously (an \"aha moment\") by mental planning, without random trial and error."
+      },
+      "src_hash": "5dc41ca8ccf7"
+    },
+    {
+      "id": "tm:step-5-26-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Step tool concept",
+        "definition": "Using and moving objects (cubes, tyres, blocks) as a support to reach something high."
+      },
+      "src_hash": "aaa3302f1098"
+    },
+    {
+      "id": "tm:step-5-26-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Fly-swat modification",
+        "definition": "Deliberately stripping side shoots and leaves to make a light, effective fly switch."
+      },
+      "src_hash": "e05d24adc576"
+    },
+    {
+      "id": "tm:step-5-27-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Mourning guard",
+        "definition": "A vigil of several days (3–7) in which the family stays by a dead companion's body and guards it from scavengers."
+      },
+      "src_hash": "8d108565c6f6"
+    },
+    {
+      "id": "tm:step-5-27-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Consolation",
+        "definition": "Directed trunk-to-mouth contact and a sympathetic rumble to a stressed companion."
+      },
+      "src_hash": "5ae73b3fa1fa"
+    },
+    {
+      "id": "tm:step-5-27-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Assisting mobility",
+        "definition": "Deliberate support of a weakened or injured elephant with tusks, trunk and body."
+      },
+      "src_hash": "477c531f99a3"
+    },
+    {
+      "id": "tm:step-5-27-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Allomothering",
+        "definition": "Shared care of the young by young females, raising calf survival and passing on experience."
+      },
+      "src_hash": "f19dcf65517b"
+    },
+    {
+      "id": "tm:step-5-28-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Expectancy-violation paradigm",
+        "definition": "An experimental method recording surprise when an object or smell is found in an unexpected place."
+      },
+      "src_hash": "f3f323098e88"
+    },
+    {
+      "id": "tm:step-5-28-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Working memory capacity",
+        "definition": "The size of an elephant's working memory, which lets it track and update the positions of 17–30 family members at once."
+      },
+      "src_hash": "4649fc597e26"
+    },
+    {
+      "id": "tm:step-5-28-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Cognitive map",
+        "definition": "A detailed hippocampal mental map of landscape, resources and trails over thousands of sq. km."
+      },
+      "src_hash": "b2ca2a6aa596"
+    },
+    {
+      "id": "tm:step-5-28-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Least-cost path",
+        "definition": "A navigation strategy of choosing routes with the least slope to save energy."
+      },
+      "src_hash": "97b6a84b5487"
+    }
+  ]
+}

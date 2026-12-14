@@ -1,0 +1,512 @@
+{
+  "lesson": {
+    "id": "lsn:slon-6-10",
+    "interleave": true,
+    "title": "Слон против примата: конвергентная эволюция интеллекта",
+    "review": {
+      "status": "draft",
+      "notes": "Этап 6, Волна 4 (S6); собран из byrne-bates-2009-cognition, kingdon-2013-proboscidea, shoshani-1996-proboscidea"
+    },
+    "intro_cards": [
+      {
+        "heading": "Два независимых изобретения разума: ветвь Afrotheria",
+        "body": "Сравнение слона и обезьяны — это встреча двух совершенно разных эволюционных линий. Слоны принадлежат к древней африканской надотрядовой группе Afrotheria, обособившейся 105–40 млн лет назад; среди их ближайших родственников — златокроты, тенреки, прыгунчики, трубкозубы, даманы и дюгони, у которых нет ни крупного мозга, ни сложных обществ. За 35–40 млн лет эволюции хоботных их коэффициент энцефализации (EQ) вырос в десять раз — от 0,2 у меритерия до ~2,0–2,66 у современных слонов. Поэтому любое сходство с приматами — результат конвергентной эволюции."
+      },
+      {
+        "heading": "Где сходятся: общество и ёмкая рабочая память",
+        "body": "Как и у человекообразных обезьян, жизнь в текучем обществе деления-слияния, где слон узнаёт сотни сородичей, и наличие точного хватательного органа (хобота против кисти) способствовали развитию когниции. По базовым тестам памяти и обучения слоны не уступают приматам, но выделяются необычной ёмкостью рабочей памяти: в экспериментах с мочой они одновременно отслеживают положение минимум 17 сородичей, а при выборе большего количества плодов (до 12) не показывают спада точности при малой разнице, как обезьяны и младенцы."
+      },
+      {
+        "heading": "Где расходятся: чувства, обман и вокальное обучение",
+        "body": "Когнитивный портрет слона резко отличается от приматного. Во-первых, у приматов доминирует зрение, а у слонов — слух и обоняние (их цветовое зрение дихроматично, а дальность в ярком свете лишь ~46 м). Во-вторых, тактический обман встречается у всех групп приматов, но у диких слонов не зафиксирован вовсе (описан лишь один спорный случай в зоопарке, Morris, 1986). В-третьих, слоны способны к вокальной имитации (Poole et al., 2005), которой почти лишены нечеловекообразные приматы."
+      },
+      {
+        "heading": "Уроки методологии: естественные тесты вместо копий",
+        "body": "Главный методический вывод Бирна и Бейтс (2009): прямые копии тестов, придуманных для зрительно ориентированных обезьян, систематически недооценивают слонов. Когда исследователи заменили лабораторные копии заданиями на основе естественного поведения — например, предъявлением запаха или цвета одежды разных этнических групп в Амбосели — слоны показали тонкую категоризацию одного вида на подклассы. Сравнение слонов и приматов позволяет выявить общие экологические законы эволюции интеллекта независимо от анатомии."
+      }
+    ],
+    "source_ids": [
+      "src:ethology/byrne-bates-2009-cognition",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:evolution/shoshani-1996-proboscidea"
+    ],
+    "exercise_ids": [
+      "ex:slon-6-10-01",
+      "ex:slon-6-10-02",
+      "ex:slon-6-10-03",
+      "ex:slon-6-10-04",
+      "ex:slon-6-10-05",
+      "ex:slon-6-10-06"
+    ],
+    "exercise_support": {
+      "ex:slon-6-10-01": [
+        {
+          "card": 0,
+          "quote": "среди их ближайших родственников — златокроты, тенреки, прыгунчики, трубкозубы, даманы и дюгони, у которых нет ни крупного мозга, ни сложных обществ."
+        },
+        {
+          "card": 0,
+          "quote": "Поэтому любое сходство с приматами — результат конвергентной эволюции."
+        }
+      ],
+      "ex:slon-6-10-02": [
+        {
+          "card": 0,
+          "quote": "За 35–40 млн лет эволюции хоботных их коэффициент энцефализации (EQ) вырос в десять раз — от 0,2 у меритерия до ~2,0–2,66 у современных слонов."
+        }
+      ],
+      "ex:slon-6-10-03": [
+        {
+          "card": 1,
+          "quote": "в экспериментах с мочой они одновременно отслеживают положение минимум 17 сородичей, а при выборе большего количества плодов (до 12) не показывают спада точности при малой разнице, как обезьяны и младенцы."
+        }
+      ],
+      "ex:slon-6-10-04": [
+        {
+          "card": 2,
+          "quote": "тактический обман встречается у всех групп приматов, но у диких слонов не зафиксирован вовсе (описан лишь один спорный случай в зоопарке, Morris, 1986)."
+        }
+      ],
+      "ex:slon-6-10-05": [
+        {
+          "card": 2,
+          "quote": "у приматов доминирует зрение, а у слонов — слух и обоняние"
+        },
+        {
+          "card": 2,
+          "quote": "слоны способны к вокальной имитации (Poole et al., 2005), которой почти лишены нечеловекообразные приматы."
+        }
+      ],
+      "ex:slon-6-10-06": [
+        {
+          "card": 3,
+          "quote": "прямые копии тестов, придуманных для зрительно ориентированных обезьян, систематически недооценивают слонов. Когда исследователи заменили лабораторные копии заданиями на основе естественного поведения"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-6-10-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 66: Afrotheria (golden moles, tenrecs, dugongs, elephant-shrews) lack large brains/social complexity -> resemblance to primates is convergent evolution",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Afrotheria systematics: golden moles, tenrecs, sengis, aardvarks, hyraxes, dugongs/manatees",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "Почему сходство интеллекта слонов и приматов считают именно результатом конвергентной эволюции?",
+      "options": [
+        "Слоны произошли непосредственно от древних древесных обезьян Африки в миоцене",
+        "У ближайших родственников слонов по Afrotheria нет ни крупного мозга, ни сложных обществ",
+        "Слоны и шимпанзе имеют общий ареал и переняли умственные навыки друг от друга",
+        "Гены интеллекта перенесли к слонам вирусные инфекции от человекообразных обезьян"
+      ],
+      "correct_index": 1,
+      "explanation": "Ближайшие родственники слонов в ветви Afrotheria (златокроты, тенреки, дюгони, прыгунчики) не обладают ни крупным мозгом, ни сложной социальностью, значит, сложный разум слонов возник независимо.",
+      "option_notes": [
+        "Afrotheria — отдельная древняя ветвь плацентарных, далёкая от надотряда Euarchontoglires с приматами.",
+        null,
+        "Когнитивные черты формируются эволюционным отбором, а не межвидовым обучением.",
+        "Уникальность ветви Afrotheria объясняется изоляцией Африки, а не горизонтальным переносом генов."
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Mammals of Africa Vol. I: ten-fold increase in EQ from 0.2 in Moeritherium to ~2.0 (2.66) in extant elephants; average brain 4,783 g",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Shoshani (1996/1998): EQ rose ~10-fold over 35–40 Myr from 0.2 (Moeritherium) up to ~2.0–2.66",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "Как изменился коэффициент энцефализации (EQ) хоботных от эоценового меритерия до современных слонов?",
+      "options": [
+        "Вырос в 10 раз — от 0,2 у меритерия примерно до 2,0–2,66 у современных слонов",
+        "Снизился вдвое — от 4,0 у меритерия до 2,0 из-за утяжеления бивней и черепа",
+        "Оставался неизменным на уровне 0,2 на протяжении всех сорока миллионов лет",
+        "Сразу возник на уровне человеческого 7,5 и не менялся со времён палеоцена"
+      ],
+      "correct_index": 0,
+      "explanation": "По оценкам Шошани (1996, 1998) и Кингдона (2013), за 35–40 млн лет эволюции хоботных относительный размер мозга (EQ) вырос примерно в десять раз: от 0,2 у Moeritherium до ~2,0–2,66 у современных слонов.",
+      "option_notes": [
+        null,
+        "Относительная масса мозга в ходе эволюции хоботных не падала, а многократно росла.",
+        "Постоянный рост EQ — одна из ключевых тенденций эволюции отряда Proboscidea.",
+        "EQ человека (~7,5) выше; у ранних хоботных вроде Moeritherium EQ был низким (0,2)."
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 72–74: unusually large working memory capacity — tracking 17+ kin and no magnitude/disparity effects up to 12 items (vs 2–3 in apes/infants)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "В какой когнитивной способности слоны даже превосходят типичные ограничения обезьян и человеческих младенцев?",
+      "options": [
+        "В зрительном различении всех оттенков красного и зелёного с расстояния в километр",
+        "В изготовлении сложных составных орудий из камня и нескольких видов прутьев",
+        "В тактическом обмане конкурентов, который у слонов встречается вдвое чаще шимпанзе",
+        "В ёмкости рабочей памяти: следят за ≥17 сородичами и считают до 12 без сбоя точности"
+      ],
+      "correct_index": 3,
+      "explanation": "По гипотезе Бирна и Бейтс (2009), необходимость отслеживать десятки подвижных родственников развила у слонов огромную рабочую память (≥17 особей, оценка количеств до 12 без эффекта величины).",
+      "option_notes": [
+        "Слоны — дихроматы (как люди с дейтеранопией), а дальность их зрения в ярком свете ~46 м.",
+        "По сложности орудий слоны как раз уступают шимпанзе и новокаледонским воронам.",
+        "У диких слонов тактический обман вообще не зарегистрирован.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 72–73: deception reported in all primate taxa, but zero in wild elephants and only one ambiguous captive case (Morris, 1986)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "Как различается роль тактического обмана в социальной жизни приматов и диких слонов?",
+      "options": [
+        "Слоны используют ложные сигналы тревоги в десять раз чаще всех мартышек и павианов",
+        "У приматов обман есть во всех таксонах, а в природе у слонов он не отмечен вовсе",
+        "Обман отсутствует и у человекообразных обезьян, и у африканских слонов",
+        "Дикие слоны регулярно прячут водопои от стада, притворяясь спящими у кустов"
+      ],
+      "correct_index": 1,
+      "explanation": "Хотя у приматов частота обмана растёт вместе с неокортексом, у диких слонов тактический обман не описан ни разу (известен лишь один спорный случай у чужого сена в зоопарке, Morris, 1986).",
+      "option_notes": [
+        "Напротив, обширная сеть долгосрочных связей у слонов, вероятно, делает обман невыгодным.",
+        null,
+        "У приматов (особенно человекообразных) тактический обман подробно задокументирован.",
+        "Подобного поведения у диких слонов исследователи не отмечали."
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 66, 73–74: audition/olfaction dominate over vision; vocal imitation (Poole et al., 2005) absent in non-human primates (Janik & Slater, 1997)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "Какое сенсорное и коммуникативное отличие выделяет слонов на фоне нечеловекообразных приматов?",
+      "options": [
+        "У слонов доминируют слух и обоняние и развита редкая способность к вокальной имитации",
+        "У слонов главную роль играет острое стереозрение, а звуки они не копируют вовсе",
+        "Нечеловекообразные приматы свободно имитируют звуки грузовиков, а слоны — только лают",
+        "Слоны полностью лишены обонятельных луковиц и общаются лишь мимикой век"
+      ],
+      "correct_index": 0,
+      "explanation": "В отличие от визуально ориентированных приматов, мир слона строится на слухе и обонянии, а вдобавок слоны способны к вокальному обучению (имитации, Poole et al., 2005), которого нет у других наземных нечеловекообразных млекопитающих.",
+      "option_notes": [
+        null,
+        "Зрение у слонов уступает слуху и обонянию, а вокальная имитация подтверждена.",
+        "Именно слоны в Цаво (Poole et al., 2005) имитировали шум грузовиков, тогда как приматы не имитируют звуки.",
+        "Обонятельные луковицы у слонов огромны, а обонятельная кора значительно превышает зрительную."
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 65, 66, 74: straight copies of primate studies unsuitable; naturalistic/ecologically valid tests reveal capabilities and illuminate evolutionary laws",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "Какой главный методический вывод делают авторы обзора (Byrne & Bates, 2009) из сравнения слонов и приматов?",
+      "options": [
+        "Слонов нужно проверять строго на тех же планшетах с картинками, что и макак",
+        "Слоны не обладают мышлением, раз они уступают шимпанзе в ловушках с трубками",
+        "Тесты на основе естественного поведения (слух, запах) точнее приматных копий",
+        "Изучать интеллект слонов бесполезно, так как их мозг устроен так же, как у грызунов"
+      ],
+      "correct_index": 2,
+      "explanation": "Прямое копирование зрительных и лабораторных методик приматов недооценивает слонов; экологически валидные тесты, опирающиеся на естественные каналы (запах, звук) и задачи вида, раскрывают их реальный интеллект.",
+      "option_notes": [
+        "Зрительные лабораторные копии игнорируют главные сенсорные каналы слона.",
+        "Сложные социальные и числовые способности слонов проявились именно в естественных задачах.",
+        null,
+        "Слоны — независимая ветвь Afrotheria, позволяющая проверить общие законы эволюции разума."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-6-10",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephant vs. Primate: Convergent Evolution of Intelligence",
+        "cards": [
+          {
+            "heading": "Two Independent Inventions of Mind: Afrotheria",
+            "body": "Comparing elephants and primates brings together two wholly separate evolutionary lineages. Elephants belong to Afrotheria, an ancient placental clade isolated in Africa 105–40 million years ago; their closest relatives—golden moles, tenrecs, elephant-shrews, aardvarks, hyraxes, and dugongs—lack large brains or complex societies. Over 35–40 million years of proboscidean evolution, the encephalization quotient (EQ) rose ten-fold from 0.2 in Moeritherium to ~2.0–2.66 in extant elephants. Any cognitive resemblance to primates is therefore convergent evolution."
+          },
+          {
+            "heading": "Where They Converge: Society and Working Memory",
+            "body": "Just as in apes, fission-fusion sociality—where an elephant knows hundreds of individuals—and a precise prehensile organ (trunk versus hand) favored cognitive complexity. On standard memory and discrimination tasks elephants match primates, yet they stand out in working memory capacity: urine-moving tests show they simultaneously track at least 17 kin, and in quantity choices up to 12 items they show no accuracy drop on small ratios such as 6:5, unlike apes and human infants."
+          },
+          {
+            "heading": "Where They Diverge: Senses, Deception, and Vocal Learning",
+            "body": "The elephant cognitive profile also differs sharply from primates. First, primates rely primarily on vision, whereas hearing and olfaction dominate in elephants (their color vision is dichromatic, reaching ~46 m in bright light). Second, tactical deception occurs across all primate taxa yet is unreported in wild elephants (only one ambiguous zoo report exists, Morris, 1986). Third, elephants demonstrate vocal imitation (Poole et al., 2005), an ability largely absent in non-human primates."
+          },
+          {
+            "heading": "Methodological Lesson: Naturalistic Tests Over Copies",
+            "body": "Byrne and Bates (2009) draw a central methodological lesson: straight copies of tests built for visually oriented monkeys and apes systematically underestimate elephants. When researchers replaced laboratory copies with ecologically valid tasks rooted in natural behavior—such as presenting scents or garment colors of distinct human ethnic groups in Amboseli—elephants revealed fine sub-classification within one species. Comparing elephants and primates reveals universal ecological laws of cognitive evolution independent of primate anatomy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are cognitive similarities between elephants and primates considered convergent evolution?",
+        "options": [
+          "Elephants evolved directly from ancient African arboreal monkeys in the Miocene",
+          "Elephants' closest Afrotheria relatives lack large brains or complex societies",
+          "Elephants and chimpanzees share habitats and taught cognitive skills to each other",
+          "Viral infections transferred intelligence genes directly from great apes to elephants"
+        ],
+        "explanation": "Elephants' closest relatives in Afrotheria (golden moles, tenrecs, dugongs, elephant-shrews) have neither large brains nor intricate societies, proving complex elephant cognition evolved independently.",
+        "option_notes": [
+          "Afrotheria is an ancient placental supercohort distant from the primate clade.",
+          null,
+          "Cognitive architecture evolved through natural selection rather than cross-species tutoring.",
+          "Afrotherian divergence reflects African continental isolation, not horizontal viral gene transfer."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the encephalization quotient (EQ) change from Eocene Moeritherium to extant elephants?",
+        "options": [
+          "It increased ten-fold from 0.2 in Moeritherium up to ~2.0–2.66 in modern elephants",
+          "It fell by half from 4.0 to 2.0 because tusks and skulls became too heavy",
+          "It stayed completely flat at 0.2 throughout forty million years of evolution",
+          "It appeared instantly at the human level of 7.5 during the Paleocene epoch"
+        ],
+        "explanation": "According to Shoshani (1996, 1998) and Kingdon (2013), proboscidean EQ increased roughly ten-fold over 35–40 million years from 0.2 in Moeritherium to ~2.0–2.66 in extant elephants.",
+        "option_notes": [
+          null,
+          "Relative brain size multiplied rather than shrank during proboscidean evolution.",
+          "A sustained ten-fold rise in EQ is a hallmark trend of Proboscidea.",
+          "Humans have an EQ near 7.5, whereas early proboscideans like Moeritherium had an EQ of 0.2."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which cognitive domain do elephants appear to exceed typical ape and human infant limits?",
+        "options": [
+          "Visual discrimination of red and green shades across distances of one kilometer",
+          "Manufacturing complex multi-part tools from chipped stone and several twig types",
+          "Tactical deception of rivals, occurring twice as often as in wild chimpanzees",
+          "Working memory capacity: tracking ≥17 kin and judging up to 12 items reliably"
+        ],
+        "explanation": "Byrne and Bates (2009) propose that monitoring extensive moving families drove an unusually large working memory (tracking ≥17 kin and comparing up to 12 items without magnitude effects).",
+        "option_notes": [
+          "Elephants are dichromats (like human deuteranopes) with ~46 m range in bright light.",
+          "Elephant tool modification is simpler than that of chimpanzees or New Caledonian crows.",
+          "Tactical deception has not been reported at all among wild elephants.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does tactical deception differ between primate societies and wild elephant populations?",
+        "options": [
+          "Elephants give false alarm calls ten times more often than vervets or baboons",
+          "Deception occurs across all primate taxa, yet is unreported in wild elephants",
+          "Deception is completely absent in both great apes and African savanna elephants",
+          "Wild elephants routinely hide water holes by pretending to sleep near bushes"
+        ],
+        "explanation": "While deception appears in all primate taxa and scales with neocortex size, researchers report zero deception in wild elephants (and only one ambiguous zoo case, Morris, 1986).",
+        "option_notes": [
+          "Extensive social networks likely make tactical deception counterproductive in elephants.",
+          null,
+          "Tactical deception is well documented in monkeys and especially great apes.",
+          "No such deceptive hiding of resources has been reported in wild elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which sensory and communicative profile sets elephants apart from non-human primates?",
+        "options": [
+          "Hearing and olfaction dominate, paired with a rare capacity for vocal imitation",
+          "Sharp stereo vision dominates completely, and they never copy novel sounds",
+          "Non-human primates freely mimic truck engines while elephants only bark",
+          "Elephants lack olfactory bulbs entirely and communicate only via eyelid blinks"
+        ],
+        "explanation": "Unlike visually driven primates, elephants rely foremost on hearing and smell, and also exhibit vocal imitation (Poole et al., 2005), an ability largely lacking in non-human primates.",
+        "option_notes": [
+          null,
+          "Vision is secondary to hearing and olfaction, and vocal learning is documented.",
+          "It was Tsavo elephant orphans (Poole et al., 2005) that imitated distant truck sounds.",
+          "Elephants possess huge olfactory bulbs and large auditory/olfactory brain regions."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What central methodological conclusion do Byrne and Bates (2009) draw from comparing elephants and primates?",
+        "options": [
+          "Elephants must be tested strictly on the same picture touchscreens as macaques",
+          "Elephants lack intelligence because they trail chimpanzees on trap-tube tasks",
+          "Tests rooted in natural behavior (sound, scent) outperform primate test copies",
+          "Studying elephant minds is pointless because their brains match rodent brains"
+        ],
+        "explanation": "Straight copies of primate visual tasks undervalue elephant cognition; ecologically valid designs based on natural auditory and olfactory behaviors reveal true abilities and evolutionary laws of mind.",
+        "option_notes": [
+          "Direct visual copies overlook the elephant's primary sensory modalities.",
+          "Naturalistic tasks revealed sophisticated social, spatial, and numerical skills.",
+          null,
+          "As independent Afrotherians, elephants provide a vital test of convergent intelligence."
+        ]
+      }
+    }
+  ]
+}

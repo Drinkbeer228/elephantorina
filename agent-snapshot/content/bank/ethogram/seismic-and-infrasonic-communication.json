@@ -1,0 +1,36 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/ethogram/seismic-and-infrasonic-communication",
+  "exercises": [
+    {
+      "id": "ex:step-2-1-1-2",
+      "legacy_ids": [
+        "step-2-1-1-2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/ethogram/seismic-and-infrasonic-communication",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-2-ethology/lesson-2-1-1"
+      },
+      "type": "single_choice",
+      "prompt": "На каких частотах слоны генерируют инфразвуковые рокоты для дальней сейсмической связи?",
+      "options": [
+        "1–5 Гц",
+        "14–24 Гц",
+        "50–100 Гц",
+        "20 000 Гц"
+      ],
+      "correct_index": 1,
+      "explanation": "Слоны используют инфразвуковой диапазон 14–24 Гц, который слабо затухает в атмосфере и отлично передается через почву в виде сейсмических волн Рэлея."
+    }
+  ],
+  "terms": []
+}

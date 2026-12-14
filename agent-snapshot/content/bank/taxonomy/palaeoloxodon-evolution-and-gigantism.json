@@ -1,0 +1,166 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/taxonomy/palaeoloxodon-evolution-and-gigantism",
+  "exercises": [
+    {
+      "id": "ex:step-8-41-1-4",
+      "legacy_ids": [
+        "step-8-41-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/palaeoloxodon-evolution-and-gigantism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-41-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какая главная биомеханическая функция лобно-теменного гребня (Parieto-Occipital Crest, POC) характерна для черепа гигантских континентальных палеолоксодонов (Palaeoloxodon antiquus и P. namadicus)?",
+      "options": [
+        "Увеличение площади прикрепления затылочной связки (Ligamentum nuchae) и шейных мышц для компенсации массы 4.5-метровых бивней",
+        "Накопление запасов воды для выживания в пустыне",
+        "Охлаждение головного мозга по принципу радиатора",
+        "Защита глаз от нападения крупных саблезубых кошек"
+      ],
+      "correct_index": 0,
+      "explanation": "Костный гребень POC служащим механическим рычагом для крепления nuchal ligament и мышц шеи, удерживающих тяжелую голову с 4.5-метровыми прямыми бивнями.",
+      "option_notes": [
+        null,
+        "Неверно! Гребень состоял из пневматизированной костной ткани и не служил резервуаром воды.",
+        "Неверно! Главной функцией POC была опорно-двигательная биомеханика удержания бивней, а не терморегуляция.",
+        "Неверно! Гребень располагается на вершине затылка и не защищает глаза от хищников."
+      ]
+    },
+    {
+      "id": "ex:step-8-41-1-6",
+      "legacy_ids": [
+        "step-8-41-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/palaeoloxodon-evolution-and-gigantism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-41-1"
+      },
+      "type": "case_decision",
+      "title": "Палеонтологический симулятор: Анализ ископаемого черепа из пещеры Спинагалло (Сицилия)",
+      "subject": {
+        "name": "Ископаемый череп из пещеры Спинагалло (Сицилия)",
+        "age": 2026,
+        "role": "Краниологическая экспертиза островного хоботного"
+      },
+      "situation": "В пещере Спинагалло найден взрослый череп слона высотой всего 35 см. Череп имеет округлую форму, полностью лишен лобно-теменного гребня (POC), а объём мозговой полости пропорционально огромен. Исследователь заявляет, что это череп больного новорожденного детеныша континентального Palaeoloxodon antiquus. Каково правильное научное заключение?",
+      "options": [
+        {
+          "text": "Согласиться с исследователем: отсутствие гребня POC и малые размеры доказывают, что это новорожденный калф",
+          "correct": false,
+          "feedback": "Ошибка! Полное стертость коренных зубов M3 указывает на то, что это был старый взрослый организм."
+        },
+        {
+          "text": "Опровергнуть! Это взрослая особь островного карлика Palaeoloxodon falconeri: отсутствие POC связано с педоморфным сохранением детских пропорций черепа и редукцией бивней",
+          "correct": true,
+          "feedback": "Научно верно! Взрослые P. falconeri сохраняют детские пропорции черепа без POC из-за редукции массы бивней и закона островного нанизма."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-8-41-1-5#0",
+      "legacy_ids": [
+        "step-8-41-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/palaeoloxodon-evolution-and-gigantism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-41-1"
+      },
+      "term": "Parieto-Occipital Crest (POC)",
+      "definition": "Гипертрофированный лобно-теменной костный гребень черепа Palaeoloxodon, служащий якорем затылочной связки."
+    },
+    {
+      "id": "tm:step-8-41-1-5#1",
+      "legacy_ids": [
+        "step-8-41-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/palaeoloxodon-evolution-and-gigantism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-41-1"
+      },
+      "term": "Palaeoloxodon namadicus",
+      "definition": "Крупнейшее сухопутное млекопитающее в истории Земли (высота >5.0 м, масса 18–22 тонны)."
+    },
+    {
+      "id": "tm:step-8-41-1-5#2",
+      "legacy_ids": [
+        "step-8-41-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/palaeoloxodon-evolution-and-gigantism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-41-1"
+      },
+      "term": "Palaeoloxodon falconeri",
+      "definition": "Сицилийский карликовый слон (высота 80–90 см, масса 100–170 кг) с педоморфным черепом и повышенным EQ."
+    },
+    {
+      "id": "tm:step-8-41-1-5#3",
+      "legacy_ids": [
+        "step-8-41-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/taxonomy/palaeoloxodon-evolution-and-gigantism",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-8-paleontology/lesson-8-41-1"
+      },
+      "term": "Zeugopodial Fusion",
+      "definition": "Сращение лучевой и локтевой костей у островных карликов для адаптации к скалистой локомоции."
+    }
+  ]
+}

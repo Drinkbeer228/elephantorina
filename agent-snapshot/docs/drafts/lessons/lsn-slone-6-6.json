@@ -1,0 +1,515 @@
+{
+  "lesson": {
+    "id": "lsn:slon-6-6",
+    "interleave": true,
+    "title": "Эмпатия и социальное познание",
+    "review": {
+      "status": "draft",
+      "notes": "Слоноведение, Волна 4 (этап 6, S2); собран из byrne-bates-2009-cognition и moss-2011-amboseli (гл. 10–11)"
+    },
+    "intro_cards": [
+      {
+        "heading": "Эмпатия: помощь в беде, утешение и границы",
+        "body": "Анализ многолетних наблюдений в Амбосели (Bates et al., 2008a) показал, что африканские слоны улавливают эмоции и цели других особей: они действуют сочувственно, утешают встревоженных сородичей и подбирают помощь под конкретную ситуацию — например, вытаскивают застрявшего телёнка или поддерживают раненого. Наблюдения за реакцией родных и чужих слонов на умирающего матриарха (Douglas-Hamilton et al., 2006) подтверждают эмпатию. При этом Bates et al. (2008a) не нашли положительных доказательств того, что слоны понимают чужие знания, внимание или убеждения — как и в полевых исследованиях человекообразных обезьян."
+      },
+      {
+        "heading": "Сети голосового узнавания и долгая память",
+        "body": "Полевые эксперименты с воспроизведением контактных криков в Амбосели (McComb et al., 2000) доказали, что взрослая самка знает голоса особей в среднем из 14 семей популяции — около 100 слонов. Услышав крик знакомой семьи, группа отвечает и идёт к динамику, а на незнакомый голос сбивается в плотную оборону и уходит. Память на голоса длится годами: семья отвечала на запись погибшей самки через 3 и 23 месяца после смерти (с обильным секретом височных желёз) и узнавала голос самки, перешедшей в другую семью 12 лет назад."
+      },
+      {
+        "heading": "Матриархи как хранилища социальных знаний",
+        "body": "Исследование McComb et al. (2001) раскрыло роль старых матриархов: семьи с 55-летним матриархом в несколько тысяч раз чаще сбивались в защитный круг на крики редких чужаков (индекс ассоциации 0,01), чем частых знакомых (0,1), тогда как при 35-летнем матриархе разница была минимальной (лишь ×1,4). Число и возраст остальных самок не влияли — именно матриарх подаёт сигнал группе. Точное распознавание угроз бережёт силы от ложных тревог, позволяя тратить время на поиск корма и кооперацию, и статистически повышает репродуктивный успех всей семьи."
+      },
+      {
+        "heading": "Подражание, обучение молодых и вопрос обмана",
+        "body": "В отличие от нечеловекообразных приматов, слоны способны к вокальной имитации (Poole et al., 2005): в неволе африканские слоны воспроизводили шум грузовиков и крики азиатских слонов. Неопубликованные данные Амбосели (упомянутые у Byrne & Bates, 2009) указывают на возможное обучение: старшие самки, вероятно, показывают молодым нерожавшим самкам, как вести себя при первом эструсе. А вот тактический обман для слонов нехарактерен: известен лишь один спорный случай в зоопарке (Morris, 1986 — «бесцельное» покачивание хоботом ради чужого сена), а в природе обман не зафиксирован вовсе."
+      }
+    ],
+    "source_ids": [
+      "src:ethology/byrne-bates-2009-cognition",
+      "src:ethology/moss-2011-amboseli"
+    ],
+    "exercise_ids": [
+      "ex:slon-6-6-01",
+      "ex:slon-6-6-02",
+      "ex:slon-6-6-03",
+      "ex:slon-6-6-04",
+      "ex:slon-6-6-05",
+      "ex:slon-6-6-06"
+    ],
+    "exercise_support": {
+      "ex:slon-6-6-01": [
+        {
+          "card": 0,
+          "quote": "они действуют сочувственно, утешают встревоженных сородичей и подбирают помощь под конкретную ситуацию — например, вытаскивают застрявшего телёнка или поддерживают раненого. Наблюдения за реакцией родных и чужих слонов на умирающего матриарха (Douglas-Hamilton et al., 2006) подтверждают эмпатию. При этом Bates et al. (2008a) не нашли положительных доказательств того, что слоны понимают чужие знания, внимание или убеждения"
+        }
+      ],
+      "ex:slon-6-6-02": [
+        {
+          "card": 1,
+          "quote": "взрослая самка знает голоса особей в среднем из 14 семей популяции — около 100 слонов. Услышав крик знакомой семьи, группа отвечает и идёт к динамику, а на незнакомый голос сбивается в плотную оборону и уходит."
+        }
+      ],
+      "ex:slon-6-6-03": [
+        {
+          "card": 1,
+          "quote": "семья отвечала на запись погибшей самки через 3 и 23 месяца после смерти (с обильным секретом височных желёз) и узнавала голос самки, перешедшей в другую семью 12 лет назад."
+        }
+      ],
+      "ex:slon-6-6-04": [
+        {
+          "card": 2,
+          "quote": "семьи с 55-летним матриархом в несколько тысяч раз чаще сбивались в защитный круг на крики редких чужаков (индекс ассоциации 0,01), чем частых знакомых (0,1), тогда как при 35-летнем матриархе разница была минимальной (лишь ×1,4). Число и возраст остальных самок не влияли"
+        }
+      ],
+      "ex:slon-6-6-05": [
+        {
+          "card": 3,
+          "quote": "В отличие от нечеловекообразных приматов, слоны способны к вокальной имитации (Poole et al., 2005): в неволе африканские слоны воспроизводили шум грузовиков и крики азиатских слонов. Неопубликованные данные Амбосели (упомянутые у Byrne & Bates, 2009) указывают на возможное обучение: старшие самки, вероятно, показывают молодым нерожавшим самкам, как вести себя при первом эструсе."
+        }
+      ],
+      "ex:slon-6-6-06": [
+        {
+          "card": 3,
+          "quote": "известен лишь один спорный случай в зоопарке (Morris, 1986 — «бесцельное» покачивание хоботом ради чужого сена), а в природе обман не зафиксирован вовсе."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-6-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 72: Bates et al. (2008a) understand emotions and intended goals, acting empathically; Douglas-Hamilton et al. 2006 dying matriarch; no positive evidence for attention, knowledge or beliefs",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: Bates et al. 2008b empathy and goal understanding, no positive evidence for understanding others' attention, knowledge, or beliefs",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/empathy-and-social-cognition-6"
+      },
+      "type": "single_choice",
+      "prompt": "Что именно подтвердили наблюдения за эмпатией слонов в Амбосели (Bates et al., 2008), а чего пока не доказано?",
+      "options": [
+        "Слоны полностью лишены эмпатии и никогда не подходят к больным или умирающим сородичам",
+        "Подтверждены отклик на эмоции и помощь по ситуации, но не понимание чужих знаний и убеждений",
+        "Подтверждено только понимание убеждений, тогда как помощь в беде встречается лишь у обезьян",
+        "Помощь оказывают исключительно матери своим телятам, а на чужих особей слоны не реагируют"
+      ],
+      "correct_index": 1,
+      "explanation": "Анализ Амбосели показал, что слоны понимают эмоции и цели других, помогая сообразно беде и утешая (а также реагируя на умирающего матриарха), но положительных данных о понимании чужих знаний, внимания и убеждений пока нет.",
+      "option_notes": [
+        "Многочисленные записи подтверждают целенаправленную помощь пострадавшим и умирающим слонам.",
+        null,
+        "Напротив, именно эмоциональный отклик и помощь подтверждены, а понимание убеждений — нет.",
+        "Даже неродственные слоны подходят к умирающему или умершему матриарху."
+      ]
+    },
+    {
+      "id": "ex:slon-6-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "McComb et al. (2000), p. 71: adult female familiar with contact calls of individuals in an average of 14 families, totaling ~100 elephants",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 10 (McComb, Reby, Moss): familiar with contact calls of ~100 others across 14 families; approach vs defensive bunching",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/empathy-and-social-cognition-6"
+      },
+      "type": "single_choice",
+      "prompt": "Каков масштаб голосовой социальной сети взрослой самки саванного слона по опытам Маккомб (2000) в Амбосели?",
+      "options": [
+        "Самка запоминает только голос своей матери и одного телёнка, путая остальных членов стада",
+        "Самка различает лишь 2 чужие семьи в радиусе 50 метров, реагируя паникой на любой зов",
+        "Слоны не используют голосовое узнавание и ориентируются на сородичей только по внешности",
+        "Взрослая самка знает контактные крики особей в среднем из 14 семей — около 100 слонов"
+      ],
+      "correct_index": 3,
+      "explanation": "Проигрывание контактных криков в Амбосели показало, что каждая взрослая самка знакома с голосами особей в среднем из 14 семей (около 100 слонов): знакомым семьям она отвечает и подходит, от чужих — сбивается в защиту.",
+      "option_notes": [
+        "Сеть голосового узнавания охватывает десятки особей далеко за пределами собственной семьи.",
+        "Речь идёт в среднем о 14 семьях (~100 особях) в популяции и инфразвуковой связи на километры.",
+        "Слух и обоняние — главные каналы распознавания сородичей у слонов.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 10: played call of dead female after 3 and 23 months (temporal gland secretion); call of transferred female 12 years later",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/empathy-and-social-cognition-6"
+      },
+      "type": "single_choice",
+      "prompt": "Как долго в эксперименте Амбосели сохранялась память семьи на голос умершей или ушедшей самки?",
+      "options": [
+        "Семья отвечала на голос погибшей через 3 и 23 месяца и узнала ушедшую 12 лет назад",
+        "Память на голос исчезала уже через две недели после расставания или гибели сородича",
+        "Семья узнавала только живых членов, но полностью игнорировала запись голоса умершей",
+        "Через 3 месяца голос погибшей вызывал у семьи агрессивную атаку и бегство врассыпную"
+      ],
+      "correct_index": 0,
+      "explanation": "При проигрывании записи погибшей 15-летней самки через 3 и 23 месяца семья отвечала контактными криками, подходила к динамику с обильным секретом височных желёз, а голос самки, перешедшей в другую семью, узнавали спустя 12 лет.",
+      "option_notes": [
+        null,
+        "Напротив, долговременная социальная память сохранялась годами.",
+        "Живые родственницы отвечали криками и подходили к источнику звука через 3 и 23 месяца.",
+        "Семья проявляла контактную и эмоциональную реакцию, а не защитное сбивание от чужаков."
+      ]
+    },
+    {
+      "id": "ex:slon-6-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 10 (McComb et al. 2001): 55-yr matriarch several thousand times more likely to bunch at 0.01 vs 0.1 association vs 35-yr (x1.4); other females' count/age NS",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/empathy-and-social-cognition-6"
+      },
+      "type": "single_choice",
+      "prompt": "Что доказало сравнение реакции на крики чужаков у семей с 55-летними и 35-летними матриархами (McComb et al., 2001)?",
+      "options": [
+        "Все семьи реагируют одинаково, а решение об обороне принимает самая молодая самка группы",
+        "Семьи с 35-летним матриархом лучше всех отличали редких чужаков от постоянных соседей",
+        "Старый матриарх в тысячи раз точнее выделяет редких чужаков, что повышает успех семьи",
+        "Возраст матриарха не влияет на оборону — всё решает лишь число самок в семейной группе"
+      ],
+      "correct_index": 2,
+      "explanation": "Семьи с 55-летним матриархом в несколько тысяч раз чаще сбивались в круг на крик редкого чужака (индекс 0,01), чем знакомого (0,1), против ×1,4 при 35-летнем матриархе; число и возраст прочих самок не влияли, а точность повышала репродуктивный успех.",
+      "option_notes": [
+        "Статистика показала, что решение задаёт именно матриарх, а не прочие самки.",
+        "Молодые 35-летние матриархи хуже различали степень знакомства и давали высокий фон тревоги.",
+        null,
+        "Число других самок и их средний возраст в модели оказались статистически незначимыми."
+      ]
+    },
+    {
+      "id": "ex:slon-6-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 72: vocal imitation (Poole et al. 2005 — trucks, Asian chirps), lacking in non-human primates; older females may teach naive nulliparous females during first estrus",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: Poole et al. 2005 vocal imitation; Bates et al. 2010 older females teach naive nulliparous females in estrus",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/empathy-and-social-cognition-6"
+      },
+      "type": "single_choice",
+      "prompt": "Какие два вида социального научения, редкие или не доказанные у приматов, описаны для слонов?",
+      "options": [
+        "Чтение письменных знаков и обязательное обучение ловле рыбы с помощью костяных крючков",
+        "Вокальная имитация новых звуков и вероятное обучение молодых самок при первом эструсе",
+        "Только врождённые инстинкты без подражания голосам и без передачи опыта от старших",
+        "Намеренный обман сородичей криками тревоги и обучение прыжкам через высокие препятствия"
+      ],
+      "correct_index": 1,
+      "explanation": "В отличие от нечеловекообразных приматов, у которых нет заметной вокальной имитации и спорны данные об обучении, слоны копируют новые звуки (Poole et al., 2005), а опытные самки, по наблюдениям Амбосели, направляют молодых в первый эструс.",
+      "option_notes": [
+        "Слоны не ловят рыбу и не читают знаки; речь идёт о звуковой имитации и половом поведении.",
+        null,
+        "Напротив, и вокальное обучение, и передача опыта от старших самок подтверждаются наблюдениями.",
+        "У слонов в природе обман не отмечен, а прыгать анатомически они не способны."
+      ]
+    },
+    {
+      "id": "ex:slon-6-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 72: Morris (1986) single captive report of possible deception (aimless trunk-swinging near hay); wild populations report no deception at all",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: only one report of possible deception (Morris 1986); no deception reported in wild elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/empathy-and-social-cognition-6"
+      },
+      "type": "single_choice",
+      "prompt": "Что известно о тактическом обмане у слонов по сравнению с приматами (по обзору Бирна и Бейтс, 2009)?",
+      "options": [
+        "Дикие слоны ежедневно обманывают сородичей ради еды, как это делают павианы и шимпанзе",
+        "У приматов обман не встречается, тогда как в стадах слонов он служит основой всей иерархии",
+        "Доказан сознательный обман в диком Амбосели при сокрытии водопоев молодыми самцами",
+        "В дикой природе обмана не отмечено, а в неволе описан лишь один спорный случай с сеном"
+      ],
+      "correct_index": 3,
+      "explanation": "Если у приматов тактический обман широко распространён, то у диких слонов он не зафиксирован вовсе; в литературе есть только одно спорное наблюдение Морриса (1986) в зоопарке с «рассеянным» покачиванием хобота у чужого сена.",
+      "option_notes": [
+        "В диких популяциях исследователи не зафиксировали ни одного случая обмана между слонами.",
+        "Напротив, у приматов обман описан во всех таксонах, а у слонов практически отсутствует.",
+        "Матриархи, наоборот, ведут группы к водопоям и делятся пространственным опытом.",
+        null
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-6-6",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Empathy and Social Cognition",
+        "cards": [
+          {
+            "heading": "Empathy: Targeted Help, Consolation, and Limits",
+            "body": "Analysis of long-term Amboseli records (Bates et al., 2008a) showed that African elephants recognize the emotions and intended goals of others, consoling distressed companions and tailoring help to specific predicaments—such as lifting fallen calves or supporting injured individuals. Reactions of both kin and unrelated elephants to a dying matriarch (Douglas-Hamilton et al., 2006) further support empathy. However, Bates et al. (2008a) found no positive evidence that elephants understand others' attention, knowledge, or beliefs, much like field studies of apes."
+          },
+          {
+            "heading": "Vocal Recognition Networks and Long-Term Memory",
+            "body": "Playback experiments with contact calls in Amboseli (McComb et al., 2000) revealed that each adult female recognizes calls from an average of 14 families in the population—around 100 elephants. Hearing a familiar family's call, subjects contact-call back and approach the speaker; hearing strangers, they bunch defensively and retreat. Vocal memory endures for years: a family answered recordings of a deceased female 3 and 23 months after her death (with heavy temporal gland secretion) and recognized a female who transferred 12 years earlier."
+          },
+          {
+            "heading": "Matriarchs as Repositories of Social Knowledge",
+            "body": "McComb et al. (2001) revealed the decisive role of older matriarchs: families with a 55-year-old matriarch were several thousand times more likely to bunch defensively to rare strangers (association index 0.01) than to frequent associates (0.1), whereas families with a 35-year-old matriarch differed only marginally (×1.4). The number and ages of other females had no effect—the matriarch cues the group. Accurate threat discrimination prevents wasted alarms and significantly boosts the family's reproductive success."
+          },
+          {
+            "heading": "Vocal Imitation, Teaching, and Rare Deception",
+            "body": "Unlike non-human primates, elephants show vocal imitation (Poole et al., 2005): captive African elephants mimicked truck engines and Asian elephant chirps. Unpublished Amboseli data cited by Byrne and Bates (2009) also hint at teaching, with older females apparently guiding naive nulliparous females during their first estrus. By contrast, tactical deception is virtually absent: only one ambiguous zoo report exists (Morris, 1986—aimless trunk-swinging near another's hay), and researchers have reported zero deception in wild populations."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-6-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Amboseli empathy studies (Bates et al., 2008) confirm, and what remains unproven?",
+        "options": [
+          "Elephants lack empathy altogether and never approach sick or dying herd mates",
+          "Empathy and goal-directed help are supported, but not reading others' knowledge or beliefs",
+          "Only understanding false beliefs is proven, whereas helping behavior occurs solely in apes",
+          "Help is restricted exclusively to mothers and calves, with zero response to non-kin"
+        ],
+        "explanation": "Amboseli records show elephants respond to others' emotions and goals with predicament-specific help and consolation, yet provide no positive evidence for understanding others' attention, knowledge, or beliefs.",
+        "option_notes": [
+          "Field records repeatedly document targeted assistance to injured and dying elephants.",
+          null,
+          "Emotional empathy and targeted assistance are supported, whereas reading beliefs is not.",
+          "Even unrelated elephants approach and react to a dying or deceased matriarch."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-6-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How extensive is an adult female savannah elephant's vocal recognition network (McComb et al., 2000)?",
+        "options": [
+          "She remembers only her mother's and one calf's voice, confusing all other herd mates",
+          "She recognizes just 2 neighbor families within 50 meters and panics at every call",
+          "Elephants do not recognize voices and identify companions solely by visual appearance",
+          "She knows contact calls of individuals across ~14 families, totaling ~100 elephants"
+        ],
+        "explanation": "Contact-call playbacks in Amboseli showed each adult female is familiar with calls from an average of 14 families (~100 elephants), answering and approaching familiar callers while bunching and retreating from strangers.",
+        "option_notes": [
+          "Vocal recognition spans roughly a hundred individuals well beyond the immediate family.",
+          "Recognition covers ~14 families (~100 individuals) across kilometers of infrasonic range.",
+          "Audition and olfaction are the primary social recognition channels in elephants.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-6-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long did vocal memory for deceased or departed family females persist in Amboseli?",
+        "options": [
+          "Families answered a dead female's call at 3 and 23 months and knew a 12-year-absent female",
+          "Vocal memory faded completely within two weeks after separation or death",
+          "Families recognized only living members and completely ignored recordings of dead females",
+          "After 3 months a deceased member's call triggered immediate panic and scattering"
+        ],
+        "explanation": "Played the call of a deceased 15-year-old female at 3 and 23 months, her family contact-called and approached with heavy temporal gland secretion; they also recognized a female who transferred families 12 years earlier.",
+        "option_notes": [
+          null,
+          "On the contrary, long-term vocal memory persisted across years.",
+          "Relatives actively contact-called and approached the speaker at both 3 and 23 months.",
+          "Their response was affiliative contact and emotional arousal rather than stranger defense."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-6-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did comparing 55-year-old vs 35-year-old matriarchs on stranger playbacks reveal (McComb et al., 2001)?",
+        "options": [
+          "All families react identically, and the youngest female decides when to bunch defensively",
+          "Families with 35-year-old matriarchs discriminated rare strangers best of all groups",
+          "Older matriarchs target defense far better at true strangers, boosting family fitness",
+          "Matriarch age has no effect—defense depends solely on total female count in the group"
+        ],
+        "explanation": "Families with 55-year-old matriarchs were thousands of times more likely to bunch to rare strangers (index 0.01) than close associates (0.1), versus ×1.4 for 35-year-olds; other females' count/age had no effect, and accuracy raised reproductive success.",
+        "option_notes": [
+          "Statistical modeling showed the matriarch—not other group females—drives the response.",
+          "Younger 35-year-old matriarchs showed high baseline defensiveness with weak discrimination.",
+          null,
+          "Number and mean age of other females were statistically non-significant."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-6-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two social-learning abilities rare or unproven in non-human primates are reported in elephants?",
+        "options": [
+          "Reading written symbols and teaching calves to catch fish using bone hooks",
+          "Vocal imitation of novel sounds and possible teaching of young females during first estrus",
+          "Purely innate instincts with zero vocal learning and no experience transfer from elders",
+          "Deceptive alarm calling to steal mates and teaching calves to leap over tall barriers"
+        ],
+        "explanation": "Unlike non-human primates—which lack significant vocal imitation and consensus evidence for teaching—elephants mimic novel sounds (Poole et al., 2005), and older females appear to guide naive females in first estrus.",
+        "option_notes": [
+          "Neither reading nor fishing occurs; evidence concerns vocal mimicry and estrus guidance.",
+          null,
+          "Both vocal learning and elder knowledge transfer are supported by field and captive records.",
+          "Wild deception is unreported, and elephants cannot anatomically jump."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-6-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is known about tactical deception in elephants compared with primates (Byrne & Bates, 2009)?",
+        "options": [
+          "Wild elephants deceive herd mates daily for food, just like baboons and chimpanzees",
+          "Primates never use deception, whereas elephant hierarchies depend entirely on deceit",
+          "Intentional deception is proven in wild Amboseli when young bulls conceal waterholes",
+          "Zero deception is reported in the wild, with only one ambiguous zoo case involving hay"
+        ],
+        "explanation": "While tactical deception occurs across primate taxa, wild elephant studies report no deception at all, and only one ambiguous captive report exists (Morris, 1986—aimless trunk-swinging near hay).",
+        "option_notes": [
+          "Researchers of wild populations have reported no deception between elephants.",
+          "The reverse is true: deception is widespread in primates and virtually absent in elephants.",
+          "Matriarchs actually guide groups to waterholes rather than concealing them.",
+          null
+        ]
+      }
+    }
+  ]
+}

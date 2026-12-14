@@ -1,0 +1,279 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+  "exercises": [
+    {
+      "id": "ex:step-4-6-1-3",
+      "legacy_ids": [
+        "step-4-6-1-3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-6-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какую скорость развивают слоны при стратегии быстрых бросков через опасные участки?",
+      "options": [
+        "3–5 км/ч",
+        "8–12 км/ч",
+        "15–20 км/ч",
+        "25–30 км/ч"
+      ],
+      "correct_index": 1,
+      "explanation": "При пересечении открытых или опасных участков слоны формируют плотные группы и передвигаются целеустремленным быстрым шагом со скоростью до 8–12 км/ч, минимизируя время пребывания в уязвимой зоне."
+    },
+    {
+      "id": "ex:step-9-49-1-4",
+      "legacy_ids": [
+        "step-9-49-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-49-1"
+      },
+      "type": "single_choice",
+      "prompt": "Какой ключевой вывод о пространственной эффективности одиночной транслокации быков-проблемных фуражиров сделали исследования Pinter-Wollman et al. (2009) и Fernando et al. (2012)?",
+      "options": [
+        "Одиночная транслокация быков не решает проблему конфликта: слоны либо возвращаются в натальный ареал (homing behavior), либо возобновляют набеги на новом месте из-за отсутствия знания территории",
+        "Одиночные быки мгновенно забывают свои прошлые привычки и становятся домашними",
+        "Переселенные слоны полностью прекращают пить воду и вымирают за 24 часа",
+        "Транслокация всегда приводит к превращению слона в лесного браузера без набегов"
+      ],
+      "correct_index": 0,
+      "explanation": "Исследования показали, что одиночная транслокация проблемных быков неэффективна: у животных проявляется возвращение в натальный ареал (homing) или перенос конфликта на новые фермы из-за стресса и незнания местности.",
+      "option_notes": [
+        null,
+        "Неверно! Дикие слоны не становятся домашними от перевозки в контейнере.",
+        "Неверно! Слоны не прекращают пить воду от смены места обитания.",
+        "Неверно! Пищевые привычки слонов не меняются мгновенно при транслокации."
+      ]
+    },
+    {
+      "id": "ex:step-9-49-1-6",
+      "legacy_ids": [
+        "step-9-49-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-49-1"
+      },
+      "type": "case_decision",
+      "title": "Оценка эффективности транслокации и проектирование экокоридора",
+      "subject": {
+        "name": "Фрагментированная метапопуляция в национальном парке",
+        "age": 2026,
+        "role": "Оптимизация пространственной связности и транслокация"
+      },
+      "situation": "Строительство нового шоссе отрезало семейную группу слонов (12 особей) в изолированном фрагменте леса площадью 15 км². Фермеры требуют немедленно отловить и вывезти только матриарха, чтобы разрушить стадо. Эколог настаивает на проектировании безопасного экодука (экокоридора) под шоссе или транслокации всей семьи разом. Каково правильное научное решение?",
+      "options": [
+        {
+          "text": "Согласиться с фермерами: вывезти только матриарха, оставив остальных слонят без лидера",
+          "correct": false,
+          "feedback": "Ошибка! Устранение матриарха вызовет социальный дезорганизационный коллапс, гиперагрессию и рост смертности среди оставшихся членов семьи."
+        },
+        {
+          "text": "Проектировать защищенный экокоридор (экодук) на основе LCP-моделирования, либо совершить полную транслокацию всей матрилинейной семьи разом с предварительной акклиматизацией",
+          "correct": true,
+          "feedback": "Научно верно! Сохранение социальной целостности семьи и обеспечение долгосрочной ландшафтной связности через коридоры — золотой стандарт пространственной экологии."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-4-6-1-4#0",
+      "legacy_ids": [
+        "step-4-6-1-4#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-6-1"
+      },
+      "term": "Landscape of Fear",
+      "definition": "Ландшафт страха — избегательная реакция слонов на антропогенную инфраструктуру из-за опыта исторических отстрелов и браконьерства."
+    },
+    {
+      "id": "tm:step-4-6-1-4#1",
+      "legacy_ids": [
+        "step-4-6-1-4#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-6-1"
+      },
+      "term": "Diel Activity Shift",
+      "definition": "Ночной сдвиг активности — переход на строго ночной и сумеречный образ жизни на границах охраняемых территорий."
+    },
+    {
+      "id": "tm:step-4-6-1-4#2",
+      "legacy_ids": [
+        "step-4-6-1-4#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-6-1"
+      },
+      "term": "LCP Analysis",
+      "definition": "Least-Cost Path Analysis — анализ стоимости перемещения для построения алгоритмов пути наименьшего сопротивления."
+    },
+    {
+      "id": "tm:step-4-6-1-4#3",
+      "legacy_ids": [
+        "step-4-6-1-4#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-4-6-1"
+      },
+      "term": "Streaking",
+      "definition": "Стратегия быстрых бросков — целеустремленное быстрое движение (8–12 км/ч) через опасные участки минимальным временем."
+    },
+    {
+      "id": "tm:step-9-49-1-5#0",
+      "legacy_ids": [
+        "step-9-49-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-49-1"
+      },
+      "term": "Least-Cost Path (LCP)",
+      "definition": "Алгоритм расчета пространственного маршрута движения животных с наименьшим ландшафтным сопротивлением."
+    },
+    {
+      "id": "tm:step-9-49-1-5#1",
+      "legacy_ids": [
+        "step-9-49-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-49-1"
+      },
+      "term": "Kernel Density Estimation (KDE)",
+      "definition": "Статистический метод расчета вероятностных контуров 50% (ядро) и 95% (домашний ареал) использования территории."
+    },
+    {
+      "id": "tm:step-9-49-1-5#2",
+      "legacy_ids": [
+        "step-9-49-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-49-1"
+      },
+      "term": "Homing Behavior",
+      "definition": "Поведенческое стремление транслоцированных слонов вернуться в свой натальный домашний ареал на сотни километров."
+    },
+    {
+      "id": "tm:step-9-49-1-5#3",
+      "legacy_ids": [
+        "step-9-49-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-9-conservation/lesson-9-49-1"
+      },
+      "term": "Genetic Rescue",
+      "definition": "Искусственное введение неродственных особей в изолированную инбредную популяцию для восстановления аллельного разнообразия."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "schema": "slonolingo.content/1",
+  "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+  "exercises": [
+    {
+      "id": "ex:step-5-25-1-4",
+      "legacy_ids": [
+        "step-5-25-1-4"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:plotnik-2006",
+          "basis": "abstract",
+          "evidence_note": "Аннотация: тест с меткой — спонтанное использование зеркала, чтобы потрогать невидимую иначе метку на своём теле.",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "reviewer": "Claude Sonnet 5.5: сверка утверждений с аннотациями источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-04",
+        "notes": "Задание переписано под карточку урока; прежний id и тема сохранены. Источники сверены разработчиком по аннотации источника; это не независимая экспертная рецензия. Статус остаётся «черновик», пока автор или специалист не проверит выборочно (как и весь курс)."
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "type": "single_choice",
+      "prompt": "Что считается прохождением «теста с меткой» в исследовании Plotnik и соавторов (2006)?",
+      "options": [
+        "Слон спонтанно использует зеркало, чтобы потрогать метку на собственной голове, которую иначе не заметил бы",
+        "Слон нападает на своё отражение, как на чужого слона, и издаёт низкий рокот",
+        "Слон заглядывает за зеркало в поисках другого слона и не находит его",
+        "Слон перестаёт обращать внимание на зеркало уже после первого знакомства с ним"
+      ],
+      "correct_index": 0,
+      "explanation": "Тест с меткой проходит тот, кто спонтанно использует зеркало, чтобы потрогать метку на собственном теле, которую иначе не мог бы заметить.",
+      "option_notes": [
+        null,
+        "Социальная реакция на отражение относится к первой стадии, а не к прохождению теста.",
+        "Заглядывание за зеркало — физическое исследование, вторая стадия.",
+        "Безразличие к зеркалу не показывает самоузнавания."
+      ]
+    },
+    {
+      "id": "ex:step-5-25-1-6",
+      "legacy_ids": [
+        "step-5-25-1-6"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "type": "case_decision",
+      "title": "Депривационный депрессивный синдром в неволе",
+      "subject": {
+        "name": "Азиатская слониха (18 лет)",
+        "age": 18,
+        "role": "Одиночное содержание в тесном вольере с депрессивными стереотипиями"
+      },
+      "situation": "Слониха содержится одна в бетонном боксе без предметов обогащения среды. Отмечается монотонное покачивание головой (12 часов в сутки), отказ от взаимодействия с киперами, индифферентность к корму. Мозговая МРТ указывает на снижение активности в передней поясной коре (ACC). Каков верный научный протокол реабилитации?",
+      "options": [
+        {
+          "text": "Увеличить порцию седативных препаратов и зафиксировать слониху на цепь, чтобы прекратить покачивания",
+          "correct": false,
+          "feedback": "Катастрофическая ошибка! Фиксация на цепь и седатики усугубят когнитивную депривацию и вызовут полный распад психики."
+        },
+        {
+          "text": "Внедрить систему динамического обогащения среды (фуражные головоломки, скрытые кормушки), ввести ежедневный PRT-тренинг и объединить слониху с социализированной группой",
+          "correct": true,
+          "feedback": "Клинически верно! Активация VENs-нейронов ACC через сложные когнитивные задачи и социальное общение ликвидирует депрессивную стереотипию."
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": "tm:step-5-25-1-5#0",
+      "legacy_ids": [
+        "step-5-25-1-5#0"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "term": "MSR (Mirror Self-Recognition)",
+      "definition": "Зеркальный тест самопознания: способность идентифицировать метку на собственном теле с помощью зеркала."
+    },
+    {
+      "id": "tm:step-5-25-1-5#1",
+      "legacy_ids": [
+        "step-5-25-1-5#1"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "term": "Нейроны фон Экономо (VENs)",
+      "definition": "Гигантские веретенообразные нейроны V слоя ACC и FI коры, обеспечивающие сверхбыструю социальную и эмпатическую обработку."
+    },
+    {
+      "id": "tm:step-5-25-1-5#2",
+      "legacy_ids": [
+        "step-5-25-1-5#2"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "term": "Индекс EQ",
+      "definition": "Коэффициент энцефализации (1.3–2.3 у слонов), отражающий соотношение фактической массы мозга к ожидаемой от массы тела."
+    },
+    {
+      "id": "tm:step-5-25-1-5#3",
+      "legacy_ids": [
+        "step-5-25-1-5#3"
+      ],
+      "source_refs": [
+        {
+          "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "track-4-evolution/lesson-5-25-1"
+      },
+      "term": "Self-schema",
+      "definition": "Ментальная модель собственного тела в ЦНС, позволяющая отделять себя от внешней среды и сородичей."
+    }
+  ]
+}

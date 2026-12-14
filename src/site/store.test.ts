@@ -84,7 +84,7 @@ test('адреса: новые, прежние (книга, тест по кни
   assert.deepEqual(parseHash('#/lesson/anatomy/lsn%3Aanatomy/x-1'), { page: 'lesson', course: 'anatomy', id: 'lsn:anatomy/x-1' });
   assert.deepEqual(parseHash('#/test/book/anatomy/muscular-hydrostat-and-trunk-biomechanics?mode=exam'), { page: 'book', id: 'anatomy/muscular-hydrostat-and-trunk-biomechanics' });
   assert.deepEqual(parseHash('#/book/anatomy/x'), { page: 'book', id: 'anatomy/x' });
-  assert.deepEqual(parseHash('#/station'), { page: 'practice' });
+  assert.deepEqual(parseHash('#/station'), { page: 'home' });
   assert.deepEqual(parseHash('#/league'), { page: 'home' });
   assert.deepEqual(parseHash('#/quests'), { page: 'home' });
   assert.deepEqual(parseHash('#/review'), { page: 'review' });
@@ -264,13 +264,13 @@ test('разбиение терминов на раунды пар и маршр
 });
 
 test('dev-редакторы (?calibrate=1, ?editSlots=1) включаются только в dev-режиме', () => {
-  assert.equal(isDevToolEnabled('calibrate', false, '?calibrate=1#/practice/atlas'), false);
-  assert.equal(isDevToolEnabled('editSlots', false, '#/practice/find?editSlots=1'), false);
-  assert.equal(isDevToolEnabled('calibrate', true, '?calibrate=1#/practice/atlas'), true);
-  assert.equal(isDevToolEnabled('calibrate', true, '?lang=ru&calibrate=1#/practice/atlas'), true);
-  assert.equal(isDevToolEnabled('editSlots', true, '#/practice/find?editSlots=1&x=2'), true);
-  assert.equal(isDevToolEnabled('calibrate', true, '?calibrate=10#/practice/atlas'), false);
-  assert.equal(isDevToolEnabled('calibrate', true, '?calibrate=0#/practice/atlas'), false);
+  assert.equal(isDevToolEnabled('calibrate', false, '?calibrate=1#/atlas'), false);
+  assert.equal(isDevToolEnabled('editSlots', false, '#/find?editSlots=1'), false);
+  assert.equal(isDevToolEnabled('calibrate', true, '?calibrate=1#/atlas'), true);
+  assert.equal(isDevToolEnabled('calibrate', true, '?lang=ru&calibrate=1#/atlas'), true);
+  assert.equal(isDevToolEnabled('editSlots', true, '#/find?editSlots=1&x=2'), true);
+  assert.equal(isDevToolEnabled('calibrate', true, '?calibrate=10#/atlas'), false);
+  assert.equal(isDevToolEnabled('calibrate', true, '?calibrate=0#/atlas'), false);
 });
 
 test('результаты практикумов киперов сохраняются в Progress с защитой лучшего балла', () => {

@@ -14,8 +14,6 @@ export const IconReview = ({ size = 28 }: { size?: number }) => navImg('review',
 
 export const IconLibrary = ({ size = 28 }: { size?: number }) => navImg('library', size);
 
-export const IconPractice = ({ size = 28 }: { size?: number }) => navImg('practice', size);
-
 export const IconProfile = ({ size = 28 }: { size?: number }) => navImg('profile', size);
 
 export const IconCourses = ({ size = 28 }: { size?: number }) => navImg('courses', size);

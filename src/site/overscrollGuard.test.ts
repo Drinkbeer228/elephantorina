@@ -96,7 +96,7 @@ test('blocks overscroll chaining when inner modal container hits top or bottom b
   );
 });
 
-test('never blocks horizontal swipes (unit pills, practice filters, tables)', () => {
+test('never blocks horizontal swipes (unit pills, tables)', () => {
   assert.equal(
     shouldPreventDocumentOverscroll({
       dx: 24,

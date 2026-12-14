@@ -62,7 +62,7 @@ export function Atlas() {
   };
 
   return (
-    <Page title={t('atlas.title')} back={{ to: href.practice(), label: t('practice.back') }}>
+    <Page title={t('atlas.title')} back={{ to: href.home, label: t('end.toMap') }}>
       <div className={`atlas${zone ? ' open' : ''}`} lang="ru">
         <div className="atlas-main">
           <div className="atlas-tabs" role="group" aria-label={T.species}>

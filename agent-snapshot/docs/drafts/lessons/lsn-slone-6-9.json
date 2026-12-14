@@ -1,0 +1,497 @@
+{
+  "lesson": {
+    "id": "lsn:slon-6-9",
+    "interleave": true,
+    "title": "Карты в голове: пространственная память",
+    "review": {
+      "status": "draft",
+      "notes": "Этап 6, Волна 4 (S5); собран из byrne-bates-2009-cognition и moss-2011-amboseli (гл. 11, 16)"
+    },
+    "intro_cards": [
+      {
+        "heading": "Сетевые карты против евклидовых планов",
+        "body": "В сравнительной психологии различают два типа пространственного знания: евклидову карту (аналог точного двухмерного плана местности с углами и расстояниями) и «сетевую карту» (network-map, Byrne, 2000) — густо связанную сеть знакомых маршрутов, позволяющую строить кратчайшие переходы между любыми точками. Исследования приматов и людей показали, что животные чаще опираются именно на сетевые карты, а не на евклидову геометрию. У слонов в Амбосели также описана разветвлённая система постоянных «магистральных» троп и узких семейных тропинок, связывающих пастбища и болота."
+      },
+      {
+        "heading": "Рекорды навигации пустынных слонов",
+        "body": "Слоны африканских пустынь демонстрируют поразительную дальность переходов. С помощью GPS-ошейников в пустыне Намиб (Leggett, 2006) зафиксировали группу, прошедшую более 600 км за пять месяцев, а Вильён (Viljoen, 1989) показал, что слоны в том же регионе посещают водопои, удалённые более чем на 60 км друг от друга, примерно раз в четыре дня. Ещё удивительнее, что в пустынях Намибии и Мали слоны преодолевают сотни километров к далёким источникам вскоре после начала дождей — нередко по маршрутам, не использовавшимся много лет."
+      },
+      {
+        "heading": "Старшие самки как хранительницы маршрутов",
+        "body": "В засуху выживаемость группы напрямую зависит от опыта старейших самок. Исследование Фоли и соавторов (Foley et al., 2008) подтвердило, что семьи со старыми матриархами лучше переживают тяжёлые засухи: они осваивают более обширные территории, опираясь на память старших самок о постоянных, засухоустойчивых источниках воды и корма. В Амбосели (гл. 16) семьи после сезона дождей точно возвращаются на свои прежние сухосезонные тропы, даже когда эфемерные запаховые метки уже исчезли, а молодые слоны усваивают эти маршруты, следуя за старшими родственницами."
+      },
+      {
+        "heading": "Пределы доказательности и гипотеза гроз",
+        "body": "Несмотря на впечатляющие переходы пустынных слонов, исследователи (Byrne & Bates, 2009) предупреждают: строгих выводов о строении их когнитивных карт пока делать нельзя, так как полевые наблюдения не исключают других объяснений. Поскольку слоны улавливают низкочастотный рокот и сейсмические колебания за несколько километров, они могут просто следовать за звуком далёких гроз к свежему дождю и воде. Чтобы отделить истинную ментальную карту от реакции на удалённые стимулы, сегодня применяют точное GPS-слежение сразу за множеством особей в одних и тех же популяциях."
+      }
+    ],
+    "source_ids": [
+      "src:ethology/byrne-bates-2009-cognition",
+      "src:ethology/moss-2011-amboseli"
+    ],
+    "exercise_ids": [
+      "ex:slon-6-9-01",
+      "ex:slon-6-9-02",
+      "ex:slon-6-9-03",
+      "ex:slon-6-9-04",
+      "ex:slon-6-9-05",
+      "ex:slon-6-9-06"
+    ],
+    "exercise_support": {
+      "ex:slon-6-9-01": [
+        {
+          "card": 0,
+          "quote": "евклидову карту (аналог точного двухмерного плана местности с углами и расстояниями) и «сетевую карту» (network-map, Byrne, 2000) — густо связанную сеть знакомых маршрутов, позволяющую строить кратчайшие переходы между любыми точками."
+        }
+      ],
+      "ex:slon-6-9-02": [
+        {
+          "card": 1,
+          "quote": "С помощью GPS-ошейников в пустыне Намиб (Leggett, 2006) зафиксировали группу, прошедшую более 600 км за пять месяцев, а Вильён (Viljoen, 1989) показал, что слоны в том же регионе посещают водопои, удалённые более чем на 60 км друг от друга, примерно раз в четыре дня."
+        }
+      ],
+      "ex:slon-6-9-03": [
+        {
+          "card": 1,
+          "quote": "в пустынях Намибии и Мали слоны преодолевают сотни километров к далёким источникам вскоре после начала дождей — нередко по маршрутам, не использовавшимся много лет."
+        }
+      ],
+      "ex:slon-6-9-04": [
+        {
+          "card": 2,
+          "quote": "семьи со старыми матриархами лучше переживают тяжёлые засухи: они осваивают более обширные территории, опираясь на память старших самок о постоянных, засухоустойчивых источниках воды и корма."
+        }
+      ],
+      "ex:slon-6-9-05": [
+        {
+          "card": 2,
+          "quote": "семьи после сезона дождей точно возвращаются на свои прежние сухосезонные тропы, даже когда эфемерные запаховые метки уже исчезли"
+        }
+      ],
+      "ex:slon-6-9-06": [
+        {
+          "card": 3,
+          "quote": "Поскольку слоны улавливают низкочастотный рокот и сейсмические колебания за несколько километров, они могут просто следовать за звуком далёких гроз к свежему дождю и воде."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-6-9-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: richly interconnected 'network-map' (Byrne, 2000) vs Euclidian knowledge equivalent to a 2D paper map",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "Чем «сетевая карта» (network-map, Byrne, 2000) отличается от евклидовой когнитивной карты?",
+      "options": [
+        "Это врождённый компас на магнитное поле Земли, работающий только в полной темноте",
+        "Это связанная сеть знакомых маршрутов для поиска пути, а не точный 2D-план местности",
+        "Это карта запахов в моче, которая полностью стирается через каждые два часа ходьбы",
+        "Это способность запоминать лишь один прямой путь от ночлега до ближайшего дерева"
+      ],
+      "correct_index": 1,
+      "explanation": "По Р. Бирну (2000), вместо точной 2D-геометрии («бумажной карты») животные обычно используют богатую сеть взаимосвязанных знакомых маршрутов, позволяющую перестраивать путь между точками.",
+      "option_notes": [
+        "Сетевая карта строится на личном опыте маршрутов, а не на магниторецепции.",
+        null,
+        "Запаховые метки недолговечны, тогда как сетевая карта хранится в долговременной памяти.",
+        "Сетевая карта как раз обеспечивает гибкие переходы между множеством разных участков."
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: Leggett (2006) Namib desert >600 km in five months; Viljoen (1989) water holes >60 km apart approximately every four days",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11 (p. 176): Leggett (2006) >600 km in five months; Viljoen (1989) >60 km apart every four days",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "Какие показатели переходов пустынных слонов в Намибе зафиксировали Леггетт (2006) и Вильён (1989)?",
+      "options": [
+        "Не более 10 км в месяц и ежедневное возвращение к одному и тому же оазису",
+        "Перелёт через пустыню не описан, а пешие переходы не превышают 3 км в неделю",
+        "Свыше 600 км за 5 месяцев и посещение водопоев в >60 км друг от друга раз в 4 дня",
+        "Около 2000 км за неделю без воды при ежечасном беге по замкнутому кругу"
+      ],
+      "correct_index": 2,
+      "explanation": "GPS-слежение в Намибе (Leggett, 2006) зафиксировало путь более 600 км за 5 месяцев, а наблюдения Вильёна (1989) показали посещение водопоев в >60 км друг от друга примерно каждые 4 дня.",
+      "option_notes": [
+        "В засушливой пустыне Намиб расстояния между водой и пастбищами в разы больше.",
+        "Речь идёт именно о масштабных переходах на сотни километров.",
+        null,
+        "Слонам всё равно нужно регулярно пить примерно каждые 4 дня, а такие скорости бега невозможны."
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: travelling hundreds of kilometres to arrive at remote water sources shortly after rainfall along routes not used for many years",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "Какое поведение слонов в пустынях Намибии и Мали после начала дождей указывает на долговременную память?",
+      "options": [
+        "Переход за сотни километров к далёким водам по маршрутам, заброшенным много лет",
+        "Полный отказ от миграций и ожидание пересыхания всех временных луж на месте",
+        "Поиск воды исключительно путём рытья случайных ям глубиной до десяти метров",
+        "Следование только за стаями перелётных аистов и шакалов на короткие дистанции"
+      ],
+      "correct_index": 0,
+      "explanation": "В Намибии и Мали слоны вскоре после дождей проходят сотни километров к удалённым водопоям, нередко двигаясь по тропам, которыми не пользовались много лет.",
+      "option_notes": [
+        null,
+        "Напротив, после дождей слоны активно уходят к далёким сезонным ресурсам.",
+        "Речь идёт о целенаправленном выходе к удалённым поверхностным источникам.",
+        "Ориентация приписывается памяти старших особей (или слуху на далёкие грозы), а не птицам."
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: Foley et al. (2008) family groups with older matriarchs better survive droughts by ranging over larger areas to permanent sources",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "За счёт чего семьи со старыми матриархами лучше переживают сильные засухи (Foley et al., 2008)?",
+      "options": [
+        "Старые самки быстрее рождают новых детёнышей прямо в разгар безводного сезона",
+        "Они не пьют воду месяцами, полностью переключаясь на питание сухими колючками",
+        "Старшие самки физически прогоняют всех хищников от временных дождевых луж",
+        "Они осваивают более широкие участки, помня редкие постоянные источники воды и еды"
+      ],
+      "correct_index": 3,
+      "explanation": "По данным Фоли и соавторов (2008), группы со старыми матриархами во время засухи уходят на более обширные территории, используя память старших самок о постоянных, засухоустойчивых источниках.",
+      "option_notes": [
+        "Успех связан с выживанием телят благодаря знанию ресурсов, а не с ускорением родов.",
+        "Слоны не могут месяцами обходиться без воды и ищут именно сохранившиеся водопои.",
+        "Главный фактор выживания в тяжёлую засуху — поиск воды и корма, а не отгон хищников.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 16 (p. 259, 261): families reoccupied old dry-season trails after seasonal disuse even though chemical markers are ephemeral, relying on memory",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "Что доказывает ведущую роль памяти (а не запаховых меток) при смене сезонных троп в Амбосели?",
+      "options": [
+        "Тропы выложены светлыми камнями, которые слоны сами переносят перед засухой",
+        "Семьи точно возвращаются на старые сухие тропы, когда запахи давно выветрились",
+        "У слонов полностью отсутствуют пахучие железы на стопах и в моче",
+        "Каждый год все семьи прокладывают только новые тропы и никогда не повторяют путь"
+      ],
+      "correct_index": 1,
+      "explanation": "Авторы главы 16 в Амбосели отмечают, что химические метки недолговечны, поэтому точное возвращение семей на прежние сухосезонные тропы после длительного перерыва опирается на пространственную память.",
+      "option_notes": [
+        "Никакой разметки камнями слоны не делают.",
+        null,
+        "Напротив, на активно используемых тропах запахи мочи, помёта и межпальцевых желёз несут социальную информацию.",
+        "В сухой сезон семьи регулярно возвращаются именно на знакомые прошлогодние тропы."
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67–68: cannot yet draw firm conclusions from observations; may follow sounds of distant thunder via low-frequency/seismic detection",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "Какая альтернативная гипотеза мешает считать дальние выходы к воде после дождей прямым доказательством ментальной карты?",
+      "options": [
+        "Слоны могут просто идти на низкочастотный звук и сейсмику далёких гроз",
+        "Местные пастухи принудительно перегоняют все дикие стада к новым водопоям",
+        "Пустынные слоны ориентируются по созвездиям и полярной звезде ночью",
+        "Все GPS-ошейники в Африке измеряют координаты с ошибкой в сто километров"
+      ],
+      "correct_index": 0,
+      "explanation": "Берн и Бейтс (2009) указывают, что одних полевых наблюдений недостаточно: слоны улавливают низкочастотные и сейсмические волны на километры и теоретически способны идти прямо на далёкий гром.",
+      "option_notes": [
+        null,
+        "В Намибии и Мали речь идёт о самостоятельных переходах диких пустынных групп.",
+        "Астронавигация у слонов в источниках не рассматривается.",
+        "GPS-трекеры как раз дают точные данные для будущей проверки когнитивных карт."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-6-9",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Maps in the Mind: Spatial Memory",
+        "cards": [
+          {
+            "heading": "Network Maps vs. Euclidean Plans",
+            "body": "Comparative psychology distinguishes two forms of spatial knowledge: Euclidean maps (equivalent to an accurate 2D paper map with angles and distances) and a 'network-map' (Byrne, 2000)—a richly interconnected web of familiar routes allowing efficient travel between locations. Studies of primates and humans indicate that animals typically rely on network maps rather than strict Euclidean geometry. In Amboseli, elephants likewise maintain an intricate system of major 'trunk-trail' boulevards and minor family foraging paths linking pastures and swamps."
+          },
+          {
+            "heading": "Navigation Records of Desert Elephants",
+            "body": "Desert-dwelling African elephants achieve remarkable travel distances. Using GPS collars in the Namib Desert, Leggett (2006) recorded one group traveling over 600 km in five months, while Viljoen (1989) showed that elephants in the same region visited water holes more than 60 km apart approximately every four days. Even more strikingly, elephants in both Namibia and Mali travel hundreds of kilometers to remote water sources shortly after rainfall begins—often along routes researchers believe went unused for many years."
+          },
+          {
+            "heading": "Older Females as Living Route Repositories",
+            "body": "During severe droughts, group survival depends directly on the experience of the oldest females. Foley, Pettorelli, and Foley (2008) confirmed that families with older matriarchs survive droughts better: they range over larger areas, drawing on the memories of senior females regarding permanent, drought-resistant sources of food and water. In Amboseli (Ch. 16), families reliably reoccupy former dry-season trails after seasonal shifts even once ephemeral scent marks have faded, while calves learn routes by following older relatives."
+          },
+          {
+            "heading": "Limits of Evidence and the Thunderstorm Hypothesis",
+            "body": "Despite impressive desert journeys, Byrne and Bates (2009) caution that firm conclusions about elephant cognitive mapping cannot yet be drawn because field observations alone leave alternative explanations open. Since elephants detect low-frequency acoustic rumbles and seismic vibrations across kilometers, they might simply follow the sound of distant thunderstorms toward fresh rain and water. To separate true mental mapping from responses to distant cues, researchers are now tracking multiple individuals simultaneously with high-precision GPS."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a 'network-map' (Byrne, 2000) differ from a Euclidean cognitive map?",
+        "options": [
+          "It is an innate magnetic compass that operates exclusively in complete darkness",
+          "It is an interconnected web of familiar routes, not an exact 2D paper map",
+          "It is a urine scent trail that vanishes completely after two hours of walking",
+          "It stores only one fixed straight path from sleeping sites to the nearest tree"
+        ],
+        "explanation": "According to Byrne (2000), rather than relying on Euclidean 2D geometry, animals typically use a richly interconnected network of familiar routes to plan efficient transitions between sites.",
+        "option_notes": [
+          "Network maps are built from route experience rather than magnetoreception.",
+          null,
+          "Chemical cues are short-lived, whereas a network map persists in long-term memory.",
+          "A network map enables flexible detours and links across many locations."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What movement figures did Leggett (2006) and Viljoen (1989) record for Namib Desert elephants?",
+        "options": [
+          "Under 10 km per month with daily returns to the very same permanent oasis",
+          "No long walks beyond 3 km per week in any season of the desert year",
+          "Over 600 km in 5 months and water holes >60 km apart visited every ~4 days",
+          "Around 2,000 km in one week without drinking while running in circles"
+        ],
+        "explanation": "GPS tracking in the Namib Desert (Leggett, 2006) documented over 600 km in five months, and Viljoen (1989) found elephants visiting water holes over 60 km apart roughly every four days.",
+        "option_notes": [
+          "Distances between water and forage in the Namib Desert are far larger.",
+          "Field telemetry explicitly documented migrations spanning hundreds of kilometers.",
+          null,
+          "Elephants still need water roughly every four days and cannot sustain such speeds."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which post-rainfall behavior in Namibia and Mali points to long-term spatial memory?",
+        "options": [
+          "Traveling hundreds of kilometers to distant water via routes unused for years",
+          "Refusing to migrate and waiting passively until temporary puddles dry out",
+          "Searching for water solely by digging random ten-meter wells in sand dunes",
+          "Following migrating storks and jackals exclusively across short distances"
+        ],
+        "explanation": "Shortly after rainfall begins in Namibia and Mali, elephants travel hundreds of kilometers to remote water sources, sometimes along paths believed unused for many years.",
+        "option_notes": [
+          null,
+          "On the contrary, elephants set out promptly toward distant seasonal waterholes.",
+          "The phenomenon involves navigating to distant surface water sources.",
+          "Navigation relies on older individuals' memories (or distant storm cues), not birds."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do elephant families with older matriarchs survive severe droughts better (Foley et al., 2008)?",
+        "options": [
+          "Older cows give birth faster right in the middle of the driest season",
+          "They survive months without water by switching solely to dry thorns",
+          "Senior females physically chase all predators away from brief puddles",
+          "They range farther using senior memories of permanent food and water sites"
+        ],
+        "explanation": "Foley et al. (2008) showed that groups led by older matriarchs range over larger areas during droughts, drawing on older females' knowledge of permanent, drought-resistant resources.",
+        "option_notes": [
+          "Survival gains come from calf survival via resource knowledge, not faster gestation.",
+          "Elephants still require regular water and must locate enduring water sources.",
+          "Drought survival hinges on finding scarce water and forage, not predator defense.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What shows memory—rather than scent trails—guides seasonal trail reoccupation in Amboseli?",
+        "options": [
+          "Trails are lined with white stones that elephants carry before droughts",
+          "Families relocate exact old dry-season trails after scents have faded away",
+          "Elephants completely lack scent glands in their feet and in their urine",
+          "Every year families blaze brand-new paths and never reuse older routes"
+        ],
+        "explanation": "Chapter 16 of The Amboseli Elephants notes that chemical markers are ephemeral, so relocating exact dry-season trails after seasonal disuse points to spatial memory.",
+        "option_notes": [
+          "Elephants do not mark trails with stones.",
+          null,
+          "Freshly used trails carry rich urinary, dung, and interdigital gland scents.",
+          "Families consistently return to established dry-season trails year after year."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which alternative hypothesis prevents treating post-rain treks as proof of a mental map?",
+        "options": [
+          "Elephants may simply follow low-frequency and seismic cues of distant thunder",
+          "Local herders forcibly drive all wild herds toward newly filled water holes",
+          "Desert elephants navigate exclusively by constellations and the North Star",
+          "All wildlife GPS collars in Africa suffer from a 100-kilometer error margin"
+        ],
+        "explanation": "Byrne and Bates (2009) note that observational data cannot rule out elephants detecting distant thunder via low-frequency acoustic or seismic cues to reach fresh water.",
+        "option_notes": [
+          null,
+          "Studies in Namibia and Mali tracked independent movements of wild herds.",
+          "Stellar navigation is not supported in the elephant cognition literature.",
+          "GPS collars provide fine-scale tracking to test cognitive map hypotheses."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "lesson": {
+    "id": "lsn:slon-1-7",
+    "interleave": true,
+    "title": "Долгая жизнь: сколько живут слоны",
+    "review": {
+      "status": "draft",
+      "notes": "Волна 8, этап 1 (A2). Собран из fowler-mikota-2006-bms (гл. 1, 13, 22, App. 5), moss-2011-amboseli (гл. 3, 6, 12, 17–19), kingdon-2013-proboscidea. Без дублирования механики смены зубов из lsn:slon-3-5 (зубы даны как метод оценки возраста)."
+    },
+    "intro_cards": [
+      {
+        "heading": "60–70 лет: потенциал вида и реальность в природе и неволе",
+        "body": "Максимальная природная продолжительность жизни слонов оценивается в 50–70 лет (не менее 65 лет у самок и 60 у самцов в Амбосели, а оценки до 70–75 лет считают реальными). Однако средняя ожидаемая продолжительность жизни при рождении ниже: в Амбосели со всеми причинами смерти она равна 41 году у самок (медиана 41,7 года) и 24 годам у самцов (медиана 27 лет; 76% гибнут до 40 лет), а без вмешательства человека растёт до 54 и 39 лет. В сводке зоопарков (Weigl, 2005) максимум для дикорождённой самки составил 53–54 года, но в Таиланде в 2005 году описан азиатский слон старше 80 лет."
+      },
+      {
+        "heading": "Почему до 60+ доживают единицы: зубы и засухи",
+        "body": "В природе главный биологический предел жизни — износ последнего, шестого набора моляров: к 60 годам зубы стираются, слон теряет способность пережёвывать пищу и гибнет от истощения (легендарный самец Ахмед умер в 55 лет из-за абсцесса под зубом на одной стороне). Огромную роль играет и старт жизни: когорты телят в Амбосели, пережившие экстремальные засухи 1975–76, 1983–84 и 1999–2000 годов, потеряли в среднем 20 лет жизни у самок и 18,7 года у самцов."
+      },
+      {
+        "heading": "Социальный щит и главный враг — человек",
+        "body": "Выживаемость тесно связана с полом и семьёй: до 10 лет доживают 84% самок против 75% самцов, а сироты, потерявшие мать до двух лет, почти всегда погибают (потерявшие до 10 лет живут меньше сверстников). Старые матриархи повышают выживаемость всей семьи благодаря памяти о ресурсах. Но главная причина гибели взрослых слонов — человек: браконьеры выбивают самых старых особей с крупными бивнями, а в Амбосели 51,8% гибели слонов старше 2 лет от рук людей приходилось именно на засушливые годы."
+      },
+      {
+        "heading": "Пять способов узнать возраст слона без паспорта",
+        "body": "Чтобы изучать долгожителей без даты рождения, учёные сочетают пять методов. Для павших или обездвиженных животных используют таблицы прорезывания и износа моляров (Laws, 1966; Sikes, 1967; Roth и Shoshani, 1988). У живых слонов до ~20 лет возраст точно оценивают по высоте в холке (фото с мерным шестом или двойная камера) и по длине отпечатка задней стопы, которая тесно связана с ростом. У телят до 6 лет смотрят на прорезывание бивней, всю жизнь — на окружность бивня у губы, а для взрослых ведут фотоархив с опознаванием по вырезам, разрывам и венам ушей."
+      }
+    ],
+    "source_ids": [
+      "src:vet/fowler-mikota-2006-bms",
+      "src:ethology/moss-2011-amboseli",
+      "src:evolution/kingdon-2013-proboscidea"
+    ],
+    "exercise_ids": [
+      "ex:slon-1-7-01",
+      "ex:slon-1-7-02",
+      "ex:slon-1-7-03",
+      "ex:slon-1-7-04",
+      "ex:slon-1-7-05",
+      "ex:slon-1-7-06"
+    ],
+    "exercise_support": {
+      "ex:slon-1-7-01": [
+        {
+          "card": 0,
+          "quote": "в Амбосели со всеми причинами смерти она равна 41 году у самок (медиана 41,7 года) и 24 годам у самцов (медиана 27 лет; 76% гибнут до 40 лет), а без вмешательства человека растёт до 54 и 39 лет."
+        }
+      ],
+      "ex:slon-1-7-02": [
+        {
+          "card": 0,
+          "quote": "В сводке зоопарков (Weigl, 2005) максимум для дикорождённой самки составил 53–54 года, но в Таиланде в 2005 году описан азиатский слон старше 80 лет."
+        }
+      ],
+      "ex:slon-1-7-03": [
+        {
+          "card": 1,
+          "quote": "В природе главный биологический предел жизни — износ последнего, шестого набора моляров: к 60 годам зубы стираются, слон теряет способность пережёвывать пищу и гибнет от истощения"
+        },
+        {
+          "card": 1,
+          "quote": "когорты телят в Амбосели, пережившие экстремальные засухи 1975–76, 1983–84 и 1999–2000 годов, потеряли в среднем 20 лет жизни у самок и 18,7 года у самцов."
+        }
+      ],
+      "ex:slon-1-7-04": [
+        {
+          "card": 2,
+          "quote": "сироты, потерявшие мать до двух лет, почти всегда погибают (потерявшие до 10 лет живут меньше сверстников). Старые матриархи повышают выживаемость всей семьи благодаря памяти о ресурсах."
+        }
+      ],
+      "ex:slon-1-7-05": [
+        {
+          "card": 2,
+          "quote": "главная причина гибели взрослых слонов — человек: браконьеры выбивают самых старых особей с крупными бивнями, а в Амбосели 51,8% гибели слонов старше 2 лет от рук людей приходилось именно на засушливые годы."
+        }
+      ],
+      "ex:slon-1-7-06": [
+        {
+          "card": 3,
+          "quote": "Для павших или обездвиженных животных используют таблицы прорезывания и износа моляров (Laws, 1966; Sikes, 1967; Roth и Shoshani, 1988). У живых слонов до ~20 лет возраст точно оценивают по высоте в холке (фото с мерным шестом или двойная камера) и по длине отпечатка задней стопы"
+        },
+        {
+          "card": 3,
+          "quote": "а для взрослых ведут фотоархив с опознаванием по вырезам, разрывам и венам ушей."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-1-7-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Life expectancy at birth 41 yr (F) and 24 yr (M); without human-induced mortality 54 yr (F) and 39 yr (M); max ≥65 F, ≥60 M",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 12 & 18: female median overall 41.67 yr (natural 54.42 yr); male median 27 yr, 76% die before age 40",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Как различаются средняя ожидаемая продолжительность жизни самок и самцов в Амбосели и как на неё влияет смертность от человека?",
+      "options": [
+        "Самцы живут вдвое дольше самок (80 лет против 40) и вообще не страдают от конфликтов с людьми",
+        "У обоих полов средняя продолжительность жизни при рождении равна ровно 70 годам без различий",
+        "При рождении: 41 год у самок и 24 года у самцов (без гибели от людей растёт до 54 и 39 лет)",
+        "Самки в Амбосели погибают к 15 годам, а самцы доживают до 65 лет в 90% случаев"
+      ],
+      "correct_index": 2,
+      "explanation": "Хотя максимальный возраст достигает 60–70 лет, ожидаемая при рождении жизнь в Амбосели составляет 41 год для самок и 24 года для самцов (76% самцов не доживают до 40 лет), а без антропогенной смертности растёт до 54 и 39 лет соответственно.",
+      "option_notes": [
+        "Напротив, самцы имеют более высокую смертность на протяжении почти всей жизни.",
+        "60–70 лет — это верхний предел долгожительства, а не среднее при рождении.",
+        null,
+        "До 10 лет доживают 84% самок против 75% самцов, и большинство долгожителей 50+ лет — самки."
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Box 12.1: known-aged Asian elephant in Thailand dying at age 80-plus in a zoo due to tooth loss; 70–75 yr reasonable wild max",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "In captivity, maximum recorded longevity is 53–54 yr for a wild-born African female still living (Weigl 2005)",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Appendix 5 (p. 499): Life span 50–70 years (Wallach 1983; Kingdon 1979)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Какие подтверждённые рекорды долгожительства слонов приводятся в справочниках по Африке и Азии?",
+      "options": [
+        "Научно доказано, что дикие слоны в природе регулярно живут по 150–200 лет без смены зубов",
+        "В сводке Weigl (2005) — 53–54 года для африканского слона в зоопарке; в Таиланде — азиатский >80 лет",
+        "В неволе ни один слон никогда не пережил порог 20 лет, тогда как в Африке все доживают до 120",
+        "Единственный подтверждённый рекорд долгожительства среди обоих видов составил ровно 32 года"
+      ],
+      "correct_index": 1,
+      "explanation": "Для африканского слона в зоопарках задокументирован возраст 53–54 года (Weigl, 2005), в природе Амбосели — не менее 65 лет, а среди азиатских слонов с известным возрастом описана гибель особи старше 80 лет в зоопарке Таиланда в 2005 году.",
+      "option_notes": [
+        "Оценки 120–200 лет у ранних авторов XIX века и Аристотеля не подтвердились данными наблюдений.",
+        null,
+        "Средняя и максимальная длительность жизни в неволе и природе сопоставимы (порядка 50–70+ лет).",
+        "В Амбосели самки рожали и после 60 лет (до 64 лет)."
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 6 (с. 86–87): cohorts born in worst drought years suffered reduction of mean longevity of 20 yr (F) and 18.7 yr (M)",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "longevity is partly determined by viable molar teeth; abrasive diets shorten natural lifespan",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Какие природные факторы сильнее всего сокращают реальную продолжительность жизни слона?",
+      "options": [
+        "Износ 6-го набора моляров (~60 лет) и тяжёлая засуха в первые годы (−18,7…20 лет жизни)",
+        "Постоянное плавание в глубоких реках и избыток мягкой сочной травы в сезон дождей",
+        "Ежегодная смена всех 26 зубов в 30 лет и естественная гибель от хищных кошек у взрослых",
+        "Отсутствие сна дольше 10 минут в неделю и обязательная зимняя спячка в норах"
+      ],
+      "correct_index": 0,
+      "explanation": "Биологический предел ставит износ последнего, шестого моляра к ~60 годам (истощение), а экстремальная засуха в год рождения снижает среднюю продолжительность жизни на 20 лет у самок и 18,7 года у самцов.",
+      "option_notes": [
+        null,
+        "Абразивный грубый корм ускоряет стирание зубов, а влажный сезон наоборот улучшает выживаемость.",
+        "У взрослых здоровых слонов нет естественных врагов среди хищников.",
+        "Слоны не впадают в спячку и спят по несколько часов в сутки."
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 12 & 19: calves orphaned <2 yr almost always die; <10 yr have shorter lifespan; experienced matriarchs boost family survival",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Как потеря матери в детстве и наличие старого матриарха влияют на выживаемость слонов?",
+      "options": [
+        "Сироты до 2 лет растут вдвое быстрее сверстников, а старые матриархи мешают семье искать воду",
+        "Выживаемость телёнка зависит только от его пола и никак не связана с матерью или семьёй",
+        "Присутствие матриарха снижает продолжительность жизни всех молодых самок в группе втрое",
+        "Сироты <2 лет почти всегда гибнут, сироты <10 лет живут меньше, а опытный матриарх хранит семью"
+      ],
+      "correct_index": 3,
+      "explanation": "По данным Амбосели, телята, осиротевшие до 2 лет, почти всегда погибают, а потеря матери до 10 лет укорачивает жизнь; напротив, старые матриархи повышают рождаемость и выживаемость потомства.",
+      "option_notes": [
+        "Без молока и защиты матери до 2 лет слонята в природе практически не выживают.",
+        "Длительная лактация (4+ года) и социальное обучение делают мать и алломатерей критичными.",
+        "Напротив, семьи со старшим матриархом имеют более высокий репродуктивный успех.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 6 (с. 80) & гл. 19: 51.8% of non-calf human-caused mortality occurred in drought years; poaching targets old tuskers",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 3: poaching removes matriarchs and older males, skewing age/sex ratios",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Почему мало слонов доживают до 60+ лет при браконьерстве и как засуха связана со смертностью от людей?",
+      "options": [
+        "Браконьеры отстреливают старых с крупными бивнями; 51,8% гибели от людей (старше 2 лет) — в засуху",
+        "В засушливые годы слоны и люди вообще не пересекаются, так как стада улетают в горы",
+        "Охотники ради слоновой кости выбирают исключительно новорождённых телят без бивней",
+        "Естественные болезни в хорошие годы убивают в десять раз больше слонов, чем человек"
+      ],
+      "correct_index": 0,
+      "explanation": "Бивни растут всю жизнь, поэтому браконьеры выбивают самых старых слонов; кроме того, в Амбосели 51,8% смертей слонов старше 2 лет от рук людей происходило в бедные и засушливые годы из-за обострения конкуренции за ресурсы.",
+      "option_notes": [
+        null,
+        "Напротив, в засуху слоны чаще выходят к водопоям и полям людей.",
+        "Добыча слоновой кости нацелена прежде всего на старых самцов и старых самок с тяжёлыми бивнями.",
+        "У взрослых слонов естественная смертность в природе низкая (~3% в год), а главная угроза — человек."
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 3 (Age Determination): hind footprint, Laws/Sikes molar wear (dead/immobilized), tusk eruption (<6 yr) & circumference, shoulder height (<20 yr), ear photo-ID",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 22: Laws, Sikes (foramen mentale), Roth & Shoshani dental aging methods",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-12",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Каким набором методов учёные определяют возраст живых и погибших слонов в полевых исследованиях?",
+      "options": [
+        "Подсчёт годовых колец на роговой подошве стопы и числа полос на хвосте",
+        "По высоте в холке и следу стопы (<20 лет), зубам (после смерти), бивням и архивам фото ушей",
+        "Только по цвету глаз и числу морщин на нижней губе с точностью до одного дня",
+        "Исключительно по радиоуглеродному анализу свежего помёта на водопое"
+      ],
+      "correct_index": 1,
+      "explanation": "У живых молодых слонов (<20 лет) используют высоту в холке и длину следа задней стопы; у павших или обездвиженных — таблицы износа моляров (Laws, Sikes); дополнительно применяют длину/окружность бивней и фотоархивы с опознаванием по ушам.",
+      "option_notes": [
+        "На подошве и хвосте нет годовых колец возраста.",
+        null,
+        "Цвет глаз и морщины губы не дают калиброванной шкалы возраста.",
+        "Радиоуглеродный анализ помёта не определяет биологический возраст особи."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-1-7",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A Long Life: How Long Elephants Live",
+        "cards": [
+          {
+            "heading": "60–70 Years: Species Potential vs Wild and Captive Reality",
+            "body": "Natural maximum elephant lifespan is estimated at 50–70 years (at least 65 years for females and 60 for males in Amboseli, with 70–75 considered plausible). Yet life expectancy at birth is lower: in Amboseli across all mortality sources it is 41 years for females (median 41.7) and 24 for males (median 27; 76% die before 40), rising to 54 and 39 years without human-caused deaths. A zoo review (Weigl, 2005) recorded 53–54 years for a living wild-born African cow, while Thailand reported a zoo Asian elephant dying at age 80-plus in 2005."
+          },
+          {
+            "heading": "Why Few Reach 60+: Molar Wear and Early Droughts",
+            "body": "In the wild, the primary biological limit on lifespan is wear of the final sixth molar set: by an elephant's sixties, these teeth grind down, preventing proper chewing and causing starvation (famous Kenyan bull Ahmed died at 55 after an abscess forced chewing on one side only). Early life also leaves lasting scars: Amboseli calf cohorts born during the severe droughts of 1975–76, 1983–84, and 1999–2000 suffered a drop in mean longevity of 20 years for females and 18.7 years for males."
+          },
+          {
+            "heading": "Social Shield and the Greatest Threat: Humans",
+            "body": "Survival is tied closely to sex and family: 84% of females reach age 10 versus 75% of males, and calves orphaned under age two almost always die (those orphaned before 10 live shorter lives). Old matriarchs boost family survival through ecological memory. Yet humans remain the leading cause of adult death: poachers target the oldest animals with the largest tusks, and in Amboseli 51.8% of non-calf human-caused deaths occurred during poor or drought years."
+          },
+          {
+            "heading": "Five Ways Scientists Age an Elephant Without Records",
+            "body": "To study longevity without birth certificates, researchers combine five methods. For dead or immobilized elephants, molar eruption and wear tables (Laws, 1966; Sikes, 1967; Roth & Shoshani, 1988) are standard. In live elephants under ~20 years, age is estimated accurately from shoulder height (graduated pole or dual-camera photos) and hind footprint length, which correlates tightly with stature. Tusk eruption (<6 years), lip-line tusk circumference, and long-term photo files matching ear notches, tears, and veins track adults."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do female and male life expectancies at birth differ in Amboseli, and how does human mortality affect them?",
+        "options": [
+          "Males live twice as long as females (80 vs 40 yr) and face no human conflict",
+          "Both sexes share an identical life expectancy at birth of exactly 70 years",
+          "At birth: 41 yr for females and 24 yr for males (rising to 54 and 39 yr without human deaths)",
+          "Females die by age 15 while 90% of males survive past age 65 in Amboseli"
+        ],
+        "explanation": "While maximum lifespan reaches 60–70 years, Amboseli life expectancy at birth is 41 years for females and 24 for males (76% of males die before 40), rising to 54 and 39 years when human-caused mortality is excluded.",
+        "option_notes": [
+          "Males suffer higher mortality than females throughout most of their lives.",
+          "60–70 years represents upper longevity, not average life expectancy at birth.",
+          null,
+          "84% of females reach age 10 versus 75% of males, and most 50+ individuals are cows."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which verified longevity records for African and Asian elephants are reported in reference sources?",
+        "options": [
+          "Wild elephants are proven to live 150–200 years routinely without molar replacement",
+          "Weigl (2005) noted 53–54 yr for a captive African cow; Thailand reported an Asian elephant >80 yr",
+          "No captive elephant has ever passed age 20, whereas all wild African elephants reach 120",
+          "The only confirmed longevity record across both genera is exactly 32 years"
+        ],
+        "explanation": "Captive African records include a wild-born female still living at 53–54 years (Weigl, 2005) alongside ≥65 years in wild Amboseli, while a known-aged Asian elephant in a Thai zoo died at 80-plus years in 2005.",
+        "option_notes": [
+          "Claims of 120–200 years from Aristotle and 19th-century writers lack empirical verification.",
+          null,
+          "Upper wild and captive lifespans fall broadly within the 50–70+ year range.",
+          "Amboseli females have given birth as old as age 64."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which natural factors most strongly shorten an elephant's realized lifespan?",
+        "options": [
+          "Wear of the 6th molar set (~60 yr) and severe early-life drought (−18.7 to 20 yr of life)",
+          "Frequent swimming in deep rivers and abundant soft wet-season grasses",
+          "Annual replacement of all 26 teeth at age 30 and natural predation by big cats in adults",
+          "Sleeping less than 10 minutes per week and mandatory winter hibernation in burrows"
+        ],
+        "explanation": "Biologically, wearing down the final sixth molar set around age 60 leads to starvation, while severe drought in the birth cohort cuts mean longevity by 20 years in females and 18.7 years in males.",
+        "option_notes": [
+          null,
+          "Abrasive forage speeds tooth wear, whereas wet seasons improve survival.",
+          "Healthy adult elephants have no natural animal predators.",
+          "Elephants do not hibernate and sleep for several hours daily."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do early maternal loss and experienced matriarchs shape elephant survival?",
+        "options": [
+          "Orphans under age 2 grow twice as fast, while old matriarchs hinder water searches",
+          "Calf survival depends solely on sex and is unrelated to mother or family group",
+          "A matriarch's presence cuts the lifespan of all young females in half",
+          "Orphans <2 yr almost always die, orphans <10 yr live shorter lives, and matriarchs boost survival"
+        ],
+        "explanation": "In Amboseli, calves orphaned under two years almost always die and those losing mothers before age 10 show shorter lifespans; conversely, experienced matriarchs improve family calf survival.",
+        "option_notes": [
+          "Without maternal milk and care before age 2, wild calves almost never survive.",
+          "Four-plus years of lactation and social learning make mothers and allomothers vital.",
+          "Families led by older matriarchs achieve higher reproductive success.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do few elephants reach 60+ under poaching, and how does drought interact with human-caused deaths?",
+        "options": [
+          "Poachers target old large-tusked elephants; 51.8% of non-calf human deaths occur in droughts",
+          "Elephants and humans never meet in droughts because herds fly up into mountain peaks",
+          "Ivory poachers target exclusively newborn calves that have not yet erupted tusks",
+          "Natural diseases in good rainfall years kill ten times more adults than humans do"
+        ],
+        "explanation": "Because tusks grow throughout life, ivory poachers remove the oldest elephants first; in Amboseli, 51.8% of human-caused deaths among elephants over age 2 occurred in poor or drought years.",
+        "option_notes": [
+          null,
+          "Drought concentrates elephants near human water sources and farms, increasing conflict.",
+          "Ivory hunting disproportionately removes older bulls and cows with heavy tusks.",
+          "Adult natural mortality is low (~3% annually); human killing is the primary adult threat."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which suite of methods do scientists use to estimate the age of living and dead wild elephants?",
+        "options": [
+          "Counting annual growth rings on the footpad sole and stripe counts on the tail",
+          "Shoulder height and hind footprint (<20 yr), molar wear (dead), tusks, and ear photo-ID",
+          "Eye color and lower-lip wrinkle counts accurate to the exact day of birth",
+          "Exclusively radiocarbon dating of fresh dung piles left at waterholes"
+        ],
+        "explanation": "Living elephants under ~20 are aged via shoulder height and hind footprint length; dead or immobilized individuals via molar wear tables (Laws, Sikes); plus tusk eruption/girth and ear-pattern photo archives.",
+        "option_notes": [
+          "Footpads and tails do not carry annual growth rings.",
+          null,
+          "Eye color and lip wrinkles do not provide a calibrated age scale.",
+          "Radiocarbon dating of dung cannot measure an individual's biological age."
+        ]
+      }
+    }
+  ]
+}

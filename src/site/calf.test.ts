@@ -75,17 +75,15 @@ test('graceful migration: старое состояние тамагочи со�
   assert.deepEqual(next.state, { careCount: 10, factIndex: 5 });
 });
 
-test('имя Болюса остаётся на Пути, а в Практике и уголке слонёнка оно не используется', () => {
+test('имя Болюса остаётся на Пути, а в уголке слонёнка оно не используется', () => {
   assert.match(ru['path.toBolus'], /Болюс/i);
   assert.match(en['path.toBolus'], /Bolus/i);
 
-  const practiceAndCalfKeys = (Object.keys(ru) as (keyof typeof ru)[]).filter(
-    (k) => k.startsWith('calf.') || k.startsWith('practice.'),
-  );
-  for (const k of practiceAndCalfKeys) {
+  const calfKeys = (Object.keys(ru) as (keyof typeof ru)[]).filter((k) => k.startsWith('calf.'));
+  for (const k of calfKeys) {
     const ruVal = typeof ru[k] === 'string' ? ru[k] : Object.values(ru[k]).join(' ');
     const enVal = typeof en[k] === 'string' ? en[k] : Object.values(en[k]).join(' ');
-    assert.doesNotMatch(ruVal, /болюс/i, `RU key "${k}" should not name the Practice calf Bolus`);
-    assert.doesNotMatch(enVal, /bolus/i, `EN key "${k}" should not name the Practice calf Bolus`);
+    assert.doesNotMatch(ruVal, /болюс/i, `RU key "${k}" should not name the calf Bolus`);
+    assert.doesNotMatch(enVal, /bolus/i, `EN key "${k}" should not name the calf Bolus`);
   }
 });

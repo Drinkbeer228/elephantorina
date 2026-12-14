@@ -1,0 +1,2222 @@
+{
+  "schema": "slonolingo.i18n/1",
+  "lang": "en",
+  "entries": [
+    {
+      "id": "lsn:taxonomy/deinotheriidae-evolution-and-functional-morphology-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Unique anatomy of Deinotheriidae: hooked lower tusks and vertical tooth replacement…",
+        "cards": [
+          {
+            "heading": "1. Unique anatomy of Deinotheriidae: hooked lower tusks and vertical tooth replacement",
+            "body": "### Morphology and evolution of the family Deinotheriidae\nThe family **Deinotheriidae** (early Oligocene to early Pleistocene) is a separate ancient line of proboscideans, fundamentally different from all Elephantimorpha.\n\n* **Down-curved lower tusks (*autapomorphy*):** unlike elephants and gomphotheres, deinotheres had no upper tusks at all. The only pair of strong incisors ($i_2$) sat in a down-turned mandibular symphysis and curved like hooks **down and back**.\n* ***Vertical tooth replacement:*** deinotheres kept the primitive vertical replacement of milk premolars by permanent ones (as in most mammals) and did not switch to the elephant's \"horizontal tooth conveyor\". All cheek teeth worked in the jaw at the same time.\n* **Mechanics of stripping bark:** it was long thought that deinotheres dug up roots, but microwear showed that the hooked incisors were used to catch and break high branches and strip bark from tree trunks.\n\n```\n  No upper tusks ──► Hooked lower incisors (i₂ curved back)\n                                                 │\n                                                 ▼\n   Vertical tooth replacement ──► Catching branches and stripping bark\n```"
+          },
+          {
+            "heading": "2. True mastodons (Mammutidae): zygolophodonty and the anatomy of Mammut americanum",
+            "body": "### Ridged tooth relief and the mammutid evolutionary series\nThe family **Mammutidae** (\"true mastodons\", Miocene to late Pleistocene) developed in parallel with the Elephantidae line and stayed adapted to feeding on soft forest browse.\n\n1. **Zygolophodont molars (*zygolophodonty*):** the cross ridges of the teeth became sharp enamel \"roofs\" (*yoke-like crests*) without central cusps and without cement filling the valleys. The tooth worked like a set of sharp scissors for chopping needles, twigs and bark.\n2. **The mammutid lineage:**\n   * *Eozygodon / Zygolophodon (Miocene):* kept moderate trilophodonty and small lower tusks.\n   * *Mammut borsoni (Pliocene of Eurasia):* had record straight upper tusks up to **5.02 metres** long.\n   * *Mammut americanum (American mastodon, Pleistocene):* the terminal species with a massive squat skeleton (height up to 3.0 m, mass up to 8 tonnes) and thick hair, which occupied the swampy taiga forests of North America.\n\n| Anatomical feature | Deinotheriidae (Deinotherium) | Mammutidae (Mammut americanum) | Elephantidae (Mammuthus / Elephas) |\n| :--- | :--- | :--- | :--- |\n| **Tusks** | Lower only (curved down) | Upper only (curved up) | Upper only (spirally curved) |\n| **Tooth replacement** | Vertical (all teeth at once) | Horizontal (tooth conveyor) | Horizontal (tooth conveyor) |\n| **Molar relief** | Simple dilophodonty | Zygolophodonty (sharp ridges) | Lamellar hypsodonty (plates) |\n| **Ecological niche** | Conservative forest browser | Conifer forest browser | Steppe / savanna grazer ($C_4$) |"
+          },
+          {
+            "heading": "3. Mastodon extinction and the taphonomy of the Great Lakes",
+            "body": "### Narrow dietary specialisation and the Pleistocene crisis\nStudy of stomach contents and palaeoisotopes ($delta^{13}C$, $delta^{18}O$) of mastodons in the Great Lakes region (USA) sheds light on why they disappeared ~10 000 years ago.\n\n* **Diet of Mammut americanum:** analysis of plant remains from the gut showed that **85–95% of the mastodon's diet was spruce (*Picea*) and larch (*Larix*) needles, twigs of swamp shrubs and sedges**.\n* **Cause of extinction:** at the end of the last glaciation, shifting climate zones and the retreat of conifer forests north, together with hunting pressure from the first Palaeoindians (Clovis culture), caused a rapid collapse of a narrowly specialised species unable to switch to dry steppe grasses.\n\n[PALEONTOLOGICAL GUIDANCE]\n**Differential diagnosis of Mammut vs Mammuthus:**\nFossil remains of the mastodon (*Mammut americanum*) and mammoth (*Mammuthus*) are often confused in North America. The key difference: a mastodon tooth crown consists of 3–4 high sharp V-shaped cross ridges with open deep valleys without cement, while a mammoth's consists of dozens of flat enamel plates completely set in cement."
+          }
+        ]
+      },
+      "src_hash": "9f3d30c2e880"
+    },
+    {
+      "id": "ex:step-8-40-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which unique combination of skull and tooth features fundamentally separates Deinotheriidae from all other proboscideans (Elephantimorpha)?",
+        "options": [
+          "Complete absence of upper tusks, lower incisors (i₂) curved down and back, and retention of primitive vertical tooth replacement",
+          "Spirally twisted upper tusks 5 metres long and 25 plates on the molars",
+          "No jaws and feeding through a breathing hole",
+          "8 tusks and hypsodont teeth with thick cement"
+        ],
+        "explanation": "Deinotheriidae are distinguished by loss of the upper tusks, lower incisors curved down and back, and vertical tooth replacement with all teeth working at once.",
+        "option_notes": [
+          null,
+          "Wrong! Spiral tusks and 25 plates are typical of mammoths (Elephantidae).",
+          "Wrong! Deinotheres had normal strong jaws.",
+          "Wrong! Deinotheres had no 8 tusks and no hypsodonty."
+        ]
+      },
+      "src_hash": "91cdc3f2be4a"
+    },
+    {
+      "id": "ex:step-8-40-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Palaeontology simulator: diagnosing a fossil molar from the Pleistocene of Ohio",
+        "situation": "A heavy molar is found at a dig in the USA. The tooth has 4 high sharp cross ridges forming V-shaped enamel peaks. The valleys between ridges are completely free of cement. The researcher says it is a tooth of a woolly mammoth (Mammuthus primigenius). What is the correct scientific conclusion?",
+        "options": [
+          {
+            "text": "Support the expert: V-shaped ridges are the typical plates of a woolly mammoth",
+            "feedback": "Mistake! Mammoth teeth consist of flat enamel plates held together by a thick layer of cement, without deep free V-shaped valleys."
+          },
+          {
+            "text": "Disprove it! Sharp V-shaped ridges without cement are a classic zygolophodont tooth of the American mastodon (Mammut americanum)",
+            "feedback": "Scientifically correct! Zygolophodont molar relief without cement is the main diagnostic marker of mastodons of the family Mammutidae."
+          }
+        ]
+      },
+      "src_hash": "51ab6abaf801"
+    },
+    {
+      "id": "ex:mini-dein-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, how did deinotheres differ from elephants in their tusks?",
+        "options": [
+          "They had only lower tusks, curved down and back",
+          "They had no tusks at all, only large canines",
+          "They had two kinds of tusks: upper and lower",
+          "They had upper tusks like living elephants"
+        ],
+        "explanation": "Deinotheres had no upper tusks; their only pair of strong incisors grew on the lower jaw and curved down and back."
+      },
+      "src_hash": "d39e35ccdabf"
+    },
+    {
+      "id": "ex:mini-dein-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what did deinotheres use their hooked incisors for?",
+        "options": [
+          "Digging roots and tubers out of hard soil",
+          "Getting water in dry river beds and ponds",
+          "Fighting for females in the breeding season on the plains",
+          "Catching high branches and stripping bark"
+        ],
+        "explanation": "Microwear showed that the incisors were used to catch and break branches and strip bark; it disproved the idea of digging roots."
+      },
+      "src_hash": "05817eb4c99a"
+    },
+    {
+      "id": "ex:mini-dein-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what did the American mastodon Mammut americanum eat?",
+        "options": [
+          "Mainly steppe grasses, like living elephants",
+          "Mostly conifer needles, twigs of swamp shrubs and sedges",
+          "Roots and tubers dug up with its tusks",
+          "Only fruit of tropical trees and palm leaves"
+        ],
+        "explanation": "Remains in the gut showed that the diet consisted mainly of needles, twigs of swamp shrubs and sedges."
+      },
+      "src_hash": "663f0ff4e4e5"
+    },
+    {
+      "id": "lsn:taxonomy/deinotheriidae-evolution-and-functional-morphology-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:taxonomy/gomphotheriidae-and-amebelodontidae-evolution-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. The joining of Afro-Arabia with Eurasia and the opening of the Gomphothere Land Bridge…",
+        "cards": [
+          {
+            "heading": "1. The joining of Afro-Arabia with Eurasia and the opening of the Gomphothere Land Bridge (~19–18 million years ago)",
+            "body": "### The palaeogeographic turning point of the early Miocene\nFor the first 40 million years of evolution (Palaeocene to Oligocene), the order Proboscidea was strictly isolated on the African continent.\n\n* **Tectonic contact:** about **19–18 million years ago** (early Miocene), the collision of the Afro-Arabian plate with the Anatolian-Eurasian block closed the Tethys Ocean in what is now the Middle East.\n* **Gomphothere Land Bridge:** the resulting land bridge opened the way for intercontinental migration of megafauna.\n* **The first global radiation:** members of Gomphotheriidae and Deinotheriidae quickly settled Eurasia and crossed Beringia into North (and later South) America, causing a powerful ecological transformation of communities.\n\n```\n Proboscideans isolated in Africa (60–19 million years) ──► Collision of Afro-Arabia and Eurasia\n                                                                  │\n                                                                  ▼\n  Gomphothere Land Bridge opens (19–18 million years) ──► Expansion into Eurasia and America\n```"
+          },
+          {
+            "heading": "2. The shift from lophodonty to hypsodonty and the use of C4 vegetation",
+            "body": "### Evolution of the teeth as arid landscapes spread\nThe Miocene radiation coincided with global cooling and drying, which shrank tropical forests and spread open grass steppes ($C_4$ vegetation).\n\n1. **Transformation of teeth (bunodonty ──► hypsodonty):**\n   * *Trilophodonty and tetralophodonty:* the number of enamel ridges on molars rose from 2 to 3–4 (and in later proboscideans to 12–30 plates).\n   * ***Hypsodonty:*** high-crowned teeth with a thick layer of cement between enamel plates, resistant to wear by abrasive silica of grasses ($C_4$) and sand.\n2. **Isotope signature ($delta^{13}C$):** analysis of enamel carbon isotopes records a clear shift of proboscidean diet from soft forest leaves ($C_3$) to abrasive grasses ($C_4$) from the middle Miocene (~14–10 million years ago).\n\n| Evolutionary stage | Teeth | Feeding type | Range |\n| :--- | :--- | :--- | :--- |\n| **Eocene to Oligocene** | Brachyodont / bilophodont | Soft leaves, fruit ($C_3$) | Africa only |\n| **Early to middle Miocene** | Trilophodont bunolophodonty | Mixed ($C_3 / C_4$) | Africa, Eurasia, North America |\n| **Pliocene to Pleistocene** | High-crowned hypsodonty | Savanna and steppe grasses ($C_4$) | Worldwide |"
+          },
+          {
+            "heading": "3. Biomechanics of the graviportal skeleton under migration loads",
+            "body": "### Formation of columnar locomotion and remodelling of the shoulder blade\nOccupying the open spaces of Eurasia required greater body mass and energy saving on long marches.\n\n* ***Columnar limbs:*** the limb joints straightened into a vertical axis, passing body weight (which rose from 300 kg to 5–10 tonnes) straight onto the skeleton rather than muscle tension.\n* **Prepux and the foot fat pad:** a specialised cartilaginous process (*prepux*) and an elastic, well-perfused fat pad gave cushioning when walking on hard ground.\n\n[PALEONTOLOGICAL GUIDANCE]\n**Criterion of Miocene biostratigraphy:**\nThe appearance of fossil teeth of *Gomphotherium* or *Deinotherium* in Eurasian deposits is an exact biostratigraphic marker of the early Miocene boundary (MN3/MN4 zones, ~18 million years ago), recording the opening of the land bridge."
+          }
+        ]
+      },
+      "src_hash": "1caedd70e72f"
+    },
+    {
+      "id": "ex:step-8-38-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which geological event of the early Miocene (~19–18 million years ago) caused the first global migration of proboscideans out of Africa into Eurasia and America?",
+        "options": [
+          "Closure of the Tethys Ocean and formation of the Gomphothere Land Bridge through collision of Afro-Arabia with Eurasia",
+          "An asteroid strike in what is now Egypt",
+          "Formation of the Isthmus of Panama between North and South America",
+          "Complete freezing of the Arctic Ocean"
+        ],
+        "explanation": "The collision of the Afro-Arabian plate with Eurasia about 19–18 million years ago closed the Tethys Ocean and created the Gomphothere Land Bridge, opening the way for Gomphotheriidae and Deinotheriidae to spread.",
+        "option_notes": [
+          null,
+          "Wrong! There was no asteroid strike in the early Miocene.",
+          "Wrong! The Isthmus of Panama formed much later, in the Pliocene (~3 million years ago).",
+          "Wrong! Arctic freezing has nothing to do with the Miocene exit of proboscideans from Africa."
+        ]
+      },
+      "src_hash": "da8b707b4cf2"
+    },
+    {
+      "id": "ex:step-8-38-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Palaeontology simulator: analysing the teeth of a Miocene gomphothere",
+        "situation": "At a dig in Turkey a large molar is found with three cross ridges (trilophodonty), a low crown (brachyodonty) and no cement between ridges. Isotope analysis shows δ¹³C = -12‰ (C₃ vegetation). An amateur palaeontologist says this elephant lived in open steppe and ate only dry grasses. What is the correct scientific conclusion?",
+        "options": [
+          {
+            "text": "Agree: trilophodont molars are strictly for grinding dry grasses",
+            "feedback": "Mistake! Low-crowned brachyodont teeth without cement would quickly wear down on grasses and sand."
+          },
+          {
+            "text": "Disprove it! The combination of brachyodonty, no cement and a C₃ isotope signature points to a forest feeder eating soft leaves and tree branches",
+            "feedback": "Scientifically correct! Brachyodont trilophodont teeth and a C₃ isotope profile are typical of early Miocene forest dwellers."
+          }
+        ]
+      },
+      "src_hash": "eea4ab109342"
+    },
+    {
+      "id": "ex:mini-gomph-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, what did the appearance of the \"Gomphothere Land Bridge\" give?",
+        "options": [
+          "A split of proboscideans into two branches with different teeth",
+          "Proboscideans leaving the water for land after living on shores",
+          "A road from Africa to Eurasia for proboscidean migration",
+          "A trail across mountains that elephants used to reach water"
+        ],
+        "explanation": "The land bridge between Afro-Arabia and Eurasia let proboscideans spread out of Africa for the first time."
+      },
+      "src_hash": "de7e92a44ef4"
+    },
+    {
+      "id": "ex:mini-gomph-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the lesson, why did proboscideans need high-crowned teeth (hypsodonty)?",
+        "options": [
+          "To withstand the abrasive grasses of open steppes",
+          "To keep sharp edges longer when eating fish",
+          "To feed on soft leaves in tropical forests",
+          "To grow faster in youth and leave the family earlier"
+        ],
+        "explanation": "Grasses contain much silica and wear teeth down, so high-crowned teeth with cement appeared as steppes spread."
+      },
+      "src_hash": "528ee3b6a9bf"
+    },
+    {
+      "id": "lsn:taxonomy/gomphotheriidae-and-amebelodontidae-evolution-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:taxonomy/mammuthus-evolution-and-island-dwarfism-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The island rule (Foster's Rule)",
+        "cards": [
+          {
+            "heading": "The island rule (Foster's Rule)",
+            "body": "### Insular dwarfism\nWhen mainland proboscideans were isolated on islands with limited resources and no large predators, body size shrank rapidly.\n\n* **Palaeoloxodon falconeri (Sicily):** the descendant of *Palaeoloxodon antiquus* (up to 13 tonnes) shrank on Sicily to **100 cm at the shoulder** and **150–300 kg**.\n* **Mammuthus exilis (Santa Rosa islands):** a dwarf mammoth descended from the Columbian mammoth (*M. columbi*), about 200 cm at the shoulder and about 1.35 tonnes."
+          },
+          {
+            "heading": "1. Chronological phylogeny of the genus Mammuthus: African origins and steppe adaptation",
+            "body": "### The main line of the genus Mammuthus\nContrary to a popular belief, the mammoth genus (*Mammuthus*) arose not in Siberia but in tropical Africa in the early Pliocene (**~5.0 million years ago**).\n\n* **Basal phylogenetic series:**\n  1. *Mammuthus subplanifrons (Africa, 5.0–3.0 million years):* the oldest primitive species with brachyodont molars (only 8–10 enamel plates).\n  2. *Mammuthus rumanus (Eurasia, 3.5–2.6 million years):* the first migrant from Africa, founder of the European line.\n  3. *Mammuthus meridionalis (southern mammoth, 2.6–0.7 million years):* a giant forest-steppe species (height 4.0 m, up to 11 t) with 12–14 plates on M3.\n  4. *Mammuthus trogontherii (steppe mammoth, 1.8–0.2 million years):* occupied the open periglacial steppes of Eurasia (up to 14 t) and first developed record hypsodonty (up to 18–22 plates).\n  5. *Mammuthus primigenius (woolly mammoth, 400–4 thousand years):* the terminal species of the line, adapted to the harsh climate of the mammoth tundra-steppe.\n\n```\n M. subplanifrons (Africa, 5 million years) ──► M. rumanus ──► M. meridionalis (southern)\n                                                                 │\n                                                                 ▼\n M. primigenius (woolly) ◄── M. trogontherii (steppe, 14 t)\n```"
+          },
+          {
+            "heading": "2. Adaptations of M. primigenius to the tundra-steppe biome",
+            "body": "### The genomic and anatomical complex of cold adaptation (Lynch et al., 2015)\nWhole-genome sequencing of the woolly mammoth revealed specific mutations in genes of haemoglobin, thermal receptors (*TRPV3*) and lipid metabolism.\n\n1. **Multi-layered coat:** three-layer insulation (short underwool, intermediate hair and guard hair up to 90 cm long), backed by an 8–10 cm layer of subcutaneous fat.\n2. **Fat hump and modified haemoglobin:**\n   * *Fat hump at the withers:* a reserve of energy and metabolic water for winter.\n   * *Modified haemoglobin:* amino acid replacements in the $\\beta$ chains lowered the temperature dependence of O₂ affinity, letting oxygen be released to tissues at limb temperatures close to 0 °C.\n3. **Enamel optimisation (lamellar index):** the $M_3$ molars held up to **26–30 thin enamel plates** bound by cement, able to grind tough steppe $C_4/C_3$ vegetation, sedge and dead grass covered in sand and dust.\n\n| Species | Height at the withers | Plates on M3 | Enamel density | Habitat |\n| :--- | :--- | :--- | :--- | :--- |\n| **M. meridionalis** | 4.0–4.2 m | 12–14 | Low (thick enamel) | Warm savannas and broadleaf forests |\n| **M. trogontherii** | 4.2–4.5 m | 18–22 | Medium | Periglacial dry steppes |\n| **M. primigenius** | 2.8–3.4 m | **26–30** | **High (ultra-thin)** | Subpolar cold-arid tundra-steppe |"
+          },
+          {
+            "heading": "3. Relict island dwarfing and the genomic collapse of Wrangel Island mammoths (Rogers & Suka, 2017)",
+            "body": "### The last refuge of megafauna: M. primigenius vrangeliensis\nWhile mainland populations vanished at the Pleistocene-Holocene boundary (~10 000 years ago), isolated island groups survived into historical times: on St. Paul Island (Alaska, until 5600 years ago) and on **Wrangel Island (Chukotka, until 4000–3750 years ago)**.\n\n* **Island size reduction:** shoulder height of Wrangel mammoths fell to **1.8–2.0 metres** at about 2.0 tonnes (island dwarfing on a limited land area).\n* **\"Genomic meltdown\":** DNA sequencing of the last mammoths (Rogers & Suka, 2017; Fry et al., 2020) showed that a population of ~300 lived in inbreeding for 4000 years.\n* **Accumulation of harmful mutations:**\n  * Loss of function of *olfactory receptor* genes.\n  * Mutations in the *HYLS1* gene leading to defects of cilia formation and male sterility.\n  * Loss of urinary proteins and coat changes (\"satin phenotype\").\n\n[PALEONTOLOGICAL GUIDANCE]\n**Climatic vs genomic factor of extinction:**\nThe extinction of Wrangel mammoths ~3750 years ago (at the time of the Egyptian pyramids) came not from direct human hunting but from a \"mutational meltdown\" (Genomic Meltdown): inbred accumulation of harmful mutations that undermined immunity and reproduction in a small isolated group."
+          }
+        ]
+      },
+      "src_hash": "c29afb730957"
+    },
+    {
+      "id": "ex:step-8-42-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Palaeontology simulator: analysing a fossil tooth from Yakutian permafrost",
+        "situation": "A proboscidean tooth is found in a permafrost bluff. The crown is 22 cm high, with 28 narrow enamel plates pressed tightly together and set in cement. The enamel is thin (under 1.5 mm). An amateur palaeontologist says it is a tooth of the ancient African Eritherium. What is the correct scientific conclusion?",
+        "options": [
+          {
+            "text": "Agree: thin enamel is typical of the oldest Palaeocene proboscideans",
+            "feedback": "Mistake! The basal Eritherium had tiny bunodont teeth without enamel plates or cement."
+          },
+          {
+            "text": "Disprove it! The combination of crown height, 28 plates and thin enamel is a classic diagnosis of the highly specialised woolly mammoth (Mammuthus primigenius)",
+            "feedback": "Scientifically correct! 28 plates with a thin layer of enamel are the peak of hypsodont evolution in Mammuthus primigenius."
+          }
+        ]
+      },
+      "src_hash": "db767e74732d"
+    },
+    {
+      "id": "lsn:taxonomy/mammuthus-evolution-and-island-dwarfism-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Cretan mammoth: the smallest mammoth",
+        "cards": [
+          {
+            "heading": "The island and the rule",
+            "body": "Insular dwarfism of Pleistocene elephants has become a symbol of the \"island rule\", but understanding it is hampered by poor taxonomy. For Mediterranean dwarf elephants, which show the most extreme cases, a question remains: are all the taxa dwarfs of one mainland species, *Palaeoloxodon antiquus* (the straight-tusked elephant), or do some belong to *Mammuthus* (mammoths)?"
+          },
+          {
+            "heading": "The Cretan elephant",
+            "body": "Ancient DNA and geochronology were cited in favour of a mammoth origin of the Cretan \"*Palaeoloxodon*\" *creticus*, but those studies proved flawed. The authors presented new morphological data and showed that it really is a mammoth, most likely descended from the early Pleistocene *Mammuthus meridionalis* or possibly the late Pliocene *Mammuthus rumanus*."
+          },
+          {
+            "heading": "Size and conclusion",
+            "body": "*Mammuthus creticus* is smaller than other known insular dwarf mammoths and similar in size to the smallest dwarf *Palaeoloxodon* species of Sicily and Malta, making it the smallest known mammoth. So extreme insular dwarfism evolved to a similar degree independently in two elephant lineages."
+          }
+        ]
+      },
+      "src_hash": "8ea2b3664a23"
+    },
+    {
+      "id": "ex:tax-herr-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "To which genus does the Cretan dwarf elephant creticus belong according to Herridge and Lister (2012)?",
+        "options": [
+          "To Palaeoloxodon",
+          "To Elephas",
+          "To Mammuthus: it is a mammoth",
+          "To Loxodonta"
+        ],
+        "explanation": "New morphological data showed that the Cretan elephant creticus is a mammoth.",
+        "option_notes": [
+          "That is how it was classed earlier.",
+          "Elephas is not discussed in this work.",
+          null,
+          "Loxodonta is not discussed in this work."
+        ]
+      },
+      "src_hash": "bd111dca32d2"
+    },
+    {
+      "id": "ex:tax-herr-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "From which mainland species did the Cretan mammoth most likely descend?",
+        "options": [
+          "From Palaeoloxodon antiquus",
+          "From Mammuthus primigenius",
+          "From Elephas maximus",
+          "From the early Pleistocene Mammuthus meridionalis"
+        ],
+        "explanation": "Most likely the Cretan mammoth descended from the early Pleistocene Mammuthus meridionalis or possibly the late Pliocene Mammuthus rumanus.",
+        "option_notes": [
+          "That was the earlier suggestion.",
+          "The woolly mammoth is a much later form.",
+          "Asian elephants are not part of this line.",
+          null
+        ]
+      },
+      "src_hash": "e5d0731f918e"
+    },
+    {
+      "id": "ex:tax-herr-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What conclusion about dwarfism do Herridge and Lister's results lead to?",
+        "options": [
+          "Dwarfism arose only in Palaeoloxodon",
+          "Dwarfism is an error of species identification",
+          "Extreme insular dwarfism evolved to a similar degree independently in two elephant lineages",
+          "Dwarf elephants descended from a single species"
+        ],
+        "explanation": "Extreme insular dwarfism evolved to a similar degree independently in two elephant lineages.",
+        "option_notes": [
+          "Mammoths have it too.",
+          "It is a real phenomenon, not an error.",
+          null,
+          "There were two lineages."
+        ]
+      },
+      "src_hash": "f5b4aedd6cf1"
+    },
+    {
+      "id": "lsn:taxonomy/mammuthus-evolution-and-island-dwarfism-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "How much did the Sicilian dwarf elephant weigh",
+        "cards": [
+          {
+            "heading": "Method",
+            "body": "The authors gave a new body mass estimate for the dwarf elephant *Palaeoloxodon* ex gr. *P. falconeri* from Spinagallo Cave (Sicily) for three age stages. The estimates rest on three-dimensional life reconstructions made by digital sculpting from photogrammetric models of mounted skeletons."
+          },
+          {
+            "heading": "Result",
+            "body": "Mean mass was 249.98 kg for an adult male, 150.47 kg for an adult female, 38.81 kg for a juvenile male and 7.83 kg for a newborn male."
+          },
+          {
+            "heading": "Comparing methods",
+            "body": "Values obtained earlier by regression formulas using foot pad circumference, shoulder height and long bone circumference could under- or overestimate mass by as much as 103 %. The authors consider volumetric methods the most reliable for extinct vertebrates that have accurately mounted skeletons."
+          }
+        ]
+      },
+      "src_hash": "a8a66c55ce21"
+    },
+    {
+      "id": "ex:step-4-2-1-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the body mass of an adult male dwarf elephant Palaeoloxodon ex gr. P. falconeri from Spinagallo Cave by the new volumetric estimate?",
+        "options": [
+          "On average 2500 kg",
+          "On average 249.98 kg",
+          "On average 25 kg",
+          "On average 1500 kg"
+        ],
+        "explanation": "By the new volumetric estimate, mean mass of an adult male was 249.98 kg.",
+        "option_notes": [
+          "This is an order of magnitude more.",
+          null,
+          "Only a calf a few months old would weigh that much.",
+          "This is much more."
+        ]
+      },
+      "src_hash": "3c9b22ff6117"
+    },
+    {
+      "id": "ex:tax-rom-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which methods do the authors consider the most reliable for estimating the mass of extinct vertebrates with mounted skeletons?",
+        "options": [
+          "Regression formulas from shoulder height",
+          "Volumetric methods from reconstructions",
+          "Formulas from foot pad circumference",
+          "Formulas from long bone circumference"
+        ],
+        "explanation": "The authors consider volumetric methods the most reliable for extinct vertebrates that have accurately mounted skeletons.",
+        "option_notes": [
+          "Such formulas could under- or overestimate mass.",
+          null,
+          "Such formulas could under- or overestimate mass.",
+          "Such formulas could under- or overestimate mass."
+        ]
+      },
+      "src_hash": "ff15e1ad5998"
+    },
+    {
+      "id": "lsn:taxonomy/mammuthus-evolution-and-island-dwarfism-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Wrangel Island: the genomic meltdown of mammoths",
+        "cards": [
+          {
+            "heading": "Two populations",
+            "body": "A woolly mammoth (*Mammuthus primigenius*) from Wrangel Island lived about 4300 years ago in an isolated population with an effective size more than 43 times smaller than earlier populations. A mainland sample 45 000 years old comes from a time when mammoths were plentiful."
+          },
+          {
+            "heading": "What was found",
+            "body": "The Wrangel mammoth has more deletions, a larger share of deletions affecting genes, more candidate retrogenes and more premature stop codons. The accumulation of harmful mutations is consistent with \"genomic meltdown\" at small effective population size. High rates of loss of olfactory receptors and urinary proteins were also noted."
+          },
+          {
+            "heading": "Functions of the mutations",
+            "body": "The Wrangel mammoth genome carried many presumably harmful mutations predicted to cause a range of behavioural and developmental defects. Resurrecting and testing several genes showed loss and gain of function in genes linked with developmental defects (*HYLS1*), oligozoospermia and reduced male fertility (*NKD1*), diabetes (*NEUROG3*) and the ability to detect floral odours (*OR5A1*)."
+          },
+          {
+            "heading": "Two waves of extinction",
+            "body": "Mammoths died out in two waves: continental populations at the end of the Pleistocene, and then in the mid-Holocene the relict populations on St. Paul Island about 5600 years ago and on Wrangel Island about 4000 years ago. The authors conclude that at least one Wrangel mammoth may have suffered from population decline and isolation."
+          }
+        ]
+      },
+      "src_hash": "23faf295aedc"
+    },
+    {
+      "id": "ex:step-8-42-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did genomic studies of woolly mammoths from Wrangel Island (Rogers and Slatkin, 2017; Fry and co-authors, 2020) show?",
+        "options": [
+          "Accumulation of harmful mutations consistent with genomic meltdown at the small size of an isolated population",
+          "A complete absence of harmful mutations because of strong selection",
+          "Rapid improvement of health through gene flow from the mainland",
+          "A rise in the number of olfactory receptors on the island"
+        ],
+        "explanation": "The accumulation of harmful mutations is consistent with genomic meltdown at small effective population size.",
+        "option_notes": [
+          null,
+          "Many harmful mutations had accumulated.",
+          "The population was isolated.",
+          "Loss of olfactory receptors was observed, not a rise."
+        ]
+      },
+      "src_hash": "bf3894e1381a"
+    },
+    {
+      "id": "ex:tax-wr-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many times smaller was the effective population size of Wrangel mammoths than that of earlier populations?",
+        "options": [
+          "More than 4 times",
+          "More than 43 times",
+          "About 2 times",
+          "It was the same"
+        ],
+        "explanation": "The effective size was more than 43 times smaller than that of earlier populations.",
+        "option_notes": [
+          "The difference was much greater.",
+          null,
+          "The difference was much greater.",
+          "The size fell sharply."
+        ]
+      },
+      "src_hash": "bba76e2d8dde"
+    },
+    {
+      "id": "ex:tax-wr-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which of the studied genes of the Wrangel mammoth is linked with developmental defects?",
+        "options": [
+          "NKD1",
+          "NEUROG3",
+          "OR5A1",
+          "HYLS1"
+        ],
+        "explanation": "HYLS1 is linked with developmental defects; NKD1 with male fertility, NEUROG3 with diabetes, OR5A1 with floral odours.",
+        "option_notes": [
+          "This gene is linked with oligozoospermia and male fertility.",
+          "This gene is linked with diabetes.",
+          "This gene is linked with detecting floral odours.",
+          null
+        ]
+      },
+      "src_hash": "c453336c8259"
+    },
+    {
+      "id": "lsn:taxonomy/mammuthus-evolution-and-island-dwarfism-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:mam-ele-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which type of molar morphology and chewing movement fundamentally separates the American mastodon (*Mammut americanum*) from Elephantidae?",
+        "options": [
+          "Hypsodont plated teeth with a propalinal (back-and-forth) jaw shift",
+          "Brachyodont zygolophodont teeth with sharp cross ridges and mainly vertical shearing-crushing compression",
+          "Bunodont blunt-cusped teeth with circular grinding of soft water plants",
+          "Ever-growing rootless gnawing teeth with open pulp"
+        ],
+        "explanation": "Molars of Mammutidae are low-crowned (brachyodont) and zygolophodont: their enamel ridges form sharp cross wedges suited to vertical crushing and cutting of branches, bark and needles. Elephantidae developed high-crowned (hypsodont) plated molars with back-and-forth movement for grinding abrasive grasses."
+      },
+      "src_hash": "3f8443a34c1a"
+    },
+    {
+      "id": "ex:mam-ele-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do stable carbon isotopes $\\delta^{13}\\text{C}$ in late Pleistocene molar enamel of *Mammut americanum* show compared with mammoths (*Mammuthus*) living alongside?",
+        "options": [
+          "Mammoths had a strictly forest $C_3$ profile, while mastodons ate only steppe $C_4$ grasses",
+          "Both taxa had completely identical isotope signatures, showing overlapping niches",
+          "Mastodons keep a stable $C_3$ profile of tree and shrub browsers, while mammoths show the signature of specialised grazers of open spaces",
+          "Mastodon enamel carries only a marine isotope mark because of coastal life"
+        ],
+        "explanation": "Enamel $\\delta^{13}\\text{C}$ values of *Mammut americanum* lie in the range typical of $C_3$ vegetation (about −14‰ to −11‰), confirming a diet of needles, shoots and bark. In *Mammuthus columbi* and mixed grazers of southern steppes, the share of $C_4$ grasses shifts $\\delta^{13}\\text{C}$ sharply to higher values."
+      },
+      "src_hash": "5eb35ef9efa9"
+    },
+    {
+      "id": "ex:mam-ele-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What feature of the lower jaw and incisors separates early Mammutidae (*Eozygodon*, *Zygolophodon*) from advanced elephants (Elephantidae)?",
+        "options": [
+          "Early mammutids kept a long mandibular symphysis with a pair of lower tusks, while in Elephantidae the symphysis is very short and the lower incisors are completely lost",
+          "In elephants the lower tusks reach half the length of the upper ones, while mammutids have none",
+          "Mammutids had no upper incisors, and lower jaw canines served as tusks",
+          "The mammutid lower jaw consisted of unfused halves with a mobile ligamentous symphysis"
+        ],
+        "explanation": "Basal mammutids had a long lower jaw with lower incisor tusks. In the evolution of *Mammut americanum* the lower tusks became rudimentary or vanished, while Elephantidae developed a fully short-faced (brevirostrine) condition with a short chin process and no lower incisors."
+      },
+      "src_hash": "fe650532fa99"
+    },
+    {
+      "id": "lsn:taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:mam-ele-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does molar replacement and function in *Mammut* differ from the horizontal tooth conveyor of living Elephantidae?",
+        "options": [
+          "Mastodon molars were replaced vertically once in a lifetime, as in primates",
+          "In mastodons 2–3 rooted molars often worked at once in one jaw quadrant, while in elephants usually one (rarely two adjacent) plated molar is in occlusion",
+          "Mastodon molars were never replaced after birth",
+          "In elephants all six sets of molars erupt at once by sexual maturity"
+        ],
+        "explanation": "Although Mammutidae showed forward movement of teeth, their low-crowned teeth had marked roots and stayed longer in the row, so several molars chewed at once. The extreme \"conveyor\" with giant plated molars working one after another developed in Elephantidae."
+      },
+      "src_hash": "ea56c3e34ade"
+    },
+    {
+      "id": "ex:mam-ele-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the three-dimensional shape of the upper tusks ($I^2$) differ between *Mammut americanum* and male woolly mammoths (*Mammuthus primigenius*)?",
+        "options": [
+          "Mastodon tusks were perfectly straight and pointed vertically down",
+          "Mastodon tusks had a continuous thick enamel sheath along their whole length, while mammoth tusks consisted of cement",
+          "Mastodon tusks were shorter than 30 cm and hidden by soft tissue of the upper lip",
+          "Mastodon tusks curved less, mainly in one plane forward and up, without forming a complex three-dimensional spiral with tips turned inward"
+        ],
+        "explanation": "The upper tusks of the American mastodon were massive and less twisted (curved up and forward in one sagittal plane), while in adult male *Mammuthus primigenius* and *M. columbi* the tusks formed a typical marked 3D spiral with converging tips."
+      },
+      "src_hash": "25686bf24315"
+    },
+    {
+      "id": "ex:mam-ele-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which skeletal body proportions distinguished the American mastodon from Pleistocene mammoths of similar mass?",
+        "options": [
+          "A longer barrel-shaped body, a broad pelvis and relatively shorter, stocky limbs (a squat forest silhouette)",
+          "Long thin metapodials and a digitigrade foot without a support pad",
+          "A greatly lengthened neck of 11 cervical vertebrae for browsing high crowns",
+          "Light air-filled limb bones without a marrow cavity"
+        ],
+        "explanation": "At similar body mass (4–6 tonnes), *Mammut americanum* was lower at the withers, longer in the body and had massive shortened limb bones compared with long-legged *Mammuthus*, which suited manoeuvring in conifer and swamp forests."
+      },
+      "src_hash": "99a8591fd20e"
+    },
+    {
+      "id": "lsn:taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The largest proboscideans",
+        "cards": [
+          {
+            "heading": "Why estimate mass",
+            "body": "The body size of proboscideans has long been of interest because mass is closely linked with biological functions. The allometric formulas proposed are not always accurate: extinct animals often had different body proportions, and some lie outside the size range of living samples."
+          },
+          {
+            "heading": "Method",
+            "body": "The mass of many extinct proboscideans was calculated by graphic double integration. This is a volumetric method based on technical reconstructions from photographs, measurements and comparative anatomy of living forms. The method was tested on living elephants with high accuracy."
+          },
+          {
+            "heading": "Record holders",
+            "body": "Equations were developed for skeletal shoulder height, many published values were recalculated, and mass equations from height were made for several living and extinct species. Some of the largest proboscideans, *Mammut borsoni* and *Palaeoloxodon namadicus*, reached and surpassed the size of the largest indricotheres. So the largest land mammal that ever existed apparently belongs to the order Proboscidea."
+          }
+        ]
+      },
+      "src_hash": "559cd7ab1c14"
+    },
+    {
+      "id": "ex:tax-lar-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which method did Larramendi use to calculate the mass of extinct proboscideans?",
+        "options": [
+          "Graphic double integration: a volumetric method from reconstructions",
+          "Only regression from foot circumference",
+          "Weighing the skeletons",
+          "Measuring skull volume"
+        ],
+        "explanation": "Mass was calculated by graphic double integration, a volumetric method based on reconstructions.",
+        "option_notes": [
+          null,
+          "The author considers such formulas not always accurate.",
+          "Skeletons were not weighed; mass was calculated.",
+          "Skull volume is not mentioned."
+        ]
+      },
+      "src_hash": "84c9375395b3"
+    },
+    {
+      "id": "ex:tax-lar-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two proboscidean species reached and surpassed the size of the largest indricotheres?",
+        "options": [
+          "Mammut borsoni and Palaeoloxodon namadicus",
+          "Mammuthus primigenius and Mammut americanum",
+          "Deinotherium giganteum and Eritherium azzouzorum",
+          "Elephas maximus and Loxodonta africana"
+        ],
+        "explanation": "Mammut borsoni and Palaeoloxodon namadicus reached and surpassed the size of the largest indricotheres.",
+        "option_notes": [
+          null,
+          "These species are not named in this role.",
+          "Eritherium is small and primitive.",
+          "Living elephants are markedly smaller."
+        ]
+      },
+      "src_hash": "fe57c97fc3e5"
+    },
+    {
+      "id": "ex:tax-lar-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the author, to which order does the largest land mammal that ever existed belong?",
+        "options": [
+          "Odd-toed ungulates (indricotheres)",
+          "Proboscideans (Proboscidea)",
+          "Cetaceans",
+          "Carnivorans"
+        ],
+        "explanation": "The largest land mammal apparently belongs to the order Proboscidea.",
+        "option_notes": [
+          "This was the earlier view; indricotheres proved not to be the largest.",
+          null,
+          "These are not land animals.",
+          "There is no such conclusion."
+        ]
+      },
+      "src_hash": "db3820ec8e3c"
+    },
+    {
+      "id": "lsn:taxonomy/palaeoloxodon-evolution-and-gigantism-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Cranial biomechanics of the parieto-occipital crest (POC)…",
+        "cards": [
+          {
+            "heading": "1. Cranial biomechanics of the parieto-occipital crest (POC)",
+            "body": "### Origin and architecture of the parieto-occipital crest\nThe hallmark of adult males of the genus **Palaeoloxodon** is a unique bony structure at the top of the skull, the **parieto-occipital crest (*POC*)**. It is a massive bony visor overhanging the frontal plane of the skull.\n\n* **Why the POC developed:** in adult male palaeoloxodons the tusks were almost straight, little curved, and reached a record **4.0–4.5 metres** with each tusk weighing over **100–150 kg**.\n* **Biomechanical lever:** the huge forward projection of tusk mass created an enormous tipping moment on the neck.\n* **Anchoring the nuchal ligament:** the POC enlarged the attachment area of the powerful *Ligamentum nuchae* and neck muscles (*m. splenius capitis*, *m. complexus*), acting as a physical lever to hold up the head.\n\n```\n  Giant straight tusks (4.5 m, 150 kg each) ──► Tipping moment of the mass\n                                                                   │\n                                                                   ▼\n  Parieto-occipital crest (POC) forms ──► Larger anchor for Ligamentum nuchae\n```"
+          },
+          {
+            "heading": "2. Record gigantism of continental forms: P. namadicus and P. antiquus",
+            "body": "### Absolute titans of the land palaeofauna (Larramendi, 2016)\nContinental species of *Palaeoloxodon* reached the greatest measurements of any known land mammal in Earth's history.\n\n1. **The Asian giant Palaeoloxodon namadicus (Pleistocene of India):**\n   * *Height at the withers:* **5.0–5.2 metres**.\n   * *Body mass:* by Larramendi's 3D modelling (2016), an adult male (specimen Sagauni II) reached **18–22 tonnes**.\n   * *Comparison:* *P. namadicus* outweighed the giant indricothere (*Paraceratherium*, ~17 t) and the steppe mammoth (*Mammuthus trogontherii*, ~14.3 t).\n2. **The European straight-tusked elephant Palaeoloxodon antiquus:**\n   * Lived in the broadleaf forests of Europe during Pleistocene interglacials.\n   * Males stood **4.0–4.2 metres** at the withers and weighed **13–15 tonnes**.\n\n| Palaeoloxodon species | Range | Height at the withers (males) | Mass reconstruction (Larramendi) |\n| :--- | :--- | :--- | :--- |\n| **Palaeoloxodon namadicus** | India / South Asia | **5.0–5.2 m** | **18.0–22.0 tonnes** (largest land species) |\n| **Palaeoloxodon antiquus** | Europe / Middle East | **4.0–4.2 m** | **13.0–15.0 tonnes** |\n| **Palaeoloxodon falconeri** | Sicily and Malta | **0.8–0.9 m** | **100–170 kg** (island dwarf) |"
+          },
+          {
+            "heading": "3. Evolution of insular dwarfism and paedomorphosis of P. falconeri",
+            "body": "### Foster's ecological rule and the paedomorphic skull of the dwarf (Palombo 2003, Herridge 2010)\nDuring Pleistocene interglacials, the mainland *Palaeoloxodon antiquus* settled Mediterranean islands (Sicily, Malta, Crete, Cyprus). Isolation with scarce resources and no predators triggered extreme ***insular dwarfism***.\n\n* **The Sicilian dwarf Palaeoloxodon falconeri:**\n  * *Scale of reduction:* shoulder height fell to **80–90 cm** and mass to **100–170 kg** (a mass reduction of **>98.5%** from the mainland ancestor).\n  * *Loss of the POC and paedomorphosis:* with tusks reduced to 30-centimetre rods, the crest was no longer needed. The skull of *P. falconeri* kept juvenile, rounded proportions with a huge relative brain cavity.\n  * *Encephalisation and locomotion:* the encephalisation quotient (EQ) rose **3.5–4.2 times**. The skeleton showed fusion of ulna and radius (*zeugopodial fusion*) for agile movement over the mountain rocks of Sicily.\n\n[PALEONTOLOGICAL GUIDANCE]\n**Criterion of insular dwarfism in proboscideans:**\nInsular dwarfism in Proboscidea is not rickets or disease. It is genetically determined paedomorphic heterochrony with a high encephalisation quotient (EQ) and changed joint angles for semi-plantigrade walking over rugged ground."
+          }
+        ]
+      },
+      "src_hash": "db5602735c4d"
+    },
+    {
+      "id": "ex:step-8-41-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What main biomechanical function does the parieto-occipital crest (POC) serve in the skull of giant continental palaeoloxodons (Palaeoloxodon antiquus and P. namadicus)?",
+        "options": [
+          "Enlarging the attachment of the nuchal ligament (Ligamentum nuchae) and neck muscles to offset the mass of 4.5-metre tusks",
+          "Storing water to survive in desert",
+          "Cooling the brain like a radiator",
+          "Protecting the eyes from attacks of large sabre-toothed cats"
+        ],
+        "explanation": "The bony POC served as a mechanical lever for attaching the nuchal ligament and neck muscles holding the heavy head with 4.5-metre straight tusks.",
+        "option_notes": [
+          null,
+          "Wrong! The crest consisted of air-filled bone and was not a water reservoir.",
+          "Wrong! The main function of the POC was the mechanics of holding the tusks, not thermoregulation.",
+          "Wrong! The crest is at the top of the back of the head and does not protect the eyes from predators."
+        ]
+      },
+      "src_hash": "6a2b7622746b"
+    },
+    {
+      "id": "ex:step-8-41-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Palaeontology simulator: analysing a fossil skull from Spinagallo Cave (Sicily)",
+        "situation": "An adult elephant skull only 35 cm high is found in Spinagallo Cave. It is rounded, completely lacks the parieto-occipital crest (POC), and the brain cavity is proportionally huge. A researcher says it is the skull of a sick newborn calf of the mainland Palaeoloxodon antiquus. What is the correct scientific conclusion?",
+        "options": [
+          {
+            "text": "Agree with the researcher: the absence of the POC and small size prove it is a newborn calf",
+            "feedback": "Mistake! The completely worn M3 molars show that this was an old adult."
+          },
+          {
+            "text": "Disprove it! This is an adult of the island dwarf Palaeoloxodon falconeri: the absence of the POC comes from paedomorphic retention of juvenile skull proportions and reduced tusks",
+            "feedback": "Scientifically correct! Adult P. falconeri keep juvenile skull proportions without a POC because of reduced tusk mass and the rule of island dwarfing."
+          }
+        ]
+      },
+      "src_hash": "2a0e06db32ca"
+    },
+    {
+      "id": "lsn:taxonomy/palaeoloxodon-evolution-and-gigantism-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The straight-tusked elephant: a surprise from palaeogenomes",
+        "cards": [
+          {
+            "heading": "Who palaeoloxodons are",
+            "body": "Straight-tusked elephants *Palaeoloxodon* were widespread in Eurasia in the Pleistocene. Reconstructions from morphology brought them close to Asian elephants (*Elephas maximus*), and many palaeontologists place *Palaeoloxodon* inside *Elephas*."
+          },
+          {
+            "heading": "What was done",
+            "body": "The authors extracted complete mitochondrial genomes of four and partial nuclear genomes of two fossil *P. antiquus* from two sites in Germany: Neumark-Nord and Weimar-Ehringsdorf. These finds probably date to interglacials about 120 and 244 thousand years ago."
+          },
+          {
+            "heading": "An unexpected result",
+            "body": "Analysis of nuclear and mitochondrial DNA showed that *P. antiquus* was a close relative of living African forest elephants (*Loxodonta cyclotis*). Species previously assigned to *Palaeoloxodon* are most simply explained as having split from the *Loxodonta* line, so *Loxodonta* was not confined to Africa. The picture of elephant evolution needs substantial revision."
+          }
+        ]
+      },
+      "src_hash": "e87018e62e46"
+    },
+    {
+      "id": "ex:tax-meyer-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "With whom did morphological reconstructions group palaeoloxodons before the palaeogenomic work?",
+        "options": [
+          "With African forest elephants",
+          "With Asian elephants (Elephas maximus)",
+          "With mammoths",
+          "With mastodons"
+        ],
+        "explanation": "By morphology palaeoloxodons were grouped with Asian elephants, and many palaeontologists place Palaeoloxodon inside Elephas.",
+        "option_notes": [
+          "That is the result of palaeogenomic work, not of the earlier reconstructions.",
+          null,
+          "The abstract does not give such a grouping.",
+          "The abstract does not give such a grouping."
+        ]
+      },
+      "src_hash": "9ba4271c5aa1"
+    },
+    {
+      "id": "ex:tax-meyer-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Whose close relative did P. antiquus prove to be by nuclear and mitochondrial DNA (Meyer and co-authors, 2017)?",
+        "options": [
+          "Living African forest elephants",
+          "Asian elephants",
+          "Woolly mammoths",
+          "American mastodons"
+        ],
+        "explanation": "DNA showed that P. antiquus was a close relative of African forest elephants (Loxodonta cyclotis).",
+        "option_notes": [
+          null,
+          "That is the earlier morphological view.",
+          "The abstract does not name a close relationship with mammoths.",
+          "The abstract does not name a close relationship with mastodons."
+        ]
+      },
+      "src_hash": "62037359ec52"
+    },
+    {
+      "id": "ex:tax-meyer-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What follows from the result of Meyer and co-authors for the genus Loxodonta?",
+        "options": [
+          "Loxodonta was not confined to Africa: species previously assigned to Palaeoloxodon split from its line",
+          "Loxodonta died out in the Pleistocene",
+          "Loxodonta arose from Elephas",
+          "Loxodonta never left Africa"
+        ],
+        "explanation": "Species previously assigned to Palaeoloxodon are most simply explained as having split from the Loxodonta line: it was not confined to Africa.",
+        "option_notes": [
+          null,
+          "There is no such conclusion.",
+          "The conclusion is the reverse: palaeoloxodons split from Loxodonta.",
+          "The authors state the opposite."
+        ]
+      },
+      "src_hash": "33ec13ee70c4"
+    },
+    {
+      "id": "lsn:taxonomy/palaeoloxodon-evolution-and-gigantism-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-early-evolution-and-stem-groups-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. The oldest proboscidean Eritherium azouzorum (Gheerbrant 2009) and the Palaeocene start…",
+        "cards": [
+          {
+            "heading": "1. The oldest proboscidean Eritherium azouzorum (Gheerbrant 2009) and the Palaeocene start",
+            "body": "### The discovery of Eritherium azouzorum and the founding of Proboscidea\n*Phosphatherium* (56 million years) was long considered the oldest proboscidean, but in 2009 *Emmanuel Gheerbrant* described remains of **Eritherium azouzorum** from Palaeocene phosphate deposits of the Ouled Abdoun basin (Morocco, **~60 million years** old).\n\n* **Profile of Eritherium:**\n  * *Body mass:* only **4–5 kg** (the size of a large hare or hyrax).\n  * *No trunk:* the animal had no trunk; soft tissue of the snout formed a mobile upper lip.\n  * *Dental formula:* kept the primitive eutherian formula with signs of early bunolophodonty.\n* **Evolutionary significance:** Eritherium shows that the proboscidean stem was founded in Africa soon after the Cretaceous-Palaeogene extinction ($K-Pg$ boundary, 66 million years), separating proboscideans from the common clade **Afrotheria**.\n\n```\n  Clade Afrotheria (66 million years) ──► Eritherium azouzorum (~60 million years, 4–5 kg)\n                                                       │\n                                                       ▼\n Phosphatherium escuilliei (56 million years) ──► Numidotherium ──► Moeritherium\n```"
+          },
+          {
+            "heading": "2. The semi-aquatic Moeritherium trigodon and adaptations to the Eocene ecotone",
+            "body": "### Morphology and ecology of Moeritheriidae\nIn the middle and late Eocene (~37–35 million years) a specialised side branch formed in North Africa (Fayum formation, Egypt): **Moeritherium trigodon**.\n\n1. **Build and adaptation to water:** body mass was **200–300 kg**, the body barrel-shaped with short columnar limbs, like living pygmy hippos.\n2. **Start of incisor enlargement:** the second pair of upper and lower incisors ($I_2$) grew larger, forming the first short tusk-like incisors with continuous growth.\n3. **Isotope profile ($delta^{18}O$):** oxygen isotope ratios of tooth enamel confirmed a semi-aquatic life of Moeritherium feeding on fresh-water plants.\n\n| Morphological marker | Eritherium (~60 million years) | Phosphatherium (~56 million years) | Moeritherium (~37 million years) |\n| :--- | :--- | :--- | :--- |\n| **Body mass** | 4–5 kg | 10–15 kg | 200–300 kg |\n| **Molar structure** | Bunodont | Beginnings of lophodonty | Two-ridged (bilophodont) |\n| **Second incisors ($I_2$)** | Slightly enlarged | Enlarged, tilted forward | Incipient tusks |\n| **Ecological niche** | Terrestrial open feeder | Terrestrial forest feeder | Semi-aquatic (fresh water) |"
+          },
+          {
+            "heading": "3. The Afrotheria family tree and the development of lophodonty",
+            "body": "### Molecular and palaeontological synthesis of the clade Paenungulata\nThe order Proboscidea belongs to the superclade **Afrotheria** and the monophyletic group **Paenungulata** together with sirenians (*Sirenia*) and hyraxes (*Hyracoidea*).\n\n* **Molar transition to lophodonty:** the main advance of proboscideans was the fusion of separate molar cusps (bunodonty) into cross ridges of enamel (**lophs**), needed to grind tough plant matter.\n* **The mandibular symphysis:** in *Numidotherium* and *Barytherium* the symphysis lengthened with protruding incisors that served as a \"scoop\" for cutting swamp plants.\n\n[PALEONTOLOGICAL GUIDANCE]\n**Diagnostic key of basal proboscideans:**\nWhen identifying Palaeogene mammal remains, membership of Proboscidea is determined not by tusks or trunk but by the specific shift of $I_2$, reduction of $I_1$ and the first enamel ridges (lophs) on molars $M_1-M_3$."
+          }
+        ]
+      },
+      "src_hash": "21e99f5d7371"
+    },
+    {
+      "id": "ex:step-8-37-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Palaeontology simulator: attributing a fossil skull from the Eocene of Fayum",
+        "situation": "A skull of about 15 kg is found at a dig. It lacks the nasal notch for a trunk, but the second upper incisors (I₂) are enlarged and point down and forward, and the molars have two clear cross ridges (bilophodonty). A researcher says it is the oldest woolly mammoth. What is the correct scientific attribution?",
+        "options": [
+          {
+            "text": "Agree: enlarged incisors prove it belongs to mammoths of the genus Mammuthus",
+            "feedback": "Mistake! Mammoths appeared only in the Pliocene (about 5 million years ago) and had giant spiral tusks and many-plated molars."
+          },
+          {
+            "text": "Disprove it! The combination of bilophodonty, no nasal shift for a trunk and moderate I₂ points to a semi-aquatic basal proboscidean of the genus Moeritherium",
+            "feedback": "Scientifically correct! Bilophodonty and incipient I₂ without a trunk shift are the classic diagnosis of Moeritheriidae."
+          }
+        ]
+      },
+      "src_hash": "5f2f9b3fee36"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-early-evolution-and-stem-groups-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Eritherium: the oldest relative of elephants",
+        "cards": [
+          {
+            "heading": "The start of the story",
+            "body": "Elephants are the only living members of the proboscideans (Proboscidea), once a diverse order of mammals. Its history was thought to begin with *Phosphatherium*, 55 million years old."
+          },
+          {
+            "heading": "The find",
+            "body": "*Eritherium azzouzorum*, the oldest and most primitive relative of elephants, was described from the early late Palaeocene of Morocco, about 60 million years old. It is one of the oldest known members of the living placental orders. It is very primitive and resembles a condylarth."
+          },
+          {
+            "heading": "What it shows",
+            "body": "Eritherium gives the first dental evidence of resemblance between proboscideans and African ungulates (paenungulates), and also louisinids and early elephant shrews. It illustrates the origin of the elephant order at a previously unknown primitive stage among paenungulates and \"ungulates\"."
+          },
+          {
+            "heading": "Rapid radiation",
+            "body": "The primitive structure of Eritherium suggests a recent and rapid radiation of paenungulates after the Cretaceous-Palaeogene boundary, probably helped by early endemic African palaeoecosystems. The find gives a new old calibration point for the placental tree and supports the idea of an explosive placental radiation."
+          }
+        ]
+      },
+      "src_hash": "e2420b141474"
+    },
+    {
+      "id": "ex:step-8-37-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which oldest and most primitive relative of elephants did Gheerbrant (2009) describe from late Palaeocene deposits of Morocco about 60 million years old?",
+        "options": [
+          "Eritherium azzouzorum",
+          "Deinotherium giganteum",
+          "Moeritherium lyonsi",
+          "Gomphotherium angustidens"
+        ],
+        "explanation": "It is Eritherium (Eritherium azzouzorum), the oldest and most primitive known relative of elephants.",
+        "option_notes": [
+          null,
+          "Deinotheres appeared much later and are not primitive.",
+          "Moeritherium is known from the Eocene; it is younger.",
+          "Gomphotheres are a Miocene group."
+        ]
+      },
+      "src_hash": "c1b9e85485a8"
+    },
+    {
+      "id": "ex:tax-eri-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Gheerbrant, what does the primitive structure of Eritherium suggest?",
+        "options": [
+          "A slow radiation of proboscideans already in the Cretaceous",
+          "A recent and rapid radiation of paenungulates after the Cretaceous-Palaeogene boundary",
+          "An origin of proboscideans from marine mammals",
+          "That proboscideans arose later than all other ungulates"
+        ],
+        "explanation": "The primitive structure suggests a recent and rapid radiation of paenungulates after the Cretaceous-Palaeogene boundary.",
+        "option_notes": [
+          "The radiation was rapid and after the Cretaceous boundary.",
+          null,
+          "The abstract says nothing about this.",
+          "This is not connected with the author's conclusion."
+        ]
+      },
+      "src_hash": "363782466dd0"
+    },
+    {
+      "id": "ex:tax-eri-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the teeth of Eritherium show about the relationships of proboscideans?",
+        "options": [
+          "Resemblance of proboscideans to African ungulates (paenungulates)",
+          "Relationship of proboscideans with cetaceans",
+          "Origin of proboscideans from carnivorans",
+          "Closeness of proboscideans to primates"
+        ],
+        "explanation": "Eritherium gives the first dental evidence of resemblance between proboscideans and African ungulates (paenungulates).",
+        "option_notes": [
+          null,
+          "The author draws no such conclusion.",
+          "The author draws no such conclusion.",
+          "The author draws no such conclusion."
+        ]
+      },
+      "src_hash": "c4e60672ad56"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-early-evolution-and-stem-groups-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-evolution-and-phylogeny-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "1. Basal Palaeogene radiation of Afrotheria and stem groups",
+        "cards": [
+          {
+            "heading": "1. Basal Palaeogene radiation of Afrotheria and stem groups",
+            "body": "### The Palaeocene source and phylogeny of Paenungulata\nThe order **Proboscidea** belongs to the ancient supercohort **Afrotheria** (with sirenians *Sirenia*, hyraxes *Hyracoidea* and aardvarks). The stem group *Paenungulata* took shape on the isolated Afro-Arabian continent in the late Palaeocene (~60 million years ago).\n\n* **Eritherium azzouzorum (~60 Ma, Morocco):** the oldest known member of the order. Body mass was only **5–6 kg**, shoulder height **~20 cm**. The dentition kept the full formula of higher Eurasian mammals but showed early enlargement of incisors I₁/i₁.\n* **Phosphatherium escuilliei (~55 Ma, Ypresian):** mass **~10–17 kg**, height **~30 cm**. The first true **lophodonty** (cross ridges on molars: protolophs and metalophs), with canines kept and no diastema.\n* **Numidotherium koholense (~46 Ma, Algeria):** a strong leap in biomass to **250–300 kg** (height **~90–100 cm**). Skull restructuring: the occiput rises above the occlusal plane, **pneumatisation of the diploë** begins, canines and P¹/p¹ are lost and a diastema forms.\n\n```\n  Eritherium (5–6 kg, Palaeocene) ──► Phosphatherium (15 kg, lophodonty)\n                                             │\n                                             ▼\n  Numidotherium (300 kg, Eocene) ──► Diploë pneumatisation + diastema\n```"
+          },
+          {
+            "heading": "2. The Miocene breakthrough: the Proboscidean Datum Event and four-tusked forms",
+            "body": "### The Proboscidean Datum Event (19–17 Ma) and the settling of Eurasia\nAt the start of the early Miocene the closing of the Afro-Arabian and Eurasian plates formed a land bridge (the \"Gomphotherium Landbridge\"), starting a grand dispersal of proboscideans, the **Proboscidean Datum Event**.\n\n```\n Afro-Arabian isolate (60–20 Ma) ──► Land bridge (19–17 Ma)\n                                                           │\n                                                           ▼\n Migration of Gomphotherium and Amebelodon ──► Settling of Eurasia and North America\n```\n\n* **Family Gomphotheriidae (bunodont mastodons):** kept four tusks (*tetrabelodonty*). Lower tusks were oval in section, and molars developed a trilophodont pattern with complex *trefoil wear patterns*.\n* **Subfamily Amebelodontinae (\"shovel-tuskers\"):** the genera *Platybelodon* and *Amebelodon* turned the lower jaw and lower incisors into a flat shovel with parallel *dentinal rods* for cutting tough waterside plants.\n* **Family Deinotheriidae (*Deinotherium*):** a separate branch with *down-turned lower tusks*, no upper tusks at all and vertical tooth replacement."
+          },
+          {
+            "heading": "3. Transition to Elephantidae: short faces and high crowns",
+            "body": "### Evolution of true elephants and a phylogenetic triumph\nIn the late Miocene (~7–6 Ma) the family **Elephantidae** arose from tetralophodont gomphotheres (*Tetralophodon/Primelephas*).\n\n* ***Brevirostrine mutation:*** shortening of the long mandibular symphysis and complete loss of lower tusks. The head's centre of mass shifted towards the occipital joint, freeing the trunk as the only grasping organ.\n* **High crowns and plates:** molars replaced low cusps with tall vertical enamel plates (*lamellae*) cemented by strong tissue, which allowed feeding on abrasive grasses of C₄ savannas.\n\n| Genus / line | Time of origin | Key apomorphy | Fate of the line |\n| :--- | :--- | :--- | :--- |\n| **Loxodonta** | Late Miocene (~6 Ma) | Diamond-shaped enamel loops, 10–14 plates on M3 | Living African elephants (*L. africana*, *L. cyclotis*). |\n| **Elephas** | Late Miocene (~5.5 Ma) | Parallel compressed plates, 16–20 plates on M3 | The Asian elephant (*E. maximus*). |\n| **Mammuthus** | Pliocene (~4–3 Ma) | Very many plates (up to 26–30 on M3), thin enamel | Extinct in the late Pleistocene. |\n| **Palaeoloxodon** | Pliocene (~4 Ma) | Parieto-occipital crest (TOR), gigantism and dwarfism | Extinct ~10 thousand years ago. |\n\n[CLINICAL GUIDANCE]\n**Palaeo-veterinary differentiation of mastodons and elephants:**\nWhen analysing fossil teeth, remember: mastodons (*Mammutidae*) have zygolophodont molars with deep open V-shaped valleys without cement, for cutting branches. True elephants (*Elephantidae*) have high-crowned teeth where the U-shaped valleys are completely sealed with cement, forming an abrasive grater."
+          },
+          {
+            "heading": "60 million years of evolutionary radiation",
+            "body": "### The path of the order Proboscidea\nThe proboscidean order arose about 60 million years ago in the Palaeocene of Africa.\n\n* **Early forms:** the oldest members (*Eritherium*, *Numidotherium*, *Moeritherium*) were small semi-aquatic or walking animals of 15 to 235 kg.\n* **Graviportal adaptation:** from the Oligocene and Miocene (*Deinotherium*, *Gomphotherium*), proboscideans gained upright columnar limbs to support a giant body mass.\n* **The moving tooth conveyor:** polyphyodonty (horizontal replacement of 6 sets of molars) let proboscideans use the tough grasses of savannas and steppes."
+          }
+        ]
+      },
+      "src_hash": "457d5be64313"
+    },
+    {
+      "id": "ex:step-3-20-1-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which palaeogeographic event of the early Miocene (19–17 Ma) is called the \"Proboscidean Datum Event\"?",
+        "options": [
+          "The first mass migration of gomphotheres and mastodons from Africa to Eurasia across the new Afro-Arabian land bridge",
+          "An asteroid strike that wiped out the dinosaurs and produced Eritherium",
+          "The complete extinction of mammoths on Wrangel Island",
+          "The switch from vertical tooth replacement to a horizontal conveyor in Moeritherium"
+        ],
+        "explanation": "The \"Proboscidean Datum Event\" is the biostratigraphic boundary of plate closure (19–17 Ma) that opened the way for proboscideans from Afro-Arabia into Eurasia.",
+        "option_notes": [
+          null,
+          "Wrong! The dinosaurs died out 66 Ma, 47 million years before the Proboscidean Datum Event.",
+          "Wrong! The isolated extinction of mammoths on Wrangel Island happened about 4000 years ago.",
+          "Wrong! Moeritheres died out in the Oligocene and did not migrate beyond North Africa."
+        ]
+      },
+      "src_hash": "6709b3ea96b7"
+    },
+    {
+      "id": "ex:step-3-20-1-6",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "case",
+        "title": "Cladistic attribution of a fossil skull",
+        "situation": "In Miocene layers (12 Ma) a proboscidean skull is found: the lower jaw is extremely long with a pair of flat shovel-like incisors, and a molar section shows bunodont cusps without cement in the valleys. An assistant says it is the oldest member of the genus Mammuthus. What is the correct conclusion?",
+        "options": [
+          {
+            "text": "Agree with the assistant and assign the find to Mammuthus",
+            "feedback": "Mistake! Mammuthus appeared only in the Pliocene (~4–3 Ma), had a short jaw without lower tusks and high-crowned cemented molars."
+          },
+          {
+            "text": "Disprove the claim! A long jaw with shovel tusks and bunodont molars points to the family Amebelodontidae (genus Platybelodon / Amebelodon)",
+            "feedback": "Palaeontologically correct! A long symphysis with shovel incisors and bunodont molars without cement are classic synapomorphies of shovel-tusked amebelodontids."
+          }
+        ]
+      },
+      "src_hash": "c4be4e4b64cd"
+    },
+    {
+      "id": "ex:step-4-1-1-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which key dental adaptation let proboscideans switch to eating tough grasses?",
+        "options": [
+          "The appearance of permanent canines",
+          "Horizontal replacement of molars (polyphyodonty)",
+          "Complete loss of all incisors",
+          "Reduction of the enamel layer"
+        ],
+        "explanation": "The horizontal tooth conveyor (progressive movement of 6 sets of teeth) let proboscideans grind abrasive steppe grasses rich in phytoliths."
+      },
+      "src_hash": "96b807b7163c"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-evolution-and-phylogeny-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Afrotheres and paenungulates: who is related to elephants",
+        "cards": [
+          {
+            "heading": "Who is related to elephants",
+            "body": "DNA data support the monophyly of Afrotheria, which includes elephants, sirenians (dugongs and manatees), hyraxes, tenrecs, golden moles, aardvarks and elephant shrews, and also the monophyly of Paenungulata (elephants, sirenians and hyraxes)."
+          },
+          {
+            "heading": "What remained unclear",
+            "body": "Relationships among paenungulates and among non-paenungulates remained unclear. Retroposon analysis supported the monophyly of aardvarks, tenrecs and golden moles, with elephant shrews as their sister group."
+          },
+          {
+            "heading": "Three paenungulate lines",
+            "body": "For paenungulates only one informative locus could be found, but many insertions specific to each of the three lines: proboscideans, sirenians and hyraxes. Analyses by SINE insertions, nuclear sequences and morphological cladistics gave different phylogenies."
+          },
+          {
+            "heading": "Why the trees differ",
+            "body": "The authors concluded that these three lines split very quickly, within a very short evolutionary period, so ancestral polymorphism in the last common ancestor of paenungulates gives inconsistent results."
+          }
+        ]
+      },
+      "src_hash": "bd429a2c7e4c"
+    },
+    {
+      "id": "ex:tax-naf-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which groups belong to Paenungulata?",
+        "options": [
+          "Elephants, sirenians (dugongs and manatees) and hyraxes",
+          "Elephants, aardvarks and tenrecs",
+          "Elephants, golden moles and elephant shrews",
+          "Elephants, rhinos and tapirs"
+        ],
+        "explanation": "Paenungulata include elephants, sirenians and hyraxes.",
+        "option_notes": [
+          null,
+          "Aardvarks and tenrecs belong to other afrotheres, not paenungulates.",
+          "These are non-paenungulates.",
+          "Odd-toed ungulates are not part of Afrotheria."
+        ]
+      },
+      "src_hash": "52719b6f1d6c"
+    },
+    {
+      "id": "ex:tax-naf-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do different methods give different paenungulate trees (Nishihara and co-authors, 2005)?",
+        "options": [
+          "The three lines split very quickly, and ancestral polymorphism gives inconsistent results",
+          "All the methods are wrong and there are no data",
+          "Proboscideans arose from sirenians",
+          "Hyraxes are extinct and cannot be analysed"
+        ],
+        "explanation": "The three lines split very quickly, and ancestral polymorphism in the last common ancestor gives inconsistent results.",
+        "option_notes": [
+          null,
+          "There are data, but the results differ.",
+          "There is no such conclusion.",
+          "Hyraxes are a living group."
+        ]
+      },
+      "src_hash": "c2bc20235c35"
+    },
+    {
+      "id": "ex:tax-naf-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did retroposon analysis show for aardvarks, tenrecs and golden moles?",
+        "options": [
+          "It supported their monophyly, with elephant shrews as their sister group",
+          "It showed they are closest to elephants",
+          "It showed they are not related to each other",
+          "It placed them inside Paenungulata"
+        ],
+        "explanation": "Retroposon analysis supported the monophyly of aardvarks, tenrecs and golden moles; elephant shrews are their sister group.",
+        "option_notes": [
+          null,
+          "Elephants belong to another group, Paenungulata.",
+          "The analysis in fact supported their monophyly.",
+          "They are not paenungulates."
+        ]
+      },
+      "src_hash": "7488c794cd4b"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-evolution-and-phylogeny-3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephantidae: revising the tree from skulls and teeth",
+        "cards": [
+          {
+            "heading": "Why revise",
+            "body": "In 1973 Vincent Maglio published a monograph on the evolution of Elephantidae in which he cut down the more than 100 species named by Osborn in 1931. Michel Beden revised the African elephantids in 1979, and since then the systematics of the family has had little attention. With new specimens, species and refined chronology, a new analysis is needed."
+          },
+          {
+            "heading": "Noise of parallelisms",
+            "body": "Parallel evolution of skull and tooth features in all three elephant lines creates homoplastic noise in cladistic analysis. Still, new conclusions about relationships are possible."
+          },
+          {
+            "heading": "Conclusions",
+            "body": "Early *Loxodonta* and early African *Mammuthus* are almost indistinguishable by teeth. The *Elephas* line is not monophyletic; the results point to several migrations from Africa to Eurasia and possibly back. It is also proposed that *Stegotetrabelodon* leads to the *Mammuthus* line and *Primelephas* is the ancestor of *Loxodonta* and *Elephas*."
+          }
+        ]
+      },
+      "src_hash": "4ffca4511828"
+    },
+    {
+      "id": "ex:tax-todd-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Todd's analysis show about the Elephas line?",
+        "options": [
+          "It is monophyletic and the oldest",
+          "It is not monophyletic",
+          "It arose from Mammuthus",
+          "It could not be included in the analysis at all"
+        ],
+        "explanation": "The Elephas line is not monophyletic in this analysis; this fits several migrations from Africa to Eurasia.",
+        "option_notes": [
+          "The analysis showed the opposite.",
+          null,
+          "There is no such conclusion.",
+          "The line was included in the analysis."
+        ]
+      },
+      "src_hash": "84deb4a6d363"
+    },
+    {
+      "id": "ex:tax-todd-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which genus did Todd propose as the ancestor of Loxodonta and Elephas?",
+        "options": [
+          "Stegotetrabelodon",
+          "Primelephas",
+          "Mammut",
+          "Deinotherium"
+        ],
+        "explanation": "Primelephas is the ancestor of Loxodonta and Elephas, while Stegotetrabelodon leads to the Mammuthus line.",
+        "option_notes": [
+          "According to Todd, Stegotetrabelodon leads to Mammuthus.",
+          null,
+          "The mastodon is not an elephantid.",
+          "Deinotheres are a separate branch."
+        ]
+      },
+      "src_hash": "a530a03d2f6d"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-evolution-and-phylogeny-4",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Mitochondrial clocks: when elephants diverged",
+        "cards": [
+          {
+            "heading": "What was sequenced",
+            "body": "The authors determined the complete mitochondrial genome of the extinct American mastodon (*Mammut americanum*) from an Alaskan find 50 000 to 130 000 years old, extending the age range of genomic analyses by almost a whole glacial cycle. The new sequence differs markedly from previously published partial sequences; from comparison with sequences of other proboscideans the authors concluded that they had obtained the first genuine mastodon DNA sequence."
+          },
+          {
+            "heading": "The mastodon as outgroup",
+            "body": "The mastodon split from the Elephantidae line 24–28 million years ago. Using it as an outgroup, the authors inferred that the ancestors of African elephants split from the line leading to mammoths and Asian elephants about 7.6 million years ago, and mammoths and Asian elephants diverged about 6.7 million years ago."
+          },
+          {
+            "heading": "African elephants and mutation rate",
+            "body": "The nuclear genomes of African savanna and forest elephants diverged about 4.0 million years ago, which supports treating them as different species. The mitochondrial mutation rate of proboscideans has been about half that of primates for at least the last 24 million years."
+          }
+        ]
+      },
+      "src_hash": "14afab208935"
+    },
+    {
+      "id": "ex:mam-ele-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to mitogenome data (Rohland and co-authors, 2007), when did the American mastodon split from the elephantid line?",
+        "options": [
+          "About 7.6 million years ago",
+          "About 4.0 million years ago",
+          "24–28 million years ago",
+          "About 55 million years ago"
+        ],
+        "explanation": "The mastodon split from the Elephantidae line 24–28 million years ago.",
+        "option_notes": [
+          "That is when the ancestors of African elephants split from the line of mammoths and Asian elephants.",
+          "That is the divergence time of savanna and forest elephants in the nuclear genome.",
+          null,
+          "That is the age of Phosphatherium, not of the mastodon-elephantid split."
+        ]
+      },
+      "src_hash": "bd0ae7f98adb"
+    },
+    {
+      "id": "ex:mam-ele-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What role did the American mastodon play in the mitogenome analysis of elephantids (Rohland and co-authors, 2007)?",
+        "options": [
+          "It was the outgroup: it was used to date splits within elephantids, for example of African elephants from the mammoth line (about 7.6 million years ago)",
+          "It was the ancestor of all living elephants",
+          "It was the closest relative of the Asian elephant",
+          "It was excluded from the analysis because its DNA was poorly preserved"
+        ],
+        "explanation": "The mastodon served as an outgroup used to date splits within elephantids.",
+        "option_notes": [
+          null,
+          "The mastodon split from the elephantid line 24–28 million years ago; it is not an ancestor.",
+          "The closest relative of the Asian elephant is the mammoth.",
+          "The authors in fact sequenced its mitochondrial genome."
+        ]
+      },
+      "src_hash": "1c87ed355fb7"
+    },
+    {
+      "id": "ex:tax-rohland07-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the mitochondrial mutation rate of proboscideans compare with that of primates?",
+        "options": [
+          "It is about half as high in proboscideans",
+          "It is about twice as high in proboscideans",
+          "They are the same",
+          "Proboscideans have no mutations in mitochondria"
+        ],
+        "explanation": "The mitochondrial mutation rate of proboscideans is about half that of primates.",
+        "option_notes": [
+          null,
+          "The ratio is the reverse.",
+          "The rates differ.",
+          "There are mutations; they just accumulate more slowly."
+        ]
+      },
+      "src_hash": "b6b3b87b47a7"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-evolution-and-phylogeny-5",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephantids interbred: the genomic history",
+        "cards": [
+          {
+            "heading": "What was used",
+            "body": "The authors reported 14 genomes: two from the American mastodon, an extinct relative of elephantids, and 12 covering all three living and three extinct elephantid species, including a straight-tusked elephant about 120 000 years old, the Columbian mammoth and woolly mammoths."
+          },
+          {
+            "heading": "Not just a tree",
+            "body": "Earlier genetic work described elephantid evolution with simple branching trees. Here it is shown that interbreeding between species was a constant feature of elephantid evolution. The ancestry of the straight-tusked elephant has three main components: most relates to the ancestor of African elephants, the rest is a contribution of a line related to forest elephants and a line related to mammoths. Columbian and woolly mammoths also interbred."
+          },
+          {
+            "heading": "Isolation",
+            "body": "Isolation also played an important role: the data show almost complete isolation of the ancestors of African forest and savanna elephants for about 500 000 years, which strongly justifies conserving forest and savanna elephants as separate species."
+          },
+          {
+            "heading": "Nuclear DNA of 2010",
+            "body": "Analysis of 39 763 base pairs of nuclear DNA at 375 loci (savanna, forest and Asian elephants, American mastodon and woolly mammoth) showed that the Asian elephant is the closest living relative of the mammoth. Savanna and forest elephants differ in the nuclear genome no less than mammoths and Asian elephants, which are placed in different genera."
+          }
+        ]
+      },
+      "src_hash": "a3be258db215"
+    },
+    {
+      "id": "ex:tax-genom-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did elephantid genomes show about the role of interbreeding (Palkopoulou and co-authors, 2018)?",
+        "options": [
+          "Interbreeding between species was a constant feature of elephantid evolution",
+          "Elephantid species never interbred",
+          "Only living species interbred",
+          "Interbreeding was only between mammoths and mastodons"
+        ],
+        "explanation": "Interbreeding between species was a constant feature of elephantid evolution.",
+        "option_notes": [
+          null,
+          "The authors showed the opposite.",
+          "Interbreeding involved extinct species too.",
+          "The mastodon is the outgroup in these genomes, and interbreeding was among elephantids."
+        ]
+      },
+      "src_hash": "2e54f0aaf8fb"
+    },
+    {
+      "id": "ex:tax-genom-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to the genome, what main components make up the ancestry of the straight-tusked elephant (Palkopoulou and co-authors, 2018)?",
+        "options": [
+          "Only the forest elephant line",
+          "Three components: the ancestor of African elephants (most), a forest elephant line and a mammoth line",
+          "Only the Asian elephant line",
+          "Two components: mammoths and mastodons"
+        ],
+        "explanation": "The straight-tusked elephant has three main components: most relates to the ancestor of African elephants, the rest comes from forest elephant and mammoth lines.",
+        "option_notes": [
+          "This is only one of the three components.",
+          null,
+          "Asian elephants are not named among the components.",
+          "The mastodon is not among the components."
+        ]
+      },
+      "src_hash": "a9d5bc4814f5"
+    },
+    {
+      "id": "ex:tax-genom-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who is the closest living relative of the mammoth by nuclear DNA (Rohland and co-authors, 2010)?",
+        "options": [
+          "The savanna elephant",
+          "The forest elephant",
+          "The Asian elephant",
+          "The American mastodon"
+        ],
+        "explanation": "By the nuclear genome, the Asian elephant is the closest living relative of the mammoth.",
+        "option_notes": [
+          "African elephants are a more distant line.",
+          "African elephants are a more distant line.",
+          null,
+          "The mastodon is extinct and serves as the outgroup."
+        ]
+      },
+      "src_hash": "01855b075b49"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-evolution-and-phylogeny-terms",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Terms"
+      },
+      "src_hash": "e82d33a22df6"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-paleontology-and-trunk-evolution-1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 1–4"
+      },
+      "src_hash": "3e821a08163f"
+    },
+    {
+      "id": "ex:prob-evol-01",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which features of a fossil proboscidean skull reliably indicate a developed muscular trunk?",
+        "options": [
+          "Complete ossification of the nasal septum and nasal bones extending far forward beyond the incisors",
+          "Backward and upward retraction of the external nasal opening, reduction of the nasal bones and enlargement of the infraorbital foramen (*foramen infraorbitale*)",
+          "Fusion of the zygomatic arch with the lower jaw and reduction of the premaxillae",
+          "An unpaired horn-like outgrowth on the frontal bone to support soft tissue"
+        ],
+        "explanation": "Developing a massive muscular hydrostat of a trunk requires freeing the front of the face (the bony nasal opening moving back and up towards the orbits) and strong sensory supply by the maxillary branch of the trigeminal nerve through a much widened infraorbital foramen."
+      },
+      "src_hash": "b2707291fd62"
+    },
+    {
+      "id": "ex:prob-evol-02",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What type of nose-lip apparatus is reconstructed for the basal Eocene proboscidean *Moeritherium* from the position of its nasal bones?",
+        "options": [
+          "A mobile muscular upper lip or a short tapir-like proboscis, but not yet a long hanging trunk",
+          "A fully formed two-metre trunk with two symmetrical grasping fingers",
+          "A hard keratinised beak without a mobile upper lip",
+          "No nasal cavity because of a switch to gill breathing"
+        ],
+        "explanation": "In *Moeritherium* the nasal bones are not yet reduced and project forward, and the nasal opening is subterminal. This points to the first stage of trunk evolution: a mobile upper lip or short proboscis for grasping waterside plants."
+      },
+      "src_hash": "64a8726554d5"
+    },
+    {
+      "id": "ex:prob-evol-03",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What biomechanical link joined increasing body height, shortening of the neck and lengthening of the trunk in the evolution of Neogene Proboscidea?",
+        "options": [
+          "The trunk formed only for swimming at great depth, and the legs lengthened secondarily",
+          "Greater skull mass with tusks required a very short neck lever, so an animal standing high on pillar-like limbs could no longer reach the ground and water with its mouth without a trunk",
+          "The neck shortened through loss of four cervical vertebrae, offset by growth of the nasal bone",
+          "The trunk developed as an echolocation organ before body size began to increase"
+        ],
+        "explanation": "To hold a heavy skull with large tusks and massive molars, the proboscidean neck became very short and compact (although it kept 7 cervical vertebrae). With graviportal gigantism and long limbs, the only way to reach food on the ground and water was to lengthen the nose-lip complex into a trunk."
+      },
+      "src_hash": "35d4afc664bc"
+    },
+    {
+      "id": "ex:prob-evol-04",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "From which embryonic and muscular structures of the mammalian head did the muscular hydrostat of the trunk form, and which cranial nerve supplies its movement?",
+        "options": [
+          "From the chewing muscles (*m. masseter* and *m. temporalis*), supplied by the mandibular branch of the trigeminal nerve (CN V)",
+          "From the muscles of the tongue and hyoid apparatus, supplied by the hypoglossal nerve (CN XII)",
+          "From fused facial muscles of the upper lip and nose (including *m. levator nasolabialis* and *m. orbicularis oris*), with motor supply from the facial nerve (CN VII)",
+          "From modified smooth muscle of the pharynx with autonomic sympathetic supply"
+        ],
+        "explanation": "The trunk is a fused and enlarged nose and upper lip without a bony skeleton. Its longitudinal, radial and spiral bundles are derivatives of facial muscle: motor control comes from the facial nerve (pair VII), and rich touch sensation from the infraorbital branch of the trigeminal nerve (pair V)."
+      },
+      "src_hash": "9ece7bb29360"
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-paleontology-and-trunk-evolution-2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Questions 5–8"
+      },
+      "src_hash": "c35dc4a1f9a8"
+    },
+    {
+      "id": "ex:prob-evol-05",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What typical morphology of the trunk tip do frozen mummies of the woolly mammoth (*Mammuthus primigenius*) show?",
+        "options": [
+          "A long dorsal finger combined with a broad ventral flap (a \"mitten-like\" valve) for grasping tufts of tundra-steppe grass and snow",
+          "Two identical narrow fingers above and below, as in the African forest elephant",
+          "Three symmetrical cartilage hooks around the nostrils",
+          "No finger-like outgrowths at all: a smooth cylindrical end"
+        ],
+        "explanation": "Well-preserved trunks of *Mammuthus primigenius* from permafrost show a long dorsal finger and a broad ventral lip or flap forming a working \"mitten cup\", handy for plucking dry low vegetation and scooping snow."
+      },
+      "src_hash": "5175fc61a370"
+    },
+    {
+      "id": "ex:prob-evol-06",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How was the structure of proboscidean cheek teeth remodelled as open grass steppes spread in the Miocene and Pliocene?",
+        "options": [
+          "The number of plates fell and there was a gradual return to cusped omnivorous crowns",
+          "Crown height increased (hypsodonty), the number of transverse enamel plates (lamellae) rose, and the gaps between them filled with a thick layer of cement",
+          "The enamel layer vanished completely, replaced by horny graters",
+          "The cheek teeth fused into one continuous bony plate along the whole jaw"
+        ],
+        "explanation": "The switch from soft forest leaves to abrasive grasses with silica phytoliths and soil dust required much more wear-resistant teeth: crowns became high (hypsodont), the number of enamel plates on the last molar (M3) rose from a few cusps in ancestors to 20–30 plates in advanced mammoths, and cement bound them into one rasp."
+      },
+      "src_hash": "6ed2d88e522d"
+    },
+    {
+      "id": "ex:prob-evol-07",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What evolutionary significance for the trunk did brevirostry have: the sharp shortening of the mandibular symphysis and loss of lower tusks in ancestors of Elephantidae?",
+        "options": [
+          "A lighter skull let elephants switch to a bounding run",
+          "The disappearance of the long chin trough freed space under the base of the trunk, letting it move freely straight down and sideways",
+          "Brevirostry closed the mouth, making mouth breathing impossible even under exertion",
+          "The lower jaw lost the jaw joint and became immobile"
+        ],
+        "explanation": "In long-jawed gomphotheres (*Gomphotherium*, *Platybelodon*), the long mandibular symphysis with lower tusks served as a support and limit from below. Shortening the lower jaw freed the trunk from its bony base, turning it into a fully independent manipulator with 360° reach."
+      },
+      "src_hash": "ead0989ef8fd"
+    },
+    {
+      "id": "ex:prob-evol-08",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does an elephant's trunk draw up water and carry it to the mouth (about 8–10 litres at a time) without letting it into the lungs?",
+        "options": [
+          "The animal swallows water through the trunk straight into the oesophagus by peristalsis of the nasal walls",
+          "Radial muscles widen the nasal passages, creating suction, while the nasopharyngeal valve and soft palate seal off the larynx, and then the water is blown into the mouth",
+          "Water seeps through skin pores at the trunk tip by osmosis",
+          "The elephant first raises pressure in the pleural cavity and then squeezes out air"
+        ],
+        "explanation": "The trunk works as a high-volume muscular pump: relaxing the longitudinal and contracting the radial muscle bundles widens the paired nasal passages, drawing in up to 8–10 L of water. A pharyngeal barrier (epiglottis against soft palate) reliably protects the trachea while the elephant brings the trunk tip to the mouth and blows out the water."
+      },
+      "src_hash": "71ca62c21288"
+    },
+    {
+      "id": "tm:step-8-40-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Zygolophodonty",
+        "definition": "Molar type of Mammutidae with sharp V-shaped cross ridges without cement for cutting branches and needles."
+      },
+      "src_hash": "c022baa1d111"
+    },
+    {
+      "id": "tm:step-8-40-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Vertical Tooth Replacement",
+        "definition": "Primitive vertical tooth replacement of Deinotheriidae, with all cheek teeth in the jaw at once."
+      },
+      "src_hash": "c70fe1a3a2ca"
+    },
+    {
+      "id": "tm:step-8-40-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Mammut americanum",
+        "definition": "The American mastodon, a Pleistocene forest proboscidean of North America with a squat stocky skeleton."
+      },
+      "src_hash": "69261909b283"
+    },
+    {
+      "id": "tm:step-8-40-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Deinotherium giganteum",
+        "definition": "A giant Miocene proboscidean of Eurasia (shoulder height up to 4.0 m, weight up to 12 t) with down-curved lower incisors."
+      },
+      "src_hash": "55f011002853"
+    },
+    {
+      "id": "tm:step-8-38-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Gomphothere Land Bridge",
+        "definition": "The land bridge between Africa and Eurasia (~19–18 million years) that started the global spread of Proboscidea."
+      },
+      "src_hash": "6d993c336d19"
+    },
+    {
+      "id": "tm:step-8-38-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Hypsodonty",
+        "definition": "High-crowned teeth with thick cement for grinding tough steppe grasses (C₄ vegetation)."
+      },
+      "src_hash": "00b1f9fb5787"
+    },
+    {
+      "id": "tm:step-8-38-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Trilophodonty",
+        "definition": "Molar structure with 3 transverse enamel ridges, typical of basal Miocene gomphotheres."
+      },
+      "src_hash": "38e1a4bc4eaa"
+    },
+    {
+      "id": "tm:step-8-38-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Graviportal skeleton",
+        "definition": "Pillar-like limb anatomy for efficiently holding a giant body mass without wasting energy."
+      },
+      "src_hash": "95def98ddc66"
+    },
+    {
+      "id": "tm:step-8-42-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Mammuthus primigenius",
+        "definition": "The woolly mammoth, a Pleistocene species adapted to tundra-steppe cold with thin-plated molars and hair."
+      },
+      "src_hash": "54e4172f4a97"
+    },
+    {
+      "id": "tm:step-8-42-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Genomic Meltdown",
+        "definition": "Accumulation of harmful mutations and fixation of DNA defects in isolated inbred populations."
+      },
+      "src_hash": "f786a8c3f03d"
+    },
+    {
+      "id": "tm:step-8-42-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Modified mammoth haemoglobin",
+        "definition": "A mutant form of mammoth haemoglobin that releases oxygen efficiently to cold limb tissues."
+      },
+      "src_hash": "2b396d866b2f"
+    },
+    {
+      "id": "tm:step-8-42-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "M. primigenius vrangeliensis",
+        "definition": "A relict isolated dwarf form of mammoth from Wrangel Island, extinct about 3750 years ago."
+      },
+      "src_hash": "fa0f3fd46eee"
+    },
+    {
+      "id": "tm:step-8-41-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Parieto-Occipital Crest (POC)",
+        "definition": "An enlarged bony crest of the Palaeoloxodon skull that anchors the nuchal ligament."
+      },
+      "src_hash": "50ade243d1e2"
+    },
+    {
+      "id": "tm:step-8-41-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Palaeoloxodon namadicus",
+        "definition": "The largest land mammal in Earth's history (height >5.0 m, mass 18–22 tonnes)."
+      },
+      "src_hash": "b14036531676"
+    },
+    {
+      "id": "tm:step-8-41-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Palaeoloxodon falconeri",
+        "definition": "The Sicilian dwarf elephant (height 80–90 cm, mass 100–170 kg) with a paedomorphic skull and raised EQ."
+      },
+      "src_hash": "fe1cc4b8b5ae"
+    },
+    {
+      "id": "tm:step-8-41-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Zeugopodial Fusion",
+        "definition": "Fusion of radius and ulna in island dwarfs as an adaptation to moving over rocks."
+      },
+      "src_hash": "cfab33e86dd6"
+    },
+    {
+      "id": "tm:step-8-37-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Eritherium azouzorum",
+        "definition": "The oldest known member of Proboscidea (Palaeocene, ~60 million years, Morocco, mass 4–5 kg)."
+      },
+      "src_hash": "43ce33d05bc0"
+    },
+    {
+      "id": "tm:step-8-37-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Moeritherium",
+        "definition": "A semi-aquatic Eocene proboscidean (200–300 kg) with incipient tusk-like I₂ incisors."
+      },
+      "src_hash": "87883c68ee81"
+    },
+    {
+      "id": "tm:step-8-37-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Bilophodonty",
+        "definition": "Molar structure with two transverse enamel ridges for efficient grinding of plants."
+      },
+      "src_hash": "5e60ce1aac23"
+    },
+    {
+      "id": "tm:step-8-37-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Afrotheria / Paenungulata",
+        "definition": "A macro-clade of mammals of African origin uniting proboscideans, sirenians and hyraxes."
+      },
+      "src_hash": "13e68b280305"
+    },
+    {
+      "id": "tm:step-3-20-1-5#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Eritherium azzouzorum",
+        "definition": "The oldest known member of Proboscidea (Palaeocene, ~60 Ma, Morocco), 5–6 kg, with basal afrothere features."
+      },
+      "src_hash": "7f51a51be924"
+    },
+    {
+      "id": "tm:step-3-20-1-5#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Proboscidean Datum Event",
+        "definition": "The Miocene biogeographic boundary (19–17 Ma) of mass expansion of proboscideans from Africa to Eurasia over the land bridge."
+      },
+      "src_hash": "a66c303a69b1"
+    },
+    {
+      "id": "tm:step-3-20-1-5#2",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Platybelodon (Shovel-tusker)",
+        "definition": "A Miocene amebelodont with shovel-like joined lower incisors containing strengthening dentine tubes."
+      },
+      "src_hash": "0f263270623b"
+    },
+    {
+      "id": "tm:step-3-20-1-5#3",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Brevirostry",
+        "definition": "Evolutionary shortening of the mandibular symphysis and loss of lower tusks in ancestors of true elephants (Elephantidae)."
+      },
+      "src_hash": "f3d6d37dfdc4"
+    },
+    {
+      "id": "tm:step-4-1-1-3#0",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Graviportality",
+        "definition": "Skeletal adaptations to holding extreme body mass through a pillar-like arrangement of limb bones."
+      },
+      "src_hash": "e47372c697bb"
+    },
+    {
+      "id": "tm:step-4-1-1-3#1",
+      "review": {
+        "status": "draft",
+        "notes": "Перевод на английский (Claude)."
+      },
+      "text": {
+        "kind": "term",
+        "term": "Polyphyodonty",
+        "definition": "Successive replacement of 6 sets of cheek teeth over the animal's life."
+      },
+      "src_hash": "3f0ec47cafb0"
+    }
+  ]
+}
