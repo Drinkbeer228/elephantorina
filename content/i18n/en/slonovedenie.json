@@ -13739,6 +13739,180 @@
           null
         ]
       }
+    },
+    {
+      "id": "lsn:slon-4-11",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Aging Matriarchs and Collective Herd Memory",
+        "cards": [
+          {
+            "heading": "Aging Females and the Role of Grandmothers",
+            "body": "Elephants do not undergo strict human-style menopause: in Amboseli, 24 savanna females over age 50 gave birth to 58 calves, with the oldest mother estimated at 64 years old. Still, fecundity declines after 50, calf mortality before age two rises slightly (17.2% vs. 12.5% for prime mothers), and interbirth intervals after sons reach 63 months. At the same time, aging females act as grandmothers: they help care for grandchildren, occasionally share suckling of a daughter's calf, and serve as repositories of rearing experience."
+          },
+          {
+            "heading": "'Matriarch of Matriarchs' and the Group-Size Curve",
+            "body": "In multi-family Amboseli aggregations (up to 175 or more elephants), the oldest matriarch present triggered coordinated movement of the entire aggregation in all 41 recorded cases—functioning as a 'matriarch of matriarchs.' Moreover, the relationship between matriarch age and group size is nonlinear: mean group size first declines as a matriarch ages up to 45 years, then rises again among the oldest females (those aged 59 and above rarely travel alone without other families, attracting younger leaders)."
+          },
+          {
+            "heading": "Death of a Matriarch and Leadership Succession",
+            "body": "Over 30 years in Amboseli, only 14 families retained their original 1972 matriarch (4 lost three matriarchs, 23 lost two, and 18 lost one). Losing a leader often triggers temporary disarray: after its matriarch died in 1982, the FA family split in three for nearly a year before coalescing by 1985, while the CB family was left under four teenagers after losing two senior cows. Under natural aging, leadership shifts smoothly: as Teresia slowed past 60 with worn molars, Slit Ear stepped forward."
+          },
+          {
+            "heading": "'Encyclopedia Trails' and Collective Memory of Humans",
+            "body": "Amboseli's network of habitual trails acts as a living encyclopedia of the landscape: bond-group families show near-identical spatial occupancy even as close microsatellite relatedness fades, passing routes and social partners from mother to daughter via associative learning over centuries. Collective memory also tracks human danger: after spearing or poaching, families shift their core ranges away from risky sites, and near shared watering holes they wait in adjacent cover until herders and livestock depart."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-11-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does reproduction change in female savanna elephants in Amboseli after age 50?",
+        "options": [
+          "Females halt all estrous cycles abruptly at age 35 in strict menopause",
+          "Fecundity declines, yet 24 females aged 50+ bore 58 calves (up to ~64)",
+          "Females begin bearing twins in every second pregnancy after age 50",
+          "Calf mortality drops to zero for the oldest mothers without family aid"
+        ],
+        "explanation": "Elephants lack strict menopause: in Amboseli, 24 females aged 50+ gave birth to 58 calves (oldest mother ~64), though fecundity declines and calf mortality before age two rises slightly (17.2% vs. 12.5%).",
+        "option_notes": [
+          "Most Amboseli females over 50 continue cycling and calving.",
+          null,
+          "Twin births remain rare across all ages (~1–2% overall, 0.08% in Amboseli).",
+          "In fact, early calf mortality is slightly higher among 50+ mothers (17.2% vs. 12.5%)."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-11-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does 'grandmothering' appear in aging female savanna elephants?",
+        "options": [
+          "They help rear grand-calves, sometimes share suckling, and pass on caretaking skills",
+          "They sever all social contact with their adult daughters and grandchildren",
+          "They move permanently into bachelor bull areas with males over age 40",
+          "They withhold milk from grand-calves to nurse unrelated stray calves"
+        ],
+        "explanation": "Long-lived elephant grandmothers boost offspring survival by caring for grandchildren, occasionally sharing nursing of a daughter's calf, and acting as repositories of caretaking knowledge.",
+        "option_notes": [
+          null,
+          "Old females remain closely bonded with daughters and grandchildren.",
+          "Bull areas are used by independent males, not aging females.",
+          "Shared suckling has been recorded specifically for daughters' calves."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-11-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who initiated coordinated departures of entire multi-family aggregations in all 41 recorded Amboseli cases?",
+        "options": [
+          "The youngest bull who had just left his natal family",
+          "Any subordinate female under age 15 regardless of leaders",
+          "A randomly selected pair of calves at the edge of the herd",
+          "The oldest matriarch present ('matriarch of matriarchs')"
+        ],
+        "explanation": "In all 41 cases where an entire multi-family aggregation (up to 175+ elephants) moved together, the oldest matriarch present triggered the departure, acting as a 'matriarch of matriarchs.'",
+        "option_notes": [
+          "Young bulls do not direct multi-family aggregations.",
+          "Non-matriarch females influence only small fragments rather than entire aggregations.",
+          "Calves follow adult females rather than leading the herd.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-11-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does mean group size change as an Amboseli family's matriarch grows older?",
+        "options": [
+          "Group size declines up to matriarch age ~45, then rises again among the oldest",
+          "Group size drops linearly to zero by age 60 as old females are abandoned",
+          "Group size stays identical for matriarchs aged 20, 45, and 60 years",
+          "Younger families never join groups led by matriarchs aged 59 or older"
+        ],
+        "explanation": "Polynomial regression (Ch. 16) revealed a U-shaped pattern: mean group size falls as matriarchs age up to 45 years, then climbs again because younger families seek out matriarchs aged 59 and older.",
+        "option_notes": [
+          null,
+          "Aging matriarchs are not abandoned; instead, younger leaders actively associate with them.",
+          "The nonlinear age effect is statistically significant (p < 0.001).",
+          "Groups with matriarchs aged 59+ rarely travel without being joined by younger units."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-11-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does leadership transition during natural aging differ from the aftermath of a matriarch's sudden death?",
+        "options": [
+          "After death the family vanishes instantly, while aging transfers leadership to a bull",
+          "During aging the next senior cow takes over smoothly, whereas death often causes fission",
+          "A matriarch's sudden death always boosts family cohesion within the very first day",
+          "Neither aging nor death of a leader ever affects family cohesion or ranging"
+        ],
+        "explanation": "As Teresia slowed past 60 with worn molars, Slit Ear smoothly took over route decisions, whereas sudden loss of a matriarch (as in FA and CB) often triggers temporary disarray and splitting.",
+        "option_notes": [
+          "Bulls do not lead female family units, and families typically regroup under surviving females.",
+          null,
+          "When multiple adult females remain, a matriarch's death often reduces cohesion for months or a year.",
+          "Long-term records in Box 13.1 document clear disruption and range shifts following matriarch loss."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-4-11-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does collective herd memory in Amboseli preserve routes and human-avoidance rules across generations?",
+        "options": [
+          "Solely through rigid innate instinct without any learning from older females",
+          "Routes are picked randomly each dry season by first-year calves alone",
+          "Via mother-daughter associative learning and timing water visits to avoid herders",
+          "Only by following migrating birds throughout the entire year"
+        ],
+        "explanation": "Even as close microsatellite relatedness fades between split families, daughters inherit habitual trails, social partners, and risk-avoidance tactics (waiting until herders leave water) via associative learning.",
+        "option_notes": [
+          "Social and associative learning across generations is essential rather than rigid instinct.",
+          "Calves learn routes by following mothers, grandmothers, and senior matriarchs.",
+          null,
+          "Navigation relies on elephants' own learned memory of trails and human risk zones."
+        ]
+      }
     }
   ]
 }
