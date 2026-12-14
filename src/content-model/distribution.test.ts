@@ -73,7 +73,8 @@ test('«Слоноведение» и его уроки редакционно �
   ]);
   for (const c of set.courses) {
     // «Слоноведение» (53 урока) и «Ветеринария» (20 уроков модуля V1–V20) сверены по первоисточникам, остальные курсы ждут своей очереди.
-    const expected = c.id === 'crs:slonovedenie' || c.id === 'crs:veterinary' ? 'verified' : 'draft';
+    // Печать «Слоноведения» снята до ревизии волн (120 draft-уроков).
+    const expected = c.id === 'crs:veterinary' ? 'verified' : 'draft';
     assert.equal(c.review.status, expected, c.id);
     assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === (vetChecked.has(l.id) ? 'verified' : expected))), c.id);
   }

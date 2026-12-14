@@ -308,6 +308,13 @@
           "role": "required"
         }
       ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "Claude Sonnet 5.5 и NotebookLM: сверка с цитатами из источников (не экспертная рецензия)",
+        "reviewed_at": "2026-12-14",
+        "notes": "Базовые 36 уроков — editorial; печать снята 2026-12-14 из-за волновых draft-уроков, вернётся после их ревизии"
+      },
       "units": [
         {
           "id": "unit:slon-1",
