@@ -10433,6 +10433,2964 @@
           "Elephant numbers in Thailand had actually dropped sharply compared to the 19th century."
         ]
       }
+    },
+    {
+      "id": "lsn:slon-1-10",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Elephant World Map: Where the Three Species Live",
+        "cards": [
+          {
+            "heading": "Asian Elephant: 13 Countries and Forest Fragments",
+            "body": "The Asian elephant (Elephas maximus) now survives in only 13 countries of South and Southeast Asia, occupying about 5% of its historic range. Nearly 60% of the species' global population lives in India. Depending on the survey (2008–2020), wild Asian elephants number between 30,000–50,000 and 48,000–51,000 individuals. Their habitats are heavily fragmented by deforestation and human population growth: around 20% of the world's human population lives within the Asian elephant's range, and the species is listed as Endangered on the IUCN Red List."
+          },
+          {
+            "heading": "Savanna Elephant: From the Sahel to Southern Africa",
+            "body": "The African savanna elephant (Loxodonta africana) lives south of the Sahara, occupying only about 20% of its historic range. Overall, African elephants of both species occur in 37 countries in sub-Saharan Africa. The largest savanna elephant populations are concentrated in southern Africa—nearly 321,000 individuals according to 2007 data, including about 150,000 in Botswana and about 90,000 in Zimbabwe. In 2021, the IUCN updated the African savanna elephant's Red List status to Endangered."
+          },
+          {
+            "heading": "Forest Elephant: Dense Forests of Central and West Africa",
+            "body": "The African forest elephant (Loxodonta cyclotis) inhabits the equatorial rainforests of Central and West Africa, extending to Sierra Leone in the west and the lakes of the Western Rift Valley in the east. Over 40% of total African elephant range lies in Central Africa, which holds the main population of L. cyclotis, yet only about 10% of that area is protected. Due to poaching and habitat loss, its numbers and range have plummeted, and in 2021 the IUCN listed it as Critically Endangered."
+          },
+          {
+            "heading": "Why the Species Never Meet in the Wild",
+            "body": "In the wild, Asian and African elephants live thousands of kilometres apart and never overlap—the only known hybrid, a calf named Motty, was born in Chester Zoo in England. Their geographic isolation has deep roots: as early as the late Miocene, the Eurasian and Himalayan mountain belts limited faunal exchange between Africa and Asia. Later, by the Middle Ages, African elephants were exterminated from North Africa due to desertification and the ivory trade, while Asian elephants vanished from West Asia."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-10-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of the global Asian elephant population lives in India?",
+        "options": [
+          "About 60% of the total population",
+          "About 20% of the total population",
+          "Less than 10% of the total population",
+          "Exactly 5% of the total population"
+        ],
+        "explanation": "According to IUCN assessments and Shaffer et al. (2019), about 60% of all wild Asian elephants live in India, while the species survives across 13 Asian countries.",
+        "option_notes": [
+          null,
+          "20% is the share of the world's human population living within the Asian elephant's range.",
+          "India holds the majority of the species, not less than a tenth.",
+          "5% is the share of its historic geographic range that the Asian elephant currently occupies."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-10-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of the world's human population currently lives within the Asian elephant's range?",
+        "options": [
+          "About 5% of the world's population",
+          "About 20% of the world's population",
+          "About 40% of the world's population",
+          "About 60% of the world's population"
+        ],
+        "explanation": "According to CITES MIKE (2017), about 20% of the world's human population lives within the Asian elephant's range, intensifying forest fragmentation.",
+        "option_notes": [
+          "5% is the remaining share of the Asian elephant's historic range.",
+          null,
+          "40% is the share of African elephant range located in Central Africa.",
+          "60% is the share of the global Asian elephant population living in India."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-10-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two countries hold the largest populations of the African savanna elephant?",
+        "options": [
+          "Kenya and Tanzania",
+          "South Africa and Namibia",
+          "Botswana and Zimbabwe",
+          "Gabon and Republic of the Congo"
+        ],
+        "explanation": "According to Blanc et al. (2007), Botswana holds the largest savanna elephant population (~150,000 individuals), followed by Zimbabwe (~90,000 individuals).",
+        "option_notes": [
+          "East Africa holds large populations, but they are smaller than those in southern Africa.",
+          "South Africa and Namibia hold markedly smaller populations than Botswana and Zimbabwe.",
+          null,
+          "Gabon and Congo are forested regions of Central Africa, strongholds of L. cyclotis."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-10-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What proportion of African elephant range in Central Africa (the main stronghold of L. cyclotis) is protected?",
+        "options": [
+          "About 60% of the entire area",
+          "About 40% of the entire area",
+          "About 20% of the entire area",
+          "Only about 10% of the area"
+        ],
+        "explanation": "Although over 40% of African elephant range lies in the forests of Central Africa, protected areas cover only about 10% of that region.",
+        "option_notes": [
+          "Such a high level of protection in Central Africa is not supported by the sources.",
+          "40% is the share of total African elephant range located in Central Africa.",
+          "20% is the remaining share of the savanna elephant's historic range.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-10-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What IUCN Red List status did the African forest elephant (Loxodonta cyclotis) receive in 2021?",
+        "options": [
+          "Vulnerable (older status)",
+          "Critically Endangered",
+          "Endangered (same as Asian)",
+          "Least Concern (not at risk)"
+        ],
+        "explanation": "In the 2021 species-level assessment, the forest elephant received the most severe status of the three species—Critically Endangered—while savanna and Asian elephants are listed as Endangered.",
+        "option_notes": [
+          "Vulnerable was used when all African elephants were assessed together before 2021.",
+          null,
+          "Endangered was assigned to the savanna elephant in 2021 (matching the Asian elephant).",
+          "None of the three elephant species is in the Least Concern category."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-10-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What caused wild elephants to disappear from North Africa by the Middle Ages, widening the continental gap?",
+        "options": [
+          "Competition from larger Asian elephants",
+          "An ice age that covered the Sahara in ice",
+          "Desertification and the ivory trade",
+          "Mass migration of herds to Sri Lanka"
+        ],
+        "explanation": "According to Fowler & Mikota (2006), African elephants were exterminated from North Africa by the Middle Ages largely due to desertification and the ivory trade (along with capture for war and circuses).",
+        "option_notes": [
+          "Asian elephants did not enter North Africa or outcompete local elephants.",
+          "The Sahara was not glaciated in the Middle Ages; desertification was the driver.",
+          null,
+          "African elephants did not migrate across the ocean to Sri Lanka."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-1-11",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephant Homes: Savanna, Forest, Desert, and Parks",
+        "cards": [
+          {
+            "heading": "Savanna Strongholds: Amboseli, Kruger, and Chobe",
+            "body": "Savanna elephants (Loxodonta africana) favour wooded savannas that combine grass, browse, and access to water. In Kenya, Amboseli National Park covers 392 km² within an ecosystem of roughly 8,000 km²: in the dry season elephants gather at swamps fed by underground water from Kilimanjaro, and in the rains they disperse across the plains. In southern Africa, major savanna elephant populations are protected in Chobe (Botswana) and Kruger (South Africa, which held 12,000 elephants in late 2004)."
+          },
+          {
+            "heading": "Forests and Mountains: From Congo Clearings to Kilimanjaro",
+            "body": "Forest elephants (Loxodonta cyclotis) are hard to count in the dense forests of Central Africa, but researchers observe them at open forest clearings such as Dzanga in the Central African Republic. Savanna elephants also live in forests and high mountains, ranging from sea level up to 4,875 m (Asian elephants range from sea level to 3,000 m). A group of smaller elephants inhabits the forested slopes of Kilimanjaro and visits Amboseli during the wet season—likely in search of salt."
+          },
+          {
+            "heading": "Desert Elephants: The Namib and Mali",
+            "body": "In rare cases, African savanna elephants have adapted to harsh deserts, such as the Gourma region of Mali and northwestern Namibia. In the Namib Desert, elephants travel vast distances in search of water: GPS tracking recorded one group covering over 600 km in five months, and they visit water holes more than 60 km apart roughly every four days. In Namibia, elephants can go up to five days without drinking and even throw urine-soaked sand over their bodies for thermoregulation."
+          },
+          {
+            "heading": "Parks, Reserves, and Corridors",
+            "body": "Protected areas differ in how land is used. In Kenya, for example, national parks are managed by the central government exclusively for wildlife and tourism, whereas reserves administered by local councils allow limited human activity such as cattle grazing and timber felling. Meanwhile, around 70–72% of savanna elephant range in eastern and southern Africa lies outside protected areas, making ecological corridors vital for seasonal migration and gene flow."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-11-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What role does Amboseli National Park (392 km²) play for elephants within the greater 8,000 km² ecosystem?",
+        "options": [
+          "The only place elephants visit in the wet season",
+          "A dry-season concentration area around swamps",
+          "A fenced enclosure that elephants never leave",
+          "A high-altitude forest refuge without water"
+        ],
+        "explanation": "Although the park covers only a small fraction of the ecosystem, its permanent swamps—fed by underground water from Kilimanjaro—serve as the main dry-season concentration area.",
+        "option_notes": [
+          "During the wet season, elephants disperse beyond the park boundaries.",
+          null,
+          "Amboseli's elephants are not fenced in and move freely outside the park.",
+          "Amboseli is a low-lying basin with swamps, not a high-altitude forest."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-11-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Up to what maximum altitude have African savanna elephants (Loxodonta africana) been recorded?",
+        "options": [
+          "Up to 1,100 metres above sea level",
+          "Up to 2,400 metres above sea level",
+          "Up to 3,000 metres above sea level",
+          "Up to 4,875 metres above sea level"
+        ],
+        "explanation": "Savanna elephants occupy diverse habitats from semi-deserts to montane forests and upland moors, ranging from sea level up to 4,875 m.",
+        "option_notes": [
+          "1,100 m is the elevation of the Amboseli basin itself, not the species' limit.",
+          "2,400 m is the height of Oldonyo Orok to the west of Amboseli.",
+          "3,000 m is the typical upper altitude reported for Asian elephants.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-11-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did Cynthia Moss suggest the Kilimanjaro slope elephants visit Amboseli during the wet season?",
+        "options": [
+          "For salt, which is scarce on mountain slopes",
+          "To escape forest fires on the mountain",
+          "To avoid snowstorms at the summit",
+          "Because mountain glaciers dry up in summer"
+        ],
+        "explanation": "Kilimanjaro elephants visit Amboseli for a few days during the wet season; Moss speculated they come for salt, which is abundant in Amboseli and scarce on mountain slopes.",
+        "option_notes": [
+          null,
+          "The visits occur specifically during the wet season, not because of fires.",
+          "The elephants live on the forested slopes rather than the snowy summit.",
+          "Their visits are linked to mineral scarcity rather than glacial melting."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-11-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How often do Namib Desert elephants visit water holes located more than 60 km apart?",
+        "options": [
+          "Twice a day, morning and evening",
+          "Once a month after heavy rain",
+          "Approximately once every four days",
+          "Only once a year in winter"
+        ],
+        "explanation": "Viljoen's (1989) observations showed that Namib Desert elephants travel between water holes over 60 km apart, visiting them roughly every four days.",
+        "option_notes": [
+          "With over 60 km between water holes, visiting twice daily is impossible.",
+          "Even desert elephants cannot survive a full month without drinking.",
+          null,
+          "Elephants cannot survive by drinking only once a year."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-11-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What unusual cooling method has been observed in Namib Desert elephants when water is scarce?",
+        "options": [
+          "Hibernating inside deep underground burrows",
+          "Throwing urine-soaked sand onto their bodies",
+          "Shedding their outer skin layer in summer",
+          "Staying underground for three months"
+        ],
+        "explanation": "According to Leggett (2004), adult elephants urinate on sand, and both adults and calves scoop and throw the urine-soaked sand over their bodies to cool down.",
+        "option_notes": [
+          "Elephants do not dig burrows or hibernate.",
+          null,
+          "Elephants do not shed their skin in this way.",
+          "Elephants travel between water holes every few days."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-11-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a national park in Kenya differ from a reserve in terms of land use?",
+        "options": [
+          "Parks allow only elephant hunting",
+          "Reserves completely ban human entry",
+          "Parks allow cattle grazing and farming",
+          "Reserves allow limited human activity"
+        ],
+        "explanation": "Kenya's national parks are set aside exclusively for wildlife and tourism, whereas reserves allow limited human activity by local people, such as cattle grazing and timber felling.",
+        "option_notes": [
+          "Hunting is prohibited in Kenya's national parks.",
+          "Parks have the stricter rules; reserves allow limited local human use.",
+          "Cattle grazing is permitted in reserves, not in national parks.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-2-11",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Trunk as a Hand: Strength and Dexterity",
+        "cards": [
+          {
+            "heading": "Architecture of Strength: From 1.5 Meters to 300 kg",
+            "body": "An elephant's boneless trunk measures 1.5–2 m: 1.5 m in an adult Asian female (tapering fourfold from 32 cm at the skull to 8 cm at the tip), 1.8 m in two adult African savanna elephants, and 0.28–0.38 m in newborn African calves. Four muscle layers and strong tendon attachments enable bending, twisting, and extension to lift and manipulate loads up to 300 kg. Acting as a siphon, a trunk holds 4–8 L of water (8.5 L to >10 L in adult Asian bulls; up to 10 L in African savanna elephants)."
+          },
+          {
+            "heading": "One 'Finger' Versus Two and Precision Grip",
+            "body": "African elephants (Loxodonta) have two opposable finger-like tips (dorsal and ventral), more regular skin rings, and a more flexible trunk that flattens against the forehead when raised. Asian elephants (Elephas maximus) have a single dorsal 'finger' against a flat, stumpy lower lip and a stiffer, more extensible trunk. Despite these anatomical differences, both species show equal precision—picking up tiny seeds, an apple by its stem, or an egg without breaking it—while wrapping the ridged back surface around large branches."
+          },
+          {
+            "heading": "Tip Sensors, Wind Scouting, and Protection",
+            "body": "The trunk tip houses two types of vibrissal hairs, free nerve endings, and densely packed Pacinian corpuscles sensitive to vibrations. Inside the skull lie seven olfactory turbinals: by raising the trunk in an S-shape ('periscope sniff'), an elephant gauges wind direction and scents, and transfers chemical cues to the mouth's vomeronasal organ. Although elephants accurately hurl mud and debris in disputes, when attacked by a tiger or charging in battle they curl or raise the vulnerable trunk."
+          },
+          {
+            "heading": "Social Roles: From Caress to Discipline",
+            "body": "Elephant families reinforce bonds through trunk touch: a gentle caress with soft rumbles reassures calves, while greeting bulls slowly place their trunk tips into each other's mouths to assess physiological state (female family ceremonies feature sudden trunk entwining). Calves begin practicing trunk grasps on small sticks from their first week of life. Mothers and matriarchs also discipline unruly juveniles with trunk swats, while individuals spray water, throw dust, and scratch with sticks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-11-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What maximum load can an adult elephant's trunk hold and manipulate thanks to its four muscle layers and tendons?",
+        "options": [
+          "Up to 50 kg—heavier weights can only be supported by the tusks",
+          "Up to 300 kg, combining flexibility with tendon-anchored muscle strength",
+          "Up to 1,500 kg—one quarter of an adult savanna bull's body mass",
+          "No more than 10 kg, as the trunk functions only for drinking and smell"
+        ],
+        "explanation": "Four muscle layers (radial, longitudinal, and two oblique) plus strong tendon attachments allow the trunk to hold and manipulate loads up to 300 kg.",
+        "option_notes": [
+          "The trunk itself generates far greater force through its dense muscle and tendon architecture.",
+          null,
+          "1,500 kg is the standing weight borne by each foot of a 6-ton bull, not trunk lifting capacity.",
+          "Beyond drinking and olfaction, the trunk routinely manipulates heavy branches and loads up to 300 kg."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-11-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the trunk tip differ between African and Asian elephants, and how does this affect fine-object dexterity?",
+        "options": [
+          "African elephants have two tips, yet only Asian elephants grasp small items",
+          "Asian elephants have three projections, while African species have flat tips",
+          "African species have two tips and Asians one, yet both show similar dexterity",
+          "Both species share two identical tips and differ only in trunk length"
+        ],
+        "explanation": "African elephants have two opposable 'fingers' (dorsal and ventral) while Asian elephants have one dorsal 'finger' against a flat lower lip, yet both pick up tiny seeds or an apple stem with comparable skill.",
+        "option_notes": [
+          "Both species achieve comparable precision despite their anatomical differences.",
+          "Neither species has three projections; African species have two and Asian elephants have one.",
+          null,
+          "The number of distal trunk projections is a classic diagnostic difference between Loxodonta and Elephas."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-11-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which receptors in the trunk tip give elephants fine tactile discrimination and sensitivity to vibrations?",
+        "options": [
+          "Densely packed Pacinian corpuscles, two vibrissa types, and free nerve endings",
+          "Thick horn plates resembling the foot pad, completely lacking nerve endings",
+          "External taste buds that replace the vomeronasal organ inside the mouth",
+          "Auditory ossicles embedded directly inside the fused upper lip"
+        ],
+        "explanation": "The distal trunk tip is densely packed with vibration-sensitive Pacinian corpuscles, two types of vibrissal hairs, and free nerve endings.",
+        "option_notes": [
+          null,
+          "Far from insensitive horn, the trunk tip is richly innervated for fine manipulation.",
+          "The vomeronasal organ lies on the roof of the mouth; the trunk merely delivers chemical samples to it.",
+          "Auditory ossicles are inside the skull, whereas trunk-tip vibrations are detected by Pacinian corpuscles."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-11-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does an elephant do with its trunk during a predator attack or real charge, and why?",
+        "options": [
+          "Extends the tip toward the predator's jaws to gauge its body mass",
+          "Elevates or curls it under the head to shield a vital, vulnerable organ",
+          "Drops the relaxed trunk onto the ground to clear space for the tusks",
+          "Seals both nasal passages with cartilage to shut off trunk blood flow"
+        ],
+        "explanation": "Despite its strength, the trunk is delicate and essential for survival, so elephants raise it high against tigers or curl it back during real charges.",
+        "option_notes": [
+          "Extending the sensitive tip toward a predator's teeth would risk fatal injury.",
+          null,
+          "A dangling trunk would get in the way and be exposed to injury during contact.",
+          "Cartilage valves only close the bony nares during water retention, without halting blood flow."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-11-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does trunk greeting between adult bulls differ from an exuberant family reunion ceremony?",
+        "options": [
+          "Bulls always slap each other with trunks, while females avoid contact",
+          "Females place trunks in mouths silently, while bulls entwine while running",
+          "Bulls slowly place trunk tips in each other's mouths; family females entwine abruptly",
+          "Trunk touching occurs only between mothers and calves under one month old"
+        ],
+        "explanation": "Adult bulls approach slowly and insert their trunk tips into each other's mouths to assess state, whereas reuniting female relatives entwine trunks suddenly amid loud vocalizations.",
+        "option_notes": [
+          "Normal bull-to-bull greetings are calm sensory checks rather than aggressive slaps.",
+          "The pattern is reversed: quiet trunk-to-mouth checks characterize bulls, whereas exuberant ceremonies occur in female families.",
+          null,
+          "Tactile trunk communication continues throughout an elephant's entire life."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-11-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When do wild calves begin practicing trunk grasps, according to Cynthia Moss's observations in Amboseli?",
+        "options": [
+          "Only after 2 years of age, once milk suckling has completely ended",
+          "Not until age 5, when the trunk reaches a full meter in length",
+          "No earlier than 6 months, after the first tusks have erupted",
+          "From the first week of life, persistently trying to pick up small sticks"
+        ],
+        "explanation": "Moss observed that newborn calves begin trying to wrap their rubbery trunks around small sticks and grass blades during their very first week of life.",
+        "option_notes": [
+          "By 2 years old calves already forage well; motor practice begins in week one.",
+          "Age 5 marks reaching higher branches, whereas basic trunk grasping starts right after birth.",
+          "Trunk coordination practice starts months before tusks appear.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-2-12",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A Day of Eating: How Much and How Elephants Feed",
+        "cards": [
+          {
+            "heading": "Daily Budget: ~150 kg of Forage and 12–19 Hours Eating",
+            "body": "Low-protein (8–12%) and high-fiber (30–50%) vegetation forces elephants to harvest vast amounts: roughly ~150 kg fresh weight daily (overall range 100–250 kg/day; ~170 kg for an adult savanna cow and up to 300 kg for a large bull), equal to 1.2–1.9% of body mass in dry matter (40–80 kg). Feeding occupies 48–76.4% of time (12–19 hours/day: 17–19 h in Sri Lankan Asian elephants; 48–63% of daylight in Tsavo savanna elephants), staying active 18–24 hours with only 3–4 hours of sleep."
+          },
+          {
+            "heading": "Daily Water: Volumes and Dry-Season Strategies",
+            "body": "Elephants are obligate drinkers: adult African savanna elephants need 150–200 L of fresh water daily (~160 L average), whereas adult Asian elephants drink 200–255 L/day (50–60 L per bout, 3–4 times daily). Adults siphon water into the trunk and spray it into the mouth, while young calves kneel to drink directly by mouth. In dry riverbeds, elephants dig holes in sand for cleaner water; yet in the Namib Desert, savanna elephants can go up to 4–5 days between drinks."
+          },
+          {
+            "heading": "Seasonal Menu: Wet-Season Grass to Dry-Season Browse",
+            "body": "Wild elephants consume over 400 plant species (91 recorded in Amboseli), shifting diets by season. During rains, protein-rich young grasses and sedges dominate (57.2–97% in Ugandan savanna elephants; 10–94% grazing in South Indian Asian elephants), whereas in dry months grass protein drops below 2.5% and elephants switch to woody browse (up to 60% in Amboseli drought bulls). Overall, 85% of feeding occurs from ground to elbow height, with tusks used to strip fibrous Acacia and marula bark."
+          },
+          {
+            "heading": "Mineral Licks and Salt Caves: Why Elephants Eat Soil",
+            "body": "An adult African savanna elephant requires 75–100 g of salt (sodium) daily. Where water and plants lack sodium (such as Kalahari sands in Hwange), elephants practice geophagy—eating sodium-rich soils at mineral licks and termitaria, with pregnant and lactating cows spending more time eating soil than bulls. On Mount Elgon, elephants famously enter deep caves to pry salty volcanic rock from walls with their tusks, while 'Kili elephants' visit Amboseli in wet seasons for salt."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-12-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Roughly how many hours per day and how much fresh forage does an adult wild elephant require?",
+        "options": [
+          "About 12–19 hours of feeding and ~150 kg of fresh vegetation (100–250 kg)",
+          "Exactly 2–3 hours of rapid grazing and roughly 15 kg of green forage",
+          "No more than 4 evening hours on 20 kg of dry hay without woody browse",
+          "All 24 hours nonstop without sleep, consuming over 1,000 kg of forage"
+        ],
+        "explanation": "Because natural forage is fibrous and low in protein, wild elephants feed 12–19 hours daily (17–19 h in Sri Lankan Asian elephants), harvesting ~150 kg (100–250 kg range) of fresh plant matter.",
+        "option_notes": [
+          null,
+          "15 kg per day is far too little to sustain a multi-ton herbivore.",
+          "Four hours cannot yield 40–80 kg of dry matter; 3–4 hours is roughly how long elephants sleep, not feed.",
+          "Even huge savanna bulls eat up to ~300 kg rather than 1,000 kg, and elephants sleep 3–4 hours daily."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-12-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much fresh water do adult African savanna and Asian elephants normally drink per day?",
+        "options": [
+          "No more than 20–30 L in either species, obtaining all water from bark",
+          "150–200 L in adult savanna elephants and 200–255 L in Asian elephants",
+          "Around 5 L daily—exactly what the trunk holds in a single draw",
+          "Over 800 L/day in Asian elephants and just 50 L in savanna elephants"
+        ],
+        "explanation": "Adult African savanna elephants need 150–200 L (~160 L average) of fresh water daily, while adult Asian elephants drink 200–255 L per day (50–60 L at a time, 3–4 times daily).",
+        "option_notes": [
+          "Elephants are obligate drinkers that require large volumes of free water.",
+          null,
+          "5–10 L is one trunkful, whereas an adult drinks 50–60 L per bout and 150–255 L per day.",
+          "Those figures severely overestimate Asian intake and underestimate savanna intake."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-12-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do elephants reach water in dry riverbeds, and how long can Namib savanna elephants go without drinking?",
+        "options": [
+          "They suck succulent sap but die within 12 hours without a waterhole",
+          "They drink rainwater strictly off leaves and never drink from the ground",
+          "They dig holes in sandy beds for clean water and go up to 4–5 days dry",
+          "They enter dry-season torpor for several weeks until monsoon rains return"
+        ],
+        "explanation": "Elephants dig holes in sandy dry riverbeds to access clean subsurface water, and desert-dwelling savanna elephants in Namibia can go up to 4–5 days between drinks.",
+        "option_notes": [
+          "Namib desert elephants routinely survive 4–5 days between drinking bouts.",
+          "Elephants prefer clean running water and actively excavate river sand to reach it.",
+          null,
+          "Elephants do not aestivate; they travel long distances between widely spaced waterholes."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-12-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do wild elephants sharply increase woody browse and bark intake during the dry season?",
+        "options": [
+          "Wet-season grass is toxic, whereas dry-season grass builds excess protein",
+          "Dry-season grass protein drops below 2.5% while tannins and toxins accumulate",
+          "Elephants shed all molars in the dry season and cannot chew grass",
+          "Woody tree twigs contain less fiber than fresh wet-season meadow grasses"
+        ],
+        "explanation": "In wet months elephants favor protein-rich young grasses, but in the dry season grass protein falls below 2.5% as tannins and toxins rise, driving a shift to woody browse and bark.",
+        "option_notes": [
+          "Young wet-season grasses are highest in protein and energy, not toxic.",
+          null,
+          "Horizontal molar progression is continuous across years, not seasonal.",
+          "Woody browse is more fibrous than young grass, but maintains higher digestible protein in late dry months."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-12-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what height level do wild savanna elephants harvest the vast majority (~85%) of their food?",
+        "options": [
+          "Almost exclusively high in the canopy above the head by rearing up",
+          "Roughly evenly across tiers—33% each on ground, bushes, and tall crowns",
+          "From ground to elbow height—mostly grasses, shrubs, and young trees",
+          "Strictly underground by digging deep tubers and roots with their tusks"
+        ],
+        "explanation": "Classic feeding-level measurements at Sengwa (Guy 1974) showed that 85% of intake comes from ground-to-elbow height, 11.5% from elbow to head, and only 3.5% above the head.",
+        "option_notes": [
+          "Feeding above head height accounts for only about 3.5% of total intake.",
+          "Intake is heavily concentrated in the lowest tier (85%) rather than split evenly.",
+          null,
+          "Root digging supplements the diet, while most food is harvested between ground and elbow."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-12-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which scarce mineral primarily drives elephants to salt licks, termitaria, and Mount Elgon's caves, and who eats soil more often?",
+        "options": [
+          "Vitamin C; adult bulls chew clay solely to polish their tusks",
+          "Iron to replace hemoglobin; only newborn calves consume mineral soil",
+          "Silica to speed up molar wear during the lush wet season",
+          "Sodium (75–100 g salt/day); females eat soil more due to pregnancy and lactation"
+        ],
+        "explanation": "Elephants target sodium (75–100 g salt/day in savanna adults) at mineral licks, termitaria, and Mt Elgon's caves, with females spending more time eating soil due to pregnancy and lactation.",
+        "option_notes": [
+          "Elephants seek sodium rather than vitamin C, and females—not bulls—lead in soil consumption.",
+          "In Hwange, adult females eat more soil than bulls to meet reproductive sodium demands.",
+          "Silica is an abrasive agent in grasses, not the target of geophagy.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-3-7",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephant Hearing: From Giant Pinnae to Infrasound",
+        "cards": [
+          {
+            "heading": "Giant Pinnae and Ear Canal Anatomy",
+            "body": "In African savanna elephants, the pinnae extend above the neck and reach 1.8 × 1.1 m (up to 1.2 × 2 m), weighing as much as 20 kg each; in Asian elephants, the ears are smaller, trapezoid, and positioned below the neck. A lattice-like cartilage plate supports the pinna without reaching its full margin. The massive cranium houses a ~20 cm outer ear canal protecting a capacious ~855 mm² tympanic membrane. Massive middle ear ossicles and a reptilian-like cochlea—unique among mammals aside from sirenians—are tuned to 10.5–17.0 Hz vibrations."
+          },
+          {
+            "heading": "Audiogram Limits: Infrasound and High-Frequency Cutoff",
+            "body": "Elephants were the first terrestrial mammals shown to use infrasound. In Asian elephants (Heffner & Heffner, 1982), the low-frequency hearing threshold at 60 dB reaches 17 Hz (versus 29 Hz in humans), though sensitivity is much higher between 100 Hz and 5 kHz than below 100 Hz. At the upper end, hearing cuts off sharply: at 60 dB an Asian elephant cannot hear above 10,500 Hz, and even at higher intensities appears unable to hear past 12,000 Hz (compared with 19,000 Hz in humans and 44,000 Hz in dogs)."
+          },
+          {
+            "heading": "Sound Localization and Listening Posture",
+            "body": "The loss of ultrasonic and high-frequency hearing stems from a large functional interaural distance. Small-headed animals need high frequencies so the head can cast a measurable sound shadow. In elephants, the wide head creates large differences in arrival time and sound intensity between the near and far ear, letting the nervous system pinpoint sound sources without high frequencies. When listening attentively, an elephant raises its head and extends its pinnae at an angle of at least 45°. Whether pneumatic skull bones enhance hearing remains unproven."
+          },
+          {
+            "heading": "Responses to Threat Sounds and Deterrent Limits",
+            "body": "Hearing directly guides threat assessment. In Amboseli, 2.5-minute playbacks of Maasai cattle bells and mooing (13 family units) triggered significantly stronger responses than wildebeest controls (7 units): elephants raised their heads (12 of 13), turned toward the speaker, bunched together (10 of 13), and ran away (11 of 13). Yet conservation reviews (Shaffer et al., 2019) show that playbacks of predator growls, human shouts, or matriarch calls deter elephants only briefly over short distances before habituation, whereas beehive fences show promising results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-7-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which anatomical features distinguish the elephant's middle and inner ear?",
+        "options": [
+          "A 2 cm outer canal, three tiny ossicles, and ultrasonic tuning above 40 kHz",
+          "A ~20 cm canal, ~855 mm² eardrum, massive ossicles, and a reptilian-like cochlea",
+          "Complete absence of an eardrum, with sound entering solely through the tusks",
+          "A shortened cochlea lacking ossicles that detects only 5 to 20 kHz tones"
+        ],
+        "explanation": "The elephant's massive cranium houses a ~20 cm outer ear canal and a ~855 mm² tympanic membrane. Massive middle ear ossicles and a reptilian-like cochlea (shared among modern mammals only with sirenians) are tuned to 10.5–17.0 Hz.",
+        "option_notes": [
+          "Elephants cannot hear ultrasound, and their outer ear canal is roughly 20 cm long.",
+          null,
+          "Elephants possess a very large tympanic membrane of about 855 mm².",
+          "They have massive ossicles and heightened low-frequency sensitivity down to 10.5–17.0 Hz."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-7-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the pinnae of African savanna elephants differ from those of Asian elephants?",
+        "options": [
+          "Asian elephant ears weigh up to 20 kg above the neck, while African ears sit hidden",
+          "Both species have identical trapezoid ears weighing roughly 3 kg each",
+          "African elephant ears lack cartilage and never extend above shoulder height",
+          "African ears reach 1.8 × 1.1 m (up to 20 kg) above the neck; Asian ears are smaller below it"
+        ],
+        "explanation": "African elephant pinnae extend above the neck, reach 1.8 × 1.1 m (up to 1.2 × 2 m), and weigh up to 20 kg each. Asian elephant ears are smaller, trapezoid, and positioned below the neck.",
+        "option_notes": [
+          "It is the African elephant that has giant ~20 kg pinnae extending above the neck.",
+          "The two species differ markedly in both ear size and shape.",
+          "Both species have a lattice-like cartilage plate supporting the pinna.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-7-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the upper frequency limit of Asian elephant hearing according to Heffner and Heffner (1982)?",
+        "options": [
+          "About 10,500 Hz at 60 dB and no more than 12,000 Hz at higher levels (below humans)",
+          "Up to 44,000 Hz, matching the upper hearing threshold of a domestic dog",
+          "Up to 19,000 Hz, matching human hearing with no high-frequency cutoff",
+          "No higher than 500 Hz, because elephants detect infrasound exclusively"
+        ],
+        "explanation": "At 60 dB, an Asian elephant cannot hear above 10,500 Hz, and even at higher intensities appears unable to hear above 12,000 Hz (versus 19,000 Hz in humans and 44,000 Hz in dogs), while its low-end threshold reaches 17 Hz.",
+        "option_notes": [
+          null,
+          "44,000 Hz is the upper limit for domestic dogs, not elephants.",
+          "19,000 Hz is the human upper limit; elephants lose high frequencies sooner.",
+          "Asian elephants are actually most sensitive between 100 Hz and 5 kHz, hearing up to ~10.5–12 kHz."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-7-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do elephants lack ultrasonic hearing yet localize sound sources without high frequencies?",
+        "options": [
+          "Thick crown skin completely absorbs every sound wave below 50 kHz",
+          "They lack an auditory nerve capable of transmitting loudness cues to the brain",
+          "Their wide head creates clear interaural arrival-time and intensity differences",
+          "Constant ear flapping masks all airborne frequencies above 12,000 Hz"
+        ],
+        "explanation": "Small-headed animals need high frequencies so the head can buffer sound intensity. An elephant's wide interaural distance creates large arrival-time lags and head-shadow intensity differences between ears, enabling accurate localization without ultrasound.",
+        "option_notes": [
+          "The cause is head geometry and interaural distance, not crown skin absorption.",
+          "The nervous system relies directly on interaural time and intensity differences.",
+          null,
+          "African elephants do not even flap their ears until ambient temperatures approach 25 °C."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-7-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a listening elephant position its ears, and how did Amboseli families react to cattle bell playbacks?",
+        "options": [
+          "It pins its ears flat to the neck and keeps grazing calmly during cattle bells",
+          "It raises its head, extends ears ≥45°, and bunches up and runs from cattle bells",
+          "It lowers its head to the ground and reacts identically to wildebeest and cattle",
+          "It covers its ears with its trunk and lies down to hear only ground vibrations"
+        ],
+        "explanation": "A listening elephant raises its head and extends its pinnae at an angle of at least 45°. In Amboseli playbacks of Maasai cattle bells and mooing, 10 of 13 family units bunched together and 11 of 13 ran away, compared with 0 of 7 during wildebeest controls.",
+        "option_notes": [
+          "Flattened ears are not the listening posture, and cattle bells provoked strong flight.",
+          null,
+          "Responses to cattle bells differed significantly from wildebeest controls across nearly all measures.",
+          "Elephants do not plug their ears with their trunk to listen."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-7-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do Shaffer et al. (2019) note that predator or human audio playbacks underperform beehive fences?",
+        "options": [
+          "Elephants are completely deaf to human shouts below 500 Hz",
+          "Speakers provoke immediate herd charges and are destroyed within seconds",
+          "Live bees provide only a visual cue that outperforms any acoustic signal",
+          "Elephants quickly habituate to playbacks and return, while beehives stay effective"
+        ],
+        "explanation": "Shaffer et al. (2019) report that playbacks of wild cat growls, human shouts, or matriarch calls act only as short-term, short-distance deterrents because elephants rapidly learn to tolerate them, whereas beehive fences show promising sustained results.",
+        "option_notes": [
+          "Human voice frequencies fall squarely within the elephant's most sensitive 100 Hz–5 kHz band.",
+          "The documented limitation is rapid habituation, not equipment destruction.",
+          "Beehive fences combine bio-acoustic and physical deterrence while adding honey and pollination.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-3-8",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Eyes and Olfaction: How Elephants Perceive the World",
+        "cards": [
+          {
+            "heading": "Eye Structure, Eyelids, and Tears Without a Lacrimal Duct",
+            "body": "An elephant's eye is relatively small (smaller than a whale's, elephant seal's, or horse's): axial length averages 35 mm in African elephants and 38.75 mm in Asian elephants, with circular pupils constricted to 2.5–4.0 mm in daylight. Three eyelids are present (upper, more mobile lower lid, and nictitating membrane), with no eyebrows or true eyelashes, though superior periocular lashes up to 110 mm shade the eye. Lacking a lacrimal gland and nasolacrimal duct, lubrication comes from the Harderian and Zeis's glands, so tears normally spill down a facial groove (Asian Schirmer test: 34.3 ± 1.7 mm/min); blepharospasm—not tearing—signals eye disease."
+          },
+          {
+            "heading": "Retina, Low-Light Vision, and the Trunk-Monitoring Streak",
+            "body": "Rods outnumber cones, and a reflective Tapetum lucidum fibrosum bounces light back onto the retina to enhance vision in subdued light. Retinal vessels are paurangiotic (minute around the 5 mm optic disc), and elephants lack an area centralis. Instead, African elephants possess two ganglion-cell-rich zones (up to 550–610/mm²): a horizontal visual streak plus a distinctive superior temporal cluster thought to monitor trunk movement. Acuity in a juvenile African elephant measured 4.05 cycles/degree (below domestic cats, above rabbits), and astigmatism occurs routinely."
+          },
+          {
+            "heading": "Visual Field, Range, and Dichromatic Color Vision",
+            "body": "With optic axes angled 55° from the midline and an interpupillary distance of 730–1130 mm, elephants achieve 67° of binocular overlap, 123° uniocularly, and a 313° total field of view, leaving a 47° rear blind spot and a small blind spot just ahead of the trunk. Maximum visual range in bright light is estimated at only 46 m (Sikes, 1971), though subtle postural displays are detected clearly. Genetically, elephants are dichromats matching human deuteranopes (Yokayama et al., 2005): they struggle to tell red from green yet easily separate red from white, explaining strong reactions to red Maasai cloths in Amboseli."
+          },
+          {
+            "heading": "Olfaction at the Brain and Receptor Level",
+            "body": "As Steel (1885) observed, elephants combine large olfactory lobes with singularly small optic nerves. At the skull base lies an 11 cm pear-shaped cribriform plate matching the large main olfactory bulb. Unlike most mammals with three nasal passages, elephants have only two—a narrow dorsal and a spacious ventral passage. Alongside the turbinates and vomeronasal system (lesson 4-6), olfactory neurons follow the 'one odorant–one receptor' rule, converging on specific glomeruli and projecting to the pyriform and entorhinal cortex, making smell and hearing the elephant's dominant senses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-8-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the axial eye length in both elephant genera, and what protects the eye instead of true eyelashes?",
+        "options": [
+          "Axial length 35 mm (African) and 38.75 mm (Asian); three eyelids and 110 mm lashes",
+          "Eyes larger than a whale's (120 mm), shielded by thick eyebrows covering the pupil",
+          "Both species have 15 mm eyes with double rows of true eyelashes and no third eyelid",
+          "A vertical slit pupil protected by a bony brow ridge instead of an upper eyelid"
+        ],
+        "explanation": "Elephant eyes are small for their body size (35 mm axial length in African, 38.75 mm in Asian) with circular 2.5–4.0 mm daylight pupils. They have three eyelids (including a nictitating membrane), no eyebrows or true eyelashes, and superior periocular lashes up to 110 mm.",
+        "option_notes": [
+          null,
+          "Elephant eyes are smaller than those of whales, elephant seals, and horses, and elephants lack eyebrows.",
+          "Elephants have a well-developed nictitating membrane (third eyelid) and lack true eyelashes.",
+          "The pupil is circular, and elephants have a muscular upper eyelid rather than a bony visor."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-8-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do tears normally run down a healthy elephant's face, and what actually signals ocular disease?",
+        "options": [
+          "It indicates chronic eyelid infection, because healthy elephant eyes stay dry",
+          "Enlarged lacrimal glands pump excess fluid directly down into the trunk",
+          "There is no nasolacrimal duct (Harderian/Zeis's glands lubricate); squinting signals disease",
+          "Elephants tear only during severe pain, while eyebrows normally absorb moisture"
+        ],
+        "explanation": "Elephants lack a true lacrimal apparatus and nasolacrimal duct; Harderian and Zeis's glands lubricate the cornea, so tears spill down the medial canthal groove (Asian Schirmer test: 34.3 ± 1.7 mm/min). Blepharospasm (squinting), not tearing, reliably indicates ocular disease.",
+        "option_notes": [
+          "Facial tear tracks are completely normal in healthy African and Asian elephants.",
+          "The nasolacrimal drainage duct to the nasal cavity is absent or vestigial.",
+          null,
+          "Elephants have no eyebrows, and constant tearing is a normal consequence of lacking a drainage duct."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-8-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What retinal specialization replaces an area centralis in the African elephant?",
+        "options": [
+          "Two cone-dense foveae specialized solely for separating red from green grass",
+          "A horizontal visual streak plus an upper temporal ganglion cluster to monitor the trunk",
+          "Dense retinal blood vessels across the entire fundus with no tapetum lucidum",
+          "Visual acuity sharper than a domestic cat's via a spherical lens free of astigmatism"
+        ],
+        "explanation": "Elephants lack an area centralis. African elephants instead have a horizontal visual streak and a distinctive superior temporal ganglion cell cluster (550–610/mm²) postulated to monitor trunk movement and appearance.",
+        "option_notes": [
+          "Rods outnumber cones in elephants, and they cannot easily distinguish red from green.",
+          null,
+          "Retinal vessels are paurangiotic (minute near the optic disc), and a Tapetum lucidum fibrosum is present.",
+          "Juvenile African acuity was measured at 4.05 cycles/degree (below cats), and astigmatism is routine."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-8-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the elephant's visual field angles and maximum estimated daylight range?",
+        "options": [
+          "A 180° binocular zone, full 360° vision with zero blind spots, and 500 m range",
+          "A narrow 90° forward view with complete blindness to any lateral movement",
+          "Range under 2 m in dim light because elephants lack a reflective tapetum",
+          "67° binocular overlap, 313° total view, 47° rear blind spot, and 46 m max range"
+        ],
+        "explanation": "With optic axes at 55° to the midline, elephants have 67° of binocular overlap, a 313° total field of view, a 47° rear blind spot, and a small blind spot in front of the trunk. Maximum range is estimated at 46 m (Sikes, 1971), with better sensitivity in dull light.",
+        "option_notes": [
+          "Elephants have a 47° rear blind spot, and their estimated daylight range is far shorter.",
+          "Lateral vision is broad (123° uniocularly on each side), complementing the 67° binocular overlap.",
+          "The Tapetum lucidum fibrosum and rod dominance support good vision in subdued light.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-8-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What type of color vision do elephants possess according to Yokayama et al. (2005)?",
+        "options": [
+          "Dichromatic (like human deuteranopes): confusing red and green, yet separating red from white",
+          "Tetrachromatic vision extending into ultraviolet light, similar to diurnal birds",
+          "Purely monochromatic vision unable to separate red cloth from white cloth",
+          "Full human-like trichromatic vision distinguishing red, green, and blue equally"
+        ],
+        "explanation": "Elephants are dichromats with the same color pigments as human red-green color-blind deuteranopes. They do not generally differentiate red from green hues, yet readily distinguish red from white—explaining stronger reactions to red Maasai cloths.",
+        "option_notes": [
+          null,
+          "Elephants have dichromatic, not tetrachromatic, color vision.",
+          "Amboseli field trials showed elephants clearly distinguished unworn red cloths from white cloths.",
+          "Trichromatic color vision is absent in elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-8-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How are the nasal passages and brain olfactory pathways organized in elephants?",
+        "options": [
+          "Three standard nasal passages leading to an olfactory bulb smaller than the optic nerve",
+          "Each neuron expresses dozens of receptors and projects directly to the visual cortex",
+          "Only two nasal passages, an 11 cm cribriform plate, and a one-odorant–one-receptor plan",
+          "Odor signals route exclusively to the cerebellum, bypassing the pyriform cortex"
+        ],
+        "explanation": "Unlike most mammals with three nasal passages, elephants have only two (narrow dorsal and spacious ventral). An 11 cm cribriform plate mirrors the large olfactory bulb, where 'one odorant–one receptor' neurons converge on glomeruli and project to the pyriform and entorhinal cortex.",
+        "option_notes": [
+          "Elephants have large olfactory lobes and singularly small optic nerves, with only two nasal passages.",
+          "Neurons follow Buck's one-odorant–one-receptor model and project to olfactory cortical areas.",
+          null,
+          "Main olfactory bulb axons project chiefly to the pyriform cortex, entorhinal cortex, and olfactory tubercle."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-5-10",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Puberty: First Estrus and Age at First Birth",
+        "cards": [
+          {
+            "heading": "First Estrus in the Wild vs. Captivity: Asian and African",
+            "body": "In wild Amboseli savanna elephants, first estrus and ovulation typically occur at 11–12 years (a few at 9–10; earliest conception 7.08 years), while overall wild female puberty averages 8–12 years across both species. In European zoos with steady nutrition, urinary hormone monitoring detects ovarian cycling much earlier: from age 4 in Asian elephants (5–8 years in Myanmar and Sri Lanka) and from age 7 in African elephants."
+          },
+          {
+            "heading": "Age at First Birth and Gap After First Ovulation",
+            "body": "Wild females typically deliver their first calf 2–3 years after first ovulation, reflecting a 22-month gestation and early infertile cycles. In Amboseli savanna elephants, median age at first birth is 14.2 years (15 years for exact-aged cows; minimum 8.9 years, under 1% before age 10), ~14 years in Gorongosa, and 13.4 years across 12 populations. In European zoos, Asian cows have birthed at 5–6 years (conception at 3–4) and African cows at 8–9 years."
+          },
+          {
+            "heading": "Plasticity of Maturation: Drought, Density, and Mothers",
+            "body": "Maturation tracks body growth and nutrition: a female continues growing for 15–20 years beyond the 7-year minimum fertility threshold. In Amboseli, severe drought delayed savanna puberty by 2 years (14–15 instead of 12), and drought-born cows calved at 14 versus 13 in good years. High density in Budongo (Uganda) delayed puberty to 22 years versus 12 in Mkomazi. Family size and maternal rank do not suppress daughters, though surviving mothers speed reproduction."
+          },
+          {
+            "heading": "Risks of Early Cycling and EAZA Management Rules",
+            "body": "In captivity, first ovulation often leads straight to conception—frequently sired by a female's own father or half-brother—so EAZA requires rotating or separating bulls before Asian daughters turn 4 and African daughters turn 7. Moreover, years of unrewarded cycles cause ovarian/endometrial cysts in both species and uterine leiomyomas in older Asian cows. EAZA advises raising calves in intact families, monitoring cycles from age 3, and breeding within 2 years of regular cycling."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-10-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what ages do female ovarian cycles start in European zoos compared with wild savanna elephants?",
+        "options": [
+          "Later than in the wild: only after age 20 in both species due to small yards",
+          "Earlier than in the wild (11–12 yrs): from age 4 in Asian and 7 in African cows",
+          "At the exact same age in both species: strictly at 14 years in wild and zoos",
+          "At age 2 in African females, whereas Asian females start only after age 16"
+        ],
+        "explanation": "Wild Amboseli savanna cows usually start cycling at 11–12 years, whereas steady nutrition in European zoos triggers urinary ovarian cycles from age 4 in Asian elephants and age 7 in African elephants.",
+        "option_notes": [
+          "Steady high-quality diets in captivity accelerate rather than delay physiological puberty.",
+          null,
+          "Clear differences exist both between species and between wild and captive settings.",
+          "In European zoos, Asian elephants begin cycling earlier than African elephants (4 vs. 7 years)."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-10-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the typical age at first birth in wild savanna elephants compared with early zoo records?",
+        "options": [
+          "Amboseli median is 6 years; European zoo females first give birth after age 25",
+          "In both wild and zoos, first birth occurs only after the sixth molar erupts",
+          "First birth in both Asian and African species occurs on the day of first ovulation",
+          "Amboseli median is ~14.2 yrs; Europe sees 5–6 yrs in Asian and 8–9 in African"
+        ],
+        "explanation": "First birth follows first ovulation by 2–3 years: Amboseli savanna cows show a 14.2-year median (minimum 8.9), whereas European zoos record births as early as 5–6 years in Asian elephants and 8–9 years in African elephants.",
+        "option_notes": [
+          "Wild maturation is later, while the youngest primiparous births occur in zoos.",
+          "The sixth molar erupts past age 30, long after reproductive onset.",
+          "Pregnancy lasts 20–22 months, and early wild cycles often do not result in conception.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-10-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do drought and high population density affect puberty timing in wild savanna elephants?",
+        "options": [
+          "They delay it: Amboseli drought shifted puberty +2 yrs; Budongo hit 22 yrs",
+          "They speed it up: food shortage makes cows calve 5 years earlier than normal",
+          "No effect: age at first birth is rigidly fixed genetically at 10 years",
+          "They permanently block puberty in every female for life without exception"
+        ],
+        "explanation": "Female maturation tracks energy reserves and growth: drought in Amboseli delayed puberty by 2 years (to 14–15), and high density in Budongo (Uganda) pushed puberty to 22 years versus 12 in Mkomazi.",
+        "option_notes": [
+          null,
+          "Low fat reserves and nutritional stress postpone rather than accelerate ovarian cycling.",
+          "Comparisons across Mkomazi (12 yrs), Budongo (22 yrs), and Amboseli show high plasticity.",
+          "Females resume cycling and conceive once rains and forage recover."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-10-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Do large families or matriarch rank suppress younger females' maturation, and what actually helps?",
+        "options": [
+          "Only the matriarch breeds in large families while all other cows stay sterile",
+          "A high-ranking mother bars daughters from calving until all aunts die",
+          "No rank or family-size suppression exists; live mothers speed daughters' births",
+          "Early calving is possible only after daughters are expelled from their family"
+        ],
+        "explanation": "Unlike despotic breeders such as meerkats or wild dogs, Amboseli savanna elephants show no reproductive suppression by rank or family size, while females with surviving mothers reproduce earlier and live longer.",
+        "option_notes": [
+          "All mature females in elephant family units breed, not solely the matriarch.",
+          "Amboseli data show neither maternal rank nor unit size delays first birth.",
+          null,
+          "Savanna females normally stay in their natal family for life."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-10-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "By what age of daughters must zoos separate or exchange breeding bulls under EAZA rules to prevent inbreeding?",
+        "options": [
+          "Before age 1 in both species right when calves switch to solid hay",
+          "Before age 4 in Asian elephants and before age 7 in African elephants",
+          "Not before age 15 in both species once male tusk growth is complete",
+          "No switch is needed: young zoo females never conceive from their father"
+        ],
+        "explanation": "European studbook records show early conceptions sired by fathers or half-brothers, so EAZA mandates switching or separating bulls before Asian daughters reach age 4 and African daughters reach age 7.",
+        "option_notes": [
+          "At age 1 calves are still pre-pubertal and dependent on maternal milk.",
+          null,
+          "By age 15 captive females could already have produced multiple inbred calves.",
+          "EAZA Table 7 documents conceptions at 3–4 (Asian) and 6–7 (African) by fathers and half-brothers."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-10-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are repeated unbred cycles risky in captive cows, and what does EAZA recommend?",
+        "options": [
+          "They cause milk-tusk loss; calves are isolated singly from two years old",
+          "They trigger instant female musth; breeding is banned until age 25",
+          "They dry out the pinnae; cycles are checked only after the first birth",
+          "They cause cysts and leiomyomas; keep intact families and monitor from age 3"
+        ],
+        "explanation": "Repeated ovarian cycles unrewarded by pregnancy promote endometrial/ovarian cysts (both species) and uterine leiomyomas (older Asian cows), so EAZA advises intact family rearing, monitoring from age 3, and breeding within 2 years.",
+        "option_notes": [
+          "Solitary rearing removes natural social suppression and calf-rearing experience.",
+          "Musth is a male condition, and delaying first pregnancy worsens pathology and dystocia risk.",
+          "Urinary or blood monitoring starts around age 3, well before first calving.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-5-6",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Pregnancy and Birth: 22 Months of Waiting",
+        "cards": [
+          {
+            "heading": "22 Months and a Precocial Newborn Brain",
+            "body": "Elephant gestation lasts 640–660 days (about 20–22 months)—the longest of any land mammal—and nearly always produces a single calf (twins are rare: about 1–2% overall and 0.08% in Amboseli). After an initial 9-week diapause and organogenesis at weeks 10–18, fetal growth is slow—reaching only 30–35 cm at one year—before accelerating to an average birth weight of 90–110 kg (Asian elephant) or 100–120 kg (African savanna elephant). This prolonged pregnancy reflects slow in-utero growth and a huge brain: at birth, a calf's brain weighs about 1.8 kg (35–50% of adult mass)."
+          },
+          {
+            "heading": "Signs of Labor and Birth Posture",
+            "body": "Before parturition, a cow becomes restless, swats her vulva with her tail, freezes, and leaks milk; a mucus plug is observed in roughly half of births within 24 hours, and membrane rupture typically occurs within 2 hours of delivery (over 2 hours without active labor requires veterinary intervention). The vulva sits between the hindlegs, reducing the calf's drop distance. Although a cow may lie down briefly beforehand, elephants usually give birth standing with bent hindlegs, dropping the calf onto the ground."
+          },
+          {
+            "heading": "First Minutes and Critical Colostrum",
+            "body": "Births most often occur at night surrounded by family members, who rumble and trumpet for up to 40 minutes, help free the calf from the fetal sac, and steady it with trunks and forefeet. A healthy newborn usually stands within 10–40 minutes and soon follows its mother. Within the first 6–12 hours, the calf must drink 2–10 liters of maternal colostrum during peak immunoglobulin absorption; otherwise, failure of passive transfer occurs and requires plasma transfusion."
+          },
+          {
+            "heading": "Inter-Birth Intervals and the Cost of Sons",
+            "body": "In Amboseli, females typically have their first calf around age 14 and give birth every 4–5 years (median 53 months when a calf survives). Frequent suckling suppresses estrus for at least 9–12 months, so calf death within two years accelerates the next conception and cuts the interval to 37 months (minimum 22 months). Lactation accounts for roughly 75% of reproductive energy costs; mothers nurse sons more intensively, making intervals after sons slightly longer (55 vs. 52.5 months after daughters)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What explains the record length of elephant gestation (640–660 days)?",
+        "options": [
+          "Mandatory twin pregnancies in every second birth",
+          "Nursing the previous calf inside the uterus",
+          "Slow fetal growth and a large neonatal brain (35–50% of adult mass)",
+          "Complete arrest of fetal growth during the final six months"
+        ],
+        "explanation": "Elephants have unusually slow in-utero growth for their body size, producing a precocial calf whose brain already weighs 35–50% of adult brain mass at birth.",
+        "option_notes": [
+          "Twins are very rare in elephants (about 1–2% overall and 0.08% in Amboseli).",
+          "Fetal nutrition occurs via the placenta, not milk.",
+          null,
+          "In the final months of pregnancy, fetal weight gain actually accelerates."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which sign during impending elephant parturition requires veterinary intervention?",
+        "options": [
+          "Fetal membranes ruptured over 2 hours ago with no active labor",
+          "The mucus plug passed 12 hours before active contractions began",
+          "The cow swats her vulva with her tail and refuses normal rations",
+          "A bulge appears under the tail as the calf enters the birth canal"
+        ],
+        "explanation": "According to Fowler & Mikota, fetal membrane rupture usually occurs within 2 hours before birth; if more than 2 hours pass without active labor, veterinary intervention should be initiated.",
+        "option_notes": [
+          null,
+          "Passing of the mucus plug typically occurs within 24 hours of birth and is normal.",
+          "Restlessness, tail beating, and refusing rations are normal pre-parturient signs.",
+          "A bulge under the tail indicates the calf or membranes advancing through the birth canal."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In what posture does an elephant cow usually give birth, and how does anatomy assist?",
+        "options": [
+          "Strictly lying on her back so the calf is pushed upward safely",
+          "Exclusively at a full run to snap the umbilical cord by momentum",
+          "Lying on her side inside a deep pit dug by other herd females",
+          "Usually standing with bent hindlegs; ventral vulva reduces drop"
+        ],
+        "explanation": "Although a cow may lie down briefly beforehand, elephants usually deliver standing with bent hindlegs, and the ventral position of the vulva between the hindlegs reduces the calf's falling distance.",
+        "option_notes": [
+          "Supine delivery does not occur; cows usually deliver standing.",
+          "Cows give birth stationary, typically surrounded by family members, not on the run.",
+          "A cow may lie down briefly prior to delivery, but normally stands to give birth, and herds do not dig pits.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much colostrum and within what window does a newborn calf need for passive immunity?",
+        "options": [
+          "At least 50 liters in the second week of life when the gut opens",
+          "Between 2 and 10 liters within the first 6–12 hours of life",
+          "About 0.2 liters strictly 72 hours after the herd's first march",
+          "Calves need no colostrum because all antibodies cross the placenta"
+        ],
+        "explanation": "During the first 6–12 hours of life, the calf's gut can absorb maternal immunoglobulins; receiving 2–10 liters of colostrum prevents failure of passive transfer.",
+        "option_notes": [
+          "Intestinal absorption of immunoglobulins declines rapidly after the first 6–12 hours.",
+          null,
+          "By 72 hours, the prime absorption window for colostrum has already closed.",
+          "Elephants rely critically on colostrum for passive transfer of immunoglobulins."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a calf's death in the first two years of life affect the mother's inter-birth interval?",
+        "options": [
+          "The interval lengthens to 8–9 years due to a hormonal pause",
+          "The interval stays unchanged at exactly 53 months",
+          "The interval shortens (from 53 to 37 months) as suckling stops",
+          "The female never returns to estrus for the rest of her life"
+        ],
+        "explanation": "Frequent suckling inhibits estrus for at least 9–12 months; when a calf dies before 24 months, this suppression ends and the average interval drops from 53 to 37 months (as short as 22 months).",
+        "option_notes": [
+          "Intervals up to 9 years occur under severe nutritional stress, not after calf loss.",
+          "Amboseli data across 949 intervals show a highly significant shortening after calf death.",
+          null,
+          "On the contrary, losing a calf accelerates the return to estrus and next conception."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-6-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is the inter-birth interval in Amboseli slightly longer after a son than after a daughter?",
+        "options": [
+          "Mothers are more responsive to sons and spend more time nursing them",
+          "Sons stay inside the maternal family until age 30 and block mating",
+          "Pregnancy with a male fetus lasts 6 months longer than with a female",
+          "After giving birth to a son, the mother's mammary glands shut down for a year"
+        ],
+        "explanation": "Lactation accounts for ~75% of reproductive energy costs; mothers respond more to male calves and nurse sons longer, extending the interval to 55 months versus 52.5 months after daughters.",
+        "option_notes": [
+          null,
+          "Sons disperse from the natal family in adolescence (around 11–15 years), not at 30.",
+          "Gestation does not differ by 6 months; overall median is 660 days.",
+          "Mammary glands function normally—it is the heavier nursing demand of sons that costs more."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-5-7",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Female Estrous Cycle: Hormones and Ovulation",
+        "cards": [
+          {
+            "heading": "Record Cycle Length and the Double LH Surge",
+            "body": "In both Asian and African savanna elephants, the female ovarian cycle lasts 13–17 weeks (averaging 14–16 weeks)—the longest known among mammals. It comprises a 4–6-week follicular phase and an 8–12-week luteal phase. Uniquely, elephants exhibit a double luteinizing hormone (LH) surge spaced 19–22 days apart: the first peak (anLH) does not trigger ovulation, whereas the second peak (ovLH) induces ovulation of one dominant follicle roughly 24 hours later."
+          },
+          {
+            "heading": "5α-Pregnanes, False Estrus, and Pheromones",
+            "body": "The primary luteal steroids circulating in elephants are 5α-reduced pregnanes (5α-DHP and 5α-P-3-OH) rather than native progesterone, and Asian elephants excrete abundant 5α-pregnanetriol in urine and feces, which is absent in African elephants. Because of the first LH peak, females may display 'false behavioral estrus' three weeks early, and not all bulls distinguish the two surges. At true estrus the vulva swells; urinary pheromone (Z)-7-dodecenyl acetate rises in Asian cows but remains unidentified in African cows."
+          },
+          {
+            "heading": "Postpartum Anestrus and Aging Without Menopause",
+            "body": "After calving, suckling stimulates prolactin secretion and maintains lactational anestrus: postpartum ovulation averages 40 weeks in Asian elephants and 49 weeks in African elephants, yet returns in just 7–11 weeks if the calf dies or is hand-reared. Unlike humans or pilot whales, wild Amboseli savanna females show no complete menopause: although reproductive rates decline markedly after age 40, cows aged 55 and older still exhibit estrous behavior and ovarian hormone cycling."
+          },
+          {
+            "heading": "Flatliners and Reproductive Pathologies in Captivity",
+            "body": "Zoos face the 'flatliner' problem—hormonally acyclic females of reproductive age with flat baseline progestins. In North America and Europe, acyclicity affects 14–15% of Asian cows (mostly over 30 years old) and 25–29% of African cows (across all ages, especially dominant females). Additional captive pathologies include ovarian cysts (~15% in African vs ~5% in Asian females) and massive uterine leiomyomas (>100 kg) in nulliparous Asian females over 20 years old."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-7-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What roles do the two luteinizing hormone (LH) surges play during an elephant's 13–17-week estrous cycle?",
+        "options": [
+          "Both surges release separate eggs spaced three weeks apart in every cycle",
+          "The first surge (anLH) is anovulatory, while the second 19–22 days later triggers ovulation",
+          "The first surge causes ovulation, and the second terminates pregnancy under stress",
+          "The double LH surge occurs only during gestation and lasts for 10 weeks"
+        ],
+        "explanation": "In both elephant species, the 4–6-week follicular phase features two LH peaks 19–22 days apart: only the second (ovLH) triggers ovulation of a single dominant follicle about 24 hours later.",
+        "option_notes": [
+          "Elephants are typically monovular; small follicles from the first wave regress without ovulating.",
+          null,
+          "Ovulation occurs exclusively after the second LH surge (ovLH).",
+          "The double LH surge defines the follicular (non-luteal) phase, not pregnancy."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-7-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which luteal steroids dominate in elephants, and how does their excretion differ between Asian and African species?",
+        "options": [
+          "High blood estradiol dominates, and both species excrete only chorionic gonadotropin",
+          "African elephants excrete 5α-pregnanetriol, whereas Asian urine lacks steroids",
+          "Native progesterone dominates blood and is excreted completely unchanged in urine",
+          "5α-pregnanes (5α-DHP, 5α-P-3-OH) dominate, and Asian cows excrete 5α-pregnanetriol"
+        ],
+        "explanation": "The main circulating luteal steroids are 5α-reduced pregnanes (5α-DHP and 5α-P-3-OH) rather than progesterone, and Asian elephants excrete abundant 5α-pregnanetriol in urine and feces, unlike African elephants.",
+        "option_notes": [
+          "Elephants lack placental gonadotropin (hCG), and serum free estradiol stays very low (<10 pg/ml).",
+          "Conversely, 5α-pregnanetriol (a 17α-OHP metabolite) is abundant in Asian, not African, elephants.",
+          "Native progesterone is not excreted directly into elephant urine or feces.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-7-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why must captive breeding rely on hormone monitoring rather than behavioral signs alone?",
+        "options": [
+          "The first LH peak causes 'false estrus' without ovulation, and bulls may confuse peaks",
+          "Behavioral estrus in elephants always occurs five months after ovulation",
+          "Bulls completely ignore estrous cows unless the cows are already pregnant",
+          "Ovulation happens every single week and requires daily ultrasound to detect"
+        ],
+        "explanation": "Around 3 weeks before ovulation, the first anovulatory LH peak can trigger 'false behavioral estrus' and not all bulls distinguish the two surges, so mating or AI is timed to the second LH peak.",
+        "option_notes": [
+          null,
+          "True estrus aligns with the second LH peak and ovulation, not five months later.",
+          "Bulls actively seek and guard estrous cows, though some mate at both LH peaks.",
+          "Elephants have the longest estrous cycle of any mammal (13–17 weeks), not weekly ovulation."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-7-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When does postpartum ovulation typically resume with a live suckling calf versus after calf loss?",
+        "options": [
+          "Within 2 days with a live calf and only after 4 years if the calf dies",
+          "Always at exactly 12 weeks regardless of whether the cow is nursing",
+          "At ~40 wks (Asian) or ~49 wks (African) with suckling, vs 7–11 wks without suckling",
+          "Ovarian cycling stops permanently in both elephant species after the first birth"
+        ],
+        "explanation": "Suckling stimulates prolactin and prolongs anestrus: in European zoos, postpartum ovulation averages 40 weeks in Asian cows and 49 weeks in African cows, dropping to 7–11 weeks if the calf dies or is hand-reared.",
+        "option_notes": [
+          "Suckling lengthens anestrus, whereas losing a calf or not nursing shortens it sharply.",
+          "Postpartum return to cycling depends directly on suckling stimulus and prolactin.",
+          null,
+          "Elephants are polyestric and continue breeding across decades."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-7-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Do wild African savanna females undergo complete human-like menopause according to Amboseli data?",
+        "options": [
+          "No: fertility drops after age 40, yet cows aged 55+ keep cycling and showing estrus",
+          "Yes: all females permanently lose the ability to ovulate at exactly age 30",
+          "Yes: older cows enter menopause right after their very first calf at age 15",
+          "No: birth rates increase tenfold once females reach 60 years of age"
+        ],
+        "explanation": "Long-term Amboseli data show gradual reproductive decline after ~40 years rather than true menopause: females 55 and older still display estrous behavior and hormonal cycling, with rare births up to age 65.",
+        "option_notes": [
+          null,
+          "At age 30, female elephants are in the prime of their reproductive years.",
+          "First calving occurs around age 14, followed by decades of further reproduction.",
+          "Calving rates decline rather than surge after age 40."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-7-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who are captive 'flatliners,' and which uterine pathology disproportionately affects nulliparous Asian cows?",
+        "options": [
+          "Cows ovulating twice weekly; Asian cows always suffer spontaneous trunk rupture",
+          "Pregnant cows with high progesterone; both species develop only middle-ear infections",
+          "Toothless calves under one year; both species always develop identical tusk tumors",
+          "Acyclic cows with flat progestins; nulliparous Asian cows (>20 yr) get leiomyomas"
+        ],
+        "explanation": "'Flatliners' (14–15% of Asian and 25–29% of African captive cows) are acyclic females with flat baseline progestins; nulliparous Asian cows over 20 years old are also predisposed to large uterine leiomyomas (>100 kg).",
+        "option_notes": [
+          "Flatliners lack ovulatory and luteal progestin surges rather than ovulating more often.",
+          "Pregnant females maintain elevated progestins for 20–22 months rather than flat baselines.",
+          "The term refers to adult non-cycling females and reproductive-tract pathology.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-5-8",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Calfhood: Weaning, Allomothers, and Male Dispersal",
+        "cards": [
+          {
+            "heading": "Milk, Nursing Rhythm, and Gut Colonization",
+            "body": "Calves nurse in brief bouts (<2 minutes in African elephants) day and night, taking 5–8 liters daily early on. Elephant milk is low in protein (2.3% African, 3.4% Asian) and rich in glucosamine, while Asian milk fat keeps rising up to 30 months of lactation (4–12%; 17–22% in early-lactation Amboseli cows). From 1–4 months, calves eat fresh adult dung for natural gut microbial colonization (EAZA forbids mixing dung into milk replacer because stomach acid kills microbes)."
+          },
+          {
+            "heading": "Allomothers: Babysitters Inside the Family",
+            "body": "Young nulliparous females (typically 5–15 years old, ranging from 2-year-olds to grandmothers) act as allomothers. In Amboseli savanna elephants, allomothers deliver 85% of responses to calf distress calls, deter threats, and keep sleeping infants from falling behind a moving herd. Non-maternal nursing is very rare (<4% of suckling bouts). Families with more than five allomothers achieve markedly higher calf survival over the first two years while young helpers practice maternal skills."
+          },
+          {
+            "heading": "Weaning Conflict and Sex Differences",
+            "body": "Wild weaning occurs gradually around 3–5 years before the next sibling arrives; AZA standards keep captive calves with mothers at least until age 3 and always with companions. As mothers restrict suckling, play drops temporarily (the 'weaning trough') at 25–36 months in daughters and 37–48 months in sons. Amboseli sons scream more persistently for milk and get more; during droughts mothers cannot meet their high energy needs, causing higher male mortality."
+          },
+          {
+            "heading": "Male Dispersal and Life in Bull Areas",
+            "body": "Unlike savanna daughters that stay in natal families, young males gradually disperse: Amboseli independence averages 14 years (range 8–19; earlier at 8–10 in large 1990s families). Spermatogenesis starts at 10–12 years, yet young bulls first join peers and later settle in 'bull areas' and bachelor groups (2–40 bulls), returning to females during musth (peaking >40 years). In African forest and Asian elephants, both sexes may disperse."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-8-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do calves eat adult dung, and why does EAZA advise against mixing feces into milk replacer?",
+        "options": [
+          "For vitamin D; mixing dung into formula causes immediate trunk obstruction",
+          "Due to water shortage; milk neutralizes every beneficial mineral in dung",
+          "To seed gut microbes; in formula, acidic stomach pH kills the microorganisms",
+          "Purely for peer play; feces make commercial formula overly thick and sweet"
+        ],
+        "explanation": "As hindgut fermenters, wild calves ingest fresh dung to colonize their gut after birth-canal seeding, whereas microbes mixed into oral milk replacer are killed by low stomach pH and can trigger intestinal upset.",
+        "option_notes": [
+          "Coprophagy serves microbial transfaunation rather than vitamin D supply.",
+          "Dung supplies symbiotic flora rather than replacing drinking water.",
+          null,
+          "Ingesting adult dung is a normal biological step to establish hindgut fermentation."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-8-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does Asian elephant milk composition change over prolonged lactation according to EAZA (2020)?",
+        "options": [
+          "Fat content keeps rising up to 30 months while protein and carbs stay steady or dip",
+          "Fat drops to zero by month three and is replaced by pure cow-type casein",
+          "Composition stays completely fixed from day one until weaning at five years",
+          "By age one, milk turns into plain water devoid of glucosamine or fatty acids"
+        ],
+        "explanation": "A longitudinal Asian elephant study (Abbondanza et al., 2013 in EAZA 2020) showed milk fat rises through 30 months of lactation while protein and carbohydrates stay stable or dip slightly, supplying denser energy.",
+        "option_notes": [
+          null,
+          "On the contrary, fat increases while protein stays relatively low (2.3–3.4%).",
+          "Hand-rearing formulas must be adjusted over time precisely because milk changes.",
+          "Elephant milk is rich in glucosamine and becomes more energy-dense over time."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-8-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the primary role of allomothers ('aunties') in Amboseli African savanna elephant families?",
+        "options": [
+          "They replace maternal milk by nursing unrelated calves from their very first hours",
+          "They are solely old bulls that lead newborns into bachelor groups for five years",
+          "They accelerate molar replacement by pre-chewing tough bark for young calves",
+          "Guarding, comforting (85% of distress responses), and keeping sleeping calves with the herd"
+        ],
+        "explanation": "Young nulliparous females (mostly ages 5–15) rarely nurse calves (<4% of suckling) yet deliver 85% of distress responses, deter threats, and herd sleeping infants; having >5 allomothers boosts calf survival.",
+        "option_notes": [
+          "Allosuckling is rare (<4% of bouts, mainly by grandmothers or cows that lost a calf).",
+          "Allomothers are overwhelmingly females within the family unit.",
+          "Adult elephants do not pre-chew solid food; calves learn to forage from 3–4 months.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-8-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do male calves in Amboseli suffer higher mortality than female calves during drought years?",
+        "options": [
+          "Mothers abandon all newborn sons immediately in every dry season",
+          "Sons grow faster and demand more milk, which mothers cannot sustain in drought",
+          "Male calves cannot digest milk and switch to dry grass on their first day",
+          "Daughters siphon all water with their trunks and block brothers from drinking"
+        ],
+        "explanation": "Sons are larger, grow faster, and carry higher metabolic demands: while wet-year survival is equal, mothers in droughts often cannot sustain enough milk to meet their sons' requirements.",
+        "option_notes": [
+          "Mothers are actually more tolerant of sons' demands and let them suckle longer.",
+          null,
+          "Both sexes rely primarily on maternal milk during the first 1–2 years.",
+          "Higher male drought mortality stems from metabolic demand and milk limitation."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-8-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When does the temporary drop in play ('weaning trough') occur during weaning conflict in Amboseli?",
+        "options": [
+          "In the very first week after birth equally for both male and female calves",
+          "At exactly age 14 when young males depart their natal families for bull areas",
+          "At 25–36 months in daughters and later, at 37–48 months, in sons",
+          "Only past age 60 once the sixth set of molars has completely worn down"
+        ],
+        "explanation": "As mothers increase suckling rejections, calf play declines temporarily before rebounding: this 'weaning trough' happens at 25–36 months in females and a year later, at 37–48 months, in males.",
+        "option_notes": [
+          "Play and suckling are high in early infancy; female decline starts after age 2.",
+          "By age 14, males are long weaned and dispersing from their natal family.",
+          null,
+          "The weaning trough occurs in early childhood during transition to solid food."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-8-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How and at what age do young savanna bulls leave their natal family in Amboseli?",
+        "options": [
+          "Gradually around mean age 14 (8–19 yrs), shifting to peers and 'bull areas'",
+          "On their first birthday, after which they never interact with other elephants",
+          "Bulls remain in their natal family for life while only old matriarchs disperse",
+          "Males are expelled at age 2 and immediately outcompete 40-year-old musth bulls"
+        ],
+        "explanation": "Dispersal is a gradual process (mean 14 yrs, range 8–19 yrs; sperm starts at 10–12 yrs), leading to peer clusters, 'bull areas' (bachelor groups of 2–40), and peak musth competition after age 35–40.",
+        "option_notes": [
+          null,
+          "Bulls remain gregarious in bachelor groups and return to female herds during musth.",
+          "In savanna elephants, matriarchs and daughters stay for life while males disperse.",
+          "Two-year-olds still nurse, and competitive mating begins decades later."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-5-9",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Mating: Estrus Behavior and Consortship",
+        "cards": [
+          {
+            "heading": "Five Behavioral Phases and the Estrous Walk",
+            "body": "In wild savanna elephants, physical signs of heat are hidden: the vulva neither swells nor discharges, so receptivity is read from behavior lasting 2–6 days (averaging ~4 days in Amboseli savanna elephants; 2–7 days across both species per EAZA). Moss identified five components: wariness, the estrous walk (briskly striding in a wide arc away from the family with head held high and turned sideways), the chase, mounting, and consortship. In early and late estrus, females evade bulls and emit estrous roars to summon distant rivals."
+          },
+          {
+            "heading": "Courtship, Consortship, and Mating Mechanics",
+            "body": "When approaching a cow-calf group, a savanna bull adopts a 'casual walk'—head lowered and trunk draped over a tusk—to avoid alarming the herd before testing urine and vulvae. At peak estrus, a female forms a consortship with a large bull lasting from hours up to 3 days: he stays within 5–15 meters and threatens rivals. Before mounting, the bull pushes her with his forehead or trunk ('driving') while she locks her legs ('standing'); copulation averages 45 seconds. Inexperienced young females face chaotic chases."
+          },
+          {
+            "heading": "Female Choice and Non-Musth Male Competition",
+            "body": "Amboseli observations show savanna females are lighter than bulls and can usually outrun unwanted pursuers. Experienced females avoid young bulls and favor large musth males: musth bulls accounted for 87% of consorts in Amboseli, and genetic paternity (52 of 70 resolved calves) confirmed that older musth bulls over 35 sire most offspring. Still, younger and non-musth males compete vigorously in early and late estrus, relying on surreptitious sniffing and occasional opportunistic matings when dominant bulls are absent."
+          },
+          {
+            "heading": "Aggregations, Mating Pandemonium, and Inbreeding Avoidance",
+            "body": "During wet-season aggregations, adult savanna bulls usually form ~10% of a group, yet 63 bulls were counted in a group of 200 elephants when two females were in estrus. After mating, the female calls loudly for up to 45 minutes while touching the penis or semen, and relatives rush in for 'mating pandemonium' with roars and temporal-gland flow. Separated young cows later track their family by scent and rumbles over 500–1,000 yards. Genetic studies confirm elephants avoid mating with close kin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-9-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is estrus detected in wild savanna elephant cows, and what defines the 'estrous walk'?",
+        "options": [
+          "By behavior: a brisk wide arc away from the herd with head high and turned",
+          "By bright-red vulval swelling and heavy bleeding lasting an entire month",
+          "By complete loss of appetite and lying motionless on one side far from water",
+          "Only by shedding both tusks right before the first day of dry-season ovulation"
+        ],
+        "explanation": "Wild savanna cows show no external genital swelling or discharge; estrus is identified by five behavioral phases, including the estrous walk—a brisk, wide-arc gait away from the family with the head held high and turned sideways.",
+        "option_notes": [
+          null,
+          "Short and Moss found no visible vulval swelling or discharge in wild savanna females in Amboseli.",
+          "Estrus involves heightened mobility, wide arcs away from the herd, and evading unwanted bulls.",
+          "Tusks grow continuously throughout life and are not shed at ovulation."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-9-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does a bull drape his trunk over a tusk when approaching cows, and what happens before a consort mount?",
+        "options": [
+          "To guard his trunk from lions; before mounting he knocks the cow down flat",
+          "To hide temporal-gland fluid; before mounting the cow wades shoulder-deep",
+          "To signal friendly intent; before mounting he drives her while she stands firm",
+          "To cool his tusks with saliva; copulation lasts continuously for 3 to 5 hours"
+        ],
+        "explanation": "The relaxed 'casual walk' (head low, trunk draped over a tusk) reassures the herd; in consortship, the bull pushes ('drives') the cow with his forehead or trunk while she locks her legs ('standing') before a ~45-second mating.",
+        "option_notes": [
+          "Elephant cows stand upright during mating and must cooperate for successful intromission.",
+          "Mating occurs on land, and the casual walk is a social signal directed at the females.",
+          null,
+          "Actual mounting and copulation are brief, averaging about 45 seconds."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-9-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do young, inexperienced females often suffer chaotic and dangerous chases during their first estrous cycles?",
+        "options": [
+          "Their estrus lasts six straight months without any pause for sleep or feeding",
+          "They have not yet learned consort choice and flee in panic from all bulls",
+          "Their matriarch forcibly expels daughters from the family on ovulation day",
+          "Young cows outweigh adult bulls and aggressively chase old males away"
+        ],
+        "explanation": "Consort behavior is learned with experience: first-time estrous cows panic, separate from family protection, and trigger exhausting chases (causing broken legs or dislocated hips in Amboseli) rather than settling with one guarding bull.",
+        "option_notes": [
+          "Behavioral estrus in savanna elephants lasts 2–6 days, not six months.",
+          null,
+          "Relatives actively stay close and rally around estrous females.",
+          "Females are much lighter than adult males, enabling them to outrun pursuers."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-9-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do non-musth and younger bulls compete for matings despite strong priority for musth bulls?",
+        "options": [
+          "They team up in pairs to chase a large musth bull out of the female herd",
+          "They cannot produce sperm yet and never join chases around estrous cows",
+          "They mate exclusively with pregnant cows during their second year of gestation",
+          "They pursue cows in early/late estrus, sniff covertly, and sneak matings"
+        ],
+        "explanation": "Although musth bulls hold 87% of consorts and sire 52 of 70 resolved calves in Amboseli, younger/non-musth males compete in early and late estrus, use covert 'J-sniffing', and occasionally achieve clandestine conceptions (7 of 70).",
+        "option_notes": [
+          "A musth bull outranks non-musth rivals without coalitions overturning his dominance.",
+          "Males produce viable sperm by ~10–14 years, though social competition limits access.",
+          "Conception only occurs around ovulation, and pregnant females avoid bulls.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-9-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What occurs during 'mating pandemonium' after copulation, and what function do the cow's calls serve?",
+        "options": [
+          "The cow and family call loudly up to 45 min, attracting stronger distant bulls",
+          "The cow silently flees 20 kilometers so no other male can ever locate her",
+          "Her family expels the mated cow from the group for three full days",
+          "The bull lies down and sleeps for 24 hours while the cow guards him"
+        ],
+        "explanation": "After mating, the cow raises her head, flaps her ears, and emits loud low-frequency rumbles for up to 45 minutes while relatives join in 'mating pandemonium'—broadcasting her receptive state to attract larger, distant bulls.",
+        "option_notes": [
+          null,
+          "Powerful post-copulatory rumbles are long-distance advertisements, not concealment.",
+          "Family females rush to her side and participate excitedly in the vocal display.",
+          "The guarding bull remains alert on his feet to deter approaching rivals."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-5-9-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do estrous females alter savanna aggregation composition, and what does genetics show about inbreeding?",
+        "options": [
+          "Bulls leave aggregations, and most matings occur between full siblings",
+          "Group ratios never shift, and bulls visit cows only one night every five years",
+          "Male share spikes (e.g. 63 bulls in 200); elephants avoid close-kin matings",
+          "All cows in the aggregation split permanently and never rejoin kin"
+        ],
+        "explanation": "Adult bulls normally comprise ~10% of wet-season aggregations, but estrous cows draw huge numbers (up to 63 bulls in 200 elephants); genetic paternity data confirm elephants avoid breeding with close maternal and paternal kin.",
+        "option_notes": [
+          "Sexually active bulls leave bull areas to converge on estrous groups, and close-kin mating is avoided.",
+          "Bulls actively track and join female aggregations whenever estrous cows are present.",
+          null,
+          "Young cows separated during estrus actively track and reunite with their family afterward."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-6-11",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Empathy and Farewell: How Elephants Respond to Death",
+        "cards": [
+          {
+            "heading": "Where the 'Elephant Graveyard' Myth Came From",
+            "body": "In the 19th and 20th centuries, ivory hunters believed in secret 'elephant graveyards' where aging giants walked to die. In reality, no such graveyards exist: solitary skeletons are quickly scattered by predators and scavengers. As Cynthia Moss (1988) notes, the myth likely arose from mass hunting—such as a southern African tribe surrounding entire herds with a ring of fire and killing all of them at once, leaving concentrated bones in one spot—and from elephants carrying bones away."
+          },
+          {
+            "heading": "Recognizing Remains and Farewell to a Mother",
+            "body": "Although elephants ignore the bones of other species, conspecific remains invariably halt a family. In Amboseli, Echo's family found a young female's body, stood tense and silent, smelled it, kicked dirt over the corpse, and placed branches and palm fronds atop it. When researchers brought a dead female's lower jaw to camp for aging, her family detoured off their trail toward the scent; her seven-year-old son stayed longest, repeatedly stroking and turning the jaw."
+          },
+          {
+            "heading": "Helping the Injured and a Dying Matriarch",
+            "body": "Empathy in savanna elephants appears as targeted help for individuals in distress. When poachers shot matriarch Torn Ear in Amboseli, her bond group charged back toward the gunfire to help her; around a pit trapping injured Pamela, tracks showed others had tried pulling her out before lions arrived. Douglas-Hamilton et al. (2006) observed both kin and unrelated females trying to lift and guard a dying matriarch, though Bates et al. (2008a) found no evidence of understanding others' beliefs."
+          },
+          {
+            "heading": "Comforting Calves: Cooing-Rumbles and Touch",
+            "body": "Within a family, calf care pairs tactile reassurance with distinct calls. Adult and juvenile females caress a frightened or hurt calf with their trunks over its back, shoulders, and mouth while giving a soft, low 'cooing-rumble.' When comforted after fright or an 'injustice'—being pushed, kicked, or refused milk—calves emit a loud, arched 'as-touched-rumble.' The younger and more distressed the calf, the more relatives gather to offer reassuring rumbles."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-11-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did the legend of secret 'elephant graveyards' arise, and what do field observations show?",
+        "options": [
+          "Graveyards do not exist; mass hunts (e.g., fire rings) and bone-carrying sparked the myth",
+          "Elephants truly walk to one hidden dry valley to die together out of sight of people",
+          "Large bone piles come only from male tusks shed annually during the musth period",
+          "Researchers pile bones near waterholes themselves to age elephants at resting camps"
+        ],
+        "explanation": "Savanna elephants have no special dying grounds: Cynthia Moss (1988) attributes the myth to mass killings of entire herds (such as surrounding them with a ring of fire) and elephants' habit of carrying bones.",
+        "option_notes": [
+          null,
+          "In reality, elephants die wherever illness, drought, or poachers strike, and scavengers scatter remains.",
+          "Elephants never shed tusks—they are permanent teeth that grow throughout life.",
+          "Researchers brought jaws to camp for aging, not to create wild bone piles; the graveyard story is an older hunting myth."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-11-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did Echo's family react in Amboseli upon encountering the carcass of a young female?",
+        "options": [
+          "They ignored it completely and walked past, treating it like remains of another species",
+          "Females trumpeted loudly, struck the body with tusks, and dragged it far apart",
+          "They stood silent, smelled it, kicked dirt onto the body, and covered it with branches",
+          "They shed their own tusks in the brush before searching for other dead elephants"
+        ],
+        "explanation": "Moss (1988) observed Echo's family become tense and quiet, smell and feel the carcass, kick dirt over it, and bring branches and palm fronds until an aircraft startled them.",
+        "option_notes": [
+          "Elephants ignore remains of other species, but conspecific carcasses trigger intense attention.",
+          "Instead of attacking, they acted quietly and carefully tried to cover the body.",
+          null,
+          "Tusks are never shed."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-11-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened in Amboseli when a dead female's family passed camp where her lower jaw lay?",
+        "options": [
+          "The family detoured to the scent, and her seven-year-old son stayed stroking the jaw",
+          "They failed to recognize the bare bone and threw mud clods at it as a strange object",
+          "The eldest female immediately carried the jaw back to the riverbed where she died",
+          "Only strange adult bulls detoured to the camp while her own family walked straight past"
+        ],
+        "explanation": "Moss (1988) saw the family detour off their path when smelling the jaw; her seven-year-old youngest calf stayed long after the others left, stroking and turning it with foot and trunk.",
+        "option_notes": [
+          null,
+          "Despite ignoring unfamiliar objects or other species' bones, they recognized and gently touched the jaw.",
+          "He lingered at the camp periphery inspecting it rather than carrying it back to a riverbed.",
+          "It was her own family and youngest son who detoured and lingered."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-11-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did savanna elephants respond to mortal danger and injured kin in Amboseli?",
+        "options": [
+          "They always abandoned injured kin instantly and never returned near gunfire",
+          "Torn Ear's bond group charged back under fire, and others tried pulling Pamela from a pit",
+          "They assisted only adult bulls in musth while leaving young females and matriarchs behind",
+          "They fled ten kilometers away and returned only a year later once bones had bleached"
+        ],
+        "explanation": "Moss (1988) recorded Torn Ear's bond group running back under gunfire to help her, and tracks around the pit where Pamela fell showing other elephants had tried to pull her out.",
+        "option_notes": [
+          "While the main herd fled, Torn Ear's bond group turned back toward danger to assist her.",
+          null,
+          "Closely bonded females actively rush to support distressed females and calves.",
+          "Assistance occurred immediately during the crisis, not a year later."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-11-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Douglas-Hamilton et al. (2006) observe around a dying matriarch, and what limit did Bates et al. (2008a) note?",
+        "options": [
+          "Both kin and non-kin helped, yet no evidence showed understanding of others' beliefs",
+          "Only her daughters approached while unrelated families immediately attacked the body",
+          "Elephants fully grasp others' beliefs and knowledge, yet ignore physical distress",
+          "Females ignore dying companions completely until breathing stops entirely"
+        ],
+        "explanation": "Douglas-Hamilton et al. (2006) reported both family and unrelated elephants trying to lift and guard a dying matriarch, while Bates et al. (2008a) found no positive evidence that elephants understand others' knowledge or beliefs.",
+        "option_notes": [
+          null,
+          "Both family members and unrelated elephants showed supportive responses.",
+          "The evidence points the opposite way: strong empathy for distress, but no proof of mind-reading beliefs.",
+          "Assistance was directed toward the distressed matriarch before and after death."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-11-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which calls accompany comforting a frightened or wronged calf in a savanna elephant family?",
+        "options": [
+          "Mothers give loud alarm trumpets while the calf clicks tusks and bolts into thickets",
+          "Adults stay silent to avoid predators while the calf emits a low musth rumble",
+          "An older female gives a 'let's-go' signal while the calf replies with ultrasonic whistles",
+          "Females give soft 'cooing-rumbles' while the calf replies with an as-touched-rumble"
+        ],
+        "explanation": "Moss et al. (2011, ch. 9) describe females caressing distressed calves with soft 'cooing-rumbles,' while calves comforted after fright or an injustice emit loud, arched 'as-touched-rumbles.'",
+        "option_notes": [
+          "Alarm trumpets signal external threats, whereas soft rumbles reassure calves.",
+          "Family members actively converge and vocalize softly rather than staying silent.",
+          "Elephants do not produce ultrasonic whistles, and cooing-rumbles serve specifically for comfort.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-6-12",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Self and Others: Mirrors, Numbers, and Reading Humans",
+        "cards": [
+          {
+            "heading": "The Mirror Test: Contradictory Findings in Asian Elephants",
+            "body": "In Gallup's (1970) mark test, Povinelli (1989) found no self-recognition in two Asian elephants given only a few days of mirror exposure. Later, Plotnik et al. (2006) tested three adult Asian females with extended exposure and 'sham marking' to control for non-visual cues. All three looked behind the mirror and moved their heads in and out of view, but only one touched the visible mark—first walking away for seven minutes, returning, and touching it only away from the mirror."
+          },
+          {
+            "heading": "Quantity Judgments Without Magnitude or Disparity Effects",
+            "body": "In Irie-Sugimoto et al. (2008), five captive Asian elephants chose the larger food basket with 67–89% accuracy, while four others watching and listening to baiting without seeing the totals scored 72–82%. Unlike great apes and human infants, Asian elephants showed neither a 'disparity effect' (erratic performance on small differences like 6:5 versus 5:1) nor a 'magnitude effect' (declining accuracy up to 12 items), pointing to unusually large working memory capacity."
+          },
+          {
+            "heading": "Classifying Humans by Scent and Garment Color",
+            "body": "In Amboseli, Bates et al. (2007) tested whether wild savanna elephants subdivide humans by risk. Groups first received three identical red cloths—unworn, worn by an agricultural Kamba man, or worn by a Maasai warrior—and fled significantly more from Maasai scent. Next, given clean white versus red cloth (the ritual Maasai color), elephants with dichromatic vision (matching human deuteranopes, distinguishing red from white but not green) reacted strongly to red."
+          },
+          {
+            "heading": "Herd Memory, 600 km Journeys, and Modest Tools",
+            "body": "Byrne and Bates (2009) argue elephant intelligence excels in memory rather than complex toolmaking. While elephants modify branches into fly switches (Hart et al., 2001) and once threw mud at a rhinoceros (Wickler & Seibt, 1997), such behaviors are modest. By contrast, Namibian savanna elephants travel over 600 km in five months, and Amboseli females track via urine at least 17 female kin (absent, ahead, or behind; Bates et al., 2008b) plus ~100 voices across 14 families."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-12-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did Plotnik et al. (2006) use 'sham marking' in their mirror test, and how did the successful female's behavior differ from apes?",
+        "options": [
+          "To control for scent or touch; she walked away for 7 minutes and touched the mark away from the mirror",
+          "To startle the elephants with white paint; all three females washed the marks off in a pond",
+          "To test auditory memory; she touched the mark only one month after the mirror was removed",
+          "To train elephants to paint; she never touched the visible mark and explored only the sham mark"
+        ],
+        "explanation": "Because the three females could not be separated, Plotnik et al. used sham marking (touching without leaving a mark) to rule out non-visual cues. The successful female walked away for 7 minutes and touched the mark only away from the mirror.",
+        "option_notes": [
+          null,
+          "They did not wash paint off in a pond, and sham marking left no substance on the skin.",
+          "The delay was 7 minutes rather than a month.",
+          "She touched the visible mark several times and never touched the sham mark."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-12-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do Byrne and Bates (2009) consider Povinelli's (1989) negative mirror-test conclusion less than definitive?",
+        "options": [
+          "Povinelli tested only newborn African elephant calves in complete darkness",
+          "In Povinelli's study, two Asian elephants had only a few days' mirror exposure beforehand",
+          "Povinelli used sound cues instead of mirrors because elephants hear worse than they see",
+          "Povinelli's elephants touched marks only while looking in the mirror, dismissed as chance"
+        ],
+        "explanation": "Byrne and Bates note that unlike chimpanzees—which typically receive weeks or months of prior mirror exposure—Povinelli's (1989) two Asian elephants had only a few days with the mirror before testing.",
+        "option_notes": [
+          "Povinelli tested two Asian elephants rather than newborn African calves.",
+          null,
+          "Povinelli used Gallup's visual mirror test, and elephant hearing is stronger than vision.",
+          "Both elephants in Povinelli's study showed no signs of self-recognition and failed the mark test."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-12-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did Asian elephants' quantity judgments in Irie-Sugimoto et al. (2008) differ strikingly from apes and human infants?",
+        "options": [
+          "Elephants counted accurately only up to two items and failed whenever a basket held three",
+          "Elephants picked the larger basket strictly by smell without tracking item counts",
+          "They showed no disparity (6:5 vs 5:1) or magnitude (up to 12 items) effects",
+          "Accuracy dropped sharply from 90% to chance 50% whenever totals exceeded four items"
+        ],
+        "explanation": "Choosing the larger basket at 67–89% (visible) and 72–82% (watched/listened baiting), Asian elephants performed just as well on 6:5 as 5:1 and up to 12 items, showing no disparity or magnitude effects.",
+        "option_notes": [
+          "Accuracy remained stable up to 12 items.",
+          "Experiment 2 had elephants watch and listen to baiting without seeing totals, ruling out simple odor cues.",
+          null,
+          "That accuracy drop is typical of great apes and human infants, not Asian elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-12-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did Bates et al. (2007) in Amboseli separate visual and olfactory cues when testing elephant recognition of Maasai?",
+        "options": [
+          "They presented three red cloths differing only in scent, then clean white versus red cloth",
+          "They played recorded voices of different tribes through speakers without clothes or scent",
+          "They showed red versus green cloths, knowing elephants see those two colors best",
+          "They presented only worn white cloth because elephants cannot tell red from white"
+        ],
+        "explanation": "Trial 1 used three red cloths differing only by scent (Maasai, Kamba, or unworn); trial 2 used clean white versus red cloth. As dichromats matching human deuteranopes (Yokoyama et al., 2005), elephants distinguish red from white but not green.",
+        "option_notes": [
+          null,
+          "Bates et al. (2007) tested cloths for scent and color rather than voice recordings.",
+          "Because dichromatic elephants cannot generally separate red from green, white was used as the neutral contrast.",
+          "The visual test specifically contrasted clean white cloth with red cloth."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-12-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two tool-use examples do Byrne and Bates (2009) cite while noting their modest cognitive complexity?",
+        "options": [
+          "Weaving vine nets and cracking hard nuts using two flat anvil stones",
+          "Modifying branches into fly switches (Hart 2001) and throwing mud at a rhino (Wickler & Seibt 1997)",
+          "Digging deep wells with sticks and fishing termites using notched leaf probes",
+          "Using wooden sticks as levers to topple trees and haul stones into sleeping nests"
+        ],
+        "explanation": "Byrne and Bates (2009) highlight branch modification for fly switching in Asian elephants (Hart et al., 2001) and aimed mud-throwing at a rhinoceros by a wild African elephant (Wickler & Seibt, 1997).",
+        "option_notes": [
+          "Stone nut-cracking is documented in chimpanzees rather than elephants.",
+          null,
+          "Notched leaf probes are made by New Caledonian crows, and elephants dig wells with feet and trunks.",
+          "Elephants push trees over with body weight and trunks and do not build nests."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-12-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What do female savanna elephants track in working memory according to urine-moving tests (Bates et al., 2008b)?",
+        "options": [
+          "Only the scent of the nearest predator within ten meters of a waterhole",
+          "The exact birth month of every unfamiliar bull encountered on migration",
+          "Only wind direction for the next hour without recognizing individual kin",
+          "Relative positions of at least 17 female kin (absent, walking ahead, or behind)"
+        ],
+        "explanation": "By moving urine-soaked earth from known females, Bates et al. (2008b) showed elephants recognize individuals by scent and continually update the locations of at least 17 female family members.",
+        "option_notes": [
+          "The experiment tested urine from known female family members, not predators.",
+          "The test measured spatial tracking of familiar females rather than bull birth months.",
+          "Subjects reacted differently to urine from kin walking behind versus ahead, proving individual tracking.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-7-10",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephant Family Tree: From Phosphatherium to Mastodons",
+        "cards": [
+          {
+            "heading": "From Moroccan Dwarfs to Eocene Amphibious Giants",
+            "body": "The earliest proboscideans appeared in North Africa during the Paleogene without a trunk or long tusks. Tiny Eritherium (~60 Ma, late Paleocene) weighed 3–8 kg, and early Eocene Phosphatherium (~56 Ma, Ypresian) weighed 10–17 kg at ~30 cm shoulder height. By early Eocene Numidotherium (52–51 Ma, Algeria), the skull was already pneumatized and raised, though its cochlea lacked infrasonic hearing. In the late Eocene–early Oligocene, semi-aquatic Barytherium reached 3–4 metric tons and bore two pairs of upper and lower incisors."
+          },
+          {
+            "heading": "Deinotheres and Shovel-Tusked Gomphotheres",
+            "body": "Diverging in the late Oligocene, deinotheres (Prodeinotherium and Deinotherium) persisted in Africa for ~26 million years into the early Pleistocene. They lost upper tusks while retaining a single pair of downturned lower tusks for leaf browsing, and replaced cheek teeth vertically. During the early–middle Miocene, long-jawed gomphotheres (Gomphotherium) with trilophodont intermediate molars radiated alongside amebelodontines (Amebelodon, Platybelodon): it was their lower incisors—not the trunk—that flattened into broad shovel-like scoops."
+          },
+          {
+            "heading": "Tetralophodons, Stegomastodon, and the Mastodon Split",
+            "body": "A major split within advanced proboscideans separated forest zygodont mastodons (Mammutida) from Elephantida (gomphotheres, stegodonts, and elephants). In the late middle to late Miocene, Eurasian Tetralophodon—bearing four lophs on intermediate molars—dispersed back into Africa and gave rise to Elephantidae. Meanwhile, Pliocene–Pleistocene Americas hosted Stegomastodon, a short-jawed gomphothere lacking lower tusks and upper-tusk enamel bands, whose high-domed skull and cementum-rich, trefoil-patterned molars convergently resembled true elephants."
+          },
+          {
+            "heading": "Rise of Living Genera and Mammoth Kinship",
+            "body": "True elephants originated not in the Pliocene, but in late Miocene Africa (7.3–5.4 Ma): early Loxodonta fossils date to 7.0–5.6 Ma, followed in the early Pliocene by Loxodonta adaurora and L. exoptata, while the earliest attributed Elephas fossils ('E.' ekorensis) appear in the early Pliocene (~4.5–3.5 Ma). Craniodental morphology, hyoid anatomy, and genomic analyses (Rohland et al., 2010) agree that mammoths (Mammuthus) share a closer sister relationship with Asian elephants (Elephas) than with African elephants (Loxodonta)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-10-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which traits distinguished early Eocene Numidotherium (52–51 Ma) from older Phosphatherium (~56 Ma)?",
+        "options": [
+          "A fully developed long trunk and complete loss of all cheek teeth",
+          "Large size, a raised pneumatized skull, and a diastema with primitive hearing",
+          "Thirty-plate sixth molars and complete absence of anterior tusks",
+          "Exclusive adaptation to cold North American Pleistocene tundra"
+        ],
+        "explanation": "Early Eocene Numidotherium (52–51 Ma) already showed large body size, a raised pneumatized cranium, and a sizable diastema, while its cochlea remained tuned to high frequencies rather than infrasound.",
+        "option_notes": [
+          "Numidotherium retained cheek teeth and lacked a retracted nasal opening for a long trunk.",
+          null,
+          "High-plate lamellar molars evolved millions of years later in Elephantidae.",
+          "Early Eocene proboscideans are known from North Africa."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-10-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did deinotheres (late Oligocene–early Pleistocene) differ from advanced elephantimorphs in tusks and tooth replacement?",
+        "options": [
+          "They carried huge upturned upper tusks and 30-plate grazing molars",
+          "They lacked any tusks altogether and fed strictly on marine mollusks",
+          "They evolved broad shovel-like lower incisors for digging aquatic roots",
+          "They lost upper tusks, bore downturned lower tusks, and replaced teeth vertically"
+        ],
+        "explanation": "Deinotheres lost their upper tusks while retaining a single pair of downturned lower tusks, and unlike elephantimorphs they replaced cheek teeth vertically.",
+        "option_notes": [
+          "Deinotheres had no upper tusks and retained simple bilophodont browsing molars.",
+          "They were terrestrial forest leaf-browsers with prominent downturned lower tusks.",
+          "Shovel-shaped lower incisors were characteristic of amebelodontines.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-10-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which anatomical structure was shaped like a broad flat 'shovel' in Miocene Platybelodon and Amebelodon?",
+        "options": [
+          "The lower incisors (tusks) set in an elongated mandibular symphysis",
+          "The muscular tip of the trunk split into two wide flat paddles",
+          "A flattened occipital bone extending behind the ear openings",
+          "Upper canine teeth flared sideways like broad fans"
+        ],
+        "explanation": "Shovel-tusked amebelodontines owe their name to their dorsoventrally flattened, broadened lower incisors mounted in an elongated shovel-like mandibular symphysis.",
+        "option_notes": [
+          null,
+          "The shovel shape belonged to the lower tusks (incisors), not the soft-tissue trunk.",
+          "The occipital plane does not form a shovel-like feeding structure.",
+          "Canines were lost in proboscideans, and Platybelodon actually had reduced upper tusks."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-10-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which Miocene gomphothere group is considered the direct ancestral stock of the family Elephantidae?",
+        "options": [
+          "Early Eocene semi-aquatic barytheres of North Africa",
+          "African Eozygodon mastodonts with sharp zygodont crests",
+          "Tetralophodons bearing four lophs on intermediate molars",
+          "Late Pleistocene South American Stegomastodon species"
+        ],
+        "explanation": "Eurasian Tetralophodon, characterized by four lophs on intermediate molars (dp4–M2), dispersed back into Africa in the late middle to late Miocene and provided the ancestral stock for Elephantidae.",
+        "option_notes": [
+          "Barytheres were early Paleogene plesielephantiforms unrelated to elephantid origins.",
+          "Eozygodon belongs to the divergent mastodont clade (Mammutida).",
+          null,
+          "Stegomastodon was a late New World gomphothere, not an ancestor of Elephantidae."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-10-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is Plio-Pleistocene Stegomastodon in the Americas classified as a gomphothere rather than a true elephant despite its high-domed skull?",
+        "options": [
+          "Its molars kept trefoils and cusps alongside convergent cementum enrichment",
+          "It belonged to the order Sirenia and lived strictly in coastal marine lagoons",
+          "Its third molars bore 30 thin parallel lamellae of the woolly mammoth type",
+          "It retained long shovel-like lower tusks and three pairs of upper incisors"
+        ],
+        "explanation": "Stegomastodon was a derived New World gomphothere: although it independently evolved a high-domed cranium, lost lower tusks, and added abundant cementum, its molars retained bunodont cusps and secondary trefoils.",
+        "option_notes": [
+          null,
+          "Stegomastodon was a terrestrial grazer of American grasslands.",
+          "Thirty thin lamellae are a derived trait of Mammuthus primigenius, not Stegomastodon.",
+          "Stegomastodon lacked lower tusks and had a single pair of upper tusks."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-10-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When did the earliest true elephants appear, and which living genus is closest to mammoths based on anatomy and genomics?",
+        "options": [
+          "They appeared in the Eocene, and mammoths are closest to American mastodons",
+          "They appeared in the late Miocene (7.3–5.4 Ma), and mammoths are closest to Loxodonta",
+          "They arose in the late Miocene (7.3–5.4 Ma), and mammoths are sister to Elephas",
+          "Both living genera arose in the Holocene, equidistant from mammoths and hyraxes"
+        ],
+        "explanation": "Fossil Elephantidae (including early Loxodonta) date back to late Miocene Africa (7.3–5.4 Ma), with early Pliocene Elephas ('E.' ekorensis); both morphology and genomes (Rohland et al., 2010) place Mammuthus closest to Elephas.",
+        "option_notes": [
+          "Eocene proboscideans were early stem taxa; mastodons branched off much earlier.",
+          "Genomic data (Rohland et al., 2010) and hyoid/cranial traits group Mammuthus with Elephas, not Loxodonta.",
+          null,
+          "Elephantidae originated millions of years before the Holocene."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-7-11",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Teeth in Evolution: How the Sixth Molar Emerged",
+        "cards": [
+          {
+            "heading": "Origins of the Conveyor: Oligocene Gomphotheres, Not Straight-Tusked Elephants",
+            "body": "Unlike humans and early Eocene proboscideans, whose permanent teeth erupt vertically and function together, derived proboscideans evolved horizontal tooth displacement. This trait did not originate in late straight-tusked elephants (Palaeoloxodon), but far earlier in basal Elephantimorpha: the oldest evidence comes from the late Oligocene gomphothere Eritreum melakeghebrekristosi (Eritrea). Miocene forms still replaced deciduous premolars vertically with permanent premolars before losing them in derived elephants, leaving six successive grinding teeth."
+          },
+          {
+            "heading": "Why a Conveyor Belt: Heterochrony and Life-History Gains",
+            "body": "Elephantid molars are the largest among vertebrates (>5 kg each), leaving room for only one or two teeth per jaw quadrant at a time. Evolution solved this through heterochrony (Roth, 1989): delaying posterior molar eruption allowed new teeth to push worn anterior ones forward via alveolar bone remodeling (mesial drift). This conveyor system let proboscideans survive abrasive diets, extend lifespans to 50–70 years, increase breeding cycles, and lengthen juvenile social learning."
+          },
+          {
+            "heading": "From Trefoil Gomphothere Cusps to Lamellar Plates",
+            "body": "Molar crown architecture changed just as dramatically. Early gomphotheres (Phiomia, Gomphotherium) had low-crowned bunodont molars with V-shaped valleys where accessory conules wore into three-lobed trefoil enamel figures during lateral grinding. Tetralophodonts added a fourth loph, and early elephants (Stegotetrabelodon, Primelephas) fused cusps and conules into parallel enamel-dentine plates (lamellae) embedded in cementum within tight U-shaped valleys: M3 plates rose from 6–7 to 21 in Elephas recki and 30 in mammoths, with hypsodonty rising from <70 to >200."
+          },
+          {
+            "heading": "Price of the Sixth Molar: Wear by Age 60 and Herd Feeding",
+            "body": "The conveyor carries a hard biological limit: there is normally no seventh molar set, and by age 60–65 the sixth molar wears down to smooth remnants. Unable to chew tough forage, old wild elephants succumb to malnutrition—as did Kenya's famous bull Ahmed at age 55 due to a molar abscess. In Amboseli, aging matriarch Teresia (>60) lagged ~30 yards behind with worn molars and took longer bouts to eat, yet foraged on her own: sources provide no evidence that herds feed old matriarchs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-11-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which ancient proboscidean group did horizontal tooth displacement ('conveyor-belt' progression) first evolve?",
+        "options": [
+          "Late Pleistocene straight-tusked Palaeoloxodon elephants in Europe",
+          "Basal Elephantimorpha in the late Oligocene (such as Eritreum)",
+          "Only living African and Asian elephants after the start of the Holocene",
+          "Early Eocene dog-sized Phosphatherium (~56 million years ago)"
+        ],
+        "explanation": "Horizontal tooth displacement evolved long before Palaeoloxodon—already in late Oligocene basal Elephantimorpha, with the oldest evidence in the Eritrean gomphothere Eritreum.",
+        "option_notes": [
+          "Palaeoloxodon arose much later within Elephantidae and inherited the mechanism.",
+          null,
+          "Mastodons, gomphotheres, and stegodonts used horizontal displacement for millions of years.",
+          "Phosphatherium employed primitive vertical tooth replacement."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-11-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What evolutionary advantage did delayed eruption of posterior molars (heterochrony) give proboscideans over simultaneous tooth use?",
+        "options": [
+          "Handling tougher diets while extending lifespan (50–70 yr), breeding, and learning",
+          "Shrinking every cheek tooth down to a few grams like small rodents",
+          "Eliminating deciduous teeth across all orders of placental mammals",
+          "Growing twelve replacement sets of molars continuously past age 80"
+        ],
+        "explanation": "Successive, delayed molar eruption prevented exhausting the entire dental battery at once on tough, gritty plants, extending longevity to 50–70 years, reproductive cycles, and juvenile learning.",
+        "option_notes": [
+          null,
+          "Molars actually became the largest of any vertebrate (>5 kg each).",
+          "This heterochronic delay is an elephantimorph specialization, not universal among mammals.",
+          "Modern elephants have only six sets of cheek teeth."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-11-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What distinctive enamel wear figure formed on the bunodont molars of early gomphotheres?",
+        "options": [
+          "Parallel flat ribbons made of 30 thin plates",
+          "A three-lobed trefoil enamel pattern",
+          "A single smooth cap lacking cusps or valleys",
+          "Stepped Stüfenbildung ridges typical of stegodonts"
+        ],
+        "explanation": "In early gomphotheres, main cusps combined with anterior and posterior accessory conules to wear into distinctive three-lobed trefoil enamel loops.",
+        "option_notes": [
+          "Thirty thin parallel plates evolved later in advanced Elephantidae such as mammoths.",
+          null,
+          "Gomphothere crowns bore prominent rounded cusps separated by V-shaped valleys.",
+          "Stüfenbildung stepped enamel wear is diagnostic of Stegodontidae."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-11-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did M3 crown height (hypsodonty index) and plate count change over ~7 million years of elephantid evolution?",
+        "options": [
+          "Plates dropped from 30 down to 2 as crowns became extremely low (<20)",
+          "Valleys widened into open V-shapes while cementum disappeared completely",
+          "M3 plates rose from 6–7 to 21–30 as hypsodonty increased from <70 to >200",
+          "Enamel thickened to 15 mm to replace plates in cutting abrasive grasses"
+        ],
+        "explanation": "Adaptation to abrasive C4 grasses packed more plates into M3 (from 6–7 in early elephants to 21 in Elephas recki and 30 in woolly mammoths) and raised hypsodonty from <70 to >200 with cementum-filled U-shaped valleys.",
+        "option_notes": [
+          "Evolution drove a dramatic increase—not reduction—in plate numbers.",
+          "Open V-shaped valleys gave way to tight, cementum-filled U-shaped valleys.",
+          null,
+          "As plates packed closer together, enamel actually thinned from ~5 mm to <2–4 mm."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-11-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did Kenya's famous bull Ahmed of Mount Marsabit die of starvation at age 55 before reaching the typical 60–65-year limit?",
+        "options": [
+          "A molar abscess forced him to chew on one side only, wearing those teeth to nothing",
+          "A rare mutation left him with only two deciduous teeth for his entire life",
+          "His herd drove him out of every feeding ground into a waterless desert",
+          "His sixth molar set loosened prematurely from eating too many soft bananas"
+        ],
+        "explanation": "Postmortem examination showed no disease other than a molar abscess on one side: forced to chew exclusively on the opposite side, Ahmed wore those molars away to nearly nothing and starved.",
+        "option_notes": [
+          null,
+          "The molars on his unused side were intact; the cause was one-sided wear from the abscess.",
+          "Adult bulls are independent, and his death resulted directly from unilateral molar wear.",
+          "Ahmed was a wild bull; the abscess explains why one side wore down completely."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-11-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did aging matriarch Teresia (>60 years) actually cope with worn molars in Amboseli according to Cynthia Moss?",
+        "options": [
+          "Younger females chewed branches and placed soft pulp directly into her mouth",
+          "She stopped eating plants completely and survived solely on swamp water",
+          "The family abandoned her immediately as soon as her fifth molar set wore down",
+          "She walked slower and chewed longer, but continued to forage for herself"
+        ],
+        "explanation": "Moss observed that >60-year-old Teresia, whose sixth molars were worn to a quarter of their size, lagged behind the family yet fed herself through extra chewing and longer feeding bouts.",
+        "option_notes": [
+          "No source confirms that wild herds feed aging matriarchs.",
+          "Water alone cannot sustain an elephant.",
+          "Her family did not abandon her; she followed in her own time while feeding independently.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-9-10",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Corridors, Translocations, and Tourism: Peaceful Conservation Tools",
+        "cards": [
+          {
+            "heading": "The Cost of Conflict in Asia: India and Sri Lanka",
+            "body": "Across Asia, forest fragmentation and expanding croplands push Asian elephants into dense farming belts, with raids peaking near harvest. According to Shaffer et al. (2019), India alone reports annual deaths of 400 people and 100 Asian elephants, directly affecting 500,000 families through crop raiding. Sri Lanka annually documents over 70 human and 200 elephant fatalities. In Kenya, authorities shoot 50–120 problem savanna elephants per year, with roughly 200 people killed between 2010 and 2017."
+          },
+          {
+            "heading": "Migration Corridors and the Risk of Green Grabbing",
+            "body": "Ecological corridors stitch together fragmented reserves, maintain gene flow, and provide seasonal routes to food and water. In greater Amboseli, Kenya, legally binding trust deeds with nearly 150 landowners (Kilitome and Osupuko concessions, >3,600 ha) have secured nearly 60% of the eastern corridor to Kimana Wildlife Sanctuary. Yet Shaffer et al. (2019) warn that corridors or fences imposed without fair compensation can cause 'green grabbing,' stripping subsistence farmers of arable and communal land."
+          },
+          {
+            "heading": "The Translocation Debate: Capture vs. Return",
+            "body": "Translocating 'problem' elephants to distant parks is used in both Asia and southern Africa (where even intact families and large bulls are moved) as a non-lethal alternative to culling. However, field evaluations (Pinter-Wollman, 2009; Fernando et al., 2012) show serious drawbacks: operations are enormously costly, capture and transport mortality occurs, translocated elephants often return home while spreading conflict en route, and animals released into unfamiliar habitats lose water/forage knowledge and suffer higher mortality."
+          },
+          {
+            "heading": "Tourism and Shifting Community Attitudes",
+            "body": "Wildlife tourism is a powerful conservation argument: Amboseli draws 80,000–100,000 visitors yearly and ~$3.5 million in gate fees (2005), though revenues often stayed with distant councils or profiteering tour drivers at cultural bomas. At Eselenkei's Porini Camp, direct monthly payouts (~$800 based on visitor counts) replaced roadside hustling. As Branco et al. (2019) conclude in Mozambique, lasting coexistence requires modifying both elephant behavior and human attitudes through affordable, community-maintained tools, economic gain, and local participation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-10-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What annual death tolls from human–elephant conflict are reported for India and Sri Lanka in Shaffer et al. (2019)?",
+        "options": [
+          "Roughly 10 people in India, while Sri Lanka loses more humans than elephants",
+          "India ~400 people and 100 Asian elephants; Sri Lanka >70 people and 200 elephants",
+          "Both countries lose an identical 50 elephants yearly with zero human deaths",
+          "Sri Lanka loses 500,000 people yearly while India's conflict has ended"
+        ],
+        "explanation": "Citing MOEF and Sri Lankan studies, Shaffer et al. (2019) report ~400 human and 100 elephant deaths per year in India (plus 500,000 crop-raided families) and >70 human and 200 elephant deaths annually in Sri Lanka.",
+        "option_notes": [
+          "In Sri Lanka, elephant deaths (>200) nearly triple human fatalities (>70) each year.",
+          null,
+          "Both sides suffer severe, uneven losses in each country.",
+          "500,000 is the number of Indian families affected by crop raiding, not fatalities."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-10-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What social risk arises when ecological corridors or fences are created without fair compensation ('green grabbing')?",
+        "options": [
+          "Elephants immediately forget how to migrate and stop breeding across herds",
+          "National parks lose all tourism revenue because safari roads must close",
+          "Venomous snakes and predators multiply sharply along every fenced border",
+          "Subsistence farmers lose access to arable and communal land along routes"
+        ],
+        "explanation": "Shaffer et al. (2019) warn that fencing or designating corridors without fair compensation causes 'green grabbing,' depriving smallholder farmers of arable or communal land along migration paths.",
+        "option_notes": [
+          "Ecologically, corridors are designed specifically to sustain migration and gene flow.",
+          "Closing safari roads is not what 'green grabbing' describes.",
+          "Green grabbing refers to land-access and livelihood losses for local farmers.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-10-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What mechanism secured nearly 60% of the eastern corridor between Amboseli and Kimana Wildlife Sanctuary?",
+        "options": [
+          "Binding trust deeds with ~150 landowners (>3,600 ha in Kilitome and Osupuko)",
+          "Forcibly evicting all pastoralists beyond the borders of Kajiado District",
+          "Erecting a hundred-kilometer solid concrete wall around group-ranch lands",
+          "Trucking all Amboseli elephants away to reserves in northern Kenya"
+        ],
+        "explanation": "Guided by the African Wildlife Foundation, nearly 150 landowners in the former Kimana Group Ranch signed binding trust deeds for the Kilitome and Osupuko concessions (>3,600 ha).",
+        "option_notes": [
+          null,
+          "Corridors were secured through voluntary leases and trust agreements with landowners.",
+          "A solid concrete barrier was neither built nor compatible with open movement.",
+          "The goal was keeping eastbound migration open rather than removing elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-10-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What major drawbacks have evaluations revealed about translocating 'problem' elephants as an alternative to culling?",
+        "options": [
+          "Translocation costs far less than protecting local migration corridors",
+          "Moved elephants instantly forget home ranges and never leave release parks",
+          "Elephants return home, die in transit, or lose water/forage maps in new parks",
+          "Body condition doubles immediately after release into an unfamiliar reserve"
+        ],
+        "explanation": "Shaffer et al. (2019) and Chapter 21 (Moss et al., 2011) note high costs, capture/transport deaths, frequent homing that spreads conflict, and poorer condition and survival in unfamiliar ranges (e.g., Shimba Hills to Tsavo).",
+        "option_notes": [
+          "Chapter 21 stresses that translocation is enormously costly compared with in-situ corridor protection.",
+          "On the contrary, translocated elephants frequently attempt to walk back home.",
+          null,
+          "After the 2005 Shimba Hills–Tsavo move, body condition fell and mortality rose."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-10-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the 'cultural boma' model at Eselenkei's Porini Camp differ from standard tourist bomas along Amboseli's southern border?",
+        "options": [
+          "Only local herders paid admission while foreign tourists entered free",
+          "The community received ~$800/month directly by visitor count, bypassing drivers",
+          "All gate fees went straight to the distant Kajiado County Council instead",
+          "Main income came from legal auctions of trophy ivory to safari guests"
+        ],
+        "explanation": "While tour drivers pocketed most fees at southern border bomas, Porini Camp eliminated on-site cash hustling, sold crafts in a community shop, and paid ~$800 monthly directly by visitor count.",
+        "option_notes": [
+          "Tourists paid transparently through camp visitor counts rather than on-site haggling.",
+          null,
+          "Diverting revenues to distant councils in Kajiado was a key flaw of the older fee system.",
+          "Porini operates photographic ecotourism rather than trophy hunting."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-10-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What core principle for lasting human–elephant coexistence do Branco et al. (2019) conclude from their Mozambique study?",
+        "options": [
+          "External donors should fence parks unilaterally without community input",
+          "All rural residents should be relocated outside park buffer zones",
+          "Allowing farmers unrestricted lethal shooting of crop-raiders works best",
+          "Both elephant behavior and human attitudes must shift via gain and inclusion"
+        ],
+        "explanation": "Branco et al. (2019) show that sustainable mitigation combines affordable, community-maintained deterrents with economic gains and local participation in decisions to improve attitudes toward wildlife.",
+        "option_notes": [
+          "Without community ownership and participation, tolerance toward wildlife does not improve.",
+          "Roughly 200,000 people inhabit Gorongosa's buffer zone; coexistence is the goal.",
+          "Retaliatory killing undermines conservation and fails to address root conflict drivers.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-9-9",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephants and the Maasai: Learning to Live Beside Humans",
+        "cards": [
+          {
+            "heading": "Nighttime Visits and the Pull of Water",
+            "body": "Field studies in the early 1990s in Kenya's Amboseli ecosystem revealed a clear daily rhythm in African savanna elephants: by day they stayed inside the national park swamps, avoiding heat and Maasai herders, while at night they exited to browse in bushlands and approached homesteads when people were asleep and livestock were enclosed in thorn bomas. During the dry season, however, elephant dung density near permanent settlements with boreholes (Kitenden and Ilmarba) approached central park levels, as thirst outweighed fear."
+          },
+          {
+            "heading": "Waterhole Queues and Larger Groups",
+            "body": "Most permanent open water lies inside Amboseli National Park, where authorities allowed Maasai livestock to drink during dry seasons. Along the Njiri watering transect (156 scans over 31 days), livestock presence peaked between 09:30 and 15:30. Out of 128 savanna elephant groups observed, 96 stayed in the low-contact section and only 32 entered the high-contact zone. During peak risk hours (12:30–15:30), cow-calf groups expanded from a morning median of 4 to 16 individuals, waiting together for safe access."
+          },
+          {
+            "heading": "Reactions to Cattle Bells and Herders",
+            "body": "To test how Amboseli's savanna elephants respond to Maasai presence, researchers played recordings of cattle bells and mooing from 100 m away against wildebeest control calls. Family units froze and raised heads and trunks: 11 of 13 families fled up to 300 m into a defensive clump around calves. Among bull groups, 7 of 10 walked away and none ran. Greater wariness in females reflects vulnerability of calves, reinforced by traditional moran spearing and political protest spearings."
+          },
+          {
+            "heading": "Incident Statistics and Land Subdivision",
+            "body": "According to unpublished Kenya Wildlife Service (KWS) and group-ranch records for 1993–2005, African savanna elephants killed 18 people and injured 18 across greater Amboseli—roughly three incidents per year, far rarer than Kenyan road accidents. A far greater threat to the herd's future is rapid subdivision of communal group ranches into private parcels alongside expanding irrigated farming: by the mid-2000s, agriculture had already closed off two of the ecosystem's five main swamps and blocked dispersal routes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-9-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What daily movement schedule did Amboseli's savanna elephants adopt near Maasai settlements in the early 1990s?",
+        "options": [
+          "Leaving the park only at midday to avoid nocturnal predators outside",
+          "Exiting the park at night when stock were penned and returning by day",
+          "Sleeping every night inside Maasai thorn enclosures alongside cattle",
+          "Abandoning the Amboseli basin completely throughout every dry season"
+        ],
+        "explanation": "Both local surveys and long-term project sightings showed elephants approached homesteads at night while people slept and cattle were enclosed in bomas, retreating into the park swamps during the day.",
+        "option_notes": [
+          "During hot midday hours, elephants returned inside the park swamps and avoided daytime herders outside.",
+          null,
+          "Elephants avoided occupied homesteads in daylight and stayed wary near them even at night.",
+          "Central park swamps remained key dry-season water and daytime refuge sites."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-9-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did elephant dung density near permanent homesteads at Kitenden and Ilmarba approach central park levels in the dry season?",
+        "options": [
+          "Livestock and Maasai herders were absent from those sites all year round",
+          "Residents regularly fed hay and grain to elephants right beside huts",
+          "Those two settlements lay closest to the central Longinye swamps",
+          "Borehole water sources attracted dry-season elephants despite human presence"
+        ],
+        "explanation": "Although Kitenden and Ilmarba were farthest from the park and showed no special vegetation cover, dry-season water from boreholes drew elephants near those homesteads.",
+        "option_notes": [
+          "Both sites were permanently occupied Maasai settlements with domestic herds.",
+          "No regular hand-feeding occurred there; water availability drove the pattern.",
+          "In fact, those two homesteads were the farthest sampled sites from the park.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-9-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did savanna elephants at the Njiri watering point reduce conflict with Maasai livestock during peak daytime hours (09:30–15:30)?",
+        "options": [
+          "Waiting in low-contact areas and expanding groups from median 4 to 16",
+          "Chasing cattle away with tusks as soon as herders reached the swamp",
+          "Arriving alone in singletons exclusively during the midday peak",
+          "Stopping all water intake in the park throughout the dry season"
+        ],
+        "explanation": "Most groups (96 of 128) remained in the low-contact section and waited in larger aggregations—growing from a morning median of 4 to 16 individuals during peak livestock hours.",
+        "option_notes": [
+          null,
+          "Elephants actively minimized direct encounters with herders and cattle.",
+          "Observations showed the opposite: groups coalesced into larger aggregations rather than splitting.",
+          "Dry-season water is essential, so elephants adjusted timing and spacing instead."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-9-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did Amboseli family units and bull groups differ in their response to recorded Maasai cattle bells?",
+        "options": [
+          "Bulls charged the loudspeaker aggressively while females kept feeding",
+          "Both bulls and families fled 300 m at full speed from wildebeest calls",
+          "Most families fled up to 300 m into defense, whereas bulls walked away",
+          "Families ignored cattle bells completely yet panicked at wildebeest sounds"
+        ],
+        "explanation": "At cattle-bell playbacks, 11 of 13 families fled up to 300 m and formed a defensive clump around calves, whereas 7 of 10 bull groups walked away calmly and none ran.",
+        "option_notes": [
+          "Bull groups did not charge the speaker, whereas females showed strong flight responses.",
+          "Neither families nor bulls retreated from control wildebeest calls.",
+          null,
+          "Specifically cattle bells—associated with Maasai herders—triggered flight in family groups."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-9-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did KWS and group-ranch records show about savanna elephant attacks on humans in greater Amboseli from 1993 to 2005?",
+        "options": [
+          "18 killed and 18 injured over 12 years—about 3 incidents/year, far below road crashes",
+          "Over 400 human deaths annually, matching rates in crowded parts of India",
+          "Zero human injuries or fatalities occurred across the entire 12-year span",
+          "Incidents occurred solely among tourists inside central safari lodges"
+        ],
+        "explanation": "Unpublished KWS Occurrence Book data for 1993–2005 recorded 18 fatalities and 18 injuries (~3 per year), a dramatic yet relatively rare event compared with Kenyan traffic accidents.",
+        "option_notes": [
+          null,
+          "Roughly 400 annual deaths is the countrywide figure reported for India, not Amboseli.",
+          "Fatal and non-fatal encounters did occur, especially during dry-season overlap.",
+          "Records covered the wider Amboseli ecosystem and primarily affected local residents."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-9-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which land-use shift around Amboseli threatens elephant survival more severely than traditional moran spearing?",
+        "options": [
+          "A total ban on cattle grazing within a hundred kilometers of Kenya's borders",
+          "Expansion of nighttime acoustic research tracking wild elephant rumbles",
+          "Subdividing group ranches into private plots and irrigated swamp farming",
+          "Returning local communities exclusively to open nomadic pastoralism"
+        ],
+        "explanation": "Authors in chapters 20 and 22 emphasize that subdividing communal ranches into private fenced plots and expanding irrigated agriculture—already closing two of five swamps—poses a far greater threat.",
+        "option_notes": [
+          "Mobile pastoralism historically coexisted with migratory elephants without blocking routes.",
+          "Researcher presence helped deter poaching and monitor herds.",
+          null,
+          "Open transhumant pastoralism preserved shared corridors for wildlife."
+        ]
+      }
     }
   ]
 }
