@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { About, Glossary, ArticlePage, GuidebookPage, Library, PathPage, Profile, ReviewPage, useLegacyMigration } from './Pages';
+import { About, Glossary, ArticlePage, GuidebookPage, Library, PathPage, ReviewPage, Settings, useLegacyMigration } from './Pages';
 import { LessonPage, ReviewSession, SortDemoLessonPage } from './LessonPage';
-import { IconLibrary, IconPath, IconUser } from './icons';
+import { IconLibrary, IconPath, IconSettings } from './icons';
 import { useT, type Key } from './i18n';
 import { href, legacySearchToHash, type Route } from './logic';
 import { useRoute } from './state';
@@ -61,7 +61,7 @@ export function Site() {
     case 'glossary': page = <Glossary />; break;
     case 'review-session': page = <ReviewSession />; break;
     case 'review': page = <ReviewPage />; break;
-    case 'profile': page = <Profile />; break;
+    case 'settings': page = <Settings />; break;
     case 'about': page = <About />; break;
     case 'demo-sort': page = isDevSort ? <SortDemoLessonPage /> : <PathPage />; break;
     case 'book': page = <BookRedirect id={route.id} />; break;
@@ -75,7 +75,7 @@ export function Site() {
 
   const isPath = route.page === 'home' || route.page === 'course';
   const wide = !isPath && route.page !== 'demo-sort';
-  const profileActive = route.page === 'profile';
+  const settingsActive = route.page === 'settings';
 
   return (
     <div className={`shell${isPath ? ' is-path' : ''}`}>
@@ -94,22 +94,22 @@ export function Site() {
           );
         })}
         <a
-          href={href.profile}
-          className={`tab tab-mobile-only${profileActive ? ' on' : ''}`}
-          aria-current={profileActive ? 'page' : undefined}
-          data-testid="tabbar-profile"
+          href={href.settings}
+          className={`tab tab-mobile-only${settingsActive ? ' on' : ''}`}
+          aria-current={settingsActive ? 'page' : undefined}
+          data-testid="tabbar-settings"
         >
-          <IconUser size={24} /><span>{t('tab.profile')}</span>
+          <IconSettings size={24} /><span>{t('tab.settings')}</span>
         </a>
         <div className="side-tools">
           <a
-            href={href.profile}
-            className={`side-profile${profileActive ? ' on' : ''}`}
-            aria-current={profileActive ? 'page' : undefined}
-            data-testid="sidebar-profile"
+            href={href.settings}
+            className={`side-settings${settingsActive ? ' on' : ''}`}
+            aria-current={settingsActive ? 'page' : undefined}
+            data-testid="sidebar-settings"
           >
-            <IconUser size={18} />
-            <span>{t('tab.profile')}</span>
+            <IconSettings size={18} />
+            <span>{t('tab.settings')}</span>
           </a>
           {import.meta.env.DEV && <UnlockAllButton />}
         </div>

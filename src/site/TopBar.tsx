@@ -1,5 +1,5 @@
 import { useT } from './i18n';
-import { IconLock, IconMoon, IconSoundOff, IconSoundOn, IconSun, IconUnlock, IconUser } from './icons';
+import { IconLock, IconMoon, IconSettings, IconSoundOff, IconSoundOn, IconSun, IconUnlock } from './icons';
 import { href, type Route } from './logic';
 import { setSoundEnabled, useSoundEnabled } from './sound';
 import { setTheme, useTheme } from './theme';
@@ -62,21 +62,21 @@ export function UnlockAllButton() {
 
 export function StatsBar({ wide, activePage }: { wide: boolean; activePage?: Route['page'] }) {
   const { t } = useT();
-  const profileActive = activePage === 'profile';
+  const settingsActive = activePage === 'settings';
 
   return (
     <header className="statsbar">
       <div className={`statsbar-in topbar-min${wide ? ' wide' : ''}`}>
         <a
-          className={`chip topbar-profile${profileActive ? ' on' : ''}`}
-          href={href.profile}
-          aria-label={t('tab.profile')}
-          aria-current={profileActive ? 'page' : undefined}
-          title={t('tab.profile')}
-          data-testid="topbar-profile"
+          className={`chip topbar-settings${settingsActive ? ' on' : ''}`}
+          href={href.settings}
+          aria-label={t('tab.settings')}
+          aria-current={settingsActive ? 'page' : undefined}
+          title={t('tab.settings')}
+          data-testid="topbar-settings"
         >
-          <IconUser size={18} />
-          <span>{t('tab.profile')}</span>
+          <IconSettings size={18} />
+          <span>{t('tab.settings')}</span>
         </a>
         <SoundButton />
       </div>

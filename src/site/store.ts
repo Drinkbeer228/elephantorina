@@ -1,9 +1,7 @@
 /**
- * Прогресс Слонолинго: хранится в localStorage этого устройства, без аккаунтов.
- * Наружу уходят только имя, аватарка и очки — и только если вписано имя (friends.ts).
+ * Прогресс Слонолинго: хранится в localStorage этого устройства, без аккаунтов и внешней синхронизации.
  * Чистые функции: состояние на входе, новое состояние на выходе.
  */
-import type { Player } from './playerTypes';
 import { ALIASES } from './aliases';
 import { normalizeProgress } from './progressAliases';
 import type { ResolvedAliases } from '../content-model/aliases';
@@ -59,8 +57,8 @@ export interface Progress {
   questClaimed?: Record<string, string[]>;
   /** Открытые на пути сундуки: id разделов. */
   chests?: string[];
-  /** Имя и аватарка игрока. */
-  player?: Player;
+  /** Устаревшее поле прежнего профиля; сохраняется для обратной совместимости. */
+  player?: Record<string, unknown>;
   /** Состояние слонёнка в разделе «Практика». */
   calf?: CalfState;
   /** Лучшие результаты практикумов для киперов (0–100). */

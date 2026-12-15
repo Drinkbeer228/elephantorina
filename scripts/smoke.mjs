@@ -173,16 +173,17 @@ ok(lessons === manifest.stats.lessons, `прошли все ${manifest.stats.les
 const shownEx = manifest.stats.exercises.draft + manifest.stats.exercises.editorial + manifest.stats.exercises.expert;
 ok(shownEx > 0 && badges >= shownEx, `у каждого разбора есть метка состояния (${badges} из ${shownEx} заданий)`);
 
-// Опыт и серия появились.
-await goto(page, BASE + '#/profile');
-await page.waitForSelector('.stat');
-const xp = Number((await page.locator('.stat b').first().textContent()).trim());
-ok(xp >= lessons * 10, `профиль: опыт набран (${xp} за ${lessons} уроков)`);
-ok(Number((await page.locator('.stat b').nth(1).textContent()).trim()) >= 1, 'профиль: серия дней');
+// Настройки, темы и «Что нового».
+await goto(page, BASE + '#/settings');
+await page.waitForSelector('.settings-card');
+ok((await page.locator('[data-testid="settings-changelog"]').count()) === 1, 'настройки: раздел «Что нового» на месте');
 await page.locator('.opts-seg button:has-text("Светлая")').click();
-ok((await page.getAttribute('html', 'data-theme')) === 'light', 'профиль: светлая тема включается');
+ok((await page.getAttribute('html', 'data-theme')) === 'light', 'настройки: светлая тема включается');
 await page.locator('.opts-seg button:has-text("Тёмная")').click();
-ok((await page.getAttribute('html', 'data-theme')) === 'dark', 'профиль: тёмная тема включается');
+ok((await page.getAttribute('html', 'data-theme')) === 'dark', 'настройки: тёмная тема включается');
+await goto(page, BASE + '#/profile');
+await page.waitForSelector('.settings-card');
+ok((await page.locator('[data-testid="settings-changelog"]').count()) === 1, 'настройки: прежний адрес #/profile тоже открывает настройки');
 
 // Повторение раздела.
 await goto(page, BASE + '#/course/slonovedenie');
@@ -295,8 +296,8 @@ ok((await en.getAttribute('html', 'lang')) === 'en', 'английский: яз
 ok((await en.textContent('.tabbar')).includes('Path') && (await en.textContent('.tabbar')).includes('Library'), 'английский: нижняя панель');
 await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Elephant Studies', null, { timeout: 15000 }).catch(() => undefined);
 ok((await en.textContent('h1')) === 'Elephant Studies', 'английский: название курса переведено');
-// На телефоне переключатель языка живёт в профиле.
-await goto(en, BASE + '#/profile');
+// На телефоне переключатель языка живёт в настройках.
+await goto(en, BASE + '#/settings');
 await en.click('.langs button:visible:has-text("RU")');
 ok((await en.textContent('.tabbar')).includes('Путь') && (await en.getAttribute('html', 'lang')) === 'ru', 'переключатель RU возвращает русский');
 await en.click('.langs button:visible:has-text("EN")');
@@ -332,13 +333,13 @@ for (const c of manifest.courses) {
   }
 }
 ok(enLessons === manifest.stats.lessons, `английский: прошли все ${enLessons} уроков`);
-await goto(en, BASE + '#/profile');
+await goto(en, BASE + '#/settings');
 await en.click('.langs button:visible:has-text("RU")');
 await goto(en, BASE + '#/course/slonovedenie');
 await en.waitForSelector('.node');
 const slonLessons = manifest.courses.find((c) => c.slug === 'slonovedenie').lessons;
 ok((await en.locator('.node.done').count()) === slonLessons, `прогресс общий для обоих языков: все ${slonLessons} уроков курса пройдены`);
-await goto(en, BASE + '#/profile');
+await goto(en, BASE + '#/settings');
 await en.click('.langs button:visible:has-text("EN")');
 // Второй курс по-английски: названия курса, разделов и уроков — на английском, без русского в оболочке.
 await goto(en, BASE + '#/course/veterinary');
@@ -352,7 +353,7 @@ ok(!/[А-Яа-я]/.test(await en.locator('.pop h3').textContent()), 'англи�
 const pop = await en.locator('.pop').boundingBox();
 const z = await en.evaluate(() => [getComputedStyle(document.querySelector('.pop')).zIndex, getComputedStyle(document.querySelector('.banner')).zIndex]);
 ok(Number(z[0]) > Number(z[1]), `карточка урока выше плашек разделов (z ${z[0]} > ${z[1]})`);
-for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/profile']) {
+for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/settings']) {
   await goto(en, BASE + p);
   await en.waitForSelector('main');
   const ruText = await en.locator('main').evaluate((m) => [...m.querySelectorAll('*')].filter((x) => !x.closest('[lang="ru"]') && x.children.length === 0).map((x) => x.textContent).join(' ').replace(/«[^»]*»/g, ''));

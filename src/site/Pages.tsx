@@ -14,7 +14,7 @@ import { useUnlockAll } from './unlockAll';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
 import { ReviewBlock } from './ReviewBlock';
 export { ReviewBlock };
-export { GuidebookPage, PathPage, Profile } from './Path';
+export { GuidebookPage, PathPage, Settings } from './Path';
 
 const lessonsOf = (c: SiteCourse) => c.units.flatMap((u) => u.lessons);
 
@@ -197,7 +197,7 @@ export function About() {
   const total = s.exercises.draft + s.exercises.editorial + s.exercises.expert;
   const cv = lm.state === 'ready' && lm.value ? lm.value.coverage : null;
   return (
-    <Page title={t('about.title')} back={{ to: href.profile, label: t('tab.profile') }}>
+    <Page title={t('about.title')} back={{ to: href.settings, label: t('tab.settings') }}>
       <p>{t('about.intro')}</p>
       <div className="def"><StatusBadge status="draft" /><p>{t('status.hint.draft')} {t('about.draft')}</p></div>
       <div className="def"><StatusBadge status="editorial" /><p>{t('status.hint.editorial')} {t('about.editorial')}</p></div>
@@ -219,7 +219,7 @@ export function About() {
   );
 }
 
-/** Страница повторения ошибок (#/review) в контуре Пути и Профиля. */
+/** Страница повторения ошибок (#/review). */
 export function ReviewPage() {
   const { t } = useT();
   return (

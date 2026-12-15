@@ -12,8 +12,8 @@ import {
   resolveBolusTransition,
   saveBolusAnchors,
 } from './bolusLogic';
-import { loadChangelog, loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync, type ChangelogEntry, type ChangelogType } from './data';
-import { IconArrowLeft, IconBell, IconBook, IconCheck, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
+import { loadChangelog, loadCourse, loadLangCourse, loadLangManifest, loadManifest, useAsync, type ChangelogEntry, type ChangelogType } from './data';
+import { IconArrowLeft, IconBook, IconCheck, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
 import {
   biomeForCourse,
   resolveBiomePlan,
@@ -39,18 +39,16 @@ import { planPathCast, tagOnRightForNode } from './pathCast';
 import { clearedSeen, PATH_OBSTACLES, type ObstacleKind } from './pathObstacles';
 import { openCourses, unitColor } from './header';
 import { ModulePicker } from './ModulePicker';
-import { PlayerCard } from './Player';
-import { ReviewBlock } from './ReviewBlock';
 import { useT } from './i18n';
 import { href, unlockedLessons, unitReached } from './logic';
 import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle, stripStagePrefix } from './localize';
 import { Markup } from './md';
 import { setSoundEnabled, useSoundEnabled } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
-import { clearLegacyTrainerProgress, mistakeCount, type Progress as P } from './store';
+import { clearLegacyTrainerProgress, type Progress as P } from './store';
 import { THEMES, setTheme, useTheme, type Theme } from './theme';
 import { isCourseUnlockedView, isLessonUnlockedView, useUnlockAll } from './unlockAll';
-import { ErrorBox, LangSwitch, Loading, Page, Sheet, StatusBadge, TransBadge } from './ui';
+import { ErrorBox, LangSwitch, Loading, Page, StatusBadge, TransBadge } from './ui';
 
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
@@ -174,8 +172,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const [activeUnitId, setActiveUnitId] = useState<string>('');
   const [picking, setPicking] = useState(false);
-  const [whatsNewOpen, setWhatsNewOpen] = useState(false);
-  const changelog = useAsync(loadChangelog, []);
   const [seenOnEnter] = useState(() => new Set(clearedSeen));
 
   useEffect(() => { setActiveUnitId(''); setOpen(null); }, [chosen]);
@@ -636,43 +632,10 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                 <span>{t('path.guidebook')}</span>
               </button>
             )}
-            <button
-              type="button"
-              className="banner-whatsnew"
-              onClick={() => setWhatsNewOpen(true)}
-              aria-label={t('changelog.open')}
-              title={t('changelog.open')}
-            >
-              <IconBell size={18} />
-            </button>
           </div>
         </div>
       </div>
       {picking && <ModulePicker courses={man.value.courses} current={course.slug} onClose={() => setPicking(false)} />}
-      {whatsNewOpen && (
-        <Sheet title={t('changelog.title')} onClose={() => setWhatsNewOpen(false)}>
-          {changelog.state === 'loading' ? (
-            <p className="mut small">{t('state.loading')}</p>
-          ) : changelog.state === 'ready' && changelog.value && changelog.value.items.length > 0 ? (
-            <ul className="changelog-list">
-              {sortChangelogItems(changelog.value.items).map((item, i) => (
-                <li key={`${item.hash}-${i}`} className="changelog-item">
-                  <div className="changelog-meta">
-                    <time dateTime={item.date}>{item.date}</time>
-                    <span aria-hidden="true">·</span>
-                    <span className={`changelog-kind kind-${item.type}`}>
-                      {CHANGELOG_TYPE_KEYS[item.type] ? t(CHANGELOG_TYPE_KEYS[item.type]) : item.type}
-                    </span>
-                  </div>
-                  <p className="changelog-text">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mut small">{t('changelog.empty')}</p>
-          )}
-        </Sheet>
-      )}
       <div
         ref={hasCourseBiome ? jungleWrapRef : undefined}
         className={hasCourseBiome ? 'jungle-scene' : undefined}
@@ -1198,51 +1161,119 @@ function InstallHelp() {
 
 const THEME_KEYS = { auto: 'theme.auto', dark: 'theme.dark', light: 'theme.light' } as const;
 
-export function Profile() {
+const CHANGELOG_PREVIEW_COUNT = 5;
+
+export function Settings() {
   const { t } = useT();
-  const p = useProgress();
   const theme = useTheme();
   const soundOn = useSoundEnabled();
   const man = useAsync(loadManifest, []);
-  const shown = useAsync(loadShown, []);
   const changelog = useAsync(loadChangelog, []);
-  const done = Object.values(p.lessons).filter((l) => l.done).length;
+  const [showAllChangelog, setShowAllChangelog] = useState(false);
+
+  const sortedItems = useMemo(
+    () => (changelog.state === 'ready' && changelog.value ? sortChangelogItems(changelog.value.items) : []),
+    [changelog],
+  );
+  const visibleItems = showAllChangelog ? sortedItems : sortedItems.slice(0, CHANGELOG_PREVIEW_COUNT);
+
   const reset = () => {
-    if (window.confirm(t('profile.resetConfirm'))) {
+    if (window.confirm(t('settings.resetConfirm'))) {
       clearLegacyTrainerProgress();
-      updateProgress((x) => ({ v: 1, lessons: {}, ex: {}, migrated: true, trainersMigrated: true, player: x.player }));
+      updateProgress(() => ({ v: 1, lessons: {}, ex: {}, migrated: true, trainersMigrated: true }));
     }
   };
+
   return (
-    <Page title={t('profile.title')} wide>
-      <PlayerCard />
-      <div className="stat-grid two">
-        <div className="stat"><b>{done}</b><span className="small mut">{t('profile.lessons')}</span></div>
-        <div className="stat"><b>{shown.state === 'ready' ? mistakeCount(p, shown.value) : 0}</b><span className="small mut">{t('profile.mistakes')}</span></div>
-      </div>
-      <div className="profile-grid">
-        <div className="profile-overview">
-          <ReviewBlock />
-        </div>
-        <div className="profile-settings">
-          <h2>{t('profile.settings')}</h2>
-          <div className="setrow"><span>{t('profile.lang')}</span><LangSwitch /></div>
-          <div className="setrow"><span>{t('profile.sound')}</span>
-            <div className="opts-seg" role="group" aria-label={t('profile.sound')}>
-              <button type="button" className={soundOn ? 'on' : ''} aria-pressed={soundOn} onClick={() => setSoundEnabled(true)}>{t('profile.soundOn')}</button>
-              <button type="button" className={!soundOn ? 'on' : ''} aria-pressed={!soundOn} onClick={() => setSoundEnabled(false)}>{t('profile.soundOff')}</button>
+    <Page title={t('settings.title')} wide>
+      <div className="settings-grid">
+        <div className="settings-main">
+          <section className="settings-card" aria-labelledby="settings-prefs-h">
+            <h2 id="settings-prefs-h">{t('settings.prefs')}</h2>
+            <div className="setrow">
+              <span>{t('settings.lang')}</span>
+              <LangSwitch />
             </div>
-          </div>
-          <div className="setrow"><span>{t('profile.theme')}</span>
-            <div className="opts-seg" role="group" aria-label={t('profile.theme')}>{THEMES.map((x: Theme) => <button key={x} className={x === theme ? 'on' : ''} aria-pressed={x === theme} onClick={() => setTheme(x)}>{t(THEME_KEYS[x])}</button>)}</div></div>
-          <InstallHelp />
-          <div className="setrow"><a href={href.about}>{t('profile.about')}</a></div>
-          {man.state === 'ready' && <p className="small mut">{t('profile.version', { v: man.value.version })}</p>}
-          {changelog.state === 'ready' && changelog.value?.version?.date && changelog.value?.version?.hash && (
-            <p className="small mut tabnum">{t('profile.build', { date: changelog.value.version.date, hash: changelog.value.version.hash })}</p>
-          )}
-          <div className="row"><button className="danger" onClick={reset}>{t('profile.reset')}</button></div>
+            <div className="setrow">
+              <span>{t('settings.sound')}</span>
+              <div className="opts-seg" role="group" aria-label={t('settings.sound')}>
+                <button type="button" className={soundOn ? 'on' : ''} aria-pressed={soundOn} onClick={() => setSoundEnabled(true)}>{t('settings.soundOn')}</button>
+                <button type="button" className={!soundOn ? 'on' : ''} aria-pressed={!soundOn} onClick={() => setSoundEnabled(false)}>{t('settings.soundOff')}</button>
+              </div>
+            </div>
+            <div className="setrow">
+              <span>{t('settings.theme')}</span>
+              <div className="opts-seg" role="group" aria-label={t('settings.theme')}>
+                {THEMES.map((x: Theme) => (
+                  <button key={x} type="button" className={x === theme ? 'on' : ''} aria-pressed={x === theme} onClick={() => setTheme(x)}>{t(THEME_KEYS[x])}</button>
+                ))}
+              </div>
+            </div>
+            <InstallHelp />
+          </section>
+
+          <section className="settings-card" aria-labelledby="settings-app-h">
+            <h2 id="settings-app-h">{t('settings.app')}</h2>
+            <a className="settings-linkrow" href={href.about}>
+              <span>{t('settings.about')}</span>
+              <span aria-hidden="true">›</span>
+            </a>
+            {man.state === 'ready' && (
+              <div className="settings-metarow">
+                <span>{t('settings.versionLabel')}</span>
+                <span className="mut tabnum">{man.value.version}</span>
+              </div>
+            )}
+            {changelog.state === 'ready' && changelog.value?.version?.date && changelog.value?.version?.hash && (
+              <div className="settings-metarow">
+                <span>{t('settings.buildLabel')}</span>
+                <span className="mut tabnum">{changelog.value.version.date} · {changelog.value.version.hash}</span>
+              </div>
+            )}
+            <div className="settings-danger-row">
+              <button type="button" className="danger" onClick={reset}>{t('settings.reset')}</button>
+            </div>
+          </section>
         </div>
+
+        <section className="settings-card settings-changelog" aria-labelledby="settings-changelog-h" data-testid="settings-changelog">
+          <div className="settings-card-head">
+            <h2 id="settings-changelog-h">{t('changelog.title')}</h2>
+            {sortedItems.length > 0 && <span className="small mut tabnum">{sortedItems.length}</span>}
+          </div>
+          {changelog.state === 'loading' ? (
+            <p className="mut small">{t('state.loading')}</p>
+          ) : sortedItems.length > 0 ? (
+            <>
+              <ul className="changelog-list">
+                {visibleItems.map((item, i) => (
+                  <li key={`${item.hash}-${i}`} className="changelog-item">
+                    <div className="changelog-meta">
+                      <time dateTime={item.date}>{item.date}</time>
+                      <span aria-hidden="true">·</span>
+                      <span className={`changelog-kind kind-${item.type}`}>
+                        {CHANGELOG_TYPE_KEYS[item.type] ? t(CHANGELOG_TYPE_KEYS[item.type]) : item.type}
+                      </span>
+                    </div>
+                    <p className="changelog-text">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+              {sortedItems.length > CHANGELOG_PREVIEW_COUNT && (
+                <button
+                  type="button"
+                  className="settings-changelog-more"
+                  onClick={() => setShowAllChangelog((v) => !v)}
+                  aria-expanded={showAllChangelog}
+                >
+                  {showAllChangelog ? t('changelog.showLess') : t('changelog.showAll', { n: sortedItems.length })}
+                </button>
+              )}
+            </>
+          ) : (
+            <p className="mut small">{t('changelog.empty')}</p>
+          )}
+        </section>
       </div>
     </Page>
   );

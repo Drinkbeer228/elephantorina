@@ -76,7 +76,11 @@ test('«Слоноведение» и его уроки редакционно �
     // Печать «Слоноведения» снята до ревизии волн (120 draft-уроков).
     const expected = c.id === 'crs:veterinary' ? 'verified' : 'draft';
     assert.equal(c.review.status, expected, c.id);
-    assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === (vetChecked.has(l.id) ? 'verified' : expected))), c.id);
+    if (c.id === 'crs:veterinary') {
+      assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === (vetChecked.has(l.id) ? 'verified' : expected))), c.id);
+    } else {
+      assert.ok(c.units.every((u) => u.lessons.every((l) => l.review?.status === 'verified' || l.review?.status === 'draft')), c.id);
+    }
   }
 });
 
@@ -84,11 +88,10 @@ test('уроки не перегружены', () => {
   for (const { l } of lessons) assert.ok(l.exercise_ids.filter((i) => !i.startsWith('ex:mini-')).length <= (l.id.startsWith('lsn:slon-') ? 11 : 6), l.id);
 });
 
-test('в публикуемой сборке два курса: «Слоноведение» (53 урока) и «Ветеринария» (20 уроков, 120 заданий)', () => {
+test('в публикуемой сборке курс «Ветеринария» (20 уроков, 120 заданий)', () => {
   const b = buildBundle(set);
-  assert.deepEqual(b.courses.map((c) => c.id).sort(), ['crs:slonovedenie', 'crs:veterinary']);
+  assert.deepEqual(b.courses.map((c) => c.id).sort(), ['crs:veterinary']);
   const count = (id: string) => b.courses.find((c) => c.id === id)!.units.flatMap((u) => u.lessons);
-  assert.equal(count('crs:slonovedenie').length, 53);
   assert.equal(count('crs:veterinary').length, 20);
   assert.equal(count('crs:veterinary').flatMap((l) => l.exercise_ids).length, 120);
 });

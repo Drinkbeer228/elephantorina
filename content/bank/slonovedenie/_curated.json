@@ -14255,17 +14255,17 @@
           "source_id": "src:conservation/shaffer-2019-hec",
           "basis": "full_text",
           "evidence_note": "Shaffer 2019: '41,410 to 52,345 individuals scattered among fragmented habitats in 13 range countries in Asia, and currently occupying 5% of their historic geographic range'; 'India holds the largest population of Asian elephants (60% of total population)'.",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "EAZA 1.5: 'They are found across 13 countries, although nearly 60% of the population are found in India (Choudhury et al., 2008).'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14300,11 +14300,11 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "EAZA 1.5: '20% of the world’s human population is currently living within the Asian elephants’ range (CoP17 CITES: MIKE, 2017).'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14339,17 +14339,17 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Kingdon 2013: 'The largest population survives in Botswana, where recent estimates put the population at around 150,000 animals... followed by Zimbabwe with approximately 90,000 animals (Blanc et al. 2007).'",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Fowler & Mikota Ch. 36: 'they remain widespread in sub-Saharan Africa, occurring in 37 states.'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14384,11 +14384,11 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "EAZA 1.5: 'Over 40% of elephant range is in central Africa but only 10% of the area is protected. This region is forest habitat and supports the main population of L. cyclotis.'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14423,17 +14423,17 @@
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Sanders 2023: 'The IUCN Red List for threatened species lists it [L. cyclotis] as “critically endangered,” the category proceeding extinction... (Gobush et al., 2021).'",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:conservation/wall-2024-mara",
           "basis": "full_text",
           "evidence_note": "Wall et al. 2024: 'In 2021, the International Union for Conservation of Nature (IUCN) updated the status of African savanna elephants to “Endangered” under the IUCN Red List Assessment.'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14468,17 +14468,17 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Fowler & Mikota Ch. 36: 'Asian elephants are now extinct in West Asia... They [African elephants] were exterminated from North Africa in the Middle Ages, largely as a result of the ivory trade and desertification'.",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "Shoshani 1996 p. 3: 'The African and Asian elephants... dwell in regions thousands of kilometres apart, thus interbreeding between them has never been observed in natural circumstances.'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14513,11 +14513,11 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Moss 2011 Ch. 3: 'Amboseli National Park, which comprises 392 km2 of the 8,000 km2 greater Amboseli ecosystem and serves as the dry season concentration area...'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14552,17 +14552,17 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Kingdon 2013: 'Savanna Elephants occur in virtually every habitat type... and range from sea level to as much as 4875 m (Grimshaw et al. 1995).'",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "EAZA 1.5: 'Similarly, they [Asian elephants] are found at a range of altitudes from sea level to 3000m'.",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14597,11 +14597,11 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "Moss 1988 p. 236: 'They usually arrive in the wet season and stay for only a few days. I have speculated that they probably come for salt, which there is an abundance of in Amboseli and which is usually scarce on the slopes of mountains.'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14675,11 +14675,11 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Kingdon 2013: 'Another interesting thermoregulatory mechanism involves adult animals urinating on sand and then both the young and old scooping and throwing urine-soaked sands over their bodies (Leggett 2004).'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14714,11 +14714,11 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "Moss 1988 p. 202: 'Parks are set aside for the exclusive use of wildlife and tourism, while reserves allow limited human activity by local people, such as cattle grazing and timber felling.'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -14753,20 +14753,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 24: Four basic muscle masses and tendon masses allow holding and manipulating loads up to 300 kg; 1.5 m Asian female tapering 32 cm to 8 cm",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Ch. 1.2: trunk can hold up to 4-8 litres, and perhaps >10 litres in an adult Asian male",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -14798,20 +14798,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 22: Asian elephants have a single dorsal 'finger' and flat lower lip; African have opposable top/bottom projections; both show similar dexterity",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "Ch. 2: Loxodonta two finger-like processes, more annulations, flattens on forehead; E. maximus one dorsal finger, more rigid",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -14843,20 +14843,20 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Loxodonta profile: tip houses two types of vibrissal hairs, free nerve endings, densely packed Pacinian corpuscles sensitive to vibrations; seven turbinals",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
           "evidence_note": "Ch. 53: fingerlike appendages densely packed with Pacinian corpuscles and vibrissae enable refined grasping and sensory discrimination",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -14888,20 +14888,20 @@
           "source_id": "src:vet/steel-1885-manual",
           "basis": "full_text",
           "evidence_note": "p. 119: when attacked by a tiger elevates the trunk to the utmost; extremely vulnerable organ",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Ch. 1.2: Charging elephants curl up their trunk... folding its trunk back, using forehead as battering ram",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -14933,20 +14933,20 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 8: Test-Mouth (males reach trunks into one another's mouths slowly); Caress with gentle rumble; female greeting ceremonies sudden",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 125 & ch. 8: put the tips of their trunks in each other's mouths; new calf tries to pick up sticks from first week of life",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -14978,20 +14978,20 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "From the first week of life a calf begins to try to pick things up in its trunk; sticks seem to be the favorite item",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 24: trunk as social disciplining tool (mothers restrain/move calves, matriarchs swat unruly females); trunk capacity 4–10 L",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15023,26 +15023,26 @@
           "source_id": "src:conservation/shaffer-2019-hec",
           "basis": "full_text",
           "evidence_note": "consume a maximum of 150 kg of forage and 190 L of water daily",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 6: Asian elephants in Sri Lanka spent 17-19 hours (75-80%) of the day feeding; Tsavo 48-63% daylight; 1.19-1.81% BW DM",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Ch. 7 (citing Laws 1970): large bull 300 kg and adult female ~170 kg/day",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15074,20 +15074,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 6 & Ch. 22: Adult African elephants need 150-200 L fresh water daily; Asians 200-255 L/day (50-60 L at a time 3-4 times daily)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Loxodonta: ~160 l per day; periods of up to five days without drinking in Namib desert",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15119,20 +15119,20 @@
           "source_id": "src:vet/steel-1885-manual",
           "basis": "full_text",
           "evidence_note": "p. xl: Elephants prefer running water and will drink freely that obtained by digging holes in the sandy bed of a river",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Loxodonta: go without drinking for periods of up to five days in arid Namibia (Viljoen & Bothma 1990; Leggett 2006b)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15164,20 +15164,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 6: wet season preferential grazers (high protein); dry season more browsing when grass protein <2.5% and tannins/toxins accumulate",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 5: grass in wet season vs woody browse up to 60% in bull groups during drought; 91 plant species",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15209,14 +15209,14 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Fig. after Guy 1974: Ground to elbow 85%, elbow to top of head 11.5%, above head 3.5%; bark loosened with tusks",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15248,26 +15248,26 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Loxodonta: adults require 75–100 g salt per day; geophagy at termitaria and Mt Elgon salt caves (Redmond 1982); females eat more soil",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 6: Hwange elephants consume high-Na lick soils to balance Na needs",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "Kili elephants come to Amboseli in wet season probably for salt, scarce on mountain slopes",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15299,20 +15299,20 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Mammals of Africa Vol. I: outer ear canal ~20 cm, large tympanic membrane, massive ossicles, reptilian-like cochlea shared only with sirenians",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Sanders 2023: cochlea sensitive in 10.5–17.0 Hz range, tympanic membrane ~855 mm2, massive middle ear ossicles",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15344,20 +15344,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 31 & 17: African ear up to 20 kg, shaped like Africa, extends above neck; Asian ear smaller, trapezoid, below neck; lattice-like cartilage",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Sanders 2023: pinna up to 1.8 x 1.1 m in adults; Mammals of Africa: up to 1.2 x 2 m",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15389,20 +15389,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 31: cannot hear above 10,500 Hz at 60 dB or 12,000 Hz at higher dB (human 19,000 Hz, dog 44,000 Hz); low limit 17 Hz vs 29 Hz human",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 10: Heffner & Heffner 1982 Asian elephant 17 Hz at 60 dB, most sensitive 100 Hz - 5 kHz",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15434,14 +15434,14 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 31: inability to hear high-frequency sound due to large functional interaural distance; arrival time and intensity buffering by head suffice for localization",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15473,14 +15473,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 8: listening posture ears extended >=45 deg; ch. 20 Table 20.2: cattle bells playback N=13 vs wildebeest N=7 (head raised 12/13, grouping 10/13, running 11/13)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15512,14 +15512,14 @@
           "source_id": "src:conservation/shaffer-2019-hec",
           "basis": "full_text",
           "evidence_note": "Shaffer et al. 2019: audio playbacks of wild cat growls, human shouts, matriarch calls work only short-term/short-distance as elephants habituate; beehive fences show promising results",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15551,14 +15551,14 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 31: axial length 35 mm African, 38.75 mm Asian; pupil 2.5-4.0 mm in daylight; 3 eyelids, no eyebrows/true eyelashes, superior periocular lashes up to 110 mm",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15590,20 +15590,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 31: no lacrimal apparatus (vestigial duct), Harderian & Zeis's glands, medial canthal groove; Schirmer test Asian elephant mean 34.3 ± 1.7 mm/min",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
           "evidence_note": "ch. 53: no lacrimal puncta/glands/nasolacrimal system; tears drain down skin grooves; blepharospasm more reliable indicator of ocular disease",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15635,14 +15635,14 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 31: Tapetum lucidum fibrosum, paurangiotic retina, no area centralis; horizontal visual streak + superior temporal ganglion cluster (550-610/mm2) to monitor trunk; 4.05 cycles/deg juvenile African",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15674,7 +15674,7 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 31 Fig. 31.5: binocular overlap 67 deg, uniocular 123 deg, total field 313 deg, rear blind spot 47 deg, small blind spot in front of trunk",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/byrne-bates-2009-cognition",
@@ -15684,10 +15684,10 @@
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15719,7 +15719,7 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 20: elephants are dichromats with same pigments as human deuteranopes (Yokayama et al. 2005); distinguish red vs white, not red vs green",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/byrne-bates-2009-cognition",
@@ -15729,10 +15729,10 @@
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15764,20 +15764,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "ch. 31: 11 cm pear-shaped cribriform plate matching olfactory bulb; only 2 nasal passages (narrow dorsal, spacious ventral) instead of 3; one odorant-one receptor convergence",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/steel-1885-manual",
           "basis": "full_text",
           "evidence_note": "Steel 1885: olfactory lobes large, optic nerves singularly small",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15809,26 +15809,26 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 251: 11 to 12 years is the common age for puberty in Amboseli females (a few at 9–10)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Sec. 1.7 Conception: in European zoos Asian females start ovarian cycles from age 4, African from age 7; Myanmar 5–8 yrs, Pinnawala 5 yrs",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 4 & 26: wild age at first conception 10–12 yrs, earlier in captivity due to nutrition",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15860,32 +15860,32 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 12: Amboseli median age at first birth 14.2 yrs (known-age 15 yrs), <1% under 10 yrs, min conception 7.08 yrs",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "p. 196: Amboseli first birth 14–15 yrs (median 14.1, min 8.9, max 21.6)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:conservation/poole-2022-gorongosa",
           "basis": "full_text",
           "evidence_note": "Discussion: Gorongosa estimated age of first birth ~14 yrs vs 13.4 average across 12 populations",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Table 7: earliest first births in Europe at 5–6 yrs (Asian, conceived at 3–4) and 8–9 yrs (African, conceived at 6–7)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15917,26 +15917,26 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Sec. 1.7: Budongo high density (7.5/sq mi) puberty delayed to 22 yrs vs Mkomazi (2/sq mi) 12 yrs; Amboseli drought shifted puberty by 2 yrs to 14–15",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 241–243: Budongo puberty 22 yrs; drought delayed first calves in Amboseli to 16–17 yrs",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 12: females born in drought years had later first birth (14 vs 13 yrs for known-age in good years)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -15968,14 +15968,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 12: no evidence of reproductive suppression by subordinate status or family size; females with surviving mothers reproduce younger and live longer",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16007,14 +16007,14 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Sec. 1.7 Conception: first offspring often sired by own father or half-brother; switch bulls before daughters reach 4 yrs (Asian) and 7 yrs (African)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16046,20 +16046,20 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Sec. 1.7 Preventing pathologic conditions: monitor cycles from ~3 yrs; mate within max 2 yrs of normal cycles to prevent endometrial/ovarian cysts and Asian leiomyomas; raise in intact families",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
           "evidence_note": "Ch. 53: recommended that captive elephants have first offspring at a young age due to decreased fertility and dystocia risk",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16091,20 +16091,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 26: gestation 640-660 days; 9-week diapause, 10-18 wk organ growth, slow growth then rapid gain to >100 kg",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Box 12.1 & Table A: median 660 days; slow in-utero growth; neonatal brain ~1,800 g (35-50% of adult brain mass)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16136,14 +16136,14 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 26: rupture of fetal membranes occurs within 2 hours prior to birth; if >2 hours without active labor, veterinary intervention should be initiated",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16175,20 +16175,20 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Elephants usually give birth standing with bent hindlegs, but may lie down prior to birth; vulva between hindlegs reduces falling distance",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
           "evidence_note": "Ch. 53: Cows give birth standing, so the calf drops to the floor",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16220,20 +16220,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 26: calf should nurse within first 6-12 hours to receive 2-10 l colostrum during prime absorption period to prevent FPT",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Infants take about 40 min to stand properly; mother and other females help with forefeet and trunks",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16265,20 +16265,20 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 12, p. 199: intervals 53 months if calf survived >2 yr vs 37 months (down to 22 months) if calf died <24 months because suckling stimulus terminated",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Amboseli average 4.5 yr; shortened by calf death down to 22 months",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16310,14 +16310,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 12: lactation ~75% of reproductive cost; mothers more responsive and suckle sons more, so intervals after sons are 55 vs 52.5 months after daughters",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16349,20 +16349,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 28, p. 377, 379: longest estrous cycle 13-17 weeks; double LH surge 19-22 days apart; only second ovLH surge induces ovulation ~24 hours later",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Reproduction basics: 13-17 weeks; double LH peak 19-22 days apart; first does not cause ovulation, second leads to ovulation",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16394,14 +16394,14 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 28, p. 376-377: major circulating luteal steroid is 5a-reduced pregnanes (5a-DHP, 5a-P-3-OH); 5a-pregnanetriol abundant in Asian urine/feces, not African",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16433,20 +16433,20 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Reproduction basics: first anovulatory LH peak 3 weeks before ovulatory; not all bulls discriminate between 1st and 2nd LH peak",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 28, p. 380: false behavioral estrus several weeks before true estrus; Z7-12:Ac in Asian elephants only",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16478,14 +16478,14 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Post-partum period: suckling induces prolactin; post-partum ovulation mean 40 wks (Asian) / 49 wks (African); 7-11 wks if calf dies or hand-reared",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16517,20 +16517,20 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 12: little conclusive evidence for menopause; marked decline after ~40 yr, but females 55 and over exhibit estrous behavior and hormonal function",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Sexual maturity and gestation: significant declines in older age (~40 yrs) yet exceptionally produce calves up to 65 years in Amboseli",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16562,14 +16562,14 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 14 & Ch. 28: flatliners 14% Asian / 29% African; nulliparous Asian >20 yrs predisposed to uterine leiomyomas (>100 kg); ovarian cysts ~5% Asian / ~15% African; Ch. 27: 15% Asian / 25% African acyclic",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16601,14 +16601,14 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Hand rearing & nursing: normal to ingest small quantities of dung to acquire gut microbes; adding faeces to milk replacer kills microbes in low stomach pH",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16640,26 +16640,26 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Milk composition: fat content increases up to 30 months of lactation in Asian elephants (4-12% over 280 d); high glucosamine; protein remains low",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 16, p. 236: African milk 2.3% protein, 4.38% fat (Parrott); Asian milk 3.4% protein, 7.6% fat (Mainka)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Table A: Milk fat 17-22% in early lactation (African)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16691,14 +16691,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 12 & Ch. 14, p. 198, 224-225: allomothers (juveniles >5 yr, nulliparous <15 yr) give 85% of distress responses, guard & keep sleeping calves with herd; <4% allosuckling; >5 allomothers boosts survival",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16730,20 +16730,20 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "Male calves demand more milk by screaming and grow faster; during drought years significantly more males die than females",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 14: sons have higher metabolic needs, suckle more frequently, and suffer higher drought mortality",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16775,14 +16775,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 14, Table 14.2 & Fig. 14.6: weaning trough (decline in play during weaning conflict) at 25-36 mo for females vs 37-48 mo for males",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16814,14 +16814,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 17, p. 253, 255-261: gradual dispersal mean 14 yrs (range 8-19, earlier 8-10 in 1990s); sperm 10-12 yrs; bull areas & bachelor groups of 2-40; vs Asian/forest both sexes can disperse",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16853,26 +16853,26 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 99–100: no external signs of estrus; 5 components: wariness, estrous walk, chase, mounting, consortship; 2–6 days (avg 4)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 8 & 9: Estrous-Walk (long gait in an arc away from family with head held high and turned to one side); estrous-roar in early/late estrus",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Sec. 1.7 Sexual behaviour: brief receptive period of 2–7 days; estrus walk for 2–6 days",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16904,26 +16904,26 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 25, 70: Casual walk with trunk draped over a tusk so as not to alarm females",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 8: Casual-Walk, Driving (pushing with forehead/trunk), Standing (locking forelegs), Guarding within 5–15 m",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "Sec. 1.7: mounting and copulation together lasting on average 45 seconds",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -16955,26 +16955,26 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 96, 100–101: Tallulah (15 yrs, first estrus) panicked, ran indiscriminately, separated from family, chased by 17 bulls; consort behavior is learned with experience",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 12: young females in first estrus chased by many males; broken leg and dislocated hip recorded; mate choice has to be learned",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 4: female cooperation appears necessary for successful intromission",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17006,26 +17006,26 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 112, 116: 87% of consorts with musth bull; females outrun unwanted males; younger bulls sneak matings when bigger males are absent",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 8 & 18: J-sniff (surreptitious sniffing); 52 of 70 calves fathered by musth bulls, 7 by non-musth bulls; young/non-musth mate in early/late estrus",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "p. 195: young non-musth males pursue/mount in early and late estrus; musth bulls guard mid 2–3 days of peak oestrus",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17057,20 +17057,20 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 8 & 9: Post-Copulatory Stance, Test-Penis, Test-Semen, Mating-Pandemonium; estrous-rumbles up to 45 min attract distant males",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "p. 195: post-copulatory rumbles joined by family in 'mating pandemonium'",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17102,20 +17102,20 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 98, 136: typically ~10% adult males in aggregation, but 63 adult males in group of 200 with 2 estrous females; Tallulah tracked family ~500+500 yards",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "p. 196: genetic paternity studies confirm elephants avoid breeding with close maternal and paternal relatives (Archie et al. 2007)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17147,11 +17147,11 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "pp. 269–270: myth of elephant graveyard arose from mass hunting (ring of fire killing whole herds), not a special place to die",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -17186,11 +17186,11 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 270: EB family led by Echo stopped, smelled carcass, dug dirt onto body, placed branches and palm fronds",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -17225,11 +17225,11 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 271: family detoured to smell mother's jaw at camp; seven-year-old son stayed long after others, stroking it",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -17264,11 +17264,11 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 72 (Torn Ear's bond group ran back under gunfire) & p. 140 (indications other elephants tried to help Pamela out of pit)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -17309,11 +17309,11 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 11: Douglas-Hamilton 2006 & Bates 2008a",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -17348,11 +17348,11 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "ch. 8 (Caress) & ch. 9 (cooing-rumble, as-touched-rumble when comforted after distress/injustice)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
         "reviewed_at": "2026-12-14",
@@ -17621,14 +17621,14 @@
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Ch. 2, Table 2.1, pp. 42-48: Eritherium (~60 Ma, 3-8 kg), Phosphatherium (~56 Ma, 10-17 kg), Numidotherium (52-51 Ma, pneumatized cranium, cochlear structure not infrasonic)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17660,20 +17660,20 @@
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Ch. 3-4: Deinotheres (late Oligocene to early Pleistocene, ~26 Myr), loss of upper tusks, downturned lower tusks, leaf browsers, vertical tooth replacement",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "Ch. 8: Deinotheriidae teeth replaced vertically like other primitive proboscideans",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17705,20 +17705,20 @@
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "Ch. 13, 15: Amebelodon & Platybelodon (shovel-tusked gomphotheres) have broad flattened plate-like lower incisors in shovel-like mandibular symphysis",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Ch. 4: Amebelodontinae transverse broadening and dorsoventral flattening of lower tusks (i2)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17750,20 +17750,20 @@
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Ch. 5, p. 166: Tetralophodon immigrated into Africa from Eurasia in late middle/late Miocene and is ideally positioned to be ancestral to elephants",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "Ch. 6: Tetralophodon has four loph(id)s on dp4, M1, M2 and five or more on M3, giving rise to elephantids",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17795,14 +17795,14 @@
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "Ch. 15, 16: Stegomastodon (Blancan–Lujanian, Americas) brevirostrine, lacks lower tusks & enamel band on upper tusks, high-domed cranium, abundant cementum, secondary trefoils",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17834,20 +17834,20 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Family Elephantidae (Shoshani & Tassy): Loxodonta and Elephas fossil record back to late Miocene (7.3-5.4 Ma); Rohland et al. 2010 & Shoshani et al. 2007 corroborate (Loxodonta (Mammuthus, Elephas))",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Ch. 5-6: Loxodonta in late Miocene (7.0-5.6 Ma); L. adaurora & L. exoptata and earliest attributed Elephas ('E.' ekorensis) in early Pliocene (~4.5-3.5 Ma)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17879,20 +17879,20 @@
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Ch. 3, pp. 78-80: oldest evidence of horizontal tooth displacement in late Oligocene Eritreum melakeghebrekristosi, shared by all elephantimorphs (Mammutida + Elephantida)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "Ch. 6 & 11: horizontal displacement present in all Elephantoidea; Miocene forms still replaced dp2-dp4 by premolars before losing them in extant elephants",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17924,20 +17924,20 @@
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "Ch. 18 (Todd & Roth 1996): heterochronic delay (Roth 1989) in eruption of posterior teeth; cheek teeth largest of any vertebrate (>5 kg)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Ch. 3: advantages of horizontal displacement—surviving wear on tougher diets, extended longevity, more breeding cycles, longer juvenile learning",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -17969,20 +17969,20 @@
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Ch. 4, p. 101: Gomphotherium trilophodont bunodont-bunolophodont molars with accessory conules forming trefoil wear figures for Phase II lateral grinding",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "Ch. 18: median accessory columns created a trefoil (three-lobed) pattern in gomphothere molars",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18014,20 +18014,20 @@
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Ch. 7, p. 201: third molar plates rose from 6 to 21 in E. recki (30 in woolly mammoth), hypsodonty index rose from <70 to >200 over ~7 Myr",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "Ch. 18: plates from 7 in Primelephas to 30 in M. primigenius; enamel thinned from ~5 mm to <2-4 mm",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18059,20 +18059,20 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "pp. 241, 266-267: Ahmed of Marsabit died at 55 of starvation due to molar abscess; Teresia (>60) with sixth molars worn to 1/4 size",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:conservation/trautmann-2015-kings",
           "basis": "full_text",
           "evidence_note": "Ch. 1: very old wild elephants may die of gradual starvation after sixth molar wears out past age 60",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18104,14 +18104,14 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 241: Teresia (>60) lagged ~30 yards behind with molars worn to 1/4 size, but fed herself via extra chewing and longer feeding bouts",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18143,14 +18143,14 @@
           "source_id": "src:conservation/shaffer-2019-hec",
           "basis": "full_text",
           "evidence_note": "Causes and Consequences: India alone reports annual deaths of 400 people and 100 elephants... 500,000 families; Sri Lanka annually documents over 70 human and 200 elephant mortalities",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18182,14 +18182,14 @@
           "source_id": "src:conservation/shaffer-2019-hec",
           "basis": "full_text",
           "evidence_note": "Protected areas and ecological corridors: ecological corridors, or even fencing for a PA, may contribute to 'green grabbing,' whereby subsistence farmers lose access to privately-owned or communally-held arable lands... without fair compensation",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18221,14 +18221,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 22 (Croze, Lindsay, Moss), с. 346: negotiate with nearly 150 landowners in the former Kimana Group Ranch to draw up two legally binding trust deeds for two concessions, Kilitome and Osupuko, covering more than 3,600 hectares... secure nearly 60 percent of the eastern corridor",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18260,26 +18260,26 @@
           "source_id": "src:conservation/shaffer-2019-hec",
           "basis": "full_text",
           "evidence_note": "Translocation: translocated elephants often return to their original territory and tend to propagate conflict... increased elephant mortality during capture and transportation",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 21, с. 331: enormous cost... placed into a strange environment, with no knowledge of... food types or water sources; Shimba Hills to Tsavo East 2005 higher mortality rates, sustained reduction in body condition",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 35/36: Translocation has also become a common tool in the southern African region, and even intact families and large bulls can now be moved; mortality... tranquilizer overdose... sternal recumbency",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18311,14 +18311,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 19 (с. 301) и гл. 22 (с. 345): tour drivers who pocket most of the money... Porini Camp: no money changes hand at all during the visit: the community is paid at the end of the month... some $800, several times more than tour driver–exploited bomas",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18350,14 +18350,14 @@
           "source_id": "src:conservation/branco-2019-hec",
           "basis": "full_text",
           "evidence_note": "Abstract & Discussion: working with local communities to modify both animal behavior and human attitudes... (1) affordable to implement; (2) maintained by local communities; (3) incentivize communities... (4) alter perceptions",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18389,14 +18389,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 20 (Kangwana), с. 311: elephants were coming close to settlements at night when cattle were enclosed within the settlements and the Maasai were asleep; moved out of the Park at night and came back during the day",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18428,14 +18428,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 20 (Kangwana), с. 309–310: highest dung densities were observed at Kitenden and Ilmarba, where water was available... spending more time near the homesteads with boreholes",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18467,14 +18467,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 20 (Kangwana), с. 312–313, Table 20.1: Fewer groups (N=32) in high-contact area than low-contact (N=96); median cow-calf group size rose from 4 (0630-0930) to 16 (1230-1530)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18506,14 +18506,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 20 (Kangwana), Tables 20.2 & 20.3, с. 314–315: 11/13 family units ran up to 300 m into defensive clump; 7/10 bull groups walked away, 0 ran",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18545,14 +18545,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 22 (Croze, Lindsay, Moss), с. 341: between 1993 and 2005... some 18 people in the greater Amboseli area were killed and the same number injured by elephants... average of some three incidents a year",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18584,14 +18584,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 20 (с. 316) и гл. 22 (с. 339): subdivision of group ranches into individually held plots; irrigated agriculture has closed off two of the five main swamps",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18623,14 +18623,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 15 (Archie et al.): time spent within 5 m and affiliation predicted cooperative coalitions better than kinship; females without close kin formed coalitions just as likely",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18662,14 +18662,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 12: daughters of matriarchs more likely to become matriarchs (N=24) or high ranking (N=19) than those whose mothers were not matriarchs (N=2)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18701,20 +18701,20 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "гл. 1.2: African forest elephants average 2 to 4 individuals, single mother family units",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 13 & 17: forest elephant group size 2–3; aggregate at bais (salt pans) or coastal strips to maintain social relationships",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18746,14 +18746,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 13 (Lindsay 1994): shift food types and habitat use less as energy maximizers and more as social maximizers, maintaining largest group size despite energy intake costs",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18785,20 +18785,20 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 12 & 13 (Box 13.2): tolerant matriarchs form larger, more stable aggregations; personality traits (leadership, social engagement, irritability) vary among individuals",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "с. 215: Freda, irritable with open sores, often goes off on her own with her youngest calf",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18830,14 +18830,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 16 (табл. 16.2, 16.8): matriarchs took last position in 61.1% (N=1,040); 93% of approached units had matriarchs >=44 yrs; leading families younger (mean 38 yrs)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18869,20 +18869,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 28, p. 383: testosterone concentrations in nonmusth males average <5 ng/ml, exceeding 100 ng/ml in full musth; LH increases ~4 weeks before musth",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
           "evidence_note": "Ch. 53: not seasonal, so not considered a rut; testosterone increases 20-fold; musth still occurs in castrated males",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18914,20 +18914,20 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 110: Asian females very rarely secrete; African females and calves (from ~6 months) secrete frequently, while adult males usually secrete only in musth",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Savanna Elephant: females and young secrete dark watery liquid when stressed/aroused; adult males secrete viscous substance during musth",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -18959,20 +18959,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 32, p. 412: young males secrete honey-smelling exudates, whereas older males secrete malodorous frontalin and ketones attracting preovulatory females",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
           "evidence_note": "Ch. 53: young sexually immature males secrete sweet-smelling liquid called honey musth or moda musth",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -19004,20 +19004,20 @@
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 116: younger musth bull finding an older dominant bull's scent trail stops, looks around anxiously, and may decrease his own dribbling and secretion",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 8: continual urine dribbling up to 300 l/day; ear-wave wafts temporal gland odor",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -19049,20 +19049,20 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 12 & 18: bulls reduce feeding/drinking, lose stored fat and condition; musth is an honest signal with condition/mortality costs (at least 4 deaths from fights)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "p. 114-115: bulls lose weight until very thin at end of musth; fights up to 8 hours can crack tusks and be fatal",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -19094,20 +19094,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 4: Slotow demonstrated that older male African elephants reduced aggressive behavior of younger males in a confined population",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 18: majority experience first musth by age 30 (peak >40); Table 18.1 shows duration rises from days in young bulls to months in bulls >40",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-12",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -19139,14 +19139,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 12: 24 females survived to 50-plus and gave birth to 58 calves; oldest estimated at 64 years; fecundity declines, calf mortality 17.2% vs 12.5%",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -19178,20 +19178,20 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 12 (Investment in Offspring, Adult Daughters, and Grandchildren): grandmothers act as allomothers to grand-calves and share suckling; repositories of caretaking knowledge",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "с. 171, 267: grandmother class; Teresia caring for Theodora's calf",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -19223,14 +19223,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 16: in all 41 cases where entire multi-family aggregations moved, the oldest matriarch present was responsible ('matriarch of matriarchs')",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -19262,14 +19262,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 16 (fig. 16.3): polynomial regression shows decline in mean group size up to age 45, then increase with advancing age; 59+ matriarchs joined by younger units",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -19301,20 +19301,20 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 13 (Box 13.1): FA split in three for nearly a year after matriarch's death (1982), coalesced by 1985; CB left to four teenaged females",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-1988-memories",
           "basis": "full_text",
           "evidence_note": "с. 258: Teresia over 60 with worn molars slowed down 30 yards behind; Slit Ear took the lead",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {
@@ -19346,14 +19346,14 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 7 (fig. 7.14), гл. 15, гл. 20: bond-group spatial concordance passed via mother-daughter associative learning over centuries; waiting in cover until Maasai and livestock leave water",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-13",
+        "reviewed_at": "2026-12-14",
         "notes": ""
       },
       "origin": {

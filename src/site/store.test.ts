@@ -88,6 +88,8 @@ test('адреса: новые, прежние (книга, тест по кни
   assert.deepEqual(parseHash('#/league'), { page: 'home' });
   assert.deepEqual(parseHash('#/quests'), { page: 'home' });
   assert.deepEqual(parseHash('#/review'), { page: 'review' });
+  assert.deepEqual(parseHash('#/settings'), { page: 'settings' });
+  assert.deepEqual(parseHash('#/profile'), { page: 'settings' });
   assert.deepEqual(parseHash('#/что-то'), { page: 'home' });
   assert.equal(legacySearchToHash('?book=anatomy/x'), '#/book/anatomy/x');
   assert.equal(legacySearchToHash('?book=%D0%B1%D0%B5%D0%B7'), null);
