@@ -467,7 +467,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
             <h2>{step.card.heading}</h2>
             <Markup text={step.card.body} />
             {step.card.images && <>
-              <div className="cardpics">{step.card.images.map((p) => <figure key={p.file}><img src={`${import.meta.env.BASE_URL}${p.file}`} alt={p.caption} width={800} height={597} /><figcaption>{p.caption}</figcaption></figure>)}</div>
+              <div className="cardpics">{step.card.images.map((p) => <figure key={p.file}><img src={`${import.meta.env.BASE_URL}${p.file}`} alt={p.caption} loading="lazy" decoding="async" /><figcaption>{p.caption}</figcaption></figure>)}</div>
               <p className="mut small">{t('lesson.aiDrawings')}</p>
             </>}
           </div>

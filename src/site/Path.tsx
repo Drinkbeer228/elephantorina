@@ -235,7 +235,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     };
   }, [activeColor]);
 
-  const biome = biomeForCourse(readyCourse?.slug);
+  const biome = readyCourse ? (readyCourse.biome ?? biomeForCourse(readyCourse.slug) ?? 'savanna') : null;
   const hasBiomeScene = biome !== null;
   const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p, shut, unlockAll) : []), [readyCourse, p, shut, unlockAll]);
   const bolusPlacement = useMemo(() => getBolusPlacement(nodes), [nodes]);
@@ -243,8 +243,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const courseSlug = readyCourse?.slug ?? chosen;
   const unitCount = readyCourse?.units.length ?? 0;
   const biomeSegments = useMemo(
-    () => resolveBiomePlan(courseSlug, unitCount),
-    [courseSlug, unitCount],
+    () => resolveBiomePlan(courseSlug, unitCount, biome ?? undefined),
+    [courseSlug, unitCount, biome],
   );
   const castPlans = useMemo(() => {
     if (!readyCourse) return [];
@@ -596,9 +596,9 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   const activeUnit = course.units[Math.max(0, activeUi)] ?? course.units[0]!;
   const activeUt = locUnitTitle(activeUnit, ov);
-  const courseBiome = biomeForCourse(course.slug) ?? 'savanna';
+  const courseBiome = course.biome ?? biomeForCourse(course.slug) ?? 'savanna';
   const hasCourseBiome = courseBiome !== null;
-  const nextBiome = next ? (biomeForCourse(next.slug) ?? 'savanna') : null;
+  const nextBiome = next ? (next.biome ?? biomeForCourse(next.slug) ?? 'savanna') : null;
   const hasBiomeTransition = Boolean(hasCourseBiome && next && nm && nextBiome && nextBiome !== courseBiome);
   const segmentBiomeAt = (ui: number) =>
     biomeSegments.find((x) => ui >= x.fromUnit && ui <= x.toUnit)?.biome ?? courseBiome;

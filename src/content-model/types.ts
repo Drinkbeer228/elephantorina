@@ -268,4 +268,6 @@ export interface ContentSet {
   idMap: IdMapEntry[];
   /** Карта совместимости id (`content/id-aliases.json`): записи delete закрывают «висящие» цели id-map. */
   aliases?: { from: string; to: string | string[] | null; kind: string; type: string }[];
+  /** Единый реестр курсов, порядка показа и биомов (`content/course-registry.json`). */
+  courseRegistry?: import('./courseRegistry').CourseRegistryFile;
 }

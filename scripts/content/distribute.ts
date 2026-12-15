@@ -14,6 +14,15 @@ import { checkSupport } from '../../src/content-model/taught';
 import { SCHEMA_VERSION, type Course, type Exercise, type IntroCard, type Lesson, type Term, type Unit } from '../../src/content-model/types';
 import { CONTENT, ROOT, loadContent } from './lib';
 
+if (!process.argv.includes('--confirm-legacy-overwrite')) {
+  console.error(
+    'ОСТАНОВЛЕНО: scripts/content/distribute.ts — legacy-скрипт первичной раскладки старого банка src/bank/.\n' +
+      'Для добавления новых уроков из NotebookLM используйте: npm run workshop:ingest\n' +
+      'Если нужен именно принудительный legacy-пересбор, передайте флаг: --confirm-legacy-overwrite',
+  );
+  process.exit(1);
+}
+
 const set = loadContent();
 /**
  * Курсы, написанные вручную (карточки по источникам, подтверждения, свой порядок уроков). Раскладка их не пересобирает:

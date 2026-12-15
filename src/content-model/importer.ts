@@ -1,25 +1,56 @@
 /**
- * Планировщик и валидатор импорта учебных пакетов NotebookLM в курс `crs:slonovedenie`.
+ * Универсальный планировщик и валидатор импорта учебных пакетов NotebookLM.
  * Чистая логика без обращения к диску: проверка структуры, уникальности ID, источников,
- * связей, переводов (`src_hash`), изображений и слияния с текущим `ContentSet`.
+ * связей, переводов (`src_hash`), изображений, автоподсказка курса/раздела,
+ * создание нового курса/раздела в реестре и слияние с `ContentSet`.
  */
+import {
+  COURSE_REGISTRY_SCHEMA,
+  defaultCourseFiles,
+  findRegistryCourse,
+  type BiomeTemplate,
+  type CourseRegistryEntry,
+  type CourseRegistryFile,
+} from './courseRegistry';
 import { hashText, sourceText, translatables, validateTranslations, type TranslationEntry, type TranslationFile } from './i18n';
 import { allExercises, allTerms, validateContent, type Finding } from './validate';
-import type { BankFile, ContentSet, Course, Exercise, Lesson, Review, Term } from './types';
+import { SCHEMA_VERSION, type BankFile, type ContentSet, type Course, type Exercise, type Lesson, type Review, type Term, type Unit } from './types';
 
+export const DEFAULT_INBOX_DIR = 'workshop/01-lessons/02-inbox';
+export const DEFAULT_ARCHIVE_DIR = 'workshop/01-lessons/04-archive';
 export const SUPPORTED_IMPORT_COURSE_ID = 'crs:slonovedenie';
 export const CURATED_BANK_PATH = 'bank/slonovedenie/_curated.json';
 export const EN_SLON_TRANSLATION_PATH = 'i18n/en/slonovedenie.json';
 
 const ID_RE = /^(src|ex|tm|crs|unit|lsn):[A-Za-z0-9._:/#-]+$/;
 const TOP_KEYS = new Set(['placement', 'lesson', 'exercises', 'terms', 'translations']);
-const PLACEMENT_KEYS = new Set(['course_id', 'unit_id', 'after_lesson_id', 'position']);
+const PLACEMENT_KEYS = new Set([
+  'course_id',
+  'unit_id',
+  'after_lesson_id',
+  'position',
+  'create_unit_title',
+  'create_unit_title_en',
+  'create_course',
+]);
+
+export interface PackageCreateCourse {
+  title: string;
+  title_en?: string;
+  subtitle?: string;
+  discipline?: string;
+  level?: Course['level'];
+  biome?: BiomeTemplate;
+}
 
 export interface PackagePlacement {
   course_id: string;
   unit_id: string;
   after_lesson_id?: string | null;
   position?: 'end';
+  create_unit_title?: string;
+  create_unit_title_en?: string;
+  create_course?: PackageCreateCourse;
 }
 
 export interface IncomingTranslation extends Omit<TranslationEntry, 'src_hash' | 'review'> {
@@ -40,10 +71,17 @@ export interface CliPlacementOverride {
   unitId?: string;
   afterLessonId?: string;
   end?: boolean;
+  createUnitTitle?: string;
+  createUnitTitleEn?: string;
+  createCourseTitle?: string;
+  createCourseTitleEn?: string;
+  biome?: BiomeTemplate;
+  level?: Course['level'];
+  discipline?: string;
 }
 
 export interface InboxPackageInput {
-  /** Путь к файлу пакета относительно `content-inbox/` (для отчётов и поиска картинок). */
+  /** Путь к файлу пакета относительно входящей папки. */
   packagePath: string;
   raw: unknown;
 }
@@ -52,14 +90,13 @@ export interface ImageCheckResult {
   /** Путь внутри `public/` (например `img/slonovedenie/slon-1-8/pic.jpg`). */
   targetFile: string;
   action: 'copy' | 'reuse_existing';
-  /** Путь к исходнику в `content-inbox/` при `action === 'copy'`. */
   sourcePath?: string;
-  /** Относительный путь исходника от `content-inbox/` для отчёта. */
   inboxRelPath?: string;
 }
 
 export type ResolveImageFn = (
   packagePath: string,
+  courseSlug: string,
   lessonId: string,
   rawFile: string,
 ) => { ok: true; value: ImageCheckResult } | { ok: false; error: string };
@@ -77,6 +114,14 @@ export interface PlannedImageCopy {
 export interface PlannedPackageImport {
   packagePath: string;
   courseId: string;
+  courseSlug: string;
+  courseTitle: string;
+  courseFile: string;
+  bankPath: string;
+  translationPath: string;
+  createdCourse: boolean;
+  createdUnit: boolean;
+  biome: BiomeTemplate;
   unitId: string;
   unitTitle: string;
   insertMode: 'after' | 'end';
@@ -91,12 +136,38 @@ export interface PlannedPackageImport {
   warnings: string[];
 }
 
+export interface PlacementSuggestion {
+  courseId: string;
+  courseSlug: string;
+  courseTitle: string;
+  unitId?: string;
+  unitTitle?: string;
+  reason: string;
+}
+
+export interface CourseWritePlan {
+  courseId: string;
+  slug: string;
+  courseFile: string;
+  bankPath: string;
+  translationPath: string;
+  updatedCourse: Course;
+  updatedBank: BankFile;
+  updatedTranslationFile: TranslationFile;
+  createdCourse: boolean;
+  registryEntry: CourseRegistryEntry;
+  courseTitleEn?: string;
+}
+
 export interface ImportPlanResult {
   ok: boolean;
   errors: string[];
   warnings: string[];
+  suggestions: Record<string, PlacementSuggestion>;
   packages: PlannedPackageImport[];
-  /** Обновлённые структуры (для записи в `--apply` и повторной проверки). */
+  coursePlans: CourseWritePlan[];
+  updatedRegistry: CourseRegistryFile;
+  /** Поля совместимости для одиночного импорта в первый затронутый курс. */
   updatedCourse: Course;
   updatedBank: BankFile;
   updatedTranslationFile: TranslationFile;
@@ -111,12 +182,45 @@ function cloneJson<T>(v: T): T {
   return JSON.parse(JSON.stringify(v)) as T;
 }
 
+function slugOfCourse(courseId: string): string {
+  return courseId.replace(/^crs:/, '');
+}
+
 function ensureDraftReview(review: Review | undefined, label: string, warnings: string[]): Review {
   if (!review) return { status: 'draft' };
   if (review.status !== 'draft') {
     warnings.push(`${label}: входящий статус «${review.status}» принудительно заменён на «draft» (автоматическое присвоение verified запрещено)`);
   }
   return { ...cloneJson(review), status: 'draft' };
+}
+
+function ensureDefaultRegistry(set: ContentSet): CourseRegistryFile {
+  if (set.courseRegistry) return cloneJson(set.courseRegistry);
+  return {
+    schema: COURSE_REGISTRY_SCHEMA,
+    biome_templates: {
+      savanna: { title: 'Саванна и пески', description: 'Базовый саванный шаблон пути.' },
+      jungle: { title: 'Джунгли и река', description: 'Лесной речной шаблон пути.' },
+    },
+    courses: set.courses.map((c, idx) => {
+      const defaults = defaultCourseFiles(c.id);
+      return {
+        id: c.id,
+        slug: defaults.slug,
+        title: c.title,
+        ...(c.discipline ? { discipline: c.discipline } : {}),
+        level: c.level,
+        order: defaults.slug === 'slonovedenie' ? 1 : defaults.slug === 'veterinary' ? 2 : defaults.slug === 'unassigned' ? 99 : 10 + idx,
+        biome: defaults.slug === 'veterinary' ? 'jungle' : 'savanna',
+        stage: c.review.status === 'verified' ? 'published' : 'custom_draft',
+        course_file: defaults.course_file,
+        bank_file: defaults.bank_file,
+        i18n_en_file: defaults.i18n_en_file,
+        img_dir: defaults.img_dir,
+        allow_ingest: defaults.slug !== 'unassigned',
+      };
+    }),
+  };
 }
 
 function collectExistingIds(set: ContentSet): {
@@ -167,18 +271,111 @@ export function formatCoursePlacementHint(course: Course): string {
   return lines.join('\n');
 }
 
-function resolvePlacement(
-  pkgPath: string,
-  rawPlacement: unknown,
-  override: CliPlacementOverride,
-  course: Course,
-  errors: string[],
-): {
+export function formatAllCoursesHint(courses: Course[], registry?: CourseRegistryFile): string {
+  const lines = ['Доступные курсы проекта:'];
+  for (const c of courses) {
+    const reg = findRegistryCourse(registry, c.id);
+    const biome = reg?.biome ?? (slugOfCourse(c.id) === 'veterinary' ? 'jungle' : 'savanna');
+    const blocked = reg?.allow_ingest === false ? ' [импорт закрыт]' : '';
+    lines.push(`  - ${c.id} — «${c.title}» (разделов: ${c.units.length}, биом: ${biome})${blocked}`);
+  }
+  return lines.join('\n');
+}
+
+const PREFIX_TO_COURSE: [RegExp, string][] = [
+  [/^lsn:slon(e)?-/, 'crs:slonovedenie'],
+  [/^lsn:vet-/, 'crs:veterinary'],
+  [/^lsn:anat-/, 'crs:anatomy'],
+  [/^lsn:ethol-/, 'crs:ethogram'],
+  [/^lsn:eco-/, 'crs:ecology'],
+  [/^lsn:cons-/, 'crs:conservation'],
+  [/^lsn:cogn-/, 'crs:cognition'],
+  [/^lsn:tax-/, 'crs:taxonomy'],
+  [/^lsn:gen-/, 'crs:genomics'],
+  [/^lsn:pal-/, 'crs:paleontology'],
+  [/^lsn:cult-/, 'crs:culture'],
+];
+
+/**
+ * Определяет вероятный курс и раздел для пакета без явного placement (только для подсказки пользователю).
+ */
+export function suggestPlacement(lesson: Partial<Lesson> | undefined, courses: Course[]): PlacementSuggestion | undefined {
+  if (!lesson || typeof lesson.id !== 'string') return undefined;
+  let course: Course | undefined;
+  let reason = '';
+
+  for (const [re, crsId] of PREFIX_TO_COURSE) {
+    if (re.test(lesson.id)) {
+      course = courses.find((c) => c.id === crsId);
+      if (course) {
+        reason = `по префиксу ID «${lesson.id}»`;
+        break;
+      }
+    }
+  }
+
+  if (!course && Array.isArray(lesson.source_ids) && lesson.source_ids.length > 0) {
+    const sids = new Set(lesson.source_ids);
+    let bestHits = 0;
+    for (const c of courses) {
+      if (c.id === 'crs:unassigned') continue;
+      const hits = c.sources.filter((s) => sids.has(s.source_id)).length;
+      if (hits > bestHits) {
+        bestHits = hits;
+        course = c;
+        reason = `по общим источникам (${hits} совпад.)`;
+      }
+    }
+  }
+
+  if (!course) return undefined;
+
+  let unit: Unit | undefined;
+  const slonMatch = /^lsn:slon(?:e)?-(\d+)-/.exec(lesson.id);
+  if (course.id === 'crs:slonovedenie' && slonMatch) {
+    unit = course.units.find((u) => u.id === `unit:slon-${slonMatch[1]}`);
+    if (unit) reason += ` и номеру этапа ${slonMatch[1]}`;
+  }
+
+  if (!unit && Array.isArray(lesson.source_ids)) {
+    const sids = new Set(lesson.source_ids);
+    for (const u of course.units) {
+      if (u.lessons.some((l) => (l.source_ids ?? []).some((sid) => sids.has(sid)))) {
+        unit = u;
+        break;
+      }
+    }
+  }
+
+  return {
+    courseId: course.id,
+    courseSlug: slugOfCourse(course.id),
+    courseTitle: course.title,
+    ...(unit ? { unitId: unit.id, unitTitle: unit.title } : {}),
+    reason,
+  };
+}
+
+interface ResolvedPlacementTarget {
   courseId: string;
   unitId: string;
   insertMode: 'after' | 'end';
   afterLessonId?: string;
-} | null {
+  createUnitTitle?: string;
+  createUnitTitleEn?: string;
+  createCourse?: PackageCreateCourse;
+}
+
+function resolvePlacement(
+  pkgPath: string,
+  rawPlacement: unknown,
+  override: CliPlacementOverride,
+  coursesById: Map<string, Course>,
+  registry: CourseRegistryFile,
+  lessonHint: Partial<Lesson> | undefined,
+  suggestions: Record<string, PlacementSuggestion>,
+  errors: string[],
+): ResolvedPlacementTarget | null {
   let pkgPlacement: Partial<PackagePlacement> | undefined;
   if (rawPlacement !== undefined) {
     if (!isPlainObject(rawPlacement)) {
@@ -196,18 +393,28 @@ function resolvePlacement(
   const hasCliPosition = override.end === true || override.afterLessonId !== undefined;
   const afterLessonId = hasCliPosition
     ? override.afterLessonId
-    : (typeof pkgPlacement?.after_lesson_id === 'string' ? pkgPlacement.after_lesson_id : undefined);
-  const isEnd = hasCliPosition
-    ? override.end === true
-    : (pkgPlacement?.position === 'end');
+    : typeof pkgPlacement?.after_lesson_id === 'string'
+      ? pkgPlacement.after_lesson_id
+      : undefined;
+  const createUnitTitle = override.createUnitTitle ?? pkgPlacement?.create_unit_title;
+  const createUnitTitleEn = override.createUnitTitleEn ?? pkgPlacement?.create_unit_title_en;
+  const createCourse: PackageCreateCourse | undefined = override.createCourseTitle
+    ? {
+        title: override.createCourseTitle,
+        ...(override.createCourseTitleEn ? { title_en: override.createCourseTitleEn } : {}),
+        ...(override.biome ? { biome: override.biome } : {}),
+        ...(override.level ? { level: override.level } : {}),
+        ...(override.discipline ? { discipline: override.discipline } : {}),
+      }
+    : pkgPlacement?.create_course;
 
-  const missing: string[] = [];
-  if (!courseId || typeof courseId !== 'string') missing.push('course_id (--course)');
-  if (!unitId || typeof unitId !== 'string') missing.push('unit_id (--unit)');
-  if (!isEnd && (!afterLessonId || typeof afterLessonId !== 'string')) {
-    missing.push('after_lesson_id (--after <lsn:...>) или position: "end" (--end)');
+  const isEnd = hasCliPosition ? override.end === true : pkgPlacement?.position === 'end' || Boolean(createUnitTitle || createCourse);
+
+  if (override.end === true && override.afterLessonId) {
+    errors.push(`${pkgPath}: нельзя одновременно указать "after_lesson_id" (--after) и "position": "end" (--end)`);
+    return null;
   }
-  if (isEnd && afterLessonId) {
+  if (!hasCliPosition && pkgPlacement?.position === 'end' && afterLessonId) {
     errors.push(`${pkgPath}: нельзя одновременно указать "after_lesson_id" (--after) и "position": "end" (--end)`);
     return null;
   }
@@ -216,28 +423,83 @@ function resolvePlacement(
     return null;
   }
 
+  const missing: string[] = [];
+  if (!courseId || typeof courseId !== 'string') missing.push('course_id (--course)');
+  if (!unitId || typeof unitId !== 'string') missing.push('unit_id (--unit)');
+  if (!isEnd && (!afterLessonId || typeof afterLessonId !== 'string')) {
+    missing.push('after_lesson_id (--after <lsn:...>) или position: "end" (--end)');
+  }
+
   if (missing.length > 0) {
+    const sug = suggestPlacement(lessonHint, [...coursesById.values()]);
+    if (sug) suggestions[pkgPath] = sug;
+    const sugLine = sug
+      ? `\nПредложение: --course ${sug.courseId}${sug.unitId ? ` --unit ${sug.unitId}` : ' --unit <unit:...> --create-unit "Название"'} --end (${sug.reason}).`
+      : '\nЛибо создайте новый курс: --course crs:<slug> --create-course "Название" --biome savanna --unit unit:<slug>-1 --create-unit "Раздел 1" --end.';
     errors.push(
-      `${pkgPath}: не указано место вставки (${missing.join(', ')}). Автоматическое угадывание раздела отключено.\n${formatCoursePlacementHint(course)}`,
+      `${pkgPath}: не указано место вставки (${missing.join(', ')}).${sugLine}\n${formatAllCoursesHint([...coursesById.values()], registry)}`,
     );
     return null;
   }
 
-  if (courseId !== SUPPORTED_IMPORT_COURSE_ID) {
-    errors.push(`${pkgPath}: на первом этапе поддерживается импорт только в курс «${SUPPORTED_IMPORT_COURSE_ID}» (указано «${courseId}»)`);
+  if (!ID_RE.test(courseId!) || !courseId!.startsWith('crs:')) {
+    errors.push(`${pkgPath}: некорректный course_id «${courseId}» (ожидается crs:...)`);
+    return null;
+  }
+  if (!ID_RE.test(unitId!) || !unitId!.startsWith('unit:')) {
+    errors.push(`${pkgPath}: некорректный unit_id «${unitId}» (ожидается unit:...)`);
     return null;
   }
 
-  const unit = course.units.find((u) => u.id === unitId);
-  if (!unit) {
-    errors.push(`${pkgPath}: раздел «${unitId}» не найден в курсе «${courseId}».\n${formatCoursePlacementHint(course)}`);
+  const regEntry = findRegistryCourse(registry, courseId);
+  if (regEntry?.allow_ingest === false) {
+    errors.push(`${pkgPath}: курс «${courseId}» закрыт для автоматического импорта (allow_ingest: false)`);
     return null;
+  }
+
+  const existingCourse = coursesById.get(courseId!);
+  if (!existingCourse) {
+    if (!createCourse || !createCourse.title?.trim()) {
+      errors.push(
+        `${pkgPath}: курс «${courseId}» не найден. Чтобы создать и зарегистрировать новый курс, передайте --create-course "Название" [--biome savanna|jungle] --create-unit "Название раздела".\n${formatAllCoursesHint([...coursesById.values()], registry)}`,
+      );
+      return null;
+    }
+    if (!createUnitTitle || !createUnitTitle.trim()) {
+      errors.push(`${pkgPath}: для нового курса «${courseId}» укажите название первого раздела (--create-unit "Название раздела")`);
+      return null;
+    }
+    return {
+      courseId: courseId!,
+      unitId: unitId!,
+      insertMode: 'end',
+      createUnitTitle: createUnitTitle.trim(),
+      ...(createUnitTitleEn ? { createUnitTitleEn } : {}),
+      createCourse,
+    };
+  }
+
+  const existingUnit = existingCourse.units.find((u) => u.id === unitId);
+  if (!existingUnit) {
+    if (!createUnitTitle || !createUnitTitle.trim()) {
+      errors.push(
+        `${pkgPath}: раздел «${unitId}» не найден в курсе «${courseId}». Чтобы создать новый раздел, добавьте --create-unit "Название раздела".\n${formatCoursePlacementHint(existingCourse)}`,
+      );
+      return null;
+    }
+    return {
+      courseId: courseId!,
+      unitId: unitId!,
+      insertMode: 'end',
+      createUnitTitle: createUnitTitle.trim(),
+      ...(createUnitTitleEn ? { createUnitTitleEn } : {}),
+    };
   }
 
   if (!isEnd && afterLessonId) {
-    const idx = unit.lessons.findIndex((l) => l.id === afterLessonId);
+    const idx = existingUnit.lessons.findIndex((l) => l.id === afterLessonId);
     if (idx === -1) {
-      const available = unit.lessons.map((l) => l.id).join(', ') || '(раздел пуст)';
+      const available = existingUnit.lessons.map((l) => l.id).join(', ') || '(раздел пуст)';
       errors.push(`${pkgPath}: урок «${afterLessonId}» не найден в разделе «${unitId}». Уроки раздела: ${available}`);
       return null;
     }
@@ -267,32 +529,140 @@ export function planContentImport(
 ): ImportPlanResult {
   const errors: string[] = [];
   const warnings: string[] = [];
+  const suggestions: Record<string, PlacementSuggestion> = {};
 
-  const baseCourse = baseSet.courses.find((c) => c.id === SUPPORTED_IMPORT_COURSE_ID);
-  if (!baseCourse) {
-    throw new Error(`В content/ не найден основной курс «${SUPPORTED_IMPORT_COURSE_ID}»`);
-  }
-  const baseBankEntry = baseSet.banks.find((b) => b.path === CURATED_BANK_PATH);
-  if (!baseBankEntry) {
-    throw new Error(`В content/ не найден банк «${CURATED_BANK_PATH}»`);
-  }
-  const baseTrEntry = (baseSet.translations ?? []).find((t) => t.path === EN_SLON_TRANSLATION_PATH);
-  if (!baseTrEntry) {
-    throw new Error(`В content/ не найден файл переводов «${EN_SLON_TRANSLATION_PATH}»`);
-  }
+  const updatedRegistry = ensureDefaultRegistry(baseSet);
+  const workingCourses = new Map<string, Course>();
+  for (const c of baseSet.courses) workingCourses.set(c.id, cloneJson(c));
 
-  const updatedCourse = cloneJson(baseCourse);
-  const updatedBank = cloneJson(baseBankEntry.file);
-  const updatedTranslationFile = cloneJson(baseTrEntry.file);
+  const workingBanks = new Map<string, BankFile>();
+  for (const b of baseSet.banks) workingBanks.set(b.path, cloneJson(b.file));
+
+  const workingTranslations = new Map<string, TranslationFile>();
+  for (const t of baseSet.translations ?? []) workingTranslations.set(t.path, cloneJson(t.file));
+
+  const courseMeta = new Map<
+    string,
+    {
+      courseFile: string;
+      bankPath: string;
+      translationPath: string;
+      createdCourse: boolean;
+      registryEntry: CourseRegistryEntry;
+      courseTitleEn?: string;
+    }
+  >();
+
+  const getOrInitCourseState = (
+    courseId: string,
+    createCourse?: PackageCreateCourse,
+  ): {
+    course: Course;
+    bank: BankFile;
+    trFile: TranslationFile;
+    meta: NonNullable<ReturnType<typeof courseMeta.get>>;
+  } => {
+    const existingMeta = courseMeta.get(courseId);
+    if (existingMeta) {
+      return {
+        course: workingCourses.get(courseId)!,
+        bank: workingBanks.get(existingMeta.bankPath)!,
+        trFile: workingTranslations.get(existingMeta.translationPath)!,
+        meta: existingMeta,
+      };
+    }
+
+    const reg = findRegistryCourse(updatedRegistry, courseId);
+    const defaults = defaultCourseFiles(courseId);
+    let entry: CourseRegistryEntry;
+    let createdCourse = false;
+
+    if (reg) {
+      entry = reg;
+    } else {
+      createdCourse = true;
+      const biome: BiomeTemplate = createCourse?.biome ?? 'savanna';
+      const level: Course['level'] = createCourse?.level ?? 'beginner';
+      const maxOrder = updatedRegistry.courses.reduce((m, c) => (c.order < 90 && c.order > m ? c.order : m), 2);
+      entry = {
+        id: courseId,
+        slug: defaults.slug,
+        title: createCourse!.title.trim(),
+        ...(createCourse?.discipline ? { discipline: createCourse.discipline } : {}),
+        level,
+        order: maxOrder + 1,
+        biome,
+        stage: 'custom_draft',
+        course_file: defaults.course_file,
+        bank_file: defaults.bank_file,
+        i18n_en_file: defaults.i18n_en_file,
+        img_dir: defaults.img_dir,
+        allow_ingest: true,
+      };
+      updatedRegistry.courses.push(entry);
+    }
+
+    let course = workingCourses.get(courseId);
+    if (!course) {
+      course = {
+        id: courseId,
+        title: createCourse!.title.trim(),
+        ...(createCourse?.subtitle ? { subtitle: createCourse.subtitle.trim() } : {}),
+        ...(createCourse?.discipline ? { discipline: createCourse.discipline.trim() } : {}),
+        level: entry.level,
+        sources: [],
+        units: [],
+        review: { status: 'draft' },
+      };
+      workingCourses.set(courseId, course);
+    }
+
+    let bank = workingBanks.get(entry.bank_file);
+    if (!bank) {
+      bank = { schema: SCHEMA_VERSION, exercises: [], terms: [] };
+      workingBanks.set(entry.bank_file, bank);
+    }
+
+    let trFile = workingTranslations.get(entry.i18n_en_file);
+    if (!trFile) {
+      trFile = { schema: 'slonolingo.i18n/1', lang: 'en', entries: [] };
+      workingTranslations.set(entry.i18n_en_file, trFile);
+    }
+
+    if (createdCourse && createCourse?.title_en?.trim()) {
+      const courseTitleHash = hashText(sourceText(course));
+      trFile.entries.push({
+        id: course.id,
+        src_hash: courseTitleHash,
+        review: { status: 'draft' },
+        text: {
+          kind: 'course',
+          title: createCourse.title_en.trim(),
+        },
+      });
+    }
+
+    const meta = {
+      courseFile: entry.course_file,
+      bankPath: entry.bank_file,
+      translationPath: entry.i18n_en_file,
+      createdCourse,
+      registryEntry: entry,
+      ...(createCourse?.title_en ? { courseTitleEn: createCourse.title_en.trim() } : {}),
+    };
+    courseMeta.set(courseId, meta);
+    return { course, bank, trFile, meta };
+  };
 
   const sourceIds = new Set(baseSet.sources.map((s) => s.id));
   const { entityIds, legacyIds, aliasIds, translationIds } = collectExistingIds(baseSet);
-  const claimedImageTargets = new Map<string, string>(); // targetFile -> sourcePath/pkg
+  const claimedImageTargets = new Map<string, string>();
   const importedEntityIds = new Set<string>();
+  const touchedCourseIds = new Set<string>();
   const plannedPackages: PlannedPackageImport[] = [];
 
   if (inputs.length === 0) {
-    errors.push('В папке content-inbox/ не найдено ни одного JSON-пакета для импорта.');
+    errors.push(`Во входящей папке (${DEFAULT_INBOX_DIR}/) не найдено ни одного JSON-пакета для импорта.`);
   }
 
   for (const { packagePath, raw } of inputs) {
@@ -307,7 +677,17 @@ export function planContentImport(
       if (!TOP_KEYS.has(k)) errors.push(`${packagePath}: неизвестный ключ верхнего уровня «${k}»`);
     }
 
-    const placement = resolvePlacement(packagePath, raw.placement, override, updatedCourse, errors);
+    const lessonHint = isPlainObject(raw.lesson) ? (raw.lesson as Partial<Lesson>) : undefined;
+    const placement = resolvePlacement(
+      packagePath,
+      raw.placement,
+      override,
+      workingCourses,
+      updatedRegistry,
+      lessonHint,
+      suggestions,
+      errors,
+    );
 
     if (!isPlainObject(raw.lesson)) {
       errors.push(`${packagePath}: отсутствует объект "lesson"`);
@@ -343,17 +723,14 @@ export function planContentImport(
       continue;
     }
 
-    // Проверка уникальности ID урока
     if (entityIds.has(lesson.id) || aliasIds.has(lesson.id)) {
       errors.push(`${packagePath}: конфликт ID урока «${lesson.id}» — такой ID уже существует в проекте (или архивирован в id-aliases)`);
     }
     entityIds.add(lesson.id);
     importedEntityIds.add(lesson.id);
 
-    // Статус урока — только draft
     lesson.review = ensureDraftReview(lesson.review, `${packagePath} (${lesson.id})`, pkgWarnings);
 
-    // Проверка упражнений
     const pkgExerciseMap = new Map<string, Exercise>();
     for (let i = 0; i < exercises.length; i++) {
       const ex = exercises[i]!;
@@ -382,12 +759,11 @@ export function planContentImport(
       ex.review = ensureDraftReview(ex.review, `${packagePath} (${ex.id})`, pkgWarnings);
       for (const ref of ex.source_refs ?? []) {
         if (!sourceIds.has(ref.source_id)) {
-          errors.push(`${packagePath}: у «${ex.id}» указан несуществующий source_id «${ref.source_id}» (нет в content/sources.json)`);
+          errors.push(`${packagePath}: у «${ex.id}» указан несуществующий source_id «${ref.source_id}» (сначала добавьте источник в content/sources.json)`);
         }
       }
     }
 
-    // Проверка терминов (если есть)
     const pkgTermMap = new Map<string, Term>();
     for (let i = 0; i < terms.length; i++) {
       const tm = terms[i]!;
@@ -416,17 +792,14 @@ export function planContentImport(
       tm.review = ensureDraftReview(tm.review, `${packagePath} (${tm.id})`, pkgWarnings);
       for (const ref of tm.source_refs ?? []) {
         if (!sourceIds.has(ref.source_id)) {
-          errors.push(`${packagePath}: у «${tm.id}» указан несуществующий source_id «${ref.source_id}» (нет в content/sources.json)`);
+          errors.push(`${packagePath}: у «${tm.id}» указан несуществующий source_id «${ref.source_id}» (сначала добавьте источник в content/sources.json)`);
         }
       }
     }
 
-    // Соответствие lesson.exercise_ids <-> exercises
     const seenExInLesson = new Set<string>();
     for (const exId of lesson.exercise_ids) {
-      if (seenExInLesson.has(exId)) {
-        errors.push(`${packagePath}: в lesson.exercise_ids повторяется «${exId}»`);
-      }
+      if (seenExInLesson.has(exId)) errors.push(`${packagePath}: в lesson.exercise_ids повторяется «${exId}»`);
       seenExInLesson.add(exId);
       if (!pkgExerciseMap.has(exId)) {
         errors.push(`${packagePath}: в lesson.exercise_ids указано упражнение «${exId}», но его нет в массиве exercises пакета`);
@@ -438,12 +811,9 @@ export function planContentImport(
       }
     }
 
-    // Соответствие lesson.term_ids <-> terms
     const seenTermInLesson = new Set<string>();
     for (const tmId of lesson.term_ids ?? []) {
-      if (seenTermInLesson.has(tmId)) {
-        errors.push(`${packagePath}: в lesson.term_ids повторяется «${tmId}»`);
-      }
+      if (seenTermInLesson.has(tmId)) errors.push(`${packagePath}: в lesson.term_ids повторяется «${tmId}»`);
       seenTermInLesson.add(tmId);
       if (!pkgTermMap.has(tmId)) {
         errors.push(`${packagePath}: в lesson.term_ids указан термин «${tmId}», но его нет в массиве terms пакета`);
@@ -455,27 +825,21 @@ export function planContentImport(
       }
     }
 
-    // Проверка source_ids урока
-    const addedCourseSources: string[] = [];
-    const existingCourseSources = new Set(updatedCourse.sources.map((s) => s.source_id));
     for (const sid of lesson.source_ids ?? []) {
       if (!sourceIds.has(sid)) {
-        errors.push(`${packagePath}: у урока «${lesson.id}» указан несуществующий source_id «${sid}» (нет в content/sources.json)`);
-      } else if (!existingCourseSources.has(sid)) {
-        existingCourseSources.add(sid);
-        addedCourseSources.push(sid);
-        updatedCourse.sources.push({ source_id: sid, role: 'required' });
+        errors.push(`${packagePath}: у урока «${lesson.id}» указан несуществующий source_id «${sid}» (сначала добавьте источник в content/sources.json)`);
       }
     }
 
-    // Проверка и привязка изображений (intro_cards и sort.cards)
+    const targetCourseSlug = placement ? slugOfCourse(placement.courseId) : 'slonovedenie';
+
     const plannedImages: PlannedImageCopy[] = [];
     const handleImage = (rawFile: unknown, context: string): string | null => {
       if (typeof rawFile !== 'string' || !rawFile.trim()) {
         errors.push(`${packagePath}: ${context}: пустой путь к изображению (file)`);
         return null;
       }
-      const res = resolveImage(packagePath, lesson.id, rawFile);
+      const res = resolveImage(packagePath, targetCourseSlug, lesson.id, rawFile);
       if (res.ok === false) {
         errors.push(`${packagePath}: ${context}: ${res.error}`);
         return null;
@@ -528,7 +892,6 @@ export function planContentImport(
       }
     }
 
-    // Проверка и подготовка переводов (EN)
     const pkgTranslatables = new Map<string, Lesson | Exercise | Term>();
     pkgTranslatables.set(lesson.id, lesson);
     for (const ex of exercises) pkgTranslatables.set(ex.id, ex);
@@ -577,13 +940,12 @@ export function planContentImport(
         }
       }
 
-      const entry: TranslationEntry = {
+      stampedTranslations.push({
         id: tr.id,
         src_hash: expectedHash,
         review: ensureDraftReview(tr.review, `${packagePath} (translation ${tr.id})`, pkgWarnings),
         text: tr.text,
-      };
-      stampedTranslations.push(entry);
+      });
     }
 
     if (!placement || errors.length > pkgErrorsBefore) {
@@ -591,22 +953,68 @@ export function planContentImport(
       continue;
     }
 
-    // Вставка урока в выбранное место курса
-    const targetUnit = updatedCourse.units.find((u) => u.id === placement.unitId)!;
+    const { course, bank, trFile, meta } = getOrInitCourseState(placement.courseId, placement.createCourse);
+    touchedCourseIds.add(course.id);
+
+    let targetUnit = course.units.find((u) => u.id === placement.unitId);
+    let createdUnit = false;
+    if (!targetUnit) {
+      if (entityIds.has(placement.unitId) || aliasIds.has(placement.unitId)) {
+        errors.push(`${packagePath}: ID нового раздела «${placement.unitId}» конфликтует с существующим ID`);
+        warnings.push(...pkgWarnings);
+        continue;
+      }
+      entityIds.add(placement.unitId);
+      importedEntityIds.add(placement.unitId);
+      targetUnit = {
+        id: placement.unitId,
+        title: placement.createUnitTitle!,
+        lessons: [],
+      };
+      course.units.push(targetUnit);
+      createdUnit = true;
+      if (placement.createUnitTitleEn?.trim()) {
+        trFile.entries.push({
+          id: targetUnit.id,
+          src_hash: hashText(sourceText(targetUnit)),
+          review: { status: 'draft' },
+          text: { kind: 'unit', title: placement.createUnitTitleEn.trim() },
+        });
+      }
+    }
+
+    const addedCourseSources: string[] = [];
+    const existingCourseSources = new Set(course.sources.map((s) => s.source_id));
+    for (const sid of lesson.source_ids ?? []) {
+      if (!existingCourseSources.has(sid)) {
+        existingCourseSources.add(sid);
+        addedCourseSources.push(sid);
+        course.sources.push({ source_id: sid, role: 'required' });
+      }
+    }
+
     const insertIndex = placement.insertMode === 'end'
       ? targetUnit.lessons.length
       : targetUnit.lessons.findIndex((l) => l.id === placement.afterLessonId) + 1;
 
     targetUnit.lessons.splice(insertIndex, 0, lesson);
-    updatedBank.exercises.push(...exercises);
-    if (terms.length > 0) updatedBank.terms.push(...terms);
-    updatedTranslationFile.entries.push(...stampedTranslations);
+    bank.exercises.push(...exercises);
+    if (terms.length > 0) bank.terms.push(...terms);
+    trFile.entries.push(...stampedTranslations);
 
     warnings.push(...pkgWarnings);
     plannedPackages.push({
       packagePath,
-      courseId: placement.courseId,
-      unitId: placement.unitId,
+      courseId: course.id,
+      courseSlug: meta.registryEntry.slug,
+      courseTitle: course.title,
+      courseFile: meta.courseFile,
+      bankPath: meta.bankPath,
+      translationPath: meta.translationPath,
+      createdCourse: meta.createdCourse,
+      createdUnit,
+      biome: meta.registryEntry.biome,
+      unitId: targetUnit.id,
       unitTitle: targetUnit.title,
       insertMode: placement.insertMode,
       ...(placement.afterLessonId ? { afterLessonId: placement.afterLessonId } : {}),
@@ -621,22 +1029,20 @@ export function planContentImport(
     });
   }
 
-  // Собираем симулированный ContentSet и прогоняем штатные проверки (validateContent + validateTranslations)
   const mergedSet: ContentSet = {
     sources: baseSet.sources,
     idMap: baseSet.idMap,
     ...(baseSet.aliases ? { aliases: baseSet.aliases } : {}),
-    courses: baseSet.courses.map((c) => (c.id === SUPPORTED_IMPORT_COURSE_ID ? updatedCourse : c)),
-    banks: baseSet.banks.map((b) => (b.path === CURATED_BANK_PATH ? { path: b.path, file: updatedBank } : b)),
-    translations: (baseSet.translations ?? []).map((t) =>
-      t.path === EN_SLON_TRANSLATION_PATH ? { path: t.path, file: updatedTranslationFile } : t,
-    ),
+    courseRegistry: updatedRegistry,
+    courses: [...workingCourses.values()],
+    banks: [...workingBanks.entries()].map(([path, file]) => ({ path, file })),
+    translations: [...workingTranslations.entries()].map(([path, file]) => ({ path, file })),
   };
 
   if (plannedPackages.length > 0) {
     const contentFindings = validateContent(mergedSet);
     for (const f of contentFindings) {
-      if (f.severity === 'error' && (validateFindingTargetsImported(f, importedEntityIds) || f.where.includes(SUPPORTED_IMPORT_COURSE_ID))) {
+      if (f.severity === 'error' && (validateFindingTargetsImported(f, importedEntityIds) || [...touchedCourseIds].some((id) => f.where.includes(id)))) {
         errors.push(`Проверка содержимого [${f.code}] ${f.where}: ${f.message}`);
       } else if (f.severity === 'warning' && validateFindingTargetsImported(f, importedEntityIds)) {
         warnings.push(`Предупреждение содержимого [${f.code}] ${f.where}: ${f.message}`);
@@ -657,7 +1063,6 @@ export function planContentImport(
       }
     }
 
-    // Проверка консистентности карты переводов на новом материале
     const allTranslatables = translatables(mergedSet);
     for (const pkg of plannedPackages) {
       for (const tr of pkg.translations) {
@@ -669,14 +1074,40 @@ export function planContentImport(
     }
   }
 
+  const coursePlans: CourseWritePlan[] = [...touchedCourseIds].map((cid) => {
+    const m = courseMeta.get(cid)!;
+    return {
+      courseId: cid,
+      slug: m.registryEntry.slug,
+      courseFile: m.courseFile,
+      bankPath: m.bankPath,
+      translationPath: m.translationPath,
+      updatedCourse: workingCourses.get(cid)!,
+      updatedBank: workingBanks.get(m.bankPath)!,
+      updatedTranslationFile: workingTranslations.get(m.translationPath)!,
+      createdCourse: m.createdCourse,
+      registryEntry: m.registryEntry,
+      ...(m.courseTitleEn ? { courseTitleEn: m.courseTitleEn } : {}),
+    };
+  });
+
+  const primary = coursePlans[0] ?? {
+    updatedCourse: workingCourses.get(SUPPORTED_IMPORT_COURSE_ID) ?? [...workingCourses.values()][0]!,
+    updatedBank: workingBanks.get(CURATED_BANK_PATH) ?? { schema: SCHEMA_VERSION, exercises: [], terms: [] },
+    updatedTranslationFile: workingTranslations.get(EN_SLON_TRANSLATION_PATH) ?? { schema: 'slonolingo.i18n/1', lang: 'en', entries: [] },
+  };
+
   return {
     ok: errors.length === 0 && plannedPackages.length > 0,
     errors,
     warnings,
+    suggestions,
     packages: plannedPackages,
-    updatedCourse,
-    updatedBank,
-    updatedTranslationFile,
+    coursePlans,
+    updatedRegistry,
+    updatedCourse: primary.updatedCourse,
+    updatedBank: primary.updatedBank,
+    updatedTranslationFile: primary.updatedTranslationFile,
     mergedSet,
   };
 }

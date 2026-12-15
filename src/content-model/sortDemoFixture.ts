@@ -292,6 +292,7 @@ export function buildSortDemoRuntime(): { course: SiteCourse; lesson: SiteLesson
     title: 'Демо-урок: Sort',
     subtitle: 'Как отличить три вида слонов',
     level: 'beginner',
+    biome: 'savanna',
     status,
     review,
     sources: SORT_DEMO_SOURCES.map((s) => ({ source_id: s.id, role: 'supporting' as const })),

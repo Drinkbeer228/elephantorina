@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { BankFile, ContentSet, CoursesFile, IdMapFile, SourcesFile } from '../../src/content-model/types';
+import type { CourseRegistryFile } from '../../src/content-model/courseRegistry';
 import type { TranslationFile } from '../../src/content-model/i18n';
 
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -49,5 +50,11 @@ export function loadContent(dir = CONTENT): ContentSet {
   } catch {
     // карты совместимости нет
   }
-  return { sources, banks, courses, idMap, translations, ...(aliases ? { aliases } : {}) };
+  let courseRegistry: CourseRegistryFile | undefined;
+  try {
+    courseRegistry = read<CourseRegistryFile>(join(dir, 'course-registry.json'));
+  } catch {
+    // реестра курсов пока нет
+  }
+  return { sources, banks, courses, idMap, translations, ...(aliases ? { aliases } : {}), ...(courseRegistry ? { courseRegistry } : {}) };
 }

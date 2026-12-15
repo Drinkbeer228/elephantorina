@@ -1,0 +1,27 @@
+{
+  "_comment": "Шаблон карточки источника для content/sources.json (блок source) и привязки PDF в workshop/02-library/02-catalog/originals-map.json (блок originals_map_entry). Удалите поля с подчёркиванием при вставке в канонические файлы.",
+  "source": {
+    "id": "src:author-2024-topic",
+    "kind": "paper",
+    "title": "Full Original Title of the Paper or Book",
+    "authors": [
+      "Author A.",
+      "Coauthor B."
+    ],
+    "year": 2024,
+    "doi": "10.0000/example.doi",
+    "url": "https://doi.org/10.0000/example.doi",
+    "rights": "link_only",
+    "bibliography_status": "verified",
+    "citation": "Author A., Coauthor B. (2024). Full Original Title of the Paper or Book. Journal Name, 12(3), 45–60. https://doi.org/10.0000/example.doi",
+    "checked_via": "Crossref + PDF оригинала в workshop/02-library/01-originals/papers/author-2024-topic.pdf",
+    "checked_at": "2026-12-15",
+    "discipline": "ethology"
+  },
+  "originals_map_entry": {
+    "source_id": "src:author-2024-topic",
+    "file": "papers/author-2024-topic.pdf",
+    "format": "pdf",
+    "notes": "Краткое пояснение: например, полный текст статьи с таблицами"
+  }
+}

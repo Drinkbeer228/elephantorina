@@ -15,6 +15,15 @@ import type { Question, TopicFile } from '../../src/bank/types';
 import { SCHEMA_VERSION, type BankFile, type CaseDecision, type Exercise, type IdMapEntry, type Origin, type Source, type SourceRef, type Term } from '../../src/content-model/types';
 import { CONTENT, ROOT } from './lib';
 
+if (!process.argv.includes('--confirm-legacy-overwrite')) {
+  console.error(
+    'ОСТАНОВЛЕНО: scripts/content/migrate.ts — одноразовый legacy-скрипт миграции старого банка src/bank/.\n' +
+      'Запуск без защиты перезапишет content/sources.json, content/id-map.json и файлы банка!\n' +
+      'Если вы действительно уверены, передайте флаг: --confirm-legacy-overwrite',
+  );
+  process.exit(1);
+}
+
 const out = (path: string, data: unknown) => {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, JSON.stringify(data, null, 2) + '\n');

@@ -1,0 +1,205 @@
+{
+  "placement": {
+    "course_id": "crs:slonovedenie",
+    "unit_id": "unit:slon-1",
+    "after_lesson_id": "lsn:slon-1-4"
+  },
+  "lesson": {
+    "id": "lsn:slon-1-99",
+    "interleave": true,
+    "title": "Заголовок урока (понятный новичку)",
+    "review": {
+      "status": "draft",
+      "notes": "Черновик урока из NotebookLM по указанным источникам"
+    },
+    "intro_cards": [
+      {
+        "heading": "Заголовок первой карточки",
+        "body": "Короткий научный абзац (2–4 предложения). Например: у взрослого саванного слона масса сердца достигает 12–21 кг, а хобот состоит из 40 000 мышечных пучков без единой кости.",
+        "images": [
+          {
+            "file": "diagram-example.webp",
+            "caption": "Краткая подпись иллюстрации для карточки"
+          }
+        ]
+      },
+      {
+        "heading": "Заголовок второй карточки",
+        "body": "Вторая порция теории с ключевым механизмом или сравнением. Все числа и факты для вопросов ниже должны дословно встречаться в карточках."
+      }
+    ],
+    "source_ids": [
+      "src:example-paper-2021"
+    ],
+    "exercise_ids": [
+      "ex:slon-1-99-01",
+      "ex:slon-1-99-02",
+      "ex:slon-1-99-03"
+    ],
+    "exercise_support": {
+      "ex:slon-1-99-01": [
+        {
+          "card": 0,
+          "quote": "хобот состоит из 40 000 мышечных пучков без единой кости."
+        }
+      ],
+      "ex:slon-1-99-02": [
+        {
+          "card": 0,
+          "quote": "у взрослого саванного слона масса сердца достигает 12–21 кг"
+        }
+      ],
+      "ex:slon-1-99-03": [
+        {
+          "card": 1,
+          "quote": "Вторая порция теории с ключевым механизмом или сравнением."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-1-99-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:example-paper-2021",
+          "basis": "full_text",
+          "evidence_note": "Где именно в источнике подтверждён факт (страница, таблица, раздел)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "workshop/01-lessons/02-inbox/lesson-package.template.json"
+      },
+      "type": "single_choice",
+      "prompt": "Почему хобот слона сочетает гибкость и точную силу захвата?",
+      "options": [
+        "В нём 40 000 мышечных пучков без костного скелета",
+        "Внутри хобота проходит цепь мелких хрящевых позвонков",
+        "Движения обеспечиваются тремя крупными сухожилиями черепа",
+        "Гибкость задаётся давлением воздуха в синусах черепа"
+      ],
+      "correct_index": 0,
+      "explanation": "Хобот работает как мышечный гидростат: в нём около 40 000 мышечных пучков и нет костей.",
+      "option_notes": [
+        null,
+        "В хоботе слона нет ни костей, ни хрящевого стержня.",
+        "Мускулатура хобота устроена как трёхмерная сеть пучков.",
+        "Воздушные пазухи черепа облегчают его массу, но не двигают хобот."
+      ]
+    },
+    {
+      "id": "ex:slon-1-99-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:example-paper-2021",
+          "basis": "full_text",
+          "evidence_note": "Раздел физиологии кровообращения",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "workshop/01-lessons/02-inbox/lesson-package.template.json"
+      },
+      "type": "case_decision",
+      "title": "Полевая задача",
+      "subject": {
+        "name": "Тимбо",
+        "role": "Саванный слон"
+      },
+      "situation": "В обзоре анатомии встретилось утверждение о сердце взрослого саванного слона. Какой диапазон массы корректен?",
+      "options": [
+        {
+          "text": "Масса сердца составляет 12–21 кг",
+          "correct": true,
+          "feedback": "Верно: именно такой диапазон указан в вводной карточке."
+        },
+        {
+          "text": "Масса сердца не превышает 2–3 кг",
+          "correct": false,
+          "feedback": "Нет, для многотонного тела этого слишком мало."
+        },
+        {
+          "text": "Сердце весит более 90 кг",
+          "correct": false,
+          "feedback": "Это сильное преувеличение даже для взрослого самца."
+        }
+      ]
+    },
+    {
+      "id": "ex:slon-1-99-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:example-paper-2021",
+          "basis": "full_text",
+          "evidence_note": "Пример упражнения sort (разнести карточки по категориям)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "workshop/01-lessons/02-inbox/lesson-package.template.json"
+      },
+      "type": "sort",
+      "prompt": "Разнесите признаки по группам",
+      "categories": [
+        { "id": "cat:a", "label": "Признак A" },
+        { "id": "cat:b", "label": "Признак B" }
+      ],
+      "cards": [
+        {
+          "id": "crd-1",
+          "text": "Пример карточки группы A",
+          "category_id": "cat:a",
+          "feedback": "Короткое пояснение к карточке A"
+        },
+        {
+          "id": "crd-2",
+          "text": "Пример карточки группы B",
+          "category_id": "cat:b",
+          "feedback": "Короткое пояснение к карточке B"
+        }
+      ],
+      "explanation": "Общее пояснение по сортировке."
+    }
+  ],
+  "terms": [],
+  "translations": [
+    {
+      "id": "lsn:slon-1-99",
+      "src_hash": null,
+      "review": { "status": "draft" },
+      "text": {
+        "kind": "lesson",
+        "title": "Beginner-friendly lesson title",
+        "cards": [
+          {
+            "heading": "First card heading",
+            "body": "Short scientific paragraph (2–4 sentences). For example: an adult savanna elephant heart reaches 12–21 kg, and the trunk has 40,000 muscle fascicles with zero bones."
+          },
+          {
+            "heading": "Second card heading",
+            "body": "Second theory card with the key mechanism or comparison."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,11 +1,14 @@
 import type { CastSide, NodeCastSlot } from './pathCast';
+import { resolveRegistryBiome, type CourseRegistryFile } from '../content-model/courseRegistry';
 
 export type PathBiome = 'jungle' | 'savanna';
 
 export const JUNGLE_COURSE_SLUG = 'veterinary';
 export const SAVANNA_COURSE_SLUG = 'slonovedenie';
 
-export function biomeForCourse(slug: string | undefined): PathBiome | null {
+export function biomeForCourse(slug: string | undefined, registry?: CourseRegistryFile): PathBiome | null {
+  const fromReg = resolveRegistryBiome(registry, slug);
+  if (fromReg) return fromReg;
   if (slug === JUNGLE_COURSE_SLUG) return 'jungle';
   if (slug === SAVANNA_COURSE_SLUG) return 'savanna';
   return null;
@@ -16,16 +19,15 @@ export interface BiomeSegment { fromUnit: number; biome: PathBiome; }
 export interface ResolvedBiomeSegment { fromUnit: number; toUnit: number; biome: PathBiome; }
 
 export const COURSE_BIOME_PLANS: Record<string, readonly BiomeSegment[]> = {
-  // Пусто намеренно: каждый курс — единый биом (savanna по умолчанию, veterinary — jungle
-  // через biomeForCourse). Сюда добавлять курсы, которым впоследствии понадобится
-  // смена биомов ВНУТРИ курса — механика сегментов остаётся и работает.
+  // Пусто намеренно: каждый курс — единый биом (задаётся в content/course-registry.json, по умолчанию savanna).
+  // Сюда добавлять курсы, которым впоследствии понадобится смена биомов ВНУТРИ курса.
 };
 
 /** Разрешает план в сегменты по юнитам. Дырки и хвост — fallback-биом
  *  курса (по умолчанию саванна): ни один курс не рождается без сцены. */
-export function resolveBiomePlan(slug: string, unitCount: number): ResolvedBiomeSegment[] {
+export function resolveBiomePlan(slug: string, unitCount: number, fallbackBiome?: PathBiome): ResolvedBiomeSegment[] {
   if (unitCount <= 0) return [];
-  const fallback = biomeForCourse(slug) ?? 'savanna';
+  const fallback = fallbackBiome ?? biomeForCourse(slug) ?? 'savanna';
   const plan = COURSE_BIOME_PLANS[slug];
   if (!plan || plan.length === 0) return [{ fromUnit: 0, toUnit: unitCount - 1, biome: fallback }];
   const sorted = [...plan].sort((a, b) => a.fromUnit - b.fromUnit);

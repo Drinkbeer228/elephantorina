@@ -205,7 +205,7 @@ function makeNotebookLmPackage(overrides: Record<string, unknown> = {}): Record<
 
 const okNoImageResolver = () => ({ ok: false as const, error: 'нет изображения' });
 
-test('planContentImport: требует явного указания места вставки и не угадывает раздел по ID', () => {
+test('planContentImport: требует явного указания места вставки и предлагает подсказку по ID', () => {
   const set = makeMinimalContentSet();
   const pkg = makeNotebookLmPackage();
   const plan = planContentImport(
@@ -216,21 +216,35 @@ test('planContentImport: требует явного указания места
   );
   assert.equal(plan.ok, false);
   assert.ok(plan.errors.some((e) => e.includes('не указано место вставки')));
-  assert.ok(plan.errors.some((e) => e.includes('unit:slon-1')));
+  assert.ok(plan.suggestions['lsn-slon-1-99.json']?.courseId === 'crs:slonovedenie');
 });
 
-test('planContentImport: запрещает курс кроме crs:slonovedenie и одновременные --after и --end', () => {
+test('planContentImport: поддерживает импорт в другой курс и отклоняет одновременные --after и --end', () => {
   const set = makeMinimalContentSet();
-  const pkg = makeNotebookLmPackage();
+  const basePkg = makeNotebookLmPackage();
+  const pkg = makeNotebookLmPackage({
+    lesson: {
+      ...(basePkg.lesson as Record<string, unknown>),
+      id: 'lsn:vet-1-99',
+      intro_cards: [{ heading: 'Ветеринария', body: 'Уши африканского слона крупнее и участвуют в теплоотдаче.' }],
+    },
+    translations: [
+      {
+        ...((basePkg.translations as Array<Record<string, unknown>>)[0]!),
+        id: 'lsn:vet-1-99',
+      },
+      (basePkg.translations as Array<Record<string, unknown>>)[1]!,
+    ],
+  });
 
-  const wrongCourse = planContentImport(
+  const otherCourse = planContentImport(
     set,
     [{ packagePath: 'pkg.json', raw: pkg }],
     { courseId: 'crs:vet', unitId: 'unit:vet-1', end: true },
     okNoImageResolver,
   );
-  assert.equal(wrongCourse.ok, false);
-  assert.ok(wrongCourse.errors.some((e) => e.includes('только в курс «crs:slonovedenie»')));
+  assert.equal(otherCourse.ok, true, otherCourse.errors.join('\n'));
+  assert.equal(otherCourse.packages[0]!.courseId, 'crs:vet');
 
   const bothPos = planContentImport(
     set,
@@ -392,13 +406,14 @@ test('runContentImport: полный сценарий dry-run -> apply -> пов
     assert.equal(readFileSync(join(contentDir, EN_SLON_TRANSLATION_PATH), 'utf8'), snapshotBefore.tr);
     assert.equal(existsSync(join(publicDir, 'img', 'slonovedenie', 'slon-1-99', 'ears.jpg')), false);
 
-    // 2. --apply записывает файлы и копирует изображение
+    // 2. --apply записывает файлы, копирует изображение и архивирует пакет (если archive !== false)
     const applyRes = runContentImport({
       rootDir: dir,
       contentDir,
       inboxDir,
       publicDir,
       apply: true,
+      archive: false,
       placement: { courseId: SUPPORTED_IMPORT_COURSE_ID, unitId: 'unit:slon-1', afterLessonId: 'lsn:slon-1-1' },
     });
     assert.equal(applyRes.exitCode, 0, applyRes.report);
@@ -531,7 +546,7 @@ test('runContentImport: интеграция с копией реального 
     mkdirSync(join(publicDir, 'img'), { recursive: true });
 
     // 1. Исходный черновик с расхождением чисел в цитате (taught_number_missing) безопасно отклоняется без изменений на диске
-    const badSample = JSON.parse(readFileSync(join(process.cwd(), 'docs', 'drafts', 'lessons', 'lsn-slone-1-6.json'), 'utf8')) as {
+    const badSample = JSON.parse(readFileSync(join(process.cwd(), 'workshop', '01-lessons', '01-ready-notebooklm', 'slonovedenie', 'lsn-slone-1-6.json'), 'utf8')) as {
       lesson: Lesson;
       exercises: Exercise[];
       translations: { id: string; src_hash: string | null; review: { status: string }; text: Record<string, unknown> }[];
@@ -566,7 +581,7 @@ test('runContentImport: интеграция с копией реального 
     rmSync(join(inboxDir, 'lsn-slon-1-900.json'));
 
     // 2. Валидный пакет формата NotebookLM (структура реального черновика + термин + sort с картинкой) успешно импортируется
-    const sample = JSON.parse(readFileSync(join(process.cwd(), 'docs', 'drafts', 'lessons', 'lsn-slone-1-7.json'), 'utf8')) as {
+    const sample = JSON.parse(readFileSync(join(process.cwd(), 'workshop', '01-lessons', '01-ready-notebooklm', 'slonovedenie', 'lsn-slone-1-7.json'), 'utf8')) as {
       lesson: Lesson;
       exercises: Exercise[];
       terms?: unknown[];
@@ -701,4 +716,73 @@ test('parseImportArgs: корректно разбирает CLI-аргумен�
 
   assert.throws(() => parseImportArgs(['--unknown']), /Неизвестный аргумент/);
   assert.throws(() => parseImportArgs(['--unit']), /требуется значение/);
+});
+
+test('runContentImport: создание нового курса, раздела, регистрация биома и архивация пакета', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'slon-import-newcrs-'));
+  try {
+    const contentDir = join(dir, 'content');
+    const inboxDir = join(dir, 'workshop', '01-lessons', '02-inbox');
+    const archiveDir = join(dir, 'workshop', '01-lessons', '04-archive');
+    const publicDir = join(dir, 'public');
+    mkdirSync(join(contentDir, 'bank', 'slonovedenie'), { recursive: true });
+    mkdirSync(join(contentDir, 'i18n', 'en'), { recursive: true });
+    mkdirSync(inboxDir, { recursive: true });
+    mkdirSync(publicDir, { recursive: true });
+
+    const baseSet = makeMinimalContentSet();
+    writeFileSync(join(contentDir, 'sources.json'), JSON.stringify({ schema: 'slonolingo.content/1', sources: baseSet.sources }));
+    writeFileSync(join(contentDir, 'courses.json'), JSON.stringify({ schema: 'slonolingo.content/1', courses: baseSet.courses }));
+    writeFileSync(join(contentDir, CURATED_BANK_PATH), JSON.stringify(baseSet.banks[0]!.file));
+    writeFileSync(join(contentDir, EN_SLON_TRANSLATION_PATH), JSON.stringify(baseSet.translations![0]!.file));
+    writeFileSync(join(contentDir, 'id-map.json'), JSON.stringify({ schema: 'slonolingo.id-map/1', entries: baseSet.idMap }));
+
+    const pkg = makeNotebookLmPackage({
+      lesson: {
+        ...(makeNotebookLmPackage().lesson as Record<string, unknown>),
+        id: 'lsn:bio-1-1',
+        intro_cards: [{ heading: 'Биоакустика', body: 'Уши африканского слона крупнее и участвуют в теплоотдаче.' }],
+      },
+      translations: [],
+    });
+    writeFileSync(join(inboxDir, 'bio-1-1.json'), JSON.stringify(pkg, null, 2));
+
+    const res = runContentImport({
+      rootDir: dir,
+      contentDir,
+      inboxDir,
+      archiveDir,
+      publicDir,
+      apply: true,
+      placement: {
+        courseId: 'crs:bioacoustics',
+        createCourseTitle: 'Биоакустика',
+        createCourseTitleEn: 'Bioacoustics',
+        biome: 'jungle',
+        unitId: 'unit:bio-1',
+        createUnitTitle: 'Инфразвук',
+        end: true,
+      },
+    });
+    assert.equal(res.exitCode, 0, res.report);
+    assert.ok(existsSync(join(contentDir, 'courses', 'bioacoustics.json')));
+    assert.ok(existsSync(join(contentDir, 'bank', 'bioacoustics', '_curated.json')));
+    assert.ok(existsSync(join(contentDir, 'course-registry.json')));
+    assert.equal(existsSync(join(inboxDir, 'bio-1-1.json')), false, 'обработанный пакет должен быть перемещён в архив');
+    assert.equal(res.archivedFiles.length, 1);
+
+    const reloaded = loadContent(contentDir);
+    const bio = reloaded.courses.find((c) => c.id === 'crs:bioacoustics')!;
+    assert.equal(bio.review.status, 'draft');
+    assert.equal(bio.units[0]!.lessons[0]!.review?.status, 'draft');
+    // Новый draft-курс не попадает в публичную сборку, но при ручной проверке сразу получает биом jungle из реестра
+    const siteDraft = buildSiteData(reloaded, 'v');
+    assert.equal(siteDraft.courses.bioacoustics, undefined);
+    bio.review = { status: 'verified', level: 'editorial', reviewer: 'editor', reviewed_at: '2026-12-15' };
+    bio.units[0]!.lessons[0]!.review = { status: 'verified', level: 'editorial', reviewer: 'editor', reviewed_at: '2026-12-15' };
+    const siteVerified = buildSiteData(reloaded, 'v');
+    assert.equal(siteVerified.courses.bioacoustics?.biome, 'jungle');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

@@ -1,42 +1,51 @@
-# Elephantorina — инструкции для Claude
+# Elephantorina («Слонолинго») — инструкции для агентов
 
-## Роль
-Механик/грузчик. Только работа по инструкции из чата. ЗАПРЕЩЕНО: субагенты,
-рефакторинг, «улучшения», правка содержания (тексты карточек, факты,
-формулировки) — кроме явно перечисленных в задании замен. Форматные мелочи
-по требованиям тестов (написание чисел RU/EN, порядок уроков) — можно.
-Непонятно — спросить, не импровизировать.
+## Роль и границы
+Работа строго по поставленной задаче. **ЗАПРЕЩЕНО:**
+- самовольно менять тексты, научные факты, числа и формулировки в уже опубликованных уроках (за исключением явно заказанных правок);
+- переводить материалы в `verified` (особенно в `expert`) без явной таблицы сверки и команды владельца проекта;
+- изменять или удалять существующие ID в `content/`, `content/id-map.json` или нарушать append-only правило `content/id-aliases.json`;
+- массово подключать или публиковать 165 черновых уроков «Углублений»;
+- запускать старые legacy-скрипты `scripts/content/migrate.ts` и `scripts/content/distribute.ts` (защищены флагом `--confirm-legacy-overwrite`).
 
-## Конвейер контента
-- Контент производит NotebookLM (файлы lesson/exercises/translations,
-  всегда status draft) и сверяет по первоисточникам (таблицы сверки —
-  в чате).
-- Я вношу эти файлы в рабочую область. Моя задача: интеграция в репозиторий,
-  правки из сверки, статусы, проверки, коммиты, пуш.
-- Статус verified ставлю ТОЛЬКО после таблицы сверки в чате: уроки/задания
-  → review.status "verified" (level "editorial", reviewer "NotebookLM сверка
-  по первоисточникам + утверждено проектом", reviewed_at — текущая дата,
-  notes "факты сверены по первоисточникам"), source_refs.verified: true.
-- source_id копировать дословно из content/sources.json; новые источники
-  добавлять карточкой (bibliography_status verified, checked_at, citation)
-  и в &lt;курс&gt;.sources с role "required".
+---
 
-## Правила интеграции урока
-1. Уроки → content/courses/&lt;курс&gt;.json (конец указанного раздела);
-   задания → content/bank/&lt;курс&gt;/_curated.json (exercises);
-   переводы → content/i18n/en/&lt;курс&gt;.json; origin.kind → "topic-file".
-2. npx tsx scripts/content/i18n-stamp.ts — после любых правок переводов.
-3. Проверки до зелёного: npm run content:check && npm run content:site &&
-   npm run typecheck && npm test && npm run build.
-4. Счётчики тестов (taught/veterinary/distribution/interleave/content)
-   обновлять под новые числа.
-5. Коммит атомарно, сообщение как указано. Пуш ветки по команде.
-   В main мержить ТОЛЬКО по явной команде (ветка модуля копится до
-   завершения блока).
+## Мастерская проекта (`workshop/`)
 
-## Структура проекта
-- crs:slonovedenie — основной курс (verified, 53 урока), в main.
-- crs:veterinary — ветеринарный курс, старые уроки НЕ трогать (draft,
-  будут заменены модулем). Ветка content/vet-module-1.
-- Публикуемый бандл: только verified-курсы с verified-элементами
-  (src/content-model/bundle.ts). Draft-уроки скрыты из siteData.
+Главная точка входа — `workshop/00-START-HERE.md`, полный справочник — `workshop/04-handbook/`:
+- `workshop/01-lessons/01-ready-notebooklm/` — 14 неинтегрированных черновых пакетов `slonovedenie` («Волна 4»);
+- `workshop/01-lessons/02-inbox/` — входящие пакеты NotebookLM и картинки к ним;
+- `workshop/01-lessons/03-templates/` — эталонные JSON-шаблоны урока и источника;
+- `workshop/01-lessons/04-archive/` — архив обработанных пакетов (`veterinary/`, `slonovedenie/`, новые по датам);
+- `workshop/02-library/` — оригинальные PDF (`01-originals/`, **не попадают в `public/`**), карта связей `02-catalog/originals-map.json`, описание статей `content/articles*` и таблицы сверок `04-verification/`;
+- `workshop/03-images/` — входящие UI-картинки (`01-inbox/`), отложенные (`02-pending-integration/`), исходные листы персонажей (`03-sources-and-templates/`).
+
+---
+
+## Конвейер добавления уроков из NotebookLM
+1. Поместить пакет (и картинки, если есть) в `workshop/01-lessons/02-inbox/`.
+2. Прогнать предпросмотр: `npm run workshop:ingest` (без `--apply` на диск ничего не пишет).
+3. Если нужен новый курс или раздел — указать `placement` в JSON или CLI-флаги (`--course`, `--unit`, `--after`, `--end`, `--create-unit`, `--create-course`, `--biome savanna|jungle`).
+4. Применить: `npm run workshop:ingest -- --apply`.
+   - Принудительно оставляет все новые уроки, упражнения, термины и переводы в статусе **`draft`**;
+   - Автоматически регистрирует новый курс в `content/course-registry.json` (без правки React-компонентов);
+   - Вычисляет `src_hash` для переводов с `src_hash: null`;
+   - Копирует картинки урока/сортировки в `public/img/<course-slug>/<lesson-slug>/`;
+   - Переносит пакеты в `workshop/01-lessons/04-archive/<course-slug>/<YYYY-MM-DD>/`;
+   - Пересобирает `public/content/`.
+5. Любой `source_id` должен существовать в `content/sources.json` до `--apply`.
+
+## Интеграция UI-изображений (`workshop/03-images/01-inbox/`)
+- Картинки, не входящие в JSON урока (сцены биомов, шапки, тренажёры, обложки), кладутся в `workshop/03-images/01-inbox/`.
+- Агент оптимизирует их, переносит в `public/img/...` или `public/assets/...`, подключает в `src/site/*.tsx` / `site.css` и проверяет в браузере (или откладывает в `02-pending-integration/`).
+
+---
+
+## Текущее состояние данных и проверок
+- **Опубликованные курсы (`public/content/`):** `crs:slonovedenie` (73 урока, биом `savanna`) и `crs:veterinary` (20 уроков, биом `jungle`) — всего **93 урока** и **582 показанных упражнения**.
+- **Скрытые курсы «Углубления»:** 10 курсов, **165 уроков** в статусе `draft` (скрываются `buildSiteData`, не трогать без отдельной задачи).
+- Обязательные проверки после изменений:
+  ```bash
+  npm run typecheck && npm run content:check && npm run content:site && npm run workshop:library-check && npm test && npm run build
+  ```
+- Если правился перевод вручную — сбросить `src_hash: null` у изменённой записи и выполнить `npx tsx scripts/content/i18n-stamp.ts`.
