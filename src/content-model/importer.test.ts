@@ -693,7 +693,7 @@ test('runContentImport: интеграция с копией реального 
   }
 });
 
-test('parseImportArgs: корректно разбирает CLI-аргументы и отбрасывает неизвестные', () => {
+test('parseImportArgs: корректно разбирает CLI-аргументы, включая --unit-source, и отбрасывает неизвестные', () => {
   const parsed = parseImportArgs([
     '--',
     '--apply',
@@ -705,6 +705,10 @@ test('parseImportArgs: корректно разбирает CLI-аргумен�
     'unit:slon-1',
     '--after',
     'lsn:slon-1-4',
+    '--unit-source',
+    'src:test/primary',
+    '--unit-source',
+    'src:test/secondary',
   ]);
   assert.equal(parsed.apply, true);
   assert.deepEqual(parsed.files, ['a.json']);
@@ -712,13 +716,15 @@ test('parseImportArgs: корректно разбирает CLI-аргумен�
     courseId: 'crs:slonovedenie',
     unitId: 'unit:slon-1',
     afterLessonId: 'lsn:slon-1-4',
+    unitSourceIds: ['src:test/primary', 'src:test/secondary'],
   });
 
   assert.throws(() => parseImportArgs(['--unknown']), /Неизвестный аргумент/);
   assert.throws(() => parseImportArgs(['--unit']), /требуется значение/);
+  assert.throws(() => parseImportArgs(['--unit-source']), /требуется значение/);
 });
 
-test('runContentImport: создание нового курса, раздела, регистрация биома и архивация пакета', () => {
+test('runContentImport: создание нового курса, раздела, регистрация биома, unit_source_ids и архивация пакета', () => {
   const dir = mkdtempSync(join(tmpdir(), 'slon-import-newcrs-'));
   try {
     const contentDir = join(dir, 'content');
@@ -762,6 +768,7 @@ test('runContentImport: создание нового курса, раздела
         unitId: 'unit:bio-1',
         createUnitTitle: 'Инфразвук',
         end: true,
+        unitSourceIds: ['src:test/primary', 'src:test/secondary', 'src:test/primary'],
       },
     });
     assert.equal(res.exitCode, 0, res.report);
@@ -775,14 +782,36 @@ test('runContentImport: создание нового курса, раздела
     const bio = reloaded.courses.find((c) => c.id === 'crs:bioacoustics')!;
     assert.equal(bio.review.status, 'draft');
     assert.equal(bio.units[0]!.lessons[0]!.review?.status, 'draft');
-    // Новый draft-курс не попадает в публичную сборку, но при ручной проверке сразу получает биом jungle из реестра
+    assert.deepEqual(bio.units[0]!.source_ids, ['src:test/primary', 'src:test/secondary']);
+    // Новый draft-курс не попадает в публичную сборку, но при ручной проверке сразу получает биом jungle и источники раздела
     const siteDraft = buildSiteData(reloaded, 'v');
     assert.equal(siteDraft.courses.bioacoustics, undefined);
     bio.review = { status: 'verified', level: 'editorial', reviewer: 'editor', reviewed_at: '2026-12-15' };
     bio.units[0]!.lessons[0]!.review = { status: 'verified', level: 'editorial', reviewer: 'editor', reviewed_at: '2026-12-15' };
     const siteVerified = buildSiteData(reloaded, 'v');
     assert.equal(siteVerified.courses.bioacoustics?.biome, 'jungle');
+    assert.deepEqual(siteVerified.courses.bioacoustics?.units[0]!.source_ids, ['src:test/primary', 'src:test/secondary']);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('planContentImport: неизвестный source_id в unit_source_ids останавливает импорт', () => {
+  const baseSet = makeMinimalContentSet();
+  const pkg = makeNotebookLmPackage({
+    placement: {
+      course_id: SUPPORTED_IMPORT_COURSE_ID,
+      unit_id: 'unit:slon-1',
+      unit_source_ids: ['src:missing/book'],
+      position: 'end',
+    },
+  });
+  const result = planContentImport(
+    baseSet,
+    [{ packagePath: 'pkg.json', raw: pkg }],
+    {},
+    okNoImageResolver,
+  );
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.some((e) => e.includes('src:missing/book')));
 });

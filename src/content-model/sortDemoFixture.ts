@@ -300,6 +300,7 @@ export function buildSortDemoRuntime(): { course: SiteCourse; lesson: SiteLesson
       {
         id: SORT_DEMO_UNIT_ID,
         title: 'Три вида слонов',
+        source_ids: [],
         lessons: [lesson],
       },
     ],

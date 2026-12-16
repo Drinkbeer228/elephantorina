@@ -310,6 +310,9 @@ export function runContentImport(options: RunImportOptions = {}): RunImportOutpu
     if (pkg.addedCourseSources.length > 0) {
       lines.push(`  Новые источники в курсе: ${pkg.addedCourseSources.join(', ')}`);
     }
+    if (pkg.addedUnitSources.length > 0) {
+      lines.push(`  Источники раздела: ${pkg.addedUnitSources.join(', ')}`);
+    }
     if (pkg.images.length > 0) {
       lines.push(`  Изображения (${pkg.images.length}):`);
       for (const img of pkg.images) {
@@ -483,6 +486,7 @@ function printHelp(): void {
   --course-en <название>      Английское название для нового курса
   --biome <savanna|jungle>    Шаблон биома для нового курса (по умолчанию savanna)
   --level <уровень>           Уровень нового курса (beginner|intermediate|advanced|clinical)
+  --unit-source <src:...>     Привязать источник или статью к разделу (можно указать несколько раз)
   -h, --help                  Показать справку`);
 }
 
@@ -518,7 +522,8 @@ export function parseImportArgs(argv: string[]): {
       arg === '--create-course' ||
       arg === '--course-en' ||
       arg === '--biome' ||
-      arg === '--level'
+      arg === '--level' ||
+      arg === '--unit-source'
     ) {
       const val = argv[++i];
       if (!val || val.startsWith('-')) throw new Error(`Для флага ${arg} требуется значение`);
@@ -529,7 +534,9 @@ export function parseImportArgs(argv: string[]): {
       else if (arg === '--unit-en') placement.createUnitTitleEn = val;
       else if (arg === '--create-course') placement.createCourseTitle = val;
       else if (arg === '--course-en') placement.createCourseTitleEn = val;
-      else if (arg === '--biome') {
+      else if (arg === '--unit-source') {
+        placement.unitSourceIds = [...(placement.unitSourceIds ?? []), val];
+      } else if (arg === '--biome') {
         if (val !== 'savanna' && val !== 'jungle') throw new Error(`Неизвестный биом «${val}» (допустимо: savanna, jungle)`);
         placement.biome = val as BiomeTemplate;
       } else if (arg === '--level') {

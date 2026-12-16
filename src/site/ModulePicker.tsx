@@ -1,20 +1,17 @@
 import { useEffect, useRef } from 'react';
 import type { ManifestCourse } from '../content-model/siteData';
 import { loadLangManifest, useAsync } from './data';
-import { courseColor, courseProgress, openCourses } from './header';
+import { courseColor, courseProgress } from './header';
 import { useT } from './i18n';
-import { IconCheck, IconLock } from './icons';
+import { IconCheck } from './icons';
 import { locCourseMeta } from './localize';
 import { href } from './logic';
 import { useProgress } from './state';
-import { isCourseUnlockedView, useUnlockAll } from './unlockAll';
 
 /** Полноэкранный список модулей (курсов): открывается с плашки под шапкой. */
 export function ModulePicker({ courses, current, onClose }: { courses: ManifestCourse[]; current: string; onClose: () => void }) {
   const { t, lang } = useT();
   const p = useProgress();
-  const unlockAll = useUnlockAll();
-  const rawOpen = openCourses(courses, p);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const curRef = useRef<HTMLAnchorElement>(null);
@@ -46,17 +43,15 @@ export function ModulePicker({ courses, current, onClose }: { courses: ManifestC
           const loc = locCourseMeta(c, lm.state === 'ready' ? lm.value : null);
           const prog = courseProgress(c, p);
           const isCur = c.slug === current;
-          const isOpen = isCourseUnlockedView(rawOpen, c.slug, unlockAll);
           return (
             <a
               key={c.id}
               ref={isCur ? curRef : undefined}
-              href={isOpen ? href.course(c.slug) : undefined}
-              aria-disabled={!isOpen}
+              href={href.course(c.slug)}
               className={`mpick-card${isCur ? ' cur' : ''}`}
               style={{ ['--cc' as string]: courseColor(i) }}
               aria-current={isCur ? 'true' : undefined}
-              onClick={isOpen ? onClose : undefined}
+              onClick={onClose}
             >
               <span className="mpick-top">
                 <span className="mpick-n">{t('modules.n', { n: i + 1 })}</span>
@@ -65,7 +60,7 @@ export function ModulePicker({ courses, current, onClose }: { courses: ManifestC
               <span className="mpick-title" {...(lang !== 'ru' && !loc.translated ? { lang: 'ru' } : {})}>{loc.text.title}</span>
               <span className="mpick-track"><i style={{ width: `${prog.pct}%` }} /></span>
               <span className="mpick-go">
-                {!isOpen ? <><IconLock size={14} /> {t('modules.locked')}</> : isCur ? <><IconCheck size={14} /> {t('modules.here')}</> : t('path.jumpHere')}
+                {isCur ? <><IconCheck size={14} /> {t('modules.here')}</> : t('path.jumpHere')}
               </span>
             </a>
           );

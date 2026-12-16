@@ -5,7 +5,6 @@ import { IconLibrary, IconPath, IconSettings } from './icons';
 import { useT, type Key } from './i18n';
 import { href, legacySearchToHash, type Route } from './logic';
 import { useRoute } from './state';
-import { UnlockAllButton } from './TopBar';
 import { Loading } from './ui';
 import { loadManifest, useAsync } from './data';
 
@@ -111,7 +110,6 @@ export function Site() {
             <IconSettings size={18} />
             <span>{t('tab.settings')}</span>
           </a>
-          {import.meta.env.DEV && <UnlockAllButton />}
         </div>
       </nav>
       <div className="main">

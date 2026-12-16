@@ -24,10 +24,6 @@ export const SPROUT_DUST_PARTICLES = [
   { id: 'bottom', dx: -3, dy: 9, scale: 0.5 },
 ] as const;
 
-function doneExercisesInUnit(unit: SiteCourse['units'][number], p: Progress): number {
-  return unit.lessons.reduce((sum, l) => sum + (p.lessons[l.id]?.done ? l.exercises.length : 0), 0);
-}
-
 /**
  * Returns the ordered list of node IDs (lessons + unit reviews) that are currently unlocked
  * in `course` for the given progress snapshot.
@@ -41,11 +37,7 @@ export function getUnlockedNodeIds(course: SiteCourse, p: Progress): string[] {
       if (openLessons.has(l.id)) out.push(l.id);
     }
     if (hasReview) {
-      const reviewId = `${REVIEW_PREFIX}${u.id}`;
-      const done = !!p.lessons[reviewId]?.done;
-      if (done || doneExercisesInUnit(u, p) >= REVIEW_MIN) {
-        out.push(reviewId);
-      }
+      out.push(`${REVIEW_PREFIX}${u.id}`);
     }
   }
   return out;

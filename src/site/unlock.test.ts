@@ -5,25 +5,24 @@ import { articleOpen, completeLesson, emptyProgress } from './store';
 
 const course = { units: [{ lessons: [{ id: 'a' }, { id: 'b' }] }, { lessons: [{ id: 'c' }, { id: 'd' }] }] };
 
-test('новый курс: открыт только первый урок', () => {
+test('новый курс: все опубликованные уроки открыты сразу, next указывает на первый', () => {
   const { open, next } = unlockedLessons(course, () => false);
-  assert.deepEqual([...open], ['a']);
+  assert.deepEqual([...open].sort(), ['a', 'b', 'c', 'd']);
   assert.equal(next, 'a');
 });
 
-test('пройденные уроки открывают следующий, дальше всё закрыто (в том числе через границу раздела)', () => {
+test('пройденные уроки сдвигают next на следующий непройденный через границу раздела', () => {
   const done = new Set(['a', 'b']);
   const { open, next } = unlockedLessons(course, (id) => done.has(id));
-  assert.deepEqual([...open].sort(), ['a', 'b', 'c']);
+  assert.deepEqual([...open].sort(), ['a', 'b', 'c', 'd']);
   assert.equal(next, 'c');
 });
 
-test('старый прогресс с пропуском: пройденный урок остаётся открытым, а после первого непройденного закрыто', () => {
+test('старый прогресс с пропуском: все уроки открыты, next указывает на первый непройденный', () => {
   const done = new Set(['a', 'c']);
   const { open, next } = unlockedLessons(course, (id) => done.has(id));
-  assert.deepEqual([...open].sort(), ['a', 'b', 'c']);
+  assert.deepEqual([...open].sort(), ['a', 'b', 'c', 'd']);
   assert.equal(next, 'b');
-  assert.ok(!open.has('d'));
 });
 
 test('курс пройден: все открыты, следующего нет', () => {
@@ -32,18 +31,18 @@ test('курс пройден: все открыты, следующего не�
   assert.equal(next, undefined);
 });
 
-test('справочник раздела открыт, только когда до раздела дошли', () => {
+test('справочник любого существующего раздела открыт сразу', () => {
   const c = { units: [{ id: 'u1', lessons: [{ id: 'a' }] }, { id: 'u2', lessons: [{ id: 'b' }] }] };
   assert.equal(unitReached(c, 'u1', () => false), true);
-  assert.equal(unitReached(c, 'u2', () => false), false);
-  assert.equal(unitReached(c, 'u2', (id) => id === 'a'), true);
+  assert.equal(unitReached(c, 'u2', () => false), true);
+  assert.equal(unitReached(c, 'missing', () => false), false);
 });
 
-test('статья закрыта, пока не пройдены все уроки её раздела; без раздела — открыта', () => {
+test('статьи библиотеки открыты сразу независимо от прогресса', () => {
   const section = { lessons: ['a', 'b'] };
   const done = (...ids: string[]) => ids.reduce((p, id) => completeLesson(p, id, 'c', 100), emptyProgress());
-  assert.equal(articleOpen(section, done()), false);
-  assert.equal(articleOpen(section, done('a')), false);
+  assert.equal(articleOpen(section, done()), true);
+  assert.equal(articleOpen(section, done('a')), true);
   assert.equal(articleOpen(section, done('a', 'b')), true);
   assert.equal(articleOpen(undefined, done()), true);
 });

@@ -13,7 +13,7 @@ import {
   saveBolusAnchors,
 } from './bolusLogic';
 import { loadChangelog, loadCourse, loadLangCourse, loadLangManifest, loadManifest, useAsync, type ChangelogEntry, type ChangelogType } from './data';
-import { IconArrowLeft, IconBook, IconCheck, IconChevronDown, IconGuidebook, IconLock, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
+import { IconArrowLeft, IconBook, IconCheck, IconChevronDown, IconGuidebook, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
 import {
   biomeForCourse,
   resolveBiomePlan,
@@ -37,17 +37,16 @@ import {
 import { PathCharacter } from './PathCharacters';
 import { planPathCast, tagOnRightForNode } from './pathCast';
 import { clearedSeen, PATH_OBSTACLES, type ObstacleKind } from './pathObstacles';
-import { openCourses, unitColor } from './header';
+import { unitColor } from './header';
 import { ModulePicker } from './ModulePicker';
 import { useT } from './i18n';
-import { href, unlockedLessons, unitReached } from './logic';
+import { href, unlockedLessons } from './logic';
 import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle, stripStagePrefix } from './localize';
 import { Markup } from './md';
 import { setSoundEnabled, useSoundEnabled } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
 import { clearLegacyTrainerProgress, type Progress as P } from './store';
 import { THEMES, setTheme, useTheme, type Theme } from './theme';
-import { isCourseUnlockedView, isLessonUnlockedView, useUnlockAll } from './unlockAll';
 import { ErrorBox, LangSwitch, Loading, Page, StatusBadge, TransBadge } from './ui';
 
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
@@ -72,8 +71,7 @@ export interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; 
 const doneExercises = (u: SiteCourse['units'][number], p: P) => u.lessons.reduce((a, l) => a + (p.lessons[l.id]?.done ? l.exercises.length : 0), 0);
 const lessonIcon = (l: SiteLesson) => (l.exercises.length ? <IconStar /> : <IconBook />);
 
-export function buildPathNodes(course: SiteCourse, p: P, shut: boolean, unlockAll = false): NodeInfo[] {
-  const openLessons = shut ? new Set<string>() : unlockedLessons(course, (id) => !!p.lessons[id]?.done).open;
+export function buildPathNodes(course: SiteCourse, p: P): NodeInfo[] {
   const out: NodeInfo[] = [];
   course.units.forEach((u, ui) => {
     const hasReview = u.lessons.reduce((a, l) => a + l.exercises.length, 0) >= REVIEW_MIN;
@@ -87,7 +85,7 @@ export function buildPathNodes(course: SiteCourse, p: P, shut: boolean, unlockAl
         kind: 'lesson',
         lesson: l,
         done: !!p.lessons[l.id]?.done,
-        locked: !isLessonUnlockedView(openLessons, l.id, unlockAll),
+        locked: false,
       });
     });
     if (hasReview) {
@@ -99,7 +97,7 @@ export function buildPathNodes(course: SiteCourse, p: P, shut: boolean, unlockAl
         unitTotal: total,
         kind: 'review',
         done,
-        locked: !done && doneExercises(u, p) < REVIEW_MIN,
+        locked: false,
       });
     }
   });
@@ -161,7 +159,6 @@ function PathObstacle({ id, kind, cleared, animateOnce, offset }: { id: string; 
 export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const { t, lang } = useT();
   const p = useProgress();
-  const unlockAll = useUnlockAll();
   const man = useAsync(loadManifest, []);
   const wanted = slug ?? p.course ?? p.last?.course ?? DEFAULT_COURSE;
   // Скрытый курс (без доступных уроков) открывать нечем: вместо ошибки показываем курс по умолчанию.
@@ -176,8 +173,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   useEffect(() => { setActiveUnitId(''); setOpen(null); }, [chosen]);
   useEffect(() => { if (open) window.setTimeout(() => document.getElementById(`pop-${open}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, [open]);
-  const shut = man.state === 'ready' && !isCourseUnlockedView(openCourses(man.value.courses, p), chosen, unlockAll);
-  useEffect(() => { if (man.state === 'ready' && !shut && getProgress().course !== chosen) updateProgress((x) => ({ ...x, course: chosen })); }, [chosen, man.state, shut]);
+  useEffect(() => { if (man.state === 'ready' && getProgress().course !== chosen) updateProgress((x) => ({ ...x, course: chosen })); }, [chosen, man.state]);
   useEffect(() => {
     if (c.state !== 'ready' || man.state !== 'ready') return;
     if (unit) {
@@ -237,7 +233,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   const biome = readyCourse ? (readyCourse.biome ?? biomeForCourse(readyCourse.slug) ?? 'savanna') : null;
   const hasBiomeScene = biome !== null;
-  const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p, shut, unlockAll) : []), [readyCourse, p, shut, unlockAll]);
+  const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p) : []), [readyCourse, p]);
   const bolusPlacement = useMemo(() => getBolusPlacement(nodes), [nodes]);
   const currentLessonId = useMemo(() => getCurrentLessonId(nodes), [nodes]);
   const courseSlug = readyCourse?.slug ?? chosen;
@@ -587,7 +583,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const ov = ovr.state === 'ready' ? ovr.value : null;
   const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
 
-  const openLessons = shut ? new Set<string>() : unlockedLessons(course, (id) => !!p.lessons[id]?.done).open;
   // Текущий узел — ближайший непройденный основной урок (повторения не перехватывают активный фокус)
   const current = nodes.find((n) => n.id === currentLessonId);
   const ruTitle = lang !== 'ru' && !cm.translated;
@@ -621,17 +616,10 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             <IconChevronDown size={16} />
           </button>
           <div className="banner-actions">
-            {activeUnit.lessons.some((l) => isLessonUnlockedView(openLessons, l.id, unlockAll)) ? (
-              <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)}>
-                <IconGuidebook size={18} />
-                <span>{t('path.guidebook')}</span>
-              </a>
-            ) : (
-              <button type="button" className="banner-guide locked" disabled title={t('guide.locked')} aria-label={t('path.lockedAria', { title: t('path.guidebook') })}>
-                <IconLock size={18} />
-                <span>{t('path.guidebook')}</span>
-              </button>
-            )}
+            <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)}>
+              <IconGuidebook size={18} />
+              <span>{t('path.guidebook')}</span>
+            </a>
           </div>
         </div>
       </div>
@@ -829,7 +817,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                   const go = href.lesson(course.slug, n.id);
                   const rec = p.lessons[n.id];
                   const tagOnRight = hasCourseBiome ? module1TagOnRight(off, nodeCast) : tagOnRightForNode(off, nodeCast);
-                  const nodeKindClass = n.kind === 'review' ? (n.locked ? 'review locked' : 'review') : n.done ? 'done' : isCur ? 'cur' : n.locked ? 'todo locked' : 'todo';
+                  const nodeKindClass = n.kind === 'review' ? 'review' : n.done ? 'done' : isCur ? 'cur' : 'todo';
                   const isFirstNode = before + i === 0;
                   const isBolusStartHere = bolusPlacement.anchorId === BOLUS_START_ID;
                   const isBolusNodeHere = bolusPlacement.onNode && bolusPlacement.anchorId === n.id;
@@ -838,7 +826,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                   const obsOffset = obstacle
                     ? Math.round((off + (i + 1 < mine.length ? offsetAt(before + i + 1) : off)) / 2)
                     : 0;
-                  const showStars = !n.locked && n.done && !!rec?.done;
+                  const showStars = n.done && !!rec?.done;
                   const sproutPlan = sprouting.get(n.id);
                   const nodeBoxStyle: React.CSSProperties = sproutPlan
                     ? { left: off, ['--sprout-delay' as string]: `${sproutPlan.nodeDelayMs}ms` }
@@ -848,7 +836,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                       <div
                         data-jungle-node={hasCourseBiome ? n.id : undefined}
                         data-bank={hasCourseBiome ? (off >= 0 ? 'right' : 'left') : undefined}
-                        data-node-state={n.done ? 'done' : n.locked ? 'locked' : isCur ? 'current' : 'open'}
+                        data-node-state={n.done ? 'done' : isCur ? 'current' : 'open'}
                         data-sprouting={sproutPlan ? '1' : undefined}
                         className={`nodebox${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}${sproutPlan ? ' sprouting' : ''}`}
                         style={nodeBoxStyle}
@@ -860,7 +848,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                         )}
                         <button
                           type="button"
-                          className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}${n.locked ? ' lock' : ''}`}
+                          className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}`}
                           onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
                           tabIndex={-1}
                           aria-hidden="true"
@@ -889,8 +877,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                             ))}
                           </span>
                         )}
-                        <button className={`node ${nodeKindClass}`} aria-label={n.locked ? t('path.lockedAria', { title }) : isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
-                          {n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : n.locked ? <IconLock /> : lessonIcon(n.lesson!)}
+                        <button className={`node ${nodeKindClass}`} aria-label={isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
+                          {n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : lessonIcon(n.lesson!)}
                         </button>
                         {showStars && <Stars best={rec.best} />}
                         {isFirstNode && (
@@ -912,25 +900,16 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                           </span>
                         )}
                         {isOpen && (
-                          <div className={`pop${n.locked ? ' locked' : ''}`} id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
+                          <div className="pop" id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
                             <h3 {...(ruNode ? { lang: 'ru' } : {})}>{title}</h3>
-                            {n.locked ? (
-                              <>
-                                <p className="sub">{t('path.locked')}</p>
-                                <button type="button" className="btn locked-btn" disabled>{t('path.lockedBtn')}</button>
-                              </>
-                            ) : (
-                              <>
-                                <p className="sub">
-                                  {n.kind === 'review'
-                                    ? t('path.reviewOf', { n: doneExercises(u, p) })
-                                    : rec?.done
-                                      ? <>{t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal })} · <Stars5 value={rec.best / 20} size={13} /></>
-                                      : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
-                                </p>
-                                <a className="btn" href={go}>{rec?.done ? t('path.again') : t('path.start')}</a>
-                              </>
-                            )}
+                            <p className="sub">
+                              {n.kind === 'review'
+                                ? t('path.reviewOf', { n: doneExercises(u, p) })
+                                : rec?.done
+                                  ? <>{t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal })} · <Stars5 value={rec.best / 20} size={13} /></>
+                                  : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
+                            </p>
+                            <a className="btn" href={go}>{rec?.done ? t('path.again') : t('path.start')}</a>
                           </div>
                         )}
                       </div>
@@ -970,8 +949,6 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
   const c = useAsync(() => loadCourse(courseSlug), [courseSlug]);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const ovr = useAsync(() => loadLangCourse(lang, courseSlug), [lang, courseSlug]);
-  const p = useProgress();
-  const unlockAll = useUnlockAll();
   if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
   if (c.state === 'error') return <Page><ErrorBox message={c.message} /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
@@ -987,18 +964,17 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
       </Page>
     );
   }
-  if (!unlockAll && (!openCourses(man.value.courses, p).has(course.slug) || !unitReached(course, unit.id, (id) => !!p.lessons[id]?.done))) {
-    return (
-      <Page back={{ to: href.course(course.slug), label: t('guide.back') }}>
-        <div className="state">{t('guide.locked')}</div>
-      </Page>
-    );
-  }
   const ut = locUnitTitle(unit, ov);
   // Тот же цвет, что у раздела на «Пути»: первый раздел — цвет модуля в списке.
   const color = unitColor(man.value.courses.findIndex((x) => x.slug === course.slug), ui);
   const sources = new Map(man.value.sources.map((s) => [s.id, s]));
-  const src = unit.library_book_id ? sources.get(`src:elephantology/${unit.library_book_id}`) : undefined;
+  const seenUnitSourceIds = new Set<string>();
+  const unitSources = (unit.source_ids ?? []).flatMap((sid) => {
+    if (seenUnitSourceIds.has(sid)) return [];
+    seenUnitSourceIds.add(sid);
+    const s = sources.get(sid);
+    return s ? [s] : [];
+  });
 
   const seenTerms = new Set<string>();
   const terms: Term[] = [];
@@ -1122,9 +1098,59 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
           <p className="mut">{t('guide.empty')}</p>
         )}
 
+        <section className="guide-section guide-library" id="guide-library" data-testid="guide-library">
+          <h2 className="guide-sec">{t('guide.libraryHeading')}</h2>
+          <p className="mut small guide-lib-sub">{t('guide.librarySub')}</p>
+          {unitSources.length > 0 ? (
+            <div className="guide-source-list">
+              {unitSources.map((s) => {
+                const external = s.url && /^https?:/.test(s.url) ? s.url : s.doi ? `https://doi.org/${s.doi}` : undefined;
+                const authorText = s.authors?.length ? s.authors.join(', ') : undefined;
+                const metaParts = [
+                  authorText,
+                  s.year ? String(s.year) : undefined,
+                  t(`lib.kind.${s.kind}` as const),
+                  t(`lib.bib.${s.bibliography_status}` as const),
+                ].filter(Boolean);
+                const citation = s.citation && s.citation.trim() !== s.title.trim() ? s.citation : undefined;
+                const checkedNote =
+                  s.bibliography_status === 'verified' && s.checked_via && s.checked_at
+                    ? t('lib.checkedVia', { via: s.checked_via, date: s.checked_at })
+                    : !citation && s.discipline
+                      ? s.discipline
+                      : undefined;
+                return (
+                  <article key={s.id} className="guide-source-card" data-source-id={s.id}>
+                    <h3 className="guide-src-title" {...(lang !== 'ru' && s.library_book_id ? { lang: 'ru' } : {})}>{s.title}</h3>
+                    <p className="guide-src-meta mut small">{metaParts.join(' · ')}</p>
+                    {citation && <p className="guide-src-cite small">{citation}</p>}
+                    {checkedNote && <p className="guide-src-check mut small">{checkedNote}</p>}
+                    {(s.library_book_id || external) && (
+                      <div className="guide-src-actions">
+                        {s.library_book_id && (
+                          <a className="btn alt guide-src-btn" href={href.book(s.library_book_id)}>
+                            {t('guide.openArticle')}
+                          </a>
+                        )}
+                        {external && (
+                          <a className="btn alt guide-src-btn" href={external} target="_blank" rel="noreferrer">
+                            {s.doi ? `DOI: ${s.doi}` : t('lib.read')}
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="mut guide-lib-empty">{t('guide.libraryEmpty')}</p>
+          )}
+        </section>
+
         <div className="guide-foot row">
           <a className="btn" href={href.course(course.slug, unit.id)}>{t('guide.openUnit')}</a>
-          {src && <a className="btn alt" href={href.library(src.id)}>{t('course.sourceLink')}</a>}
+          <a className="btn alt" href={href.library()}>{t('guide.allLibrary')}</a>
         </div>
       </div>
     </Page>

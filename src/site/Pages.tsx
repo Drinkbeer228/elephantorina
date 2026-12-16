@@ -3,14 +3,11 @@ import { LottieScene } from './LottieScene';
 import { useEffect, useMemo, useState } from 'react';
 import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/siteData';
 import { loadArticle, loadArticleTitles, loadGlossary, loadIdMap, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
-import { openCourses } from './header';
 import { useT } from './i18n';
 import { href } from './logic';
-import { IconLock } from './icons';
 import { locCourseMeta } from './localize';
-import { getProgress, updateProgress, useProgress } from './state';
-import { LEGACY_PROGRESS_KEY, articleOpen, migrateLegacy } from './store';
-import { useUnlockAll } from './unlockAll';
+import { getProgress, updateProgress } from './state';
+import { LEGACY_PROGRESS_KEY, migrateLegacy } from './store';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
 import { ReviewBlock } from './ReviewBlock';
 export { ReviewBlock };
@@ -30,15 +27,13 @@ export function useLegacyMigration() {
   }, []);
 }
 
-/** Статьи библиотеки по курсам: курс раскрывается тут же, у закрытой статьи видно, что пройти. */
+/** Статьи библиотеки по курсам: все подготовленные статьи открыты сразу. */
 export function Library({ source, all }: { source?: string; all?: boolean }) {
   return source || all ? <AllSources source={source} /> : <Articles />;
 }
 
 function Articles() {
   const { t, lang } = useT();
-  const p = useProgress();
-  const unlockAll = useUnlockAll();
   const man = useAsync(loadManifest, []);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const en = useAsync(() => loadArticleTitles(lang), [lang]);
@@ -54,7 +49,7 @@ function Articles() {
     if (!id) return [];
     const sec = m.legacyBooks[id];
     const tr = en.state === 'ready' ? en.value[id] : undefined;
-    return [{ id, title: tr || s.title, titleLang: tr ? 'en' : 'ru', sec, course: sec?.course ?? id.split('/')[0]!, open: unlockAll || articleOpen(sec, p) }];
+    return [{ id, title: tr || s.title, titleLang: tr ? 'en' : 'ru', sec, course: sec?.course ?? id.split('/')[0]! }];
   });
   const groups = m.courses.map((c) => ({ slug: c.slug, list: articles.filter((a) => a.course === c.slug).sort((a, b) => (a.sec?.n ?? 0) - (b.sec?.n ?? 0)) })).filter((g) => g.list.length);
   return (
@@ -66,30 +61,15 @@ function Articles() {
         const ru = lang !== 'ru' && !cm.translated;
         return (
           <details key={g.slug} className="libgroup">
-            <summary><span {...(ru ? { lang: 'ru' } : {})}>{cm.text.title}</span><span className="mut small tabnum">{t('lib.openCount', { n: g.list.filter((a) => a.open).length, total: g.list.length })}</span></summary>
-            {g.list.map((a) => a.open ? (
+            <summary><span {...(ru ? { lang: 'ru' } : {})}>{cm.text.title}</span><span className="mut small tabnum">{g.list.length}</span></summary>
+            {g.list.map((a) => (
               <a key={a.id} className="libitem" href={href.book(a.id)}><span lang={a.titleLang}>{a.title}</span><span aria-hidden="true">›</span></a>
-            ) : (
-              <details key={a.id} className="liblocked">
-                <summary className="libitem"><span lang={a.titleLang}>{a.title}</span><IconLock size={18} /></summary>
-                <ArticleLock section={a.sec!} course={cm.text.title} shut={!openCourses(m.courses, p).has(a.sec!.course)} />
-              </details>
             ))}
           </details>
         );
       })}
       <p className="center"><a className="small" href={href.allSources}>{t('lib.allSources', { n: m.sources.length })}</a></p>
     </Page>
-  );
-}
-
-function ArticleLock({ section, course, shut }: { section: { course: string; unit: string; n: number }; course: string; shut: boolean }) {
-  const { t } = useT();
-  return (
-    <div className="lockbox">
-      <p>{t('article.locked', { n: section.n, course })}</p>
-      {shut ? <p className="small mut">{t('modules.locked')}</p> : <a className="btn" href={href.course(section.course, section.unit)}>{t('article.toSection')}</a>}
-    </div>
   );
 }
 
@@ -128,24 +108,12 @@ function AllSources({ source }: { source?: string }) {
 
 export function ArticlePage({ id }: { id: string }) {
   const { t, lang } = useT();
-  const p = useProgress();
-  const unlockAll = useUnlockAll();
   const man = useAsync(loadManifest, []);
-  const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const text = useAsync(() => loadArticle(id, lang), [id, lang]);
   const back = { to: href.library(), label: t('lib.title') };
   if (man.state === 'loading' || text.state === 'loading') return <Page back={back}><Loading /></Page>;
   if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
   const title = (text.state === 'ready' ? text.value.title : null) ?? man.value.sources.find((s) => s.library_book_id === id)?.title ?? id;
-  const section = man.value.legacyBooks[id];
-  if (!unlockAll && !articleOpen(section, p)) {
-    const c = man.value.courses.find((x) => x.slug === section!.course)!;
-    return (
-      <Page title={title} back={back}>
-        <ArticleLock section={section!} course={locCourseMeta(c, lm.state === 'ready' ? lm.value : null).text.title} shut={!openCourses(man.value.courses, p).has(c.slug)} />
-      </Page>
-    );
-  }
   if (text.state === 'error') return <Page back={back}><ErrorBox message={text.message} /></Page>;
   return (
     <Page title={title} back={back}>

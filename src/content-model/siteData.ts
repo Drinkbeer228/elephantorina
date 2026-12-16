@@ -27,7 +27,7 @@ export interface SiteLesson {
   exercises: Exercise[];
   terms: Term[];
 }
-export interface SiteUnit { id: string; title: string; library_book_id?: string; lessons: SiteLesson[] }
+export interface SiteUnit { id: string; title: string; library_book_id?: string; source_ids: string[]; lessons: SiteLesson[] }
 export interface SiteCourse {
   id: string; slug: string; title: string; subtitle?: string; discipline?: string; level: Course['level'];
   biome?: BiomeTemplate;
@@ -79,6 +79,7 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
   for (const c of set.courses) {
     let units: SiteUnit[] = c.units.map((u) => ({
       id: u.id, title: u.title, ...(u.library_book_id ? { library_book_id: u.library_book_id } : {}),
+      source_ids: u.source_ids ? [...u.source_ids] : [],
       // Урок без карточек, терминов и подтверждённых заданий проходить нечем — в сайт он не идёт.
       lessons: u.lessons.flatMap((l) => {
         const review = l.review ?? c.review;

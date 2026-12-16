@@ -1,9 +1,8 @@
 import { useT } from './i18n';
-import { IconLock, IconMoon, IconSettings, IconSoundOff, IconSoundOn, IconSun, IconUnlock } from './icons';
+import { IconMoon, IconSettings, IconSoundOff, IconSoundOn, IconSun } from './icons';
 import { href, type Route } from './logic';
 import { setSoundEnabled, useSoundEnabled } from './sound';
 import { setTheme, useTheme } from './theme';
-import { setUnlockAll, useUnlockAll } from './unlockAll';
 
 export function SoundButton() {
   const { t } = useT();
@@ -37,25 +36,6 @@ export function ThemeButton() {
       title={isDark ? t('theme.toLight') : t('theme.toDark')}
     >
       {isDark ? <IconSun size={18} /> : <IconMoon size={18} />}
-    </button>
-  );
-}
-
-export function UnlockAllButton() {
-  const { t } = useT();
-  const unlockAll = useUnlockAll();
-  if (!import.meta.env.DEV) return null;
-  const label = unlockAll ? t('dev.unlockAll.on') : t('dev.unlockAll.off');
-  return (
-    <button
-      type="button"
-      className={`chip soundbtn${unlockAll ? ' on' : ''}`}
-      onClick={() => setUnlockAll(!unlockAll)}
-      aria-label={label}
-      aria-pressed={unlockAll}
-      title={label}
-    >
-      {unlockAll ? <IconUnlock size={18} /> : <IconLock size={18} />}
     </button>
   );
 }

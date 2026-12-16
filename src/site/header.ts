@@ -55,14 +55,7 @@ export function unitProgress(
   };
 }
 
-/** Открытые модули: первый, те, где уже есть пройденные уроки, и следующий за пройденным целиком. */
-export function openCourses(courses: Pick<ManifestCourse, 'slug' | 'lessons' | 'lesson_ids'>[], progress: Progress): Set<string> {
-  const open = new Set<string>();
-  let prevDone = true;
-  for (const c of courses) {
-    const { done, total } = courseProgress(c, progress);
-    if (prevDone || done > 0) open.add(c.slug);
-    prevDone = done >= total;
-  }
-  return open;
+/** Все опубликованные модули (курсы) открыты сразу без блокировки предыдущими модулями. */
+export function openCourses(courses: Pick<ManifestCourse, 'slug' | 'lessons' | 'lesson_ids'>[], _progress: Progress): Set<string> {
+  return new Set(courses.map((c) => c.slug));
 }

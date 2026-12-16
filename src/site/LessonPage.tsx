@@ -4,7 +4,6 @@ import { buildSortDemoRuntime } from '../content-model/sortDemoFixture';
 import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
-import { openCourses } from './header';
 import { useT, type Key, type Lang } from './i18n';
 import { hash, href, interleave, optionOrder, reviewPool, termPairRounds, termQuestions, unlockedLessons, type TermPair } from './logic';
 import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle, type Loc, type LocExercise } from './localize';
@@ -12,13 +11,12 @@ import { SortExerciseView } from './SortExerciseView';
 import { Markup } from './md';
 import { playBad, playFinish, playFlip, playOk, playTap } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
-import { completeLesson, completeReviewSession, dayKey, dueForReview, recordAnswer, articleOpen, visitLesson } from './store';
+import { completeLesson, completeReviewSession, dayKey, dueForReview, recordAnswer, visitLesson } from './store';
 import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Confetti, StarBurst } from './fx';
 import { IconCheck, IconCross, IconNotes, Mascot, Stars5 } from './icons';
 import { REVIEW_PREFIX } from './Path';
 import { computeNewlyUnlockedNodeIds, enqueueUnlockedNodes } from './nodeUnlock';
-import { isCourseUnlockedView, isLessonUnlockedView, useUnlockAll } from './unlockAll';
 
 interface Opt { text: string; correct: boolean; note?: string | null }
 interface Item {
@@ -94,9 +92,10 @@ function buildSteps(lesson: SiteLesson, course: SiteCourse, ov: CourseOverlay | 
 const REVIEW_SIZE = 8;
 const REVIEW_SESSION_SIZE = 10;
 
-/** Урок «Повторение раздела»: до 8 заданий из пройденных уроков раздела; набор меняется каждый день. */
+/** Урок «Повторение раздела»: приоритетно из пройденных уроков раздела, иначе из всех уроков раздела; набор меняется каждый день. */
 function reviewLesson(unit: SiteCourse['units'][number], day: string): SiteLesson {
-  const picked = reviewPool(unit, (id) => !!getProgress().lessons[id]?.done, day, REVIEW_SIZE);
+  const donePicked = reviewPool(unit, (id) => !!getProgress().lessons[id]?.done, day, REVIEW_SIZE);
+  const picked = donePicked.length > 0 ? donePicked : reviewPool(unit, () => true, day, REVIEW_SIZE);
   const status = picked.length && picked.every((e) => shownStatus(e.review) !== 'draft') ? 'editorial' : 'draft';
   return { id: `${REVIEW_PREFIX}${unit.id}`, title: '', status, review: { status: 'draft' }, cards: [], source_ids: [], legacy_lesson_ids: [], exercises: picked, terms: [] };
 }
@@ -107,8 +106,6 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
   // Курс, которого нет в каталоге (скрыт: нет доступных уроков), не грузим: файла нет, и вместо ошибки показываем «урок не найден».
   const course = useAsync(async () => ((await loadManifest()).courses.some((c) => c.slug === courseSlug) ? loadCourse(courseSlug) : null), [courseSlug]);
   const manifest = useAsync(loadManifest, []);
-  const progress = useProgress();
-  const unlockAll = useUnlockAll();
   const overlay = useAsync(() => loadLangCourse(lang, courseSlug), [lang, courseSlug]);
   if (course.state === 'loading' || manifest.state === 'loading' || overlay.state === 'loading') return <Page><Loading what="lesson" /></Page>;
   if (course.state === 'error') return <Page><ErrorBox message={course.message} /></Page>;
@@ -118,11 +115,6 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
   const unit = isReview ? course.value.units.find((u) => `${REVIEW_PREFIX}${u.id}` === lessonId) : course.value.units.find((u) => u.lessons.some((l) => l.id === lessonId));
   const lesson = isReview && unit ? reviewLesson(unit, dayKey(new Date())) : unit?.lessons.find((l) => l.id === lessonId);
   if (!unit || !lesson) return <NotFound slug={courseSlug} />;
-  if (!isCourseUnlockedView(openCourses(manifest.value.courses, progress), courseSlug, unlockAll)) return <LockedLesson slug={courseSlug} />;
-  if (!isReview) {
-    const { open, next } = unlockedLessons(course.value, (id) => !!progress.lessons[id]?.done);
-    if (!isLessonUnlockedView(open, lesson.id, unlockAll)) return <LockedLesson slug={courseSlug} next={next} />;
-  }
   return <Runner key={`${lesson.id}:${lang}:${retryKey}`} course={course.value} lesson={lesson} unitId={unit.id} manifest={manifest.value} ov={overlay.state === 'ready' ? overlay.value : null} lang={lang} review={isReview} onRetry={() => setRetryKey((k) => k + 1)} />;
 }
 
@@ -144,16 +136,6 @@ export function SortDemoLessonPage() {
       demo
       onRetry={() => setRetryKey((k) => k + 1)}
     />
-  );
-}
-
-function LockedLesson({ slug, next }: { slug: string; next?: string }) {
-  const { t } = useT();
-  return (
-    <Page back={{ to: href.course(slug), label: t('lesson.openCourse') }}>
-      <div className="state">{t('lesson.locked')}</div>
-      {next && <div className="center"><a className="btn" href={href.lesson(slug, next)}>{t('path.goCurrent')}</a></div>}
-    </Page>
   );
 }
 
@@ -189,9 +171,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const [run, setRun] = useState(0);
   const [bestRun, setBestRun] = useState(0);
   const all = useMemo(() => [...steps, ...extra], [steps, extra]);
-  /** Статья раздела уже была открыта на входе в урок — тогда в конце о ней не объявляем. */
-  const article = review ? undefined : course.units.find((u) => u.id === unitId)?.library_book_id;
-  const [wasOpen] = useState(() => !article || articleOpen(manifest.legacyBooks[article], getProgress()));
   // Выход из урока — только с подтверждением (✕, ссылки внутри урока, кнопка «назад» браузера, закрытие страницы).
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
   const exitTo = demo ? href.home : href.course(course.slug, unitId);
@@ -343,14 +322,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
             <div className="endstats">
               <div className={`es pct${wrong ? '' : ' full'}`}><b>{t('end.scorePct')}</b><span className="tabnum">{pct}%</span></div>
               <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span><Stars5 value={(ok / total) * 5} size={18} /></span></div>
-            </div>
-          )}
-          {article && !wasOpen && articleOpen(manifest.legacyBooks[article], progress) && (
-            <div className="endcards">
-              <a className="newarticle" href={href.book(article)}>
-                <b>{t('end.article')}</b>
-                <span lang="ru">{manifest.sources.find((s) => s.library_book_id === article)?.title}</span>
-              </a>
             </div>
           )}
           {total > 0 ? <p>{t('end.result', { ok, total })} {wrong && !demo ? t('end.mistakes') : wrong ? '' : t('end.clean')}</p> : <p>{t('end.read')}</p>}

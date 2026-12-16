@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildBundle } from './bundle';
+import { buildSiteData } from './siteData';
 import { checkCase, checkChoice, checkSort, lengthCue } from './quality';
 import { SORT_DEMO_CONTENT_SET, SORT_DEMO_EXERCISE } from './sortDemoFixture';
 import { validateContent } from './validate';
@@ -174,4 +175,45 @@ test('упражнение sort: проверки категорий, карто
     cards: SORT_DEMO_EXERCISE.cards.map((c, i) => (i === 0 ? { ...c, secret_hint: 'x' } : c)),
   } as unknown as Exercise;
   assert.ok(codes(set([sneaky]), 'error').includes('unknown_key'));
+});
+
+test('раздел может ссылаться на источники (unit.source_ids); несуществующий источник — ошибка', () => {
+  const ex = choice();
+  const mkCourse = (unitSourceIds: string[]) => ({
+    id: 'crs:a',
+    title: 'A',
+    level: 'beginner' as const,
+    sources: [{ source_id: 'src:t/a', role: 'required' as const }],
+    units: [
+      {
+        id: 'unit:1',
+        title: 'U',
+        source_ids: unitSourceIds,
+        lessons: [
+          {
+            id: 'lsn:1',
+            title: 'L',
+            intro_cards: [{ heading: 'H', body: 'B' }],
+            source_ids: ['src:t/a'],
+            exercise_ids: [ex.id],
+            review: { status: 'verified' as const, level: 'editorial' as const, reviewer: 'я', reviewed_at: '2026-12-02' },
+          },
+          {
+            id: 'lsn:draft',
+            title: 'D',
+            intro_cards: [{ heading: 'H', body: 'B' }],
+            source_ids: ['src:t/a'],
+            exercise_ids: [ex.id],
+            review: { status: 'draft' as const },
+          },
+        ],
+      },
+    ],
+    review: { status: 'verified' as const, level: 'editorial' as const, reviewer: 'я', reviewed_at: '2026-12-02' },
+  });
+  assert.deepEqual(codes(set([ex], { courses: [mkCourse(['src:t/a'])] }), 'error'), []);
+  assert.ok(codes(set([ex], { courses: [mkCourse(['src:missing'])] }), 'error').includes('source_missing'));
+  const site = buildSiteData(set([ex], { courses: [mkCourse(['src:t/a'])] }), 'v');
+  assert.deepEqual(site.courses.a!.units[0]!.source_ids, ['src:t/a']);
+  assert.deepEqual(site.courses.a!.units[0]!.lessons.map((l) => l.id), ['lsn:1']);
 });

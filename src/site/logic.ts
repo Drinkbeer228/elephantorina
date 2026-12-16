@@ -2,23 +2,22 @@
 import type { Exercise, Term } from '../content-model/types';
 
 /**
- * Какие уроки курса открыты. Уроки идут по порядку пути: открыты все пройденные и первый непройденный,
- * остальные закрыты, пока не пройден предыдущий. Повторения разделов в порядок не входят и не блокируют путь.
+ * Все опубликованные уроки курса открыты сразу; `next` по-прежнему указывает на первый
+ * непройденный урок для автопрокрутки и позиции Болюса.
  */
 export function unlockedLessons(course: { units: { lessons: { id: string }[] }[] }, isDone: (lessonId: string) => boolean): { open: Set<string>; next: string | undefined } {
   const open = new Set<string>();
   let next: string | undefined;
   for (const l of course.units.flatMap((u) => u.lessons)) {
-    if (isDone(l.id)) { open.add(l.id); continue; }
-    if (next === undefined) { next = l.id; open.add(l.id); }
+    open.add(l.id);
+    if (!isDone(l.id) && next === undefined) next = l.id;
   }
   return { open, next };
 }
 
-/** Дошёл ли ученик до раздела: открыт хотя бы один его урок. */
-export function unitReached(course: { units: { id: string; lessons: { id: string }[] }[] }, unitId: string, isDone: (lessonId: string) => boolean): boolean {
-  const { open } = unlockedLessons(course, isDone);
-  return !!course.units.find((u) => u.id === unitId)?.lessons.some((l) => open.has(l.id));
+/** Все существующие опубликованные разделы курса открыты сразу. */
+export function unitReached(course: { units: { id: string; lessons: { id: string }[] }[] }, unitId: string, _isDone: (lessonId: string) => boolean): boolean {
+  return !!course.units.find((u) => u.id === unitId)?.lessons.length;
 }
 
 export function hash(s: string): number {

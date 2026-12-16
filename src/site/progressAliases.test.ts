@@ -218,17 +218,16 @@ test('16. прогресс старого приложения: порядок �
   assert.equal(a.ex['ex:new-1'].c, 'new-course');
 });
 
-test('17. после слияния «островки» пройденного не открывают следующий курс раньше времени', () => {
+test('17. после слияния все курсы и уроки открыты, а next указывает на первый непройденный', () => {
   const courses = [{ slug: 'new-course', lessons: 3, lesson_ids: ['lsn:new-r', 'lsn:new-x', 'lsn:new-n'] }, { slug: 'next', lessons: 1, lesson_ids: ['lsn:next-1'] }];
   const r = norm(prog({ lessons: { 'lsn:old-r': L(true, 90, 1) } }));
-  assert.deepEqual([...openCourses(courses, r)].sort(), ['new-course']);
+  assert.deepEqual([...openCourses(courses, r)].sort(), ['new-course', 'next']);
   const course = { units: [{ lessons: [{ id: 'lsn:new-r' }, { id: 'lsn:new-x' }, { id: 'lsn:new-n' }] }] };
   const { open, next } = unlockedLessons(course, (id) => !!r.lessons[id]?.done);
-  assert.deepEqual([...open], ['lsn:new-r', 'lsn:new-x']);
+  assert.deepEqual([...open], ['lsn:new-r', 'lsn:new-x', 'lsn:new-n']);
   assert.equal(next, 'lsn:new-x');
-  // пройдена только середина (остальное не пройдено): следующий курс по-прежнему закрыт
   const island = norm(prog({ lessons: { 'lsn:old-r': L(false, 0, 2) } }));
-  assert.deepEqual([...openCourses(courses, island)], ['new-course']);
+  assert.deepEqual([...openCourses(courses, island)].sort(), ['new-course', 'next']);
 });
 
 const LIVE: LiveIds = {

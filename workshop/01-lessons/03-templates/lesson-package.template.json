@@ -2,7 +2,10 @@
   "placement": {
     "course_id": "crs:slonovedenie",
     "unit_id": "unit:slon-1",
-    "after_lesson_id": "lsn:slon-1-4"
+    "after_lesson_id": "lsn:slon-1-4",
+    "unit_source_ids": [
+      "src:example-paper-2021"
+    ]
   },
   "lesson": {
     "id": "lsn:slon-1-99",

@@ -1,10 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { ShownStatus, SiteSource, StatusCounts } from '../content-model/siteData';
-import { loadManifest, useAsync } from './data';
 import { href } from './logic';
-import { useProgress } from './state';
-import { articleOpen } from './store';
 import { LANGS, setLang, useT, type Lang } from './i18n';
 
 export function StatusBadge({ status, small }: { status: ShownStatus; small?: boolean }) {
@@ -91,20 +88,17 @@ export function Sheet({ title, onClose, children, wide }: { title: string; onClo
 
 function SourceInfo({ source }: { source: SiteSource }) {
   const { t } = useT();
-  const p = useProgress();
-  const man = useAsync(loadManifest, []);
   const book = source.library_book_id;
   const external = source.url && /^https?:/.test(source.url) ? source.url : source.doi ? `https://doi.org/${source.doi}` : undefined;
-  // Из урока по ссылке не уходим: статью можно будет открыть в библиотеке.
+  // Из урока по ссылке не уходим: статью можно открыть в библиотеке.
   const inLesson = /^#\/(lesson|review\/session)/.test(window.location.hash);
-  const open = !!book && man.state === 'ready' && articleOpen(man.value.legacyBooks[book], p);
   return (
     <>
       <p {...(book ? { lang: 'ru' } : {})}><b>{source.title}</b></p>
       {(source.authors?.length || source.year) && <p className="mut">{[source.authors?.join(', '), source.year].filter(Boolean).join(' · ')}</p>}
       {external && <p><a className="btn alt" href={external} target="_blank" rel="noreferrer">{source.doi ? `DOI: ${source.doi}` : t('lib.read')}</a></p>}
       {book && !inLesson && <p><a className="btn alt" href={href.book(book)}>{t('sheet.article')}</a></p>}
-      {book && inLesson && <p className="mut small">{t(open ? 'sheet.inLibrary' : 'sheet.locked')}</p>}
+      {book && inLesson && <p className="mut small">{t('sheet.inLibrary')}</p>}
     </>
   );
 }

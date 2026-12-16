@@ -19,11 +19,11 @@ describe('review flow', () => {
     assert.equal(p.lessons['review:u1']?.best, 60);
   });
 
-  it('review:uX не входит в порядок открытия уроков и не открывает следующий раздел', () => {
+  it('review:uX не мешает вычислению следующего непройденного урока, а все уроки открыты сразу', () => {
     const done = (id: string) => id === 'l1.1.1' || id === 'review:u1';
     const { open, next } = unlockedLessons(course, done);
     assert.equal(next, 'l1.1.2');
     assert.ok(open.has('l1.1.2'));
-    assert.ok(!open.has('l1.2.1'));
+    assert.ok(open.has('l1.2.1'));
   });
 });

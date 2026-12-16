@@ -204,6 +204,8 @@ export interface Unit {
   title: string;
   /** id книги каталога, если раздел собран по одной книге. */
   library_book_id?: string;
+  /** Научные источники и статьи библиотеки, привязанные к этому разделу/уровню. */
+  source_ids?: string[];
   lessons: Lesson[];
 }
 

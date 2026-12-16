@@ -18,33 +18,18 @@ function done(...ids: string[]): Progress {
 }
 const open = (p: Progress) => [...openCourses(courses, p)].sort();
 
-test('openCourses: без прогресса открыт только первый модуль', () => {
-  assert.deepEqual(open(emptyProgress()), ['a']);
+test('openCourses: без прогресса открыты все опубликованные курсы', () => {
+  assert.deepEqual(open(emptyProgress()), ['a', 'b', 'd']);
 });
 
-test('openCourses: следующий модуль не открывается, пока предыдущий пройден не целиком', () => {
-  assert.deepEqual(open(done('a1')), ['a']);
-  assert.deepEqual(open(done('a1', 'a2')), ['a']);
-});
-
-test('openCourses: следующий модуль открывается, когда предыдущий пройден целиком', () => {
-  assert.deepEqual(open(done('a1', 'a2', 'a3')), ['a', 'b']);
-});
-
-test('openCourses: пройденные «островки» в середине модуля не открывают следующий', () => {
-  // пройдены первый и последний, средний пропущен: модуль не пройден целиком
-  assert.deepEqual(open(done('a1', 'a3')), ['a']);
-  assert.deepEqual(open(done('a2')), ['a']);
-});
-
-test('openCourses: модуль с уже пройденным уроком остаётся открытым (старые сохранения), но следующий за ним не открывается', () => {
-  assert.deepEqual(open(done('b1')), ['a', 'b']);
-});
-
-test('openCourses: цепочка: после целиком пройденных первых модулей открыт третий', () => {
+test('openCourses: при частичном, полном или стороннем прогрессе все опубликованные курсы остаются открытыми', () => {
+  assert.deepEqual(open(done('a1')), ['a', 'b', 'd']);
+  assert.deepEqual(open(done('a1', 'a3')), ['a', 'b', 'd']);
+  assert.deepEqual(open(done('b1')), ['a', 'b', 'd']);
   assert.deepEqual(open(done('a1', 'a2', 'a3', 'b1', 'b2')), ['a', 'b', 'd']);
+  assert.deepEqual(open(done('x1', 'x2', 'x3')), ['a', 'b', 'd']);
 });
 
-test('openCourses: id из чужих или удалённых уроков прогресс модуля не увеличивают', () => {
-  assert.deepEqual(open(done('x1', 'x2', 'x3')), ['a']);
+test('openCourses: пустой список курсов даёт пустое множество', () => {
+  assert.deepEqual([...openCourses([], emptyProgress())], []);
 });

@@ -11,6 +11,7 @@ import {
   computeNewlyUnlockedNodeIds,
   consumePendingUnlocks,
   enqueueUnlockedNodes,
+  getUnlockedNodeIds,
   sproutCascadeDurationMs,
 } from './nodeUnlock';
 
@@ -48,30 +49,15 @@ function makeCourse(): SiteCourse {
 }
 
 describe('nodeUnlock', () => {
-  it('detects the newly unlocked next lesson on first completion', () => {
+  it('treats all published lessons and unit review nodes as immediately open without progress gates', () => {
     const course = makeCourse();
     const p0 = emptyProgress();
-    const p1 = completeLesson(p0, 'l1', course.slug, 100);
-    assert.deepEqual(computeNewlyUnlockedNodeIds(course, p0, p1), ['l2']);
-  });
+    assert.deepEqual(getUnlockedNodeIds(course, p0), ['l1', 'l2', 'review:u1', 'l3']);
 
-  it('detects cascade when completing a lesson unlocks both a review node and the next unit lesson', () => {
-    const course = makeCourse();
-    const p1 = completeLesson(emptyProgress(), 'l1', course.slug, 100);
+    const p1 = completeLesson(p0, 'l1', course.slug, 100);
     const p2 = completeLesson(p1, 'l2', course.slug, 100);
-    // Completing l2 crosses REVIEW_MIN (3 exercises in u1) AND opens l3 in u2
-    assert.deepEqual(computeNewlyUnlockedNodeIds(course, p1, p2), ['review:u1', 'l3']);
-  });
-
-  it('returns empty when replaying an already completed lesson or failing a lesson', () => {
-    const course = makeCourse();
-    const p0 = emptyProgress();
-    const failed = completeLesson(p0, 'l1', course.slug, 10);
-    assert.deepEqual(computeNewlyUnlockedNodeIds(course, p0, failed), []);
-
-    const p1 = completeLesson(p0, 'l1', course.slug, 100);
-    const replayed = completeLesson(p1, 'l1', course.slug, 100);
-    assert.deepEqual(computeNewlyUnlockedNodeIds(course, p1, replayed), []);
+    assert.deepEqual(computeNewlyUnlockedNodeIds(course, p0, p1), []);
+    assert.deepEqual(computeNewlyUnlockedNodeIds(course, p1, p2), []);
   });
 
   it('builds deterministic cascade delays (60–80ms stagger) and disables under reduced motion', () => {

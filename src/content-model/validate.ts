@@ -27,7 +27,7 @@ const KEYS = {
   ref: ['source_id', 'section', 'anchor', 'citation_text', 'basis', 'evidence_note', 'verified'],
   review: ['status', 'level', 'reviewer', 'reviewed_at', 'notes'],
   course: ['id', 'title', 'subtitle', 'discipline', 'level', 'sources', 'units', 'review'],
-  unit: ['id', 'title', 'library_book_id', 'lessons'],
+  unit: ['id', 'title', 'library_book_id', 'source_ids', 'lessons'],
   lesson: ['id', 'title', 'auto_title', 'review', 'origin', 'legacy_lesson_ids', 'intro_cards', 'source_ids', 'exercise_ids', 'exercise_support', 'interleave', 'term_ids'],
   introCard: ['heading', 'body', 'images', 'image_brief', 'legacy_id'],
   taughtRef: ['card', 'quote', 'card_id'],
@@ -159,8 +159,15 @@ export function validateContent(set: ContentSet): Finding[] {
     unknownKeys(c, KEYS.course, cw, out);
     for (const s of c.sources) if (!sourceIds.has(s.source_id)) out.push(f('error', 'source_missing', cw, `источника «${s.source_id}» нет`));
     for (const u of c.units) {
-      claim(u.id, `${cw}/${u.id}`);
-      unknownKeys(u, KEYS.unit, `${cw}/${u.id}`, out);
+      const uw = `${cw}/${u.id}`;
+      claim(u.id, uw);
+      unknownKeys(u, KEYS.unit, uw, out);
+      if (u.source_ids !== undefined && !Array.isArray(u.source_ids)) {
+        out.push(f('error', 'unit_source_ids', uw, 'поле source_ids раздела должно быть массивом'));
+      }
+      for (const sid of Array.isArray(u.source_ids) ? u.source_ids : []) {
+        if (!sourceIds.has(sid)) out.push(f('error', 'source_missing', uw, `источника «${sid}» нет в sources.json`));
+      }
       for (const l of u.lessons) {
         const lw = `${cw}/${l.id}`;
         claim(l.id, lw);

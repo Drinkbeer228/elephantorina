@@ -146,6 +146,17 @@
           "id": "unit:veterinary/chemical-immobilization-and-anesthesia",
           "title": "Клиническая анестезиология и полевая",
           "library_book_id": "veterinary/chemical-immobilization-and-anesthesia",
+          "source_ids": [
+            "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+            "src:vet/fowler-mikota-2006-bms",
+            "src:vet/west-2014-ch51",
+            "src:vet/fowler-zawm-ch53",
+            "src:guide/eaza-2020-bpg",
+            "src:vet/leung-2021-peep",
+            "src:osofsky-1997",
+            "src:jansson-2021",
+            "src:stegmann-1999"
+          ],
           "lessons": [
             {
               "id": "lsn:vet-anesthesia-1",
@@ -317,6 +328,26 @@
           "id": "unit:veterinary/eehv-endotheliotropic-herpesvirus-protocols",
           "title": "Клиническая вирусология, патогенез",
           "library_book_id": "veterinary/eehv-endotheliotropic-herpesvirus-protocols",
+          "source_ids": [
+            "src:elephantology/veterinary/eehv-endotheliotropic-herpesvirus-protocols",
+            "src:elephantology/genomics/mhc-immunogenomics-and-eehv-resistance",
+            "src:guide/woah-2021-eehv",
+            "src:vet/karikalan-2025-eehv",
+            "src:vet/alkausar-2024-eehv",
+            "src:vet/long-2016-eehv",
+            "src:vet/houston-zoo-eehv-2020",
+            "src:vet/hsu-2024-seroprevalence",
+            "src:guide/eaza-2020-bpg",
+            "src:vet/fowler-mikota-2006-bms",
+            "src:richman-2014",
+            "src:guntawang-2021",
+            "src:kochagul-2018",
+            "src:oo-2020",
+            "src:hardman-2012",
+            "src:bauer-2018",
+            "src:hoornweg-2024",
+            "src:watts-2024"
+          ],
           "lessons": [
             {
               "id": "lsn:vet-eehv-5",
@@ -1194,6 +1225,15 @@
           "id": "unit:veterinary/elephant-neonatology-and-calves",
           "title": "Клиническая неонатология и интенсивная",
           "library_book_id": "veterinary/elephant-neonatology-and-calves",
+          "source_ids": [
+            "src:elephantology/veterinary/elephant-neonatology-and-calves",
+            "src:guide/eci-2024-orphans",
+            "src:vet/takehana-2020-orphan",
+            "src:vet/fowler-mikota-2006-bms",
+            "src:guide/eaza-2020-bpg",
+            "src:guide/woah-2021-eehv",
+            "src:vet/karikalan-2025-eehv"
+          ],
           "lessons": [
             {
               "id": "lsn:vet-orphans-4",
@@ -1289,6 +1329,14 @@
           "id": "unit:veterinary/gastrointestinal-physiology-and-colic",
           "title": "Физиология пищеварения, ферментация",
           "library_book_id": "veterinary/gastrointestinal-physiology-and-colic",
+          "source_ids": [
+            "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+            "src:elephantology/anatomy/digestive-system-macroanatomy-and-vascularization",
+            "src:vet/teodoro-2023-sand",
+            "src:vet/fowler-mikota-2006-bms",
+            "src:vet/fowler-zawm-ch53",
+            "src:guide/eaza-2020-bpg"
+          ],
           "lessons": [
             {
               "id": "lsn:vet-colic-3",
@@ -1382,6 +1430,17 @@
         {
           "id": "unit:veterinary/podiatry-and-foot-care",
           "title": "Клиническая подология и уход за стопами",
+          "source_ids": [
+            "src:elephantology/veterinary/clinical-podiatry-and-foot-care",
+            "src:elephantology/anatomy/skeletal-system-appendicular-and-biomechanics",
+            "src:regnault-2017",
+            "src:hittmair-2000",
+            "src:weissengruber-2006",
+            "src:vet/fowler-mikota-2006-bms",
+            "src:vet/fowler-zawm-ch53",
+            "src:guide/eaza-2020-bpg",
+            "src:vet/steel-1885-manual"
+          ],
           "lessons": [
             {
               "id": "lsn:vet-podiatry-9",
@@ -1474,6 +1533,15 @@
         {
           "id": "unit:veterinary/welfare-and-protected-contact",
           "title": "Благополучие и защищённый контакт",
+          "source_ids": [
+            "src:elephantology/veterinary/clinical-welfare-and-protected-contact",
+            "src:clubb-2008",
+            "src:bansiddhi-2020",
+            "src:vanitha-2011",
+            "src:guide/eaza-2020-bpg",
+            "src:vet/fowler-mikota-2006-bms",
+            "src:vet/steel-1885-manual"
+          ],
           "lessons": [
             {
               "id": "lsn:vet-welfare-10",
@@ -1565,6 +1633,13 @@
         {
           "id": "unit:veterinary/transport-and-adaptation",
           "title": "Транспортировка и адаптация",
+          "source_ids": [
+            "src:elephantology/conservation/translocation-reintroduction-and-metapopulations",
+            "src:guide/eaza-2020-bpg",
+            "src:vet/fowler-mikota-2006-bms",
+            "src:guide/woah-2021-eehv",
+            "src:vet/steel-1885-manual"
+          ],
           "lessons": [
             {
               "id": "lsn:vet-transport-11",
@@ -1653,6 +1728,14 @@
         {
           "id": "unit:veterinary/health-monitoring-and-diagnostics",
           "title": "Мониторинг здоровья и диагностика",
+          "source_ids": [
+            "src:elephantology/veterinary/eehv-endotheliotropic-herpesvirus-protocols",
+            "src:guide/eaza-2020-bpg",
+            "src:vet/fowler-mikota-2006-bms",
+            "src:vet/takehana-2020-orphan",
+            "src:guide/woah-2021-eehv",
+            "src:hardman-2012"
+          ],
           "lessons": [
             {
               "id": "lsn:vet-monitoring-12",
@@ -1745,6 +1828,12 @@
         {
           "id": "unit:veterinary/quarantine-and-zoonoses",
           "title": "Карантин и профилактика зоонозов",
+          "source_ids": [
+            "src:guide/eaza-2020-bpg",
+            "src:guide/woah-2021-eehv",
+            "src:vet/fowler-mikota-2006-bms",
+            "src:vet/steel-1885-manual"
+          ],
           "lessons": [
             {
               "id": "lsn:vet-quarantine-13",
@@ -1845,6 +1934,14 @@
         {
           "id": "unit:veterinary/field-emergency-care",
           "title": "Неотложная помощь в поле",
+          "source_ids": [
+            "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+            "src:vet/west-2014-ch51",
+            "src:osofsky-1997",
+            "src:vet/fowler-mikota-2006-bms",
+            "src:guide/eaza-2020-bpg",
+            "src:guide/woah-2021-eehv"
+          ],
           "lessons": [
             {
               "id": "lsn:vet-emergency-14",

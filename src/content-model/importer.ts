@@ -32,6 +32,7 @@ const PLACEMENT_KEYS = new Set([
   'create_unit_title',
   'create_unit_title_en',
   'create_course',
+  'unit_source_ids',
 ]);
 
 export interface PackageCreateCourse {
@@ -51,6 +52,7 @@ export interface PackagePlacement {
   create_unit_title?: string;
   create_unit_title_en?: string;
   create_course?: PackageCreateCourse;
+  unit_source_ids?: string[];
 }
 
 export interface IncomingTranslation extends Omit<TranslationEntry, 'src_hash' | 'review'> {
@@ -78,6 +80,7 @@ export interface CliPlacementOverride {
   biome?: BiomeTemplate;
   level?: Course['level'];
   discipline?: string;
+  unitSourceIds?: string[];
 }
 
 export interface InboxPackageInput {
@@ -132,6 +135,7 @@ export interface PlannedPackageImport {
   terms: Term[];
   translations: TranslationEntry[];
   addedCourseSources: string[];
+  addedUnitSources: string[];
   images: PlannedImageCopy[];
   warnings: string[];
 }
@@ -364,6 +368,7 @@ interface ResolvedPlacementTarget {
   createUnitTitle?: string;
   createUnitTitleEn?: string;
   createCourse?: PackageCreateCourse;
+  unitSourceIds: string[];
 }
 
 function resolvePlacement(
@@ -407,6 +412,23 @@ function resolvePlacement(
         ...(override.discipline ? { discipline: override.discipline } : {}),
       }
     : pkgPlacement?.create_course;
+
+  if (pkgPlacement?.unit_source_ids !== undefined && !Array.isArray(pkgPlacement.unit_source_ids)) {
+    errors.push(`${pkgPath}: поле placement.unit_source_ids должно быть массивом строк (src:...)`);
+    return null;
+  }
+  const rawUnitSources = [
+    ...(Array.isArray(pkgPlacement?.unit_source_ids) ? pkgPlacement.unit_source_ids : []),
+    ...(override.unitSourceIds ?? []),
+  ];
+  const unitSourceIds: string[] = [];
+  for (const sid of rawUnitSources) {
+    if (typeof sid !== 'string' || !ID_RE.test(sid) || !sid.startsWith('src:')) {
+      errors.push(`${pkgPath}: некорректный unit source_id «${String(sid)}» (ожидается src:...)`);
+      return null;
+    }
+    if (!unitSourceIds.includes(sid)) unitSourceIds.push(sid);
+  }
 
   const isEnd = hasCliPosition ? override.end === true : pkgPlacement?.position === 'end' || Boolean(createUnitTitle || createCourse);
 
@@ -476,6 +498,7 @@ function resolvePlacement(
       createUnitTitle: createUnitTitle.trim(),
       ...(createUnitTitleEn ? { createUnitTitleEn } : {}),
       createCourse,
+      unitSourceIds,
     };
   }
 
@@ -493,6 +516,7 @@ function resolvePlacement(
       insertMode: 'end',
       createUnitTitle: createUnitTitle.trim(),
       ...(createUnitTitleEn ? { createUnitTitleEn } : {}),
+      unitSourceIds,
     };
   }
 
@@ -510,6 +534,7 @@ function resolvePlacement(
     unitId: unitId!,
     insertMode: isEnd ? 'end' : 'after',
     ...(afterLessonId ? { afterLessonId } : {}),
+    unitSourceIds,
   };
 }
 
@@ -830,6 +855,11 @@ export function planContentImport(
         errors.push(`${packagePath}: у урока «${lesson.id}» указан несуществующий source_id «${sid}» (сначала добавьте источник в content/sources.json)`);
       }
     }
+    for (const sid of placement?.unitSourceIds ?? []) {
+      if (!sourceIds.has(sid)) {
+        errors.push(`${packagePath}: у раздела «${placement?.unitId}» указан несуществующий unit source_id «${sid}» (сначала добавьте источник в content/sources.json)`);
+      }
+    }
 
     const targetCourseSlug = placement ? slugOfCourse(placement.courseId) : 'slonovedenie';
 
@@ -983,6 +1013,20 @@ export function planContentImport(
       }
     }
 
+    const addedUnitSources: string[] = [];
+    if (placement.unitSourceIds.length > 0) {
+      const curUnitSources = new Set(targetUnit.source_ids ?? []);
+      const merged = [...(targetUnit.source_ids ?? [])];
+      for (const sid of placement.unitSourceIds) {
+        if (!curUnitSources.has(sid)) {
+          curUnitSources.add(sid);
+          merged.push(sid);
+          addedUnitSources.push(sid);
+        }
+      }
+      if (merged.length > 0) targetUnit.source_ids = merged;
+    }
+
     const addedCourseSources: string[] = [];
     const existingCourseSources = new Set(course.sources.map((s) => s.source_id));
     for (const sid of lesson.source_ids ?? []) {
@@ -1024,6 +1068,7 @@ export function planContentImport(
       terms,
       translations: stampedTranslations,
       addedCourseSources,
+      addedUnitSources,
       images: plannedImages,
       warnings: pkgWarnings,
     });
