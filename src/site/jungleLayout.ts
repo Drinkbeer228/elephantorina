@@ -265,6 +265,7 @@ export function computeRiverPoints(
   biome: PathBiome = 'jungle',
   transitionStartY?: number,
   seps?: readonly JungleSepSpot[],
+  opts?: { startAtCenter?: boolean; endAtCenter?: boolean },
 ): Point2D[] {
   if (!nodes.length || width <= 0 || height <= 0) return [];
   const midX = width / 2;
@@ -306,7 +307,12 @@ export function computeRiverPoints(
   const pts: Point2D[] = [];
   const first = nodes[0]!;
   const firstRx = clamp(anchorX(first), 44, width - 44);
-  pts.push({ x: clamp(firstRx - 14, 44, width - 44), y: -16 });
+  if (opts?.startAtCenter) {
+    pts.push({ x: r(midX), y: -16 });
+    pts.push({ x: r(midX + (firstRx - midX) * 0.45), y: r(Math.max(12, first.y * 0.42)) });
+  } else {
+    pts.push({ x: clamp(firstRx - 14, 44, width - 44), y: -16 });
+  }
 
   for (let i = 0; i < nodes.length; i++) {
     const cur = nodes[i]!;
@@ -373,10 +379,12 @@ export function computeRiverPoints(
     const bias = last.bank === 'right' ? -1 : 1;
     const x1 = clamp(lastRx + bias * (isCompact ? 16 : 22), 52, width - 52);
     const x2 = clamp(midX + bias * (isCompact ? -10 : -14), 52, width - 52);
-    const x3 = clamp(midX + bias * (isCompact ? 12 : 18), 52, width - 52);
+    const x3 = opts?.endAtCenter ? r(midX) : clamp(midX + bias * (isCompact ? 12 : 18), 52, width - 52);
     pts.push({ x: r(x1), y: r(startY + span * 0.18) });
     pts.push({ x: r(x2), y: r(startY + span * 0.56) });
-    pts.push({ x: r(x3), y: height + 18 });
+    pts.push({ x: x3, y: height + 18 });
+  } else if (opts?.endAtCenter) {
+    pts.push({ x: r(midX), y: height + 18 });
   } else {
     pts.push({ x: clamp(lastRx + (last.bank === 'right' ? -14 : 14), 42, width - 42), y: height + 18 });
   }
@@ -1531,6 +1539,8 @@ export function buildRiverScene(params: {
   biome?: PathBiome;
   nextBiome?: PathBiome | null;
   transitionHeight?: number;
+  startAtCenter?: boolean;
+  endAtCenter?: boolean;
   nodes: readonly JungleNodeSpot[];
   seps: readonly JungleSepSpot[];
   width: number;
@@ -1542,6 +1552,8 @@ export function buildRiverScene(params: {
     biome = 'jungle',
     nextBiome = null,
     transitionHeight = 0,
+    startAtCenter = false,
+    endAtCenter = false,
     nodes,
     seps,
     width,
@@ -1555,13 +1567,16 @@ export function buildRiverScene(params: {
   const effTransH = hasTransition ? Math.min(transitionHeight, Math.max(0, height - lastNodeY - 40)) : 0;
   const transitionStartY = hasTransition && effTransH >= 120 ? height - effTransH : undefined;
 
-  const sig = `${biome}->${nextBiome ?? ''}:${effTransH}|${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.x ?? ''},${s.y},${s.crossingY ?? ''}`).join(';')}`;
+  const sig = `${biome}->${nextBiome ?? ''}:${effTransH}:${startAtCenter ? 1 : 0}${endAtCenter ? 1 : 0}|${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.x ?? ''},${s.y},${s.crossingY ?? ''}`).join(';')}`;
   const hit = riverSceneCache.get(courseSlug);
   if (hit && hit.key === sig) {
     return hit.scene;
   }
 
-  const riverPts = computeRiverPoints(nodes, width, height, biome, transitionStartY, seps);
+  const riverPts = computeRiverPoints(nodes, width, height, biome, transitionStartY, seps, {
+    startAtCenter,
+    endAtCenter,
+  });
   const riverPath = buildSmoothSvgPath(riverPts, 0.45);
   const banks = buildBankPolygons(riverPts, width, height, riverHalfWidth, biome);
   const crossings = findRiverCrossings(nodes, riverPts, seps);

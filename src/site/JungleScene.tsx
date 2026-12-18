@@ -24,6 +24,8 @@ export interface JungleSceneProps {
   width: number;
   height: number;
   topFade?: boolean;
+  startAtCenter?: boolean;
+  endAtCenter?: boolean;
 }
 
 /** Arched wooden plank footbridge with stone approaches, handrails, and hanging vines. */
@@ -426,6 +428,9 @@ export function JungleScene({
   units,
   width,
   height,
+  topFade = false,
+  startAtCenter = false,
+  endAtCenter = false,
 }: JungleSceneProps) {
   const uid = useId().replace(/:/g, '');
   const compact = width <= 520;
@@ -439,6 +444,8 @@ export function JungleScene({
       biome,
       nextBiome,
       transitionHeight,
+      startAtCenter,
+      endAtCenter,
       nodes,
       seps,
       width,
@@ -473,7 +480,7 @@ export function JungleScene({
       canopyNearL,
       canopyNearR,
     };
-  }, [slug, biome, nextBiome, transitionHeight, isSavanna, nodes, seps, width, height, riverHalfWidth, compact]);
+  }, [slug, biome, nextBiome, transitionHeight, startAtCenter, endAtCenter, isSavanna, nodes, seps, width, height, riverHalfWidth, compact]);
 
   if (!scene) return null;
 
@@ -789,11 +796,44 @@ export function JungleScene({
             <stop offset="91%" stopColor="var(--jf-canopy-sil)" stopOpacity="0" />
             <stop offset="100%" stopColor="var(--jf-canopy-sil)" stopOpacity={isSavanna ? '0.2' : '0.34'} />
           </linearGradient>
+          {hasTransition && (
+            <>
+              <linearGradient id={`${uid}-next-vignette`} x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="var(--jf-next-canopy-sil)" stopOpacity={targetBiome === 'savanna' ? '0.2' : '0.34'} />
+                <stop offset="9%" stopColor="var(--jf-next-canopy-sil)" stopOpacity="0" />
+                <stop offset="91%" stopColor="var(--jf-next-canopy-sil)" stopOpacity="0" />
+                <stop offset="100%" stopColor="var(--jf-next-canopy-sil)" stopOpacity={targetBiome === 'savanna' ? '0.2' : '0.34'} />
+              </linearGradient>
+              <linearGradient id={`${uid}-vig-fade`} gradientUnits="userSpaceOnUse" x1="0" y1={yGround0} x2="0" y2={yGround1}>
+                <stop offset="0%" stopColor="#000000" />
+                <stop offset="100%" stopColor="#ffffff" />
+              </linearGradient>
+              <mask id={`${uid}-next-vig-mask`} maskUnits="userSpaceOnUse" x="0" y={yGround0} width={width} height={Math.max(1, height - yGround0)}>
+                <rect x="0" y={yGround0} width={width} height={Math.max(1, yGround1 - yGround0)} fill={`url(#${uid}-vig-fade)`} />
+                <rect x="0" y={yGround1} width={width} height={Math.max(0, height - yGround1)} fill="#ffffff" />
+              </mask>
+            </>
+          )}
+          {topFade && !isSavanna && (
+            <>
+              <linearGradient id={`${uid}-top-canopy-grad`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="170">
+                <stop offset="0%" stopColor="#000000" />
+                <stop offset="55%" stopColor="#b0b0b0" />
+                <stop offset="100%" stopColor="#ffffff" />
+              </linearGradient>
+              <mask id={`${uid}-top-canopy-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={Math.min(height, 170)}>
+                <rect x="0" y="0" width={width} height={Math.min(height, 170)} fill={`url(#${uid}-top-canopy-grad)`} />
+              </mask>
+              <clipPath id={`${uid}-top-canopy-rest`}>
+                <rect x="0" y="169" width={width} height={Math.max(1, height - 169)} />
+              </clipPath>
+            </>
+          )}
           {units?.map((u, idx) => (
             <linearGradient key={u.id} id={`${uid}-utint-${idx}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={u.color} stopOpacity="0" />
-              <stop offset="14%" stopColor={u.color} stopOpacity="1" />
-              <stop offset="86%" stopColor={u.color} stopOpacity="1" />
+              <stop offset="30%" stopColor={u.color} stopOpacity="0.82" />
+              <stop offset="70%" stopColor={u.color} stopOpacity="0.82" />
               <stop offset="100%" stopColor={u.color} stopOpacity="0" />
             </linearGradient>
           ))}
@@ -864,7 +904,7 @@ export function JungleScene({
           </>
         )}
 
-        {/* 3-layer forest depth silhouettes flanking the jungle clearing (fade cleanly on biome boundary) */}
+        {/* 3-layer forest depth silhouettes flanking the jungle clearing (fade cleanly on biome boundaries) */}
         {!isSavanna && (
           hasTransition ? (
             <>
@@ -877,6 +917,25 @@ export function JungleScene({
                 <path d={scene.canopyNearR} fill="var(--jf-canopy-sil)" opacity="0.7" />
               </g>
               <g mask={`url(#${uid}-canopy-mask)`}>
+                <path d={scene.canopyFarL} fill="var(--jf-canopy-sil)" opacity="0.24" />
+                <path d={scene.canopyFarR} fill="var(--jf-canopy-sil)" opacity="0.24" />
+                <path d={scene.canopyMidL} fill="var(--jf-canopy-sil)" opacity="0.44" />
+                <path d={scene.canopyMidR} fill="var(--jf-canopy-sil)" opacity="0.44" />
+                <path d={scene.canopyNearL} fill="var(--jf-canopy-sil)" opacity="0.7" />
+                <path d={scene.canopyNearR} fill="var(--jf-canopy-sil)" opacity="0.7" />
+              </g>
+            </>
+          ) : topFade ? (
+            <>
+              <g mask={`url(#${uid}-top-canopy-mask)`}>
+                <path d={scene.canopyFarL} fill="var(--jf-canopy-sil)" opacity="0.24" />
+                <path d={scene.canopyFarR} fill="var(--jf-canopy-sil)" opacity="0.24" />
+                <path d={scene.canopyMidL} fill="var(--jf-canopy-sil)" opacity="0.44" />
+                <path d={scene.canopyMidR} fill="var(--jf-canopy-sil)" opacity="0.44" />
+                <path d={scene.canopyNearL} fill="var(--jf-canopy-sil)" opacity="0.7" />
+                <path d={scene.canopyNearR} fill="var(--jf-canopy-sil)" opacity="0.7" />
+              </g>
+              <g clipPath={`url(#${uid}-top-canopy-rest)`}>
                 <path d={scene.canopyFarL} fill="var(--jf-canopy-sil)" opacity="0.24" />
                 <path d={scene.canopyFarR} fill="var(--jf-canopy-sil)" opacity="0.24" />
                 <path d={scene.canopyMidL} fill="var(--jf-canopy-sil)" opacity="0.44" />
@@ -945,7 +1004,15 @@ export function JungleScene({
             </>
           )}
         </g>
-        <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-vignette)`} />
+        {hasTransition ? (
+          <>
+            <rect x="0" y="0" width={width} height={yGround0 + 1} fill={`url(#${uid}-vignette)`} />
+            <rect x="0" y={yGround0} width={width} height={Math.max(1, yGround1 - yGround0)} fill={`url(#${uid}-vignette)`} mask={`url(#${uid}-primary-mask)`} />
+            <rect x="0" y={yGround0} width={width} height={Math.max(1, height - yGround0)} fill={`url(#${uid}-next-vignette)`} mask={`url(#${uid}-next-vig-mask)`} />
+          </>
+        ) : (
+          <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-vignette)`} />
+        )}
 
         {/* Soft feathered vertical unit tint bands inside continuous module scene */}
         {units && units.length > 0 && (

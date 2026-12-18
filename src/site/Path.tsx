@@ -169,6 +169,7 @@ interface SharedBandProps {
   lang: 'ru' | 'en';
   t: ReturnType<typeof useT>['t'];
   overlays: Record<string, CourseOverlay | null>;
+  langManifest: Awaited<ReturnType<typeof loadLangManifest>> | null;
   open: string | null;
   setOpen: (id: string | null) => void;
   currentLessonId: string | undefined;
@@ -248,8 +249,10 @@ function renderPathNode({
         data-jungle-node={hasBiome ? n.id : undefined}
         data-bank={hasBiome ? (off >= 0 ? 'right' : 'left') : undefined}
         data-node-state={n.done ? 'done' : isCur ? 'current' : 'open'}
+        data-node-kind={nodeKindClass}
+        data-has-stars={showStars ? '1' : undefined}
         data-sprouting={sproutPlan ? '1' : undefined}
-        className={`nodebox${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}${sproutPlan ? ' sprouting' : ''}`}
+        className={`nodebox${isCur ? ' cur' : ''}${n.done ? ' is-done' : ''}${n.kind === 'review' ? ' is-review' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}${sproutPlan ? ' sprouting' : ''}`}
         style={nodeBoxStyle}
       >
         {nodeCast && (
@@ -338,6 +341,7 @@ function BiomeBandView({
   lang,
   t,
   overlays,
+  langManifest,
   open,
   setOpen,
   currentLessonId,
@@ -495,8 +499,22 @@ function BiomeBandView({
   }, [band.entries, castPlans, lang, overlays, t]);
 
   const crossTrailSegments = useMemo(() => {
-    if (metrics.width <= 0 || metrics.height <= 0 || metrics.nodes.length < 2) return [];
-    const segs: Array<{ key: string; d: string; done: boolean; toId: string; yMin: number; yMax: number }> = [];
+    if (metrics.width <= 0 || metrics.height <= 0 || metrics.nodes.length === 0) return [];
+    const segs: Array<{ key: string; d: string; done: boolean; toId: string; yMin: number; yMax: number; isBridge?: boolean }> = [];
+    const midX = Math.round((metrics.width / 2) * 10) / 10;
+    if (!isFirstBand) {
+      const first = metrics.nodes[0]!;
+      const midY = first.y / 2;
+      segs.push({
+        key: `lead->${first.id}`,
+        d: `M ${midX} 0 C ${midX} ${midY}, ${first.x} ${midY}, ${first.x} ${first.y}`,
+        done: first.done,
+        toId: first.id,
+        yMin: 0,
+        yMax: first.y + 10,
+        isBridge: true,
+      });
+    }
     for (let i = 0; i < metrics.nodes.length - 1; i++) {
       const a = metrics.nodes[i]!;
       const b = metrics.nodes[i + 1]!;
@@ -510,10 +528,25 @@ function BiomeBandView({
         yMax: Math.max(a.y, b.y) + 10,
       });
     }
+    if (!isLastBand || hasTransition) {
+      const last = metrics.nodes[metrics.nodes.length - 1]!;
+      const midY = (last.y + metrics.height) / 2;
+      segs.push({
+        key: `${last.id}->tail`,
+        d: `M ${last.x} ${last.y} C ${last.x} ${midY}, ${midX} ${midY}, ${midX} ${metrics.height}`,
+        done: last.done,
+        toId: last.id,
+        yMin: last.y - 10,
+        yMax: metrics.height,
+        isBridge: true,
+      });
+    }
     return segs;
-  }, [metrics]);
+  }, [metrics, isFirstBand, isLastBand, hasTransition]);
 
   let localCursor = 0;
+  const firstEntry = band.entries[0]!;
+  const firstCourseMeta = locCourseMeta(firstEntry.course, langManifest);
 
   return (
     <div
@@ -523,7 +556,7 @@ function BiomeBandView({
       data-next-biome={hasTransition ? band.nextBiome! : undefined}
     >
       <JungleScene
-        courseSlug={band.entries[0]?.course.slug ?? biome}
+        courseSlug={firstEntry.course.slug ?? biome}
         biome={biome}
         nextBiome={hasTransition ? band.nextBiome! : null}
         transitionHeight={transitionHeight}
@@ -532,7 +565,9 @@ function BiomeBandView({
         units={metrics.units}
         width={metrics.width}
         height={metrics.height}
-        topFade={false}
+        topFade={!isFirstBand}
+        startAtCenter={!isFirstBand}
+        endAtCenter={hasTransition || !isLastBand}
       />
       {crossTrailSegments.length > 0 && (
         <svg
@@ -557,12 +592,12 @@ function BiomeBandView({
             </defs>
           )}
           {crossTrailSegments.map((seg, idx) => {
-            const plan = sprouting.get(seg.toId);
+            const plan = seg.isBridge ? undefined : sprouting.get(seg.toId);
             return (
               <path
                 key={seg.key}
                 d={seg.d}
-                className={seg.done ? 'trail-seg done' : 'trail-seg'}
+                className={seg.done ? 'trail-seg done' : seg.isBridge ? 'trail-seg bridge' : 'trail-seg'}
                 mask={plan ? `url(#trail-reveal-${band.key}-${idx})` : undefined}
                 data-trail-revealing={plan ? '1' : undefined}
               />
@@ -570,17 +605,29 @@ function BiomeBandView({
           })}
         </svg>
       )}
+      {!isFirstBand && (
+        <header className="section-landmark" data-section-slug={firstEntry.course.slug} style={{ ['--unit' as string]: firstEntry.theme?.accent ?? unitColor(firstEntry.courseIndex, 0) }}>
+          <span className="section-landmark-kicker">{t('modules.n', { n: firstEntry.courseIndex + 1 })}</span>
+          <h2 className="section-landmark-title" {...(lang !== 'ru' && !firstCourseMeta.translated ? { lang: 'ru' } : {})}>
+            {firstCourseMeta.text.title}
+          </h2>
+        </header>
+      )}
       {band.entries.map((entry, bi) => {
         const before = localCursor;
         localCursor += entry.nodes.length;
         const color = entry.theme?.accent ?? unitColor(entry.courseIndex, entry.unitIndex);
         const plan = castPlans[bi]!;
         const ov = overlays[entry.course.slug] ?? null;
+        const prevEntry = bi > 0 ? band.entries[bi - 1] : undefined;
+        const startsNewCourse = prevEntry !== undefined && prevEntry.course.slug !== entry.course.slug;
+        const courseMeta = startsNewCourse ? locCourseMeta(entry.course, langManifest) : null;
         const boundaryHasFord =
           bi > 0 &&
           before > 0 &&
           entry.nodes.length > 0 &&
           (offsetFor(before - 1) >= 0) !== (offsetFor(before) >= 0);
+        const unitTitleLoc = locUnitTitle(entry.unit, ov);
 
         return (
           <section
@@ -590,10 +637,20 @@ function BiomeBandView({
             data-course-slug={entry.course.slug}
             style={{ ['--unit' as string]: color }}
           >
-            {bi > 0 && (
+            {bi > 0 && startsNewCourse && courseMeta ? (
+              <div className={`unit-sep is-section-break${boundaryHasFord ? ' has-ford' : ''}`} data-jungle-sep={entry.unit.id}>
+                <div className="section-landmark inline">
+                  <span className="section-landmark-kicker">{t('modules.n', { n: entry.courseIndex + 1 })}</span>
+                  <h2 className="section-landmark-title" {...(lang !== 'ru' && !courseMeta.translated ? { lang: 'ru' } : {})}>
+                    {courseMeta.text.title}
+                  </h2>
+                </div>
+              </div>
+            ) : bi > 0 && (
               <div className={`unit-sep${boundaryHasFord ? ' has-ford' : ''}`} data-jungle-sep={entry.unit.id}>
-                <h2 className="sr-only" {...(lang !== 'ru' && !locUnitTitle(entry.unit, ov).translated ? { lang: 'ru' } : {})}>
-                  {locUnitTitle(entry.unit, ov).text}
+                <h2 className="unit-sep-pill" {...(lang !== 'ru' && !unitTitleLoc.translated ? { lang: 'ru' } : {})}>
+                  <span className="unit-sep-dot" aria-hidden="true" />
+                  <span>{stripStagePrefix(unitTitleLoc.text)}</span>
                 </h2>
               </div>
             )}
@@ -654,6 +711,7 @@ function NeutralBandView({
   lang,
   t,
   overlays,
+  langManifest,
   open,
   setOpen,
   currentLessonId,
@@ -664,6 +722,7 @@ function NeutralBandView({
   seenOnEnter,
 }: SharedBandProps) {
   const firstEntry = band.entries[0]!;
+  const firstCourseMeta = locCourseMeta(firstEntry.course, langManifest);
   const ovFirst = overlays[firstEntry.course.slug] ?? null;
   const bgImageUrl = resolveThemeImageUrl(band.theme?.backgroundImage, import.meta.env.BASE_URL);
   const style: React.CSSProperties = {
@@ -700,9 +759,12 @@ function NeutralBandView({
           style={{ backgroundImage: `url("${bgImageUrl}")` }}
         />
       )}
-      <header className="neutral-section-head">
-        <h2 className="neutral-section-title">{firstEntry.course.title}</h2>
-        {firstEntry.course.subtitle && <p className="neutral-section-sub">{firstEntry.course.subtitle}</p>}
+      <header className="section-landmark neutral-section-head" data-section-slug={firstEntry.course.slug} style={{ ['--unit' as string]: band.theme?.accent ?? unitColor(firstEntry.courseIndex, 0) }}>
+        <span className="section-landmark-kicker">{t('modules.n', { n: firstEntry.courseIndex + 1 })}</span>
+        <h2 className="section-landmark-title" {...(lang !== 'ru' && !firstCourseMeta.translated ? { lang: 'ru' } : {})}>
+          {firstCourseMeta.text.title}
+        </h2>
+        {firstCourseMeta.text.subtitle && <p className="neutral-section-sub">{firstCourseMeta.text.subtitle}</p>}
       </header>
       {band.entries.map((entry, bi) => {
         const before = localCursor;
@@ -748,8 +810,9 @@ function NeutralBandView({
                     />
                   </span>
                 )}
-                <h2 {...(lang !== 'ru' && !locUnitTitle(entry.unit, ovFirst ?? ov).translated ? { lang: 'ru' } : {})}>
-                  {locUnitTitle(entry.unit, ov).text}
+                <h2 className="unit-sep-pill" {...(lang !== 'ru' && !locUnitTitle(entry.unit, ovFirst ?? ov).translated ? { lang: 'ru' } : {})}>
+                  <span className="unit-sep-dot" aria-hidden="true" />
+                  <span>{stripStagePrefix(locUnitTitle(entry.unit, ov).text)}</span>
                 </h2>
               </div>
             )}
@@ -826,6 +889,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     },
     [allSlugsKey],
   );
+  const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const allOverlays = useAsync(
     async () => {
       if (man.state !== 'ready' || lang === 'ru') return {} as Record<string, CourseOverlay | null>;
@@ -847,6 +911,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const readyCourses = man.state === 'ready' && allCourses.state === 'ready' ? allCourses.value : [];
   const model = useMemo(() => buildUnifiedPath(readyCourses, p), [readyCourses, p]);
   const overlays = allOverlays.state === 'ready' ? allOverlays.value : {};
+  const langManifest = lm.state === 'ready' ? lm.value : null;
 
   // Плавный скролл к явно запрошенному разделу/уровню (`#/course/:slug?unit=...`) или к текущему уроку.
   const initialScrolledRef = useRef<string>('');
@@ -1040,7 +1105,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   const activeOv = overlays[activeEntry.course.slug] ?? null;
   const activeUt = locUnitTitle(activeEntry.unit, activeOv);
-  const activeTitle = activeEntry.course.title;
+  const activeCourseMeta = locCourseMeta(activeEntry.course, langManifest);
+  const activeTitle = activeCourseMeta.text.title;
 
   return (
     <div ref={pathRootRef} onClick={() => setOpen(null)}>
@@ -1048,7 +1114,12 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       <div className="banner-overlay">
         <div className="banner" style={{ ['--unit' as string]: activeColor }}>
           <button type="button" className="banner-main" onClick={() => setPicking(true)} aria-haspopup="dialog" title={t('modules.open')}>
-            <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{stripStagePrefix(activeUt.text)}</span>
+            <span className="banner-copy">
+              <span className="banner-kicker" {...(lang !== 'ru' && !activeCourseMeta.translated ? { lang: 'ru' } : {})}>
+                {activeTitle} · {t('path.section', { n: activeEntry.unitIndex + 1 })}
+              </span>
+              <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{stripStagePrefix(activeUt.text)}</span>
+            </span>
             <IconChevronDown size={16} />
           </button>
           <div className="banner-actions">
@@ -1076,6 +1147,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           lang,
           t,
           overlays,
+          langManifest,
           open,
           setOpen,
           currentLessonId,
