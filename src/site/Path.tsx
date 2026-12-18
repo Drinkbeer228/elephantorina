@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { ManifestCourse, SiteCourse, SiteLesson } from '../content-model/siteData';
+import type { CourseOverlay, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { shownStatus } from '../content-model/status';
 import type { Term } from '../content-model/types';
 import { Bolus } from './Bolus';
@@ -15,9 +15,6 @@ import {
 import { loadChangelog, loadCourse, loadLangCourse, loadLangManifest, loadManifest, useAsync, type ChangelogEntry, type ChangelogType } from './data';
 import { IconArrowLeft, IconBook, IconCheck, IconChevronDown, IconGuidebook, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
 import {
-  biomeForCourse,
-  resolveBiomePlan,
-  BIOME_TRANSITION_HEIGHT,
   module1TagOnRight,
   module1WaveOffset,
   savannaWaveOffset,
@@ -49,10 +46,19 @@ import { clearLegacyTrainerProgress, type Progress as P } from './store';
 import { THEMES, setTheme, useTheme, type Theme } from './theme';
 import { ErrorBox, LangSwitch, Loading, Page, StatusBadge, TransBadge } from './ui';
 
+import {
+  buildUnifiedPath,
+  resolveThemeImageUrl,
+  type UnifiedNodeInfo,
+  type UnifiedPathBand,
+  type UnifiedUnitEntry,
+} from './unifiedPath';
+
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
 export const REVIEW_PREFIX = 'review:';
-const DEFAULT_COURSE = 'slonovedenie';
+const UNIFIED_BOLUS_KEY = '__unified__';
+const UNIFIED_TRANSITION_HEIGHT = 220;
 const REVIEW_MIN = 3;
 
 const CHANGELOG_TYPE_KEYS: Record<ChangelogType, 'changelog.type.content' | 'changelog.type.feat' | 'changelog.type.fix' | 'changelog.type.design'> = {
@@ -155,114 +161,212 @@ function PathObstacle({ id, kind, cleared, animateOnce, offset }: { id: string; 
   );
 }
 
-/** Экран «Путь»: раздел курса за разделом, круглые узлы уроков, слонёнок, нажатие открывает карточку урока. */
-export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
-  const { t, lang } = useT();
-  const p = useProgress();
-  const man = useAsync(loadManifest, []);
-  const wanted = slug ?? p.course ?? p.last?.course ?? DEFAULT_COURSE;
-  // Скрытый курс (без доступных уроков) открывать нечем: вместо ошибки показываем курс по умолчанию.
-  const chosen = man.state === 'ready' && !man.value.courses.some((x) => x.slug === wanted) ? DEFAULT_COURSE : wanted;
-  const c = useAsync(() => loadCourse(chosen), [chosen]);
-  const lm = useAsync(() => loadLangManifest(lang), [lang]);
-  const ovr = useAsync(() => loadLangCourse(lang, chosen), [lang, chosen]);
-  const [open, setOpen] = useState<string | null>(null);
-  const [activeUnitId, setActiveUnitId] = useState<string>('');
-  const [picking, setPicking] = useState(false);
-  const [seenOnEnter] = useState(() => new Set(clearedSeen));
+interface SharedBandProps {
+  band: UnifiedPathBand;
+  isFirstBand: boolean;
+  isLastBand: boolean;
+  p: P;
+  lang: 'ru' | 'en';
+  t: ReturnType<typeof useT>['t'];
+  overlays: Record<string, CourseOverlay | null>;
+  open: string | null;
+  setOpen: (id: string | null) => void;
+  currentLessonId: string | undefined;
+  bolusPlacement: ReturnType<typeof getBolusPlacement>;
+  jumpState: { fromId: string; toId: string; key: string } | null;
+  bolusMoverRef: React.MutableRefObject<HTMLSpanElement | null>;
+  sprouting: Map<string, NodeSproutPlan>;
+  seenOnEnter: Set<string>;
+}
 
-  useEffect(() => { setActiveUnitId(''); setOpen(null); }, [chosen]);
-  useEffect(() => { if (open) window.setTimeout(() => document.getElementById(`pop-${open}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, [open]);
-  useEffect(() => { if (man.state === 'ready' && getProgress().course !== chosen) updateProgress((x) => ({ ...x, course: chosen })); }, [chosen, man.state]);
-  useEffect(() => {
-    if (c.state !== 'ready' || man.state !== 'ready') return;
-    if (unit) {
-      document.getElementById(unit)?.scrollIntoView({ block: 'start' });
-      return;
-    }
-    const { next } = unlockedLessons(c.value, (id) => !!getProgress().lessons[id]?.done);
-    if (!next) return;
-    const activeUi = c.value.units.findIndex((u) => u.lessons.some((l) => l.id === next));
-    if (activeUi > 0) document.getElementById(c.value.units[activeUi]!.id)?.scrollIntoView({ block: 'start' });
-  }, [c.state, man.state, chosen, unit]);
+/** Отрисовывает один узел урока/повторения на пути (общий для биомных и нейтральных полос). */
+function renderPathNode({
+  entry,
+  n,
+  i,
+  off,
+  hasBiome,
+  biomeName,
+  nodeCast,
+  isFirstGlobalNode,
+  p,
+  lang,
+  t,
+  ov,
+  open,
+  setOpen,
+  currentLessonId,
+  bolusPlacement,
+  jumpState,
+  bolusMoverRef,
+  sprouting,
+  seenOnEnter,
+  obsOffset,
+}: {
+  entry: UnifiedUnitEntry;
+  n: UnifiedNodeInfo;
+  i: number;
+  off: number;
+  hasBiome: boolean;
+  biomeName?: 'savanna' | 'jungle';
+  nodeCast?: ReturnType<typeof planPathCast>[number]['nodes'][number];
+  isFirstGlobalNode: boolean;
+  p: P;
+  lang: 'ru' | 'en';
+  t: ReturnType<typeof useT>['t'];
+  ov: CourseOverlay | null;
+  open: string | null;
+  setOpen: (id: string | null) => void;
+  currentLessonId: string | undefined;
+  bolusPlacement: ReturnType<typeof getBolusPlacement>;
+  jumpState: { fromId: string; toId: string; key: string } | null;
+  bolusMoverRef: React.MutableRefObject<HTMLSpanElement | null>;
+  sprouting: Map<string, NodeSproutPlan>;
+  seenOnEnter: Set<string>;
+  obsOffset: number;
+}) {
+  const isCur = currentLessonId === n.id;
+  const isOpen = open === n.id;
+  const title = n.kind === 'review' ? t('path.reviewTitle') : displayLessonTitle(n.lesson!, ov, n.indexInUnit, lang, t).text;
+  const go = href.lesson(entry.course.slug, n.id);
+  const rec = p.lessons[n.id];
+  const tagOnRight = hasBiome ? module1TagOnRight(off, nodeCast) : tagOnRightForNode(off, nodeCast);
+  const nodeKindClass = n.kind === 'review' ? 'review' : n.done ? 'done' : isCur ? 'cur' : 'todo';
+  const isBolusStartHere = bolusPlacement.anchorId === BOLUS_START_ID;
+  const isBolusNodeHere = bolusPlacement.onNode && bolusPlacement.anchorId === n.id;
+  const isBolusJumpingHere = Boolean(jumpState && isBolusNodeHere);
+  const obstacle = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
+  const showStars = n.done && !!rec?.done;
+  const sproutPlan = sprouting.get(n.id);
+  const nodeBoxStyle: React.CSSProperties = sproutPlan
+    ? { left: off, ['--sprout-delay' as string]: `${sproutPlan.nodeDelayMs}ms` }
+    : { left: off };
 
-  const [jumpState, setJumpState] = useState<{ fromId: string; toId: string; key: string } | null>(null);
-  const [sprouting, setSprouting] = useState<Map<string, NodeSproutPlan>>(() => new Map());
-  const pathRootRef = useRef<HTMLDivElement | null>(null);
-  const jungleWrapRef = useRef<HTMLDivElement | null>(null);
-  const bolusMoverRef = useRef<HTMLSpanElement | null>(null);
-  const resolvedBolusKeyRef = useRef<string>('');
-  const prevProgressRef = useRef<{ slug: string; progress: P } | null>(null);
-  const sproutTimerRef = useRef<number | null>(null);
-
-  // Активный раздел — последний, чьё начало (разделитель) уже ушло под плашку; работает в обе стороны прокрутки.
-  useEffect(() => {
-    if (c.state !== 'ready' || man.state !== 'ready') return;
-    const onScroll = () => {
-      const line = (document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 0) + 24;
-      let id = '';
-      document.querySelectorAll('.unit').forEach((el) => { if (!id || el.getBoundingClientRect().top <= line) id = el.id; });
-      setActiveUnitId(id);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [c.state, man.state, chosen]);
-
-  const readyCourse = c.state === 'ready' && man.state === 'ready' ? c.value : null;
-  const moduleN = readyCourse && man.state === 'ready'
-    ? man.value.courses.findIndex((x) => x.slug === readyCourse.slug) + 1
-    : 0;
-  const activeUi = readyCourse ? readyCourse.units.findIndex((u) => u.id === activeUnitId) : -1;
-  const activeColor = readyCourse ? unitColor(moduleN - 1, Math.max(0, activeUi)) : undefined;
-
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    if (activeColor) {
-      root.style.setProperty('--section-accent', activeColor);
-      root.dataset.sectionAccent = '1';
-    } else {
-      root.style.removeProperty('--section-accent');
-      delete root.dataset.sectionAccent;
-    }
-    return () => {
-      root.style.removeProperty('--section-accent');
-      delete root.dataset.sectionAccent;
-    };
-  }, [activeColor]);
-
-  const biome = readyCourse ? (readyCourse.biome ?? biomeForCourse(readyCourse.slug) ?? 'savanna') : null;
-  const hasBiomeScene = biome !== null;
-  const nodes = useMemo(() => (readyCourse ? buildPathNodes(readyCourse, p) : []), [readyCourse, p]);
-  const bolusPlacement = useMemo(() => getBolusPlacement(nodes), [nodes]);
-  const currentLessonId = useMemo(() => getCurrentLessonId(nodes), [nodes]);
-  const courseSlug = readyCourse?.slug ?? chosen;
-  const unitCount = readyCourse?.units.length ?? 0;
-  const biomeSegments = useMemo(
-    () => resolveBiomePlan(courseSlug, unitCount, biome ?? undefined),
-    [courseSlug, unitCount, biome],
+  return (
+    <Fragment key={n.id}>
+      <div
+        data-jungle-node={hasBiome ? n.id : undefined}
+        data-bank={hasBiome ? (off >= 0 ? 'right' : 'left') : undefined}
+        data-node-state={n.done ? 'done' : isCur ? 'current' : 'open'}
+        data-sprouting={sproutPlan ? '1' : undefined}
+        className={`nodebox${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}${sproutPlan ? ' sprouting' : ''}`}
+        style={nodeBoxStyle}
+      >
+        {nodeCast && (
+          <span className={`cast-slot side-${nodeCast.side === 'left' ? 'l' : 'r'}${isOpen ? ' dimmed' : ''}`} aria-hidden="true">
+            <PathCharacter role={nodeCast.role} side={nodeCast.side} attitude={nodeCast.attitude} variant="node" biome={biomeName ?? 'jungle'} phase={entry.nodeStartIndex + i} />
+          </span>
+        )}
+        <button
+          type="button"
+          className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}`}
+          onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <span className="node-tag-title">{title}</span>
+          {isBolusNodeHere && (
+            <span className="node-tag-meta tabnum">
+              <span className="node-tag-here">{t('modules.here')}</span>
+            </span>
+          )}
+        </button>
+        {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
+        {isCur && <span className="ring"><i /></span>}
+        {sproutPlan && (
+          <span className="node-dust" aria-hidden="true">
+            {SPROUT_DUST_PARTICLES.map((pt) => (
+              <i
+                key={pt.id}
+                className="node-dust-p"
+                style={{
+                  ['--dust-x' as string]: `${pt.dx}px`,
+                  ['--dust-y' as string]: `${pt.dy}px`,
+                  ['--dust-s' as string]: String(pt.scale),
+                }}
+              />
+            ))}
+          </span>
+        )}
+        <button className={`node ${nodeKindClass}`} aria-label={isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
+          {n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : lessonIcon(n.lesson!)}
+        </button>
+        {showStars && <Stars best={rec.best} />}
+        {isFirstGlobalNode && (
+          <span className="bolus-spot bolus-spot-start" data-bolus-start="1" aria-hidden="true">
+            {isBolusStartHere && (
+              <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={BOLUS_START_ID}>
+                <Bolus jumping={false} />
+              </span>
+            )}
+          </span>
+        )}
+        {(n.kind === 'lesson' || n.kind === 'review') && (
+          <span className="bolus-spot bolus-spot-node" data-bolus-node={n.id} aria-hidden="true">
+            {isBolusNodeHere && (
+              <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={n.id}>
+                <Bolus jumping={Boolean(jumpState)} />
+              </span>
+            )}
+          </span>
+        )}
+        {isOpen && (
+          <div className="pop" id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
+            <h3>{title}</h3>
+            <p className="sub">
+              {n.kind === 'review'
+                ? t('path.reviewOf', { n: doneExercises(entry.unit, p) })
+                : rec?.done
+                  ? <>{t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal })} · <Stars5 value={rec.best / 20} size={13} /></>
+                  : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
+            </p>
+            <a className="btn" href={go}>{rec?.done ? t('path.again') : t('path.start')}</a>
+          </div>
+        )}
+      </div>
+      {obstacle && <PathObstacle id={n.id} kind={obstacle} cleared={!!p.lessons[n.id]?.done} animateOnce={!seenOnEnter.has(n.id)} offset={obsOffset} />}
+    </Fragment>
   );
+}
+
+/** Биомная полоса (саванна или джунгли): река, берега, мосты/брод, декор и плавный переход к следующему биому. */
+function BiomeBandView({
+  band,
+  isFirstBand,
+  isLastBand,
+  p,
+  lang,
+  t,
+  overlays,
+  open,
+  setOpen,
+  currentLessonId,
+  bolusPlacement,
+  jumpState,
+  bolusMoverRef,
+  sprouting,
+  seenOnEnter,
+}: SharedBandProps) {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const biome = band.biome!;
+  const hasTransition = Boolean(band.nextBiome && band.nextBiome !== biome);
+  const transitionHeight = hasTransition ? UNIFIED_TRANSITION_HEIGHT : 0;
+
+  const offsetFor = (n: number) => (biome === 'savanna' ? savannaWaveOffset(n) : module1WaveOffset(n));
+
   const castPlans = useMemo(() => {
-    if (!readyCourse) return [];
-    let castCursor = 0;
+    let cursor = 0;
     return planPathCast(
-      readyCourse.units.map((u, ui) => {
-        const mine = nodes.filter((n) => n.unitIndex === ui);
-        const currentNodeIndex = mine.findIndex((n) => n.id === currentLessonId);
-        const waveOffsets = mine.map((_, i) =>
-          biome === 'savanna'
-            ? savannaWaveOffset(castCursor + i)
-            : biome === 'jungle'
-              ? module1WaveOffset(castCursor + i)
-              : waveOffset(castCursor + i),
-        );
-        castCursor += mine.length;
-        return { id: u.id, nodeCount: mine.length, currentNodeIndex, waveOffsets };
+      band.entries.map((entry) => {
+        const currentNodeIndex = entry.nodes.findIndex((n) => n.id === currentLessonId);
+        const waveOffsets = entry.nodes.map((_, i) => offsetFor(cursor + i));
+        cursor += entry.nodes.length;
+        return { id: entry.unit.id, nodeCount: entry.nodes.length, currentNodeIndex, waveOffsets };
       }),
     );
-  }, [readyCourse, nodes, currentLessonId, biome]);
+  }, [band.entries, biome, currentLessonId]);
 
-  const [jungleMetrics, setJungleMetrics] = useState<{
+  const [metrics, setMetrics] = useState<{
     width: number;
     height: number;
     nodes: JungleNodeSpot[];
@@ -271,26 +375,19 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   }>({ width: 0, height: 0, nodes: [], seps: [], units: [] });
 
   useLayoutEffect(() => {
-    if (!hasBiomeScene || !readyCourse) {
-      setJungleMetrics((prev) => (prev.width === 0 && prev.height === 0 && prev.nodes.length === 0 ? prev : { width: 0, height: 0, nodes: [], seps: [], units: [] }));
-      return;
-    }
-    const wrap = jungleWrapRef.current;
+    const wrap = wrapRef.current;
     if (!wrap) return;
 
-    const courseIdx = Math.max(0, man.state === 'ready' ? man.value.courses.findIndex((x) => x.slug === readyCourse.slug) : 0);
-
     const nodeMeta = new Map<string, Omit<JungleNodeSpot, 'x' | 'y'>>();
-    readyCourse.units.forEach((_, ui) => {
-      const mine = nodes.filter((n) => n.unitIndex === ui);
-      const before = nodes.filter((n) => n.unitIndex < ui).length;
-      const plan = castPlans[ui];
-      mine.forEach((n, i) => {
-        const off = segmentBiomeAt(ui) === 'savanna' ? savannaWaveOffset(before + i) : module1WaveOffset(before + i);
+    let cursor = 0;
+    band.entries.forEach((entry, bi) => {
+      const plan = castPlans[bi];
+      entry.nodes.forEach((n, i) => {
+        const off = offsetFor(cursor + i);
         const slot = plan?.nodes[i];
         nodeMeta.set(n.id, {
           id: n.id,
-          unitIndex: ui,
+          unitIndex: bi,
           bank: off >= 0 ? 'right' : 'left',
           kind: n.kind,
           done: n.done,
@@ -298,23 +395,23 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           castSide: slot?.side,
         });
       });
+      cursor += entry.nodes.length;
     });
 
     const sepMeta = new Map<string, Omit<JungleSepSpot, 'y'>>();
     const unitColorMap = new Map<string, string>();
-    const ov = ovr.state === 'ready' ? ovr.value : null;
-    readyCourse.units.forEach((u, ui) => {
-      const prevMine = ui > 0 ? nodes.filter((n) => n.unitIndex === ui - 1) : [];
-      const nextMine = nodes.filter((n) => n.unitIndex === ui);
-      sepMeta.set(u.id, {
-        id: u.id,
+    band.entries.forEach((entry, bi) => {
+      const prevMine = bi > 0 ? band.entries[bi - 1]!.nodes : [];
+      const ov = overlays[entry.course.slug] ?? null;
+      sepMeta.set(entry.unit.id, {
+        id: entry.unit.id,
         hasCast: false,
-        kicker: `${t('path.section', { n: ui + 1 })}:`,
-        title: locUnitTitle(u, ov).text,
+        kicker: `${t('path.section', { n: entry.unitIndex + 1 })}:`,
+        title: locUnitTitle(entry.unit, ov).text,
         prevDone: prevMine[prevMine.length - 1]?.done,
-        nextDone: nextMine[0]?.done,
+        nextDone: entry.nodes[0]?.done,
       });
-      unitColorMap.set(u.id, unitColor(courseIdx, ui));
+      unitColorMap.set(entry.unit.id, entry.theme?.accent ?? unitColor(entry.courseIndex, entry.unitIndex));
     });
 
     const measure = () => {
@@ -344,72 +441,40 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         if (!id) return;
         const meta = sepMeta.get(id);
         if (!meta) return;
-        const ui = readyCourse.units.findIndex((u) => u.id === id);
-        const prevMine = ui > 0 ? nodes.filter((n) => n.unitIndex === ui - 1) : [];
-        const nextMine = ui >= 0 ? nodes.filter((n) => n.unitIndex === ui) : [];
+        const bi = band.entries.findIndex((e) => e.unit.id === id);
+        const prevMine = bi > 0 ? band.entries[bi - 1]!.nodes : [];
+        const nextMine = bi >= 0 ? band.entries[bi]!.nodes : [];
         const prevSpot = prevMine.length ? nodeById.get(prevMine[prevMine.length - 1]!.id) : undefined;
         const nextSpot = nextMine.length ? nodeById.get(nextMine[0]!.id) : undefined;
         const r = el.getBoundingClientRect();
-        const sepRect = {
-          yTop: Math.round((r.top - wrapRect.top) * 10) / 10,
-          yBot: Math.round((r.bottom - wrapRect.top) * 10) / 10,
-        };
-        const y = Math.round(((sepRect.yTop + sepRect.yBot) / 2) * 10) / 10;
+        const y = Math.round(((r.top - wrapRect.top + r.bottom - wrapRect.top) / 2) * 10) / 10;
         const x =
           prevSpot && nextSpot
             ? Math.round(((prevSpot.x + nextSpot.x) / 2) * 10) / 10
             : Math.round((width / 2) * 10) / 10;
-        measuredSeps.push({
-          ...meta,
-          x,
-          y,
-        });
+        measuredSeps.push({ ...meta, x, y });
       });
 
       const measuredUnits: JungleUnitBand[] = [];
       wrap.querySelectorAll<HTMLElement>('section.unit[id]').forEach((el) => {
-        const id = el.id;
-        const color = unitColorMap.get(id);
+        const color = unitColorMap.get(el.id);
         if (!color) return;
         const r = el.getBoundingClientRect();
         const yStart = Math.round((r.top - wrapRect.top) * 10) / 10;
         const yEnd = Math.round((r.bottom - wrapRect.top) * 10) / 10;
-        if (yEnd > yStart) {
-          measuredUnits.push({ id, yStart, yEnd, color });
-        }
+        if (yEnd > yStart) measuredUnits.push({ id: el.id, yStart, yEnd, color });
       });
 
-      setJungleMetrics((prev) => {
+      setMetrics((prev) => {
         if (
           prev.width === width &&
           prev.height === height &&
           prev.nodes.length === measuredNodes.length &&
           prev.seps.length === measuredSeps.length &&
           prev.units.length === measuredUnits.length &&
-          prev.nodes.every(
-            (pn, idx) =>
-              pn.id === measuredNodes[idx]?.id &&
-              pn.x === measuredNodes[idx]?.x &&
-              pn.y === measuredNodes[idx]?.y &&
-              pn.done === measuredNodes[idx]?.done &&
-              pn.hasCast === measuredNodes[idx]?.hasCast,
-          ) &&
-          prev.seps.every(
-            (ps, idx) =>
-              ps.id === measuredSeps[idx]?.id &&
-              ps.x === measuredSeps[idx]?.x &&
-              ps.y === measuredSeps[idx]?.y &&
-              ps.crossingY === measuredSeps[idx]?.crossingY &&
-              ps.title === measuredSeps[idx]?.title &&
-              ps.kicker === measuredSeps[idx]?.kicker,
-          ) &&
-          prev.units.every(
-            (pu, idx) =>
-              pu.id === measuredUnits[idx]?.id &&
-              pu.yStart === measuredUnits[idx]?.yStart &&
-              pu.yEnd === measuredUnits[idx]?.yEnd &&
-              pu.color === measuredUnits[idx]?.color,
-          )
+          prev.nodes.every((pn, idx) => pn.id === measuredNodes[idx]?.id && pn.x === measuredNodes[idx]?.x && pn.y === measuredNodes[idx]?.y && pn.done === measuredNodes[idx]?.done) &&
+          prev.seps.every((ps, idx) => ps.id === measuredSeps[idx]?.id && ps.x === measuredSeps[idx]?.x && ps.y === measuredSeps[idx]?.y) &&
+          prev.units.every((pu, idx) => pu.id === measuredUnits[idx]?.id && pu.yStart === measuredUnits[idx]?.yStart && pu.yEnd === measuredUnits[idx]?.yEnd)
         ) {
           return prev;
         }
@@ -420,58 +485,484 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     measure();
     let alive = true;
     if (typeof document !== 'undefined' && document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (alive) measure();
-      });
+      document.fonts.ready.then(() => { if (alive) measure(); });
     }
     window.addEventListener('resize', measure, { passive: true });
     return () => {
       alive = false;
       window.removeEventListener('resize', measure);
     };
-  }, [hasBiomeScene, biome, readyCourse, man.state, man.state === 'ready' ? man.value.courses : null, nodes, castPlans, lang, ovr.state, ovr.state === 'ready' ? ovr.value : null]);
+  }, [band.entries, castPlans, lang, overlays, t]);
+
+  const crossTrailSegments = useMemo(() => {
+    if (metrics.width <= 0 || metrics.height <= 0 || metrics.nodes.length < 2) return [];
+    const segs: Array<{ key: string; d: string; done: boolean; toId: string; yMin: number; yMax: number }> = [];
+    for (let i = 0; i < metrics.nodes.length - 1; i++) {
+      const a = metrics.nodes[i]!;
+      const b = metrics.nodes[i + 1]!;
+      const midY = (a.y + b.y) / 2;
+      segs.push({
+        key: `${a.id}->${b.id}`,
+        d: `M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`,
+        done: a.done && b.done,
+        toId: b.id,
+        yMin: Math.min(a.y, b.y) - 10,
+        yMax: Math.max(a.y, b.y) + 10,
+      });
+    }
+    return segs;
+  }, [metrics]);
+
+  let localCursor = 0;
+
+  return (
+    <div
+      ref={wrapRef}
+      className={`jungle-scene${isFirstBand ? '' : ' after-band'}`}
+      data-biome={biome}
+      data-next-biome={hasTransition ? band.nextBiome! : undefined}
+    >
+      <JungleScene
+        courseSlug={band.entries[0]?.course.slug ?? biome}
+        biome={biome}
+        nextBiome={hasTransition ? band.nextBiome! : null}
+        transitionHeight={transitionHeight}
+        nodes={metrics.nodes}
+        seps={metrics.seps}
+        units={metrics.units}
+        width={metrics.width}
+        height={metrics.height}
+        topFade={false}
+      />
+      {crossTrailSegments.length > 0 && (
+        <svg
+          className="path-cross-trail"
+          viewBox={`0 0 ${metrics.width} ${metrics.height}`}
+          width={metrics.width}
+          height={metrics.height}
+          aria-hidden="true"
+        >
+          {sprouting.size > 0 && (
+            <defs>
+              {crossTrailSegments.map((seg, idx) => {
+                const plan = sprouting.get(seg.toId);
+                if (!plan) return null;
+                const h = Math.max(20, seg.yMax - seg.yMin);
+                return (
+                  <mask key={seg.key} id={`trail-reveal-${band.key}-${idx}`} maskUnits="userSpaceOnUse" x={0} y={0} width={metrics.width} height={metrics.height}>
+                    <rect className="trail-reveal-rect" x={0} y={seg.yMin} width={metrics.width} height={h} fill="#fff" style={{ ['--trail-delay' as string]: `${plan.trailDelayMs}ms` }} />
+                  </mask>
+                );
+              })}
+            </defs>
+          )}
+          {crossTrailSegments.map((seg, idx) => {
+            const plan = sprouting.get(seg.toId);
+            return (
+              <path
+                key={seg.key}
+                d={seg.d}
+                className={seg.done ? 'trail-seg done' : 'trail-seg'}
+                mask={plan ? `url(#trail-reveal-${band.key}-${idx})` : undefined}
+                data-trail-revealing={plan ? '1' : undefined}
+              />
+            );
+          })}
+        </svg>
+      )}
+      {band.entries.map((entry, bi) => {
+        const before = localCursor;
+        localCursor += entry.nodes.length;
+        const color = entry.theme?.accent ?? unitColor(entry.courseIndex, entry.unitIndex);
+        const plan = castPlans[bi]!;
+        const ov = overlays[entry.course.slug] ?? null;
+        const boundaryHasFord =
+          bi > 0 &&
+          before > 0 &&
+          entry.nodes.length > 0 &&
+          (offsetFor(before - 1) >= 0) !== (offsetFor(before) >= 0);
+
+        return (
+          <section
+            key={entry.unit.id}
+            id={entry.unit.id}
+            className="unit"
+            data-course-slug={entry.course.slug}
+            style={{ ['--unit' as string]: color }}
+          >
+            {bi > 0 && (
+              <div className={`unit-sep${boundaryHasFord ? ' has-ford' : ''}`} data-jungle-sep={entry.unit.id}>
+                <h2 className="sr-only" {...(lang !== 'ru' && !locUnitTitle(entry.unit, ov).translated ? { lang: 'ru' } : {})}>
+                  {locUnitTitle(entry.unit, ov).text}
+                </h2>
+              </div>
+            )}
+            <div className="path">
+              {entry.nodes.map((n, i) => {
+                const off = offsetFor(before + i);
+                const obstacle = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
+                const obsOffset = obstacle
+                  ? Math.round((off + (i + 1 < entry.nodes.length ? offsetFor(before + i + 1) : off)) / 2)
+                  : 0;
+                return renderPathNode({
+                  entry,
+                  n,
+                  i,
+                  off,
+                  hasBiome: true,
+                  biomeName: biome,
+                  nodeCast: plan.nodes[i],
+                  isFirstGlobalNode: entry.nodeStartIndex + i === 0,
+                  p,
+                  lang,
+                  t,
+                  ov,
+                  open,
+                  setOpen,
+                  currentLessonId,
+                  bolusPlacement,
+                  jumpState,
+                  bolusMoverRef,
+                  sprouting,
+                  seenOnEnter,
+                  obsOffset,
+                });
+              })}
+            </div>
+          </section>
+        );
+      })}
+      {hasTransition && (
+        <div className="biome-transition-spacer" style={{ height: transitionHeight }} aria-hidden="true" />
+      )}
+      {isLastBand && (
+        <div className="path-end center">
+          <PathCharacter role="reader" side="left" attitude="sit" variant="end" biome={biome} phase={11} />
+          <p className="mut small">{t('path.end')}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Нейтральная полоса для разделов без `theme.json` или с собственной картинкой/цветом. */
+function NeutralBandView({
+  band,
+  isFirstBand,
+  isLastBand,
+  p,
+  lang,
+  t,
+  overlays,
+  open,
+  setOpen,
+  currentLessonId,
+  bolusPlacement,
+  jumpState,
+  bolusMoverRef,
+  sprouting,
+  seenOnEnter,
+}: SharedBandProps) {
+  const firstEntry = band.entries[0]!;
+  const ovFirst = overlays[firstEntry.course.slug] ?? null;
+  const bgImageUrl = resolveThemeImageUrl(band.theme?.backgroundImage, import.meta.env.BASE_URL);
+  const style: React.CSSProperties = {
+    ...(band.theme?.backgroundColor ? { ['--section-bg' as string]: band.theme.backgroundColor } : {}),
+    ...(band.theme?.accent ? { ['--section-accent-band' as string]: band.theme.accent } : {}),
+    ...(band.theme?.backgroundPosition ? { ['--section-bg-pos' as string]: band.theme.backgroundPosition } : {}),
+  };
+
+  const castPlans = useMemo(() => {
+    let cursor = 0;
+    return planPathCast(
+      band.entries.map((entry) => {
+        const currentNodeIndex = entry.nodes.findIndex((n) => n.id === currentLessonId);
+        const waveOffsets = entry.nodes.map((_, i) => waveOffset(cursor + i));
+        cursor += entry.nodes.length;
+        return { id: entry.unit.id, nodeCount: entry.nodes.length, currentNodeIndex, waveOffsets };
+      }),
+    );
+  }, [band.entries, currentLessonId]);
+
+  let localCursor = 0;
+
+  return (
+    <div
+      className={`neutral-section-band${isFirstBand ? ' is-first' : ''}${bgImageUrl ? ' has-bg-image' : ''}`}
+      data-course-slug={firstEntry.course.slug}
+      data-biome="neutral"
+      style={style}
+    >
+      {bgImageUrl && (
+        <div
+          className="neutral-section-bg"
+          aria-hidden="true"
+          style={{ backgroundImage: `url("${bgImageUrl}")` }}
+        />
+      )}
+      <header className="neutral-section-head">
+        <h2 className="neutral-section-title">{firstEntry.course.title}</h2>
+        {firstEntry.course.subtitle && <p className="neutral-section-sub">{firstEntry.course.subtitle}</p>}
+      </header>
+      {band.entries.map((entry, bi) => {
+        const before = localCursor;
+        localCursor += entry.nodes.length;
+        const color = entry.theme?.accent ?? unitColor(entry.courseIndex, entry.unitIndex);
+        const plan = castPlans[bi]!;
+        const ov = overlays[entry.course.slug] ?? null;
+        const PAD_TOP = 20;
+        const NODE_H = 78;
+        const NODE_GAP = 20;
+        const CUR_EXTRA = 46;
+        const OBS_FLOW_H = 34;
+        let accY = PAD_TOP;
+        const trailPts = entry.nodes.map((n, i) => {
+          if (currentLessonId === n.id) accY += CUR_EXTRA;
+          const y = accY + NODE_H / 2;
+          accY += NODE_H + NODE_GAP;
+          const obs = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
+          if (obs && (!p.lessons[n.id]?.done || !seenOnEnter.has(n.id))) accY += OBS_FLOW_H + NODE_GAP;
+          return { x: 200 + waveOffset(before + i), y, done: n.done };
+        });
+        const trailH = Math.max(120, accY - NODE_GAP + 20);
+
+        return (
+          <section
+            key={entry.unit.id}
+            id={entry.unit.id}
+            className="unit"
+            data-course-slug={entry.course.slug}
+            style={{ ['--unit' as string]: color }}
+          >
+            {bi > 0 && (
+              <div className={`unit-sep${plan.separator ? ' has-cast' : ''}`}>
+                {plan.separator && (
+                  <span className={`unit-sep-cast side-${plan.separator.side}`} aria-hidden="true">
+                    <PathCharacter
+                      role={plan.separator.role}
+                      side={plan.separator.side}
+                      attitude={plan.separator.attitude}
+                      variant="separator"
+                      biome="jungle"
+                      phase={entry.globalUnitIndex * 5 + 1}
+                    />
+                  </span>
+                )}
+                <h2 {...(lang !== 'ru' && !locUnitTitle(entry.unit, ovFirst ?? ov).translated ? { lang: 'ru' } : {})}>
+                  {locUnitTitle(entry.unit, ov).text}
+                </h2>
+              </div>
+            )}
+            <div className="path">
+              {trailPts.length > 1 && (
+                <svg className="path-trail" viewBox={`0 0 400 ${trailH}`} width={400} height={trailH} aria-hidden="true">
+                  {trailPts.slice(0, -1).map((a, idx) => {
+                    const b = trailPts[idx + 1]!;
+                    const midY = (a.y + b.y) / 2;
+                    return (
+                      <path
+                        key={idx}
+                        d={`M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`}
+                        className={a.done && b.done ? 'trail-seg done' : 'trail-seg'}
+                      />
+                    );
+                  })}
+                </svg>
+              )}
+              {entry.nodes.map((n, i) => {
+                const off = waveOffset(before + i);
+                const obstacle = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
+                const obsOffset = obstacle
+                  ? Math.round((off + (i + 1 < entry.nodes.length ? waveOffset(before + i + 1) : off)) / 2)
+                  : 0;
+                return renderPathNode({
+                  entry,
+                  n,
+                  i,
+                  off,
+                  hasBiome: false,
+                  nodeCast: plan.nodes[i],
+                  isFirstGlobalNode: entry.nodeStartIndex + i === 0,
+                  p,
+                  lang,
+                  t,
+                  ov,
+                  open,
+                  setOpen,
+                  currentLessonId,
+                  bolusPlacement,
+                  jumpState,
+                  bolusMoverRef,
+                  sprouting,
+                  seenOnEnter,
+                  obsOffset,
+                });
+              })}
+            </div>
+          </section>
+        );
+      })}
+      {isLastBand && (
+        <div className="path-end center">
+          <PathCharacter role="reader" side="left" attitude="sit" variant="end" biome="jungle" phase={11} />
+          <p className="mut small">{t('path.end')}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Экран «Путь»: единый непрерывный маршрут всех опубликованных разделов, уровней и уроков. */
+export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
+  const { t, lang } = useT();
+  const p = useProgress();
+  const man = useAsync(loadManifest, []);
+
+  const allSlugsKey = man.state === 'ready' ? man.value.courses.map((c) => c.slug).join('|') : '';
+  const allCourses = useAsync(
+    async () => {
+      if (man.state !== 'ready') return [] as SiteCourse[];
+      return Promise.all(man.value.courses.map((mc) => loadCourse(mc.slug)));
+    },
+    [allSlugsKey],
+  );
+  const allOverlays = useAsync(
+    async () => {
+      if (man.state !== 'ready' || lang === 'ru') return {} as Record<string, CourseOverlay | null>;
+      const pairs = await Promise.all(
+        man.value.courses.map(async (mc) => [mc.slug, await loadLangCourse(lang, mc.slug)] as const),
+      );
+      return Object.fromEntries(pairs);
+    },
+    [allSlugsKey, lang],
+  );
+
+  const [open, setOpen] = useState<string | null>(null);
+  const [activeUnitId, setActiveUnitId] = useState<string>('');
+  const [picking, setPicking] = useState(false);
+  const [seenOnEnter] = useState(() => new Set(clearedSeen));
+
+  useEffect(() => { if (open) window.setTimeout(() => document.getElementById(`pop-${open}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, [open]);
+
+  const readyCourses = man.state === 'ready' && allCourses.state === 'ready' ? allCourses.value : [];
+  const model = useMemo(() => buildUnifiedPath(readyCourses, p), [readyCourses, p]);
+  const overlays = allOverlays.state === 'ready' ? allOverlays.value : {};
+
+  // Плавный скролл к явно запрошенному разделу/уровню (`#/course/:slug?unit=...`) или к текущему уроку.
+  const initialScrolledRef = useRef<string>('');
+  useEffect(() => {
+    if (readyCourses.length === 0) return;
+    if (unit) {
+      const targetKey = `unit:${unit}`;
+      if (initialScrolledRef.current === targetKey) return;
+      initialScrolledRef.current = targetKey;
+      window.setTimeout(() => document.getElementById(unit)?.scrollIntoView({ block: 'start' }), 40);
+      return;
+    }
+    if (slug) {
+      const targetKey = `slug:${slug}`;
+      if (initialScrolledRef.current === targetKey) return;
+      const targetCourse = readyCourses.find((c) => c.slug === slug);
+      const firstUnit = targetCourse?.units[0];
+      if (firstUnit) {
+        initialScrolledRef.current = targetKey;
+        window.setTimeout(() => document.getElementById(firstUnit.id)?.scrollIntoView({ block: 'start' }), 40);
+      }
+      return;
+    }
+    if (initialScrolledRef.current) return;
+    initialScrolledRef.current = 'home';
+    for (const c of readyCourses) {
+      const { next } = unlockedLessons(c, (id) => !!getProgress().lessons[id]?.done);
+      if (next) {
+        const ui = c.units.findIndex((u) => u.lessons.some((l) => l.id === next));
+        const isFirstOverall = c === readyCourses[0] && ui === 0;
+        if (!isFirstOverall && ui >= 0) {
+          document.getElementById(c.units[ui]!.id)?.scrollIntoView({ block: 'start' });
+        }
+        break;
+      }
+    }
+  }, [readyCourses, slug, unit]);
+
+  const [jumpState, setJumpState] = useState<{ fromId: string; toId: string; key: string } | null>(null);
+  const [sprouting, setSprouting] = useState<Map<string, NodeSproutPlan>>(() => new Map());
+  const pathRootRef = useRef<HTMLDivElement | null>(null);
+  const bolusMoverRef = useRef<HTMLSpanElement | null>(null);
+  const resolvedBolusKeyRef = useRef<string>('');
+  const prevProgressRef = useRef<P | null>(null);
+  const sproutTimerRef = useRef<number | null>(null);
+
+  // Активный уровень — последний, чьё начало уже ушло под верхнюю плашку.
+  useEffect(() => {
+    if (model.entries.length === 0) return;
+    const onScroll = () => {
+      const line = (document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 0) + 24;
+      let id = '';
+      document.querySelectorAll('.unit').forEach((el) => { if (!id || el.getBoundingClientRect().top <= line) id = el.id; });
+      setActiveUnitId(id);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [model.entries.length]);
+
+  const activeEntry = useMemo(
+    () => model.entries.find((e) => e.unit.id === activeUnitId) ?? model.entries[0],
+    [model.entries, activeUnitId],
+  );
+  const activeColor = activeEntry ? (activeEntry.theme?.accent ?? unitColor(activeEntry.courseIndex, activeEntry.unitIndex)) : undefined;
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (activeColor) {
+      root.style.setProperty('--section-accent', activeColor);
+      root.dataset.sectionAccent = '1';
+    } else {
+      root.style.removeProperty('--section-accent');
+      delete root.dataset.sectionAccent;
+    }
+    return () => {
+      root.style.removeProperty('--section-accent');
+      delete root.dataset.sectionAccent;
+    };
+  }, [activeColor]);
+
+  const bolusPlacement = useMemo(() => getBolusPlacement(model.nodes), [model.nodes]);
+  const currentLessonId = useMemo(() => getCurrentLessonId(model.nodes), [model.nodes]);
 
   useEffect(() => {
-    if (!readyCourse) return;
-    const key = `${readyCourse.slug}:${bolusPlacement.anchorId}`;
+    if (model.nodes.length === 0) return;
+    const key = `${UNIFIED_BOLUS_KEY}:${bolusPlacement.anchorId}`;
     if (resolvedBolusKeyRef.current === key) return;
     resolvedBolusKeyRef.current = key;
 
     const storage = typeof window !== 'undefined' ? window.localStorage : null;
     const map = loadBolusAnchors(storage);
-    const decision = resolveBolusTransition(nodes, map[readyCourse.slug], bolusPlacement);
+    const decision = resolveBolusTransition(model.nodes, map[UNIFIED_BOLUS_KEY], bolusPlacement);
 
-    if (map[readyCourse.slug] !== decision.nextStoredAnchor) {
-      saveBolusAnchors({ ...map, [readyCourse.slug]: decision.nextStoredAnchor }, storage);
+    if (map[UNIFIED_BOLUS_KEY] !== decision.nextStoredAnchor) {
+      saveBolusAnchors({ ...map, [UNIFIED_BOLUS_KEY]: decision.nextStoredAnchor }, storage);
     }
 
     if (decision.jump) setJumpState({ ...decision.jump, key });
-  }, [readyCourse, nodes, bolusPlacement]);
+  }, [model.nodes, bolusPlacement]);
 
-  // Анимация появления узлов: запускается только по событию открытия нового узла
-  // (после завершения урока или живого изменения прогресса), никогда при загрузке страницы.
   useLayoutEffect(() => {
-    if (!readyCourse) return;
-    const slugKey = readyCourse.slug;
+    if (readyCourses.length === 0) return;
     const prevSnap = prevProgressRef.current;
-    prevProgressRef.current = { slug: slugKey, progress: p };
+    prevProgressRef.current = p;
 
-    if (prevSnap && prevSnap.slug !== slugKey) {
-      if (sproutTimerRef.current !== null) {
-        window.clearTimeout(sproutTimerRef.current);
-        sproutTimerRef.current = null;
-      }
-      setSprouting((cur) => (cur.size > 0 ? new Map() : cur));
-    }
-
-    const fromQueue = consumePendingUnlocks(slugKey);
-    const fromDiff =
-      prevSnap && prevSnap.slug === slugKey && prevSnap.progress !== p
-        ? computeNewlyUnlockedNodeIds(readyCourse, prevSnap.progress, p)
-        : [];
     const merged: string[] = [];
-    for (const id of [...fromQueue, ...fromDiff]) {
-      if (!merged.includes(id)) merged.push(id);
+    for (const c of readyCourses) {
+      for (const id of consumePendingUnlocks(c.slug)) {
+        if (!merged.includes(id)) merged.push(id);
+      }
+      if (prevSnap && prevSnap !== p) {
+        for (const id of computeNewlyUnlockedNodeIds(c, prevSnap, p)) {
+          if (!merged.includes(id)) merged.push(id);
+        }
+      }
     }
     if (merged.length === 0) return;
 
@@ -481,14 +972,12 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     if (schedule.size === 0) return;
 
     setSprouting(schedule);
-    if (sproutTimerRef.current !== null) {
-      window.clearTimeout(sproutTimerRef.current);
-    }
+    if (sproutTimerRef.current !== null) window.clearTimeout(sproutTimerRef.current);
     sproutTimerRef.current = window.setTimeout(() => {
       setSprouting(new Map());
       sproutTimerRef.current = null;
     }, sproutCascadeDurationMs(schedule.size));
-  }, [readyCourse, p]);
+  }, [readyCourses, p]);
 
   useEffect(() => {
     return () => {
@@ -504,29 +993,20 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     const root = pathRootRef.current;
     const mover = bolusMoverRef.current;
     if (!root || !mover) return;
-
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const fromEl =
       jumpState.fromId === BOLUS_START_ID
         ? root.querySelector<HTMLElement>('[data-bolus-start="1"]')
         : root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.fromId)}"]`);
     const toEl = root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.toId)}"]`);
-
-    if (!fromEl || !toEl || typeof mover.animate !== 'function') {
-      return;
-    }
+    if (!fromEl || !toEl || typeof mover.animate !== 'function') return;
 
     const fromRect = fromEl.getBoundingClientRect();
     const toRect = toEl.getBoundingClientRect();
     const dx = fromRect.left - toRect.left;
     const dy = fromRect.top - toRect.top;
-
-    if (Math.hypot(dx, dy) < 4) {
-      return;
-    }
+    if (Math.hypot(dx, dy) < 4) return;
 
     const steps = buildJumpKeyframes(dx, dy).map((k) => ({
       offset: k.offset,
@@ -539,76 +1019,32 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       fill: 'none',
     });
 
-    let alive = true;
-    const finish = () => {
-      // Гарантируем отсутствие «хвоста» трансформа: иначе возможны микродёргания на месте.
-      mover.style.transform = '';
-    };
+    const finish = () => { mover.style.transform = ''; };
     anim.onfinish = finish;
     anim.oncancel = finish;
-
-    return () => {
-      alive = false;
-      anim.cancel();
-    };
+    return () => { anim.cancel(); };
   }, [jumpState]);
 
-  const crossTrailSegments = useMemo(() => {
-    if (!hasBiomeScene || jungleMetrics.width <= 0 || jungleMetrics.height <= 0 || jungleMetrics.nodes.length < 2) {
-      return [];
-    }
-    const { nodes: mNodes } = jungleMetrics;
-    const segs: Array<{ key: string; d: string; done: boolean; toId: string; yMin: number; yMax: number }> = [];
-    for (let i = 0; i < mNodes.length - 1; i++) {
-      const a = mNodes[i]!;
-      const b = mNodes[i + 1]!;
-      const pairDone = a.done && b.done;
-      const midY = (a.y + b.y) / 2;
-      segs.push({
-        key: `${a.id}->${b.id}`,
-        d: `M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`,
-        done: pairDone,
-        toId: b.id,
-        yMin: Math.min(a.y, b.y) - 10,
-        yMax: Math.max(a.y, b.y) + 10,
-      });
-    }
-    return segs;
-  }, [hasBiomeScene, jungleMetrics]);
-
-  if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
-  if (c.state === 'error') return <Page><ErrorBox message={c.message} /></Page>;
-  if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
-  const course = c.value;
-  const ov = ovr.state === 'ready' ? ovr.value : null;
-  const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
-
-  // Текущий узел — ближайший непройденный основной урок (повторения не перехватывают активный фокус)
-  const current = nodes.find((n) => n.id === currentLessonId);
-  const ruTitle = lang !== 'ru' && !cm.translated;
-  const next = man.value.courses[moduleN];
-  const nm = next ? locCourseMeta(next, lm.state === 'ready' ? lm.value : null) : null;
-
-  const activeUnit = course.units[Math.max(0, activeUi)] ?? course.units[0]!;
-  const activeUt = locUnitTitle(activeUnit, ov);
-  const courseBiome = course.biome ?? biomeForCourse(course.slug) ?? 'savanna';
-  const hasCourseBiome = courseBiome !== null;
-  const nextBiome = next ? (next.biome ?? biomeForCourse(next.slug) ?? 'savanna') : null;
-  const hasBiomeTransition = Boolean(hasCourseBiome && next && nm && nextBiome && nextBiome !== courseBiome);
-  const segmentBiomeAt = (ui: number) =>
-    biomeSegments.find((x) => ui >= x.fromUnit && ui <= x.toUnit)?.biome ?? courseBiome;
-  const offsetAt = (n: number, ui?: number) => {
-    const b = ui === undefined ? courseBiome : segmentBiomeAt(ui);
-    return b === 'savanna' ? savannaWaveOffset(n) : b === 'jungle' ? module1WaveOffset(n) : waveOffset(n);
+  const handleJumpToSection = (targetSlug: string) => {
+    const targetCourse = readyCourses.find((c) => c.slug === targetSlug);
+    const firstUnit = targetCourse?.units[0];
+    if (!firstUnit) return;
+    initialScrolledRef.current = `slug:${targetSlug}`;
+    document.getElementById(firstUnit.id)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   };
 
+  if (man.state === 'loading' || allCourses.state === 'loading') return <Page><Loading /></Page>;
+  if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
+  if (allCourses.state === 'error') return <Page><ErrorBox message={allCourses.message} /></Page>;
+  if (!activeEntry) return <Page><div className="state">{t('path.end')}</div></Page>;
 
+  const activeOv = overlays[activeEntry.course.slug] ?? null;
+  const activeUt = locUnitTitle(activeEntry.unit, activeOv);
+  const activeTitle = activeEntry.course.title;
 
   return (
     <div ref={pathRootRef} onClick={() => setOpen(null)}>
-      {lang !== 'ru' && !ov && <p className="mut small fallback center">{t('fallback.note')}</p>}
-      {/* Название курса для программ чтения с экрана: на экране его показывает шапка и навигатор разделов. */}
-      <h1 className="sr-only" {...(ruTitle ? { lang: 'ru' } : {})}>{cm.text.title}</h1>
+      <h1 className="sr-only">{activeTitle}</h1>
       <div className="banner-overlay">
         <div className="banner" style={{ ['--unit' as string]: activeColor }}>
           <button type="button" className="banner-main" onClick={() => setPicking(true)} aria-haspopup="dialog" title={t('modules.open')}>
@@ -616,329 +1052,43 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             <IconChevronDown size={16} />
           </button>
           <div className="banner-actions">
-            <a className="banner-guide" href={href.guide(course.slug, activeUnit.id)}>
+            <a className="banner-guide" href={href.guide(activeEntry.course.slug, activeEntry.unit.id)}>
               <IconGuidebook size={18} />
               <span>{t('path.guidebook')}</span>
             </a>
           </div>
         </div>
       </div>
-      {picking && <ModulePicker courses={man.value.courses} current={course.slug} onClose={() => setPicking(false)} />}
-      <div
-        ref={hasCourseBiome ? jungleWrapRef : undefined}
-        className={hasCourseBiome ? 'jungle-scene' : undefined}
-        data-biome={courseBiome ?? undefined}
-        data-next-biome={hasBiomeTransition ? nextBiome! : undefined}
-      >
-        {hasCourseBiome && biomeSegments.length <= 1 && (
-          <JungleScene
-            courseSlug={course.slug}
-            biome={courseBiome!}
-            nextBiome={hasBiomeTransition ? nextBiome : null}
-            transitionHeight={hasBiomeTransition ? BIOME_TRANSITION_HEIGHT : 0}
-            nextModuleKicker={nm ? t('modules.n', { n: moduleN + 1 }) : undefined}
-            nextModuleTitle={nm?.text.title}
-            nodes={jungleMetrics.nodes}
-            seps={jungleMetrics.seps}
-            units={jungleMetrics.units}
-            width={jungleMetrics.width}
-            height={jungleMetrics.height}
-            topFade={false}
-          />
-        )}
-        {hasCourseBiome && biomeSegments.length > 1 && jungleMetrics.units.length === course.units.length &&
-          biomeSegments.map((seg, si) => {
-            const y0 = jungleMetrics.units[seg.fromUnit]!.yStart;
-            const isLast = si === biomeSegments.length - 1;
-            // Последний сегмент продлеваем на полосу перехода: спейсер лежит
-            // внутри обёртки, и сцена должна его покрывать (бленд + табличка
-            // «Модуль N»), иначе под сценой остаётся незакрытый фон.
-            const y1 =
-              jungleMetrics.units[seg.toUnit]!.yEnd +
-              (isLast && hasBiomeTransition ? BIOME_TRANSITION_HEIGHT : 0);
-            const h = Math.max(0, y1 - y0);
-            const inSeg = (ui: number) => ui >= seg.fromUnit && ui <= seg.toUnit;
-            const uIdx = new Map(course.units.map((u, i) => [u.id, i] as const));
-            const segNodes = jungleMetrics.nodes
-              .filter((n) => inSeg(n.unitIndex ?? 0))
-              .map((n) => ({ ...n, y: n.y - y0 }));
-            const segSeps = jungleMetrics.seps
-              .filter((sp) => inSeg(uIdx.get(sp.id) ?? -1))
-              .map((sp) => ({ ...sp, y: sp.y - y0 }));
-            const segUnits = jungleMetrics.units
-              .map((u, ui) => ({ ...u, ui }))
-              .filter((u) => inSeg(u.ui))
-              .map(({ ui, ...u }) => ({ ...u, yStart: u.yStart - y0, yEnd: u.yEnd - y0 }));
-            const segNext = !isLast ? biomeSegments[si + 1]!.biome : hasBiomeTransition ? nextBiome : null;
-            return (
-              <div key={si} className="jungle-scene-seg" data-biome={seg.biome}
-                   data-next-biome={segNext ?? undefined}
-                   style={{ position: 'absolute', top: y0, left: 0, right: 0, height: h }}>
-                <JungleScene
-                  courseSlug={course.slug} biome={seg.biome} nextBiome={segNext}
-                  transitionHeight={segNext && segNext !== seg.biome ? BIOME_TRANSITION_HEIGHT : 0}
-                  nextModuleKicker={isLast && nm ? t('modules.n', { n: moduleN + 1 }) : undefined}
-                  nextModuleTitle={isLast ? nm?.text.title : undefined}
-                  nodes={segNodes} seps={segSeps} units={segUnits}
-                  width={jungleMetrics.width} height={h}
-                  topFade={false}
-                />
-              </div>
-            );
-          })}
-        {hasCourseBiome && crossTrailSegments.length > 0 && (
-          <svg
-            className="path-cross-trail"
-            viewBox={`0 0 ${jungleMetrics.width} ${jungleMetrics.height}`}
-            width={jungleMetrics.width}
-            height={jungleMetrics.height}
-            aria-hidden="true"
-          >
-            {sprouting.size > 0 && (
-              <defs>
-                {crossTrailSegments.map((seg, idx) => {
-                  const plan = sprouting.get(seg.toId);
-                  if (!plan) return null;
-                  const h = Math.max(20, seg.yMax - seg.yMin);
-                  return (
-                    <mask
-                      key={seg.key}
-                      id={`trail-reveal-${idx}`}
-                      maskUnits="userSpaceOnUse"
-                      x={0}
-                      y={0}
-                      width={jungleMetrics.width}
-                      height={jungleMetrics.height}
-                    >
-                      <rect
-                        className="trail-reveal-rect"
-                        x={0}
-                        y={seg.yMin}
-                        width={jungleMetrics.width}
-                        height={h}
-                        fill="#fff"
-                        style={{ ['--trail-delay' as string]: `${plan.trailDelayMs}ms` }}
-                      />
-                    </mask>
-                  );
-                })}
-              </defs>
-            )}
-            {crossTrailSegments.map((seg, idx) => {
-              const plan = sprouting.get(seg.toId);
-              return (
-                <path
-                  key={seg.key}
-                  d={seg.d}
-                  className={seg.done ? 'trail-seg done' : 'trail-seg'}
-                  mask={plan ? `url(#trail-reveal-${idx})` : undefined}
-                  data-trail-revealing={plan ? '1' : undefined}
-                />
-              );
-            })}
-          </svg>
-        )}
-        {course.units.map((u, ui) => {
-          const mine = nodes.filter((n) => n.unitIndex === ui);
-          const before = nodes.filter((n) => n.unitIndex < ui).length;
-          const color = unitColor(moduleN - 1, ui);
-          const plan = castPlans[ui]!;
-          const PAD_TOP = 20;
-          const NODE_H = 78;
-          const NODE_GAP = 20;
-          const CUR_EXTRA = 46;
-          const OBS_FLOW_H = 34; // height 46px - 12px vertical margin
-          let accY = PAD_TOP;
-          const trailPts = mine.map((n, i) => {
-            if (current?.id === n.id) accY += CUR_EXTRA;
-            const y = accY + NODE_H / 2;
-            accY += NODE_H + NODE_GAP;
-            const obs = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
-            if (obs && (!p.lessons[n.id]?.done || !seenOnEnter.has(n.id))) accY += OBS_FLOW_H + NODE_GAP;
-            return { x: 200 + offsetAt(before + i, ui), y, done: n.done };
-          });
-          const trailH = Math.max(120, accY - NODE_GAP + 20);
-          const boundaryHasFord =
-            hasCourseBiome &&
-            ui > 0 &&
-            before > 0 &&
-            mine.length > 0 &&
-            (offsetAt(before - 1, ui - 1) >= 0) !== (offsetAt(before, ui) >= 0);
-          return (
-            <section key={u.id} id={u.id} className="unit" style={{ ['--unit' as string]: color }}>
-              {ui > 0 && (
-                <div
-                  className={`unit-sep${!hasCourseBiome && plan.separator ? ' has-cast' : ''}${boundaryHasFord ? ' has-ford' : ''}`}
-                  data-jungle-sep={hasCourseBiome ? u.id : undefined}
-                >
-                  {!hasCourseBiome && plan.separator && (
-                    <span className={`unit-sep-cast side-${plan.separator.side}`} aria-hidden="true">
-                      <PathCharacter
-                        role={plan.separator.role}
-                        side={plan.separator.side}
-                        attitude={plan.separator.attitude}
-                        variant="separator"
-                        biome={courseBiome ?? 'jungle'}
-                        phase={ui * 5 + 1}
-                      />
-                    </span>
-                  )}
-                  <h2
-                    className={hasCourseBiome ? 'sr-only' : undefined}
-                    {...(lang !== 'ru' && !locUnitTitle(u, ov).translated ? { lang: 'ru' } : {})}
-                  >
-                    {locUnitTitle(u, ov).text}
-                  </h2>
-                </div>
-              )}
-              <div className="path">
-                {!hasCourseBiome && trailPts.length > 1 && (
-                  <svg className="path-trail" viewBox={`0 0 400 ${trailH}`} width={400} height={trailH} aria-hidden="true">
-                    {trailPts.slice(0, -1).map((a, idx) => {
-                      const b = trailPts[idx + 1]!;
-                      const midY = (a.y + b.y) / 2;
-                      return (
-                        <path
-                          key={idx}
-                          d={`M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`}
-                          className={a.done && b.done ? 'trail-seg done' : 'trail-seg'}
-                        />
-                      );
-                    })}
-                  </svg>
-                )}
-                {mine.map((n, i) => {
-                  const off = offsetAt(before + i, ui);
-                  const isCur = current?.id === n.id;
-                  const nodeCast = plan.nodes[i];
-                  const isOpen = open === n.id;
-                  const title = n.kind === 'review' ? t('path.reviewTitle') : displayLessonTitle(n.lesson!, ov, n.indexInUnit, lang, t).text;
-                  const ruNode = false;
-                  const go = href.lesson(course.slug, n.id);
-                  const rec = p.lessons[n.id];
-                  const tagOnRight = hasCourseBiome ? module1TagOnRight(off, nodeCast) : tagOnRightForNode(off, nodeCast);
-                  const nodeKindClass = n.kind === 'review' ? 'review' : n.done ? 'done' : isCur ? 'cur' : 'todo';
-                  const isFirstNode = before + i === 0;
-                  const isBolusStartHere = bolusPlacement.anchorId === BOLUS_START_ID;
-                  const isBolusNodeHere = bolusPlacement.onNode && bolusPlacement.anchorId === n.id;
-                  const isBolusJumpingHere = Boolean(jumpState && isBolusNodeHere);
-                  const obstacle = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
-                  const obsOffset = obstacle
-                    ? Math.round((off + (i + 1 < mine.length ? offsetAt(before + i + 1) : off)) / 2)
-                    : 0;
-                  const showStars = n.done && !!rec?.done;
-                  const sproutPlan = sprouting.get(n.id);
-                  const nodeBoxStyle: React.CSSProperties = sproutPlan
-                    ? { left: off, ['--sprout-delay' as string]: `${sproutPlan.nodeDelayMs}ms` }
-                    : { left: off };
-                  return (
-                    <Fragment key={n.id}>
-                      <div
-                        data-jungle-node={hasCourseBiome ? n.id : undefined}
-                        data-bank={hasCourseBiome ? (off >= 0 ? 'right' : 'left') : undefined}
-                        data-node-state={n.done ? 'done' : isCur ? 'current' : 'open'}
-                        data-sprouting={sproutPlan ? '1' : undefined}
-                        className={`nodebox${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}${sproutPlan ? ' sprouting' : ''}`}
-                        style={nodeBoxStyle}
-                      >
-                        {nodeCast && (
-                          <span className={`cast-slot side-${nodeCast.side === 'left' ? 'l' : 'r'}${isOpen ? ' dimmed' : ''}`} aria-hidden="true">
-                            <PathCharacter role={nodeCast.role} side={nodeCast.side} attitude={nodeCast.attitude} variant="node" biome={courseBiome ?? 'jungle'} phase={before + i} />
-                          </span>
-                        )}
-                        <button
-                          type="button"
-                          className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}`}
-                          onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
-                          tabIndex={-1}
-                          aria-hidden="true"
-                        >
-                          <span className="node-tag-title">{title}</span>
-                          {isBolusNodeHere && (
-                            <span className="node-tag-meta tabnum">
-                              <span className="node-tag-here">{t('modules.here')}</span>
-                            </span>
-                          )}
-                        </button>
-                        {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
-                        {isCur && <span className="ring"><i /></span>}
-                        {sproutPlan && (
-                          <span className="node-dust" aria-hidden="true">
-                            {SPROUT_DUST_PARTICLES.map((pt) => (
-                              <i
-                                key={pt.id}
-                                className="node-dust-p"
-                                style={{
-                                  ['--dust-x' as string]: `${pt.dx}px`,
-                                  ['--dust-y' as string]: `${pt.dy}px`,
-                                  ['--dust-s' as string]: String(pt.scale),
-                                }}
-                              />
-                            ))}
-                          </span>
-                        )}
-                        <button className={`node ${nodeKindClass}`} aria-label={isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
-                          {n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : lessonIcon(n.lesson!)}
-                        </button>
-                        {showStars && <Stars best={rec.best} />}
-                        {isFirstNode && (
-                          <span className="bolus-spot bolus-spot-start" data-bolus-start="1" aria-hidden="true">
-                            {isBolusStartHere && (
-                              <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={BOLUS_START_ID}>
-                                <Bolus jumping={false} />
-                              </span>
-                            )}
-                          </span>
-                        )}
-                        {(n.kind === 'lesson' || n.kind === 'review') && (
-                          <span className="bolus-spot bolus-spot-node" data-bolus-node={n.id} aria-hidden="true">
-                            {isBolusNodeHere && (
-                              <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={n.id}>
-                                <Bolus jumping={Boolean(jumpState)} />
-                              </span>
-                            )}
-                          </span>
-                        )}
-                        {isOpen && (
-                          <div className="pop" id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
-                            <h3 {...(ruNode ? { lang: 'ru' } : {})}>{title}</h3>
-                            <p className="sub">
-                              {n.kind === 'review'
-                                ? t('path.reviewOf', { n: doneExercises(u, p) })
-                                : rec?.done
-                                  ? <>{t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal })} · <Stars5 value={rec.best / 20} size={13} /></>
-                                  : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
-                            </p>
-                            <a className="btn" href={go}>{rec?.done ? t('path.again') : t('path.start')}</a>
-                          </div>
-                        )}
-                      </div>
-                      {obstacle && <PathObstacle id={n.id} kind={obstacle} cleared={!!p.lessons[n.id]?.done} animateOnce={!seenOnEnter.has(n.id)} offset={obsOffset} />}
-                    </Fragment>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
-        {hasBiomeTransition && (
-          <div
-            className="biome-transition-spacer"
-            style={{ height: BIOME_TRANSITION_HEIGHT }}
-            aria-hidden="true"
-          />
-        )}
-        {next && nm ? (
-          <div className={`next-module-cta${hasBiomeTransition ? ' in-transition' : ''}`}>
-            <a className="btn next-module-pill" href={href.course(next.slug)} onClick={() => window.scrollTo(0, 0)}>{t('path.next')}</a>
-          </div>
-        ) : (
-          <div className="path-end center">
-            <PathCharacter role="reader" side="left" attitude="sit" variant="end" biome={courseBiome ?? 'jungle'} phase={11} />
-            <p className="mut small">{t('path.end')}</p>
-          </div>
-        )}
-      </div>
+      {picking && (
+        <ModulePicker
+          courses={man.value.courses}
+          current={activeEntry.course.slug}
+          onClose={() => setPicking(false)}
+          onSelect={handleJumpToSection}
+        />
+      )}
+      {model.bands.map((band, bi) => {
+        const shared: SharedBandProps = {
+          band,
+          isFirstBand: bi === 0,
+          isLastBand: bi === model.bands.length - 1,
+          p,
+          lang,
+          t,
+          overlays,
+          open,
+          setOpen,
+          currentLessonId,
+          bolusPlacement,
+          jumpState,
+          bolusMoverRef,
+          sprouting,
+          seenOnEnter,
+        };
+        return band.kind === 'biome'
+          ? <BiomeBandView key={band.key} {...shared} />
+          : <NeutralBandView key={band.key} {...shared} />;
+      })}
     </div>
   );
 }

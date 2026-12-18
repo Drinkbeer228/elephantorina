@@ -10,7 +10,8 @@ import { loadManifest, useAsync } from './data';
 
 function routeKey(r: Route): string {
   switch (r.page) {
-    case 'course': return `course:${r.slug}`;
+    case 'home':
+    case 'course': return 'path';
     case 'guide': return `guide:${r.course}:${r.unit}`;
     case 'lesson': return `lesson:${r.course}:${r.id}`;
     case 'library': return `library:${r.source ?? ''}:${r.all ? 'all' : 'cur'}`;
@@ -46,7 +47,10 @@ export function Site() {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     }
   }, []);
-  useEffect(() => { window.scrollTo(0, 0); }, [route.page, route.page === 'lesson' ? route.id : '']);
+  useEffect(() => {
+    if (route.page === 'course') return;
+    window.scrollTo(0, 0);
+  }, [route.page, route.page === 'lesson' ? route.id : '']);
 
   const isDevSort = route.page === 'demo-sort' && import.meta.env.DEV;
 

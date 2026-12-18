@@ -1,0 +1,118 @@
+{
+  "id": "unit:genomics/epigenetic-clocks-dna-methylation-and-aging",
+  "title": "Эпигенетическая регуляция развития",
+  "library_book_id": "genomics/epigenetic-clocks-dna-methylation-and-aging",
+  "lessons": [
+    {
+      "id": "lsn:genomics/epigenetic-clocks-dna-methylation-and-aging-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/genomics/epigenetic-clocks-dna-methylation-and-aging"
+      ],
+      "exercise_ids": [
+        "ex:epi-clock-01",
+        "ex:epi-clock-02",
+        "ex:epi-clock-03",
+        "ex:epi-clock-04"
+      ]
+    },
+    {
+      "id": "lsn:genomics/epigenetic-clocks-dna-methylation-and-aging-2",
+      "title": "Вопросы 5–8",
+      "auto_title": {
+        "kind": "questions",
+        "from": 5,
+        "to": 8
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/genomics/epigenetic-clocks-dna-methylation-and-aging"
+      ],
+      "exercise_ids": [
+        "ex:epi-clock-05",
+        "ex:epi-clock-06",
+        "ex:epi-clock-07",
+        "ex:epi-clock-08"
+      ]
+    },
+    {
+      "id": "lsn:genomics/epigenetic-clocks-dna-methylation-and-aging-3",
+      "title": "Эпигенетические часы слонов",
+      "review": {
+        "status": "draft"
+      },
+      "source_ids": [
+        "src:prado-2021"
+      ],
+      "exercise_ids": [
+        "ex:gen-prado-01",
+        "ex:gen-prado-02",
+        "ex:gen-prado-03"
+      ],
+      "intro_cards": [
+        {
+          "heading": "Что такое часы",
+          "body": "Профили возрастного метилирования ДНК успешно использовали для создания очень точных биомаркёров возраста — «эпигенетических часов» — у человека, мышей, собак и других видов. Авторы построили такие часы для африканских и азиатских слонов."
+        },
+        {
+          "heading": "Материал и метод",
+          "body": "Часы разработали по новым профилям метилирования ДНК 140 образцов крови слонов известного возраста в локусах, которые высоко консервативны у млекопитающих, с помощью специального массива HorvathMammalMethylChip40."
+        },
+        {
+          "heading": "Какие часы",
+          "body": "Построены часы для азиатских слонов, для африканских слонов и для обоих видов вместе. Объединив образцы человека и слонов, создали ещё две человеко-слоновые модели."
+        },
+        {
+          "heading": "Какие гены",
+          "body": "Полногеномный анализ ассоциаций нашёл CpG-сайты, связанные с возрастом, и ближайшие к ним гены, которые участвуют в клеточной дифференцировке, развитии организма, обмене веществ и циркадных ритмах."
+        },
+        {
+          "heading": "Зачем",
+          "body": "Такие часы можно использовать в работе по сохранению слонов там, где нужна точная оценка возраста для прогноза демографических трендов."
+        }
+      ],
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: карточки написаны заново по источникам урока"
+      },
+      "exercise_support": {
+        "ex:gen-prado-01": [
+          {
+            "card": 1,
+            "quote": "метилирования ДНК 140 образцов крови слонов известного возраста"
+          }
+        ],
+        "ex:gen-prado-02": [
+          {
+            "card": 4,
+            "quote": "оценка возраста для прогноза демографических трендов"
+          }
+        ],
+        "ex:gen-prado-03": [
+          {
+            "card": 2,
+            "quote": "создали ещё две человеко-слоновые модели"
+          }
+        ]
+      }
+    }
+  ]
+}

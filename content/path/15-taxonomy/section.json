@@ -1,0 +1,93 @@
+{
+  "id": "crs:taxonomy",
+  "title": "Таксономия и Эволюция",
+  "subtitle": "Систематика хоботных, филогения, классификация видов и эволюционные ветви.",
+  "discipline": "taxonomy",
+  "level": "intermediate",
+  "order": 15,
+  "sources": [
+    {
+      "source_id": "src:elephantology/taxonomy/deinotheriidae-evolution-and-functional-morphology",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/taxonomy/gomphotheriidae-and-amebelodontidae-evolution",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/taxonomy/mammuthus-evolution-and-island-dwarfism",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/taxonomy/palaeoloxodon-evolution-and-gigantism",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/taxonomy/proboscidea-early-evolution-and-stem-groups",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/taxonomy/proboscidea-evolution-and-phylogeny",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/taxonomy/proboscidea-paleontology-and-trunk-evolution",
+      "role": "required"
+    },
+    {
+      "source_id": "src:gheerbrant-2009",
+      "role": "required"
+    },
+    {
+      "source_id": "src:nishihara-2005",
+      "role": "required"
+    },
+    {
+      "source_id": "src:todd-2010",
+      "role": "required"
+    },
+    {
+      "source_id": "src:rohland-2007",
+      "role": "required"
+    },
+    {
+      "source_id": "src:meyer-2017",
+      "role": "required"
+    },
+    {
+      "source_id": "src:herridge-2012",
+      "role": "required"
+    },
+    {
+      "source_id": "src:romano-2021",
+      "role": "required"
+    },
+    {
+      "source_id": "src:rogers-2017",
+      "role": "required"
+    },
+    {
+      "source_id": "src:fry-2020",
+      "role": "required"
+    },
+    {
+      "source_id": "src:larramendi-2015",
+      "role": "required"
+    },
+    {
+      "source_id": "src:palkopoulou-2018",
+      "role": "required"
+    },
+    {
+      "source_id": "src:rohland-2010",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

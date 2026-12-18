@@ -9,7 +9,17 @@ import { href } from './logic';
 import { useProgress } from './state';
 
 /** Полноэкранный список модулей (курсов): открывается с плашки под шапкой. */
-export function ModulePicker({ courses, current, onClose }: { courses: ManifestCourse[]; current: string; onClose: () => void }) {
+export function ModulePicker({
+  courses,
+  current,
+  onClose,
+  onSelect,
+}: {
+  courses: ManifestCourse[];
+  current: string;
+  onClose: () => void;
+  onSelect?: (slug: string) => void;
+}) {
   const { t, lang } = useT();
   const p = useProgress();
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
@@ -43,15 +53,22 @@ export function ModulePicker({ courses, current, onClose }: { courses: ManifestC
           const loc = locCourseMeta(c, lm.state === 'ready' ? lm.value : null);
           const prog = courseProgress(c, p);
           const isCur = c.slug === current;
+          const accent = c.theme?.accent ?? courseColor(i);
           return (
             <a
               key={c.id}
               ref={isCur ? curRef : undefined}
               href={href.course(c.slug)}
               className={`mpick-card${isCur ? ' cur' : ''}`}
-              style={{ ['--cc' as string]: courseColor(i) }}
+              style={{ ['--cc' as string]: accent }}
               aria-current={isCur ? 'true' : undefined}
-              onClick={onClose}
+              onClick={(e) => {
+                if (onSelect) {
+                  e.preventDefault();
+                  onSelect(c.slug);
+                }
+                onClose();
+              }}
             >
               <span className="mpick-top">
                 <span className="mpick-n">{t('modules.n', { n: i + 1 })}</span>

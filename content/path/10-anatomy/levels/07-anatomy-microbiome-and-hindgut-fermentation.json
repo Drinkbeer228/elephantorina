@@ -1,0 +1,57 @@
+{
+  "id": "unit:anatomy/microbiome-and-hindgut-fermentation",
+  "title": "Физиология ферментации в толстом",
+  "library_book_id": "anatomy/microbiome-and-hindgut-fermentation",
+  "lessons": [
+    {
+      "id": "lsn:anatomy/microbiome-and-hindgut-fermentation-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/anatomy/microbiome-and-hindgut-fermentation"
+      ],
+      "exercise_ids": [
+        "ex:micro-hindgut-01",
+        "ex:micro-hindgut-02",
+        "ex:micro-hindgut-03",
+        "ex:micro-hindgut-04"
+      ]
+    },
+    {
+      "id": "lsn:anatomy/microbiome-and-hindgut-fermentation-2",
+      "title": "Вопросы 5–8",
+      "auto_title": {
+        "kind": "questions",
+        "from": 5,
+        "to": 8
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/anatomy/microbiome-and-hindgut-fermentation"
+      ],
+      "exercise_ids": [
+        "ex:micro-hindgut-05",
+        "ex:micro-hindgut-06",
+        "ex:micro-hindgut-07",
+        "ex:micro-hindgut-08"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "unit:general-quiz",
+  "title": "Общая викторина",
+  "lessons": [
+    {
+      "id": "lsn:general-quiz-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/legacy/quizData.ts"
+      },
+      "exercise_ids": [
+        "ex:q-trunk",
+        "ex:q-seismic",
+        "ex:q-species",
+        "ex:q-order"
+      ]
+    },
+    {
+      "id": "lsn:general-quiz-2",
+      "title": "Вопросы 5–8",
+      "auto_title": {
+        "kind": "questions",
+        "from": 5,
+        "to": 8
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/legacy/quizData.ts"
+      },
+      "exercise_ids": [
+        "ex:q-defense",
+        "ex:q-water",
+        "ex:q-gestation",
+        "ex:q-diet"
+      ]
+    },
+    {
+      "id": "lsn:general-quiz-3",
+      "title": "Вопросы 9–11",
+      "auto_title": {
+        "kind": "questions",
+        "from": 9,
+        "to": 11
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/legacy/quizData.ts"
+      },
+      "exercise_ids": [
+        "ex:q-dust",
+        "ex:q-threat",
+        "ex:q-ears"
+      ]
+    }
+  ]
+}

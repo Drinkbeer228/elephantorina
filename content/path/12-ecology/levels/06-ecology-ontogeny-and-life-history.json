@@ -1,0 +1,57 @@
+{
+  "id": "unit:ecology/ontogeny-and-life-history",
+  "title": "Онтогенез, эволюционная стратегия",
+  "library_book_id": "ecology/ontogeny-and-life-history",
+  "lessons": [
+    {
+      "id": "lsn:ecology/ontogeny-and-life-history-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/ecology/ontogeny-and-life-history"
+      ],
+      "exercise_ids": [
+        "ex:ontog-life-01",
+        "ex:ontog-life-02",
+        "ex:ontog-life-03",
+        "ex:ontog-life-04"
+      ]
+    },
+    {
+      "id": "lsn:ecology/ontogeny-and-life-history-2",
+      "title": "Вопросы 5–8",
+      "auto_title": {
+        "kind": "questions",
+        "from": 5,
+        "to": 8
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/ecology/ontogeny-and-life-history"
+      ],
+      "exercise_ids": [
+        "ex:ontog-life-05",
+        "ex:ontog-life-06",
+        "ex:ontog-life-07",
+        "ex:ontog-life-08"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "unit:anatomy/cardiovascular-system-and-hemodynamics",
+  "title": "Клиническая кардиология, сосудистая",
+  "library_book_id": "anatomy/cardiovascular-system-and-hemodynamics",
+  "lessons": [
+    {
+      "id": "lsn:anatomy/cardiovascular-system-and-hemodynamics-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/anatomy/cardiovascular-system-and-hemodynamics"
+      ],
+      "exercise_ids": [
+        "ex:cardio-hemo-01",
+        "ex:cardio-hemo-02",
+        "ex:cardio-hemo-03",
+        "ex:cardio-hemo-04"
+      ]
+    },
+    {
+      "id": "lsn:anatomy/cardiovascular-system-and-hemodynamics-2",
+      "title": "Вопросы 5–8",
+      "auto_title": {
+        "kind": "questions",
+        "from": 5,
+        "to": 8
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/anatomy/cardiovascular-system-and-hemodynamics"
+      ],
+      "exercise_ids": [
+        "ex:cardio-hemo-05",
+        "ex:cardio-hemo-06",
+        "ex:cardio-hemo-07",
+        "ex:cardio-hemo-08"
+      ]
+    }
+  ]
+}

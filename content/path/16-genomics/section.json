@@ -1,0 +1,41 @@
+{
+  "id": "crs:genomics",
+  "title": "Геномика и Молекулярная биология",
+  "subtitle": "Парадокс Пето, ген TP53, древняя ДНК мамонтов и эпигенетические адаптации.",
+  "discipline": "genomics",
+  "level": "intermediate",
+  "order": 16,
+  "sources": [
+    {
+      "source_id": "src:elephantology/genomics/epigenetic-clocks-dna-methylation-and-aging",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/genomics/mhc-immunogenomics-and-eehv-resistance",
+      "role": "required"
+    },
+    {
+      "source_id": "src:abegglen-2015",
+      "role": "required"
+    },
+    {
+      "source_id": "src:sulak-2016",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vazquez-2018",
+      "role": "required"
+    },
+    {
+      "source_id": "src:prado-2021",
+      "role": "required"
+    },
+    {
+      "source_id": "src:dastjerdi-2014",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "crs:anatomy",
+  "title": "Анатомия и Физиология",
+  "subtitle": "Морфология хобота, бивней, зубной системы, опорно-двигательный аппарат и терморегуляция.",
+  "discipline": "anatomy",
+  "level": "intermediate",
+  "order": 10,
+  "sources": [
+    {
+      "source_id": "src:elephantology/anatomy/cardiovascular-system-and-hemodynamics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/anatomy/digestive-system-macroanatomy-and-vascularization",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/anatomy/integumentary-system-and-skin-morphology",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/anatomy/microbiome-and-hindgut-fermentation",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/anatomy/muscular-hydrostat-and-trunk-biomechanics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/anatomy/respiratory-system-and-vocal-tract",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/anatomy/sensory-umwelt-and-multimodal-perception",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/anatomy/skeletal-system-appendicular-and-biomechanics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/anatomy/skeletal-system-cranial-and-dentition",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/anatomy/urogenital-system-and-reproductive-anatomy",
+      "role": "required"
+    },
+    {
+      "source_id": "src:schulz-2022",
+      "role": "required"
+    },
+    {
+      "source_id": "src:myhrvold-2012",
+      "role": "required"
+    },
+    {
+      "source_id": "src:martins-2018",
+      "role": "required"
+    },
+    {
+      "source_id": "src:rasmussen-1984",
+      "role": "required"
+    },
+    {
+      "source_id": "src:weissengruber-2006",
+      "role": "required"
+    },
+    {
+      "source_id": "src:hutchinson-2011",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ren-2010",
+      "role": "required"
+    },
+    {
+      "source_id": "src:weissengruber-2005",
+      "role": "required"
+    },
+    {
+      "source_id": "src:west-2001",
+      "role": "required"
+    },
+    {
+      "source_id": "src:west-2003",
+      "role": "required"
+    },
+    {
+      "source_id": "src:herbst-2012",
+      "role": "required"
+    },
+    {
+      "source_id": "src:hodges-1998",
+      "role": "required"
+    },
+    {
+      "source_id": "src:clauss-2003",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

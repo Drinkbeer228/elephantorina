@@ -1,0 +1,57 @@
+{
+  "id": "unit:conservation/climate-change-and-range-shift-projections",
+  "title": "Климатические модели и прогнозирование",
+  "library_book_id": "conservation/climate-change-and-range-shift-projections",
+  "lessons": [
+    {
+      "id": "lsn:conservation/climate-change-and-range-shift-projections-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/conservation/climate-change-and-range-shift-projections"
+      ],
+      "exercise_ids": [
+        "ex:clim-shift-01",
+        "ex:clim-shift-02",
+        "ex:clim-shift-03",
+        "ex:clim-shift-04"
+      ]
+    },
+    {
+      "id": "lsn:conservation/climate-change-and-range-shift-projections-2",
+      "title": "Вопросы 5–8",
+      "auto_title": {
+        "kind": "questions",
+        "from": 5,
+        "to": 8
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/conservation/climate-change-and-range-shift-projections"
+      ],
+      "exercise_ids": [
+        "ex:clim-shift-05",
+        "ex:clim-shift-06",
+        "ex:clim-shift-07",
+        "ex:clim-shift-08"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "crs:paleontology",
+  "title": "Палеонтология и Ископаемые",
+  "subtitle": "Мамонтовая фауна, мастодонты, гомфотерии, дейнотерии и островная карликовость.",
+  "discipline": "paleontology",
+  "level": "intermediate",
+  "order": 17,
+  "sources": [
+    {
+      "source_id": "src:elephantology/paleontology/isotopic-paleoecology-of-pleistocene-megafauna",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/paleontology/paleogenomics-vs-paleoproteomics-systematics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/paleontology/skeletal-paleopathology-and-biomechanics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:arppe-2019",
+      "role": "required"
+    },
+    {
+      "source_id": "src:lopes-2022",
+      "role": "required"
+    },
+    {
+      "source_id": "src:armaroli-2026",
+      "role": "required"
+    },
+    {
+      "source_id": "src:harington-2012",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

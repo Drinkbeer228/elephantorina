@@ -537,7 +537,8 @@ test('runContentImport: интеграция с копией реального 
     const inboxDir = join(dir, 'content-inbox');
     const publicDir = join(dir, 'public');
     cpSync(join(process.cwd(), 'content', 'sources.json'), join(contentDir, 'sources.json'));
-    cpSync(join(process.cwd(), 'content', 'courses.json'), join(contentDir, 'courses.json'));
+    const realSlon = loadContent().courses.filter((c) => c.id === SUPPORTED_IMPORT_COURSE_ID);
+    writeFileSync(join(contentDir, 'courses.json'), JSON.stringify({ schema: 'slonolingo.content/1', courses: realSlon }));
     cpSync(join(process.cwd(), 'content', 'bank'), join(contentDir, 'bank'), { recursive: true });
     cpSync(join(process.cwd(), 'content', 'i18n'), join(contentDir, 'i18n'), { recursive: true });
     cpSync(join(process.cwd(), 'content', 'id-map.json'), join(contentDir, 'id-map.json'));

@@ -1,0 +1,57 @@
+{
+  "id": "unit:culture/war-elephants-history-tactics-and-veterinary",
+  "title": "Боевые слоны в военном искусстве",
+  "library_book_id": "culture/war-elephants-history-tactics-and-veterinary",
+  "lessons": [
+    {
+      "id": "lsn:culture/war-elephants-history-tactics-and-veterinary-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/culture/war-elephants-history-tactics-and-veterinary"
+      ],
+      "exercise_ids": [
+        "ex:war-eleph-01",
+        "ex:war-eleph-02",
+        "ex:war-eleph-03",
+        "ex:war-eleph-04"
+      ]
+    },
+    {
+      "id": "lsn:culture/war-elephants-history-tactics-and-veterinary-2",
+      "title": "Вопросы 5–8",
+      "auto_title": {
+        "kind": "questions",
+        "from": 5,
+        "to": 8
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/culture/war-elephants-history-tactics-and-veterinary"
+      ],
+      "exercise_ids": [
+        "ex:war-eleph-05",
+        "ex:war-eleph-06",
+        "ex:war-eleph-07",
+        "ex:war-eleph-08"
+      ]
+    }
+  ]
+}

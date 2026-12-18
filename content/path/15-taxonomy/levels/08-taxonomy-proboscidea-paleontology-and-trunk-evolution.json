@@ -1,0 +1,57 @@
+{
+  "id": "unit:taxonomy/proboscidea-paleontology-and-trunk-evolution",
+  "title": "Палеонтология и филогенетическая",
+  "library_book_id": "taxonomy/proboscidea-paleontology-and-trunk-evolution",
+  "lessons": [
+    {
+      "id": "lsn:taxonomy/proboscidea-paleontology-and-trunk-evolution-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/taxonomy/proboscidea-paleontology-and-trunk-evolution"
+      ],
+      "exercise_ids": [
+        "ex:prob-evol-01",
+        "ex:prob-evol-02",
+        "ex:prob-evol-03",
+        "ex:prob-evol-04"
+      ]
+    },
+    {
+      "id": "lsn:taxonomy/proboscidea-paleontology-and-trunk-evolution-2",
+      "title": "Вопросы 5–8",
+      "auto_title": {
+        "kind": "questions",
+        "from": 5,
+        "to": 8
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/taxonomy/proboscidea-paleontology-and-trunk-evolution"
+      ],
+      "exercise_ids": [
+        "ex:prob-evol-05",
+        "ex:prob-evol-06",
+        "ex:prob-evol-07",
+        "ex:prob-evol-08"
+      ]
+    }
+  ]
+}

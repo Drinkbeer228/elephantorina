@@ -221,6 +221,8 @@ export interface Course {
   subtitle?: string;
   discipline?: string;
   level: 'beginner' | 'intermediate' | 'advanced' | 'clinical';
+  order?: number;
+  theme?: import('./pathLayout').SectionTheme;
   sources: CourseSourceLink[];
   units: Unit[];
   review: Review;

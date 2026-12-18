@@ -1,0 +1,53 @@
+{
+  "id": "crs:ecology",
+  "title": "Экология и Среда обитания",
+  "subtitle": "Средообразующая роль мегагербиворов, дисперсия семян, зоогенная гидрология и кормовой бюджет.",
+  "discipline": "ecology",
+  "level": "intermediate",
+  "order": 12,
+  "sources": [
+    {
+      "source_id": "src:elephantology/ecology/climate-change-and-range-dynamics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ecology/comparative-genomics-and-cancer-resistance",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ecology/ecosystem-breakdown-syndrome",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ecology/ecosystem-engineers-and-keystone-ecology",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ecology/feeding-ecology-nutrition-and-geophagy",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ecology/ontogeny-and-life-history",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ecology/paleoecology-and-megafaunal-extinction",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ecology/thermoregulation-and-climate-stress-biophysics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:blake-2009",
+      "role": "required"
+    },
+    {
+      "source_id": "src:mole-2016",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

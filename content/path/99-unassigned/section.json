@@ -1,0 +1,20 @@
+{
+  "id": "crs:unassigned",
+  "title": "Материал без книги",
+  "subtitle": "Вопросы и теория старого курса, которым ещё не нашлась книга библиотеки. Источников у них нет.",
+  "level": "beginner",
+  "order": 99,
+  "sources": [
+    {
+      "source_id": "src:campbell-staton-2021",
+      "role": "required"
+    },
+    {
+      "source_id": "src:roca-2001",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

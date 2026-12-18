@@ -1,0 +1,61 @@
+{
+  "id": "crs:culture",
+  "title": "Антропозоология и Культура",
+  "subtitle": "Слоны в мифологии, религиях Востока, военном деле античности и этика сосуществования.",
+  "discipline": "culture",
+  "level": "intermediate",
+  "order": 18,
+  "sources": [
+    {
+      "source_id": "src:elephantology/culture/china-elephant-retreat-and-environmental-history",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/culture/historical-anthropology-and-cultural-domestication",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/culture/historical-ivory-trade-and-exploitation",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/culture/sacred-white-elephants-inbreeding-and-captive-genetics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/culture/war-elephants-history-tactics-and-veterinary",
+      "role": "required"
+    },
+    {
+      "source_id": "src:conard-2003",
+      "role": "required"
+    },
+    {
+      "source_id": "src:wittemyer-2014",
+      "role": "required"
+    },
+    {
+      "source_id": "src:mar-2024",
+      "role": "required"
+    },
+    {
+      "source_id": "src:lahdenpera-2018",
+      "role": "required"
+    },
+    {
+      "source_id": "src:crawley-2024",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vanitha-2011",
+      "role": "required"
+    },
+    {
+      "source_id": "src:bansiddhi-2020",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

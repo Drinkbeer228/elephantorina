@@ -1,0 +1,190 @@
+/**
+ * Чистая логика сборки единого непрерывного учебного пути:
+ *   Путь → Разделы (SiteCourse) → Уровни (SiteUnit) → Уроки (SiteLesson)
+ *
+ * Биомы (`savanna`, `jungle`) — необязательное визуальное оформление раздела.
+ * Если раздел не задал `theme.json` или указал `biome: 'neutral'`, он автоматически
+ * рендерится на стандартном нейтральном фоне пути (`.neutral-section-band`).
+ */
+import type { SiteCourse, SiteLesson, SiteUnit } from '../content-model/siteData';
+import { effectiveBiome, type SectionTheme } from '../content-model/pathLayout';
+import type { PathBiome } from './jungleLayout';
+import type { Progress } from './store';
+
+export const UNIFIED_REVIEW_PREFIX = 'review:';
+export const UNIFIED_REVIEW_MIN = 3;
+
+export interface UnifiedNodeInfo {
+  id: string;
+  courseSlug: string;
+  courseIndex: number;
+  unitId: string;
+  unitIndex: number; // индекс уровня внутри своего раздела
+  globalUnitIndex: number; // сквозной индекс уровня на всём пути
+  indexInUnit: number;
+  unitTotal: number;
+  kind: 'lesson' | 'review';
+  lesson?: SiteLesson;
+  done: boolean;
+  locked: boolean;
+}
+
+export interface UnifiedUnitEntry {
+  course: SiteCourse;
+  courseIndex: number;
+  unit: SiteUnit;
+  unitIndex: number;
+  globalUnitIndex: number;
+  theme?: SectionTheme;
+  biome?: PathBiome;
+  nodes: UnifiedNodeInfo[];
+  nodeStartIndex: number;
+}
+
+export interface UnifiedPathBand {
+  key: string;
+  kind: 'biome' | 'neutral';
+  biome?: PathBiome;
+  nextBiome?: PathBiome | null;
+  theme?: SectionTheme;
+  courseSlug?: string;
+  entries: UnifiedUnitEntry[];
+}
+
+export interface UnifiedPathModel {
+  entries: UnifiedUnitEntry[];
+  nodes: UnifiedNodeInfo[];
+  bands: UnifiedPathBand[];
+}
+
+/** Определяет эффективный биом-сцену раздела исключительно из его темы / явного `biome`.
+ *  Отсутствие темы или `biome: 'neutral'` всегда даёт `undefined` (стандартный нейтральный фон). */
+export function resolveSectionBiome(course: Pick<SiteCourse, 'biome' | 'theme'>): PathBiome | undefined {
+  if (course.theme?.biome === 'neutral') return undefined;
+  const fromTheme = effectiveBiome(course.theme);
+  if (fromTheme) return fromTheme;
+  if (course.biome === 'savanna' || course.biome === 'jungle') return course.biome;
+  return undefined;
+}
+
+/** Строит сквозную модель единого учебного пути по всем опубликованным разделам в порядке следования. */
+export function buildUnifiedPath(courses: readonly SiteCourse[], progress: Progress): UnifiedPathModel {
+  const entries: UnifiedUnitEntry[] = [];
+  const allNodes: UnifiedNodeInfo[] = [];
+
+  let globalUnitIndex = 0;
+
+  courses.forEach((course, courseIndex) => {
+    const biome = resolveSectionBiome(course);
+    course.units.forEach((unit, unitIndex) => {
+      const hasReview = unit.lessons.reduce((sum, l) => sum + l.exercises.length, 0) >= UNIFIED_REVIEW_MIN;
+      const total = unit.lessons.length + (hasReview ? 1 : 0);
+      const nodeStartIndex = allNodes.length;
+      const mine: UnifiedNodeInfo[] = [];
+
+      unit.lessons.forEach((lesson, i) => {
+        const node: UnifiedNodeInfo = {
+          id: lesson.id,
+          courseSlug: course.slug,
+          courseIndex,
+          unitId: unit.id,
+          unitIndex,
+          globalUnitIndex,
+          indexInUnit: i,
+          unitTotal: total,
+          kind: 'lesson',
+          lesson,
+          done: !!progress.lessons[lesson.id]?.done,
+          locked: false,
+        };
+        mine.push(node);
+        allNodes.push(node);
+      });
+
+      if (hasReview) {
+        const reviewId = `${UNIFIED_REVIEW_PREFIX}${unit.id}`;
+        const node: UnifiedNodeInfo = {
+          id: reviewId,
+          courseSlug: course.slug,
+          courseIndex,
+          unitId: unit.id,
+          unitIndex,
+          globalUnitIndex,
+          indexInUnit: unit.lessons.length,
+          unitTotal: total,
+          kind: 'review',
+          done: !!progress.lessons[reviewId]?.done,
+          locked: false,
+        };
+        mine.push(node);
+        allNodes.push(node);
+      }
+
+      entries.push({
+        course,
+        courseIndex,
+        unit,
+        unitIndex,
+        globalUnitIndex,
+        ...(course.theme ? { theme: course.theme } : {}),
+        ...(biome ? { biome } : {}),
+        nodes: mine,
+        nodeStartIndex,
+      });
+
+      globalUnitIndex += 1;
+    });
+  });
+
+  // Группируем соседние уровни в визуальные полосы:
+  // - одинаковый биом (`savanna` / `jungle`) идёт одной непрерывной сценой;
+  // - каждый нейтральный (или с собственной картинкой/цветом) раздел получает свою независимую полосу.
+  const bands: UnifiedPathBand[] = [];
+  for (const entry of entries) {
+    const prev = bands[bands.length - 1];
+    if (entry.biome) {
+      if (prev && prev.kind === 'biome' && prev.biome === entry.biome) {
+        prev.entries.push(entry);
+      } else {
+        bands.push({
+          key: `biome:${entry.biome}:${entry.unit.id}`,
+          kind: 'biome',
+          biome: entry.biome,
+          nextBiome: null,
+          entries: [entry],
+        });
+      }
+    } else if (prev && prev.kind === 'neutral' && prev.courseSlug === entry.course.slug) {
+      prev.entries.push(entry);
+    } else {
+      bands.push({
+        key: `neutral:${entry.course.slug}:${entry.unit.id}`,
+        kind: 'neutral',
+        courseSlug: entry.course.slug,
+        ...(entry.theme ? { theme: entry.theme } : {}),
+        entries: [entry],
+      });
+    }
+  }
+
+  // Если сразу за биомной полосой идёт другая биомная полоса, включаем плавный переход ландшафта.
+  for (let i = 0; i < bands.length - 1; i++) {
+    const cur = bands[i]!;
+    const nxt = bands[i + 1]!;
+    if (cur.kind === 'biome' && nxt.kind === 'biome' && cur.biome && nxt.biome && cur.biome !== nxt.biome) {
+      cur.nextBiome = nxt.biome;
+    }
+  }
+
+  return { entries, nodes: allNodes, bands };
+}
+
+/** Превращает путь из `theme.backgroundImage` в безопасный URL для CSS. */
+export function resolveThemeImageUrl(raw: string | undefined, baseUrl = '/'): string | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  if (/^(https?:\/\/|\/)/i.test(trimmed)) return trimmed;
+  const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  return `${base}${trimmed.replace(/^\.\//, '')}`;
+}

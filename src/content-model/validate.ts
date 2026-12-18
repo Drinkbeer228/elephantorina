@@ -26,7 +26,7 @@ const KEYS = {
   term: ['term', 'definition'],
   ref: ['source_id', 'section', 'anchor', 'citation_text', 'basis', 'evidence_note', 'verified'],
   review: ['status', 'level', 'reviewer', 'reviewed_at', 'notes'],
-  course: ['id', 'title', 'subtitle', 'discipline', 'level', 'sources', 'units', 'review'],
+  course: ['id', 'title', 'subtitle', 'discipline', 'level', 'order', 'theme', 'sources', 'units', 'review'],
   unit: ['id', 'title', 'library_book_id', 'source_ids', 'lessons'],
   lesson: ['id', 'title', 'auto_title', 'review', 'origin', 'legacy_lesson_ids', 'intro_cards', 'source_ids', 'exercise_ids', 'exercise_support', 'interleave', 'term_ids'],
   introCard: ['heading', 'body', 'images', 'image_brief', 'legacy_id'],

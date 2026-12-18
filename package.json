@@ -10,14 +10,11 @@
     "typecheck": "tsc --noEmit",
     "test": "node scripts/run-tests.mjs",
     "coverage": "tsx scripts/coverage.ts",
-    "sync:catalog": "node scripts/sync-catalog.mjs",
-    "content:migrate": "tsx scripts/content/migrate.ts",
     "content:check": "tsx scripts/content/check.ts",
     "content:import": "tsx scripts/content/import.ts",
     "workshop:ingest": "tsx scripts/content/import.ts",
     "workshop:library-check": "tsx scripts/workshop/library-check.ts",
     "content:review-page": "tsx scripts/content/review-page.ts",
-    "content:distribute": "tsx scripts/content/distribute.ts",
     "content:site": "tsx scripts/content/build-site-data.ts && node scripts/content/changelog.mjs"
   },
   "dependencies": {

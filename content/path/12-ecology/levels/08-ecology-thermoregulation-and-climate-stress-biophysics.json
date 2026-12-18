@@ -1,0 +1,94 @@
+{
+  "id": "unit:ecology/thermoregulation-and-climate-stress-biophysics",
+  "title": "Экологическая физиология и биофизика",
+  "library_book_id": "ecology/thermoregulation-and-climate-stress-biophysics",
+  "lessons": [
+    {
+      "id": "lsn:ecology/thermoregulation-and-climate-stress-biophysics-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/ecology/thermoregulation-and-climate-stress-biophysics"
+      ],
+      "exercise_ids": [
+        "ex:thermo-biophys-01",
+        "ex:thermo-biophys-02",
+        "ex:thermo-biophys-03",
+        "ex:thermo-biophys-04"
+      ]
+    },
+    {
+      "id": "lsn:ecology/thermoregulation-and-climate-stress-biophysics-2",
+      "title": "Слоны в жару: поведение и температура тела",
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: карточки написаны заново по источникам урока"
+      },
+      "source_ids": [
+        "src:mole-2016"
+      ],
+      "exercise_ids": [
+        "ex:thermo-biophys-05",
+        "ex:thermo-biophys-06",
+        "ex:thermo-biophys-07",
+        "ex:thermo-biophys-08",
+        "ex:eco-heat-01",
+        "ex:eco-heat-02"
+      ],
+      "intro_cards": [
+        {
+          "heading": "Условия опыта",
+          "body": "Большинство слонов юга Африки живёт там, где температура среды превышает температуру тела. Исследование проводили на прирученных саванных слонах, которые в жаркое время дня свободно ходили в естественной среде; терморегуляторное поведение сопоставляли с температурой среды, кожи и ядра тела."
+        },
+        {
+          "heading": "Поведение",
+          "body": "Температура среды определяла поведение слонов в течение дня. При температуре чёрного шара около 30 °C слоны меняли поведение, чтобы снизить тепловую нагрузку и усилить отдачу тепла: использовали тень и обливались водой. На отдых, ходьбу и кормление тоже влияла температура среды."
+        },
+        {
+          "heading": "Гомойотермия",
+          "body": "За счёт поведенческих и автономных регуляций слоны сохраняли гомойотермию даже при температуре среды выше 40 °C. Слоны способны справляться с экстремальной жарой, по крайней мере там, где достаточно корма, воды и тени. При охране нужно учитывать терморегуляционные, ресурсные и пространственные потребности слонов."
+        }
+      ],
+      "exercise_support": {
+        "ex:thermo-biophys-05": [
+          {
+            "card": 2,
+            "quote": "слоны сохраняли гомойотермию даже при температуре среды выше 40 °C"
+          }
+        ],
+        "ex:thermo-biophys-08": [
+          {
+            "card": 1,
+            "quote": "использовали тень и обливались водой"
+          }
+        ],
+        "ex:eco-heat-01": [
+          {
+            "card": 1,
+            "quote": "Температура среды определяла поведение слонов в течение дня"
+          }
+        ],
+        "ex:eco-heat-02": [
+          {
+            "card": 2,
+            "quote": "нужно учитывать терморегуляционные, ресурсные и пространственные потребности слонов"
+          }
+        ]
+      }
+    }
+  ]
+}

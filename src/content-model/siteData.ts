@@ -7,6 +7,7 @@ import { taughtExercises } from './taught';
 import { shownStatus, type ShownStatus } from './status';
 import { TRANSLATION_LANGS, effectiveReviews, hashText, sourceText, translatables, type Lang, type TextOf } from './i18n';
 import { resolveCourseOrder, resolveRegistryBiome, type BiomeTemplate } from './courseRegistry';
+import { effectiveBiome, type SectionTheme } from './pathLayout';
 import type { ContentSet, Course, Exercise, IntroCard, Lesson, Review, Source, Term } from './types';
 
 export const SITE_SCHEMA = 'slonolingo.site/1';
@@ -30,12 +31,15 @@ export interface SiteLesson {
 export interface SiteUnit { id: string; title: string; library_book_id?: string; source_ids: string[]; lessons: SiteLesson[] }
 export interface SiteCourse {
   id: string; slug: string; title: string; subtitle?: string; discipline?: string; level: Course['level'];
+  order?: number;
   biome?: BiomeTemplate;
+  theme?: SectionTheme;
   status: ShownStatus; review: Review; sources: Course['sources']; units: SiteUnit[];
 }
 export interface StatusCounts { draft: number; editorial: number; expert: number }
 export interface ManifestCourse {
-  id: string; slug: string; title: string; subtitle?: string; discipline?: string; level: Course['level']; biome?: BiomeTemplate; status: ShownStatus;
+  id: string; slug: string; title: string; subtitle?: string; discipline?: string; level: Course['level'];
+  order?: number; biome?: BiomeTemplate; theme?: SectionTheme; status: ShownStatus;
   units: number; lessons: number; lesson_ids: string[]; exercises: StatusCounts; terms: StatusCounts; cards: number; file: string;
 }
 export interface SiteSource extends Source {
@@ -101,16 +105,44 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
     if (!units.length) continue;
     units.forEach((u, i) => { if (u.library_book_id) legacyBooks[u.library_book_id] = { course: slugOf(c.id), unit: u.id, n: i + 1, lessons: u.lessons.map((l) => l.id) }; });
     const slug = slugOf(c.id);
-    const biome: BiomeTemplate = resolveRegistryBiome(set.courseRegistry, c.id) ?? (slug === 'veterinary' ? 'jungle' : 'savanna');
-    const sc: SiteCourse = { id: c.id, slug, title: c.title, ...(c.subtitle ? { subtitle: c.subtitle } : {}), ...(c.discipline ? { discipline: c.discipline } : {}), level: c.level, biome, status: shownStatus(c.review), review: c.review, sources: c.sources, units };
+    const theme = c.theme;
+    const biome: BiomeTemplate | undefined =
+      effectiveBiome(theme) ??
+      (theme?.biome === 'neutral' ? undefined : resolveRegistryBiome(set.courseRegistry, c.id));
+    const sc: SiteCourse = {
+      id: c.id, slug, title: c.title,
+      ...(c.subtitle ? { subtitle: c.subtitle } : {}),
+      ...(c.discipline ? { discipline: c.discipline } : {}),
+      level: c.level,
+      ...(c.order !== undefined ? { order: c.order } : {}),
+      ...(biome ? { biome } : {}),
+      ...(theme ? { theme } : {}),
+      status: shownStatus(c.review), review: c.review, sources: c.sources, units,
+    };
     courses[sc.slug] = sc;
     const ex = zero(); const tm = zero();
     let cards = 0; let lessons = 0;
     for (const u of units) for (const l of u.lessons) { lessons++; cards += l.cards.length; for (const e of l.exercises) ex[shownStatus(e.review)]++; for (const t of l.terms) tm[shownStatus(t.review)]++; }
-    manifestCourses.push({ id: c.id, slug: sc.slug, title: c.title, ...(c.subtitle ? { subtitle: c.subtitle } : {}), ...(c.discipline ? { discipline: c.discipline } : {}), level: c.level, biome, status: sc.status, units: units.length, lessons, lesson_ids: units.flatMap((u) => u.lessons.map((l) => l.id)), exercises: ex, terms: tm, cards, file: `content/courses/${sc.slug}.json` });
+    manifestCourses.push({
+      id: c.id, slug: sc.slug, title: c.title,
+      ...(c.subtitle ? { subtitle: c.subtitle } : {}),
+      ...(c.discipline ? { discipline: c.discipline } : {}),
+      level: c.level,
+      ...(c.order !== undefined ? { order: c.order } : {}),
+      ...(biome ? { biome } : {}),
+      ...(theme ? { theme } : {}),
+      status: sc.status, units: units.length, lessons,
+      lesson_ids: units.flatMap((u) => u.lessons.map((l) => l.id)),
+      exercises: ex, terms: tm, cards, file: `content/courses/${sc.slug}.json`,
+    });
   }
-  // Курсы в порядке показа по реестру (по умолчанию: «Слоноведение», далее дисциплины, «без книги» в конце).
-  manifestCourses.sort((a, b) => resolveCourseOrder(set.courseRegistry, a.id) - resolveCourseOrder(set.courseRegistry, b.id));
+  // Разделы идут по явному order (из content/path/ или section.json), иначе по старому реестру (для совместимости).
+  manifestCourses.sort((a, b) => {
+    const oa = a.order ?? resolveCourseOrder(set.courseRegistry, a.id);
+    const ob = b.order ?? resolveCourseOrder(set.courseRegistry, b.id);
+    if (oa !== ob) return oa - ob;
+    return a.slug.localeCompare(b.slug, 'en');
+  });
   const sources: SiteSource[] = set.sources.map((s) => ({ ...s, ...(s.library_book_id && !s.url ? { url: `#/library/book/${s.library_book_id}` } : {}), used_in: usedIn.get(s.id) ?? [] }));
   const glossary: GlossaryEntry[] = allTerms(set).map((t) => ({ id: t.id, term: t.term, definition: t.definition, status: shownStatus(t.review), source_ids: t.source_refs.map((r) => r.source_id) })).sort((a, b) => a.term.localeCompare(b.term, 'ru'));
   const exTotal = zero(); const tmTotal = zero();

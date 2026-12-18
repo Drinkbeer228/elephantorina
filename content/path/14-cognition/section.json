@@ -1,0 +1,77 @@
+{
+  "id": "crs:cognition",
+  "title": "Когнитивистика и Память",
+  "subtitle": "Зеркальный тест самосознания, долговременная топографическая память и орудийная деятельность.",
+  "discipline": "cognition",
+  "level": "intermediate",
+  "order": 14,
+  "sources": [
+    {
+      "source_id": "src:elephantology/cognition/cognitive-architecture-and-self-awareness",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/cognition/cognitive-thanatology-empathy-and-grief-rituals",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/cognition/cooperation-and-problem-solving",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/cognition/empathy-and-mourning-rituals",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/cognition/neuroanatomy-brain-architecture-and-memory",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/cognition/spatial-cognition-mental-maps-and-navigation",
+      "role": "required"
+    },
+    {
+      "source_id": "src:plotnik-2006",
+      "role": "required"
+    },
+    {
+      "source_id": "src:plotnik-2011",
+      "role": "required"
+    },
+    {
+      "source_id": "src:foerder-2011",
+      "role": "required"
+    },
+    {
+      "source_id": "src:hakeem-2009",
+      "role": "required"
+    },
+    {
+      "source_id": "src:hakeem-2005",
+      "role": "required"
+    },
+    {
+      "source_id": "src:herculano-houzel-2014",
+      "role": "required"
+    },
+    {
+      "source_id": "src:mccomb-2006",
+      "role": "required"
+    },
+    {
+      "source_id": "src:bates-2008",
+      "role": "required"
+    },
+    {
+      "source_id": "src:mccomb-2014",
+      "role": "required"
+    },
+    {
+      "source_id": "src:byrne-2009",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

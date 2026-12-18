@@ -1,0 +1,320 @@
+{
+  "id": "crs:slonovedenie",
+  "title": "Слоноведение",
+  "subtitle": "Программа для взрослого новичка. Черновик.",
+  "level": "beginner",
+  "order": 1,
+  "sources": [
+    {
+      "source_id": "src:slonovedenie/proboscidae-morph-rg",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-ringling-2008",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/two-species-2000",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-2013-loxodonta",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/lee-2021-cohort",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-1989-poaching",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-1989-mate-guarding",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/moss-elephant-memories",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/pardo-2019",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/pan-india-genetics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:iucn-press-2021-03-25",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/gajah",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-1998-communication",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/manual-diseases-elephant",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/oconnell-rodwell-2007",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-1998-tuli",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/bates-poole-byrne-2008",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-moss-2008-chap4",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-1998-commonality",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/amboseli-elephants",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-granli-2009",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/hollister-smith-2007",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-2011-acoustic",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-2005-vocal-learning",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/pardo-2024-names",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/pardo-2024-rumbles",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/ch08-signals-gestures",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-2017-affidavit",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-2000-reunions",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/bates-2007-location",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/mccomb-2011-leadership",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/bates-2008-empathy",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/shannon-2013-culling",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/elephants-and-kings",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/proboscidea-preview",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/app-2014-proboscidea",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/proboscidea-evolution-book",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/tetaert-2026-ankle",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/1989-not-beetles",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/wasser-2010",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/hardin-chap21",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/mara-connectivity-2016",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-1992-kenya",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/ch21-ethical-conservation",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/campbell-staton-2021",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/gaynor-2018",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/elvin-2004-retreat",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/poole-2011-rosie",
+      "role": "required"
+    },
+    {
+      "source_id": "src:slonovedenie/ate-2006-capture",
+      "role": "required"
+    },
+    {
+      "source_id": "src:iucn-loxodonta-africana-2021",
+      "role": "required"
+    },
+    {
+      "source_id": "src:iucn-elephas-maximus-2020",
+      "role": "required"
+    },
+    {
+      "source_id": "src:rohland-2010",
+      "role": "required"
+    },
+    {
+      "source_id": "src:palkopoulou-2018",
+      "role": "required"
+    },
+    {
+      "source_id": "src:dagenais-2021",
+      "role": "required"
+    },
+    {
+      "source_id": "src:schulz-2021",
+      "role": "required"
+    },
+    {
+      "source_id": "src:archie-2006",
+      "role": "required"
+    },
+    {
+      "source_id": "src:mccomb-2001",
+      "role": "required"
+    },
+    {
+      "source_id": "src:lahdenpera-2016",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/fowler-mikota-2006-bms",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/fowler-zawm-ch53",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/west-2014-ch51",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/miall-1878-anatomy",
+      "role": "required"
+    },
+    {
+      "source_id": "src:evolution/shoshani-1996-proboscidea",
+      "role": "required"
+    },
+    {
+      "source_id": "src:evolution/kingdon-2013-proboscidea",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ethology/moss-2011-amboseli",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/steel-1885-manual",
+      "role": "required"
+    },
+    {
+      "source_id": "src:evolution/sanders-2023-fossil",
+      "role": "required"
+    },
+    {
+      "source_id": "src:conservation/trautmann-2015-kings",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ethology/moss-1988-memories",
+      "role": "required"
+    },
+    {
+      "source_id": "src:conservation/elvin-2004-retreat",
+      "role": "required"
+    },
+    {
+      "source_id": "src:guide/eaza-2020-bpg",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ethology/byrne-bates-2009-cognition",
+      "role": "required"
+    },
+    {
+      "source_id": "src:conservation/shaffer-2019-hec",
+      "role": "required"
+    },
+    {
+      "source_id": "src:conservation/wall-2024-mara",
+      "role": "required"
+    },
+    {
+      "source_id": "src:conservation/branco-2019-hec",
+      "role": "required"
+    },
+    {
+      "source_id": "src:conservation/poole-2022-gorongosa",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "level": "editorial",
+    "reviewer": "Claude Sonnet 5.5 и NotebookLM: повторная сверка после слияния с пилотом (не экспертная рецензия)",
+    "reviewed_at": "2026-12-14",
+    "notes": "20 волновых уроков и 113 заданий отмечены editorial (NotebookLM); курс остаётся в draft до подтверждения библиографии источника src:ethology/byrne-bates-2009-cognition для 7 заданий в 1-11 и 6-12."
+  }
+}

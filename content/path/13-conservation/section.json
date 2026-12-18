@@ -1,0 +1,73 @@
+{
+  "id": "crs:conservation",
+  "title": "Охрана и Сохранение видов",
+  "subtitle": "Борьба с браконьерством, фрагментация ареалов, коридоры миграции и мониторинг популяций.",
+  "discipline": "conservation",
+  "level": "intermediate",
+  "order": 13,
+  "sources": [
+    {
+      "source_id": "src:elephantology/conservation/cites-mike-and-anti-poaching-monitoring",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/conservation/climate-change-and-range-shift-projections",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/conservation/human-elephant-conflict-mitigation",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/conservation/ivory-trade-and-forensic-genetics",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/conservation/population-genetics-and-phylogeography",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/conservation/spatial-ecology-and-connectivity-corridors",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/conservation/translocation-reintroduction-and-metapopulations",
+      "role": "required"
+    },
+    {
+      "source_id": "src:campbell-staton-2021",
+      "role": "required"
+    },
+    {
+      "source_id": "src:fernando-2003",
+      "role": "required"
+    },
+    {
+      "source_id": "src:fernando-2012",
+      "role": "required"
+    },
+    {
+      "source_id": "src:king-2017",
+      "role": "required"
+    },
+    {
+      "source_id": "src:roca-2001",
+      "role": "required"
+    },
+    {
+      "source_id": "src:schlossberg-2020",
+      "role": "required"
+    },
+    {
+      "source_id": "src:wasser-2004",
+      "role": "required"
+    },
+    {
+      "source_id": "src:wittemyer-2014",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

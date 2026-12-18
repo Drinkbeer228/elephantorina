@@ -1,0 +1,112 @@
+{
+  "id": "unit:cognition/cognitive-thanatology-empathy-and-grief-rituals",
+  "title": "Когнитивная танатология, эмпатические",
+  "library_book_id": "cognition/cognitive-thanatology-empathy-and-grief-rituals",
+  "lessons": [
+    {
+      "id": "lsn:cognition/cognitive-thanatology-empathy-and-grief-rituals-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/cognition/cognitive-thanatology-empathy-and-grief-rituals"
+      ],
+      "exercise_ids": [
+        "ex:thanat-empathy-03",
+        "ex:thanat-empathy-04"
+      ]
+    },
+    {
+      "id": "lsn:cognition/cognitive-thanatology-empathy-and-grief-rituals-2",
+      "title": "Вопросы 5–8",
+      "auto_title": {
+        "kind": "questions",
+        "from": 5,
+        "to": 8
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/cognition/cognitive-thanatology-empathy-and-grief-rituals"
+      ],
+      "exercise_ids": [
+        "ex:thanat-empathy-05",
+        "ex:thanat-empathy-06",
+        "ex:thanat-empathy-07",
+        "ex:thanat-empathy-08"
+      ]
+    },
+    {
+      "id": "lsn:cognition/cognitive-thanatology-empathy-and-grief-rituals-3",
+      "title": "Черепа и бивни: интерес слонов к останкам",
+      "review": {
+        "status": "draft"
+      },
+      "source_ids": [
+        "src:mccomb-2006"
+      ],
+      "exercise_ids": [
+        "ex:thanat-empathy-01",
+        "ex:thanat-empathy-02",
+        "ex:cogn-skull-03"
+      ],
+      "intro_cards": [
+        {
+          "heading": "Почему это важно",
+          "body": "Для людей важны тела умерших, особенно близких родственников, и обряды погребения. Большинство животных проявляют лишь ограниченный интерес к трупам и останкам своего вида. Африканские слоны (*Loxodonta africana*) необычны: они не только остро реагируют на тела погибших слонов, но, по сообщениям, систематически исследуют кости и бивни, а иногда, как предполагали, навещают кости родственников."
+        },
+        {
+          "heading": "Опыт",
+          "body": "Авторы систематически предъявляли слонам наборы объектов: черепа слонов и слоновую кость, природные предметы и черепа других крупных наземных млекопитающих."
+        },
+        {
+          "heading": "Результат",
+          "body": "Слоны проявили больший интерес к черепам слонов и к слоновой кости, чем к природным объектам или к черепам других крупных наземных млекопитающих."
+        },
+        {
+          "heading": "Чего не нашли",
+          "body": "Слоны, по-видимому, не выбирали специально черепа своих родственников. Поэтому «визиты» к умершим родственникам, вероятно, объясняются более общим притяжением к останкам слонов."
+        }
+      ],
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: карточки написаны заново по источникам урока"
+      },
+      "exercise_support": {
+        "ex:thanat-empathy-01": [
+          {
+            "card": 2,
+            "quote": "Слоны проявили больший интерес к черепам слонов и к слоновой кости, чем к природным объектам или к черепам других крупных наземных млекопитающих"
+          }
+        ],
+        "ex:thanat-empathy-02": [
+          {
+            "card": 3,
+            "quote": "Слоны, по-видимому, не выбирали специально черепа своих родственников"
+          }
+        ],
+        "ex:cogn-skull-03": [
+          {
+            "card": 3,
+            "quote": "объясняются более общим притяжением к останкам слонов"
+          }
+        ]
+      }
+    }
+  ]
+}

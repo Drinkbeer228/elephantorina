@@ -1,0 +1,92 @@
+{
+  "id": "unit:ethogram/comprehensive-ethogram-behavioral-catalogue",
+  "title": "Систематический этологический каталог",
+  "library_book_id": "ethogram/comprehensive-ethogram-behavioral-catalogue",
+  "lessons": [
+    {
+      "id": "lsn:ethogram/comprehensive-ethogram-behavioral-catalogue-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/ethogram/comprehensive-ethogram-behavioral-catalogue"
+      ],
+      "exercise_ids": [
+        "ex:etho-cat-01",
+        "ex:etho-cat-02",
+        "ex:etho-cat-03",
+        "ex:etho-cat-04"
+      ]
+    },
+    {
+      "id": "lsn:ethogram/comprehensive-ethogram-behavioral-catalogue-2",
+      "title": "Сон диких слонов",
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: карточки написаны заново по источникам урока"
+      },
+      "source_ids": [
+        "src:gravett-2017"
+      ],
+      "exercise_ids": [
+        "ex:etho-cat-05",
+        "ex:etho-cat-06",
+        "ex:etho-cat-07",
+        "ex:etho-cat-08",
+        "ex:ethol-sleep-01",
+        "ex:ethol-sleep-02"
+      ],
+      "intro_cards": [
+        {
+          "heading": "Как изучали сон",
+          "body": "Сон (или неактивность) двух диких свободно живущих африканских слоних-матриархов изучали дистанционно: с актиграфом, имплантированным под кожу хобота, с обычным слоновьим ошейником с GPS и гироскопом и с переносной метеостанцией."
+        },
+        {
+          "heading": "Самый короткий сон",
+          "body": "Обе слонихи спали несколько раз в сутки (полифазный сон). Средняя суточная продолжительность сна составила около 2 часов, в основном между 02:00 и 06:00. Это самый короткий суточный сон среди всех млекопитающих, измеренных на момент публикации."
+        },
+        {
+          "heading": "Стоя и лёжа",
+          "body": "Слонихи спали и стоя, и лёжа, но лёжа — только каждые третьи-четвёртые сутки. Авторы отмечают, что это может ограничивать возможность входить в REM-сон ежедневно."
+        },
+        {
+          "heading": "Ночи без сна",
+          "body": "Пять раз слонихи обходились без сна до 46 часов и проходили около 30 км за 10 часов, возможно из-за помех: потенциальной охоты хищников или браконьеров, а также самца в мусте. Компенсации сна после ночи без сна не было. Время засыпания и пробуждения хорошо предсказывали температура и влажность воздуха."
+        }
+      ],
+      "exercise_support": {
+        "ex:etho-cat-07": [
+          {
+            "card": 1,
+            "quote": "Средняя суточная продолжительность сна составила около 2 часов, в основном между 02:00 и 06:00"
+          }
+        ],
+        "ex:ethol-sleep-01": [
+          {
+            "card": 2,
+            "quote": "но лёжа — только каждые третьи-четвёртые сутки"
+          }
+        ],
+        "ex:ethol-sleep-02": [
+          {
+            "card": 3,
+            "quote": "Компенсации сна после ночи без сна не было"
+          }
+        ]
+      }
+    }
+  ]
+}

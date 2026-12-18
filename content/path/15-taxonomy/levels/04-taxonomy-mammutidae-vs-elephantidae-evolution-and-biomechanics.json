@@ -1,0 +1,108 @@
+{
+  "id": "unit:taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics",
+  "title": "Филогенетическая дивергенция",
+  "library_book_id": "taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics",
+  "lessons": [
+    {
+      "id": "lsn:taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics-1",
+      "title": "Вопросы 1–4",
+      "auto_title": {
+        "kind": "questions",
+        "from": 1,
+        "to": 4
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+      ],
+      "exercise_ids": [
+        "ex:mam-ele-01",
+        "ex:mam-ele-03",
+        "ex:mam-ele-04"
+      ]
+    },
+    {
+      "id": "lsn:taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics-2",
+      "title": "Вопросы 5–8",
+      "auto_title": {
+        "kind": "questions",
+        "from": 5,
+        "to": 8
+      },
+      "review": {
+        "status": "draft"
+      },
+      "origin": {
+        "kind": "legacy-course",
+        "ref": "src/bank/topics"
+      },
+      "source_ids": [
+        "src:elephantology/taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics"
+      ],
+      "exercise_ids": [
+        "ex:mam-ele-05",
+        "ex:mam-ele-06",
+        "ex:mam-ele-07"
+      ]
+    },
+    {
+      "id": "lsn:taxonomy/mammutidae-vs-elephantidae-evolution-and-biomechanics-3",
+      "title": "Самые большие хоботные",
+      "review": {
+        "status": "draft"
+      },
+      "source_ids": [
+        "src:larramendi-2015"
+      ],
+      "exercise_ids": [
+        "ex:tax-lar-01",
+        "ex:tax-lar-02",
+        "ex:tax-lar-03"
+      ],
+      "intro_cards": [
+        {
+          "heading": "Зачем оценивать массу",
+          "body": "Размеры тела хоботных интересуют давно, потому что масса тесно связана с биологическими функциями. Предложенные аллометрические формулы не всегда точны: вымершие животные часто имели иные пропорции тела, а некоторые выходили за пределы размеров современных выборок."
+        },
+        {
+          "heading": "Метод",
+          "body": "Массу многих вымерших хоботных рассчитали методом графического двойного интегрирования. Это объёмный метод на основе технических реконструкций по фотографиям, измерениям и сравнительной анатомии современных форм. Метод проверили на современных слонах с высокой точностью."
+        },
+        {
+          "heading": "Рекордсмены",
+          "body": "Для скелетной высоты в плечах разработали уравнения и пересчитали многие опубликованные значения, а по высоте создали уравнения массы для ряда современных и вымерших видов. Некоторые из крупнейших хоботных, *Mammut borsoni* и *Palaeoloxodon namadicus*, достигли и превзошли размеры самых крупных индрикотериев. Поэтому самое большое когда-либо существовавшее наземное млекопитающее, по-видимому, относится к отряду Proboscidea."
+        }
+      ],
+      "origin": {
+        "kind": "topic-file",
+        "ref": "content/curated: карточки написаны заново по источникам урока"
+      },
+      "exercise_support": {
+        "ex:tax-lar-01": [
+          {
+            "card": 1,
+            "quote": "методом графического двойного интегрирования. Это объёмный метод на основе технических реконструкций"
+          }
+        ],
+        "ex:tax-lar-02": [
+          {
+            "card": 2,
+            "quote": "Mammut borsoni и Palaeoloxodon namadicus, достигли и превзошли размеры самых крупных индрикотериев"
+          }
+        ],
+        "ex:tax-lar-03": [
+          {
+            "card": 2,
+            "quote": "самое большое когда-либо существовавшее наземное млекопитающее, по-видимому, относится к отряду Proboscidea"
+          }
+        ]
+      }
+    }
+  ]
+}

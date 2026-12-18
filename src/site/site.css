@@ -2017,3 +2017,60 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:1.5px}
   .pr-review-stat{flex-direction:column;gap:2px}
   .pr-review-cta{width:100%}
 }
+
+/* ── Единый путь: нейтральные разделы без обязательного биома ── */
+.jungle-scene.after-band{min-height:0}
+.jungle-scene.after-band > .unit:first-of-type .path{padding-top:32px}
+.neutral-section-band{
+  position:relative;
+  background:var(--section-bg,var(--bg));
+  padding:20px 0 36px;
+  overflow-x:clip;
+}
+.neutral-section-band.is-first{padding-top:92px}
+.neutral-section-band.has-bg-image{isolation:isolate}
+.neutral-section-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:var(--section-bg-pos,center center);
+  opacity:.32;
+}
+.neutral-section-bg::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,var(--bg) 0%,transparent 12%,transparent 88%,var(--bg) 100%);
+}
+.neutral-section-band > .unit{position:relative;z-index:1}
+.neutral-section-head{
+  position:relative;
+  z-index:1;
+  max-width:520px;
+  margin:0 auto 4px;
+  padding:18px 20px 4px;
+  text-align:center;
+}
+.neutral-section-title{
+  margin:0;
+  font-size:20px;
+  font-weight:800;
+  line-height:1.25;
+  color:var(--section-accent-band,var(--ink));
+}
+.neutral-section-sub{
+  margin:4px 0 0;
+  font-size:13px;
+  color:var(--mut);
+}
+.path-end-wrap{
+  position:relative;
+  z-index:2;
+}
+.path-end-wrap.in-biome{
+  background:transparent;
+}
+

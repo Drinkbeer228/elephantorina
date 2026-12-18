@@ -1,0 +1,81 @@
+{
+  "id": "crs:ethogram",
+  "title": "Этология и Поведение",
+  "subtitle": "Матриархальная структура, инфразвуковая коммуникация, ритуалы и социальная иерархия.",
+  "discipline": "ethogram",
+  "level": "intermediate",
+  "order": 11,
+  "sources": [
+    {
+      "source_id": "src:elephantology/ethogram/aggression-dominance-and-reconciliation",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ethogram/chemosensory-communication-and-vomeronasal-system",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ethogram/comprehensive-ethogram-behavioral-catalogue",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ethogram/fission-fusion-social-structure",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ethogram/inbreeding-avoidance-and-mate-choice",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ethogram/musth-ethology-and-endocrinology",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ethogram/seismic-and-infrasonic-communication",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/ethogram/trauma-and-social-learning-breakdown",
+      "role": "required"
+    },
+    {
+      "source_id": "src:bates-2007",
+      "role": "required"
+    },
+    {
+      "source_id": "src:mccomb-2011",
+      "role": "required"
+    },
+    {
+      "source_id": "src:shannon-2013",
+      "role": "required"
+    },
+    {
+      "source_id": "src:gravett-2017",
+      "role": "required"
+    },
+    {
+      "source_id": "src:plotnik-2014",
+      "role": "required"
+    },
+    {
+      "source_id": "src:niimura-2014",
+      "role": "required"
+    },
+    {
+      "source_id": "src:desilva-2011",
+      "role": "required"
+    },
+    {
+      "source_id": "src:poole-1984",
+      "role": "required"
+    },
+    {
+      "source_id": "src:goodwin-2012",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

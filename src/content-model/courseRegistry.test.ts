@@ -1,20 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContent } from '../../scripts/content/lib';
-import { findRegistryCourse, resolveCourseOrder, resolveRegistryBiome } from './courseRegistry';
 import { buildSiteData } from './siteData';
 
-test('реестр курсов покрывает все курсы проекта и задаёт биомы и порядок', () => {
+test('автообнаружение content/path/ загружает все разделы, порядок и необязательные темы без course-registry.json', () => {
   const set = loadContent();
-  assert.ok(set.courseRegistry, 'content/course-registry.json должен загружаться');
-  for (const c of set.courses) {
-    const entry = findRegistryCourse(set.courseRegistry, c.id);
-    assert.ok(entry, `курс ${c.id} отсутствует в course-registry.json`);
-    assert.ok(entry.biome === 'savanna' || entry.biome === 'jungle');
-  }
-  assert.equal(resolveRegistryBiome(set.courseRegistry, 'veterinary'), 'jungle');
-  assert.equal(resolveRegistryBiome(set.courseRegistry, 'slonovedenie'), 'savanna');
-  assert.ok(resolveCourseOrder(set.courseRegistry, 'slonovedenie') < resolveCourseOrder(set.courseRegistry, 'veterinary'));
+  assert.equal(set.courseRegistry, undefined, 'content/course-registry.json не должен требоваться');
+  assert.equal(set.courses.length, 12);
+
+  const slon = set.courses.find((c) => c.id === 'crs:slonovedenie');
+  const vet = set.courses.find((c) => c.id === 'crs:veterinary');
+  assert.ok(slon && vet);
+  assert.equal(slon.theme?.biome, 'savanna');
+  assert.equal(vet.theme?.biome, 'jungle');
+  assert.ok((slon.order ?? 99) < (vet.order ?? 99));
+
+  // Черновики не обязаны иметь theme.json — оформление полностью опционально.
+  const anatomy = set.courses.find((c) => c.id === 'crs:anatomy');
+  assert.ok(anatomy);
+  assert.equal(anatomy.theme, undefined);
 });
 
 test('сохранность опубликованного среза: 93 урока, 582 задания, 165 уроков Углублений скрыты', () => {

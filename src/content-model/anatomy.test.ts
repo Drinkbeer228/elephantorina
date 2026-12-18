@@ -70,8 +70,3 @@ test('анатомия: разделы идут от хобота и кожи к
 test('анатомия: в содержимом нет ошибок проверки', () => {
   assert.deepEqual(validateContent(real).filter((f) => f.severity === 'error').slice(0, 5), []);
 });
-
-test('анатомия: раскладка не пересобирает написанный вручную курс', () => {
-  const src = readFileSync(new URL('../../scripts/content/distribute.ts', import.meta.url), 'utf8');
-  assert.ok(/CURATED\s*=\s*new Set\(\[[^\]]*'anatomy'/.test(src));
-});

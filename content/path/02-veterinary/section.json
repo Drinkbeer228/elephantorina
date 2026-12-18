@@ -1,0 +1,149 @@
+{
+  "id": "crs:veterinary",
+  "title": "Ветеринария и Патологии",
+  "subtitle": "Эндотелиотропный герпесвирус (EEHV), пододерматиты, анестезиология и превентивная медицина.",
+  "discipline": "veterinary",
+  "level": "clinical",
+  "order": 2,
+  "sources": [
+    {
+      "source_id": "src:elephantology/veterinary/chemical-immobilization-and-anesthesia",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/veterinary/clinical-podiatry-and-foot-care",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/veterinary/clinical-welfare-and-protected-contact",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/veterinary/eehv-endotheliotropic-herpesvirus-protocols",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/veterinary/elephant-neonatology-and-calves",
+      "role": "required"
+    },
+    {
+      "source_id": "src:elephantology/veterinary/gastrointestinal-physiology-and-colic",
+      "role": "required"
+    },
+    {
+      "source_id": "src:richman-2014",
+      "role": "required"
+    },
+    {
+      "source_id": "src:guntawang-2021",
+      "role": "required"
+    },
+    {
+      "source_id": "src:kochagul-2018",
+      "role": "required"
+    },
+    {
+      "source_id": "src:oo-2020",
+      "role": "required"
+    },
+    {
+      "source_id": "src:hardman-2012",
+      "role": "required"
+    },
+    {
+      "source_id": "src:bauer-2018",
+      "role": "required"
+    },
+    {
+      "source_id": "src:hoornweg-2024",
+      "role": "required"
+    },
+    {
+      "source_id": "src:watts-2024",
+      "role": "required"
+    },
+    {
+      "source_id": "src:regnault-2017",
+      "role": "required"
+    },
+    {
+      "source_id": "src:hittmair-2000",
+      "role": "required"
+    },
+    {
+      "source_id": "src:jansson-2021",
+      "role": "required"
+    },
+    {
+      "source_id": "src:stegmann-1999",
+      "role": "required"
+    },
+    {
+      "source_id": "src:clubb-2008",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/long-2016-eehv",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/houston-zoo-eehv-2020",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/hsu-2024-seroprevalence",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/fowler-mikota-2006-bms",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/west-2014-ch51",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/fowler-zawm-ch53",
+      "role": "required"
+    },
+    {
+      "source_id": "src:guide/eaza-2020-bpg",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/leung-2021-peep",
+      "role": "required"
+    },
+    {
+      "source_id": "src:guide/woah-2021-eehv",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/karikalan-2025-eehv",
+      "role": "required"
+    },
+    {
+      "source_id": "src:guide/eci-2024-orphans",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/takehana-2020-orphan",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/teodoro-2023-sand",
+      "role": "required"
+    },
+    {
+      "source_id": "src:vet/steel-1885-manual",
+      "role": "required"
+    }
+  ],
+  "review": {
+    "status": "verified",
+    "level": "editorial",
+    "reviewer": "NotebookLM сверка по первоисточникам + утверждено проектом",
+    "reviewed_at": "2026-12-12",
+    "notes": "Курс опубликован: 20 уроков нового модуля сверены по первоисточникам; прежние уроки сняты."
+  }
+}
