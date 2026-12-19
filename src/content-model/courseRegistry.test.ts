@@ -21,12 +21,12 @@ test('автообнаружение content/path/ загружает все р�
   assert.equal(anatomy.theme, undefined);
 });
 
-test('сохранность опубликованного среза: 93 урока, 582 задания, 165 уроков Углублений скрыты', () => {
+test('сохранность опубликованного среза: 103 урока, 642 задания, 165 уроков Углублений скрыты', () => {
   const set = loadContent();
   const data = buildSiteData(set, 'v');
-  assert.equal(data.manifest.stats.lessons, 93);
+  assert.equal(data.manifest.stats.lessons, 103);
   const shownCount = data.manifest.stats.exercises.draft + data.manifest.stats.exercises.editorial + data.manifest.stats.exercises.expert;
-  assert.equal(shownCount, 582);
+  assert.equal(shownCount, 642);
   assert.deepEqual(data.manifest.courses.map((c) => c.slug), ['slonovedenie', 'veterinary']);
 
   const deepening = set.courses.filter((c) => c.id !== 'crs:slonovedenie' && c.id !== 'crs:veterinary');

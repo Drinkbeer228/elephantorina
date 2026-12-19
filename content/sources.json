@@ -3625,13 +3625,19 @@
       "title": "An experimental test of community-based strategies for mitigating human–wildlife conflict around protected areas",
       "rights": "link_only",
       "bibliography_status": "verified",
-      "checked_via": "Crossref",
-      "checked_at": "2026-12-11",
+      "checked_via": "NotebookLM PDF + Crossref",
+      "checked_at": "2026-12-19",
       "authors": [
-        "Branco P. S."
+        "Branco P. S.",
+        "Merkle J. A.",
+        "Pringle R. M.",
+        "King L.",
+        "Tindall T.",
+        "Stalmans M.",
+        "Long R. A."
       ],
       "year": 2019,
-      "citation": "Branco P. S. et al. (2019). An experimental test of community-based strategies for mitigating human–wildlife conflict around protected areas. Conservation Letters 13(1): e12679.",
+      "citation": "Branco P. S., Merkle J. A., Pringle R. M., King L., Tindall T., Stalmans M., Long R. A. (2019). An experimental test of community-based strategies for mitigating human–wildlife conflict around protected areas. Conservation Letters: e12679.",
       "doi": "10.1111/conl.12679"
     },
     {
@@ -3891,10 +3897,20 @@
     {
       "id": "src:ethology/byrne-bates-2009-cognition",
       "kind": "article",
-      "title": "Byrne & Bates (2009), Elephant cognition in primate perspective",
+      "title": "Elephant cognition in primate perspective",
+      "authors": [
+        "Byrne R. W.",
+        "Bates L. A.",
+        "Moss C. J."
+      ],
+      "year": 2009,
       "rights": "unknown",
-      "bibliography_status": "unverified",
-      "discipline": "ethology"
+      "bibliography_status": "verified",
+      "checked_via": "NotebookLM PDF + Crossref",
+      "checked_at": "2026-12-19",
+      "discipline": "ethology",
+      "citation": "Byrne R. W., Bates L. A., Moss C. J. (2009). Elephant cognition in primate perspective. Comparative Cognition & Behavior Reviews 4: 65–79.",
+      "doi": "10.3819/ccbr.2009.40009"
     }
   ]
 }

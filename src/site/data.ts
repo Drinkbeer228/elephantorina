@@ -5,14 +5,17 @@ import type { Lang } from './i18n';
 
 const base = () => import.meta.env.BASE_URL.replace(/\/?$/, '/');
 let version = '';
+let manifestPromise: Promise<Manifest> | null = null;
 const cache = new Map<string, Promise<unknown>>();
 
-function load<T>(path: string): Promise<T> {
-  const url = `${base()}${path}${version ? `?v=${version}` : ''}`;
+function load<T>(path: string, useVersion = true): Promise<T> {
+  const url = `${base()}${path}${useVersion && version ? `?v=${version}` : ''}`;
   let p = cache.get(url) as Promise<T> | undefined;
   if (!p) {
     p = fetch(url).then((r) => {
       if (!r.ok) throw new Error(`${path}: ${r.status}`);
+      const ct = r.headers.get('content-type') || '';
+      if (ct.includes('text/html')) throw new Error(`${path}: ожидался JSON, но получен HTML (${ct})`);
       return r.json() as Promise<T>;
     });
     p.catch(() => cache.delete(url));
@@ -37,10 +40,15 @@ export const loadArticle = async (id: string, lang: Lang = 'ru'): Promise<{ text
   if (!r.ok) throw new Error(`${id}: ${r.status}`);
   return { text: await r.text(), title: translated ? en[id] || null : null, translated };
 };
-export const loadManifest = async (): Promise<Manifest> => {
-  const m = await load<Manifest>('content/manifest.json');
-  version = m.version;
-  return m;
+export const loadManifest = (): Promise<Manifest> => {
+  if (!manifestPromise) {
+    manifestPromise = load<Manifest>('content/manifest.json', false).then((m) => {
+      version = m.version;
+      return m;
+    });
+    manifestPromise.catch(() => { manifestPromise = null; });
+  }
+  return manifestPromise;
 };
 export const loadCourse = async (slug: string): Promise<SiteCourse> => { await loadManifest(); return load<SiteCourse>(`content/courses/${slug}.json`); };
 export const loadGlossary = async (): Promise<GlossaryEntry[]> => { await loadManifest(); return load<GlossaryEntry[]>('content/glossary.json'); };

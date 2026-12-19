@@ -1854,6 +1854,140 @@ h3{font-size:16px;margin:.8em 0 .3em}
   .sf-water-glint,.sf-ford .jf-water-foam{animation:none!important}
 }
 
+/* ── Оживающая саванна: прогрессивная визуальная реакция только для биома savanna ── */
+.jungle-scene[data-biome="savanna"] .jungle-backdrop[data-savanna-life]{
+  --sf-life-ground:#84b64a;
+  --sf-life-ground-mid:#a6c864;
+  --sf-life-unit:rgba(116,172,62,.34);
+  --sf-life-blade-dark:#4e822d;
+  --sf-life-blade:#6fa93f;
+  --sf-life-bush-dark:#4f8531;
+  --sf-life-bush-mid:#70ad42;
+  --sf-life-bush-light:#95cc5a;
+  --sf-life-flower-cream:#fef6db;
+  --sf-life-flower-gold:#facc4a;
+  --sf-life-flower-amber:#f09a36;
+
+  /* Река постепенно «оживает» от спокойного сухого русла (0%) к свежему живому потоку (100%) */
+  --jf-river-top:color-mix(in srgb,#299cd1 calc(var(--sf-river-vitality,0) * 100%),#6ca5bd);
+  --jf-river-mid:color-mix(in srgb,#52cbef calc(var(--sf-river-vitality,0) * 100%),#8abfd1);
+  --jf-river-bot:color-mix(in srgb,#38b2dd calc(var(--sf-river-vitality,0) * 100%),#76b2c7);
+  --jf-river-stream:color-mix(in srgb,#b9f0ff calc(var(--sf-river-vitality,0) * 100%),#9bc8d8);
+  --jf-river-glint:color-mix(in srgb,rgba(255,255,255,.94) calc(var(--sf-river-vitality,0) * 100%),rgba(240,248,252,.42));
+  --jf-water-foam:color-mix(in srgb,rgba(248,253,255,.88) calc(var(--sf-river-vitality,0) * 100%),rgba(228,236,240,.46));
+
+  /* Мягкое оживление полян вокруг пройденных узлов без резких скачков */
+  --jf-clearing:color-mix(in srgb,#d9e49c calc(var(--sf-life,0) * 42%),#faecad);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .jungle-backdrop[data-savanna-life]{
+  --sf-life-ground:#4c7b40;
+  --sf-life-ground-mid:#385b30;
+  --sf-life-unit:rgba(76,126,64,.30);
+  --sf-life-blade-dark:#386132;
+  --sf-life-blade:#5b8f4c;
+  --sf-life-bush-dark:#2f552b;
+  --sf-life-bush-mid:#4a7a42;
+  --sf-life-bush-light:#6b9e58;
+  --sf-life-flower-cream:#dfd3ab;
+  --sf-life-flower-gold:#d4b14e;
+  --sf-life-flower-amber:#c98237;
+
+  --jf-river-top:color-mix(in srgb,#14638c calc(var(--sf-river-vitality,0) * 100%),#1b4158);
+  --jf-river-mid:color-mix(in srgb,#2488be calc(var(--sf-river-vitality,0) * 100%),#255673);
+  --jf-river-bot:color-mix(in srgb,#1872a3 calc(var(--sf-river-vitality,0) * 100%),#1e4963);
+  --jf-river-stream:color-mix(in srgb,#6fd0f7 calc(var(--sf-river-vitality,0) * 100%),#477d99);
+  --jf-river-glint:color-mix(in srgb,rgba(224,247,255,.88) calc(var(--sf-river-vitality,0) * 100%),rgba(182,212,228,.34));
+  --jf-water-foam:color-mix(in srgb,rgba(196,234,255,.56) calc(var(--sf-river-vitality,0) * 100%),rgba(148,178,198,.26));
+  --jf-clearing:color-mix(in srgb,#3b4a2b calc(var(--sf-life,0) * 52%),#453722);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .jungle-backdrop[data-savanna-life]{
+    --sf-life-ground:#4c7b40;
+    --sf-life-ground-mid:#385b30;
+    --sf-life-unit:rgba(76,126,64,.30);
+    --sf-life-blade-dark:#386132;
+    --sf-life-blade:#5b8f4c;
+    --sf-life-bush-dark:#2f552b;
+    --sf-life-bush-mid:#4a7a42;
+    --sf-life-bush-light:#6b9e58;
+    --sf-life-flower-cream:#dfd3ab;
+    --sf-life-flower-gold:#d4b14e;
+    --sf-life-flower-amber:#c98237;
+
+    --jf-river-top:color-mix(in srgb,#14638c calc(var(--sf-river-vitality,0) * 100%),#1b4158);
+    --jf-river-mid:color-mix(in srgb,#2488be calc(var(--sf-river-vitality,0) * 100%),#255673);
+    --jf-river-bot:color-mix(in srgb,#1872a3 calc(var(--sf-river-vitality,0) * 100%),#1e4963);
+    --jf-river-stream:color-mix(in srgb,#6fd0f7 calc(var(--sf-river-vitality,0) * 100%),#477d99);
+    --jf-river-glint:color-mix(in srgb,rgba(224,247,255,.88) calc(var(--sf-river-vitality,0) * 100%),rgba(182,212,228,.34));
+    --jf-water-foam:color-mix(in srgb,rgba(196,234,255,.56) calc(var(--sf-river-vitality,0) * 100%),rgba(148,178,198,.26));
+    --jf-clearing:color-mix(in srgb,#3b4a2b calc(var(--sf-life,0) * 52%),#453722);
+  }
+}
+
+/* Плавная модуляция течения и ряби реки саванны */
+.jungle-scene[data-biome="savanna"] .sf-river-stream{transition:opacity .45s ease}
+.jungle-scene[data-biome="savanna"] .sf-river-flow{
+  opacity:var(--sf-flow-op,.45);
+  animation-duration:var(--sf-river-flow-dur,9s);
+  transition:opacity .45s ease;
+}
+.jungle-scene[data-biome="savanna"] .sf-river-ripple{
+  opacity:var(--sf-glint-op,.45);
+  animation-duration:var(--sf-ripple-dur,12s);
+  transition:opacity .45s ease;
+}
+.jungle-scene[data-biome="savanna"] .sf-river-ripple-slow{
+  opacity:calc(var(--sf-glint-op,.45) * .85);
+  animation-duration:var(--sf-ripple-slow-dur,16s);
+  transition:opacity .45s ease;
+}
+.jungle-scene[data-biome="savanna"] .sf-ford-foam{
+  opacity:var(--sf-foam-op,.6);
+  transition:opacity .45s ease;
+}
+
+/* Постепенное позеленение существующей сухой травы, акаций, баобабов и кустов рядом с прогрессом */
+.jungle-scene[data-biome="savanna"] .is-living{
+  --sf-grass:color-mix(in srgb,var(--sf-life-blade) calc(var(--sf-prop-life,0) * 100%),#9d7b38);
+  --sf-leaf-dark:color-mix(in srgb,#4d8530 calc(var(--sf-prop-life,0) * 78%),#62983d);
+  --sf-leaf-mid:color-mix(in srgb,#6ead3e calc(var(--sf-prop-life,0) * 82%),#82b64f);
+  --sf-leaf-light:color-mix(in srgb,#94cd58 calc(var(--sf-prop-life,0) * 82%),#a3d166);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .is-living{
+  --sf-grass:color-mix(in srgb,var(--sf-life-blade) calc(var(--sf-prop-life,0) * 100%),#7e6535);
+  --sf-leaf-dark:color-mix(in srgb,#2f5b2b calc(var(--sf-prop-life,0) * 82%),#28482a);
+  --sf-leaf-mid:color-mix(in srgb,#4c8241 calc(var(--sf-prop-life,0) * 86%),#3b653b);
+  --sf-leaf-light:color-mix(in srgb,#6ea657 calc(var(--sf-prop-life,0) * 86%),#51844c);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .is-living{
+    --sf-grass:color-mix(in srgb,var(--sf-life-blade) calc(var(--sf-prop-life,0) * 100%),#7e6535);
+    --sf-leaf-dark:color-mix(in srgb,#2f5b2b calc(var(--sf-prop-life,0) * 82%),#28482a);
+    --sf-leaf-mid:color-mix(in srgb,#4c8241 calc(var(--sf-prop-life,0) * 86%),#3b653b);
+    --sf-leaf-light:color-mix(in srgb,#6ea657 calc(var(--sf-prop-life,0) * 86%),#51844c);
+  }
+}
+
+/* Новые пучки зелёной травы, побеги и полевые цветы саванны */
+.sf-life-ground-layer{pointer-events:none;transition:opacity .45s ease}
+.sf-life-flora-layer{pointer-events:none}
+.sf-life-unit-wash{transition:opacity .5s ease}
+.sf-life-tuft-shadow{fill:var(--sf-cast-shadow)}
+.sf-life-blade-dark{fill:none;stroke:var(--sf-life-blade-dark);stroke-width:1.95;stroke-linecap:round}
+.sf-life-blade{fill:none;stroke:var(--sf-life-blade);stroke-width:1.65;stroke-linecap:round}
+.sf-life-bush-dark{fill:var(--sf-life-bush-dark);stroke:var(--sf-stroke);stroke-width:1.25;stroke-linejoin:round}
+.sf-life-bush-mid{fill:var(--sf-life-bush-mid);stroke:var(--sf-stroke);stroke-width:1.1;stroke-linejoin:round}
+.sf-life-bush-light{fill:var(--sf-life-bush-light);opacity:.86}
+.sf-life-flower{stroke:var(--sf-stroke);stroke-width:.75}
+.sf-life-flower.cream{fill:var(--sf-life-flower-cream)}
+.sf-life-flower.gold{fill:var(--sf-life-flower-gold)}
+.sf-life-flower.amber{fill:var(--sf-life-flower-amber)}
+.sf-life-under .sf-life-blade{stroke-width:1.75}
+
+@media (prefers-reduced-motion:reduce){
+  .sf-river-flow,.sf-river-ripple,.sf-river-ripple-slow,.sf-ford-foam{animation:none!important}
+}
+
 /* ── Бесшовная граница смены биомов (Модуль A → Модуль B) ── */
 .jungle-scene[data-next-biome="savanna"],.jungle-scene-seg[data-next-biome="savanna"]{
   --jf-next-canopy-bg:#e8c477;--jf-next-bank-deep:#d49f50;--jf-next-bank:#e7bf72;--jf-next-bank-hi:#f2d48f;

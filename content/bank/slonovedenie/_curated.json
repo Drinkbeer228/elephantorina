@@ -19376,6 +19376,2538 @@
         null,
         "Навигация строится на памяти самих слонов о сети троп и сезонных источниках."
       ]
+    },
+    {
+      "id": "ex:slon-1-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 17 (с. 233): average birth weight 100–120 kg (African) and 90–110 kg (Asian), height ~0.9 m",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 14: body mass almost doubles between 24 months and 55 months; shoulder height +50 cm",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Reproduction: 1 case of twins in 1192 live births in Amboseli (0.08%)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "Какова нормальная масса слонёнка при рождении, как часто бывают двойни и когда масса удваивается на этапе отъёма?",
+      "options": [
+        "Масса при рождении 250–300 кг; двойни в 15% родов; масса удваивается лишь к 12 годам",
+        "Масса 90–120 кг; двойни крайне редки (0,08% в Амбосели); масса почти удваивается между 24 и 55 мес.",
+        "Масса 30–40 кг; рождается по 2–3 телёнка сразу; удвоение массы происходит за первую неделю",
+        "Масса 180–220 кг; двойни составляют половину родов; к 55 месяцам вес падает вдвое"
+      ],
+      "correct_index": 1,
+      "explanation": "При рождении телята весят в среднем 90–110 кг (азиатские) или 100–120 кг (африканские), двойни редки (0,08% в Амбосели), а между 24 и 55 месяцами масса тела телёнка почти удваивается.",
+      "option_notes": [
+        "250–300 кг весит слонёнок в несколько месяцев, а не при рождении.",
+        null,
+        "Столь мелкие детёныши и многоплодные помёты не свойственны хоботным.",
+        "Между 2 и 4,5 годами идёт один из самых быстрых наборов массы, а не её падение."
+      ]
+    },
+    {
+      "id": "ex:slon-1-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Table 1.3 (p. 7): L. africana 3–4 m & 4000–7000 kg; L. cyclotis 2–3 m & 2000–4500 kg; E. maximus 2–3.5 m & 2000–5500 kg",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Loxodonta africana reaches 4 m and 6 tonnes; EAZA Table 2: L. africana female 2.4–3.0 m, 2400–3500 kg",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "Как соотносятся высота в холке и масса тела трёх современных видов слонов?",
+      "options": [
+        "Лесной африканский слон крупнее саванного и достигает 4,5 м в холке и 9 000 кг массы",
+        "Все три вида абсолютно одинаковы по росту (ровно 2,5 м) и массе (3 000 кг)",
+        "Саванный 3–4 м (4–7 т), азиатский 2–3,5 м (2–5,5 т), лесной самый мелкий — 2–3 м (2–4,5 т)",
+        "Азиатский слон вдвое выше саванного африканского и весит до 10 000 кг в среднем"
+      ],
+      "correct_index": 2,
+      "explanation": "Самым крупным является саванный африканский слон (3–4 м, 4–7 т), за ним следует азиатский (2–3,5 м, 2–5,5 т), а лесной африканский слон — самый компактный (2–3 м, 2–4,5 т).",
+      "option_notes": [
+        "Напротив, лесной слон (L. cyclotis) заметно мельче саванного.",
+        "У трёх видов выраженные различия по габаритам и массе.",
+        null,
+        "Азиатские слоны в среднем ниже и легче саванных африканских."
+      ]
+    },
+    {
+      "id": "ex:slon-1-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "growth rates of M and F diverge after age two; males consistently larger by 5–6 yr; males >30% taller and double weight",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 14: males grow faster than females in first 10 yr and carry on growing twice as long",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "Когда расходятся темпы роста самцов и самок и каков итоговый половой диморфизм у взрослых слонов?",
+      "options": [
+        "Темпы роста расходятся после 2 лет (к 5–6 годам самцы крупнее); взрослые самцы >30% выше и вдвое тяжелее",
+        "Самки растут вдвое быстрее самцов всю жизнь и во взрослом возрасте тяжелее самцов на 40%",
+        "Самцы и самки растут строго одинаково до 30 лет и не отличаются по массе тела",
+        "Самцы опережают самок только после 45 лет, а до этого возраста они вдвое легче самок"
+      ],
+      "correct_index": 0,
+      "explanation": "Расхождение кривых роста начинается уже после двух лет, к 5–6 годам самцы устойчиво крупнее, а за счёт более долгого роста взрослые самцы более чем на 30% выше и примерно вдвое тяжелее самок.",
+      "option_notes": [
+        null,
+        "У слонов ярко выражен половой диморфизм в пользу самцов.",
+        "Уже к 5–6 годам самцы устойчиво крупнее сверстниц.",
+        "Самцы опережают самок в скорости роста уже в первые 10 лет жизни."
+      ]
+    },
+    {
+      "id": "ex:slon-1-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 12 & 18: physiological fertility 7–10 yr, first birth 11–14 yr; male spermatogenesis ~10–12 yr, competitive musth ~25–30+ yr",
+          "verified": true
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Conception: mean first birth 13.8 yr in wild; captive Asian females may cycle at 5–8 yr",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "В каком возрасте наступает половая зрелость и когда самки и самцы в природе реально вступают в размножение?",
+      "options": [
+        "Оба пола размножаются сразу в 2 года, как только прекращают пить материнское молоко",
+        "У самок зачатие возможно с 7–10 лет, но первые роды в 11–14 лет; самцы идут в конкурентный муст к 25–30 годам",
+        "Самки не способны к зачатию до 35 лет, а самцы становятся половозрелыми только после 50 лет",
+        "У слонов нет зависимости от питания: и в неволе, и при засухе все рожают ровно в 10 лет"
+      ],
+      "correct_index": 1,
+      "explanation": "Хотя физиологическая зрелость у самок наступает к 7–10 годам (в неволе порой в 5–8 лет), в природе первые роды приходятся в среднем на 11–14 лет; у самцов сперматогенез стартует в 10–12 лет, но до реального спаривания в мусте они дорастают к 25–30 годам.",
+      "option_notes": [
+        "В 2 года слонята ещё только переходят к самостоятельному питанию и далеки от половой зрелости.",
+        null,
+        "К 35 годам самки уже имеют нескольких детёнышей.",
+        "Упитанность и плотность популяции сдвигают возраст первых родов (от 9–11 до 22 лет при перенаселении)."
+      ]
+    },
+    {
+      "id": "ex:slon-1-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "late epiphyseal fusion of long bones (~30 yr in females, 35–40 yr in males) and absent fusion of vertebrae/scapula; males grow into 50s",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Table A & ch. 18: end of growth female 25–35 yr, male >50 yr (slows after 30s, continues past 45 yr)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "Почему слоны растут так долго и в каком возрасте окончательно закрываются эпифизы длинных костей?",
+      "options": [
+        "Эпифизы закрываются уже к 3 годам у обоих полов, а дальнейшее увеличение роста идёт лишь за счёт жира",
+        "У слонов вообще нет костных эпифизов, поэтому и самки, и самцы удваивают свой рост каждый год до 70 лет",
+        "Задержка закрытия эпифизов длинных костей: у самок они срастаются к 30 годам, а у самцов — к 35–40 годам",
+        "Эпифизы срастаются только у самцов в 12 лет, а у самок кости остаются хрящевыми до самой старости"
+      ],
+      "correct_index": 2,
+      "explanation": "Слоны растут десятки лет из-за позднего закрытия зон роста: эпифизы длинных костей срастаются к ~30 годам у самок (рост замирает к 25–35 годам) и к 35–40 годам у самцов, у которых позвонки и лопатка могут расти ещё дольше (до 50+ лет).",
+      "option_notes": [
+        "В 3 года слонёнок ещё продолжает быстрый скелетный рост.",
+        "Темпы роста резко замедляются после первых 5–15 лет, а у самок высота стабилизируется к 25–35 годам.",
+        null,
+        "Напротив, именно у самок закрытие эпифизов и остановка линейного роста происходят раньше, чем у самцов."
+      ]
+    },
+    {
+      "id": "ex:slon-1-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Diet monitoring & Weighing: weigh + BCS at least 4x/yr in adults, weekly in calves; lifelong records in ZIMS; obesity risks",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 13 (с. 191–192): scales (3175 kg cows, 7 t bulls) or girth formula (±8%) and foot circumference (±6%)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/growth-mass-and-allometry"
+      },
+      "type": "single_choice",
+      "prompt": "Как в неволе контролируют рост и массу слонов по стандартам EAZA и чем заменяют весы при их отсутствии?",
+      "options": [
+        "Взвешивают раз в 5 лет без оценки упитанности; без весов массу оценивают по длине хвоста и ушей",
+        "Измеряют только высоту при рождении и больше не следят за весом, так как ожирение слонам не грозит",
+        "Взвешивают ежедневно под общим наркозом, чтобы исключить погрешность от движения животного",
+        "Взрослым — вес + BCS ≥ 4 раза/год, телятам — еженедельно в ZIMS; без весов по обхвату груди (±8%) или стопы (±6%)"
+      ],
+      "correct_index": 3,
+      "explanation": "EAZA (2020) требует сочетать взвешивание и оценку упитанности (BCS) не реже 4 раз в год у взрослых и еженедельно у телят с фиксацией в ZIMS; при отсутствии весов используют промеры обхвата груди (±8%) или стопы (±6%).",
+      "option_notes": [
+        "Хвост и уши не входят в валидированные формулы оценки массы, а интервал в 5 лет слишком велик.",
+        "В неволе ожирение — одна из главных угроз, повышающая риск дистоции и болезней суставов и стоп.",
+        "Для взвешивания слонов обучают спокойно заходить на платформу без наркоза.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Life expectancy at birth 41 yr (F) and 24 yr (M); without human-induced mortality 54 yr (F) and 39 yr (M); max ≥65 F, ≥60 M",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 12 & 18: female median overall 41.67 yr (natural 54.42 yr); male median 27 yr, 76% die before age 40",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Как различаются средняя ожидаемая продолжительность жизни самок и самцов в Амбосели и как на неё влияет смертность от человека?",
+      "options": [
+        "Самцы живут вдвое дольше самок (80 лет против 40) и вообще не страдают от конфликтов с людьми",
+        "У обоих полов средняя продолжительность жизни при рождении равна ровно 70 годам без различий",
+        "При рождении: 41 год у самок и 24 года у самцов (без гибели от людей растёт до 54 и 39 лет)",
+        "Самки в Амбосели погибают к 15 годам, а самцы доживают до 65 лет в 90% случаев"
+      ],
+      "correct_index": 2,
+      "explanation": "Хотя максимальный возраст достигает 60–70 лет, ожидаемая при рождении жизнь в Амбосели составляет 41 год для самок и 24 года для самцов (76% самцов не доживают до 40 лет), а без антропогенной смертности растёт до 54 и 39 лет соответственно.",
+      "option_notes": [
+        "Напротив, самцы имеют более высокую смертность на протяжении почти всей жизни.",
+        "60–70 лет — это верхний предел долгожительства, а не среднее при рождении.",
+        null,
+        "До 10 лет доживают 84% самок против 75% самцов, и большинство долгожителей 50+ лет — самки."
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Box 12.1: known-aged Asian elephant in Thailand dying at age 80-plus in a zoo due to tooth loss; 70–75 yr reasonable wild max",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "In captivity, maximum recorded longevity is 53–54 yr for a wild-born African female still living (Weigl 2005)",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Appendix 5 (p. 499): Life span 50–70 years (Wallach 1983; Kingdon 1979)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Какие подтверждённые рекорды долгожительства слонов приводятся в справочниках по Африке и Азии?",
+      "options": [
+        "Научно доказано, что дикие слоны в природе регулярно живут по 150–200 лет без смены зубов",
+        "В сводке Weigl (2005) — 53–54 года для африканского слона в зоопарке; в Таиланде — азиатский >80 лет",
+        "В неволе ни один слон никогда не пережил порог 20 лет, тогда как в Африке все доживают до 120",
+        "Единственный подтверждённый рекорд долгожительства среди обоих видов составил ровно 32 года"
+      ],
+      "correct_index": 1,
+      "explanation": "Для африканского слона в зоопарках задокументирован возраст 53–54 года (Weigl, 2005), в природе Амбосели — не менее 65 лет, а среди азиатских слонов с известным возрастом описана гибель особи старше 80 лет в зоопарке Таиланда в 2005 году.",
+      "option_notes": [
+        "Оценки 120–200 лет у ранних авторов XIX века и Аристотеля не подтвердились данными наблюдений.",
+        null,
+        "Средняя и максимальная длительность жизни в неволе и природе сопоставимы (порядка 50–70+ лет).",
+        "В Амбосели самки рожали и после 60 лет (до 64 лет)."
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 6 (с. 86–87): cohorts born in worst drought years suffered reduction of mean longevity of 20 yr (F) and 18.7 yr (M)",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "longevity is partly determined by viable molar teeth; abrasive diets shorten natural lifespan",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Какие природные факторы сильнее всего сокращают реальную продолжительность жизни слона?",
+      "options": [
+        "Износ 6-го набора моляров (~60 лет) и тяжёлая засуха в первые годы (−18,7…20 лет жизни)",
+        "Постоянное плавание в глубоких реках и избыток мягкой сочной травы в сезон дождей",
+        "Ежегодная смена всех 26 зубов в 30 лет и естественная гибель от хищных кошек у взрослых",
+        "Отсутствие сна дольше 10 минут в неделю и обязательная зимняя спячка в норах"
+      ],
+      "correct_index": 0,
+      "explanation": "Биологический предел ставит износ последнего, шестого моляра к ~60 годам (истощение), а экстремальная засуха в год рождения снижает среднюю продолжительность жизни на 20 лет у самок и 18,7 года у самцов.",
+      "option_notes": [
+        null,
+        "Абразивный грубый корм ускоряет стирание зубов, а влажный сезон наоборот улучшает выживаемость.",
+        "У взрослых здоровых слонов нет естественных врагов среди хищников.",
+        "Слоны не впадают в спячку и спят по несколько часов в сутки."
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 12 & 19: calves orphaned <2 yr almost always die; <10 yr have shorter lifespan; experienced matriarchs boost family survival",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Как потеря матери в детстве и наличие старого матриарха влияют на выживаемость слонов?",
+      "options": [
+        "Сироты до 2 лет растут вдвое быстрее сверстников, а старые матриархи мешают семье искать воду",
+        "Выживаемость телёнка зависит только от его пола и никак не связана с матерью или семьёй",
+        "Присутствие матриарха снижает продолжительность жизни всех молодых самок в группе втрое",
+        "Сироты <2 лет почти всегда гибнут, сироты <10 лет живут меньше, а опытный матриарх хранит семью"
+      ],
+      "correct_index": 3,
+      "explanation": "По данным Амбосели, телята, осиротевшие до 2 лет, почти всегда погибают, а потеря матери до 10 лет укорачивает жизнь; напротив, старые матриархи повышают рождаемость и выживаемость потомства.",
+      "option_notes": [
+        "Без молока и защиты матери до 2 лет слонята в природе практически не выживают.",
+        "Длительная лактация (4+ года) и социальное обучение делают мать и алломатерей критичными.",
+        "Напротив, семьи со старшим матриархом имеют более высокий репродуктивный успех.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 6 (с. 80) & гл. 19: 51.8% of non-calf human-caused mortality occurred in drought years; poaching targets old tuskers",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 3: poaching removes matriarchs and older males, skewing age/sex ratios",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Почему мало слонов доживают до 60+ лет при браконьерстве и как засуха связана со смертностью от людей?",
+      "options": [
+        "Браконьеры отстреливают старых с крупными бивнями; 51,8% гибели от людей (старше 2 лет) — в засуху",
+        "В засушливые годы слоны и люди вообще не пересекаются, так как стада улетают в горы",
+        "Охотники ради слоновой кости выбирают исключительно новорождённых телят без бивней",
+        "Естественные болезни в хорошие годы убивают в десять раз больше слонов, чем человек"
+      ],
+      "correct_index": 0,
+      "explanation": "Бивни растут всю жизнь, поэтому браконьеры выбивают самых старых слонов; кроме того, в Амбосели 51,8% смертей слонов старше 2 лет от рук людей происходило в бедные и засушливые годы из-за обострения конкуренции за ресурсы.",
+      "option_notes": [
+        null,
+        "Напротив, в засуху слоны чаще выходят к водопоям и полям людей.",
+        "Добыча слоновой кости нацелена прежде всего на старых самцов и старых самок с тяжёлыми бивнями.",
+        "У взрослых слонов естественная смертность в природе низкая (~3% в год), а главная угроза — человек."
+      ]
+    },
+    {
+      "id": "ex:slon-1-7-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 3 (Age Determination): hind footprint, Laws/Sikes molar wear (dead/immobilized), tusk eruption (<6 yr) & circumference, shoulder height (<20 yr), ear photo-ID",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 22: Laws, Sikes (foramen mentale), Roth & Shoshani dental aging methods",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/lifespan-and-age-determination"
+      },
+      "type": "single_choice",
+      "prompt": "Каким набором методов учёные определяют возраст живых и погибших слонов в полевых исследованиях?",
+      "options": [
+        "Подсчёт годовых колец на роговой подошве стопы и числа полос на хвосте",
+        "По высоте в холке и следу стопы (<20 лет), зубам (после смерти), бивням и архивам фото ушей",
+        "Только по цвету глаз и числу морщин на нижней губе с точностью до одного дня",
+        "Исключительно по радиоуглеродному анализу свежего помёта на водопое"
+      ],
+      "correct_index": 1,
+      "explanation": "У живых молодых слонов (<20 лет) используют высоту в холке и длину следа задней стопы; у павших или обездвиженных — таблицы износа моляров (Laws, Sikes); дополнительно применяют длину/окружность бивней и фотоархивы с опознаванием по ушам.",
+      "option_notes": [
+        "На подошве и хвосте нет годовых колец возраста.",
+        null,
+        "Цвет глаз и морщины губы не дают калиброванной шкалы возраста.",
+        "Радиоуглеродный анализ помёта не определяет биологический возраст особи."
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "2.2.1 Basic Diet: forage (grass, hay, browse) minimum 80% total DM, pellets <=~20% DM; low nutritional quality late-cut hay (CP 5-8%, NDF 60-70%, ADF 40-50%)",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "ch. 5, 6: US survey 17 zoos (56 elephants) avg 50 kg DM/day, hay 40-80% DM; lower nutrient quality hay better overall",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Какое соотношение грубых кормов и концентратов рекомендует EAZA (2020) и какое сено подходит слонам лучше всего?",
+      "options": [
+        "Не менее 80% гранул и не более 20% сена; оптимально молодое люцерновое сено раннего укоса",
+        "Не менее 80% грубых кормов (сухое вещество) и до 20% гранул; сено позднего укоса с низкой калорийностью",
+        "Равные доли по 50% зерна и свежего клевера при полном отказе от грубых стеблей",
+        "Около 30% сена и 70% сладких фруктов с концентратами для поддержания высокой энергии"
+      ],
+      "correct_index": 1,
+      "explanation": "По стандарту EAZA (2020) трава, сено и ветки должны составлять минимум 80% сухого вещества рациона, а гранулы — не более ~20%. Сено выбирают низкопитательное и позднего укоса (протеин 5–8%, НДК 60–70%), чтобы избежать ожирения.",
+      "option_notes": [
+        "Такая доля концентратов и молодое питательное сено вызывают тяжёлое ожирение и диарею.",
+        null,
+        "Зерно и высокопитательные корма не должны заменять грубую клетчатку.",
+        "Именно грубые корма, а не фрукты и концентраты, являются основой рациона."
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "2.2.1 & Diet monitoring: obesity and colic major problems; fruits/veg <1 kg/elephant/day; replace high-sugar fruits with leafy greens; dystocia, foot/joint lesions",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "ch. 6: Dutch zoos diarrhea & obesity from excess concentrates; obesity infertility & hyperthermia; whole oranges choking",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Почему сладкие фрукты, хлеб и избыток концентратов опасны для слонов в неволе и как их ограничивает EAZA?",
+      "options": [
+        "Они не перевариваются вообще и выходят неизменёнными, вызывая лишь лёгкий запор",
+        "Они полезны как основа тренинга до 15 кг в сутки, если запивать их холодной водой",
+        "Они вызывают резкий рост бивней и агрессию, поэтому их дают только молодым самцам",
+        "Они ведут к ожирению, коликам, диарее и проблемам при родах; норма плодов — менее 1 кг в сутки"
+      ],
+      "correct_index": 3,
+      "explanation": "Легкоусвояемые углеводы (хлеб, фрукты, зерно, лишние гранулы) вызывают ожирение (риск для стоп, суставов, фертильности и родов), диарею и колики. EAZA ограничивает плоды и овощи <1 кг/сутки и советует заменять сладкие фрукты листовой зеленью.",
+      "option_notes": [
+        "Проблема как раз в слишком быстрой ферментации и избытке легкоусвояемой энергии.",
+        "Даже небольшие порции сладких фруктов резко повышают калорийность и формируют вредную пищевую привычку.",
+        "Прямая связь с ростом бивней отсутствует; опасность — в метаболизме, ЖКТ и ожирении.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "2.2.1 Browse: essential nutritionally and behaviourally; fed daily throughout the year (twigs, branches, logs; evergreens/conifers in winter); increases foraging time and dental health",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем в рацион слонов в зоопарке круглогодично включают веточный корм (ветки, побеги, брёвна)?",
+      "options": [
+        "Он продлевает время кормёжки и поддерживает здоровье зубов, в том числе зимой за счёт хвойных",
+        "Он заменяет питьевую воду зимой, полностью избавляя от необходимости ставить поилки",
+        "Он нужен только летом как украшение вольера, а зимой от веток полностью отказываются",
+        "Он заменяет все витаминно-минеральные добавки и позволяет убрать из рациона сено"
+      ],
+      "correct_index": 0,
+      "explanation": "По руководству EAZA (2020) веточный корм должен выдаваться ежедневно весь год (включая голые ветви, вечнозелёные и хвойные породы зимой): он увеличивает время добывания пищи и приносит пользу здоровью зубов.",
+      "option_notes": [
+        null,
+        "Доступ к чистой питьевой воде обязателен в любое время года.",
+        "EAZA прямо требует плана круглогодичной заготовки веток, включая зимние месяцы.",
+        "Веточный корм дополняет сено и траву, но не отменяет сбалансированный базовый рацион."
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Enrichment table: hanging tubes with holes, fire hose weaver, scatter feed, bury food in sand to stimulate trunk use, walking, digging",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "Branch modification (fly switches) & Conclusions: tests based on natural wild abilities yield strongest positive results",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Какие приёмы обогащения кормлением и когнитивный принцип Бирна и Бейтса (2009) помогают занять слона в вольере?",
+      "options": [
+        "Выдача всей суточной порции в одной низкой миске у входа для экономии времени киперов",
+        "Обучение слонов работе с компьютерным джойстиком вместо поиска растительного корма",
+        "Разбрасывание, закапывание и подвесные кормушки-головоломки, опирающиеся на природные навыки",
+        "Полная замена грубого сена на сладкие шарики, спрятанные только в бетонных углах"
+      ],
+      "correct_index": 2,
+      "explanation": "EAZA рекомендует подвесные трубы, плетёные пожарные шланги, разбрасывание и закапывание корма в песок для стимуляции ходьбы, копания и работы хоботом; это согласуется с выводом Бирна и Бейтса (2009) о пользе задач, близких к природному поведению.",
+      "option_notes": [
+        "Единая куча у пола быстро загрязняется и не стимулирует ни ходьбу, ни поиск корма.",
+        "Искусственные лабораторные задания хуже раскрывают способности слонов, чем природные манипуляции.",
+        null,
+        "Сладкие приманки в больших объёмах провоцируют ожирение и колики."
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "2.2.1 Feeding: complex feeding opportunities throughout day and night; no extra food added between midnight and 6.00 am to avoid sleep disturbance with noise",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Какое правило ночного кормления устанавливает руководство EAZA (2020) для защиты сна слонов?",
+      "options": [
+        "Кормушки полностью убирают в 18:00, запрещая слонам есть до 09:00 следующего утра",
+        "В период с 00:00 до 06:00 дополнительный корм не подкладывают, чтобы шум не будил слонов",
+        "Ночью дежурный кипер каждые два часа завозит в зал свежие ветки с громким сигналом",
+        "Единственный приём пищи в сутки переносят строго на интервал с 02:00 до 04:00 ночи"
+      ],
+      "correct_index": 1,
+      "explanation": "EAZA (2020) требует обеспечивать слонов кормом на вечер и раннее утро заранее, но не добавлять новую пищу между полуночью и 06:00 утра, чтобы шум персонала или механизмов не нарушал основной период сна.",
+      "option_notes": [
+        "Слоны должны иметь доступ к сену круглосуточно; запрещено лишь шумное пополнение корма ночью.",
+        null,
+        "Шумное добавление корма в это окно прямо запрещено стандартом EAZA.",
+        "Кормление должно быть распределено на весь день и ночь, а не сведено к ночному окну."
+      ]
+    },
+    {
+      "id": "ex:slon-3-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "ch. 5: clean potable water at all times; elevated at least 0.6 m (2 ft) off floor or outside enclosure; min 7.6 l (2 gal) per trunkful, refill ~30 sec; regular cleaning/disinfection",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/husbandry/captive-feeding-forage-enrichment"
+      },
+      "type": "single_choice",
+      "prompt": "Как по рекомендациям Фаулера и Микоты (гл. 5) должны быть устроены поилки в вольере для поддержания чистоты воды?",
+      "options": [
+        "Неглубокие напольные лотки на уровне пола без слива, куда удобно сбрасывать сено",
+        "Открытые канавы с непрерывным сбросом воды в канализацию без поплавкового клапана",
+        "Закрытые краны, которые кипер включает вручную лишь один раз в двое суток",
+        "Поднятые минимум на 0,6 м (или вынесенные за решётку) чаши от 7,6 л с пополнением за ~30 с"
+      ],
+      "correct_index": 3,
+      "explanation": "Чтобы слоны не загрязняли воду кормом и фекалиями, поилку поднимают минимум на 0,6 м над полом (или ставят за оградой в пределах досягаемости хобота). Чаша с поплавковым клапаном вмещает от 7,6 л (один хобот воды), наполняется за ~30 с и легко моется.",
+      "option_notes": [
+        "Напольные лотки моментально загрязняются мочой, помётом и остатками сена.",
+        "Постоянно текущая вода признана расточительной и неэкологичной; нужен поплавковый ограничитель.",
+        "В неволе чистая питьевая вода должна быть доступна постоянно.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "Rensch (1957), p. 69: 330 trials on first visual discrimination, only 10 trials by 4th pair (learning set); 73–100% accuracy after 1-year delay",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: Rensch (1957) 330 trials -> 10 trials; retested after one-year delay with 73 to 100 percent accuracy",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "Что показал опыт Бернхарда Ренша (1957) о скорости формирования установки на обучение (learning set) и памяти слона?",
+      "options": [
+        "Число попыток упало с 330 до 10 к четвёртой паре, а через год точность составила 73–100%",
+        "На каждую из 20 пар уходило ровно по 500 попыток, а через неделю память полностью стиралась",
+        "Слониха усвоила только звуковые сигналы, но не смогла различить ни одной зрительной пары",
+        "Для обучения слона потребовалось 10 лет, после чего точность снизилась ниже случайной (25%)"
+      ],
+      "correct_index": 0,
+      "explanation": "Первую зрительную задачу слониха осваивала 330 попыток, но уже к четвёртой и последующим парам ей хватало 10 попыток (как приматам Старого Света), а спустя год она давала 73–100% верных ответов.",
+      "option_notes": [
+        null,
+        "Напротив, скорость обучения резко выросла к четвёртой паре, а долговременная память сохранилась спустя год.",
+        "Слониха успешно освоила все 20 зрительных и 6 акустических пар.",
+        "Обучение шло быстро по мере накопления опыта, а годовой ретест показал высокую точность."
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 69: generalize over orientation (+ -> x) and over size (2 cm vs 4 cm -> chose 1.5 cm over 2 cm)",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: generalization over orientation (+ to ×) and size (thinnest stripes 1.5 cm over 2 cm)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "Как в опыте Ренша проявился перенос усвоенного правила (обобщение) по ориентации и размеру?",
+      "options": [
+        "Слониха выбирала только старые карточки, отвергая любые новые рисунки и ширину полос",
+        "Положительный стимул работал лишь при повороте карточки на 180 градусов строго в темноте",
+        "Слониха сразу приняла «×» после «+» и выбрала более тонкие полосы 1,5 см против прежних 2 см",
+        "Она выбирала самую широкую полосу в 4 см независимо от того, за какой стимул давали награду"
+      ],
+      "correct_index": 2,
+      "explanation": "Слониха перенесла принцип на новые стимулы: узнала в «×» повёрнутый «+», а после обучения на паре 2 см против 4 см выбрала более тонкие полосы 1,5 см вместо прежних 2 см.",
+      "option_notes": [
+        "В обоих тестах ей предъявляли именно новые стимулы, и она с первого раза применяла общее правило.",
+        "Условием обобщения была смена ориентации с «+» на «×» при дневном предъявлении.",
+        null,
+        "Напротив, верным признаком в серии полос было «более тонкие полосы» (2 см < 4 см, затем 1,5 см < 2 см)."
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "Nissani (2006), p. 68–69: lid placed next to bucket -> only 3 of 77 trials ignored lid; working elephants punished for any deviation",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: only 3 of 77 trials ignored lid; working elephants trained to follow precise sequences and punished for deviation",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "Почему рабочие слоны в тесте Ниссани (2006) почти всегда трогали крышку, даже когда она лежала рядом с ведром?",
+      "options": [
+        "У рабочих слонов полностью отсутствует зрение, и они не видели открытый верх ведра",
+        "Они привыкли к жёсткой дрессировке с наказанием за отход от заученной схемы (лишь 3 из 77 проб без крышки)",
+        "Крышка была пропитана привлекательным феромоном, который слоны обязаны слизывать перед едой",
+        "Потому что в 74 пробах из 77 ведро было физически заварено и корм находился под самой крышкой"
+      ],
+      "correct_index": 1,
+      "explanation": "Хотя Ниссани трактовал это как непонимание причинности, Бирн и Бейтс указывают, что рабочих слонов с детства наказывают за любое отступление от команды, поэтому в 74 из 77 проб они воспроизводили выученный ритуал.",
+      "option_notes": [
+        "Слоны прекрасно видели крышку и ведро — они намеренно подходили и касались или отбрасывали крышку.",
+        null,
+        "На крышке не было феромонов; она служила условным стимулом в предыдущей фазе обучения.",
+        "Ведро было полностью открыто, так что корм можно было брать сразу."
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "Nissani (2004), p. 68: string pulling and tube task with two zoo female Asian elephants -> trial and error learning rather than causal understanding",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "К какому выводу пришли авторы при анализе опытов Ниссани (2004) с вытягиванием верёвки и трубкой?",
+      "options": [
+        "Обе слонихи мгновенно решили обе задачи с первой попытки за счёт чистого инсайта",
+        "Слоны не способны пользоваться хоботом для вдувания или втягивания предметов в трубке",
+        "Результаты объяснялись обучением методом проб и ошибок, а не пониманием причинной связи",
+        "Эксперимент доказал, что слоны понимают физику рычага лучше, чем взрослые шимпанзе"
+      ],
+      "correct_index": 2,
+      "explanation": "Хотя одна из двух слоних справлялась неплохо, детальный разбор траектории ошибок показал, что успех строился на пробах и ошибках, а не на осознании причинно-следственной механики.",
+      "option_notes": [
+        "Одна слониха справлялась заметно хуже, а успех не был мгновенным инсайтом.",
+        "Слоны физически способны вдувать и втягивать через трубку — речь шла о когнитивном анализе ошибок.",
+        null,
+        "Напротив, на этих задачах ясного понимания причинности зафиксировать не удалось."
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "Irie-Sugimoto et al. (2008), p. 68: Piagetian support task; one of two elephants performed above chance using means-end approach",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: Irie-Sugimoto et al. 2008a concept of 'support' -> means-end approach",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "Что продемонстрировал тест Ириэ-Сугимото (2008) с подносами на понимание физической опоры (means-end)?",
+      "options": [
+        "Слоны всегда тянули ближайший пустой поднос, полностью игнорируя положение приманки",
+        "Ни одна из слоних не смогла догадаться подтянуть поднос и оставила еду нетронутой",
+        "Обе слонихи выбирали поднос случайно ровно в 50% случаев без признаков анализа опоры",
+        "Одна из двух слоних стабильно выбирала поднос с едой выше случайного уровня, понимая опору"
+      ],
+      "correct_index": 3,
+      "explanation": "В пиажетианской задаче на опору корм находился на подносе или рядом с ним вне досягаемости; одна из двух азиатских слоних во всех сериях выбирала правильный поднос чаще случайного, показав подход «средство — цель».",
+      "option_notes": [
+        "Успешная слониха различала, лежит ли корм на подносе или за его пределами.",
+        "По крайней мере одна из двух испытанных особей успешно подтягивала нужный поднос.",
+        "Показатели одной слонихи достоверно превышали случайный уровень во всех условиях.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-5-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 72–73: audition and olfaction more important than vision; cooperative problem solving (muddy riverbanks, drainage ditches)",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: cooperative problem solving (muddy riverbanks, chasing vehicles when darted, holding up a darted female)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/learning-and-problem-solving-5"
+      },
+      "type": "single_choice",
+      "prompt": "Почему тесты приматов не всегда выявляют интеллект слонов и как слоны решают задачи в природе?",
+      "options": [
+        "У слонов меньше нейронов, чем у крыс, поэтому в природе они всегда действуют поодиночке",
+        "Главные чувства слонов — слух и обоняние, а в природе они сообща вытаскивают сородичей из ям",
+        "Слоны воспринимают мир почти исключительно зрением и в природе не способны к кооперации",
+        "Приматы и слоны принадлежат к одному отряду, поэтому все зрительные тесты для них одинаковы"
+      ],
+      "correct_index": 1,
+      "explanation": "Зрительная кора у слонов относительно невелика по сравнению со слуховыми и обонятельными отделами, поэтому копии зрительных тестов приматов неполны; в природе же слоны нередко кооперируются при спасении увязших сородичей.",
+      "option_notes": [
+        "У слонов огромный мозг и сложная социальная кооперация, а не одиночный образ жизни.",
+        null,
+        "Напротив, для слонов ведущими каналами служат слух и обоняние, а кооперация в поле хорошо описана.",
+        "Слоны относятся к Afrotheria (конвергентная эволюция с приматами), а их сенсорные приоритеты иные."
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 70–71: up to 6 functions mostly body care; Hart et al. 2001 modified branches by breaking off side branch or snapping in half",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: Hart et al. 2001 fly switches; systematic modification in apes and New Caledonian crows",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько функций охватывают орудия слонов и как они дорабатывали неудобные ветки в опыте Харта (2001)?",
+      "options": [
+        "Только 1 функцию (добыча воды); связывали несколько длинных стволов пучками травы",
+        "До 6 функций (в основном уход за телом); отламывали боковые ветки или ломали пополам",
+        "Более 20 функций; затачивали концы веток о камни, превращая их в острые копья",
+        "Ровно 3 функции; размягчали кору веток во рту, чтобы лепить из неё чаши для питья"
+      ],
+      "correct_index": 1,
+      "explanation": "По обзору Byrne & Bates (2009), слоны используют орудия до 6 функций (главным образом для ухода за кожей и борьбы с паразитами), а слишком длинные или кустистые ветки подгоняют, отламывая боковые побеги или ломая их пополам (Hart et al., 2001).",
+      "option_notes": [
+        "Слоны применяют предметы для разных задач (до 6 функций), но не связывают стволы травой.",
+        null,
+        "Охотничьих копий слоны не изготавливают; доработка ограничивается упрощением ветки.",
+        "Растительноядные слоны пьют хоботом и не лепят сосуды из коры."
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 70: one report of throwing mud during competitive encounter with a rhino over waterhole (Wickler & Seibt, 1997)",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 8: Throw-Debris — lifting/uprooting objects and throwing toward opponent undertrunk with accurate aim",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Какой редкий случай прицельного метания предмета у дикого африканского слона описали Виклер и Зайбт (1997)?",
+      "options": [
+        "Метание крупных камней на километр для оглушения убегающих антилоп ради мяса",
+        "Массовый залп ветками по пролетающему вертолёту со ста метров по команде матриарха",
+        "Прицельный бросок комьев грязи в носорога во время конфликта за доступ к водопою",
+        "Ежедневное закидывание львят плодами пальмы для обучения точности молодых самок"
+      ],
+      "correct_index": 2,
+      "explanation": "Wickler & Seibt (1997) задокументировали единичный случай прицельного броска комьев грязи диким африканским слоном в носорога при конкуренции у водопоя; в Амбосели также описаны прицельные броски «из-под хобота».",
+      "option_notes": [
+        "Слоны — строгие травоядные и не охотятся на антилоп.",
+        "Массового скоординированного «залпа» по вертолёту в источниках не описано.",
+        null,
+        "Игровое и защитное метание встречается, но ежедневных «уроков стрельбы» по львятам нет."
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 70–71: does not compare in complexity to chimp two-tool termite dipping (Sanz & Morgan 2007) or crow serrated/hook tools (Hunt 1996, 2000a)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Чем изготовление орудий у шимпанзе и новокаледонских ворон принципиально сложнее, чем у слонов?",
+      "options": [
+        "Они делают несколько типов орудий под этапы одной задачи (прутья, крючки из листьев)",
+        "Они пользуются только готовыми камнями и никогда не меняют форму растительных веток",
+        "Они способны ломать ветки лишь зубами, тогда как слоны применяют для этого стопы ног",
+        "Они не используют орудия для добычи пищи, а мастерят их только для отгона мух"
+      ],
+      "correct_index": 0,
+      "explanation": "Дикие шимпанзе делают два специализированных типа орудий для разных этапов добычи термитов (Sanz & Morgan, 2007), а новокаледонские вороны вырезают зубчатые зонды и крючки (Hunt, 1996, 2000a), что структурно и логически сложнее мухобойки слона.",
+      "option_notes": [
+        null,
+        "Напротив, именно шимпанзе, орангутаны и вороны систематически модифицируют материал.",
+        "И шимпанзе, и вороны точно обрабатывают материал руками/клювом — дело в сложности многошаговой технологии.",
+        "Именно слоны в основном используют орудия для ухода за телом, а приматы и вороны — для скрытой пищи."
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 65, 70: trunk prehensile and picks up egg without breaking it, yet lacks opposable thumbs and bimanual digit differentiation of great apes",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Какое анатомическое отличие ограничивает сложные манипуляции у слона по сравнению с человекообразными обезьянами?",
+      "options": [
+        "Хобот совершенно нечувствителен к давлению и ломает любые хрупкие мелкие предметы",
+        "Слоны физически не способны удерживать ветку дольше трёх секунд из-за спазма мышц",
+        "У слона отсутствует мозжечок, отвечающий за точность движений кончика хобота",
+        "У слона нет противопоставленного большого пальца и двуручной моторики отдельных пальцев"
+      ],
+      "correct_index": 3,
+      "explanation": "Хотя хобот находится под тонким контролем мозга и может аккуратно поднять яйцо, слону недостаёт противопоставленного большого пальца и раздельной двуручной работы пальцев, характерной для человекообразных обезьян.",
+      "option_notes": [
+        "Напротив, в Byrne & Bates (2009) подчёркнуто, что хобот способен поднять и положить яйцо, не разбив его.",
+        "Слоны подолгу носят и используют ветки для чесания и отгона насекомых.",
+        "У слонов мощный складчатый мозжечок, обеспечивающий ювелирную моторику хобота.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 70–71: Bates, Poole & Byrne 2008 — extending routine branch-breaking while feeding to fly switches is not cognitively demanding",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: cognitive demands of extending feeding branch-breaking to fly switches are probably not great",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Почему экология слона и оценка Бейтс, Пул и Бирна (2008) не требуют от него «приматной» сложности орудий?",
+      "options": [
+        "Слоны обитают только в пустынях без деревьев и питаются исключительно рыбой у берега",
+        "Ежедневно ломая ветки при еде, слон легко делает мухобойку, а скрытая пища ему не нужна",
+        "Закон запрещает слонам в дикой природе трогать любые ветки и камни до 30 лет",
+        "Интеллект слонов полностью исчез после перехода к травоядному питанию 50 млн лет назад"
+      ],
+      "correct_index": 1,
+      "explanation": "Травоядному слону незачем доставать термитов из узких ходов или колоть орехи камнями, а перенос привычного для кормёжки обламывания веток на доработку мухобойки требует, по оценке исследователей, малых когнитивных затрат.",
+      "option_notes": [
+        "Слоны живут в лесах и саваннах и являются наземными растительноядными.",
+        null,
+        "Речь идёт об эволюционных и экологических задачах вида, а не о внешних запретах.",
+        "Мозг и социальная когниция слонов развились очень высоко, просто под другие задачи."
+      ]
+    },
+    {
+      "id": "ex:slon-6-8-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 65, 71: primates select tools by length/rigidity ignoring color (Hauser 1997; Santos 2003); social network & mapping vs causality gap",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11: open question how well elephants appreciate causal linkage between tool form and function",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/tools-and-ingenuity"
+      },
+      "type": "single_choice",
+      "prompt": "Какой вывод делают сравнительные психологи из сопоставления орудийной деятельности слонов и приматов?",
+      "options": [
+        "У слонов ум развился под соцсеть и карту местности, а понимание свойств орудий мало изучено",
+        "Слоны полностью превосходят шимпанзе в изготовлении крючков и многошаговых зондов",
+        "Обезьяны тоже не умеют отличать полезную длину и жёсткость палки от её случайного цвета",
+        "Скромные орудия доказывают, что слоны не способны запоминать сородичей и источники воды"
+      ],
+      "correct_index": 0,
+      "explanation": "Интеллект слонов специализировался на сложнейшей социальной сети и пространственной памяти; при этом приматы уже доказали выбор орудий по длине и жёсткости (игнорируя цвет), а у слонов этот уровень причинности ещё предстоит проверить.",
+      "option_notes": [
+        null,
+        "Напротив, многошаговые и крючковые орудия — сильная сторона шимпанзе и новокаледонских ворон.",
+        "Опыты Хаузера (1997) и Сантос и др. (2003) показали, что приматы выделяют функциональные свойства (жёсткость, длину).",
+        "Голосовое узнавание (~100 особей) и карты воды в засуху у слонов блестяще подтверждены."
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: richly interconnected 'network-map' (Byrne, 2000) vs Euclidian knowledge equivalent to a 2D paper map",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "Чем «сетевая карта» (network-map, Byrne, 2000) отличается от евклидовой когнитивной карты?",
+      "options": [
+        "Это врождённый компас на магнитное поле Земли, работающий только в полной темноте",
+        "Это связанная сеть знакомых маршрутов для поиска пути, а не точный 2D-план местности",
+        "Это карта запахов в моче, которая полностью стирается через каждые два часа ходьбы",
+        "Это способность запоминать лишь один прямой путь от ночлега до ближайшего дерева"
+      ],
+      "correct_index": 1,
+      "explanation": "По Р. Бирну (2000), вместо точной 2D-геометрии («бумажной карты») животные обычно используют богатую сеть взаимосвязанных знакомых маршрутов, позволяющую перестраивать путь между точками.",
+      "option_notes": [
+        "Сетевая карта строится на личном опыте маршрутов, а не на магниторецепции.",
+        null,
+        "Запаховые метки недолговечны, тогда как сетевая карта хранится в долговременной памяти.",
+        "Сетевая карта как раз обеспечивает гибкие переходы между множеством разных участков."
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: Leggett (2006) Namib desert >600 km in five months; Viljoen (1989) water holes >60 km apart approximately every four days",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 11 (p. 176): Leggett (2006) >600 km in five months; Viljoen (1989) >60 km apart every four days",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "Какие показатели переходов пустынных слонов в Намибе зафиксировали Леггетт (2006) и Вильён (1989)?",
+      "options": [
+        "Не более 10 км в месяц и ежедневное возвращение к одному и тому же оазису",
+        "Перелёт через пустыню не описан, а пешие переходы не превышают 3 км в неделю",
+        "Свыше 600 км за 5 месяцев и посещение водопоев в >60 км друг от друга раз в 4 дня",
+        "Около 2000 км за неделю без воды при ежечасном беге по замкнутому кругу"
+      ],
+      "correct_index": 2,
+      "explanation": "GPS-слежение в Намибе (Leggett, 2006) зафиксировало путь более 600 км за 5 месяцев, а наблюдения Вильёна (1989) показали посещение водопоев в >60 км друг от друга примерно каждые 4 дня.",
+      "option_notes": [
+        "В засушливой пустыне Намиб расстояния между водой и пастбищами в разы больше.",
+        "Речь идёт именно о масштабных переходах на сотни километров.",
+        null,
+        "Слонам всё равно нужно регулярно пить примерно каждые 4 дня, а такие скорости бега невозможны."
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: travelling hundreds of kilometres to arrive at remote water sources shortly after rainfall along routes not used for many years",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "Какое поведение слонов в пустынях Намибии и Мали после начала дождей указывает на долговременную память?",
+      "options": [
+        "Переход за сотни километров к далёким водам по маршрутам, заброшенным много лет",
+        "Полный отказ от миграций и ожидание пересыхания всех временных луж на месте",
+        "Поиск воды исключительно путём рытья случайных ям глубиной до десяти метров",
+        "Следование только за стаями перелётных аистов и шакалов на короткие дистанции"
+      ],
+      "correct_index": 0,
+      "explanation": "В Намибии и Мали слоны вскоре после дождей проходят сотни километров к удалённым водопоям, нередко двигаясь по тропам, которыми не пользовались много лет.",
+      "option_notes": [
+        null,
+        "Напротив, после дождей слоны активно уходят к далёким сезонным ресурсам.",
+        "Речь идёт о целенаправленном выходе к удалённым поверхностным источникам.",
+        "Ориентация приписывается памяти старших особей (или слуху на далёкие грозы), а не птицам."
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67: Foley et al. (2008) family groups with older matriarchs better survive droughts by ranging over larger areas to permanent sources",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "За счёт чего семьи со старыми матриархами лучше переживают сильные засухи (Foley et al., 2008)?",
+      "options": [
+        "Старые самки быстрее рождают новых детёнышей прямо в разгар безводного сезона",
+        "Они не пьют воду месяцами, полностью переключаясь на питание сухими колючками",
+        "Старшие самки физически прогоняют всех хищников от временных дождевых луж",
+        "Они осваивают более широкие участки, помня редкие постоянные источники воды и еды"
+      ],
+      "correct_index": 3,
+      "explanation": "По данным Фоли и соавторов (2008), группы со старыми матриархами во время засухи уходят на более обширные территории, используя память старших самок о постоянных, засухоустойчивых источниках.",
+      "option_notes": [
+        "Успех связан с выживанием телят благодаря знанию ресурсов, а не с ускорением родов.",
+        "Слоны не могут месяцами обходиться без воды и ищут именно сохранившиеся водопои.",
+        "Главный фактор выживания в тяжёлую засуху — поиск воды и корма, а не отгон хищников.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "ch. 16 (p. 259, 261): families reoccupied old dry-season trails after seasonal disuse even though chemical markers are ephemeral, relying on memory",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "Что доказывает ведущую роль памяти (а не запаховых меток) при смене сезонных троп в Амбосели?",
+      "options": [
+        "Тропы выложены светлыми камнями, которые слоны сами переносят перед засухой",
+        "Семьи точно возвращаются на старые сухие тропы, когда запахи давно выветрились",
+        "У слонов полностью отсутствуют пахучие железы на стопах и в моче",
+        "Каждый год все семьи прокладывают только новые тропы и никогда не повторяют путь"
+      ],
+      "correct_index": 1,
+      "explanation": "Авторы главы 16 в Амбосели отмечают, что химические метки недолговечны, поэтому точное возвращение семей на прежние сухосезонные тропы после длительного перерыва опирается на пространственную память.",
+      "option_notes": [
+        "Никакой разметки камнями слоны не делают.",
+        null,
+        "Напротив, на активно используемых тропах запахи мочи, помёта и межпальцевых желёз несут социальную информацию.",
+        "В сухой сезон семьи регулярно возвращаются именно на знакомые прошлогодние тропы."
+      ]
+    },
+    {
+      "id": "ex:slon-6-9-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 67–68: cannot yet draw firm conclusions from observations; may follow sounds of distant thunder via low-frequency/seismic detection",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/spatial-memory-cognitive-maps-9"
+      },
+      "type": "single_choice",
+      "prompt": "Какая альтернативная гипотеза мешает считать дальние выходы к воде после дождей прямым доказательством ментальной карты?",
+      "options": [
+        "Слоны могут просто идти на низкочастотный звук и сейсмику далёких гроз",
+        "Местные пастухи принудительно перегоняют все дикие стада к новым водопоям",
+        "Пустынные слоны ориентируются по созвездиям и полярной звезде ночью",
+        "Все GPS-ошейники в Африке измеряют координаты с ошибкой в сто километров"
+      ],
+      "correct_index": 0,
+      "explanation": "Берн и Бейтс (2009) указывают, что одних полевых наблюдений недостаточно: слоны улавливают низкочастотные и сейсмические волны на километры и теоретически способны идти прямо на далёкий гром.",
+      "option_notes": [
+        null,
+        "В Намибии и Мали речь идёт о самостоятельных переходах диких пустынных групп.",
+        "Астронавигация у слонов в источниках не рассматривается.",
+        "GPS-трекеры как раз дают точные данные для будущей проверки когнитивных карт."
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 66: Afrotheria (golden moles, tenrecs, dugongs, elephant-shrews) lack large brains/social complexity -> resemblance to primates is convergent evolution",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Afrotheria systematics: golden moles, tenrecs, sengis, aardvarks, hyraxes, dugongs/manatees",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "Почему сходство интеллекта слонов и приматов считают именно результатом конвергентной эволюции?",
+      "options": [
+        "Слоны произошли непосредственно от древних древесных обезьян Африки в миоцене",
+        "У ближайших родственников слонов по Afrotheria нет ни крупного мозга, ни сложных обществ",
+        "Слоны и шимпанзе имеют общий ареал и переняли умственные навыки друг от друга",
+        "Гены интеллекта перенесли к слонам вирусные инфекции от человекообразных обезьян"
+      ],
+      "correct_index": 1,
+      "explanation": "Ближайшие родственники слонов в ветви Afrotheria (златокроты, тенреки, дюгони, прыгунчики) не обладают ни крупным мозгом, ни сложной социальностью, значит, сложный разум слонов возник независимо.",
+      "option_notes": [
+        "Afrotheria — отдельная древняя ветвь плацентарных, далёкая от надотряда Euarchontoglires с приматами.",
+        null,
+        "Когнитивные черты формируются эволюционным отбором, а не межвидовым обучением.",
+        "Уникальность ветви Afrotheria объясняется изоляцией Африки, а не горизонтальным переносом генов."
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Mammals of Africa Vol. I: ten-fold increase in EQ from 0.2 in Moeritherium to ~2.0 (2.66) in extant elephants; average brain 4,783 g",
+          "verified": true
+        },
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Shoshani (1996/1998): EQ rose ~10-fold over 35–40 Myr from 0.2 (Moeritherium) up to ~2.0–2.66",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "Как изменился коэффициент энцефализации (EQ) хоботных от эоценового меритерия до современных слонов?",
+      "options": [
+        "Вырос в 10 раз — от 0,2 у меритерия примерно до 2,0–2,66 у современных слонов",
+        "Снизился вдвое — от 4,0 у меритерия до 2,0 из-за утяжеления бивней и черепа",
+        "Оставался неизменным на уровне 0,2 на протяжении всех сорока миллионов лет",
+        "Сразу возник на уровне человеческого 7,5 и не менялся со времён палеоцена"
+      ],
+      "correct_index": 0,
+      "explanation": "По оценкам Шошани (1996, 1998) и Кингдона (2013), за 35–40 млн лет эволюции хоботных относительный размер мозга (EQ) вырос примерно в десять раз: от 0,2 у Moeritherium до ~2,0–2,66 у современных слонов.",
+      "option_notes": [
+        null,
+        "Относительная масса мозга в ходе эволюции хоботных не падала, а многократно росла.",
+        "Постоянный рост EQ — одна из ключевых тенденций эволюции отряда Proboscidea.",
+        "EQ человека (~7,5) выше; у ранних хоботных вроде Moeritherium EQ был низким (0,2)."
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 72–74: unusually large working memory capacity — tracking 17+ kin and no magnitude/disparity effects up to 12 items (vs 2–3 in apes/infants)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "В какой когнитивной способности слоны даже превосходят типичные ограничения обезьян и человеческих младенцев?",
+      "options": [
+        "В зрительном различении всех оттенков красного и зелёного с расстояния в километр",
+        "В изготовлении сложных составных орудий из камня и нескольких видов прутьев",
+        "В тактическом обмане конкурентов, который у слонов встречается вдвое чаще шимпанзе",
+        "В ёмкости рабочей памяти: следят за ≥17 сородичами и считают до 12 без сбоя точности"
+      ],
+      "correct_index": 3,
+      "explanation": "По гипотезе Бирна и Бейтс (2009), необходимость отслеживать десятки подвижных родственников развила у слонов огромную рабочую память (≥17 особей, оценка количеств до 12 без эффекта величины).",
+      "option_notes": [
+        "Слоны — дихроматы (как люди с дейтеранопией), а дальность их зрения в ярком свете ~46 м.",
+        "По сложности орудий слоны как раз уступают шимпанзе и новокаледонским воронам.",
+        "У диких слонов тактический обман вообще не зарегистрирован.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 72–73: deception reported in all primate taxa, but zero in wild elephants and only one ambiguous captive case (Morris, 1986)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "Как различается роль тактического обмана в социальной жизни приматов и диких слонов?",
+      "options": [
+        "Слоны используют ложные сигналы тревоги в десять раз чаще всех мартышек и павианов",
+        "У приматов обман есть во всех таксонах, а в природе у слонов он не отмечен вовсе",
+        "Обман отсутствует и у человекообразных обезьян, и у африканских слонов",
+        "Дикие слоны регулярно прячут водопои от стада, притворяясь спящими у кустов"
+      ],
+      "correct_index": 1,
+      "explanation": "Хотя у приматов частота обмана растёт вместе с неокортексом, у диких слонов тактический обман не описан ни разу (известен лишь один спорный случай у чужого сена в зоопарке, Morris, 1986).",
+      "option_notes": [
+        "Напротив, обширная сеть долгосрочных связей у слонов, вероятно, делает обман невыгодным.",
+        null,
+        "У приматов (особенно человекообразных) тактический обман подробно задокументирован.",
+        "Подобного поведения у диких слонов исследователи не отмечали."
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 66, 73–74: audition/olfaction dominate over vision; vocal imitation (Poole et al., 2005) absent in non-human primates (Janik & Slater, 1997)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "Какое сенсорное и коммуникативное отличие выделяет слонов на фоне нечеловекообразных приматов?",
+      "options": [
+        "У слонов доминируют слух и обоняние и развита редкая способность к вокальной имитации",
+        "У слонов главную роль играет острое стереозрение, а звуки они не копируют вовсе",
+        "Нечеловекообразные приматы свободно имитируют звуки грузовиков, а слоны — только лают",
+        "Слоны полностью лишены обонятельных луковиц и общаются лишь мимикой век"
+      ],
+      "correct_index": 0,
+      "explanation": "В отличие от визуально ориентированных приматов, мир слона строится на слухе и обонянии, а вдобавок слоны способны к вокальному обучению (имитации, Poole et al., 2005), которого нет у других наземных нечеловекообразных млекопитающих.",
+      "option_notes": [
+        null,
+        "Зрение у слонов уступает слуху и обонянию, а вокальная имитация подтверждена.",
+        "Именно слоны в Цаво (Poole et al., 2005) имитировали шум грузовиков, тогда как приматы не имитируют звуки.",
+        "Обонятельные луковицы у слонов огромны, а обонятельная кора значительно превышает зрительную."
+      ]
+    },
+    {
+      "id": "ex:slon-6-10-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/byrne-bates-2009-cognition",
+          "basis": "full_text",
+          "evidence_note": "p. 65, 66, 74: straight copies of primate studies unsuitable; naturalistic/ecologically valid tests reveal capabilities and illuminate evolutionary laws",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/convergent-intelligence-elephants-primates-10"
+      },
+      "type": "single_choice",
+      "prompt": "Какой главный методический вывод делают авторы обзора (Byrne & Bates, 2009) из сравнения слонов и приматов?",
+      "options": [
+        "Слонов нужно проверять строго на тех же планшетах с картинками, что и макак",
+        "Слоны не обладают мышлением, раз они уступают шимпанзе в ловушках с трубками",
+        "Тесты на основе естественного поведения (слух, запах) точнее приматных копий",
+        "Изучать интеллект слонов бесполезно, так как их мозг устроен так же, как у грызунов"
+      ],
+      "correct_index": 2,
+      "explanation": "Прямое копирование зрительных и лабораторных методик приматов недооценивает слонов; экологически валидные тесты, опирающиеся на естественные каналы (запах, звук) и задачи вида, раскрывают их реальный интеллект.",
+      "option_notes": [
+        "Зрительные лабораторные копии игнорируют главные сенсорные каналы слона.",
+        "Сложные социальные и числовые способности слонов проявились именно в естественных задачах.",
+        null,
+        "Слоны — независимая ветвь Afrotheria, позволяющая проверить общие законы эволюции разума."
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 22: «on some islands, there was more than one colonization and the dwarfing processes were repeated. This hypothesis has been demonstrated on the island of Crete... and also on Sicily and Malta.»",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Что доказали находки разновозрастных карликовых слонов на Крите, Сицилии и Мальте?",
+      "options": [
+        "Слоны заселяли эти острова неоднократно, и карликовость возникала повторно",
+        "Островные карлики возвращались на материк и снова вырастали до гигантов",
+        "Все средиземноморские карлики произошли от одного предка, приплывшего с Кипра",
+        "Карликовость на островах возникала мгновенно за одно поколение после шторма"
+      ],
+      "correct_index": 0,
+      "explanation": "Биостратиграфия и морфология показывают, что на Крит, Сицилию и Мальту хоботные проникали несколько раз, и каждая новая волна колонистов заново проходила путь уменьшения.",
+      "option_notes": [
+        null,
+        "Ископаемых свидетельств возвращения средиземноморских карликовых слонов на материк не найдено.",
+        "Колонизации шли с материка разными волнами, а на Сардинии карлик вообще относился к линии мамонтов.",
+        "Уменьшение размеров — результат длительного отбора и сдвигов развития, а не мгновенной мутации за одно поколение."
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 22: «reaching, at most, 90 cm withers height... Fig. 22.1... Elephas falconeri... shoulder height 90 cm»",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Какого роста в холке достигали самые миниатюрные слоны Сицилии и Мальты (Elephas falconeri)?",
+      "options": [
+        "Около 2,2 метра — как крупный индийский носорог",
+        "Не более 90 сантиметров — ниже метра в холке",
+        "Около 1,5 метра — как карликовый мамонт Калифорнии",
+        "Не более 40 сантиметров — размером с домашнюю кошку"
+      ],
+      "correct_index": 1,
+      "explanation": "Взрослые особи E. falconeri с Сицилии и Мальты достигали в холке максимум 90 см, оставаясь одними из самых маленьких слонов в истории Земли.",
+      "option_notes": [
+        "Высота свыше 2 метров характерна для более крупных материковых и ранних островных форм.",
+        null,
+        "Высота около 1,5 метра соответствует калифорнийскому Mammuthus exilis, а не E. falconeri.",
+        "Слонов высотой 40 см не существовало — минимальная высота взрослых E. falconeri составляла около 90 см."
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 22: «SARDINIA: The only endemic elephant belonging to the mammoth line has been found in Sardinia: Mammuthus lamarmorae (Major).»",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Чем среди средиземноморских островных слонов уникален сардинский Mammuthus lamarmorae?",
+      "options": [
+        "Он единственный среди них принадлежал к линии мамонтов",
+        "Он сохранил гигантский рост в 4 метра вопреки изоляции",
+        "Он был ближайшим родичем стегодонов Юго-Восточной Азии",
+        "Он пережил появление человека и дожил до эпохи бронзы"
+      ],
+      "correct_index": 0,
+      "explanation": "Большинство средиземноморских карликов относятся к группе палеолоксодонов, и только сардинский M. lamarmorae представляет линию мамонтов.",
+      "option_notes": [
+        null,
+        "Как и другие островные формы, M. lamarmorae был карликовым эндемиком.",
+        "Стегодоны образовывали островных карликов в Юго-Восточной Азии, а не в Средиземноморье.",
+        "До голоцена в Средиземноморье дожила форма с острова Тилос, а не сардинский мамонт."
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 18 & 27: «shoulder height of 1.5 m (Mammuthus exilis, of Santa Rosa Island, California)... adult M. exilis ranged in weight between 200 kg and 2 metric tons, by contrast with M. columbi at 5 to 15 metric tons»",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Как изменились масса и рост калифорнийского Mammuthus exilis на острове Санта-Роза относительно предкового M. columbi?",
+      "options": [
+        "Масса снизилась с 5–15 тонн до 3–4 тонн, а рост составил 2,8 метра",
+        "Масса выросла до 20 тонн, а рост остался на уровне 4 метров",
+        "Масса снизилась с 5–15 тонн до 0,2–2 тонн при росте 1,5 метра",
+        "Масса уменьшилась ровно вдвое при сохранении исходного роста"
+      ],
+      "correct_index": 2,
+      "explanation": "На острове Санта-Роза взрослые M. exilis весили от 200 кг до 2 тонн при росте около 1,5 метра в холке, тогда как предковый колумбийский мамонт весил 5–15 тонн.",
+      "option_notes": [
+        "3–4 тонны и 2,8 метра — слишком высокие оценки; M. exilis был вдвое ниже и намного легче.",
+        "На островах хоботные не увеличивались до 20 тонн, а уменьшались.",
+        null,
+        "При росте 1,5 метра масса упала в несколько раз (с 5–15 т до 0,2–2 т), а не просто вдвое."
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 27: «achondroplasia... was not involved (Roth 1993)... reveals a combination of ontogenetic and geometric scaling... paedomorphic heterochrony, and progenesis... stunting combined with progressive selection»",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Какой механизм эволюции объясняет уменьшение размеров у островных карликовых мамонтов?",
+      "options": [
+        "Единичная доминантная мутация ахондроплазии в скелете конечностей",
+        "Случайное вырождение из-за близкородственного скрещивания в стаде",
+        "Болезнь костей, вызванная нехваткой кальция в островной растительности",
+        "Сочетание задержки роста, сдвигов сроков развития и отбора на малый размер"
+      ],
+      "correct_index": 3,
+      "explanation": "Пропорции костей M. exilis исключают ахондроплазию и указывают на педоморфную гетерохронию (в частности прогенез) вкупе с отбором на экономичный малый размер.",
+      "option_notes": [
+        "Анализ формы отдельных костей прямо опроверг участие ахондроплазии.",
+        "Инбридинг не объясняет адаптивные изменения пропорций и подвижности конечностей.",
+        "Карликовость была устойчивой адаптацией к ограниченным ресурсам, а не патологией от дефицита кальция.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-7-9-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 23: «this mammal had a low reproduction rate and may have been an easy prey for the palaeolithic hunter (Sondaar 1989)... Arrival of humans on this island would have accelerated the extinction of the dwarf Stegodon»",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "taxonomy/insular-dwarfism-proboscidea"
+      },
+      "type": "single_choice",
+      "prompt": "Почему приход людей на острова (например, на Флорес) ускорял вымирание карликовых стегодонов и слонов?",
+      "options": [
+        "У них была низкая скорость размножения, и они становились лёгкой добычей",
+        "Они не умели плавать и тонули при попытке уплыть от береговых стоянок",
+        "Люди вырубали мангровые леса, где карликовые слоны откладывали детёнышей",
+        "Привезённые людьми грызуны вытеснили стегодонов с пастбищ за пару лет"
+      ],
+      "correct_index": 0,
+      "explanation": "При медленном воспроизводстве и отсутствии опыта защиты от крупных хищников островные карликовые хоботные не выдерживали пресса палеолитических охотников.",
+      "option_notes": [
+        null,
+        "Слоны как раз отлично плавают — именно благодаря этому их предки и заселили острова.",
+        "Слоны и стегодоны — живородящие млекопитающие, а мангровые леса не были их единственной средой.",
+        "Гигантские крысы на Флоресе лишь обеспечивали охотникам стабильный фон пищи, а не вытесняли стегодонов."
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/stalmans-2019-gorongosa",
+          "basis": "full_text",
+          "evidence_note": "Abstract & Results: populations declined >90%; waterbuck >55,000 (>74% biomass in 2018); elephant, hippo, and buffalo dropped from 89% of pre-war biomass to 23%",
+          "verified": true
+        },
+        {
+          "source_id": "src:conservation/poole-2022-gorongosa",
+          "basis": "full_text",
+          "evidence_note": "p. 1–2: ~2,200 pre-war (Tinley 1977), >90% extirpated during 1977–1992 civil war, 108 counted in 1994 aerial survey",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "В чём проявилась «асимметрия восстановления» фауны Горонгосы после гражданской войны 1977–1992 годов?",
+      "options": [
+        "Все слоны и буйволы восстановились за пять лет, а мелкие антилопы полностью вымерли из-за конкуренции",
+        "Биомассу вернули водяные козлы (>74%), а доля слонов, гиппопотамов и буйволов упала с 89% до 23%",
+        "Парк заселили исключительно азиатскими слонами, так как все местные африканские особи погибли в войну",
+        "Общая численность крупных травоядных осталась нулевой, несмотря на охрану с 2004 года"
+      ],
+      "correct_index": 1,
+      "explanation": "Стальманс и соавторы (2019) показали, что общая биомасса быстро выросла за счёт средних антилоп (водяные козлы >55 000 особей дали >74% биомассы в 2018 г.), тогда как мегатравоядные (слоны, гиппопотамы, буйволы) упали с 89% до 23%.",
+      "option_notes": [
+        "Напротив, именно мелкие и средние антилопы (водяной козёл) восстановились быстрее всех, а гиганты отстают.",
+        null,
+        "В Горонгосе восстанавливалась природная популяция африканских саванных слонов без завоза азиатских.",
+        "Общая биомасса в парке существенно восстановилась, но видовой состав сильно изменился."
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/poole-2022-gorongosa",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: 9% growth rate 1994–2007 and 7% thereafter; >35 yr heavily biased toward females, no males >50 yr",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "Какими темпами росло стадо слонов Горонгосы после войны и какой демографический след сохранился в старших классах?",
+      "options": [
+        "Менее 1% в год из-за вымирания самок; среди особей старше 35 лет остались только самцы",
+        "По 25% ежегодно благодаря массовому завозу слонов из Кении и Ботсваны после 1994 года",
+        "Темпы падали на 9% ежегодно из-за засух, и в парке не осталось ни одного взрослого животного",
+        "Рост ~9% (до 2007) и ~7% далее; среди слонов старше 35 лет перевес самок, нет самцов >50 лет"
+      ],
+      "correct_index": 3,
+      "explanation": "По индивидуальной регистрации (Poole & Granli, 2022) стадо росло на ~9% в год в 1994–2007 гг. и на ~7% далее (быстрее Амбосели за счёт обилия корма и перевеса самок), но среди слонов >35 лет преобладают самки и нет самцов старше 50 лет.",
+      "option_notes": [
+        "Охота за крупными бивнями выбила в первую очередь взрослых самцов, оставив преобладание самок.",
+        "Слонов в Горонгосу не завозили — рост обеспечило естественное размножение уцелевших 161+ особей.",
+        "Условия в Горонгосе, наоборот, способствовали высокой выживаемости телят и короткому интервалу родов.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/poole-2022-gorongosa",
+          "basis": "full_text",
+          "evidence_note": "Intro & Discussion: pre-war 18.5% (~19%) tuskless, older war survivors 62%, war-born 42%, post-war daughters 33–35%; X-linked dominant male-lethal trait",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "Почему после войны среди самок Горонгосы резко выросла доля безбивневых и почему признак почти не встречается у самцов?",
+      "options": [
+        "Отбор за бивни поднял долю до 62% у выживших (33–35% у дочерей); ген на X-хромосоме летален для самцов",
+        "Слонята теряли бивни из-за нехватки кальция в траве, а у самцов бивни отрастали обратно к 10 годам",
+        "Пограничники спиливали бивни всем новорождённым самкам, чтобы защитить их от браконьеров",
+        "Безбивневость определяется геном на Y-хромосоме и передаётся исключительно от отцов к дочерям"
+      ],
+      "correct_index": 0,
+      "explanation": "Селективный отстрел слонов с бивнями повысил долю безбивневых самок с 18,5% до 62% среди пожилых выживших и до 33–35% у их дочерей; наследование соответствует X-сцепленному доминантному признаку, летальному для самцов в утробе.",
+      "option_notes": [
+        null,
+        "Анализ дочерей показал устойчивую передачу признака (33–35% во втором поколении), что доказывает генетический отбор.",
+        "Речь идёт о врождённом отсутствии бивней, а не об искусственном спиливании.",
+        "У самцов (XY) нет второго нормального аллеля на X-хромосоме, поэтому доминантный мутантный вариант вызывает их гибель до рождения."
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/branco-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Abstract & Discussion: beehive fences reduced crossing odds by 95%, chili by 80%; 94% hive occupancy in 7 weeks; 15 hives yield 150–210 kg honey ($150–315/yr, 2–4x min wage)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "Какие результаты показали ульевые изгороди в эксперименте Бранко (2019) на границе Горонгосы по реке Пунгуэ?",
+      "options": [
+        "Пчёлы покинули ульи через неделю, а слоны стали выходить на поля в три раза чаще, чем до опыта",
+        "Ульи работали хуже пустых деревянных досок и приносили общинам только чистые убытки",
+        "Снизили шансы выхода на 95% (94% заселённости ульев) и принесли $150–315 в год за счёт мёда",
+        "Полностью остановили все переправы слонов по всей длине реки Пунгуэ без единого забора"
+      ],
+      "correct_index": 2,
+      "explanation": "Ульевые изгороди на переправах (заселённость пчёлами 94% за 7 недель) снизили шансы выхода слонов из парка на 95% (перцовые — на 80%), а 15 ульев давали 150–210 кг мёда ($150–315/год, в 2–4 раза выше минимальной зарплаты).",
+      "option_notes": [
+        "Близость воды реки Пунгуэ обеспечила 94% заселение ульев уже в первые 7 недель.",
+        "Ульевые изгороди стали лучшим вариантом и обеспечили общинам реальный доход от продажи мёда.",
+        null,
+        "Ограждения ставили выборочно на 13 ключевых переправах, чтобы не тратиться на сплошной забор."
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/branco-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Discussion: spicy beehive fences less consistent because heavier cotton/sisal chili ropes sagged when left looser between hives, allowing elephants to step over",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "Почему в опыте Бранко комбинированный «острый ульевой» забор оказался менее эффективным, чем обычный ульевой?",
+      "options": [
+        "Запах перца чили привлекал слонов как солёная приправа, заставляя их ломать ульи",
+        "Тяжёлые ленты с перцем нельзя было туго натягивать между ульями — они провисли, и слоны перешагнули",
+        "Пчёлы погибли от острого перца в первые же сутки, превратив ульи в пустые контрольные ящики",
+        "Местные жители разобрали комбинированные заборы на дрова ещё до начала эксперимента"
+      ],
+      "correct_index": 1,
+      "explanation": "По снимкам фотоловушек, сизалевые верёвки с пропитанной перцем тканью были слишком тяжёлыми; чтобы не перетягивать подвешенные ульи вбок, их оставили прослабленными, и слоны перешагивали через провисший шнур.",
+      "option_notes": [
+        "Перец чили сам по себе снижал шансы пересечения на 80%, проблема была в механике натяжения верёвки.",
+        null,
+        "Причина крылась в весе и провисании лент, а не в гибели пчёл.",
+        "Заборы обслуживали 6 нанятых мониторов из местных общин."
+      ]
+    },
+    {
+      "id": "ex:slon-8-4-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/branco-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: unfenced crossings doubled from 3.3 to 6.7, total crossings fell >50% (67 to 32); habituation to harmless controls",
+          "verified": true
+        },
+        {
+          "source_id": "src:conservation/shaffer-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Electric fences & deterrents: elephants learn tusks do not conduct electricity and break fences; adapt to harmless light/acoustic deterrents",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/gorongosa-war-recovery-tusklessness"
+      },
+      "type": "single_choice",
+      "prompt": "Какие пределы эффективности барьеров выявили наблюдения в Горонгосе и обзор Шаффер (2019)?",
+      "options": [
+        "Один макет без пчёл или фонарик гарантирует 100% защиту навсегда без привыкания слонов",
+        "Электрозабор отпугивает слонов навсегда, так как их бивни идеально проводят электрический ток",
+        "При частичном ограждении слоны никуда не смещаются и просто перестают питаться на год",
+        "Слоны смещаются на открытые броды (рост с 3,3 до 6,7), привыкают к муляжам и бьют ток бивнями"
+      ],
+      "correct_index": 3,
+      "explanation": "При ограждении части переправ в Горонгосе слоны вдвое чаще стали ходить через неограждённые точки (с 3,3 до 6,7, хотя общий итог упал с 67 до 32); к безвредным отпугивателям они привыкают, а электрозаборы ломают непроводящими ток бивнями.",
+      "option_notes": [
+        "К безвредным методам (контрольным доскам, звуку и свету) слоны быстро привыкают.",
+        "Напротив, бивни не проводят электрический ток, и слоны учатся ломать ими провода.",
+        "Закрытие одних проходов сместило часть активности на соседние неограждённые переправы.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/nyumba-2020-mara",
+          "basis": "full_text",
+          "evidence_note": "Abstract, Results & Discussion: 367 households in 26 sub-locations; PSM showed negative impact on 4 indicators (asset ownership 48.43 vs 58.70), natural curfews on school/social life, but positive ASI (55.95 vs 47.08) due to tourism roads",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "Что выявило эмпирическое исследование Ньюмбы и соавторов (2020) о влиянии конфликта со слонами на благополучие жителей Транс-Мары?",
+      "options": [
+        "Конфликт ограничивается только потерей урожая и никак не влияет на образование или общение людей",
+        "Все восемь показателей благополучия у пострадавших семей оказались выше за счёт туризма",
+        "Снизились 4 индекса (активы 48,43 vs 58,70) и учёба из-за страха у дорог, но вырос доступ к услугам",
+        "Домохозяйства в зоне конфликта полностью отказались от скота и переехали в национальный резерват"
+      ],
+      "correct_index": 2,
+      "explanation": "Метод PSM (367 домохозяйств) выявил значимый спад по 4 из 8 индикаторов (богатство, удовлетворённость, образование, общение — из-за «естественного комендантского часа»), но положительный сдвиг доступа к услугам (ASI 55,95 vs 47,08) благодаря дорогам от туризма.",
+      "option_notes": [
+        "Исследование доказало скрытые издержки: присутствие слонов у троп и дорог срывает походы детей в школу и социальные связи.",
+        "Позитивный эффект после сопоставления подтвердился только по одному индикатору — доступу к услугам (ASI).",
+        null,
+        "Местные жители остаются агропасторалистами на общинных землях, а выпас и проживание внутри резервата запрещены."
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/wall-2024-mara",
+          "basis": "full_text",
+          "evidence_note": "Abstract & Results: 49 elephants in 3 zones; universal avoidance of slope and selection for drains; stronger selection for cover >70% and avoidance of cover <20% in Unprotected/Conservancies; reduced plasticity",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "Как меняется выбор местообитаний у 49 GPS-слонов Большой Мары при выходе из резервата на незащищённые земли (Wall et al., 2024)?",
+      "options": [
+        "Усиливается тяга к густому лесу (>70% крон), избегание открытых лугов (<20%) и падает пластичность",
+        "Слоны полностью перестают искать воду и предпочитают крутые горные склоны открытым долинам",
+        "Вне резервата слоны смело выходят на открытые пастбища днём и игнорируют лесные укрытия",
+        "Выбор ресурсов вообще не зависит от режима охраны и полностью одинаков во всех трёх зонах"
+      ],
+      "correct_index": 0,
+      "explanation": "Хотя избегание крутых склонов и тяга к водотокам (Drains) универсальны, на незащищённых землях и в консерванси слоны сильнее прячутся под пологом >70% крон и избегают открытых лугов <20% (где пасётся скот), ведя себя однообразнее («ландшафт страха»).",
+      "option_notes": [
+        null,
+        "Избегание крутых склонов и положительный выбор водотоков сохранялись одинаково во всех трёх зонах.",
+        "Напротив, именно открытые луга (<20% крон) в зоне выпаса скота вызывали самое резкое избегание (mean −1,519).",
+        "Режим землепользования значимо менял коэффициенты отбора растительности и антропогенных объектов."
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/wall-2024-mara",
+          "basis": "full_text",
+          "evidence_note": "Methods & Discussion: agriculture 9.7%; fencing and agriculture incompatible with healthy ranging; no connection to Mau forest over 11 years, though excursions to Tanzania, Loita and Nyekweri forests persist",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "Что показало 11-летнее GPS-слежение в Большой Маре относительно миграционных коридоров и угрозы огораживания?",
+      "options": [
+        "Заборы помогли слонам освоить новые горные коридоры и удвоили частоту походов к лесу Мау",
+        "Сельхозполя занимают 90% парка, поэтому слоны перешли на питание исключительно кукурузой",
+        "Сельское хозяйство (9,7%) не влияет на маршруты, пока в резервате сохраняется фототуризм",
+        "Рост заборов и пашен (9,7%) рвёт связность: связи с лесом Мау нет 11 лет, под угрозой Лоита и Ньеквери"
+      ],
+      "correct_index": 3,
+      "explanation": "Уолл и коллеги (2024) отмечают, что стремительное огораживание участков и расширение пашни (9,7% зоны) несовместимы со здоровым кочеванием: связь с лесом Мау за 11 лет не фиксировалась, а выходы в Танзанию и леса Лоита и Ньеквери под угрозой.",
+      "option_notes": [
+        "Напротив, за 11 лет слежения (2011–2022) не найдено ни одного свидетельства связи Мары с лесом Мау.",
+        "Сельское хозяйство занимает 9,7% изученной зоны (в основном на незащищённых землях), и слоны в среднем избегают пашен.",
+        "Разрыв коридоров вне резервата напрямую угрожает биологии вида, даже при охране ядра парка.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/wall-2024-mara",
+          "basis": "full_text",
+          "evidence_note": "Methods & Discussion: conservancies (1,394 km²) allow regulated livestock grazing alongside tourism; elephants show intermediate selection vs Reserve and Unprotected",
+          "verified": true
+        },
+        {
+          "source_id": "src:conservation/shaffer-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Landscape-level planning: protect ecological corridors while supporting human well-being through new economic opportunities",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "В чём состоит ключевой компромисс общинных консерванси в буферной зоне Масаи-Мары (1 394 км²)?",
+      "options": [
+        "Полное выселение всех жителей и запрет скота ради создания бетонной стены вокруг резервата",
+        "Сочетание туризма и регулируемого выпаса скота даёт доход общинам, но требует открытых границ",
+        "Разрешение неограниченной распашки и охоты на слонов внутри буфера в обмен на налоги",
+        "Передача всех земель консерванси под промышленную добычу полезных ископаемых"
+      ],
+      "correct_index": 1,
+      "explanation": "Консерванси (1 394 км²) буферизуют ядро нацрезервата (1 500 км²): они приносят доход от туризма и допускают регулируемый выпас скота, сглаживая давление на слонов (промежуточные показатели отбора), но работают лишь при сохранении открытых коридоров.",
+      "option_notes": [
+        "Смысл общинной охраны (community-based conservation) именно в совместном использовании земли, а не в отчуждении.",
+        null,
+        "Сельское хозяйство в консерванси не ведётся, а охота на слонов запрещена.",
+        "Экономика консерванси строится на экологическом туризме и пастбищном скотоводстве."
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/shaffer-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Compensation & Agriculture-based deterrents: compensation schemes face corruption/bureaucracy/hidden costs; alternative unpalatable crops (mint, ginger, citrus) & beehives",
+          "verified": true
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Box 19.1 & ch. 19: consolation payments (15,000 KES cow, 5,000 sheep/goat) and community-based crop/livestock loss insurance in Amboseli-Mbirikani",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "Почему прямые схемы денежной компенсации за урожай часто проваливаются и какие экономические меры работают надёжнее?",
+      "options": [
+        "Бюрократия и коррупция срывают выплаты; лучше ульи, непоедаемые культуры, страховка и «утешение»",
+        "Фермеры отказываются брать наличные деньги из-за культурного запрета на торговлю",
+        "Государство всегда выплачивает в десять раз больше рыночной цены в день набега слонов",
+        "Замена кукурузы на сахарный тростник полностью отпугивает слонов от полей без заборов"
+      ],
+      "correct_index": 0,
+      "explanation": "По Шаффер (2019), компенсации страдают от коррупции, задержек и неучёта скрытых издержек; устойчивее связка доходных барьеров (ульи), непоедаемых культур (мята, имбирь, цитрусовые), адресных «утешительных» выплат за скот (15 000 KES в Амбосели) и общинного страхования.",
+      "option_notes": [
+        null,
+        "Отказ связан с недоверием к непрозрачным оценкам ущерба и заниженным выплатам, а не с запретом денег.",
+        "Напротив, компенсации обычно не покрывают даже транзакционных и психологических издержек.",
+        "Сахарный тростник — любимое лакомство слонов; отпугивают культуры вроде имбиря, мяты, лемонграсса и цитрусовых."
+      ]
+    },
+    {
+      "id": "ex:slon-8-5-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/shaffer-2019-hec",
+          "basis": "full_text",
+          "evidence_note": "Translocation, Acoustic/Light deterrents & Conceptual Model: habituation to noise/light, translocated elephants return/die; coupled natural-human systems water & corridor planning",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/maasai-mara-hec-corridors"
+      },
+      "type": "single_choice",
+      "prompt": "В чём, по концептуальной модели Шаффер (2019), главный недостаток отпугивания и транслокации и как решать конфликт системно?",
+      "options": [
+        "Транслокация гарантирует, что слон забудет старый дом и никогда не вернётся на поля",
+        "Шумовые пушки и прожекторы лечат корневую причину конфликта, увеличивая запасы воды в засуху",
+        "Оба метода бьют по симптомам (привыкание, возврат/гибель); нужно планировать воду и коридоры",
+        "Единственное системное решение — полный отстрел всех самцов на границах заповедников"
+      ],
+      "correct_index": 2,
+      "explanation": "Шаффер и соавторы (2019) подчёркивают, что отпугивание и переезд лечат лишь симптомы (слоны привыкают к звуку/свету или возвращаются, неся потери), тогда как системный подход объединяет интересы людей и слонов — от скважин для общин и водопоев на миграциях до охраны коридоров.",
+      "option_notes": [
+        "Исследования (например, Fernando et al., 2012) показали, что перемещённые слоны часто возвращаются и гибнут в пути.",
+        "Звуковые и световые методы действуют краткосрочно и не устраняют конкуренцию за воду и землю.",
+        null,
+        "Селективный отстрел этически и экологически спорный и не решает проблему фрагментации ландшафта."
+      ]
     }
   ],
   "terms": [

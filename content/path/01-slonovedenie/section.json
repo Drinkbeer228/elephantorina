@@ -308,6 +308,14 @@
     {
       "source_id": "src:conservation/poole-2022-gorongosa",
       "role": "required"
+    },
+    {
+      "source_id": "src:conservation/stalmans-2019-gorongosa",
+      "role": "required"
+    },
+    {
+      "source_id": "src:conservation/nyumba-2020-mara",
+      "role": "required"
     }
   ],
   "review": {

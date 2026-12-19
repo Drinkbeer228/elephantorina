@@ -10,7 +10,7 @@
     "intro_cards": [
       {
         "heading": "Зубная формула: 26 зубов за всю жизнь",
-        "body": "В отличие от большинства млекопитающих с вертикальной сменой зубов, у современных слонов за всю жизнь вырастает 26 зубов по формуле I 1/0, C 0/0, PM 3/3, M 3/3. Два верхних вторых резца (I2) превращены в бивни, треть длины которых скрыта в черепе, а 24 жевательных зуба (по 6 в каждом квадранте челюсти) представлены тремя молочными премолярами и тремя молярами. Одновременно на каждой стороне челюсти работают не более одного-двух зубов, поскольку гигантский моляр может весить свыше 5 кг."
+        "body": "В отличие от большинства млекопитающих с вертикальной сменой зубов, у современных слонов за всю жизнь вырастает 26 зубов по формуле I 1/0, C 0/0, PM 3/3, M 3/3. Два верхних вторых резца (I2) превращены в бивни, треть длины которых скрыта в черепе, а 24 жевательных зуба (по 6 в каждом квадранте челюсти) представлены тремя молочными премолярами и тремя молярами. Одновременно на каждой стороне челюсти работают не более 1–2 зубов, поскольку гигантский моляр может весить свыше 5 кг."
       },
       {
         "heading": "Горизонтальное смещение по принципу конвейера",
@@ -18,7 +18,7 @@
       },
       {
         "heading": "Пластины-ламеллы и ножницы для жёсткой травы",
-        "body": "Каждый моляр сложен из поперечных эмалево-дентиновых пластин (ламелл), скреплённых снаружи цементом. При движении нижней челюсти вперёд-назад гребни верхних и нижних пластин сходятся, как многолезвийные ножницы, перерезая грубые волокна. У африканских слонов петли эмали на жевательной поверхности имеют ромбовидную форму (отсюда название Loxodonta), а у азиатских — форму вытянутых замкнутых петель. С ростом числа пластин (от 5 у первого моляра до 13 у африканского и 24 у азиатского шестого) эмаль стала тоньше."
+        "body": "Каждый моляр сложен из поперечных эмалево-дентиновых пластин (ламелл), скреплённых снаружи цементом. При движении нижней челюсти вперёд-назад гребни верхних и нижних пластин сходятся, как многолезвийные ножницы, перерезая грубые волокна. У африканских слонов петли эмали на жевательной поверхности имеют ромбовидную форму (отсюда название Loxodonta), а у азиатских — форму вытянутых замкнутых петель. С ростом числа пластин (от 5 у первого моляра до 13 у африканского и 24 у азиатского шестого (M6)) эмаль стала тоньше."
       },
       {
         "heading": "Предел зубного конвейера в старости",
@@ -47,7 +47,7 @@
         },
         {
           "card": 0,
-          "quote": "24 жевательных зуба (по 6 в каждом квадранте челюсти) представлены тремя молочными премолярами и тремя молярами. Одновременно на каждой стороне челюсти работают не более одного-двух зубов"
+          "quote": "24 жевательных зуба (по 6 в каждом квадранте челюсти) представлены тремя молочными премолярами и тремя молярами. Одновременно на каждой стороне челюсти работают не более 1–2 зубов"
         }
       ],
       "ex:slon-3-5-02": [
@@ -77,7 +77,7 @@
         },
         {
           "card": 2,
-          "quote": "от 5 у первого моляра до 13 у африканского и 24 у азиатского шестого"
+          "quote": "от 5 у первого моляра до 13 у африканского и 24 у азиатского шестого (M6)"
         }
       ],
       "ex:slon-3-5-05": [
@@ -219,7 +219,7 @@
         "Все шесть моляров имеют одинаковую массу около 500 г, а шестой прорезается уже в 5 лет",
         "Первый моляр весит свыше 5 кг, а каждый следующий мельчает до 9 г к пожилому возрасту",
         "Все шесть наборов полностью сменяются к 15 годам, после чего растут только бивни",
-        "Каждый новый моляр крупнее (от 9 г до 5,16 кг), а шестой появляется лишь к 32–40 годам"
+        "Каждый новый моляр крупнее (от 9 г до 5 159,6 г), а шестой появляется лишь к 32–40 годам"
       ],
       "correct_index": 3,
       "explanation": "У азиатского слона масса последовательных моляров растёт от 9 г (M1) до 5 159,6 г (M6). Первый моляр сменяется в 1–3 года, четвёртый — к 19–25 годам, а шестой начинает прорезываться в 32–40 лет и служит до конца жизни.",
@@ -374,7 +374,7 @@
         "cards": [
           {
             "heading": "Dental Formula: 26 Teeth Over a Lifetime",
-            "body": "Unlike most mammals that replace teeth vertically, living elephants develop 26 teeth over a lifetime with the adult formula I 1/0, C 0/0, PM 3/3, M 3/3. Two upper second incisors (I2) grow into tusks—one-third embedded in the skull—while 24 cheek teeth (six per jaw quadrant) comprise three deciduous premolars and three molars. Because a single adult molar can weigh over 5 kg, no more than one or two cheek teeth are in wear in each quadrant at any time."
+            "body": "Unlike most mammals that replace teeth vertically, living elephants develop 26 teeth over a lifetime with the adult formula I 1/0, C 0/0, PM 3/3, M 3/3. Two upper second incisors (I2) grow into tusks—one-third embedded in the skull—while 24 cheek teeth (six per jaw quadrant) comprise three deciduous premolars and three molars. Because a single adult molar can weigh over 5 kg, no more than 1–2 cheek teeth are in wear in each quadrant at any time."
           },
           {
             "heading": "Horizontal Displacement on a Slow Conveyor Belt",
@@ -382,7 +382,7 @@
           },
           {
             "heading": "Lamellae Plates and Shearing Scissors",
-            "body": "Each molar consists of transverse enamel-and-dentine plates (lamellae) bound externally by cementum. During fore-aft jaw movement, upper and lower enamel ridges cross like multi-bladed scissors to slice tough plant fibers. African elephants (Loxodonta) display lozenge-shaped enamel loops—giving the genus its name—whereas Asian elephants (Elephas) have simplified closed loops. As loop counts rose from 5 in molar I to 13 in African and 24 in Asian molar VI, enamel thickness decreased."
+            "body": "Each molar consists of transverse enamel-and-dentine plates (lamellae) bound externally by cementum. During fore-aft jaw movement, upper and lower enamel ridges cross like multi-bladed scissors to slice tough plant fibers. African elephants (Loxodonta) display lozenge-shaped enamel loops—giving the genus its name—whereas Asian elephants (Elephas) have simplified closed loops. As loop counts rose from 5 in molar I to 13 in African and 24 in Asian molar VI (M6), enamel thickness decreased."
           },
           {
             "heading": "The End of the Conveyor in Old Age",
@@ -452,7 +452,7 @@
           "All six molars weigh roughly 500 g each, and the sixth erupts by age five",
           "The first molar weighs over 5 kg, while later molars shrink down to 9 g in old age",
           "All six sets finish replacing by age 15, leaving only tusks to grow afterward",
-          "Each molar grows larger (9 g up to 5.16 kg), and the sixth erupts around 32–40 years"
+          "Each molar grows larger (9 g up to 5,159.6 g), and the sixth erupts around 32–40 years"
         ],
         "explanation": "In Asian elephants, molar weight increases from 9.0 g (molar I) to 5,159.6 g (molar VI). Molar I is shed around 1–3 years, molar IV around 19–25 years, and molar VI erupts around 32–40 years.",
         "option_notes": [

@@ -10,7 +10,7 @@
     "intro_cards": [
       {
         "heading": "Конфликт в Транс-Маре: прямые и скрытые издержки",
-        "body": "В округе Транс-Мара (2 900 км², где живут ~300 оседлых и >3 000 мигрирующих слонов) конфликт бьёт не только по полям. Ньюмба и коллеги (2020) опросили 367 домохозяйств в 26 пунктах и сопоставили их методом PSM по восьми индексам благополучия. После сопоставления подтвердилось значимое снижение по четырём показателям (владение активами упало до 48,43 против 58,70) и «естественный комендантский час»: слоны у дорог срывают походы детей в школу и общение. Но доступ к услугам (ASI) оказался выше (55,95 против 47,08) благодаря дорогам от туризма."
+        "body": "В округе Транс-Мара (2 900 км², где живут ~300 оседлых и >3 000 мигрирующих слонов) конфликт бьёт не только по полям. Ньюмба и коллеги (2020) опросили 367 домохозяйств в 26 пунктах и сопоставили их методом PSM по восьми индексам благополучия. После сопоставления подтвердилось значимое снижение по 4 показателям (владение активами упало до 48,43 против 58,70) и «естественный комендантский час»: слоны у дорог срывают походы детей в школу и общение. Но доступ к услугам (ASI) оказался выше (55,95 против 47,08) благодаря дорогам от туризма."
       },
       {
         "heading": "49 GPS-слонов Большой Мары и «ландшафт страха»",
@@ -43,7 +43,7 @@
       "ex:slon-8-5-01": [
         {
           "card": 0,
-          "quote": "После сопоставления подтвердилось значимое снижение по четырём показателям (владение активами упало до 48,43 против 58,70) и «естественный комендантский час»: слоны у дорог срывают походы детей в школу и общение. Но доступ к услугам (ASI) оказался выше (55,95 против 47,08) благодаря дорогам от туризма."
+          "quote": "После сопоставления подтвердилось значимое снижение по 4 показателям (владение активами упало до 48,43 против 58,70) и «естественный комендантский час»: слоны у дорог срывают походы детей в школу и общение. Но доступ к услугам (ASI) оказался выше (55,95 против 47,08) благодаря дорогам от туризма."
         }
       ],
       "ex:slon-8-5-02": [
@@ -344,7 +344,7 @@
         "cards": [
           {
             "heading": "Conflict in Trans Mara: Direct and Hidden Costs",
-            "body": "In Trans Mara District (2,900 km², home to ~300 resident and >3,000 transient elephants), conflict hurts far more than crops. Nyumba et al. (2020) surveyed 367 households across 26 sub-locations using propensity score matching across eight wellbeing indicators. Matched households showed significant declines in four indicators (asset ownership dropped to 48.43 vs 58.70) plus 'natural curfews' disrupting school attendance and social life. Yet access to services (ASI) rose (55.95 vs 47.08) thanks to tourism-driven roads."
+            "body": "In Trans Mara District (2,900 km², home to ~300 resident and >3,000 transient elephants), conflict hurts far more than crops. Nyumba et al. (2020) surveyed 367 households across 26 sub-locations using propensity score matching across eight wellbeing indicators. Matched households showed significant declines in 4 indicators (asset ownership dropped to 48.43 vs 58.70) plus 'natural curfews' disrupting school attendance and social life. Yet access to services (ASI) rose (55.95 vs 47.08) thanks to tourism-driven roads."
           },
           {
             "heading": "49 GPS Elephants in the Mara and the Landscape of Fear",
@@ -373,7 +373,7 @@
         "options": [
           "Conflict affects only crop yields and has zero impact on schooling or social interaction",
           "All eight wellbeing indicators scored higher for conflict-affected families via tourism",
-          "Four indices fell (assets 48.43 vs 58.70) plus school curfews, while service access rose",
+          "4 indices fell (assets 48.43 vs 58.70) plus school curfews, while service access rose",
           "Conflict-hit households abandoned all livestock and moved inside the National Reserve"
         ],
         "explanation": "Propensity score matching across 367 households showed negative impacts on 4 of 8 indicators (wealth, satisfaction, education, social interaction via 'natural curfews'), alongside improved access to services (55.95 vs 47.08) from tourism roads.",

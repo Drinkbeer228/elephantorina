@@ -562,6 +562,9 @@ test('runContentImport: интеграция с копией реального 
     badSample.lesson.exercise_support = Object.fromEntries(
       Object.entries(badSample.lesson.exercise_support ?? {}).map(([k, v]) => [badMap.get(k) ?? k, v]),
     );
+    // Пакет lsn-slone-1-6.json был выровнен ранее, поэтому намеренно вносим расхождение чисел только в копию в памяти
+    badSample.lesson.intro_cards[1]!.body = badSample.lesson.intro_cards[1]!.body.replace('после 2 лет', 'после двух лет');
+    badSample.lesson.exercise_support['ex:slon-1-900-03']![0]!.quote = badSample.lesson.exercise_support['ex:slon-1-900-03']![0]!.quote.replace('после 2 лет', 'после двух лет');
     for (const ex of badSample.exercises) ex.id = badMap.get(ex.id) ?? ex.id;
     for (const tr of badSample.translations) {
       if (tr.id === 'lsn:slon-1-6') tr.id = 'lsn:slon-1-900';
@@ -599,18 +602,6 @@ test('runContentImport: интеграция с копией реального 
     for (const [k, v] of Object.entries(sample.lesson.exercise_support ?? {})) {
       nextSupport[idMap.get(k) ?? k] = v;
     }
-    // В исходном черновике слова «шестого» и «до двух лет» не содержат цифр «6» и «2»; синхронизируем тестовую цитату
-    sample.lesson.intro_cards![1]!.body += ' Последний 6-й набор моляров стирается к шестидесяти годам.';
-    nextSupport['ex:slon-1-901-03'] = [
-      { card: 1, quote: 'износ последнего, шестого набора моляров: к 60 годам зубы стираются' },
-      { card: 1, quote: 'Последний 6-й набор моляров стирается к шестидесяти годам.' },
-      { card: 1, quote: 'когорты телят в Амбосели, пережившие экстремальные засухи 1975–76, 1983–84 и 1999–2000 годов, потеряли в среднем 20 лет жизни у самок и 18,7 года у самцов.' },
-    ];
-    sample.lesson.intro_cards![2]!.body += ' Телята в возрасте до 2 лет почти не выживают без матери.';
-    nextSupport['ex:slon-1-901-04'] = [
-      { card: 2, quote: 'сироты, потерявшие мать до двух лет, почти всегда погибают (потерявшие до 10 лет живут меньше сверстников). Старые матриархи повышают выживаемость всей семьи благодаря памяти о ресурсах.' },
-      { card: 2, quote: 'Телята в возрасте до 2 лет почти не выживают без матери.' },
-    ];
     sample.lesson.exercise_support = nextSupport;
     for (const ex of sample.exercises) ex.id = idMap.get(ex.id) ?? ex.id;
     // Добавим также sort-упражнение с изображением и новый термин

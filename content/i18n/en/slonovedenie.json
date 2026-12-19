@@ -13913,6 +13913,1746 @@
           "Navigation relies on elephants' own learned memory of trails and human risk zones."
         ]
       }
+    },
+    {
+      "id": "lsn:slon-1-6",
+      "src_hash": "2279cf783f7a",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "From Newborn to Giant: Growth and Body Mass",
+        "cards": [
+          {
+            "heading": "Starting at 90–120 kg: Early Years and Doubling Mass",
+            "body": "A newborn elephant weighs on average 100–120 kg in African elephants (range 53–153 kg) and 90–110 kg in Asian elephants (50–148 kg), standing roughly 0.9 m at the shoulder; twins are exceedingly rare (0.08% in Amboseli—1 in 1,192 live births). Growth is fastest during the first five years: shoulder height rises by 10–12 cm/year in Amboseli before slowing to 4.5 cm/year (ages 5–10) and 3 cm/year (10–15). Between 24 and 55 months, calf body mass almost doubles and height increases by 50 cm."
+          },
+          {
+            "heading": "Sizes Across Three Species and Early Sexual Dimorphism",
+            "body": "Adult elephants differ markedly by species and sex: African savanna elephants reach 3–4 m at the shoulder and 4,000–7,000 kg (4–7 t; females 2.4–3.0 m and 2,400–3,500 kg), forest elephants measure 2–3 m and 2,000–4,500 kg (2–4.5 t), and Asian elephants reach 2–3.5 m and 2,000–5,500 kg (2–5.5 t). Growth trajectories of males and females diverge after age 2, and males are consistently larger by 5–6 years. As adults, bulls stand over 30% taller and weigh roughly double what cows weigh."
+          },
+          {
+            "heading": "Sexual Maturity, Epiphyses, and When Growth Stops",
+            "body": "Physiological fertility in females can begin at 7–10 years (sometimes 5–8 years in captivity), though first births in the wild typically occur at 11–14 years; males start spermatogenesis at 10–12 years but enter competitive musth around 25–30. Prolonged growth stems from delayed epiphyseal fusion of long bones: female epiphyses fuse around age 30 (height plateaus at 25–35), whereas male epiphyses fuse at 35–40 while growth continues past 45–50. Early droughts stunt growth for at least 10 years."
+          },
+          {
+            "heading": "Monitoring Growth and Body Mass in Zoos",
+            "body": "Under EAZA (2020) standards, adult elephants must undergo weighing and body condition scoring (BCS) at least four times a year, while calves should be weighed weekly with lifelong records kept in ZIMS. Pairing mass with BCS is critical because zoo elephants on rich diets grow heavier than wild peers and face obesity, dystocia, and foot lesions. When scales (3,175–7,000 kg capacity) are unavailable, weight is estimated from heart girth (±8%) or foot circumference (±6%)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-01",
+      "src_hash": "abfe6a963c20",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is a newborn elephant's typical mass, how rare are twins, and when does mass double around weaning?",
+        "options": [
+          "250–300 kg at birth; twins in 15% of births; mass doubles only around age 12",
+          "90–120 kg at birth; twins are rare (0.08% in Amboseli); mass almost doubles from 24 to 55 mo",
+          "30–40 kg at birth; litters of 2–3 calves; body mass doubles within the first week",
+          "180–220 kg at birth; twins make up half of births; weight drops by half by 55 mo"
+        ],
+        "explanation": "Newborns average 90–110 kg (Asian) or 100–120 kg (African), twinning is very rare (0.08% in Amboseli), and calf body mass almost doubles between 24 and 55 months.",
+        "option_notes": [
+          "A calf reaches 250–300 kg several months after birth, not as a newborn.",
+          null,
+          "Such small newborns and multi-calf litters do not occur in proboscideans.",
+          "Ages 2 to 4.5 years represent rapid weight gain, not weight loss."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-02",
+      "src_hash": "3eeab6e239cf",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do shoulder height and body mass compare across the three living elephant species?",
+        "options": [
+          "Forest elephants are larger than savanna elephants, reaching 4.5 m and 9,000 kg",
+          "All three species share identical adult dimensions (2.5 m tall and 3,000 kg)",
+          "Savanna 3–4 m (4–7 t), Asian 2–3.5 m (2–5.5 t), and forest is smallest at 2–3 m (2–4.5 t)",
+          "Asian elephants are twice as tall as savanna elephants and average 10,000 kg"
+        ],
+        "explanation": "African savanna elephants are the largest (3–4 m, 4–7 t), Asian elephants are intermediate (2–3.5 m, 2–5.5 t), and African forest elephants are the smallest (2–3 m, 2–4.5 t).",
+        "option_notes": [
+          "African forest elephants (L. cyclotis) are considerably smaller than savanna elephants.",
+          "Marked size differences distinguish all three extant species.",
+          null,
+          "Asian elephants are generally shorter and lighter than savanna elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-03",
+      "src_hash": "410e045c8ce1",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When do male and female growth rates diverge, and what is the resulting adult sexual dimorphism?",
+        "options": [
+          "Rates diverge after age 2 (males larger by 5–6 yr); adult bulls >30% taller and double weight",
+          "Females grow twice as fast throughout life and outweigh adult males by 40%",
+          "Males and females grow at identical rates until age 30 with no weight difference",
+          "Males outgrow females only after age 45 and weigh half as much before then"
+        ],
+        "explanation": "Sex-specific growth diverges after age two, males are consistently larger by ages 5–6, and prolonged growth leaves adult bulls over 30% taller and roughly double the mass of cows.",
+        "option_notes": [
+          null,
+          "Elephants exhibit strong male-biased sexual size dimorphism.",
+          "By ages 5–6, males are already consistently larger than female peers.",
+          "Males grow faster than females right through the first decade of life."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-04",
+      "src_hash": "9d4792983536",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "When does sexual maturity occur, and when do wild females and males actually enter breeding competition?",
+        "options": [
+          "Both sexes breed at age 2 immediately upon stopping maternal milk intake",
+          "Females can conceive at 7–10 yr but first give birth at 11–14; bulls enter musth at 25–30 yr",
+          "Females cannot conceive before age 35, and males only mature sexually after age 50",
+          "Nutrition has no effect: captive and drought-stressed cows always first give birth at age 10"
+        ],
+        "explanation": "Although females reach physiological fertility around 7–10 years (earlier at 5–8 in some captive settings), wild first births average 11–14 years; males start spermatogenesis at 10–12 but enter competitive musth around 25–30.",
+        "option_notes": [
+          "Two-year-olds are still juveniles years away from sexual maturity.",
+          null,
+          "By age 35, wild females have typically reared multiple calves.",
+          "Diet and density shift age at first birth from ~9–11 up to 22 years."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-05",
+      "src_hash": "8684e98cb259",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do elephants keep growing for decades, and when do long-bone epiphyses finally fuse?",
+        "options": [
+          "Epiphyses fuse by age 3 in both sexes, and later size increases come only from fat",
+          "Elephants lack bone epiphyses altogether and double their height yearly until age 70",
+          "Delayed epiphyseal fusion: female long bones fuse around 30 yr, male bones around 35–40 yr",
+          "Epiphyses fuse only in males at age 12, while female bones stay cartilaginous for life"
+        ],
+        "explanation": "Extended growth reflects late epiphyseal fusion: long-bone epiphyses fuse around age 30 in females (growth stops at 25–35) and 35–40 in males, who continue growing past 45–50.",
+        "option_notes": [
+          "Three-year-old calves are still in their fastest skeletal growth phase.",
+          "Growth velocity slows sharply after early years and plateaus in adult females.",
+          null,
+          "Females fuse epiphyses and stop statural growth earlier than males."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-6-06",
+      "src_hash": "16b0b207bda9",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do zoos track growth under EAZA standards, and how is mass estimated without scales?",
+        "options": [
+          "Weigh every 5 years without BCS; estimate weight from tail and ear length",
+          "Measure only birth weight and skip tracking, since elephants never become obese",
+          "Weigh daily under general anesthesia to eliminate movement artifacts on scales",
+          "Adults weight + BCS ≥4x/yr, calves weekly in ZIMS; heart girth (±8%) or foot (±6%) if no scale"
+        ],
+        "explanation": "EAZA (2020) requires combining weight and BCS at least 4 times yearly in adults and weekly in calves (logged in ZIMS); without scales, heart girth (±8%) or foot circumference (±6%) estimates mass.",
+        "option_notes": [
+          "Tail and ear lengths are not validated weight formulas, and 5-year gaps miss health shifts.",
+          "Obesity in captivity is a major risk factor for dystocia and joint/foot disease.",
+          "Elephants are trained via operant conditioning to step onto scales voluntarily.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-1-7",
+      "src_hash": "922e8844fa4a",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "A Long Life: How Long Elephants Live",
+        "cards": [
+          {
+            "heading": "60–70 Years: Species Potential vs Wild and Captive Reality",
+            "body": "Natural maximum elephant lifespan is estimated at 50–70 years (at least 65 years for females and 60 for males in Amboseli, with 70–75 considered plausible). Yet life expectancy at birth is lower: in Amboseli across all mortality sources it is 41 years for females (median 41.7) and 24 for males (median 27; 76% die before 40), rising to 54 and 39 years without human-caused deaths. A zoo review (Weigl, 2005) recorded 53–54 years for a living wild-born African cow, while Thailand reported a zoo Asian elephant dying at age 80-plus in 2005."
+          },
+          {
+            "heading": "Why Few Reach 60+: Molar Wear and Early Droughts",
+            "body": "In the wild, the primary biological limit on lifespan is wear of the final 6th molar set: by an elephant's sixties, these teeth grind down, preventing proper chewing and causing starvation (famous Kenyan bull Ahmed died at 55 after an abscess forced chewing on one side only). Early life also leaves lasting scars: Amboseli calf cohorts born during the severe droughts of 1975–76, 1983–84, and 1999–2000 suffered a drop in mean longevity of 20 years for females and 18.7 years for males."
+          },
+          {
+            "heading": "Social Shield and the Greatest Threat: Humans",
+            "body": "Survival is tied closely to sex and family: 84% of females reach age 10 versus 75% of males, and calves orphaned under age 2 almost always die (those orphaned before 10 live shorter lives). Old matriarchs boost family survival through ecological memory. Yet humans remain the leading cause of adult death: poachers target the oldest animals with the largest tusks, and in Amboseli 51.8% of non-calf human-caused deaths occurred during poor or drought years."
+          },
+          {
+            "heading": "Five Ways Scientists Age an Elephant Without Records",
+            "body": "To study longevity without birth certificates, researchers combine five methods. For dead or immobilized elephants, molar eruption and wear tables (Laws, 1966; Sikes, 1967; Roth & Shoshani, 1988) are standard. In live elephants under ~20 years, age is estimated accurately from shoulder height (graduated pole or dual-camera photos) and hind footprint length, which correlates tightly with stature. Tusk eruption (<6 years), lip-line tusk circumference, and long-term photo files matching ear notches, tears, and veins track adults."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-01",
+      "src_hash": "d521d5af6947",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do female and male life expectancies at birth differ in Amboseli, and how does human mortality affect them?",
+        "options": [
+          "Males live twice as long as females (80 vs 40 yr) and face no human conflict",
+          "Both sexes share an identical life expectancy at birth of exactly 70 years",
+          "At birth: 41 yr for females and 24 yr for males (rising to 54 and 39 yr without human deaths)",
+          "Females die by age 15 while 90% of males survive past age 65 in Amboseli"
+        ],
+        "explanation": "While maximum lifespan reaches 60–70 years, Amboseli life expectancy at birth is 41 years for females and 24 for males (76% of males die before 40), rising to 54 and 39 years when human-caused mortality is excluded.",
+        "option_notes": [
+          "Males suffer higher mortality than females throughout most of their lives.",
+          "60–70 years represents upper longevity, not average life expectancy at birth.",
+          null,
+          "84% of females reach age 10 versus 75% of males, and most 50+ individuals are cows."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-02",
+      "src_hash": "74240635a0e9",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which verified longevity records for African and Asian elephants are reported in reference sources?",
+        "options": [
+          "Wild elephants are proven to live 150–200 years routinely without molar replacement",
+          "Weigl (2005) noted 53–54 yr for a captive African cow; Thailand reported an Asian elephant >80 yr",
+          "No captive elephant has ever passed age 20, whereas all wild African elephants reach 120",
+          "The only confirmed longevity record across both genera is exactly 32 years"
+        ],
+        "explanation": "Captive African records include a wild-born female still living at 53–54 years (Weigl, 2005) alongside ≥65 years in wild Amboseli, while a known-aged Asian elephant in a Thai zoo died at 80-plus years in 2005.",
+        "option_notes": [
+          "Claims of 120–200 years from Aristotle and 19th-century writers lack empirical verification.",
+          null,
+          "Upper wild and captive lifespans fall broadly within the 50–70+ year range.",
+          "Amboseli females have given birth as old as age 64."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-03",
+      "src_hash": "cc975175df84",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which natural factors most strongly shorten an elephant's realized lifespan?",
+        "options": [
+          "Wear of the 6th molar set (~60 yr) and severe early-life drought (−18.7 to 20 yr of life)",
+          "Frequent swimming in deep rivers and abundant soft wet-season grasses",
+          "Annual replacement of all 26 teeth at age 30 and natural predation by big cats in adults",
+          "Sleeping less than 10 minutes per week and mandatory winter hibernation in burrows"
+        ],
+        "explanation": "Biologically, wearing down the final sixth molar set around age 60 leads to starvation, while severe drought in the birth cohort cuts mean longevity by 20 years in females and 18.7 years in males.",
+        "option_notes": [
+          null,
+          "Abrasive forage speeds tooth wear, whereas wet seasons improve survival.",
+          "Healthy adult elephants have no natural animal predators.",
+          "Elephants do not hibernate and sleep for several hours daily."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-04",
+      "src_hash": "e8083f321c13",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do early maternal loss and experienced matriarchs shape elephant survival?",
+        "options": [
+          "Orphans under age 2 grow twice as fast, while old matriarchs hinder water searches",
+          "Calf survival depends solely on sex and is unrelated to mother or family group",
+          "A matriarch's presence cuts the lifespan of all young females in half",
+          "Orphans <2 yr almost always die, orphans <10 yr live shorter lives, and matriarchs boost survival"
+        ],
+        "explanation": "In Amboseli, calves orphaned under two years almost always die and those losing mothers before age 10 show shorter lifespans; conversely, experienced matriarchs improve family calf survival.",
+        "option_notes": [
+          "Without maternal milk and care before age 2, wild calves almost never survive.",
+          "Four-plus years of lactation and social learning make mothers and allomothers vital.",
+          "Families led by older matriarchs achieve higher reproductive success.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-05",
+      "src_hash": "1b4b87a13e4a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do few elephants reach 60+ under poaching, and how does drought interact with human-caused deaths?",
+        "options": [
+          "Poachers target old large-tusked elephants; 51.8% of non-calf human deaths occur in droughts",
+          "Elephants and humans never meet in droughts because herds fly up into mountain peaks",
+          "Ivory poachers target exclusively newborn calves that have not yet erupted tusks",
+          "Natural diseases in good rainfall years kill ten times more adults than humans do"
+        ],
+        "explanation": "Because tusks grow throughout life, ivory poachers remove the oldest elephants first; in Amboseli, 51.8% of human-caused deaths among elephants over age 2 occurred in poor or drought years.",
+        "option_notes": [
+          null,
+          "Drought concentrates elephants near human water sources and farms, increasing conflict.",
+          "Ivory hunting disproportionately removes older bulls and cows with heavy tusks.",
+          "Adult natural mortality is low (~3% annually); human killing is the primary adult threat."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-1-7-06",
+      "src_hash": "e0609a195c05",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which suite of methods do scientists use to estimate the age of living and dead wild elephants?",
+        "options": [
+          "Counting annual growth rings on the footpad sole and stripe counts on the tail",
+          "Shoulder height and hind footprint (<20 yr), molar wear (dead), tusks, and ear photo-ID",
+          "Eye color and lower-lip wrinkle counts accurate to the exact day of birth",
+          "Exclusively radiocarbon dating of fresh dung piles left at waterholes"
+        ],
+        "explanation": "Living elephants under ~20 are aged via shoulder height and hind footprint length; dead or immobilized individuals via molar wear tables (Laws, Sikes); plus tusk eruption/girth and ear-pattern photo archives.",
+        "option_notes": [
+          "Footpads and tails do not carry annual growth rings.",
+          null,
+          "Eye color and lip wrinkles do not provide a calibrated age scale.",
+          "Radiocarbon dating of dung cannot measure an individual's biological age."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-3-6",
+      "src_hash": "0ce27c5f907a",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Captive Feeding: Hay, Browse, and Puzzles",
+        "cards": [
+          {
+            "heading": "Forage as the Foundation of Captive Diets",
+            "body": "Wild elephants spend 50–75% of their daily activity budget foraging on over 100 plant species. Under EAZA (2020) guidelines, grass, hay, and browse must form at least 80% of total dry matter (DM), while concentrate pellets should not exceed ~20%. To prevent obesity during ad libitum feeding, hay should be late-cut and low in nutritional quality (5–8% crude protein, 60–70% NDF, 40–50% ADF). Across 17 U.S. zoos (56 elephants), intake averaged 50 kg DM daily, with hay providing 40–80%."
+          },
+          {
+            "heading": "Why Fruits, Bread, and Excess Concentrates Harm",
+            "body": "Obesity and colic are the leading nutrition-related health problems in captive elephants. Excess weight increases foot and joint lesions, metabolic disorders, infertility, hyperthermia, and dystocia causing cow and calf death. In 13 Dutch zoos, excessive concentrates caused frequent diarrhea and obesity. EAZA standards advise against significant grains, bread, sweet fruits, or low-fiber pellets: produce must stay below 1 kg per elephant daily, swapping sugary fruits for leafy greens in training and chopping large items to prevent choking."
+          },
+          {
+            "heading": "Browse, Puzzle Feeders, and Nighttime Rules",
+            "body": "Daily browse—twigs, branches, logs, and winter evergreens—is essential year-round to extend foraging time and support dental health. To stimulate walking and trunk use, food is scattered on grass, buried in sand, or placed in hanging perforated tubes and woven fire-hose feeders. As Byrne and Bates (2009) note, elephants naturally modify branches and perform best on tasks grounded in wild behavior. Evening rations are stocked ahead, but no extra food is added between 00:00 and 06:00 to avoid disturbing sleep."
+          },
+          {
+            "heading": "Water Requirements and Drinker Hygiene",
+            "body": "Although wild African elephants may drink only every other day, clean potable water must be continuously available in captivity. To prevent contamination by food or feces, Fowler and Mikota recommend elevating water basins at least 0.6 m (2 ft) off the floor or placing them outside the enclosure within trunk reach. Float-controlled basins should hold at least 7.6 L (2 gal) for a single trunkful, refill within roughly 30 seconds, and drain easily for regular cleaning and disinfection."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-01",
+      "src_hash": "f4318988c65b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What forage-to-pellet ratio does EAZA (2020) recommend, and what hay quality suits elephants best?",
+        "options": [
+          "At least 80% pellets and up to 20% hay, ideally soft early-cut alfalfa hay",
+          "At least 80% forage (dry matter) and up to 20% pellets, using late-cut low-energy hay",
+          "Equal 50% shares of grain and fresh clover with no coarse woody stems",
+          "About 30% hay and 70% sweet fruits plus concentrates to sustain high energy"
+        ],
+        "explanation": "EAZA (2020) specifies at least 80% of total dry matter from grass, hay, and browse, with pellets at no more than ~20%. Late-cut, low-nutrient hay (5–8% crude protein, 60–70% NDF) prevents excessive calorie intake.",
+        "option_notes": [
+          "High concentrate ratios and rich early-cut hay promote obesity and diarrhea.",
+          null,
+          "Grains and rich feeds must never replace fibrous roughage.",
+          "Coarse forage—not fruit or concentrates—must form the dietary staple."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-02",
+      "src_hash": "385bc155b9e1",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are sugary fruits, bread, and excess concentrates harmful to captive elephants, and how does EAZA restrict produce?",
+        "options": [
+          "They pass through completely undigested without any impact beyond mild constipation",
+          "They make ideal training staples up to 15 kg daily when washed down with cold water",
+          "They accelerate tusk growth and aggression, so only young bulls should receive them",
+          "They drive obesity, colic, diarrhea, and dystocia; produce is capped below 1 kg daily"
+        ],
+        "explanation": "Readily digestible carbohydrates (bread, fruit, grain, excess pellets) cause obesity—raising risks of foot/joint lesions, infertility, and dystocia—plus diarrhea and colic. EAZA caps produce under 1 kg/day and favors leafy greens for training.",
+        "option_notes": [
+          "The danger lies precisely in rapid fermentation and excess digestible energy.",
+          "Even small amounts of sugary fruit add excess calories and create hard-to-reverse conditioning.",
+          "They do not drive tusk growth; the hazards involve GI upset, metabolic disease, and obesity.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-03",
+      "src_hash": "442585e0c258",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is browse (twigs, branches, and logs) included daily year-round in captive elephant diets?",
+        "options": [
+          "It extends foraging time and benefits dental health, using evergreens or conifers in winter",
+          "It replaces drinking water in winter so water basins can be removed completely",
+          "It serves only as summer enclosure decor and is dropped completely during winter",
+          "It replaces all vitamin-mineral supplements and eliminates the need for grass hay"
+        ],
+        "explanation": "EAZA (2020) mandates daily browse year-round (including leafless twigs, evergreens, and conifers in winter) because it lengthens foraging time and supports dental health.",
+        "option_notes": [
+          null,
+          "Clean drinking water must remain available year-round.",
+          "EAZA explicitly requires a year-round browse plan covering winter months.",
+          "Browse complements hay and grass rather than replacing the balanced base diet."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-04",
+      "src_hash": "d2e8f70afb9d",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which feeding enrichment methods and cognitive principle from Byrne & Bates (2009) best engage captive elephants?",
+        "options": [
+          "Dumping the entire daily ration in one low trough near the gate to save keeper time",
+          "Training elephants to operate computer joysticks instead of searching for plant food",
+          "Scatter feeding, burying food, and hanging puzzle feeders aligned with natural wild skills",
+          "Replacing coarse hay entirely with sweet treats hidden strictly in concrete corners"
+        ],
+        "explanation": "EAZA recommends hanging perforated tubes, fire-hose weavers, scatter feeding, and burying food in sand to promote walking, digging, and trunk manipulation—aligning with Byrne & Bates (2009) on natural-behavior tasks.",
+        "option_notes": [
+          "A single ground pile soils quickly and fails to encourage walking or foraging.",
+          "Arbitrary lab tasks reveal less than tasks built on natural foraging manipulations.",
+          null,
+          "Large amounts of sweet treats cause obesity and colic."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-05",
+      "src_hash": "f3862a260c57",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What nighttime feeding rule does EAZA (2020) set to protect elephant sleep?",
+        "options": [
+          "Remove all feeders at 18:00 and forbid any eating until 09:00 the next morning",
+          "Add no extra food between 00:00 and 06:00 so noise does not disturb main sleep",
+          "Have night keepers deliver fresh branches with loud alarms every two hours",
+          "Schedule the sole daily meal strictly between 02:00 and 04:00 in the morning"
+        ],
+        "explanation": "EAZA (2020) requires stocking evening/early-morning food in advance while adding no extra food between midnight and 6:00 am so noise does not disrupt major sleep periods.",
+        "option_notes": [
+          "Hay should remain available continuously; only noisy nighttime restocking is avoided.",
+          null,
+          "Noisy nighttime food delivery is explicitly discouraged by EAZA.",
+          "Feeding should span day and night rather than being compressed into two night hours."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-6-06",
+      "src_hash": "7cf8b8a7e189",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How should captive water basins be designed according to Fowler & Mikota (Ch. 5) to keep water clean?",
+        "options": [
+          "Shallow floor-level troughs without drains where hay can easily soak",
+          "Open floor channels with continuously running water and no float valve",
+          "Locked taps turned on manually by keepers only once every two days",
+          "Elevated ≥0.6 m (or placed outside bars), ≥7.6 L capacity, ~30 s float refill"
+        ],
+        "explanation": "To prevent fecal and food contamination, basins are elevated at least 0.6 m (2 ft) or placed outside the enclosure within trunk reach, hold at least 7.6 L (one trunkful), refill in ~30 s via float valves, and drain for regular disinfection.",
+        "option_notes": [
+          "Floor-level troughs are rapidly fouled with urine, feces, and wasted hay.",
+          "Continuously running water is wasteful; float-controlled basins are preferred.",
+          "Clean potable water must be available continuously in captivity.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-6-5",
+      "src_hash": "1e71fa1288f8",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Learning and Problem Solving",
+        "cards": [
+          {
+            "heading": "Rensch's Study: Learning Set and Generalization",
+            "body": "In one of the earliest systematic tests, Bernhard Rensch (1957) trained a juvenile Asian female on 20 visual and 6 acoustic discrimination pairs. She needed 330 trials to master the first visual pair, yet by the fourth and subsequent pairs took only 10 trials—developing a learning set comparable to Old World monkeys and apes. After a one-year delay, she retained 73–100% accuracy. She also transferred rules across orientation (immediately choosing '×' after '+') and size (picking 1.5 cm over 2 cm stripes after training on 2 cm vs 4 cm), though two examples warrant caution."
+          },
+          {
+            "heading": "Age, Training Regime, and Working Elephant 'Failures'",
+            "body": "In a study by Nissani and colleagues (2005) on 20 working Asian elephants, some individuals never learned visual discriminations, especially animals over 20–30 years old. In a modified bucket task (Nissani, 2006), elephants were trained to touch a lid atop a bucket before taking food. When the lid was placed beside the bucket in testing, subjects reached straight for food in only 3 of 77 trials, touching or tossing the lid on all others. Byrne and Bates note this reflects strict obedience training—where deviations are punished—rather than a lack of intelligence."
+          },
+          {
+            "heading": "Causality: String, Tube, and Support Tasks",
+            "body": "Evidence for physical causal reasoning in elephants is mixed. In Nissani's (2004) string-pulling and tube experiments with two zoo-based Asian females, one performed reasonably well and the other less so, but error analysis indicated trial-and-error learning rather than causal comprehension. By contrast, in a classic Piagetian support task (Irie-Sugimoto et al., 2008), food lay out of reach on one of two pullable trays. One of the two tested elephants consistently chose the supporting tray above chance, demonstrating a means-end strategy and some grasp of physical support."
+          },
+          {
+            "heading": "Sensory World and Cooperative Problem Solving",
+            "body": "Direct copies of primate visual paradigms often mismeasure elephant minds. Even in a human visual-attention test (Nissani, 2004), two elephants tracked sideways face orientation (6/8 and 7/8 trials), yet results lacked individual significance: elephants rely far more on audition and olfaction than on a relatively small visual cortex. In the wild, however, Amboseli elephants regularly exhibit cooperative problem solving—two or more individuals working together to pull companions from muddy riverbanks or ditches, chase off vehicles during darting, or prop up an immobilized female."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-01",
+      "src_hash": "8f600aae9332",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Bernhard Rensch's (1957) experiment reveal about learning-set formation and long-term memory in elephants?",
+        "options": [
+          "Trials dropped from 330 to 10 by the fourth pair, with 73–100% accuracy after one year",
+          "Every single pair required exactly 500 trials, and retention vanished within one week",
+          "The elephant mastered only acoustic cues and failed every visual discrimination pair",
+          "Training took 10 years, after which accuracy fell below chance level (25%)"
+        ],
+        "explanation": "The young female needed 330 trials for her first visual discrimination, but by the fourth pair took only 10 trials (forming a learning set like monkeys and apes) and scored 73–100% a year later.",
+        "option_notes": [
+          null,
+          "On the contrary, learning accelerated sharply by the fourth pair and memory lasted a full year.",
+          "She mastered all 20 visual pairs as well as 6 acoustic discrimination pairs.",
+          "Learning sped up with experience and one-year retesting showed high retention."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-02",
+      "src_hash": "66011eeebd4f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did rule transfer (generalization) over orientation and size appear in Rensch's test?",
+        "options": [
+          "The elephant picked only familiar cards and rejected any novel shapes or stripe widths",
+          "Positive choices worked only when cards were rotated 180 degrees in complete darkness",
+          "She immediately picked '×' after '+' and chose thinner 1.5-cm stripes over prior 2-cm ones",
+          "She consistently chose the widest 4-cm stripe regardless of which pattern was rewarded"
+        ],
+        "explanation": "She transferred learned features to novel stimuli—recognizing '×' after training on '+', and choosing thinner 1.5-cm stripes over 2-cm ones after earlier training on 2 cm versus 4 cm.",
+        "option_notes": [
+          "Both transfer tests used novel stimuli, and she applied the rule immediately.",
+          "Orientation transfer involved '+' to '×' under normal daytime testing.",
+          null,
+          "The rewarded rule in the stripe task was the thinner spacing (2 cm < 4 cm, then 1.5 cm < 2 cm)."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-03",
+      "src_hash": "36379ccffa3e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did working elephants in Nissani's (2006) bucket test usually touch the lid even when it lay beside the bucket?",
+        "options": [
+          "Working elephants are completely blind and could not see the open top of the bucket",
+          "Strict obedience training punishes deviations, so only 3 of 77 trials skipped the lid",
+          "The lid was coated with an attractive pheromone that elephants must lick before eating",
+          "In 74 of 77 trials the bucket was welded shut and food was hidden beneath the lid"
+        ],
+        "explanation": "While Nissani inferred poor causal reasoning, Byrne and Bates note that working elephants are punished for deviating from trained sequences, explaining why they touched or tossed the irrelevant lid in 74 of 77 trials.",
+        "option_notes": [
+          "The elephants clearly saw both lid and bucket, deliberately touching or throwing the lid aside.",
+          null,
+          "No pheromones were applied; the lid had simply been a conditioned cue in training.",
+          "The bucket was open and food was directly accessible."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-04",
+      "src_hash": "d5ec6f20d0a2",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did researchers conclude from Nissani's (2004) string-pulling and tube tasks with two zoo elephants?",
+        "options": [
+          "Both elephants solved every task on the very first attempt through pure insight",
+          "Elephants are physically unable to blow or suck air through a hollow tube",
+          "Performance reflected trial-and-error learning rather than causal understanding",
+          "The study proved elephants understand lever mechanics better than adult chimpanzees"
+        ],
+        "explanation": "Although one female performed reasonably well, detailed error patterns showed performance relied on trial-and-error learning rather than grasping cause-and-effect relationships.",
+        "option_notes": [
+          "One subject performed poorly, and success did not reflect immediate insight.",
+          "Elephants can use their trunks to blow or suck; the issue was cognitive error analysis.",
+          null,
+          "No clear causal understanding was demonstrated in these two tasks."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-05",
+      "src_hash": "3f97aaf01bc3",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Irie-Sugimoto et al.'s (2008) tray test demonstrate about physical support (means-end reasoning)?",
+        "options": [
+          "Elephants always pulled the nearest empty tray while ignoring where the bait sat",
+          "Neither elephant figured out how to pull a tray and left the food untouched",
+          "Both elephants chose trays randomly at exactly 50% with no grasp of support",
+          "One of two elephants chose the baited tray above chance, showing means-end reasoning"
+        ],
+        "explanation": "In the Piagetian support task with food out of reach, one of two Asian elephants consistently selected the tray supporting the bait above chance, showing a means-end approach.",
+        "option_notes": [
+          "The successful subject distinguished whether the bait rested on or off the tray.",
+          "One subject reliably pulled the correct supporting tray across problem sets.",
+          "One elephant performed significantly above chance in all test conditions.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-5-06",
+      "src_hash": "ba0d994d69df",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do primate tests often miss elephant abilities, and how do wild elephants solve problems?",
+        "options": [
+          "Elephants have fewer neurons than rats and therefore always act alone in the wild",
+          "Elephants rely primarily on hearing and smell, and cooperate to rescue trapped herd mates",
+          "Elephants navigate almost solely by vision and show no cooperation in natural habitats",
+          "Primates and elephants belong to the same order, so identical visual tests work equally well"
+        ],
+        "explanation": "Because elephants have a relatively small visual cortex compared with auditory and olfactory areas, primate visual tests are often unsuitable; in the wild, elephants cooperate to free trapped companions from mud or ditches.",
+        "option_notes": [
+          "Elephants possess huge brains and complex cooperative behavior rather than solitary habits.",
+          null,
+          "Audition and olfaction dominate elephant perception, and wild cooperation is well documented.",
+          "Elephants belong to Afrotheria (convergent evolution with primates) with distinct sensory priorities."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-6-8",
+      "src_hash": "fa9082b2c44e",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Tools and Ingenuity",
+        "cards": [
+          {
+            "heading": "Tool Use and Modifying Fly Switches",
+            "body": "Simple tool use is widespread across animals and does not by itself prove advanced cognition. Systematic tool manufacture or modification is far more demanding, occurring in the wild in only a handful of species such as chimpanzees, orangutans, and New Caledonian crows. Asian and African savannah elephants use tools for up to 6 functions, mostly body care like scratching, removing ticks, and swatting flies. In Hart et al. (2001), Asian elephants given overly long or bushy branches broke off side shoots or snapped them in half."
+          },
+          {
+            "heading": "Mud Throwing and Comparison with Chimpanzees",
+            "body": "Elephants occasionally use objects during conflicts: Wickler and Seibt (1997) reported a wild African elephant throwing mud clods with accurate aim at a rhinoceros during a waterhole dispute. In Amboseli, elephants also throw branches and rocks undertrunk toward opponents. Yet elephant tool modification falls far short in structural and logical complexity of wild chimpanzees—who craft two distinct tool types for different stages of termite dipping—or New Caledonian crows with their serrated leaf probes and hook tools."
+          },
+          {
+            "heading": "Why No Complex Tools: Anatomy and Ecology",
+            "body": "Why does an animal with such a large brain stick to simple branches? First, anatomy: although the prehensile trunk is under exquisite brain control and can pick up and set down an egg without breaking it, elephants lack opposable thumbs and the bimanual, digit-differentiated dexterity of great apes. Second, ecology: a massive herbivore has no need to extract hidden termites from mounds or crack nuts with stone hammers, and routinely snaps branches while feeding every day."
+          },
+          {
+            "heading": "What Elephant Tools Reveal About Cognition",
+            "body": "A modest toolkit does not imply lesser intelligence: as Bates, Poole, and Byrne (2008) note, extending routine feeding branch-breaking to fly-switch manufacture carries low cognitive demands and does not prove deep physical insight. Elephant cognition evolved primarily around vast social networks and spatial mapping rather than extractive foraging. While primates already select tools by task-relevant length and rigidity while ignoring color, how deeply elephants grasp form-function causality remains an open research question."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-01",
+      "src_hash": "2694a88ccd0e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How many functions do elephant tools cover, and how did they modify awkward branches in Hart et al. (2001)?",
+        "options": [
+          "Only 1 function (water digging); they lashed long trunks together with bundles of grass",
+          "Up to 6 functions (mostly body care); they snapped off side shoots or broke them in half",
+          "Over 20 functions; they sharpened branch tips against boulders to make hunting spears",
+          "Exactly 3 functions; they chewed bark into soft pulp to mold waterproof drinking bowls"
+        ],
+        "explanation": "According to Byrne & Bates (2009), elephants use tools for up to 6 functions—chiefly body care—and modify overly long or bushy fly-switch branches by breaking off side branches or snapping them in half (Hart et al., 2001).",
+        "option_notes": [
+          "Elephants use objects for up to six functions, but do not lash logs with grass.",
+          null,
+          "Elephants never fashion hunting spears; modification is limited to trimming branches.",
+          "Elephants drink via their trunks and do not mold bark bowls."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-02",
+      "src_hash": "c4b747f9a89b",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which rare case of aimed object-throwing by a wild African elephant did Wickler & Seibt (1997) report?",
+        "options": [
+          "Hurling heavy boulders one kilometer to stun fleeing antelopes for meat",
+          "A coordinated herd volley of branches at a passing helicopter from 100 m on matriarch command",
+          "Throwing mud clods with accurate aim at a rhinoceros during a waterhole conflict",
+          "Daily throwing of palm fruits at lion cubs to train young females in target accuracy"
+        ],
+        "explanation": "Wickler & Seibt (1997) documented a wild African elephant throwing mud at a rhinoceros during a competitive waterhole encounter; Amboseli observations also record accurate undertrunk debris throwing.",
+        "option_notes": [
+          "Elephants are strict herbivores and do not hunt antelopes.",
+          "No coordinated herd volley against helicopters is reported in these sources.",
+          null,
+          "Defensive or agonistic throwing occurs, but not daily target drills at lion cubs."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-03",
+      "src_hash": "cdd80cbfd9ef",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How is tool manufacture by chimpanzees and New Caledonian crows fundamentally more complex than in elephants?",
+        "options": [
+          "They make multiple tool types for stages of one task (dipping sticks, leaf hooks)",
+          "They rely solely on unmodified stones and never alter the shape of plant branches",
+          "They can break twigs only with teeth, whereas elephants use their feet to snap branches",
+          "They never use tools for foraging, crafting them exclusively to swat biting insects"
+        ],
+        "explanation": "Wild chimpanzees craft two distinct tool types for different stages of termite dipping (Sanz & Morgan, 2007), and New Caledonian crows fashion serrated leaf probes and hooks (Hunt, 1996, 2000a), exceeding elephant fly-switches.",
+        "option_notes": [
+          null,
+          "Chimpanzees, orangutans, and crows systematically modify plant materials.",
+          "Apes and crows manipulate finely with hands or beaks; the difference lies in multi-stage tool design.",
+          "Elephants mainly use tools for body care, whereas apes and crows target hidden food."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-04",
+      "src_hash": "53daea036cd4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which anatomical difference limits complex tool crafting in elephants compared with great apes?",
+        "options": [
+          "The trunk is insensitive to pressure and crushes any fragile small object on contact",
+          "Elephants cannot hold a branch for more than three seconds due to muscle spasms",
+          "Elephants lack a cerebellum to coordinate fine motor movements of the trunk tip",
+          "Elephants lack opposable thumbs and bimanual, digit-differentiated manual dexterity"
+        ],
+        "explanation": "Although the trunk is under exquisite brain control and can lift an egg unbroken, elephants lack opposable thumbs and the bimanual, multi-digit dexterity of great apes.",
+        "option_notes": [
+          "Byrne & Bates (2009) explicitly highlight that the trunk can pick up and set down an egg unbroken.",
+          "Elephants routinely hold and wield branches for scratching and fly switching.",
+          "Elephants have a large, intricately folded cerebellum supporting fine trunk motor control.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-05",
+      "src_hash": "d42a9780b34a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do elephant ecology and Bates, Poole & Byrne (2008) not require primate-level tool complexity?",
+        "options": [
+          "Elephants inhabit treeless deserts and feed exclusively on coastal fish",
+          "Daily feeding branch-breaking transfers easily to switches, with no hidden food need",
+          "Wild elephants are physically barred from touching sticks or stones until age 30",
+          "Elephant intelligence vanished after switching to herbivory 50 million years ago"
+        ],
+        "explanation": "As large herbivores, elephants do not need to fish out hidden termites or crack nuts, and extending routine feeding branch-breaking to fly-switch modification is cognitively undemanding.",
+        "option_notes": [
+          "Elephants live in forests and savannas as terrestrial herbivores.",
+          null,
+          "The constraint is ecological and anatomical, not an external age barrier.",
+          "Elephant brain size and social cognition are highly developed for other ecological pressures."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-8-06",
+      "src_hash": "2e524a49071d",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What conclusion do comparative psychologists draw from comparing elephant and primate tool use?",
+        "options": [
+          "Elephant intelligence fits social networks and mapping; tool causality remains open",
+          "Elephants clearly surpass chimpanzees in crafting hooks and multi-stage probes",
+          "Primates also fail to distinguish useful tool length and rigidity from random color",
+          "Simple tools prove elephants cannot remember companions or distant water sources"
+        ],
+        "explanation": "Elephant cognition specialized in vast social networks and spatial mapping; primates already select tools by length and rigidity over color, whereas elephant grasp of form-function causality awaits further testing.",
+        "option_notes": [
+          null,
+          "Multi-stage probes and hooks are hallmarks of chimpanzees and New Caledonian crows.",
+          "Hauser (1997) and Santos et al. (2003) showed primates attend to task-relevant rigidity and length.",
+          "Vocal recognition (~100 individuals) and drought spatial mapping are well documented in elephants."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-6-9",
+      "src_hash": "8d17ce5e2d76",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Maps in the Mind: Spatial Memory",
+        "cards": [
+          {
+            "heading": "Network Maps vs. Euclidean Plans",
+            "body": "Comparative psychology distinguishes two forms of spatial knowledge: Euclidean maps (equivalent to an accurate 2D paper map with angles and distances) and a 'network-map' (Byrne, 2000)—a richly interconnected web of familiar routes allowing efficient travel between locations. Studies of primates and humans indicate that animals typically rely on network maps rather than strict Euclidean geometry. In Amboseli, elephants likewise maintain an intricate system of major 'trunk-trail' boulevards and minor family foraging paths linking pastures and swamps."
+          },
+          {
+            "heading": "Navigation Records of Desert Elephants",
+            "body": "Desert-dwelling African elephants achieve remarkable travel distances. Using GPS collars in the Namib Desert, Leggett (2006) recorded one group traveling over 600 km in 5 months, while Viljoen (1989) showed that elephants in the same region visited water holes more than 60 km apart approximately every 4 days. Even more strikingly, elephants in both Namibia and Mali travel hundreds of kilometers to remote water sources shortly after rainfall begins—often along routes researchers believe went unused for many years."
+          },
+          {
+            "heading": "Older Females as Living Route Repositories",
+            "body": "During severe droughts, group survival depends directly on the experience of the oldest females. Foley, Pettorelli, and Foley (2008) confirmed that families with older matriarchs survive droughts better: they range over larger areas, drawing on the memories of senior females regarding permanent, drought-resistant sources of food and water. In Amboseli (Ch. 16), families reliably reoccupy former dry-season trails after seasonal shifts even once ephemeral scent marks have faded, while calves learn routes by following older relatives."
+          },
+          {
+            "heading": "Limits of Evidence and the Thunderstorm Hypothesis",
+            "body": "Despite impressive desert journeys, Byrne and Bates (2009) caution that firm conclusions about elephant cognitive mapping cannot yet be drawn because field observations alone leave alternative explanations open. Since elephants detect low-frequency acoustic rumbles and seismic vibrations across kilometers, they might simply follow the sound of distant thunderstorms toward fresh rain and water. To separate true mental mapping from responses to distant cues, researchers are now tracking multiple individuals simultaneously with high-precision GPS."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-01",
+      "src_hash": "075345d263d8",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does a 'network-map' (Byrne, 2000) differ from a Euclidean cognitive map?",
+        "options": [
+          "It is an innate magnetic compass that operates exclusively in complete darkness",
+          "It is an interconnected web of familiar routes, not an exact 2D paper map",
+          "It is a urine scent trail that vanishes completely after two hours of walking",
+          "It stores only one fixed straight path from sleeping sites to the nearest tree"
+        ],
+        "explanation": "According to Byrne (2000), rather than relying on Euclidean 2D geometry, animals typically use a richly interconnected network of familiar routes to plan efficient transitions between sites.",
+        "option_notes": [
+          "Network maps are built from route experience rather than magnetoreception.",
+          null,
+          "Chemical cues are short-lived, whereas a network map persists in long-term memory.",
+          "A network map enables flexible detours and links across many locations."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-02",
+      "src_hash": "d09c0fdaf43d",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What movement figures did Leggett (2006) and Viljoen (1989) record for Namib Desert elephants?",
+        "options": [
+          "Under 10 km per month with daily returns to the very same permanent oasis",
+          "No long walks beyond 3 km per week in any season of the desert year",
+          "Over 600 km in 5 months and water holes >60 km apart visited every ~4 days",
+          "Around 2,000 km in one week without drinking while running in circles"
+        ],
+        "explanation": "GPS tracking in the Namib Desert (Leggett, 2006) documented over 600 km in five months, and Viljoen (1989) found elephants visiting water holes over 60 km apart roughly every four days.",
+        "option_notes": [
+          "Distances between water and forage in the Namib Desert are far larger.",
+          "Field telemetry explicitly documented migrations spanning hundreds of kilometers.",
+          null,
+          "Elephants still need water roughly every four days and cannot sustain such speeds."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-03",
+      "src_hash": "08c4e6c7a040",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which post-rainfall behavior in Namibia and Mali points to long-term spatial memory?",
+        "options": [
+          "Traveling hundreds of kilometers to distant water via routes unused for years",
+          "Refusing to migrate and waiting passively until temporary puddles dry out",
+          "Searching for water solely by digging random ten-meter wells in sand dunes",
+          "Following migrating storks and jackals exclusively across short distances"
+        ],
+        "explanation": "Shortly after rainfall begins in Namibia and Mali, elephants travel hundreds of kilometers to remote water sources, sometimes along paths believed unused for many years.",
+        "option_notes": [
+          null,
+          "On the contrary, elephants set out promptly toward distant seasonal waterholes.",
+          "The phenomenon involves navigating to distant surface water sources.",
+          "Navigation relies on older individuals' memories (or distant storm cues), not birds."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-04",
+      "src_hash": "6e16d3b8c3be",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do elephant families with older matriarchs survive severe droughts better (Foley et al., 2008)?",
+        "options": [
+          "Older cows give birth faster right in the middle of the driest season",
+          "They survive months without water by switching solely to dry thorns",
+          "Senior females physically chase all predators away from brief puddles",
+          "They range farther using senior memories of permanent food and water sites"
+        ],
+        "explanation": "Foley et al. (2008) showed that groups led by older matriarchs range over larger areas during droughts, drawing on older females' knowledge of permanent, drought-resistant resources.",
+        "option_notes": [
+          "Survival gains come from calf survival via resource knowledge, not faster gestation.",
+          "Elephants still require regular water and must locate enduring water sources.",
+          "Drought survival hinges on finding scarce water and forage, not predator defense.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-05",
+      "src_hash": "c47f26213fb5",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What shows memory—rather than scent trails—guides seasonal trail reoccupation in Amboseli?",
+        "options": [
+          "Trails are lined with white stones that elephants carry before droughts",
+          "Families relocate exact old dry-season trails after scents have faded away",
+          "Elephants completely lack scent glands in their feet and in their urine",
+          "Every year families blaze brand-new paths and never reuse older routes"
+        ],
+        "explanation": "Chapter 16 of The Amboseli Elephants notes that chemical markers are ephemeral, so relocating exact dry-season trails after seasonal disuse points to spatial memory.",
+        "option_notes": [
+          "Elephants do not mark trails with stones.",
+          null,
+          "Freshly used trails carry rich urinary, dung, and interdigital gland scents.",
+          "Families consistently return to established dry-season trails year after year."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-9-06",
+      "src_hash": "536a12161bac",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which alternative hypothesis prevents treating post-rain treks as proof of a mental map?",
+        "options": [
+          "Elephants may simply follow low-frequency and seismic cues of distant thunder",
+          "Local herders forcibly drive all wild herds toward newly filled water holes",
+          "Desert elephants navigate exclusively by constellations and the North Star",
+          "All wildlife GPS collars in Africa suffer from a 100-kilometer error margin"
+        ],
+        "explanation": "Byrne and Bates (2009) note that observational data cannot rule out elephants detecting distant thunder via low-frequency acoustic or seismic cues to reach fresh water.",
+        "option_notes": [
+          null,
+          "Studies in Namibia and Mali tracked independent movements of wild herds.",
+          "Stellar navigation is not supported in the elephant cognition literature.",
+          "GPS collars provide fine-scale tracking to test cognitive map hypotheses."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-6-10",
+      "src_hash": "a1a6fbf8e96d",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephant vs. Primate: Convergent Evolution of Intelligence",
+        "cards": [
+          {
+            "heading": "Two Independent Inventions of Mind: Afrotheria",
+            "body": "Comparing elephants and primates brings together two wholly separate evolutionary lineages. Elephants belong to Afrotheria, an ancient placental clade isolated in Africa 105–40 million years ago; their closest relatives—golden moles, tenrecs, elephant-shrews, aardvarks, hyraxes, and dugongs—lack large brains or complex societies. Over 35–40 million years of proboscidean evolution, the encephalization quotient (EQ) rose ten-fold from 0.2 in Moeritherium to ~2.0–2.66 in extant elephants. Any cognitive resemblance to primates is therefore convergent evolution."
+          },
+          {
+            "heading": "Where They Converge: Society and Working Memory",
+            "body": "Just as in apes, fission-fusion sociality—where an elephant knows hundreds of individuals—and a precise prehensile organ (trunk versus hand) favored cognitive complexity. On standard memory and discrimination tasks elephants match primates, yet they stand out in working memory capacity: urine-moving tests show they simultaneously track at least 17 kin, and in quantity choices up to 12 items they show no accuracy drop on small ratios such as 6:5, unlike apes and human infants."
+          },
+          {
+            "heading": "Where They Diverge: Senses, Deception, and Vocal Learning",
+            "body": "The elephant cognitive profile also differs sharply from primates. First, primates rely primarily on vision, whereas hearing and olfaction dominate in elephants (their color vision is dichromatic, reaching ~46 m in bright light). Second, tactical deception occurs across all primate taxa yet is unreported in wild elephants (only one ambiguous zoo report exists, Morris, 1986). Third, elephants demonstrate vocal imitation (Poole et al., 2005), an ability largely absent in non-human primates."
+          },
+          {
+            "heading": "Methodological Lesson: Naturalistic Tests Over Copies",
+            "body": "Byrne and Bates (2009) draw a central methodological lesson: straight copies of tests built for visually oriented monkeys and apes systematically underestimate elephants. When researchers replaced laboratory copies with ecologically valid tasks rooted in natural behavior—such as presenting scents or garment colors of distinct human ethnic groups in Amboseli—elephants revealed fine sub-classification within one species. Comparing elephants and primates reveals universal ecological laws of cognitive evolution independent of primate anatomy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-01",
+      "src_hash": "86433af224c8",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why are cognitive similarities between elephants and primates considered convergent evolution?",
+        "options": [
+          "Elephants evolved directly from ancient African arboreal monkeys in the Miocene",
+          "Elephants' closest Afrotheria relatives lack large brains or complex societies",
+          "Elephants and chimpanzees share habitats and taught cognitive skills to each other",
+          "Viral infections transferred intelligence genes directly from great apes to elephants"
+        ],
+        "explanation": "Elephants' closest relatives in Afrotheria (golden moles, tenrecs, dugongs, elephant-shrews) have neither large brains nor intricate societies, proving complex elephant cognition evolved independently.",
+        "option_notes": [
+          "Afrotheria is an ancient placental supercohort distant from the primate clade.",
+          null,
+          "Cognitive architecture evolved through natural selection rather than cross-species tutoring.",
+          "Afrotherian divergence reflects African continental isolation, not horizontal viral gene transfer."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-02",
+      "src_hash": "f3b2d5f05232",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the encephalization quotient (EQ) change from Eocene Moeritherium to extant elephants?",
+        "options": [
+          "It increased ten-fold from 0.2 in Moeritherium up to ~2.0–2.66 in modern elephants",
+          "It fell by half from 4.0 to 2.0 because tusks and skulls became too heavy",
+          "It stayed completely flat at 0.2 throughout forty million years of evolution",
+          "It appeared instantly at the human level of 7.5 during the Paleocene epoch"
+        ],
+        "explanation": "According to Shoshani (1996, 1998) and Kingdon (2013), proboscidean EQ increased roughly ten-fold over 35–40 million years from 0.2 in Moeritherium to ~2.0–2.66 in extant elephants.",
+        "option_notes": [
+          null,
+          "Relative brain size multiplied rather than shrank during proboscidean evolution.",
+          "A sustained ten-fold rise in EQ is a hallmark trend of Proboscidea.",
+          "Humans have an EQ near 7.5, whereas early proboscideans like Moeritherium had an EQ of 0.2."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-03",
+      "src_hash": "649bb51286a5",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "In which cognitive domain do elephants appear to exceed typical ape and human infant limits?",
+        "options": [
+          "Visual discrimination of red and green shades across distances of one kilometer",
+          "Manufacturing complex multi-part tools from chipped stone and several twig types",
+          "Tactical deception of rivals, occurring twice as often as in wild chimpanzees",
+          "Working memory capacity: tracking ≥17 kin and judging up to 12 items reliably"
+        ],
+        "explanation": "Byrne and Bates (2009) propose that monitoring extensive moving families drove an unusually large working memory (tracking ≥17 kin and comparing up to 12 items without magnitude effects).",
+        "option_notes": [
+          "Elephants are dichromats (like human deuteranopes) with ~46 m range in bright light.",
+          "Elephant tool modification is simpler than that of chimpanzees or New Caledonian crows.",
+          "Tactical deception has not been reported at all among wild elephants.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-04",
+      "src_hash": "383480a43f23",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does tactical deception differ between primate societies and wild elephant populations?",
+        "options": [
+          "Elephants give false alarm calls ten times more often than vervets or baboons",
+          "Deception occurs across all primate taxa, yet is unreported in wild elephants",
+          "Deception is completely absent in both great apes and African savanna elephants",
+          "Wild elephants routinely hide water holes by pretending to sleep near bushes"
+        ],
+        "explanation": "While deception appears in all primate taxa and scales with neocortex size, researchers report zero deception in wild elephants (and only one ambiguous zoo case, Morris, 1986).",
+        "option_notes": [
+          "Extensive social networks likely make tactical deception counterproductive in elephants.",
+          null,
+          "Tactical deception is well documented in monkeys and especially great apes.",
+          "No such deceptive hiding of resources has been reported in wild elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-05",
+      "src_hash": "8a9bfc911b09",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which sensory and communicative profile sets elephants apart from non-human primates?",
+        "options": [
+          "Hearing and olfaction dominate, paired with a rare capacity for vocal imitation",
+          "Sharp stereo vision dominates completely, and they never copy novel sounds",
+          "Non-human primates freely mimic truck engines while elephants only bark",
+          "Elephants lack olfactory bulbs entirely and communicate only via eyelid blinks"
+        ],
+        "explanation": "Unlike visually driven primates, elephants rely foremost on hearing and smell, and also exhibit vocal imitation (Poole et al., 2005), an ability largely lacking in non-human primates.",
+        "option_notes": [
+          null,
+          "Vision is secondary to hearing and olfaction, and vocal learning is documented.",
+          "It was Tsavo elephant orphans (Poole et al., 2005) that imitated distant truck sounds.",
+          "Elephants possess huge olfactory bulbs and large auditory/olfactory brain regions."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-10-06",
+      "src_hash": "4a1e63babf3a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What central methodological conclusion do Byrne and Bates (2009) draw from comparing elephants and primates?",
+        "options": [
+          "Elephants must be tested strictly on the same picture touchscreens as macaques",
+          "Elephants lack intelligence because they trail chimpanzees on trap-tube tasks",
+          "Tests rooted in natural behavior (sound, scent) outperform primate test copies",
+          "Studying elephant minds is pointless because their brains match rodent brains"
+        ],
+        "explanation": "Straight copies of primate visual tasks undervalue elephant cognition; ecologically valid designs based on natural auditory and olfactory behaviors reveal true abilities and evolutionary laws of mind.",
+        "option_notes": [
+          "Direct visual copies overlook the elephant's primary sensory modalities.",
+          "Naturalistic tasks revealed sophisticated social, spatial, and numerical skills.",
+          null,
+          "As independent Afrotherians, elephants provide a vital test of convergent intelligence."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-7-9",
+      "src_hash": "0e6ad975218f",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Island Dwarfs: Elephants in Reverse",
+        "cards": [
+          {
+            "heading": "Ocean Swimmers and the Island Rule",
+            "body": "Modern elephants are strong swimmers, and their extinct relatives repeatedly crossed sea barriers or used land bridges to reach islands. Once isolated, large mammals follow the island rule: giants shrink dramatically. Insular dwarfism evolved independently multiple times in both Elephantidae and Stegodontidae. On several islands—such as Crete, Sicily, and Malta—proboscideans colonized more than once, and the dwarfing process repeated itself across successive waves."
+          },
+          {
+            "heading": "Mediterranean, Flores, and California",
+            "body": "The smallest forms lived on Sicily and Malta: Elephas falconeri reached at most 90 centimeters at the shoulder and had a neotenic skull with an enlarged braincase. Similarly sized E. cypriotes inhabited Cyprus, dwarf palaeoloxodonts lived on Crete and Tilos, and Sardinia hosted the only Mediterranean dwarf from the mammoth lineage, Mammuthus lamarmorae. In Southeast Asia (Flores, Timor, Sulawesi, Mindanao), Stegodon species shrank. On California's Santa Rosa Island, Mammuthus exilis stood 1.5 meters tall and weighed 0.2 to 2 metric tons, versus 5 to 15 metric tons in mainland M. columbi."
+          },
+          {
+            "heading": "Why a Giant Shrinks",
+            "body": "On mainlands, massive size deters predators, but on islands lacking large carnivores that advantage disappears. Under limited resources, small size offers three benefits: lower food demand, greater agility on rugged terrain, and smaller home ranges. Skeletal studies of California's M. exilis revealed a more flexed limb posture suited for agile movement. Bone proportions also ruled out achondroplasia: dwarfing arose through stunted growth, developmental shifts (progenesis), and progressive natural selection for smaller body size."
+          },
+          {
+            "heading": "A Fragile Ending: Human Arrival",
+            "body": "Insular dwarf elephants and stegodons thrived for millennia until humans arrived. With low reproductive rates and no evolved fear of large predators, these animals were easy prey for Paleolithic hunters. On Flores in Indonesia, layers with dwarf Stegodon and giant tortoise Geochelone are succeeded by deposits containing stone tools, where human arrival accelerated their extinction. On Cyprus, human cultural remains roughly 10,000 years old similarly coincide with the disappearance of dwarf island hippopotamuses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-01",
+      "src_hash": "65b6154b3de4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did fossil layers of differently aged dwarf elephants on Crete, Sicily, and Malta demonstrate?",
+        "options": [
+          "Elephants colonized these islands multiple times and dwarfed repeatedly",
+          "Island dwarfs swam back to the mainland and regrew into giants",
+          "All Mediterranean dwarfs descended from a single ancestor from Cyprus",
+          "Insular dwarfism appeared instantly in one generation after a storm"
+        ],
+        "explanation": "Biostratigraphy and morphology show that elephants reached Crete, Sicily, and Malta in multiple waves, each undergoing dwarfing anew.",
+        "option_notes": [
+          null,
+          "There is no fossil evidence of Mediterranean dwarf elephants returning to the mainland.",
+          "Colonizations came from the mainland in separate waves, and Sardinia's dwarf belonged to the mammoth line.",
+          "Size reduction resulted from sustained selection and developmental shifts, not a single-generation event."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-02",
+      "src_hash": "e7837ff5a118",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What maximum shoulder height did the smallest elephants of Sicily and Malta (Elephas falconeri) reach?",
+        "options": [
+          "About 2.2 meters — roughly the size of an Indian rhinoceros",
+          "At most 90 centimeters — under one meter at the shoulder",
+          "About 1.5 meters — matching the California dwarf mammoth",
+          "At most 40 centimeters — roughly the size of a house cat"
+        ],
+        "explanation": "Adult E. falconeri from Sicily and Malta stood at most 90 cm at the shoulder, making them among the smallest elephants ever known.",
+        "option_notes": [
+          "Heights above 2 meters belong to larger mainland or less-dwarfed forms.",
+          null,
+          "A 1.5-meter shoulder height matches California's Mammuthus exilis, not E. falconeri.",
+          "No 40-cm elephants existed; the smallest adult E. falconeri reached around 90 cm."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-03",
+      "src_hash": "f72cd9d584aa",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What makes Sardinia's Mammuthus lamarmorae unique among Mediterranean island elephants?",
+        "options": [
+          "It was the only Mediterranean dwarf belonging to the mammoth lineage",
+          "It kept a giant 4-meter stature despite long island isolation",
+          "It was the closest relative of Southeast Asian stegodons",
+          "It survived human arrival and lasted into the Bronze Age"
+        ],
+        "explanation": "While most Mediterranean dwarf elephants belonged to the palaeoloxodontine group, Sardinia's M. lamarmorae came from the mammoth lineage.",
+        "option_notes": [
+          null,
+          "Like other insular forms, M. lamarmorae was a dwarfed endemic species.",
+          "Stegodons produced island dwarfs in Southeast Asia, not in the Mediterranean.",
+          "Late Pleistocene-to-early Holocene survival in the Mediterranean is documented on Tilos, not Sardinia."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-04",
+      "src_hash": "737ca272cb50",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did California's Mammuthus exilis on Santa Rosa Island compare in mass and height to its ancestor M. columbi?",
+        "options": [
+          "Mass fell from 5–15 tons to 3–4 tons, with a 2.8-meter height",
+          "Mass rose to 20 tons, while shoulder height stayed near 4 meters",
+          "Mass fell from 5–15 tons to 0.2–2 tons, with a 1.5-meter height",
+          "Mass dropped exactly by half while keeping the same height"
+        ],
+        "explanation": "Adult M. exilis weighed between 200 kg and 2 metric tons at 1.5 meters tall, compared with 5 to 15 metric tons in mainland M. columbi.",
+        "option_notes": [
+          "3–4 tons and 2.8 meters are far too large; M. exilis was much shorter and lighter.",
+          "On islands, proboscideans shrank rather than growing to 20 tons.",
+          null,
+          "At 1.5 meters tall, mass dropped many-fold (from 5–15 tons to 0.2–2 tons), not merely by half."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-05",
+      "src_hash": "176b5debcf00",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which evolutionary mechanism explains size reduction in insular dwarf mammoths?",
+        "options": [
+          "A single dominant achondroplasia mutation in limb bones",
+          "Random degeneration caused by inbreeding within small herds",
+          "Bone disease triggered by calcium-poor island vegetation",
+          "Stunted growth, timing shifts, and selection for small size"
+        ],
+        "explanation": "Limb bone shapes in M. exilis rule out achondroplasia and point to paedomorphic heterochrony (progenesis) combined with selection for small size.",
+        "option_notes": [
+          "Analysis of individual limb bone shapes explicitly ruled out achondroplasia.",
+          "Inbreeding does not explain adaptive shifts in limb posture and agility.",
+          "Dwarfism was a stable adaptation to limited resources, not a calcium-deficiency disorder.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-9-06",
+      "src_hash": "84a93af557ef",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did human arrival on islands such as Flores accelerate the extinction of dwarf stegodons and elephants?",
+        "options": [
+          "They had low reproductive rates and were easy prey for hunters",
+          "They could not swim and drowned trying to flee coastal camps",
+          "Humans cleared mangrove forests where dwarf elephants laid eggs",
+          "Human-introduced rodents outcompeted stegodons within two years"
+        ],
+        "explanation": "With slow reproduction and no experience with major predators, insular dwarf proboscideans were vulnerable to Paleolithic hunters.",
+        "option_notes": [
+          null,
+          "Elephants are strong swimmers—that is how their ancestors colonized the islands in the first place.",
+          "Elephants and stegodons are viviparous mammals, and mangroves were not their sole habitat.",
+          "Giant rats on Flores sustained human hunter-gatherers rather than outcompeting stegodons."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-8-4",
+      "src_hash": "ee726ee990ee",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Gorongosa: War, Survival, and Tusklessness",
+        "cards": [
+          {
+            "heading": "Civil War Collapse and Asymmetric Recovery",
+            "body": "Before Mozambique's civil war (1977–1992), Gorongosa National Park held roughly 2,200 elephants, and total biomass across nine large herbivores exceeded 9,000 kg/km². Over 90% of elephants were killed during the conflict, leaving only 108 counted in a 1994 aerial survey. Under restoration protection starting in 2004, the herd grew ~9% annually through 2007 and ~7% thereafter. Yet community structure shifted sharply: by 2018, waterbuck (>55,000 individuals) made up >74% of biomass, while elephants, hippos, and buffalo fell from 89% to 23%."
+          },
+          {
+            "heading": "Tuskless Females: Selection and Genetics",
+            "body": "Selective killing for ivory reshaped Gorongosa's demography and appearance: females dominate age classes over 35, and no males older than 50 remain. Prior to the war, 18.5% (~19%) of adult females were tuskless, whereas among older war survivors tusklessness jumped to 62% (31% two-tusked, 8% one-tusked), and 42% among war-born cohorts. Across first- and second-generation postwar daughters, tusklessness stays elevated at 33–35%, consistent with an X-linked dominant trait that is lethal to males in utero."
+          },
+          {
+            "heading": "Branco's Experiment: Beehive Fences on the Pungue",
+            "body": "The Pungue River forms Gorongosa's southern border with a 5,333-km² buffer zone housing ~200,000 people. In 2017, Branco et al. (2019) tested 13 fences across 18 river crossings used by 12 GPS-collared bulls. Beehive fences (reaching 94% hive occupancy within 7 weeks) reduced the odds of elephants exiting the Park by 95%, compared with 80% for chili fences. One 15-hive fence produces 150–210 kg of honey and $150–315 annually—2 to 4 times Mozambique's minimum annual wage."
+          },
+          {
+            "heading": "Hybrid Fence Paradox and Barrier Limits",
+            "body": "Contrary to expectations, combined 'spicy beehive' fences underperformed plain beehive fences: heavy chili-oil cotton strips could not be pulled taut between suspended hives, sagged, and let elephants step over. Moreover, blocking selected crossings doubled traffic at unfenced gaps (from 3.3 to 6.7 crossings), although total crossings across the study stretch fell by over half (67 to 32). As Shaffer et al. (2019) note, elephants quickly habituate to harmless deterrents and break electric wires using non-conductive tusks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-01",
+      "src_hash": "14c7a85c0f6e",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did 'asymmetric recovery' manifest in Gorongosa's large-herbivore community after the 1977–1992 civil war?",
+        "options": [
+          "Elephants and buffalo recovered within five years while small antelopes went extinct",
+          "Waterbuck drove biomass recovery (>74%), while elephants, hippos, and buffalo fell from 89% to 23%",
+          "The park was restocked with Asian elephants because all local African elephants died",
+          "Total herbivore numbers stayed at zero despite restoration protection beginning in 2004"
+        ],
+        "explanation": "Stalmans et al. (2019) showed total biomass rebounded rapidly via mid-sized antelopes (waterbuck >55,000 accounted for >74% of biomass in 2018), whereas elephants, hippos, and buffalo dropped from 89% of pre-war biomass to 23%.",
+        "option_notes": [
+          "In reality, mid-sized antelopes rebounded fastest while mega-herbivores lagged behind.",
+          null,
+          "Gorongosa's recovery came from natural growth of surviving African savanna elephants.",
+          "Total large-herbivore biomass recovered substantially, though species composition shifted."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-02",
+      "src_hash": "6f9fc765c564",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "At what rate did Gorongosa's elephants grow postwar, and what demographic scar persists in older classes?",
+        "options": [
+          "Under 1% per year as females died out; only old males survived past age 35",
+          "At 25% per year driven by mass translocations from Kenya and Botswana after 1994",
+          "Declining by 9% per year due to drought, leaving zero adult elephants in the park",
+          "~9% growth (to 2007) and ~7% after; females dominate >35 yr and no bulls >50 yr remain"
+        ],
+        "explanation": "Individual registration (Poole & Granli, 2022) revealed ~9% annual growth in 1994–2007 and ~7% thereafter, yet adults over 35 remain heavily female-biased with zero males over 50.",
+        "option_notes": [
+          "Ivory poaching selectively removed large tusked bulls, skewing older classes toward females.",
+          "No elephants were translocated into Gorongosa; growth came from surviving residents.",
+          "Favorable forage and protection supported rapid reproduction and low calf mortality.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-03",
+      "src_hash": "2430b8f11093",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did tusklessness surge among Gorongosa females after the war, and why is it almost absent in males?",
+        "options": [
+          "Ivory selection raised rates to 62% (33–35% in daughters); an X-linked trait kills males in utero",
+          "Calves lost tusks from low grass calcium, while males regrew tusks by age ten",
+          "Park rangers sawed off all newborn females' tusks to protect them from poachers",
+          "Tusklessness sits on the Y chromosome and passes strictly from fathers to daughters"
+        ],
+        "explanation": "Poaching pushed female tusklessness from 18.5% pre-war to 62% among older survivors and 33–35% in postwar daughters, matching an X-linked dominant male-lethal trait.",
+        "option_notes": [
+          null,
+          "Persistence at 33–35% across postwar daughters reflects heritable genetic selection.",
+          "Tusklessness in Gorongosa is congenital rather than caused by tusk trimming.",
+          "Males have only one X chromosome, so carrying the dominant variant is lethal before birth."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-04",
+      "src_hash": "77a3a616b1e4",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did beehive fences achieve in Branco et al.'s (2019) experiment along Gorongosa's Pungue River?",
+        "options": [
+          "Bees abandoned all hives in one week and elephants raided crops three times more often",
+          "Hives performed worse than blank wooden boards and caused pure financial losses",
+          "Cut exit odds by 95% (94% hive occupancy) and generated $150–315/yr from honey",
+          "Halted every elephant crossing along the entire Pungue River without building fences"
+        ],
+        "explanation": "Beehive fences at key crossings reached 94% occupancy in 7 weeks, cut river-crossing odds by 95% (vs 80% for chili), and yielded 150–210 kg of honey worth $150–315/yr (2–4x minimum wage).",
+        "option_notes": [
+          "Proximity to the Pungue River helped achieve 94% hive occupancy within 7 weeks.",
+          "Beehive fences outperformed controls and created substantial honey income.",
+          null,
+          "Discontinuous fences were placed selectively at 13 key crossings rather than along the entire border."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-05",
+      "src_hash": "b6bf8293eded",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did combined 'spicy beehive' fences underperform plain beehive fences in Branco's experiment?",
+        "options": [
+          "Chili scent attracted elephants like salt licks and made them smash the hives",
+          "Heavy chili ropes could not be pulled taut between hives, sagged, and let elephants step over",
+          "Bees died from chili exposure on day one, turning hives into empty control boxes",
+          "Local villagers dismantled the combined fences for firewood before testing began"
+        ],
+        "explanation": "Camera traps showed the heavy chili-soaked cotton and sisal ropes had to be left looser to avoid pulling hanging hives sideways, allowing elephants to step over them.",
+        "option_notes": [
+          "Chili alone still cut crossing odds by 80%; the flaw was mechanical rope sag.",
+          null,
+          "The drop in performance came from rope weight and slack, not bee mortality.",
+          "Six salaried local monitors maintained the fences daily throughout the trial."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-4-06",
+      "src_hash": "db8dbcf8b8bc",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What barrier limitations were revealed by Gorongosa data and Shaffer et al.'s (2019) review?",
+        "options": [
+          "A wooden decoy or flashlight guarantees 100% protection forever without habituation",
+          "Electric fences permanently repel bulls because tusks conduct high-voltage current",
+          "Partial fencing stops all movement and forces elephants to fast for an entire year",
+          "Elephants shift to unfenced gaps (3.3 to 6.7), habituate to decoys, and break wires with tusks"
+        ],
+        "explanation": "Blocking some crossings doubled traffic at unfenced gaps (3.3 to 6.7, though total crossings fell 67 to 32); elephants also habituate to harmless deterrents and use non-conductive tusks to break electric wires.",
+        "option_notes": [
+          "Elephants rapidly habituate to harmless visual, acoustic, and decoy methods.",
+          "Tusks do not conduct electricity, enabling elephants to snap electric fence wires.",
+          "Partial barriers shifted some crossing pressure onto remaining unobstructed gaps.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-8-5",
+      "src_hash": "bbb2a57ea916",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Maasai Mara: People and Elephants on the Edge",
+        "cards": [
+          {
+            "heading": "Conflict in Trans Mara: Direct and Hidden Costs",
+            "body": "In Trans Mara District (2,900 km², home to ~300 resident and >3,000 transient elephants), conflict hurts far more than crops. Nyumba et al. (2020) surveyed 367 households across 26 sub-locations using propensity score matching across eight wellbeing indicators. Matched households showed significant declines in 4 indicators (asset ownership dropped to 48.43 vs 58.70) plus 'natural curfews' disrupting school attendance and social life. Yet access to services (ASI) rose (55.95 vs 47.08) thanks to tourism-driven roads."
+          },
+          {
+            "heading": "49 GPS Elephants in the Mara and the Landscape of Fear",
+            "body": "Wall et al. (2024) analyzed GPS data from 49 elephants (out of 58 collared in 2011–2022) across the Greater Mara Ecosystem (2,595 elephants) in three zones: Maasai Mara National Reserve (1,500 km²), community conservancies (1,394 km²), and unprotected lands. Everywhere, elephants avoided steep slopes and sought drainages. Outside the Reserve, however, they shifted sharply—strongly selecting dense canopy (>70% cover) and avoiding open grasslands (<20% cover) with livestock, losing behavioral plasticity in a 'landscape of fear.'"
+          },
+          {
+            "heading": "Mara Corridors and Conservancy Trade-Offs",
+            "body": "Rapidly expanding land-tenure fencing and agriculture (already 9.7% of the study area) in the Greater Mara are incompatible with healthy elephant ranging: zero connectivity with the Mau forest appeared over 11 years, though cross-border movements to Tanzania and the threatened Loita and Nyekweri forests continue. Community conservancies blend photo-tourism with regulated livestock grazing, generating revenue while buffering the Reserve, yet rely on keeping corridors open to prevent isolation and water competition (Wall et al., 2024; Shaffer et al., 2019)."
+          },
+          {
+            "heading": "From Beehives and Unpalatable Crops to Insurance",
+            "body": "Shaffer et al.'s (2019) review shows acoustic and light deterrents lose efficacy as elephants habituate, while translocation often ends in homing or mortality. State crop-compensation schemes frequently fail due to bureaucracy, corruption, and ignored hidden costs. Durable portfolios combine beehive fences yielding honey income, unpalatable buffer crops (mint, ginger, citrus), targeted 'consolation' livestock payments (15,000 KES per cow and 5,000 per sheep/goat in Amboseli), community loss insurance, and landscape-level water planning."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-01",
+      "src_hash": "24a314732a61",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Nyumba et al.'s (2020) empirical study reveal about how HEC affects human wellbeing in Trans Mara?",
+        "options": [
+          "Conflict affects only crop yields and has zero impact on schooling or social interaction",
+          "All eight wellbeing indicators scored higher for conflict-affected families via tourism",
+          "4 indices fell (assets 48.43 vs 58.70) plus school curfews, while service access rose",
+          "Conflict-hit households abandoned all livestock and moved inside the National Reserve"
+        ],
+        "explanation": "Propensity score matching across 367 households showed negative impacts on 4 of 8 indicators (wealth, satisfaction, education, social interaction via 'natural curfews'), alongside improved access to services (55.95 vs 47.08) from tourism roads.",
+        "option_notes": [
+          "Elephants near roads impose curfews that disrupt school attendance and community life.",
+          "Positive matched impact occurred only for access to services (ASI), not all eight indicators.",
+          null,
+          "Residents remain agro-pastoralists on communal lands outside the protected Reserve."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-02",
+      "src_hash": "53163989218f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did 49 GPS-tracked Mara elephants alter habitat selection outside the Reserve on unprotected lands (Wall et al., 2024)?",
+        "options": [
+          "Stronger selection for dense canopy (>70%), avoidance of open cover (<20%), lower plasticity",
+          "Elephants stopped seeking water and preferred steep mountain slopes over river valleys",
+          "Outside the Reserve, elephants grazed open pastures by day and ignored forest cover",
+          "Resource selection was identical across all three zones regardless of protection status"
+        ],
+        "explanation": "While slope avoidance and drainage selection held across zones, elephants in unprotected lands and conservancies strongly preferred >70% canopy cover and avoided <20% open grasslands with livestock, exhibiting reduced behavioral plasticity.",
+        "option_notes": [
+          null,
+          "Slope avoidance and drainage selection remained consistent across all three management zones.",
+          "Open grasslands (<20% cover) with livestock drew the strongest avoidance outside the Reserve.",
+          "Land-use management significantly altered selection for vegetative and anthropogenic features."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-03",
+      "src_hash": "bcd3b86c583a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did 11 years of GPS tracking in the Greater Mara reveal about movement corridors and fencing threats?",
+        "options": [
+          "New fences helped elephants open mountain corridors and doubled trips to the Mau forest",
+          "Croplands cover 90% of the Reserve, forcing elephants to eat maize exclusively",
+          "Agriculture (9.7%) has no effect on movements as long as photo-tourism continues inside",
+          "Fencing and farming (9.7%) break connectivity: zero Mau link in 11 yrs; Loita/Nyekweri at risk"
+        ],
+        "explanation": "Wall et al. (2024) warn that surging fences and agriculture (9.7% of the study area) threaten movement: zero connectivity with Mau forest appeared over 11 years, while Loita and Nyekweri forest corridors are endangered.",
+        "option_notes": [
+          "Over 11 years (2011–2022), no evidence of movement between Mara and Mau forest was detected.",
+          "Agriculture covered 9.7% of the study area outside the Reserve and was avoided on average.",
+          "Corridor fragmentation outside the Reserve directly threatens species-level ranging needs.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-04",
+      "src_hash": "6e39840aecfd",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What is the central trade-off of community wildlife conservancies (1,394 km²) buffering the Maasai Mara Reserve?",
+        "options": [
+          "Evicting all local residents and banning cattle behind a solid concrete perimeter wall",
+          "Pairing tourism with regulated grazing yields community income but requires open borders",
+          "Allowing unlimited plowing and elephant hunting inside conservancies in exchange for taxes",
+          "Converting all conservancy rangelands into industrial mining sites"
+        ],
+        "explanation": "Conservancies combine photo-tourism with regulated livestock grazing, providing community income and intermediate habitat protection, but depend on preserving open movement corridors.",
+        "option_notes": [
+          "Community-based conservation relies on land-sharing rather than fortress exclusion.",
+          null,
+          "Agriculture and elephant hunting are excluded from the conservancy model.",
+          "Conservancy economies rely on wildlife tourism alongside pastoralism."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-05",
+      "src_hash": "362dceee9667",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do direct crop-compensation schemes often fail, and which economic tools prove more sustainable?",
+        "options": [
+          "Bureaucracy and corruption stall payouts; beehives, unpalatable crops, insurance, consolation work",
+          "Farmers refuse cash payments due to cultural taboos against handling money",
+          "Governments always pay ten times market crop value on the exact day of a raid",
+          "Planting sugarcane around fields naturally repels all elephants without fences"
+        ],
+        "explanation": "Shaffer et al. (2019) note compensation schemes suffer from corruption, delays, and ignored hidden costs; durable portfolios pair honey-producing beehives, unpalatable crops (mint, ginger, citrus), consolation payouts, and community insurance.",
+        "option_notes": [
+          null,
+          "Mistrust stems from opaque damage assessments and inadequate payouts, not cash taboos.",
+          "Compensation rarely covers transaction costs or psychosocial wellbeing losses.",
+          "Sugarcane attracts elephants; repellent buffers use crops like ginger, mint, or citrus."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-5-06",
+      "src_hash": "f4cc98bea884",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Shaffer et al.'s (2019) conceptual model, what is the core flaw of deterrents and translocation?",
+        "options": [
+          "Translocation ensures elephants forget their home range and never return to farms",
+          "Carbide cannons and spotlights solve root drivers by creating dry-season water holes",
+          "Both treat symptoms (habituation, homing/mortality); landscape water and corridor plans work",
+          "The only systemic solution is culling every adult bull along reserve boundaries"
+        ],
+        "explanation": "Shaffer et al. (2019) argue deterrents and translocation only address symptoms—elephants habituate or home back with high mortality—whereas coupled natural-human planning secures water and ecological corridors for both species.",
+        "option_notes": [
+          "Studies (e.g., Fernando et al., 2012) show translocated elephants frequently return and suffer high mortality.",
+          "Noise and light deterrents lose effectiveness over time and do not resolve resource competition.",
+          null,
+          "Culling is ethically contested and fails to resolve habitat fragmentation."
+        ]
+      }
     }
   ]
 }

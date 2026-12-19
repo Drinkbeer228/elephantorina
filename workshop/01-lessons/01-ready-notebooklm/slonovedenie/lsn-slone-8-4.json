@@ -5,7 +5,7 @@
     "title": "Горонгоса: война, выживание и безбивневость",
     "review": {
       "status": "draft",
-      "notes": "Волна 5, этап 8 (охрана). Собран из poole-2022-gorongosa, stalmans-2019-gorongosa, branco-2020-hec (в издании Conservation Letters 2019), shaffer-2019-hec. Примечание: загруженный в блокнот источник Pečnerová/Gonçalves 2026 посвящён популяционной геномике 232 слонов, а не пчелиным изгородям и 69% блокировок, поэтому данные по экспериментальным барьерам взяты строго из Branco et al. (2019)."
+      "notes": "Волна 5, этап 8 (охрана). Собран из poole-2022-gorongosa, stalmans-2019-gorongosa, branco-2019-hec, shaffer-2019-hec. Примечание: загруженный в блокнот источник Pečnerová/Gonçalves 2026 посвящён популяционной геномике 232 слонов, а не пчелиным изгородям и 69% блокировок, поэтому данные по экспериментальным барьерам взяты строго из Branco et al. (2019)."
     },
     "intro_cards": [
       {
@@ -28,7 +28,7 @@
     "source_ids": [
       "src:conservation/poole-2022-gorongosa",
       "src:conservation/stalmans-2019-gorongosa",
-      "src:conservation/branco-2020-hec",
+      "src:conservation/branco-2019-hec",
       "src:conservation/shaffer-2019-hec"
     ],
     "exercise_ids": [
@@ -215,7 +215,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:conservation/branco-2020-hec",
+          "source_id": "src:conservation/branco-2019-hec",
           "basis": "full_text",
           "evidence_note": "Abstract & Discussion: beehive fences reduced crossing odds by 95%, chili by 80%; 94% hive occupancy in 7 weeks; 15 hives yield 150–210 kg honey ($150–315/yr, 2–4x min wage)",
           "verified": false
@@ -254,7 +254,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:conservation/branco-2020-hec",
+          "source_id": "src:conservation/branco-2019-hec",
           "basis": "full_text",
           "evidence_note": "Discussion: spicy beehive fences less consistent because heavier cotton/sisal chili ropes sagged when left looser between hives, allowing elephants to step over",
           "verified": false
@@ -293,7 +293,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:conservation/branco-2020-hec",
+          "source_id": "src:conservation/branco-2019-hec",
           "basis": "full_text",
           "evidence_note": "Results & Discussion: unfenced crossings doubled from 3.3 to 6.7, total crossings fell >50% (67 to 32); habituation to harmless controls",
           "verified": false
