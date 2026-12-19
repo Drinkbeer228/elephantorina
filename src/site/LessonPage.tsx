@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CaseDecision, Exercise, IntroCard, SingleChoice, SortExercise, Term } from '../content-model/types';
 import { buildSortDemoRuntime } from '../content-model/sortDemoFixture';
 import { shownStatus, type ShownStatus } from '../content-model/status';
@@ -20,7 +20,7 @@ import { computeNewlyUnlockedNodeIds, enqueueUnlockedNodes } from './nodeUnlock'
 
 interface Opt { text: string; correct: boolean; note?: string | null }
 interface Item {
-  key: string; kind: 'choice' | 'case' | 'term'; title?: string; prompt: string; opts: Opt[]; explanation: string; ex?: Exercise; status: ShownStatus; exId?: string; tstatus?: ShownStatus; translated: boolean;
+  key: string; kind: 'choice' | 'case' | 'term'; title?: string; subject?: { name: string; age?: number; role?: string }; prompt: string; opts: Opt[]; explanation: string; ex?: Exercise; status: ShownStatus; exId?: string; tstatus?: ShownStatus; translated: boolean;
 }
 type SortLoc = Loc<Extract<LocExercise, { kind: 'sort' }>>;
 interface StepResult { ok: boolean; earned?: number; possible?: number }
@@ -43,7 +43,7 @@ function toItem(e: SingleChoice | CaseDecision, attempt: number, ov: CourseOverl
   const lt = loc.text as Extract<typeof loc.text, { kind: 'case' }>;
   const ce = e as CaseDecision;
   const order = optionOrder(e.id, lt.options.length, attempt);
-  return { ...base, kind: 'case', title: lt.title, prompt: lt.situation, explanation: '', opts: order.map((i) => ({ text: lt.options[i].text, correct: ce.options[i].correct, note: lt.options[i].feedback })) };
+  return { ...base, kind: 'case', title: lt.title, subject: ce.subject, prompt: lt.situation, explanation: '', opts: order.map((i) => ({ text: lt.options[i].text, correct: ce.options[i].correct, note: lt.options[i].feedback })) };
 }
 
 function buildSteps(lesson: SiteLesson, course: SiteCourse, ov: CourseOverlay | null, lang: Lang, attemptOf: (id: string) => number, termPrompt: (t: string) => string, termExpl: (d: string) => string): Step[] {
@@ -432,16 +432,16 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
     return (
       <main className="lessonpad">{bar}{leaveBox}
         <div className="lesson step-anim" key={`card-${idx}`}>{head}
-          <div className="kind">{t('lesson.material')}</div>
+          <div className="ex-head"><span className="ex-kind">{t('lesson.material')}</span></div>
           {fallbackNote(cardTranslated)}
-          <div {...(ruShown && !cardTranslated ? { lang: 'ru' } : {})}>
+          <article className="card-stage" {...(ruShown && !cardTranslated ? { lang: 'ru' } : {})}>
             <h2>{step.card.heading}</h2>
             <Markup text={step.card.body} />
             {step.card.images && <>
               <div className="cardpics">{step.card.images.map((p) => <figure key={p.file}><img src={`${import.meta.env.BASE_URL}${p.file}`} alt={p.caption} loading="lazy" decoding="async" /><figcaption>{p.caption}</figcaption></figure>)}</div>
               <p className="mut small">{t('lesson.aiDrawings')}</p>
             </>}
-          </div>
+          </article>
           <div className="cardfoot"><div className="row tight"><StatusBadge status={lesson.status} small />{cardTranslated && loc.tstatus && <TransBadge status={loc.tstatus} small />} <span className="mut small">{lesson.status === 'draft' ? t('lesson.cardDraft') : t('lesson.cardChecked')}</span></div>
             {lesson.source_ids.length > 0 && <div className="small">{t('lesson.sources')} {lesson.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div>}</div>
         </div>
@@ -460,7 +460,13 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       <main className={`lessonpad${showTheory ? ' with-notes' : ''}`}>{bar}{leaveBox}
         <div className={`lesson-split${showTheory ? ' with-notes' : ''}`}>
           <div className="lesson step-anim" key={`flash-${idx}`}>
-            <div className="kind">{t('lesson.flash')}{step.retry ? ` · ${t('lesson.retryTag')}` : ''}</div>
+            {head}
+            <div className="ex-head row tight">
+              <span className="ex-kind">{t('lesson.flash')}</span>
+              {step.retry && <span className="ex-retry">{t('lesson.retryTag')}</span>}
+              <StatusBadge status={shownStatus(step.term.review)} small />
+              {step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}
+            </div>
             {fallbackNote(step.translated)}
             <button
               className={`flash${flip ? ' flip' : ''}`}
@@ -471,12 +477,17 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
               {...(ruShown && !step.translated ? { lang: 'ru' } : {})}
             >
               <span className="flash-inner">
-                <span className="flash-face fa">{step.text.term}</span>
-                <span className="flash-face fb">{step.text.definition}</span>
+                <span className="flash-face fa">
+                  <span className="flash-face-label">{t('lesson.pairsColTerm')}</span>
+                  <span className="flash-term">{step.text.term}</span>
+                </span>
+                <span className="flash-face fb">
+                  <span className="flash-face-label">{t('lesson.pairsColDef')}</span>
+                  <span className="flash-def">{step.text.definition}</span>
+                </span>
               </span>
             </button>
-            <p className="mut small center">{flip ? t('lesson.flashFlippedHint') : t('lesson.flashHint')}</p>
-            <div className="cardfoot"><div className="row tight"><StatusBadge status={shownStatus(step.term.review)} small />{step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}</div></div>
+            <p className="mut small center flash-hint">{flip ? t('lesson.flashFlippedHint') : t('lesson.flashHint')}</p>
           </div>
           {theoryPane}
         </div>
@@ -495,6 +506,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       <PairsStep
         key={`pairs-${idx}-${step.id}`}
         step={step}
+        head={head}
         bar={bar}
         leaveBox={leaveBox}
         theoryBox={theoryPane}
@@ -573,58 +585,38 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const check = () => { if (pick !== null) answerQuestion(it.opts[pick].correct, it, step.retry); };
   const skip = () => answerQuestion(false, it, step.retry);
   const attempts = getProgress().ex[it.key]?.n ?? 0;
-  const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : '';
   const mascotMsg = correct
     ? (run >= 3 ? t('lesson.mascotCombo', { n: run }) : (idx % 2 === 0 ? t('lesson.mascotGood1') : t('lesson.mascotGood2')))
     : t('lesson.mascotOops');
   return (
-    <main className={`lessonpad${checked ? ' checked' : ''}${showTheory ? ' with-notes' : ''}`}>{bar}{leaveBox}
-      <div className={`lesson-split${showTheory ? ' with-notes' : ''}`}>
-        <div className="lesson step-anim" key={`q-${idx}-${it.key}`}>
-          <div className="kind row tight">{[kindLabel, step.retry ? t('lesson.retryTag') : ''].filter(Boolean).map((x) => `${x} · `)}<StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
-          {fallbackNote(it.translated)}
-          <div {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
-            {it.kind === 'case' && <h2>{it.title}</h2>}
-            <div className="q">{it.prompt}</div>
-            <div role="radiogroup" aria-label={t('lesson.options')}>
-              {it.opts.map((o, i) => {
-                const cls = checked ? (o.correct ? 'ok' : pick === i ? 'bad' : '') : pick === i ? 'sel' : '';
-                return (
-                  <button key={i} role="radio" aria-checked={pick === i} className={`opt ${cls}`} disabled={checked} onClick={() => { playTap(); setPick(i); }}>
-                    <span className="opt-row">
-                      <span className="opt-key" aria-hidden="true">{i + 1}</span>
-                      <span className="opt-txt">{o.text}</span>
-                    </span>
-                    {checked && (pick === i || o.correct) && o.note && <span className="onote">{o.note}</span>}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-          {!checked && <p className="mut small kb-hint">{t('lesson.kbHint')}</p>}
-          {attempts > 1 && !checked && <p className="mut small">{t('lesson.seen', { n: attempts, times: tp('times', attempts) })}</p>}
-        </div>
-        {theoryPane}
-      </div>
-      {!checked ? (
-        <div className="checkbar"><div className="in checkrow"><button className="btn alt skip" onClick={skip}>{t('lesson.skip')}</button><button className="go" disabled={pick === null} onClick={check}>{t('lesson.check')}</button></div></div>
-      ) : (
-        <FeedbackBar
-          correct={correct}
-          item={it}
-          sources={sources}
-          mascotMsg={mascotMsg}
-          ruShown={ruShown}
-          buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
-          onNext={() => { playTap(); next(); }}
-        />
-      )}
-    </main>
+    <QuestionStepLayout
+      stepKey={`q-${idx}-${it.key}`}
+      head={head}
+      bar={bar}
+      leaveBox={leaveBox}
+      theoryPane={theoryPane}
+      withNotes={showTheory}
+      item={it}
+      retry={step.retry}
+      pick={pick}
+      checked={checked}
+      correct={correct}
+      attempts={attempts}
+      ruShown={ruShown}
+      sources={sources}
+      mascotMsg={mascotMsg}
+      buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
+      onPick={(i) => { playTap(); setPick(i); }}
+      onCheck={check}
+      onSkip={skip}
+      onNext={() => { playTap(); next(); }}
+    />
   );
 }
 
 function PairsStep({
   step,
+  head,
   bar,
   leaveBox,
   theoryBox,
@@ -634,6 +626,7 @@ function PairsStep({
   onSkip,
 }: {
   step: Extract<Step, { t: 'pairs' }>;
+  head: React.ReactNode;
   bar: React.ReactNode;
   leaveBox: React.ReactNode;
   theoryBox: React.ReactNode;
@@ -653,6 +646,7 @@ function PairsStep({
 
   const matchedSet = useMemo(() => new Set(matched), [matched]);
   const done = matched.length === step.pairs.length;
+  const pct = step.pairs.length > 0 ? Math.round((matched.length / step.pairs.length) * 100) : 0;
 
   useEffect(() => {
     if (!selLeft || !selRight) return;
@@ -685,49 +679,63 @@ function PairsStep({
     <main className={`lessonpad${withNotes ? ' with-notes' : ''}`}>{bar}{leaveBox}
       <div className={`lesson-split${withNotes ? ' with-notes' : ''}`}>
         <div className="lesson step-anim">
-        <div className="kind row tight">{t('lesson.kind.pairs')} · <StatusBadge status={step.status} small />{step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}</div>
-        {ruShown && !step.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
-        <div className="q">{t('lesson.pairsPrompt')}</div>
-        <p className="mut small">{t('lesson.pairsProgress', { done: matched.length, total: step.pairs.length })}</p>
-        <div className="pairs-grid" {...(ruShown && !step.translated ? { lang: 'ru' } : {})}>
-          <div className="pairs-col">
-            {leftList.map((p) => {
-              const isMatched = matchedSet.has(p.id);
-              const isSel = selLeft === p.id;
-              const isBad = badPair?.l === p.id;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  disabled={isMatched}
-                  className={`pair-btn term-side${isMatched ? ' ok' : ''}${isSel ? ' sel' : ''}${isBad ? ' bad' : ''}`}
-                  onClick={() => { playTap(); setBadPair(null); setSelLeft(isSel ? null : p.id); }}
-                >
-                  {p.term}
-                </button>
-              );
-            })}
+          {head}
+          <div className="ex-head row tight">
+            <span className="ex-kind">{t('lesson.kind.pairs')}</span>
+            <StatusBadge status={step.status} small />
+            {step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}
           </div>
-          <div className="pairs-col">
-            {rightList.map((p) => {
-              const isMatched = matchedSet.has(p.id);
-              const isSel = selRight === p.id;
-              const isBad = badPair?.r === p.id;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  disabled={isMatched}
-                  className={`pair-btn def-side${isMatched ? ' ok' : ''}${isSel ? ' sel' : ''}${isBad ? ' bad' : ''}`}
-                  onClick={() => { playTap(); setBadPair(null); setSelRight(isSel ? null : p.id); }}
-                >
-                  {p.definition}
-                </button>
-              );
-            })}
+          {ruShown && !step.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
+          <div className="q-stage">
+            <div className="q">{t('lesson.pairsPrompt')}</div>
+            <div className="pairs-progress-row">
+              <div className="pairs-track" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+              <span className="pairs-count tabnum">{t('lesson.pairsProgress', { done: matched.length, total: step.pairs.length })}</span>
+            </div>
           </div>
-        </div>
-        {badPair && <p className="pairs-err small">{t('lesson.pairsMistake')}</p>}
+          <div className="pairs-grid" {...(ruShown && !step.translated ? { lang: 'ru' } : {})}>
+            <div className="pairs-col">
+              <div className="pairs-col-head">{t('lesson.pairsColTerm')}</div>
+              {leftList.map((p) => {
+                const isMatched = matchedSet.has(p.id);
+                const isSel = selLeft === p.id;
+                const isBad = badPair?.l === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    disabled={isMatched}
+                    className={`pair-btn term-side${isMatched ? ' ok' : ''}${isSel ? ' sel' : ''}${isBad ? ' bad' : ''}`}
+                    onClick={() => { playTap(); setBadPair(null); setSelLeft(isSel ? null : p.id); }}
+                  >
+                    <span className="pair-text">{p.term}</span>
+                    {isMatched && <span className="pair-check" aria-hidden="true"><IconCheck size={14} /></span>}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="pairs-col">
+              <div className="pairs-col-head">{t('lesson.pairsColDef')}</div>
+              {rightList.map((p) => {
+                const isMatched = matchedSet.has(p.id);
+                const isSel = selRight === p.id;
+                const isBad = badPair?.r === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    disabled={isMatched}
+                    className={`pair-btn def-side${isMatched ? ' ok' : ''}${isSel ? ' sel' : ''}${isBad ? ' bad' : ''}`}
+                    onClick={() => { playTap(); setBadPair(null); setSelRight(isSel ? null : p.id); }}
+                  >
+                    <span className="pair-text">{p.definition}</span>
+                    {isMatched && <span className="pair-check" aria-hidden="true"><IconCheck size={14} /></span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          {badPair && <p className="pairs-err small" role="status">{t('lesson.pairsMistake')}</p>}
         </div>
         {theoryBox}
       </div>
@@ -986,50 +994,183 @@ function ReviewRunner({
 
   const it = entry.item;
   const correct = pick !== null && it.opts[pick].correct;
-  const kindLabel = it.kind === 'case' ? t('lesson.kind.case') : it.kind === 'term' ? t('lesson.kind.term') : '';
   const mascotMsg = correct
     ? (run >= 3 ? t('lesson.mascotCombo', { n: run }) : (idx % 2 === 0 ? t('lesson.mascotGood1') : t('lesson.mascotGood2')))
     : t('lesson.mascotOops');
   return (
-    <main className={`lessonpad${checked ? ' checked' : ''}`}>{bar}
-      <div className="lesson step-anim" key={`rv-${idx}-${it.key}`}>
-        <div className="mut small crumbs">{t('review.titleSession')}</div>
-        <div className="kind row tight">{[kindLabel, entry.retry ? t('lesson.retryTag') : ''].filter(Boolean).map((x) => `${x} · `)}<StatusBadge status={it.status} small />{it.translated && it.tstatus && <TransBadge status={it.tstatus} small />}</div>
-        {ruShown && !it.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
-        <div {...(ruShown && !it.translated ? { lang: 'ru' } : {})}>
-          {it.kind === 'case' && <h2>{it.title}</h2>}
-          <div className="q">{it.prompt}</div>
-          <div role="radiogroup" aria-label={t('lesson.options')}>
-            {it.opts.map((o, i) => {
-              const cls = checked ? (o.correct ? 'ok' : pick === i ? 'bad' : '') : pick === i ? 'sel' : '';
-              return (
-                <button key={i} role="radio" aria-checked={pick === i} className={`opt ${cls}`} disabled={checked} onClick={() => { playTap(); setPick(i); }}>
-                  <span className="opt-row">
-                    <span className="opt-key" aria-hidden="true">{i + 1}</span>
-                    <span className="opt-txt">{o.text}</span>
-                  </span>
-                  {checked && (pick === i || o.correct) && o.note && <span className="onote">{o.note}</span>}
-                </button>
-              );
-            })}
+    <QuestionStepLayout
+      stepKey={`rv-${idx}-${it.key}`}
+      head={<div className="mut small crumbs">{t('review.titleSession')}</div>}
+      bar={bar}
+      leaveBox={null}
+      theoryPane={null}
+      withNotes={false}
+      item={it}
+      retry={entry.retry}
+      pick={pick}
+      checked={checked}
+      correct={correct}
+      attempts={0}
+      ruShown={ruShown}
+      sources={sources}
+      mascotMsg={mascotMsg}
+      buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
+      onPick={(i) => { playTap(); setPick(i); }}
+      onCheck={() => { if (pick !== null) answer(it.opts[pick].correct); }}
+      onSkip={() => answer(false)}
+      onNext={() => { playTap(); next(); }}
+    />
+  );
+}
+
+function QuestionStepLayout({
+  stepKey,
+  head,
+  bar,
+  leaveBox,
+  theoryPane,
+  withNotes,
+  item,
+  retry,
+  pick,
+  checked,
+  correct,
+  attempts,
+  ruShown,
+  sources,
+  mascotMsg,
+  buttonLabel,
+  onPick,
+  onCheck,
+  onSkip,
+  onNext,
+}: {
+  stepKey: string;
+  head: React.ReactNode;
+  bar: React.ReactNode;
+  leaveBox: React.ReactNode;
+  theoryPane: React.ReactNode;
+  withNotes: boolean;
+  item: Item;
+  retry?: boolean;
+  pick: number | null;
+  checked: boolean;
+  correct: boolean;
+  attempts: number;
+  ruShown: boolean;
+  sources: Map<string, Manifest['sources'][number]>;
+  mascotMsg: string;
+  buttonLabel: string;
+  onPick: (i: number) => void;
+  onCheck: () => void;
+  onSkip: () => void;
+  onNext: () => void;
+}) {
+  const { t, tp, lang } = useT();
+  const [checkbarH, setCheckbarH] = useState(0);
+  const kindLabel = item.kind === 'case' ? t('lesson.kind.case') : item.kind === 'term' ? t('lesson.kind.term') : t('lesson.kind.choice');
+  const showSubject = item.kind === 'case' && item.subject && (lang === 'ru' || !item.translated);
+  const ruAttr = ruShown && !item.translated ? { lang: 'ru' as const } : {};
+  const padStyle = checked && checkbarH > 0 ? ({ paddingBottom: `${checkbarH + 30}px` } as const) : undefined;
+
+  return (
+    <main className={`lessonpad${checked ? ' checked' : ''}${withNotes ? ' with-notes' : ''}`} style={padStyle}>
+      {bar}
+      {leaveBox}
+      <div className={`lesson-split${withNotes ? ' with-notes' : ''}`}>
+        <div className="lesson step-anim" key={stepKey}>
+          {head}
+          <div className="ex-head row tight">
+            <span className={`ex-kind${item.kind === 'case' ? ' is-case' : ''}`}>{kindLabel}</span>
+            {retry && <span className="ex-retry">{t('lesson.retryTag')}</span>}
+            <StatusBadge status={item.status} small />
+            {item.translated && item.tstatus && <TransBadge status={item.tstatus} small />}
           </div>
+          {ruShown && !item.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
+
+          <div {...ruAttr}>
+            {item.kind === 'case' ? (
+              <>
+                <section className="case-card" aria-label={t('lesson.caseSituation')}>
+                  <div className="case-label">{t('lesson.caseSituation')}</div>
+                  {item.title && <h2 className="case-title">{item.title}</h2>}
+                  {showSubject && item.subject && (
+                    <div className="case-subject">
+                      <span className="case-subject-name">{item.subject.name}</span>
+                      {item.subject.role && <span className="case-subject-role">{item.subject.role}</span>}
+                    </div>
+                  )}
+                  <p className="case-text">{item.prompt}</p>
+                </section>
+                <div className="opt-group-label">{t('lesson.casePrompt')}</div>
+              </>
+            ) : (
+              <div className="q-stage">
+                <div className="q">{item.prompt}</div>
+              </div>
+            )}
+
+            <div className="opt-group" role="radiogroup" aria-label={t('lesson.options')}>
+              {item.opts.map((o, i) => {
+                const isPicked = pick === i;
+                const cls = checked
+                  ? (o.correct ? 'ok' : isPicked ? 'bad' : 'muted')
+                  : isPicked ? 'sel' : '';
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    role="radio"
+                    aria-checked={isPicked}
+                    className={`opt${cls ? ` ${cls}` : ''}`}
+                    disabled={checked}
+                    onClick={() => onPick(i)}
+                  >
+                    <span className="opt-row">
+                      <span className="opt-marker" aria-hidden="true">
+                        {checked && o.correct ? (
+                          <IconCheck size={15} />
+                        ) : checked && isPicked ? (
+                          <IconCross size={13} />
+                        ) : (
+                          <>
+                            <span className="opt-key-num">{i + 1}</span>
+                            <span className="opt-dot" />
+                          </>
+                        )}
+                      </span>
+                      <span className="opt-txt">{o.text}</span>
+                    </span>
+                    {checked && (isPicked || o.correct) && o.note && (
+                      <span className="onote">{o.note}</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {!checked && <p className="mut small kb-hint">{t('lesson.kbHint')}</p>}
+          {attempts > 1 && !checked && <p className="mut small opt-seen">{t('lesson.seen', { n: attempts, times: tp('times', attempts) })}</p>}
         </div>
-        {!checked && <p className="mut small kb-hint">{t('lesson.kbHint')}</p>}
+        {theoryPane}
       </div>
+
       {!checked ? (
         <div className="checkbar"><div className="in checkrow">
-          <button className="btn alt skip" type="button" onClick={() => answer(false)}>{t('lesson.skip')}</button>
-          <button className="go" type="button" disabled={pick === null} onClick={() => { if (pick !== null) answer(it.opts[pick].correct); }}>{t('lesson.check')}</button>
+          <button className="btn alt skip" type="button" onClick={onSkip}>{t('lesson.skip')}</button>
+          <button className="go" type="button" disabled={pick === null} onClick={onCheck}>{t('lesson.check')}</button>
         </div></div>
       ) : (
         <FeedbackBar
           correct={correct}
-          item={it}
+          item={item}
           sources={sources}
           mascotMsg={mascotMsg}
           ruShown={ruShown}
-          buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
-          onNext={() => { playTap(); next(); }}
+          buttonLabel={buttonLabel}
+          onNext={onNext}
+          onHeightChange={setCheckbarH}
         />
       )}
     </main>
@@ -1044,6 +1185,7 @@ function FeedbackBar({
   ruShown,
   buttonLabel,
   onNext,
+  onHeightChange,
 }: {
   correct: boolean;
   item: Item;
@@ -1052,27 +1194,54 @@ function FeedbackBar({
   ruShown: boolean;
   buttonLabel: string;
   onNext: () => void;
+  onHeightChange?: (h: number) => void;
 }) {
   const { t } = useT();
-  const rightOption = !correct ? item.opts.find((o) => o.correct)?.text : undefined;
+  const barRef = useRef<HTMLDivElement>(null);
+  const rightOpt = item.opts.find((o) => o.correct);
+  const rightOption = !correct ? rightOpt?.text : undefined;
+  // Пояснение всегда показываем открыто; для разборов случаев без общего explanation
+  // берём пояснение верного варианта, чтобы оно было сразу читаемым даже при прокрутке.
+  const visibleExplanation = item.explanation || (item.kind === 'case' && rightOpt?.note ? rightOpt.note : '');
+
+  useEffect(() => {
+    if (!onHeightChange || !barRef.current) return;
+    const el = barRef.current;
+    const update = () => onHeightChange(el.getBoundingClientRect().height);
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [onHeightChange, visibleExplanation, rightOption]);
+
   return (
-    <div className={`checkbar ${correct ? 'ok' : 'bad'}`} aria-live="polite">
+    <div ref={barRef} className={`checkbar ${correct ? 'ok' : 'bad'}`} aria-live="polite">
       <div className="in checkbar-feedback">
-        <div className="verdict">
-          <span className="verdict-circle" aria-hidden="true">
-            {correct ? <><StarBurst /><IconCheck size={32} /></> : <IconCross size={30} />}
-          </span>
-          <div className="verdict-body" {...(ruShown && !item.translated ? { lang: 'ru' } : {})}>
-            <div className="verdict-title">{correct ? t('lesson.correct') : t('lesson.rightAnswer')}</div>
-            {rightOption ? (
-              <p className="rightans">{rightOption}</p>
-            ) : (
-              <div className="verdict-say">{mascotMsg}</div>
+        <div className="verdict verdict-rich">
+          <div className="verdict-top">
+            <span className="verdict-circle" aria-hidden="true">
+              {correct ? <><StarBurst /><IconCheck size={30} /></> : <IconCross size={28} />}
+            </span>
+            <div className="verdict-head" {...(ruShown && !item.translated ? { lang: 'ru' } : {})}>
+              <div className="verdict-title">{correct ? t('lesson.correct') : t('lesson.rightAnswer')}</div>
+              {rightOption ? (
+                <p className="rightans">{rightOption}</p>
+              ) : (
+                <div className="verdict-say">{mascotMsg}</div>
+              )}
+            </div>
+          </div>
+          <div className="verdict-extra" {...(ruShown && !item.translated ? { lang: 'ru' } : {})}>
+            {visibleExplanation && (
+              <div className="feedback-expl">
+                <span className="feedback-expl-label">{t('lesson.explanationLabel')}</span>
+                <p>{visibleExplanation}</p>
+              </div>
             )}
             <details className="evid">
-              <summary>{item.explanation ? t('lesson.whyAndSources') : t('lesson.evidence')}</summary>
+              <summary>{t('lesson.evidence')}</summary>
               <div className="evid-body">
-                {item.explanation && <p style={{ margin: '0 0 6px' }}>{item.explanation}</p>}
                 <Evidence item={item} sources={sources} />
               </div>
             </details>

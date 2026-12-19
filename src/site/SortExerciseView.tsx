@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type DragEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import type { SortExercise } from '../content-model/types';
 import type { Manifest, ShownStatus } from '../content-model/siteData';
 import type { Loc, LocExercise } from './localize';
@@ -96,6 +96,8 @@ export function SortExerciseView({
   const [state, setState] = useState(() => createSortState(exercise.id, cards, initialAttempt));
   const [dragCardId, setDragCardId] = useState<string | null>(null);
   const [dragOverTarget, setDragOverTarget] = useState<string | null>(null);
+  const [checkbarH, setCheckbarH] = useState(0);
+  const checkbarRef = useRef<HTMLDivElement>(null);
 
   const pool = useMemo(() => unassignedCards(state, cards), [state, cards]);
   const doneCount = useMemo(() => placedCount(state, cards), [state, cards]);
@@ -213,35 +215,51 @@ export function SortExerciseView({
     return () => window.removeEventListener('keydown', onKey);
   }, [state.selectedCardId]);
 
+  useEffect(() => {
+    if (!state.checked || !checkbarRef.current) return;
+    const el = checkbarRef.current;
+    const update = () => setCheckbarH(el.getBoundingClientRect().height);
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [state.checked, grade]);
+
   const langAttr = ruShown && !loc.translated ? { lang: 'ru' as const } : {};
   const placeholderLabel = t('lesson.sortPlaceholderAria');
+  const pct = cards.length > 0 ? Math.round((doneCount / cards.length) * 100) : 0;
+  const padStyle = state.checked && checkbarH > 0 ? ({ paddingBottom: `${checkbarH + 30}px` } as const) : undefined;
 
   return (
-    <main className={`lessonpad sort-wide${state.checked ? ' checked' : ''}${withNotes ? ' with-notes' : ''}`}>
+    <main className={`lessonpad sort-wide${state.checked ? ' checked' : ''}${withNotes ? ' with-notes' : ''}`} style={padStyle}>
       {bar}
       {leaveBox}
       <div className={`lesson-split${withNotes ? ' with-notes' : ''}`}>
         <div className="lesson sort-lesson step-anim" key={`sort-${exercise.id}-${state.attempt}`}>
           {head}
-          <div className="kind row tight">
-            <span>{t('lesson.kind.sort')}{retry ? ` · ${t('lesson.retryTag')}` : ''} · </span>
+          <div className="ex-head row tight">
+            <span className="ex-kind">{t('lesson.kind.sort')}</span>
+            {retry && <span className="ex-retry">{t('lesson.retryTag')}</span>}
             <StatusBadge status={status} small />
             {loc.translated && loc.tstatus && <TransBadge status={loc.tstatus} small />}
           </div>
           {ruShown && !loc.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
 
-          <div {...langAttr}>
+          <div className="q-stage sort-stage" {...langAttr}>
             <div className="q">{loc.text.prompt}</div>
+            {!state.checked && (
+              <div className="sort-meta">
+                <p className="mut small sort-hint">{t('lesson.sortHint')}</p>
+                <div className="pairs-progress-row sort-prog-row">
+                  <div className="pairs-track" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+                  <span className="sort-counter tabnum" data-testid="sort-counter">
+                    {t('lesson.sortProgress', { done: doneCount, total: cards.length })}
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
-
-          {!state.checked && (
-            <div className="sort-meta">
-              <p className="mut small sort-hint">{t('lesson.sortHint')}</p>
-              <span className="sort-counter tabnum" data-testid="sort-counter">
-                {t('lesson.sortProgress', { done: doneCount, total: cards.length })}
-              </span>
-            </div>
-          )}
 
           {!state.checked && selectedCard && (
             <div className="sort-select-bar" role="region" aria-live="polite" data-testid="sort-select-bar">
@@ -437,7 +455,8 @@ export function SortExerciseView({
                                   <SortCardVisual card={v.card} placeholderLabel={placeholderLabel} />
                                   <div className="sort-result-content">
                                     <span className={`sort-card-badge ${v.isCorrect ? 'ok' : 'bad'}`}>
-                                      {v.isCorrect ? `✓ ${t('lesson.sortCardOk')}` : `✗ ${t('lesson.sortCardWrong')}`}
+                                      {v.isCorrect ? <IconCheck size={12} /> : <IconCross size={11} />}
+                                      <span>{v.isCorrect ? t('lesson.sortCardOk') : t('lesson.sortCardWrong')}</span>
                                     </span>
                                     <div className="sort-card-text" {...langAttr}>{v.card.text}</div>
                                   </div>
@@ -489,11 +508,11 @@ export function SortExerciseView({
         </div>
       ) : (
         grade && (
-          <div className={`checkbar ${grade.allCorrect ? 'ok' : 'bad'}`} aria-live="polite">
+          <div ref={checkbarRef} className={`checkbar ${grade.allCorrect ? 'ok' : 'bad'}`} aria-live="polite">
             <div className="in checkbar-feedback">
               <div className="verdict">
                 <span className="verdict-circle" aria-hidden="true">
-                  {grade.allCorrect ? <><StarBurst /><IconCheck size={32} /></> : <IconCross size={30} />}
+                  {grade.allCorrect ? <><StarBurst /><IconCheck size={30} /></> : <IconCross size={28} />}
                 </span>
                 <div className="verdict-body">
                   <div className="verdict-title">
