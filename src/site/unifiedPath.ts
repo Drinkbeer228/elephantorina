@@ -179,6 +179,28 @@ export function buildUnifiedPath(courses: readonly SiteCourse[], progress: Progr
   return { entries, nodes: allNodes, bands };
 }
 
+/**
+ * Объединяет соседние биомные полосы (`savanna`, `jungle`) в единую непрерывную полосу живого ландшафта,
+ * где каждый раздел начинается как сухая саванна и эволюционирует в зрелый лес по мере прохождения.
+ * Нейтральные / кастомные разделы вне биомов остаются обособленными.
+ */
+export function mergeAdjacentBiomeBands(bands: readonly UnifiedPathBand[]): UnifiedPathBand[] {
+  const out: UnifiedPathBand[] = [];
+  for (const band of bands) {
+    const prev = out[out.length - 1];
+    if (band.kind === 'biome' && prev && prev.kind === 'biome') {
+      prev.entries = [...prev.entries, ...band.entries];
+      prev.nextBiome = band.nextBiome ?? null;
+    } else {
+      out.push({
+        ...band,
+        entries: [...band.entries],
+      });
+    }
+  }
+  return out;
+}
+
 /** Превращает путь из `theme.backgroundImage` в безопасный URL для CSS. */
 export function resolveThemeImageUrl(raw: string | undefined, baseUrl = '/'): string | undefined {
   if (!raw) return undefined;

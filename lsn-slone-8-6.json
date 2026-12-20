@@ -1,0 +1,518 @@
+{
+  "lesson": {
+    "id": "lsn:slon-8-6",
+    "interleave": true,
+    "title": "Лесной слон: архитектор тропических джунглей",
+    "review": {
+      "status": "draft",
+      "notes": "Волна А, этап 8. Раскрывает экологическую роль Loxodonta cyclotis без повторения общих фактов из lsn:slon-1-11 (поляна Дзанга) и базовых уроков этапа 8. Источники: Sanders (2023), Kingdon (2013), Moss et al. (2011), Fowler & Mikota (2006), Pečnerová et al. (2026). Оговорка: оригинальная статья Berzaghi et al. (2019) (в Sanders 2023 опечатка 'Berzhagi et al., 2019') не загружена в блокнот, поэтому конкретная плотность слонов из их модели не приводится; оценка 26–60 т/га дана строго как экосистемный модельный результат влияния лесных слонов на древостой."
+    },
+    "intro_cards": [
+      {
+        "heading": "Плодоядный садовник: питание и перенос семян",
+        "body": "Африканский лесной слон (Loxodonta cyclotis) отличается от саванного не только меньшими размерами и прямыми бивнями, но и рационом: он заметно более плодояден, хотя при нехватке плодов сезонно переключается на кору и листья (а в Камеруне по следам фиксировали также злаки и плоды). Поедая крупные плоды тропических деревьев, лесные слоны переносят семена на большие расстояния и участвуют в круговороте питательных веществ, за что экологи называют их «садовниками» и «лесопосадчиками Конго» (Blake et al., 2009)."
+      },
+      {
+        "heading": "Крупные деревья и углеродная биомасса леса",
+        "body": "В густых лесах Центральной Африки лесные слоны прореживают подлесок: их кормовая активность снижает разнообразие мелких видов деревьев, но увеличивает долю крупных деревьев с более высокой плотностью древесины. Согласно исследованию Берзаги и коллег (Berzaghi et al., 2019, цит. по Sanders, 2023), такой сдвиг повышает надземную биомассу леса на 26–60 т/га. Важно понимать, что 26–60 т/га — это модельный экосистемный результат для лесного массива с присутствием слонов, а не прямой вклад каждого отдельного животного."
+      },
+      {
+        "heading": "Лесные поляны bais: соль, минералы и встречи стад",
+        "body": "В отличие от саванных слонов, которые нередко получают натрий из богатых минералами водоёмов, слонам дождевых лесов часто не хватает солей. Поэтому они регулярно выходят на открытые лесные поляны (bais / солончаки) и прибрежные полосы, где поедают богатую натрием почву и термитники (геофагия). Но поляны выполняют и социальную роль: в чаще лесные самки держатся крошечными семьями в среднем по 2–4 особи, а на открытых bais собираются вместе, поддерживая широкие социальные связи."
+      },
+      {
+        "heading": "Лес против саванны и цена утраты вида",
+        "body": "Способы, которыми два африканских вида меняют ландшафт, различны. В саванне одни слоны редко превращают редколесье в безлесную степь — для этого сдвига требуется взаимодействие с природными пожарами, после чего слоны удерживают открытые травянистые пространства (Dublin et al., 1990). В тропическом лесу пожаров нет, и L. cyclotis формирует полог через перенос семян и прореживание тонких стволов. Из-за медленного роста популяций лесной слон критически уязвим и с 2020–2021 годов внесён в Красный список МСОП как вид на грани исчезновения (Critically Endangered)."
+      }
+    ],
+    "source_ids": [
+      "src:evolution/sanders-2023-fossil",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:ethology/moss-2011-amboseli",
+      "src:vet/fowler-mikota-2006-bms",
+      "src:conservation/pecnerova-2026-genomics"
+    ],
+    "exercise_ids": [
+      "ex:slon-8-6-01",
+      "ex:slon-8-6-02",
+      "ex:slon-8-6-03",
+      "ex:slon-8-6-04",
+      "ex:slon-8-6-05",
+      "ex:slon-8-6-06"
+    ],
+    "exercise_support": {
+      "ex:slon-8-6-01": [
+        {
+          "card": 0,
+          "quote": "он заметно более плодояден, хотя при нехватке плодов сезонно переключается на кору и листья (а в Камеруне по следам фиксировали также злаки и плоды). Поедая крупные плоды тропических деревьев, лесные слоны переносят семена на большие расстояния"
+        }
+      ],
+      "ex:slon-8-6-02": [
+        {
+          "card": 1,
+          "quote": "их кормовая активность снижает разнообразие мелких видов деревьев, но увеличивает долю крупных деревьев с более высокой плотностью древесины."
+        }
+      ],
+      "ex:slon-8-6-03": [
+        {
+          "card": 1,
+          "quote": "повышает надземную биомассу леса на 26–60 т/га. Важно понимать, что 26–60 т/га — это модельный экосистемный результат для лесного массива с присутствием слонов, а не прямой вклад каждого отдельного животного."
+        }
+      ],
+      "ex:slon-8-6-04": [
+        {
+          "card": 2,
+          "quote": "регулярно выходят на открытые лесные поляны (bais / солончаки) и прибрежные полосы, где поедают богатую натрием почву и термитники (геофагия). Но поляны выполняют и социальную роль: в чаще лесные самки держатся крошечными семьями в среднем по 2–4 особи, а на открытых bais собираются вместе"
+        }
+      ],
+      "ex:slon-8-6-05": [
+        {
+          "card": 3,
+          "quote": "В саванне одни слоны редко превращают редколесье в безлесную степь — для этого сдвига требуется взаимодействие с природными пожарами, после чего слоны удерживают открытые травянистые пространства (Dublin et al., 1990). В тропическом лесу пожаров нет, и L. cyclotis формирует полог через перенос семян и прореживание тонких стволов."
+        }
+      ],
+      "ex:slon-8-6-06": [
+        {
+          "card": 3,
+          "quote": "Из-за медленного роста популяций лесной слон критически уязвим и с 2020–2021 годов внесён в Красный список МСОП как вид на грани исчезновения (Critically Endangered)."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-8-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Ch. 7 (L. cyclotis): more frugivorous than savanna elephants, seasonal shift to bark and leaves; major seed dispersers (Blake et al., 2009)",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Ch. 5: Tchamba & Seme (1993) spoor analysis in Cameroon found forest elephant diet mainly grasses and fruits",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Чем экология питания африканского лесного слона (Loxodonta cyclotis) выделяется на фоне саванного вида?",
+      "options": [
+        "Он питается исключительно молодой травой и полностью избегает древесных плодов",
+        "Он заметно более плодояден, сезонно переходит на кору и листья и активно разносит семена",
+        "Он ест только кору старых деревьев и не участвует в распространении семян в Конго",
+        "Он переваривает пищу вдвое медленнее саванного слона, разрушая все семена в желудке"
+      ],
+      "correct_index": 1,
+      "explanation": "Лесной слон гораздо более плодояден, чем саванный (с сезонным переходом на кору и листья), и служит ключевым распространителем семян крупных тропических деревьев в Центральной Африке.",
+      "option_notes": [
+        "Напротив, лесной слон сильнее других видов зависит от плодов, хотя и включает в рацион травы и листья.",
+        null,
+        "Напротив, Блейк и соавторы (2009) назвали лесных слонов «лесопосадчиками Конго» именно за перенос семян.",
+        "У всех слонов сходное строение кишечника и быстрый транзит корма, позволяющий семенам выходить жизнеспособными."
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Ch. 7 (p. 285): forest elephants lead to a loss of diversity of smaller tree species and an increase in numbers of larger trees with higher wood density (Berzhagi et al., 2019)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Как лесные слоны изменяют структуру древостоя в тропических лесах Центральной Африки?",
+      "options": [
+        "Уничтожают исключительно самые старые и высокие деревья, оставляя густой низкий подлесок",
+        "Выравнивают численность всех пород деревьев, повышая долю мелких быстрорастущих видов",
+        "Снижают разнообразие мелких деревьев и увеличивают долю крупных деревьев с плотной древесиной",
+        "Полностью превращают влажный тропический лес в открытую безлесную травянистую саванну"
+      ],
+      "correct_index": 2,
+      "explanation": "Выедая и вытаптывая тонкие саженцы подлеска, лесные слоны освобождают ресурсы для крупных деревьев с плотной древесиной, что повышает запас углерода в лесу.",
+      "option_notes": [
+        "Происходит обратное: страдает именно мелкий подлесок, а крупные деревья с плотной древесиной выигрывают.",
+        "Мелкие быстрорастущие виды как раз прореживаются и теряют в разнообразии.",
+        null,
+        "Тропические дождевые леса при участии лесных слонов сохраняют сомкнутый полог из крупных деревьев."
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Ch. 7: increase in aboveground biomass by 26–60 t/ha (Berzhagi et al., 2019) — ecosystem/stand-level estimate, not per individual elephant",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Как правильно понимать оценку 26–60 т/га прироста надземной биомассы из работы Berzaghi et al. (2019)?",
+      "options": [
+        "Столько тонн углекислого газа выдыхает один взрослый лесной слон за целый год жизни",
+        "Это средний вес плодов и листьев, которые съедает одна семья слонов на гектаре за сезон",
+        "Столько углерода накапливается в бивнях и костях одного слона к моменту его старости",
+        "Это модельный экосистемный результат для всего лесного массива, а не вклад одной особи"
+      ],
+      "correct_index": 3,
+      "explanation": "Цифра 26–60 т/га характеризует разницу в надземной биомассе лесного массива в модели при наличии популяции лесных слонов, а не индивидуальный «вклад» одного животного.",
+      "option_notes": [
+        "Речь идёт о накоплении биомассы в древостое леса, а не о дыхании животного.",
+        "Показатель измеряет прирост надземной биомассы крупных деревьев, а не объём съеденного корма.",
+        "26–60 т/га относится к растительной биомассе на гектар леса, а не к массе тела слона.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Ch. 17: Forest elephant females aggregate at bais (salt pans) or along coastal strips where social relationships can be maintained",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Geophagia of sodium-rich soils and enriched termitarium soils; smaller forest groups",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Какие две ключевые функции выполняют открытые лесные поляны (bais) в жизни лесных слонов?",
+      "options": [
+        "Дают богатую натрием почву (геофагия) и место встреч для малых семей по 2–4 особи",
+        "Используются исключительно для зимовки самцов и защиты от лесных пожаров",
+        "Являются единственным местом, где растут плодовые деревья и куда не заходят самки",
+        "Заменяют слонам водопои на весь год, поскольку там никогда не бывает дождя"
+      ],
+      "correct_index": 0,
+      "explanation": "На солончаковых полянах bais лесные слоны восполняют нехватку натрия через геофагию, а мелкие лесные группы (в среднем 2–4 особи) собираются вместе и поддерживают социальные связи.",
+      "option_notes": [
+        null,
+        "На поляны выходят и самки с детёнышами для социальных контактов и минеральной подкормки, а не для «зимовки».",
+        "Плодовые деревья растут в глубине леса, а на bais собираются именно самки и семьи.",
+        "Поляны расположены во влажных тропических лесах и привлекают слонов прежде всего минералами и общением."
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Dublin et al. (1990): in savanna ecosystems elephants and fire interact to shift woodlands to grasslands, while elephants alone can maintain the grassland state",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Savanna elephants + fire (Dublin et al. 1990) vs forest elephants thinning understory and dispersing seeds",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Чем экосистемная инженерия саванного слона отличается от влияния лесного слона в джунглях?",
+      "options": [
+        "В саванне слоны увеличивают биомассу плотных деревьев, а в лесу сжигают подлесок",
+        "В саванне сдвиг к степи требует связки слонов с пожарами, а в лесу идёт через семена и подлесок",
+        "Саванные слоны никогда не трогают деревья, а лесные слоны питаются только на лугах",
+        "Оба вида одинаково превращают любой лес в открытую саванну без участия других факторов"
+      ],
+      "correct_index": 1,
+      "explanation": "По модели Дублина и соавторов (1990), в саванне переход от леса к травянистой равнине требует совместного действия слонов и пожаров, тогда как лесной слон в беcпожарном дождевом лесу формирует высокий полог через перенос семян и прореживание молоди.",
+      "option_notes": [
+        "Роли перепутаны: именно лесные слоны повышают долю крупных деревьев с плотной древесиной.",
+        null,
+        "Саванные слоны активно валят деревья и сдирают кору, особенно самцы.",
+        "В дождевых лесах Центральной Африки лесные слоны, напротив, поддерживают существование высокоствольного леса."
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Ch. 7 (p. 286): IUCN Red List lists L. cyclotis as Critically Endangered (Gobush et al., 2021); slow intrinsic growth rate (Turkalo et al., 2017)",
+          "verified": false
+        },
+        {
+          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "basis": "full_text",
+          "evidence_note": "Intro: IUCN 2020 assessment lists L. cyclotis as Critically Endangered",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Почему сокращение численности Loxodonta cyclotis создаёт долгосрочную угрозу для тропических лесов Африки?",
+      "options": [
+        "Вид находится на грани исчезновения (Critically Endangered), медленно восстанавливается и незаменим для крупных семян",
+        "Лесные слоны размножаются вдвое быстрее саванных, но при снижении численности сразу уходят в пустыни",
+        "Без лесных слонов тропические леса мгновенно сгорают из-за прекращения геофагии на полянах",
+        "МСОП относит лесного слона к видам вне опасности, поэтому его охрана не влияет на экосистемы"
+      ],
+      "correct_index": 0,
+      "explanation": "Лесной слон имеет статус Critically Endangered в Красном списке МСОП и крайне медленный темп естественного прироста (Turkalo et al., 2017); его исчезновение прерывает перенос крупных семян и снижает долю крупных углеродоёмких деревьев.",
+      "option_notes": [
+        null,
+        "Напротив, лесные слоны отличаются очень медленным ростом популяций, и восстановление после браконьерства занимает десятилетия.",
+        "Угроза связана с потерей распространителя семян и регулятора подлеска, а не с пожарами от прекращения геофагии.",
+        "С первой раздельной оценки 2020–2021 гг. лесной слон имеет высшую угрожаемую категорию Critically Endangered."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-8-6",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Forest Elephant: Architect of Tropical Rainforests",
+        "cards": [
+          {
+            "heading": "Frugivorous Gardener: Diet and Seed Dispersal",
+            "body": "The African forest elephant (Loxodonta cyclotis) differs from the savanna elephant not only in smaller size and straighter tusks, but also in diet: it is markedly more frugivorous, shifting seasonally to bark and leaves when fruit is scarce (while spoor analyses in Cameroon also recorded grasses and fruits). By eating large tropical fruits, forest elephants disperse seeds across long distances and cycle nutrients, earning them the title 'tree planters of the Congo' (Blake et al., 2009)."
+          },
+          {
+            "heading": "Large Trees and Forest Carbon Biomass",
+            "body": "In Central African forests, forest elephants thin the understory: their foraging reduces the diversity of smaller tree species while increasing the abundance of larger trees with higher wood density. According to Berzaghi et al. (2019; cited in Sanders, 2023), this shift increases aboveground forest biomass by 26–60 t/ha. Crucially, 26–60 t/ha is a model-based ecosystem estimate for a forest stand with elephants present, rather than the direct carbon contribution of any single individual animal."
+          },
+          {
+            "heading": "Forest Clearings (Bais): Salt, Minerals, and Gatherings",
+            "body": "Unlike savanna elephants that often obtain sodium from mineral-rich waterholes, rainforest elephants frequently face sodium scarcity. They regularly visit open forest clearings (bais / salt pans) and coastal strips to eat sodium-rich soils and termitaria (geophagia). These clearings also serve a key social function: in dense forest, females travel in tiny groups averaging just 2–4 individuals, whereas open bais allow families to aggregate and maintain wider social relationships."
+          },
+          {
+            "heading": "Forest vs. Savanna and the Cost of Losing the Architect",
+            "body": "The two African species reshape habitats differently. In savannas, elephants alone rarely convert woodlands into grasslands—this shift requires interaction with natural fires, after which elephants maintain open grasslands (Dublin et al., 1990). In fire-free rainforests, L. cyclotis shapes canopy structure by dispersing seeds and thinning small stems. Because populations grow slowly, the forest elephant is highly vulnerable and has been listed as Critically Endangered on the IUCN Red List since 2020–2021."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the feeding ecology of the African forest elephant (Loxodonta cyclotis) stand out from the savanna species?",
+        "options": [
+          "It feeds exclusively on young grass and completely avoids woody fruits",
+          "It is much more frugivorous, shifts seasonally to bark and leaves, and disperses seeds",
+          "It eats only old tree bark and plays no role in seed dispersal in the Congo Basin",
+          "It digests food twice as slowly as savanna elephants, destroying all seeds in the gut"
+        ],
+        "explanation": "Forest elephants are much more frugivorous than savanna elephants—shifting seasonally to bark and leaves—and serve as vital seed dispersers for large-fruited Central African trees.",
+        "option_notes": [
+          "On the contrary, forest elephants rely more heavily on fruit than other elephants, alongside grasses and browse.",
+          null,
+          "Blake et al. (2009) specifically called forest elephants 'tree planters of the Congo' for their seed dispersal.",
+          "All elephants share rapid gut transit and similar digestive morphology that lets seeds pass intact."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do forest elephants alter tree stand structure in Central African rainforests?",
+        "options": [
+          "They destroy only the oldest canopy giants while leaving a dense low understory",
+          "They equalize all tree species, increasing the share of small fast-growing stems",
+          "They reduce small-tree diversity while increasing larger trees with higher wood density",
+          "They completely convert humid tropical rainforests into open treeless savanna"
+        ],
+        "explanation": "By browsing and trampling small understory saplings, forest elephants free resources for larger trees with higher wood density, raising forest carbon storage.",
+        "option_notes": [
+          "The opposite occurs: smaller understory stems decline while large, dense-wooded trees increase.",
+          "Small fast-growing trees are thinned out rather than favored.",
+          null,
+          "In Central Africa, forest elephants maintain tall, closed-canopy forests dominated by large trees."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How should the 26–60 t/ha aboveground biomass gain from Berzaghi et al. (2019) be interpreted?",
+        "options": [
+          "The tonnes of carbon dioxide exhaled by a single adult forest elephant each year",
+          "The average weight of fruits and leaves eaten by one elephant family per hectare each season",
+          "The total carbon stored in a single forest elephant's tusks and bones by old age",
+          "A model ecosystem estimate for a forest stand with elephants, not one animal's direct share"
+        ],
+        "explanation": "The 26–60 t/ha figure represents a modeled stand-level difference in aboveground forest biomass when forest elephants are present, not the direct contribution of a single elephant.",
+        "option_notes": [
+          "The estimate measures tree biomass storage in the forest stand, not animal respiration.",
+          "It quantifies aboveground woody biomass gain, not seasonal forage intake.",
+          "26–60 t/ha refers to forest vegetation per hectare, not an elephant's body mass.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What two key functions do open forest clearings (bais) serve in forest elephant ecology?",
+        "options": [
+          "Providing sodium-rich soil (geophagia) and social gathering sites for small 2–4-elephant families",
+          "Serving exclusively as winter bull refuges and protection against tropical forest fires",
+          "Acting as the only places where fruit trees grow and where females never enter",
+          "Replacing drinking water year-round because rainfall never reaches rainforest clearings"
+        ],
+        "explanation": "At mineral-rich bais, forest elephants obtain scarce sodium via geophagia, while small forest groups (averaging 2–4 individuals) aggregate to maintain wider social ties.",
+        "option_notes": [
+          null,
+          "Females and calves regularly visit bais for minerals and social contact, not for winter shelter.",
+          "Fruit trees grow in the forest interior, whereas females gather specifically at open bais.",
+          "Bais lie within humid rainforests and attract elephants for minerals and social aggregation."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does ecosystem engineering by savanna elephants differ from that of forest elephants?",
+        "options": [
+          "Savanna elephants increase dense-wooded giant trees, while forest elephants burn understory",
+          "Savanna shifts require fire plus elephants, while forest elephants act via seeds and thinning",
+          "Savanna elephants never damage trees, whereas forest elephants graze exclusively on open meadows",
+          "Both species convert any forest into open grassland without any other ecological drivers"
+        ],
+        "explanation": "Per Dublin et al. (1990), shifting savanna woodlands to grasslands requires elephants interacting with fire, whereas fire-free rainforests are shaped by L. cyclotis dispersing seeds and thinning small trees.",
+        "option_notes": [
+          "The roles are reversed: forest elephants promote large dense-wooded trees without fire.",
+          null,
+          "Savanna elephants frequently push down trees and strip bark, especially bulls.",
+          "In Central African rainforests, forest elephants sustain tall, closed-canopy forest ecosystems."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does the decline of Loxodonta cyclotis pose a long-term threat to Africa's tropical forests?",
+        "options": [
+          "It is Critically Endangered, recovers very slowly, and is irreplaceable for dispersing large seeds",
+          "Forest elephants breed twice as fast as savanna elephants but immediately migrate into deserts",
+          "Without forest elephants, rainforests instantly burn down once geophagia at bais stops",
+          "IUCN lists forest elephants as Least Concern, so their numbers have no ecosystem impact"
+        ],
+        "explanation": "Listed as Critically Endangered on the IUCN Red List with a slow intrinsic growth rate (Turkalo et al., 2017), losing L. cyclotis disrupts large-seed dispersal and reduces high-carbon canopy trees.",
+        "option_notes": [
+          null,
+          "On the contrary, forest elephants have a slow intrinsic growth rate and take decades to recover from poaching.",
+          "The ecological threat stems from lost seed dispersal and understory thinning, not fires from stopped geophagia.",
+          "Since the 2020–2021 separate IUCN assessments, L. cyclotis has held the Critically Endangered status."
+        ]
+      }
+    }
+  ]
+}

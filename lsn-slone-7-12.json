@@ -1,0 +1,490 @@
+{
+  "lesson": {
+    "id": "lsn:slon-7-12",
+    "interleave": true,
+    "title": "Геномика 232 слонов: изоляция, гибриды и будущее вида",
+    "review": {
+      "status": "draft",
+      "notes": "Волна А, этап 7. Развивает lsn:slon-7-7 без дублирования ДНК из навоза, цитоядерной диссоциации Гарамбы, L. pumilio, Амбосели/Килиманджаро (FST=0,001) и азиатских клад. Основной источник: Pečnerová et al. (2026), Nature Communications 17:3223, DOI: 10.1038/s41467-026-71262-w (в блокноте указан как 'Pečnerová / Gonçalves 2026')."
+    },
+    "intro_cards": [
+      {
+        "heading": "232 генома из 17 стран: снимок эпохи 1990-х",
+        "body": "В первом континентальном полногеномном исследовании африканских слонов Печнерова и соавторы (Pečnerová et al., 2026; Nature Communications, DOI: 10.1038/s41467-026-71262-w) проанализировали 249 геномов, из которых после контроля качества осталось 232 генома высокого покрытия (в среднем 39× по сборке LoxAfr4): 181 саванного слона (Loxodonta africana) и 51 лесного (L. cyclotis) из 29 точек в 17 странах. Биобанкированные образцы крови и тканей собирали преимущественно в 1990-х годах — примерно на одно поколение раньше, до новейшего всплеска браконьерства XXI века, что даёт редкую точку отсчёта."
+      },
+      {
+        "heading": "Межвидовой барьер FST = 0,64 и контраст разнообразия",
+        "body": "Полногеномные данные подтвердили глубокое расхождение двух африканских видов: средний межвидовой индекс фиксации FST составил 0,64 (а первая главная компонента PC1 объясняет 86,7% изменчивости), тогда как внутри видов дифференциация на порядок ниже — 0,067 у саванных и 0,054 у лесных слонов за счёт высокой подвижности. При этом лесные слоны обладают втрое более высокой наблюдаемой гетерозиготностью (среднее HO = 3,46 × 10⁻³ против 1,02 × 10⁻³ у саванных). Моделирование PSMC показало резкое падение эффективной численности саванных слонов после ~2 млн лет назад; авторы предполагают возможную конкуренцию с пастбищным Palaeoloxodon recki, но подчёркивают необходимость дальнейших данных."
+      },
+      {
+        "heading": "Инбридинг и генетический груз: что скрывают цифры",
+        "body": "У саванных слонов выявлены более высокий уровень инбридинга по длинным гомозиготным участкам (ROH) и статистически более высокий гетерозиготный генетический груз (вредные мутации высокой и умеренной значимости), чем у лесных слонов. Важно не упрощать этот показатель до общей «оценки здоровья» вида: гетерозиготный груз отражает скрытую часть вредных аллелей, которые не вредят нынешнему поколению, но способны снизить приспособленность потомков при переходе в гомозиготу. Низкий груз у лесных слонов обнадёживает в краткосрочной перспективе, а в изолированных популяциях Эритреи и Эфиопии виден сдвиг к очищению (purging) от самых тяжёлых мутаций."
+      },
+      {
+        "heading": "Гибридные зоны, изоляция Эритреи и связность KAZA",
+        "body": "Помимо давнего обмена генами, у 2–6 поколений назад отмечена недавняя гибридизация в парках Королевы Елизаветы (QENP в Уганде: >20% лесной примеси в Мвейе) и Гарамба (ДРК: >10% саванной примеси), а следовая (~0,5%) лесная примесь найдена по всей саванне и убывает с удалением от тропических лесов. На другом полюсе — крайняя изоляция: слоны Эритреи (отделены более чем на 400 км, HO = 0,72 × 10⁻³, крупные ROH) и Эфиопии. Напротив, в трансграничном регионе KAZA (Ботсвана и Зимбабве) FST близок к нулю (0–0,002), что доказывает: коридоры между парками реально сдерживают инбридинг."
+      }
+    ],
+    "source_ids": [
+      "src:conservation/pecnerova-2026-genomics"
+    ],
+    "exercise_ids": [
+      "ex:slon-7-12-01",
+      "ex:slon-7-12-02",
+      "ex:slon-7-12-03",
+      "ex:slon-7-12-04",
+      "ex:slon-7-12-05",
+      "ex:slon-7-12-06"
+    ],
+    "exercise_support": {
+      "ex:slon-7-12-01": [
+        {
+          "card": 0,
+          "quote": "после контроля качества осталось 232 генома высокого покрытия (в среднем 39× по сборке LoxAfr4): 181 саванного слона (Loxodonta africana) и 51 лесного (L. cyclotis) из 29 точек в 17 странах. Биобанкированные образцы крови и тканей собирали преимущественно в 1990-х годах — примерно на одно поколение раньше, до новейшего всплеска браконьерства XXI века"
+        }
+      ],
+      "ex:slon-7-12-02": [
+        {
+          "card": 1,
+          "quote": "средний межвидовой индекс фиксации FST составил 0,64 (а первая главная компонента PC1 объясняет 86,7% изменчивости), тогда как внутри видов дифференциация на порядок ниже — 0,067 у саванных и 0,054 у лесных слонов за счёт высокой подвижности. При этом лесные слоны обладают втрое более высокой наблюдаемой гетерозиготностью (среднее HO = 3,46 × 10⁻³ против 1,02 × 10⁻³ у саванных)."
+        }
+      ],
+      "ex:slon-7-12-03": [
+        {
+          "card": 1,
+          "quote": "Моделирование PSMC показало резкое падение эффективной численности саванных слонов после ~2 млн лет назад; авторы предполагают возможную конкуренцию с пастбищным Palaeoloxodon recki, но подчёркивают необходимость дальнейших данных."
+        }
+      ],
+      "ex:slon-7-12-04": [
+        {
+          "card": 2,
+          "quote": "гетерозиготный груз отражает скрытую часть вредных аллелей, которые не вредят нынешнему поколению, но способны снизить приспособленность потомков при переходе в гомозиготу. Низкий груз у лесных слонов обнадёживает в краткосрочной перспективе, а в изолированных популяциях Эритреи и Эфиопии виден сдвиг к очищению (purging) от самых тяжёлых мутаций."
+        }
+      ],
+      "ex:slon-7-12-05": [
+        {
+          "card": 3,
+          "quote": "у 2–6 поколений назад отмечена недавняя гибридизация в парках Королевы Елизаветы (QENP в Уганде: >20% лесной примеси в Мвейе) и Гарамба (ДРК: >10% саванной примеси), а следовая (~0,5%) лесная примесь найдена по всей саванне и убывает с удалением от тропических лесов."
+        }
+      ],
+      "ex:slon-7-12-06": [
+        {
+          "card": 3,
+          "quote": "слоны Эритреи (отделены более чем на 400 км, HO = 0,72 × 10⁻³, крупные ROH) и Эфиопии. Напротив, в трансграничном регионе KAZA (Ботсвана и Зимбабве) FST близок к нулю (0–0,002), что доказывает: коридоры между парками реально сдерживают инбридинг."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-7-12-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "basis": "full_text",
+          "evidence_note": "Results & Methods: 232 genomes (181 savanna, 51 forest) from 29 locations across 17 countries; samples primarily collected in the 1990s as a baseline predating 21st-century poaching",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Какую выборку проанализировали в исследовании Pečnerová et al. (2026) и почему важен возраст этих образцов?",
+      "options": [
+        "232 генома из 17 стран Африки (сбор 1990-х гг.), что даёт базовый срез до кризиса XXI века",
+        "500 геномов из навоза 2024 года, собранных исключительно в заповедниках Восточной Африки",
+        "120 полных геномов из 5 стран Южной Африки, полученных для оценки численности в 2025 году",
+        "249 геномов только лесных слонов из Центральной Африки, собранных за последние три года"
+      ],
+      "correct_index": 0,
+      "explanation": "После контроля качества в анализ вошли 232 генома (181 саванного и 51 лесного слона) из 17 стран Африки, секвенированные по биобанкированным образцам 1990-х годов. Они фиксируют состояние популяций примерно на поколение раньше современной волны браконьерства.",
+      "option_notes": [
+        null,
+        "Образцы крови и тканей собирали преимущественно в 1990-х годах, а выборка охватила 17 стран по всему континенту.",
+        "Итоговая выборка составила 232 генома обоих африканских видов из 29 точек в 17 странах.",
+        "Из 249 исходных геномов после контроля качества остались 232, причём большинство (181) принадлежало саванным слонам."
+      ]
+    },
+    {
+      "id": "ex:slon-7-12-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "basis": "full_text",
+          "evidence_note": "Results: between-species FST = 0.64 vs within-species FST 0.067 (savanna) and 0.054 (forest); mean HO 3.46e-3 in forest vs 1.02e-3 in savanna",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Как по данным 232 геномов соотносятся межвидовая дифференциация и генетическое разнообразие двух африканских видов?",
+      "options": [
+        "Межвидовой FST = 0,067, а саванные слоны втрое разнообразнее лесных за счёт широкого ареала",
+        "Межвидовой FST = 0,64 (внутри видов 0,054–0,067), а гетерозиготность лесных втрое выше",
+        "Межвидовой FST равен нулю, и оба вида имеют одинаковую среднюю гетерозиготность",
+        "Внутривидовой FST у саванных слонов превышает 0,64, а у лесных слонов разнообразие близко к нулю"
+      ],
+      "correct_index": 1,
+      "explanation": "Средний FST между саванными и лесными слонами достигает 0,64 против 0,067 и 0,054 внутри видов, а наблюдаемая гетерозиготность лесных слонов (3,46 × 10⁻³) более чем втрое выше, чем у саванных (1,02 × 10⁻³).",
+      "option_notes": [
+        "0,067 — это внутривидовой FST у саванных слонов, а более высокая гетерозиготность характерна именно для лесных слонов.",
+        null,
+        "Напротив, PC1 объясняет 86,7% различий именно между видами, а лесные слоны заметно разнообразнее саванных.",
+        "Внутривидовая структура обоих видов слабая (0,054–0,067) из-за высокой подвижности и расселения самцов."
+      ]
+    },
+    {
+      "id": "ex:slon-7-12-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "basis": "full_text",
+          "evidence_note": "Results (PSMC): sharp decline of savanna Ne after 2 Mya; authors speculate ecological competition with Palaeoloxodon recki but caution more data are needed",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Как авторы исследования интерпретируют падение эффективной численности саванных слонов после ~2 млн лет назад?",
+      "options": [
+        "Однозначно доказывают, что виновато только высыхание саванн без участия конкурентов",
+        "Считают, что падение численности произошло лишь в XX веке из-за торговли слоновой костью",
+        "Фиксируют спад по PSMC и выдвигают гипотезу конкуренции с P. recki, отмечая нехватку данных",
+        "Утверждают, что численность саванных слонов последний миллион лет была выше, чем у лесных"
+      ],
+      "correct_index": 2,
+      "explanation": "Метод PSMC действительно показывает резкое снижение эффективной численности саванных слонов после ~2 млн лет назад, но конкуренцию с пастбищным Palaeoloxodon recki авторы приводят как гипотезу и осторожно отмечают, что нужны дополнительные данные.",
+      "option_notes": [
+        "Авторы прямо предостерегают от однозначных выводов и указывают на возможную роль других факторов.",
+        "Речь идёт о древнем спаде эффективной численности на шкале около 2 млн лет назад, а не только о недавнем веке.",
+        null,
+        "Напротив, последний миллион лет эффективная численность лесных слонов оставалась выше, чем у саванных."
+      ]
+    },
+    {
+      "id": "ex:slon-7-12-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "basis": "full_text",
+          "evidence_note": "Results (Fig. 8): heterozygous genetic load higher in savanna than forest elephants; represents masked deleterious variation not affecting current generation; purging pattern in Eritrea/Ethiopia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Что именно отражает более высокий гетерозиготный генетический груз у саванных слонов по сравнению с лесными?",
+      "options": [
+        "Текущую массовую смертность взрослых саванных слонов от наследственных болезней",
+        "Полное отсутствие скрытых вредных мутаций в популяциях Эритреи и Эфиопии",
+        "Неспособность лесных слонов выживать даже в течение одного поколения при сокращении ареала",
+        "Запас скрытых вредных аллелей, способных проявиться у потомков при усилении инбридинга"
+      ],
+      "correct_index": 3,
+      "explanation": "Гетерозиготный груз измеряет «замаскированную» часть вредной изменчивости: она не снижает жизнеспособность нынешнего поколения напрямую, но может выразиться в будущем при инбридинге (как и сдвиг к очищению от самых тяжёлых мутаций в Эритрее и Эфиопии).",
+      "option_notes": [
+        "Это не прямая оценка текущей заболеваемости или «общего здоровья» живущих особей.",
+        "В Эритрее и Эфиопии снизилась доля лишь самых тяжёлых мутаций на фоне роста умеренно вредных (признак purging).",
+        "Напротив, более низкий гетерозиготный груз у лесных слонов авторы оценивают как позитивный фактор для их краткосрочного выживания.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-7-12-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "basis": "full_text",
+          "evidence_note": "Results: recent hybridization 2–6 generations ago in QENP (Mweya >20% forest ancestry) and Garamba (>10% savanna ancestry); ~0.5% trace forest ancestry across savanna",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Что показали полногеномные данные о гибридизации в зонах QENP и Гарамба и за их пределами?",
+      "options": [
+        "Недавнее скрещивание 2–6 поколений назад в QENP и Гарамбе, а также ~0,5% лесной примеси по саванне",
+        "Гибридизация происходила только 4 млн лет назад и полностью прекратилась до появления человека",
+        "В Мвейе (QENP) саванные слоны не имеют лесной примеси, а в Гарамбе примесь превышает 90%",
+        "Следы лесной примеси в саванне равномерно растут по мере удаления от лесов бассейна Конго"
+      ],
+      "correct_index": 0,
+      "explanation": "В QENP (особенно в Мвейе, >20% лесной примеси) и Гарамбе (>10% саванной примеси) выявлены особи от скрещиваний 2–6 поколений назад, а за пределами гибридных зон многие саванные популяции несут ~0,5% лесной примеси, убывающей с расстоянием от леса.",
+      "option_notes": [
+        null,
+        "Наряду с древним потоком генов, в QENP и Гарамбе зафиксирована недавняя гибридизация 2–6 поколений назад.",
+        "В Мвейе выявлено более 20% лесной примеси, а у лесных слонов Гарамбы — более 10% саванной.",
+        "Напротив, корреляция показывает, что лесная примесь в саванне убывает по мере удаления от тропических лесов."
+      ]
+    },
+    {
+      "id": "ex:slon-7-12-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "basis": "full_text",
+          "evidence_note": "Results: Eritrea isolated >400 km (HO=0.72e-3, large ROH) vs high connectivity in KAZA (FST 0–0.002 across northern Botswana and Zimbabwe)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Какой природоохранный вывод следует из сравнения изолированной популяции Эритреи и трансграничной зоны KAZA?",
+      "options": [
+        "Малые изолированные популяции автоматически сохраняют максимальное разнообразие без коридоров",
+        "Поддержание связности между парками (как в KAZA, FST = 0–0,002) сдерживает дрейф и инбридинг",
+        "В регионе KAZA слоны настолько изолированы друг от друга, что их FST превышает 0,5",
+        "Отрыв популяции более чем на 400 км не влияет ни на гетерозиготность, ни на длину участков ROH"
+      ],
+      "correct_index": 1,
+      "explanation": "В Эритрее изоляция более чем на 400 км привела к снижению гетерозиготности (HO = 0,72 × 10⁻³) и росту длинных ROH, тогда как в KAZA высокая связность между парками Ботсваны и Зимбабве удерживает FST на уровне 0–0,002 и сохраняет разнообразие.",
+      "option_notes": [
+        "Изолированные популяции Эритреи, Эфиопии и Намибии, напротив, теряют разнообразие из-за дрейфа и инбридинга.",
+        null,
+        "Напротив, FST в KAZA один из самых низких в Африке (0–0,002, кроме Сенгвы 0,040–0,043).",
+        "Изоляция Эритреи (>400 км) прямо отразилась в минимальной гетерозиготности и крупных фрагментах ROH."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-7-12",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Genomics of 232 Elephants: Isolation, Hybrids, and the Species' Future",
+        "cards": [
+          {
+            "heading": "232 Genomes Across 17 Countries: A 1990s Baseline",
+            "body": "In the first continent-wide whole-genome study of African elephants, Pečnerová et al. (2026; Nature Communications, DOI: 10.1038/s41467-026-71262-w) examined 249 genomes and retained 232 high-coverage genomes after quality control (mean 39× on LoxAfr4): 181 savanna (Loxodonta africana) and 51 forest (L. cyclotis) elephants from 29 sites across 17 countries. Biobanked blood and tissue samples were collected mainly in the 1990s—roughly one generation ago, predating the recent 21st-century poaching surge and providing a rare historical baseline."
+          },
+          {
+            "heading": "Species Barrier (FST = 0.64) and Contrasting Diversity",
+            "body": "Whole-genome data confirmed deep divergence between the two African species: mean inter-species FST was 0.64 (with PC1 explaining 86.7% of variance), whereas within-species differentiation was an order of magnitude lower—0.067 in savanna and 0.054 in forest elephants—reflecting high mobility. Forest elephants showed over threefold higher observed heterozygosity (mean HO = 3.46 × 10⁻³ vs 1.02 × 10⁻³ in savanna). PSMC modeling revealed a sharp decline in savanna effective population size after ~2 Mya; the authors suggest possible competition with grazing Palaeoloxodon recki while cautioning that more data are needed."
+          },
+          {
+            "heading": "Inbreeding and Genetic Load: What the Numbers Mean",
+            "body": "Savanna elephants carry higher inbreeding in runs of homozygosity (ROH) and a statistically higher heterozygous genetic load (high- and moderate-impact deleterious variants) than forest elephants. Crucially, genetic load must not be oversimplified into a species 'health score': heterozygous load reflects masked deleterious alleles that do not harm the current generation but can reduce offspring fitness if expressed through homozygosity. Lower load in forest elephants is encouraging short term, while isolated Eritrea and Ethiopia show signs of purging severe mutations."
+          },
+          {
+            "heading": "Hybrid Zones, Eritrean Isolation, and KAZA Connectivity",
+            "body": "Beyond ancient gene flow, recent hybridization 2–6 generations ago appears in Queen Elizabeth NP (QENP, Uganda: >20% forest ancestry in Mweya) and Garamba (DRC: >10% savanna ancestry), while trace (~0.5%) forest ancestry spans savanna populations and declines with distance from rainforests. At the other extreme, Eritrea's elephants (isolated by >400 km, HO = 0.72 × 10⁻³, large ROH) and Ethiopia show drift and inbreeding. Conversely, across the KAZA transfrontier region (Botswana and Zimbabwe), FST is near zero (0–0.002), demonstrating that park corridors preserve diversity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What sample set did Pečnerová et al. (2026) analyze, and why is the age of those samples important?",
+        "options": [
+          "232 genomes from 17 countries (1990s sampling), giving a pre-21st-century baseline",
+          "500 fecal genomes from 2024 collected exclusively inside East African national parks",
+          "120 whole genomes from 5 Southern African countries sampled to estimate 2025 census sizes",
+          "249 genomes of forest elephants only from Central Africa collected over the past three years"
+        ],
+        "explanation": "After quality control, the study analyzed 232 genomes (181 savanna and 51 forest elephants) across 17 countries from biobanked 1990s samples, capturing populations roughly one generation prior to recent poaching.",
+        "option_notes": [
+          null,
+          "Tissue and blood samples were collected mainly in the 1990s across 17 countries continent-wide.",
+          "The final dataset comprised 232 genomes of both African species from 29 locations across 17 countries.",
+          "Of 249 initial genomes, 232 passed QC, and most (181) belonged to savanna elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do inter-species differentiation and genetic diversity compare between the two African elephant species?",
+        "options": [
+          "Inter-species FST = 0.067, and savanna elephants are three times more diverse due to their wider range",
+          "Inter-species FST = 0.64 (within-species 0.054–0.067), and forest elephant heterozygosity is threefold higher",
+          "Inter-species FST is zero, and both species share identical average genome-wide heterozygosity",
+          "Within-species FST in savanna elephants exceeds 0.64, while forest elephant diversity is near zero"
+        ],
+        "explanation": "Mean FST between savanna and forest elephants is 0.64 compared with 0.067 and 0.054 within species, while forest elephant observed heterozygosity (3.46 × 10⁻³) is over three times higher than in savanna elephants (1.02 × 10⁻³).",
+        "option_notes": [
+          "0.067 is the within-species FST for savanna elephants, whereas higher heterozygosity occurs in forest elephants.",
+          null,
+          "In fact, PC1 explains 86.7% of variance between the two species, and forest elephants are substantially more diverse.",
+          "Within-species structure is weak in both species (0.054–0.067) owing to high mobility and male-mediated gene flow."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the authors interpret the drop in savanna elephant effective population size after ~2 million years ago?",
+        "options": [
+          "They prove conclusively that savanna drying alone caused the drop without any competitors",
+          "They conclude that population decline occurred only in the 20th century from ivory hunting",
+          "They observe the decline in PSMC and hypothesize P. recki competition while noting more data are needed",
+          "They argue that savanna elephant effective size remained higher than forest elephants for the past million years"
+        ],
+        "explanation": "PSMC shows a sharp savanna Ne decline after ~2 Mya, and the authors propose ecological competition with grazing Palaeoloxodon recki as a hypothesis while cautioning that additional data are needed.",
+        "option_notes": [
+          "The authors explicitly caution against definitive claims and note other factors may have contributed.",
+          "The PSMC drop refers to a deep-time decline around 2 Mya, not solely the 20th century.",
+          null,
+          "On the contrary, forest elephant effective population size stayed higher than savanna elephants over the last million years."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does higher heterozygous genetic load in savanna elephants compared with forest elephants actually represent?",
+        "options": [
+          "Widespread current mortality among adult savanna elephants caused by inherited diseases",
+          "Complete absence of any hidden harmful mutations in isolated Eritrea and Ethiopia",
+          "Inability of forest elephants to survive even one generation under habitat contraction",
+          "Masked deleterious alleles that could affect future offspring if expressed through inbreeding"
+        ],
+        "explanation": "Heterozygous load measures the masked portion of deleterious variation: it does not affect the current generation directly, but poses future fitness risks if exposed by inbreeding (alongside signs of purging in Eritrea and Ethiopia).",
+        "option_notes": [
+          "It is not a direct measure of current disease mortality or an overall species 'health score'.",
+          "Eritrea and Ethiopia show fewer high-impact but elevated moderate-impact variants, consistent with partial purging.",
+          "On the contrary, lower heterozygous load in forest elephants is a positive sign for their short-term survival.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did whole-genome data reveal about hybridization in QENP, Garamba, and outside hybrid zones?",
+        "options": [
+          "Recent admixture 2–6 generations ago in QENP and Garamba, plus ~0.5% trace forest ancestry across savannas",
+          "Hybridization happened only 4 million years ago and stopped completely before human arrival",
+          "QENP Mweya savanna elephants lack forest ancestry, whereas Garamba has over 90% savanna ancestry",
+          "Trace forest ancestry in savanna elephants increases steadily with distance from Congo Basin forests"
+        ],
+        "explanation": "QENP (Mweya >20% forest ancestry) and Garamba (>10% savanna ancestry) show recent admixture 2–6 generations ago, while many distant savanna populations carry ~0.5% trace forest ancestry that declines with distance from rainforests.",
+        "option_notes": [
+          null,
+          "Alongside ancient gene flow, recent hybridization 2–6 generations ago is documented in QENP and Garamba.",
+          "Mweya carries over 20% forest ancestry, and Garamba forest elephants carry over 10% savanna ancestry.",
+          "In reality, trace forest ancestry in savanna populations declines with increasing distance from tropical forests."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What conservation takeaway emerges from comparing isolated Eritrea with the transfrontier KAZA region?",
+        "options": [
+          "Small isolated populations automatically retain peak diversity without needing corridors",
+          "Maintaining park connectivity (as in KAZA, FST = 0–0.002) buffers against drift and inbreeding",
+          "Elephants in KAZA are so isolated from one another that pairwise FST exceeds 0.5",
+          "Separation by more than 400 km has no effect on heterozygosity or runs of homozygosity"
+        ],
+        "explanation": "Eritrea's >400 km isolation reduced heterozygosity (HO = 0.72 × 10⁻³) and left large ROH, whereas KAZA connectivity keeps FST near 0–0.002 and preserves genetic diversity.",
+        "option_notes": [
+          "Isolated populations in Eritrea, Ethiopia, and Namibia show reduced diversity from drift and inbreeding.",
+          null,
+          "KAZA shows some of the lowest FST values in Africa (0–0.002, except Sengwa at 0.040–0.043).",
+          "Eritrea's >400 km isolation directly corresponds to its low diversity and elevated large ROH."
+        ]
+      }
+    }
+  ]
+}

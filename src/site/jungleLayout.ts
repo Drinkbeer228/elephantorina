@@ -222,6 +222,27 @@ export interface BankEdges {
   rightShorePath: string;
   leftEdgePts: Point2D[];
   rightEdgePts: Point2D[];
+  /** Closed water polygon padded slightly outside the shorelines so widenings & coves stay filled with water. */
+  riverBedPath?: string;
+  /** Continuous closed shoreline perimeter around springhead basin and terminal lagoon when watershed is bounded. */
+  shoreContourPath?: string;
+}
+
+export interface RiverEndpoint {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+}
+
+export interface RiverBackwater {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+  angleDeg: number;
+  side: 'left' | 'right';
+  biome?: PathBiome;
 }
 
 export interface JungleUnitBand {
@@ -246,9 +267,12 @@ export interface RiverSceneData {
   crossings: RiverCrossing[];
   props: BankProp[];
   riverFeatures: RiverFeature[];
+  backwaters?: RiverBackwater[];
   fireflies: FireflySpot[];
   signpost?: TransitionSignSpot;
   transitionStartY?: number;
+  headwater?: RiverEndpoint;
+  terminus?: RiverEndpoint;
 }
 
 /** Deterministic pseudo-random helper in [0, 1) from integer seed. */
@@ -265,7 +289,12 @@ export function computeRiverPoints(
   biome: PathBiome = 'jungle',
   transitionStartY?: number,
   seps?: readonly JungleSepSpot[],
-  opts?: { startAtCenter?: boolean; endAtCenter?: boolean },
+  opts?: {
+    startAtCenter?: boolean;
+    endAtCenter?: boolean;
+    naturalHeadwater?: boolean;
+    terminusY?: number;
+  },
 ): Point2D[] {
   if (!nodes.length || width <= 0 || height <= 0) return [];
   const midX = width / 2;
@@ -310,6 +339,15 @@ export function computeRiverPoints(
   if (opts?.startAtCenter) {
     pts.push({ x: r(midX), y: -16 });
     pts.push({ x: r(midX + (firstRx - midX) * 0.45), y: r(Math.max(12, first.y * 0.42)) });
+  } else if (opts?.naturalHeadwater && first.y > 70) {
+    // Natural hillside spring source right below the header banner area (never running off-top viewport)
+    const headY = r(clamp(first.y - (isCompact ? 58 : 68), 48, Math.max(48, first.y - 38)));
+    const headX = r(clamp(firstRx + (first.bank === 'right' ? -18 : 18), 48, width - 48));
+    pts.push({ x: headX, y: headY });
+    pts.push({
+      x: r(clamp((headX + firstRx) / 2, 44, width - 44)),
+      y: r((headY + first.y) / 2),
+    });
   } else {
     pts.push({ x: clamp(firstRx - 14, 44, width - 44), y: -16 });
   }
@@ -385,6 +423,14 @@ export function computeRiverPoints(
     pts.push({ x: x3, y: height + 18 });
   } else if (opts?.endAtCenter) {
     pts.push({ x: r(midX), y: height + 18 });
+  } else if (opts?.terminusY !== undefined && opts.terminusY > last.y + 38) {
+    // Bounded watershed: guide river gracefully out from last node into central terminal lagoon above .path-end
+    const termY = r(clamp(opts.terminusY, last.y + 48, height - 32));
+    const termX = r(clamp(midX + (last.bank === 'right' ? -8 : 8), 58, width - 58));
+    const approachY = r(last.y + (termY - last.y) * 0.52);
+    const approachX = r(clamp((lastRx + termX) * 0.5 + (last.bank === 'right' ? -12 : 12), 48, width - 48));
+    pts.push({ x: approachX, y: approachY });
+    pts.push({ x: termX, y: termY });
   } else {
     pts.push({ x: clamp(lastRx + (last.bank === 'right' ? -14 : 14), 42, width - 42), y: height + 18 });
   }
@@ -448,13 +494,22 @@ export function buildSmoothSvgPath(points: readonly Point2D[], tension = 0.45): 
   return d;
 }
 
-/** Builds closed left and right riverbank polygons with organic scalloped shoreline undulations. */
+/** Builds closed left and right riverbank polygons with organic shoreline undulations, natural bend widenings, and headwater/terminus basin framing. */
 export function buildBankPolygons(
   riverPts: readonly Point2D[],
   width: number,
   height: number,
   riverHalfWidth: number,
   biome: PathBiome = 'jungle',
+  opts?: {
+    startAtCenter?: boolean;
+    endAtCenter?: boolean;
+    nodes?: readonly JungleNodeSpot[];
+    crossings?: readonly RiverCrossing[];
+    headwater?: RiverEndpoint;
+    terminus?: RiverEndpoint;
+    vitalityAtY?: (y: number) => number;
+  },
 ): BankEdges {
   if (riverPts.length < 2) {
     return {
@@ -464,18 +519,70 @@ export function buildBankPolygons(
       rightShorePath: '',
       leftEdgePts: [],
       rightEdgePts: [],
+      riverBedPath: '',
     };
   }
 
+  const isCompact = width <= 520;
   const dense = samplePolyline(riverPts, 4);
   const leftEdge: Point2D[] = [];
   const rightEdge: Point2D[] = [];
-  const modAmp = biome === 'savanna' ? 1.3 : 4.2;
-  const modSub = biome === 'savanna' ? 0.6 : 2.0;
+  const leftBed: Point2D[] = [];
+  const rightBed: Point2D[] = [];
+  const modAmp = biome === 'savanna' ? (isCompact ? 1.8 : 2.6) : isCompact ? 3.2 : 4.8;
+  const modSub = biome === 'savanna' ? 0.9 : 2.1;
+  const maxExtra = biome === 'savanna' ? (isCompact ? 5.5 : 10.5) : isCompact ? 6.5 : 12.5;
+  const nodes = opts?.nodes;
+  const crossings = opts?.crossings;
+  const head = opts?.headwater;
+  const term = opts?.terminus;
+
+  // Smooth ease factor near start/end boundaries when seamlessly stitched to an adjacent biome band
+  const seamEase = (y: number): number => {
+    let e = 1;
+    if (opts?.startAtCenter && y < 140) {
+      const t = clamp(y / 140, 0, 1);
+      e = Math.min(e, t * t * (3 - 2 * t));
+    }
+    if (opts?.endAtCenter && y > height - 140) {
+      const t = clamp((height - y) / 140, 0, 1);
+      e = Math.min(e, t * t * (3 - 2 * t));
+    }
+    return e;
+  };
+
+  // Suppress extra widenings immediately next to node circles or ford/bridge crossings
+  const clearanceFactor = (p: Point2D): number => {
+    let f = 1;
+    if (nodes) {
+      for (let k = 0; k < nodes.length; k++) {
+        const n = nodes[k]!;
+        const dy = Math.abs(p.y - n.y);
+        if (dy > 62) continue;
+        const dist = Math.hypot(p.x - n.x, p.y - n.y);
+        const minClear = (isCompact ? 48 : 54) + riverHalfWidth;
+        if (dist < minClear + 22) {
+          f = Math.min(f, clamp((dist - minClear) / 22, 0, 1));
+        }
+      }
+    }
+    if (crossings) {
+      for (let k = 0; k < crossings.length; k++) {
+        const c = crossings[k]!;
+        const dy = Math.abs(p.y - c.y);
+        if (dy > 58) continue;
+        const t = clamp((dy - 14) / 44, 0, 1);
+        f = Math.min(f, t);
+      }
+    }
+    return f;
+  };
 
   for (let i = 0; i < dense.length; i++) {
     const prev = dense[Math.max(0, i - 1)]!;
     const next = dense[Math.min(dense.length - 1, i + 1)]!;
+    const prev2 = dense[Math.max(0, i - 3)]!;
+    const next2 = dense[Math.min(dense.length - 1, i + 3)]!;
     const dx = next.x - prev.x;
     const dy = next.y - prev.y;
     const len = Math.hypot(dx, dy) || 1;
@@ -483,19 +590,143 @@ export function buildBankPolygons(
     const nx = -dy / len;
     const ny = dx / len;
     const p = dense[i]!;
-    // Organic shoreline modulation (gentler in savanna so sloped clay embankment stays balanced)
+
+    // Signed horizontal curvature so outer bends naturally carve gentle calm coves/pools
+    const tx1 = p.x - prev2.x;
+    const ty1 = p.y - prev2.y;
+    const tx2 = next2.x - p.x;
+    const ty2 = next2.y - p.y;
+    const cross = (tx1 * ty2 - ty1 * tx2) / ((Math.hypot(tx1, ty1) * Math.hypot(tx2, ty2)) || 1);
+    const bendStrength = Math.min(1, Math.abs(cross) * 2.2);
+
+    const ease = seamEase(p.y);
+    const clear = clearanceFactor(p);
+
+    // Local territory ecological width modulation: slender dry-season wadi -> full recovering stream -> broad jungle river
+    const eco = opts?.vitalityAtY ? clamp(opts.vitalityAtY(p.y), 0, 1) : (biome === 'jungle' ? 1 : 0);
+    const ecoHalf = opts?.vitalityAtY
+      ? riverHalfWidth * (0.78 + 0.44 * eco)
+      : riverHalfWidth;
+
+    // Headwater springhead basin: slight pool swelling right at the spring, tapering cleanly into the upper creek
+    let headTaper = 0;
+    if (head) {
+      const dh = p.y - head.y;
+      if (dh < 56) {
+        const t = 1 - clamp(dh / 56, 0, 1);
+        const bulge = Math.sin(t * Math.PI * 0.65) * 4.5;
+        const neck = -t * t * Math.max(0, ecoHalf - head.rx * 0.85);
+        headTaper = bulge + neck;
+      }
+    } else if (!opts?.startAtCenter && p.y < 170) {
+      headTaper = -Math.max(0, 1 - Math.max(0, p.y) / 170) * (biome === 'savanna' ? 3.8 : 4.2) * (1 - (1 - clear) * 0.4);
+    }
+
+    // Terminal lagoon flare above .path-end when watershed terminates, or soft estuary widen
+    let tailPool = 0;
+    if (term) {
+      const dt = Math.max(0, term.y - p.y);
+      if (dt < 92) {
+        const u = clamp(1 - dt / 92, 0, 1);
+        const s = u * u * (3 - 2 * u);
+        tailPool = s * Math.max(10, term.rx - ecoHalf);
+      }
+    } else if (!opts?.endAtCenter && p.y > height - 220) {
+      tailPool = Math.pow(clamp((p.y - (height - 220)) / 220, 0, 1), 1.4) * (isCompact ? 5 : 9) * clear;
+    }
+
+    // Slow natural reach widening cycle (riffles & pools) + outer-bend cove carving
+    const reachWave = (Math.sin(p.y * 0.0085 + 0.9) * 0.5 + 0.5) * (isCompact ? 3.2 : 6.2);
+    const poolL = (cross < 0 ? bendStrength : bendStrength * 0.25) * maxExtra * 0.72;
+    const poolR = (cross > 0 ? bendStrength : bendStrength * 0.25) * maxExtra * 0.72;
+
     const wModL = Math.sin(p.y * 0.036 + 0.6) * modAmp + Math.cos(p.y * 0.085) * modSub;
     const wModR = Math.cos(p.y * 0.033 + 1.4) * modAmp + Math.sin(p.y * 0.078) * modSub;
 
-    leftEdge.push({ x: p.x + nx * (riverHalfWidth + wModL), y: p.y + ny * (riverHalfWidth + wModL) });
-    rightEdge.push({ x: p.x - nx * (riverHalfWidth + wModR), y: p.y - ny * (riverHalfWidth + wModR) });
+    const endSuppress = head && p.y - head.y < 14 ? 0.25 : term && term.y - p.y < 24 ? 0.2 : 1;
+
+    const halfL = Math.max(
+      riverHalfWidth * 0.66,
+      ecoHalf + headTaper + tailPool + (wModL + reachWave + poolL) * ease * clear * endSuppress,
+    );
+    const halfR = Math.max(
+      riverHalfWidth * 0.66,
+      ecoHalf + headTaper + tailPool + (wModR + reachWave + poolR) * ease * clear * endSuppress,
+    );
+
+    leftEdge.push({ x: p.x + nx * halfL, y: p.y + ny * halfL });
+    rightEdge.push({ x: p.x - nx * halfR, y: p.y - ny * halfR });
+    leftBed.push({ x: p.x + nx * (halfL + 10), y: p.y + ny * (halfL + 10) });
+    rightBed.push({ x: p.x - nx * (halfR + 10), y: p.y - ny * (halfR + 10) });
   }
 
-  const leftCurve = buildSmoothSvgPath(leftEdge, 0.42);
-  const leftBankPath = `${leftCurve} L -24 ${r(height + 24)} L -24 -24 Z`;
+  // Add rounded springhead top & terminal lagoon bottom arc points when watershed has bounded endpoints
+  const leftPathPts: Point2D[] = [...leftEdge];
+  const rightPathPts: Point2D[] = [...rightEdge];
+  const bedLeftPts: Point2D[] = [...leftBed];
+  const bedRightPts: Point2D[] = [...rightBed];
 
-  const rightCurve = buildSmoothSvgPath(rightEdge, 0.42);
-  const rightBankPath = `${rightCurve} L ${r(width + 24)} ${r(height + 24)} L ${r(width + 24)} -24 Z`;
+  if (head) {
+    const l0 = leftEdge[0]!;
+    const r0 = rightEdge[0]!;
+    const topCapY = head.y - head.ry;
+    const topMidL: Point2D = { x: r(l0.x * 0.72 + head.x * 0.28), y: r(head.y - head.ry * 0.56) };
+    const topMidR: Point2D = { x: r(r0.x * 0.72 + head.x * 0.28), y: r(head.y - head.ry * 0.56) };
+    const topCap: Point2D = { x: r(head.x), y: r(topCapY) };
+    leftPathPts.unshift(topCap, topMidL);
+    rightPathPts.unshift(topCap, topMidR);
+    bedLeftPts.unshift({ x: r(head.x), y: r(topCapY - 8) }, { x: r(topMidL.x - 6), y: r(topMidL.y - 4) });
+    bedRightPts.unshift({ x: r(head.x), y: r(topCapY - 8) }, { x: r(topMidR.x + 6), y: r(topMidR.y - 4) });
+  }
+
+  if (term) {
+    const lN = leftEdge[leftEdge.length - 1]!;
+    const rN = rightEdge[rightEdge.length - 1]!;
+    const botCapY = term.y + term.ry;
+    const botMidL: Point2D = { x: r(lN.x * 0.74 + term.x * 0.26), y: r(term.y + term.ry * 0.58) };
+    const botMidR: Point2D = { x: r(rN.x * 0.74 + term.x * 0.26), y: r(term.y + term.ry * 0.58) };
+    const botCap: Point2D = { x: r(term.x), y: r(botCapY) };
+    leftPathPts.push(botMidL, botCap);
+    rightPathPts.push(botMidR, botCap);
+    bedLeftPts.push({ x: r(botMidL.x - 8), y: r(botMidL.y + 6) }, { x: r(term.x), y: r(botCapY + 10) });
+    bedRightPts.push({ x: r(botMidR.x + 8), y: r(botMidR.y + 6) }, { x: r(term.x), y: r(botCapY + 10) });
+  }
+
+  const leftCurve = buildSmoothSvgPath(leftPathPts, 0.4);
+  const rightCurve = buildSmoothSvgPath(rightPathPts, 0.4);
+
+  // Close left & right terrain flanks cleanly above headwater and below terminal lagoon with 0.8px seam overlap
+  const leftBankTail = term
+    ? `L ${r(term.x + 0.8)} ${r(term.y + term.ry)} L ${r(term.x + 0.8)} ${r(height + 24)} L -24 ${r(height + 24)} L -24 -24`
+    : `L -24 ${r(height + 24)} L -24 -24`;
+  const leftBankHeadClose = head ? ` L ${r(head.x + 0.8)} -24 L ${r(head.x + 0.8)} ${r(head.y - head.ry)} Z` : ' Z';
+  const leftBankPath = `${leftCurve} ${leftBankTail}${leftBankHeadClose}`;
+
+  const rightBankTail = term
+    ? `L ${r(term.x - 0.8)} ${r(term.y + term.ry)} L ${r(term.x - 0.8)} ${r(height + 24)} L ${r(width + 24)} ${r(height + 24)} L ${r(width + 24)} -24`
+    : `L ${r(width + 24)} ${r(height + 24)} L ${r(width + 24)} -24`;
+  const rightBankHeadClose = head ? ` L ${r(head.x - 0.8)} -24 L ${r(head.x - 0.8)} ${r(head.y - head.ry)} Z` : ' Z';
+  const rightBankPath = `${rightCurve} ${rightBankTail}${rightBankHeadClose}`;
+
+  // Continuous closed shoreline contour around bounded river (avoid duplicate endpoint vertices at cap)
+  let shoreContourPath: string | undefined;
+  if (head || term) {
+    const rightInner = rightPathPts.slice(head ? 1 : 0, term ? -1 : undefined).reverse();
+    const loopPts = [...leftPathPts, ...rightInner];
+    if (loopPts.length >= 4) {
+      shoreContourPath = `${buildSmoothSvgPath(loopPts, 0.4)} Z`;
+    }
+  }
+
+  // Closed padded polygon tracing the organic river channel so widened bends & pools always render water
+  const bedPts = [...bedLeftPts, ...bedRightPts.slice().reverse()];
+  const riverBedPath =
+    bedPts.length >= 4
+      ? `M ${r(bedPts[0]!.x)} ${r(bedPts[0]!.y)} ${bedPts
+          .slice(1)
+          .map((pt) => `L ${r(pt.x)} ${r(pt.y)}`)
+          .join(' ')} Z`
+      : '';
 
   return {
     leftBankPath,
@@ -504,7 +735,60 @@ export function buildBankPolygons(
     rightShorePath: rightCurve,
     leftEdgePts: leftEdge,
     rightEdgePts: rightEdge,
+    riverBedPath,
+    ...(shoreContourPath ? { shoreContourPath } : {}),
   };
+}
+
+/** Places subtle calm eddy/cove ellipses inside wide outer river bends, well away from crossings and transitions. */
+function computeRiverBackwaters(
+  riverPts: readonly Point2D[],
+  banks: BankEdges,
+  crossings: readonly RiverCrossing[],
+  width: number,
+  height: number,
+  biome: PathBiome,
+  riverHalfWidth: number,
+): RiverBackwater[] {
+  if (riverPts.length < 4 || banks.leftEdgePts.length < 8) return [];
+  const dense = samplePolyline(riverPts, 4);
+  const isCompact = width <= 520;
+  const out: RiverBackwater[] = [];
+  const minSpacing = isCompact ? 260 : 320;
+  const minExtra = isCompact ? 3.2 : 5.4;
+
+  for (let i = 6; i < dense.length - 6; i++) {
+    const p = dense[i]!;
+    if (p.y < 140 || p.y > height - 110) continue;
+    if (crossings.some((c) => Math.abs(p.y - c.y) < 76)) continue;
+    if (out.some((b) => Math.abs(b.y - p.y) < minSpacing)) continue;
+
+    const le = banks.leftEdgePts[i]!;
+    const re = banks.rightEdgePts[i]!;
+    const dL = Math.hypot(le.x - p.x, le.y - p.y);
+    const dR = Math.hypot(re.x - p.x, re.y - p.y);
+    const maxD = Math.max(dL, dR);
+    if (maxD < riverHalfWidth + minExtra) continue;
+
+    const side: 'left' | 'right' = dL >= dR ? 'left' : 'right';
+    const edge = side === 'left' ? le : re;
+    const prev = dense[Math.max(0, i - 2)]!;
+    const next = dense[Math.min(dense.length - 1, i + 2)]!;
+    const angleDeg = Math.round((Math.atan2(next.y - prev.y, next.x - prev.x) * 180) / Math.PI - 90);
+    // Tuck eddy gently inside the widened water bank
+    const px = r(p.x + (edge.x - p.x) * 0.42);
+    const py = r(p.y + (edge.y - p.y) * 0.42);
+    out.push({
+      x: px,
+      y: py,
+      rx: r(clamp((maxD - riverHalfWidth) * 0.85 + 6, 8, isCompact ? 13 : 18)),
+      ry: r(clamp((maxD - riverHalfWidth) * 1.65 + 16, 20, isCompact ? 34 : 48)),
+      angleDeg,
+      side,
+      biome,
+    });
+  }
+  return out;
 }
 
 /** Locates wooden footbridge crossings where consecutive nodes switch banks, aligned with the river curve. */
@@ -1541,6 +1825,9 @@ export function buildRiverScene(params: {
   transitionHeight?: number;
   startAtCenter?: boolean;
   endAtCenter?: boolean;
+  naturalHeadwater?: boolean;
+  terminusY?: number;
+  vitalityStops?: readonly { y: number; v: number }[];
   nodes: readonly JungleNodeSpot[];
   seps: readonly JungleSepSpot[];
   width: number;
@@ -1554,6 +1841,9 @@ export function buildRiverScene(params: {
     transitionHeight = 0,
     startAtCenter = false,
     endAtCenter = false,
+    naturalHeadwater = false,
+    terminusY,
+    vitalityStops,
     nodes,
     seps,
     width,
@@ -1562,24 +1852,84 @@ export function buildRiverScene(params: {
   } = params;
   if (!nodes.length || width <= 0 || height <= 0) return null;
 
+  const isCompact = width <= 520;
   const hasTransition = Boolean(nextBiome && nextBiome !== biome && transitionHeight > 0);
   const lastNodeY = nodes[nodes.length - 1]!.y;
   const effTransH = hasTransition ? Math.min(transitionHeight, Math.max(0, height - lastNodeY - 40)) : 0;
   const transitionStartY = hasTransition && effTransH >= 120 ? height - effTransH : undefined;
+  const useNaturalHead = naturalHeadwater && !startAtCenter;
+  const effTermY =
+    !endAtCenter && transitionStartY === undefined && terminusY !== undefined && terminusY > lastNodeY + 38
+      ? Math.round(terminusY * 10) / 10
+      : undefined;
 
-  const sig = `${biome}->${nextBiome ?? ''}:${effTransH}:${startAtCenter ? 1 : 0}${endAtCenter ? 1 : 0}|${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.x ?? ''},${s.y},${s.crossingY ?? ''}`).join(';')}`;
+  const vitSig = vitalityStops?.map((s) => `${Math.round(s.y)}:${Math.round(s.v * 20)}`).join(',') ?? '';
+  const sig = `${biome}->${nextBiome ?? ''}:${effTransH}:${startAtCenter ? 1 : 0}${endAtCenter ? 1 : 0}:${useNaturalHead ? 1 : 0}:${effTermY ?? ''}:${vitSig}|${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.x ?? ''},${s.y},${s.crossingY ?? ''}`).join(';')}`;
   const hit = riverSceneCache.get(courseSlug);
   if (hit && hit.key === sig) {
     return hit.scene;
   }
 
+  const vitalityAtY = vitalityStops && vitalityStops.length > 0
+    ? (y: number): number => {
+        if (y <= vitalityStops[0]!.y) return vitalityStops[0]!.v;
+        const lastS = vitalityStops[vitalityStops.length - 1]!;
+        if (y >= lastS.y) return lastS.v;
+        for (let k = 0; k < vitalityStops.length - 1; k++) {
+          const a = vitalityStops[k]!;
+          const b = vitalityStops[k + 1]!;
+          if (y >= a.y && y <= b.y) {
+            const span = b.y - a.y || 1;
+            const t = (y - a.y) / span;
+            return a.v + (b.v - a.v) * t;
+          }
+        }
+        return 0;
+      }
+    : undefined;
+
   const riverPts = computeRiverPoints(nodes, width, height, biome, transitionStartY, seps, {
     startAtCenter,
     endAtCenter,
+    naturalHeadwater: useNaturalHead,
+    ...(effTermY !== undefined ? { terminusY: effTermY } : {}),
   });
   const riverPath = buildSmoothSvgPath(riverPts, 0.45);
-  const banks = buildBankPolygons(riverPts, width, height, riverHalfWidth, biome);
   const crossings = findRiverCrossings(nodes, riverPts, seps);
+
+  const headPt = useNaturalHead && riverPts.length >= 2 ? riverPts[0]! : undefined;
+  const headwater: RiverEndpoint | undefined = headPt
+    ? {
+        x: headPt.x,
+        y: headPt.y,
+        rx: isCompact ? 15 : 19,
+        ry: isCompact ? 11 : 14,
+      }
+    : undefined;
+
+  const tailPt = effTermY !== undefined && riverPts.length >= 2 ? riverPts[riverPts.length - 1]! : undefined;
+  const terminus: RiverEndpoint | undefined = tailPt
+    ? {
+        x: tailPt.x,
+        y: tailPt.y,
+        rx: isCompact ? 30 : 40,
+        ry: isCompact ? 18 : 23,
+      }
+    : undefined;
+
+  const banks = buildBankPolygons(riverPts, width, height, riverHalfWidth, biome, {
+    startAtCenter,
+    endAtCenter,
+    nodes,
+    crossings,
+    ...(headwater ? { headwater } : {}),
+    ...(terminus ? { terminus } : {}),
+    ...(vitalityAtY ? { vitalityAtY } : {}),
+  });
+  const backwaters = computeRiverBackwaters(riverPts, banks, crossings, width, height, biome, riverHalfWidth);
+
+  const propHeightCap = terminus ? Math.max(lastNodeY + 48, terminus.y - 12) : height;
+  const minPropY = headwater ? headwater.y - 10 : 0;
 
   let props: BankProp[];
   let signpost: TransitionSignSpot | undefined;
@@ -1630,14 +1980,24 @@ export function buildRiverScene(params: {
   } else {
     props = (
       biome === 'savanna'
-        ? buildSavannaProps(nodes, seps, width, height)
-        : buildJungleProps(nodes, seps, width, height)
-    ).map((p) => ({ ...p, biome }));
+        ? buildSavannaProps(nodes, seps, width, propHeightCap)
+        : buildJungleProps(nodes, seps, width, propHeightCap)
+    )
+      .filter((p) => {
+        if (headwater && p.y < minPropY && Math.abs(p.x - headwater.x) < headwater.rx + 28) return false;
+        if (terminus && p.y > terminus.y - terminus.ry - 16 && Math.abs(p.x - terminus.x) < terminus.rx + 28) return false;
+        return true;
+      })
+      .map((p) => ({ ...p, biome }));
+
+    const rfUpperBound = terminus ? terminus.y - 8 : height;
     riverFeatures = (
       biome === 'savanna'
-        ? buildSavannaRiverFeatures(nodes, width, height, riverPts)
-        : buildRiverFeatures(nodes, width, height, riverPts)
-    ).map((rf) => ({ ...rf, biome }));
+        ? buildSavannaRiverFeatures(nodes, width, rfUpperBound, riverPts)
+        : buildRiverFeatures(nodes, width, rfUpperBound, riverPts)
+    )
+      .filter((rf) => (!headwater || rf.y > headwater.y + 8) && (!terminus || rf.y < terminus.y - 10))
+      .map((rf) => ({ ...rf, biome }));
   }
 
   const fireflies = buildFireflies(nodes, width);
@@ -1664,7 +2024,10 @@ export function buildRiverScene(params: {
     crossings,
     props,
     riverFeatures,
+    backwaters,
     fireflies,
+    ...(headwater ? { headwater } : {}),
+    ...(terminus ? { terminus } : {}),
     ...(signpost ? { signpost, transitionStartY } : {}),
   };
   riverSceneCache.set(courseSlug, { key: sig, scene });

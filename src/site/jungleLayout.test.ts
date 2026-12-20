@@ -402,5 +402,93 @@ describe('jungleLayout', () => {
     const segs = resolveBiomePlan('slonovedenie', 5);
     assert.deepEqual(segs, [{ fromUnit: 0, toUnit: 4, biome: 'savanna' }]);
   });
-});
 
+  it('builds organic riverBedPath with natural width variation and seamless seam width matching', () => {
+    clearRiverSceneCache();
+    const nodes: JungleNodeSpot[] = [
+      { id: 'r1', x: 648, y: 120, bank: 'right', kind: 'lesson', done: false, hasCast: false },
+      { id: 'r2', x: 658, y: 290, bank: 'right', kind: 'lesson', done: false, hasCast: false },
+      { id: 'r3', x: 540, y: 490, bank: 'left', kind: 'lesson', done: false, hasCast: false },
+      { id: 'r4', x: 648, y: 690, bank: 'right', kind: 'lesson', done: false, hasCast: false },
+    ];
+    const scene = buildRiverScene({
+      courseSlug: 'geo-test',
+      biome: 'savanna',
+      nextBiome: 'jungle',
+      transitionHeight: 280,
+      startAtCenter: false,
+      endAtCenter: true,
+      nodes,
+      seps: [],
+      width: 1200,
+      height: 1120,
+      riverHalfWidth: 21,
+    });
+    assert.ok(scene);
+    assert.ok(scene.banks.riverBedPath && scene.banks.riverBedPath.startsWith('M ') && scene.banks.riverBedPath.endsWith('Z'));
+
+    // Measure half-widths along the river to confirm organic narrowing/widening (not constant pipe)
+    const widths: number[] = [];
+    for (let i = 0; i < scene.banks.leftEdgePts.length; i++) {
+      const l = scene.banks.leftEdgePts[i]!;
+      const ri = scene.banks.rightEdgePts[i]!;
+      widths.push(Math.hypot(ri.x - l.x, ri.y - l.y));
+    }
+    const minW = Math.min(...widths);
+    const maxW = Math.max(...widths);
+    assert.ok(maxW - minW >= 8, `expected organic width variation >=8px, got min=${minW.toFixed(1)} max=${maxW.toFixed(1)}`);
+    // Headwater near top (!startAtCenter) should be narrower than widest meander reach
+    assert.ok(widths[0]! < maxW - 4, `expected narrower headwater (${widths[0]!.toFixed(1)}) than max (${maxW.toFixed(1)})`);
+    // Boundary seam (endAtCenter) stays centered near exact 2*riverHalfWidth (42px)
+    const endW = widths[widths.length - 1]!;
+    assert.ok(Math.abs(endW - 42) <= 2, `expected seamless end width near 42px, got ${endW.toFixed(1)}`);
+  });
+
+  it('builds a bounded watershed with a springhead source and terminal lagoon clear of margins, plus vitality width modulation', () => {
+    clearRiverSceneCache();
+    const nodes: JungleNodeSpot[] = [
+      { id: 'w1', x: 648, y: 180, bank: 'right', kind: 'lesson', done: true, hasCast: false },
+      { id: 'w2', x: 658, y: 340, bank: 'right', kind: 'lesson', done: true, hasCast: false },
+      { id: 'w3', x: 540, y: 540, bank: 'left', kind: 'lesson', done: false, hasCast: false },
+      { id: 'w4', x: 648, y: 740, bank: 'right', kind: 'lesson', done: false, hasCast: false },
+    ];
+    const scene = buildRiverScene({
+      courseSlug: 'watershed-test',
+      biome: 'savanna',
+      startAtCenter: false,
+      endAtCenter: false,
+      naturalHeadwater: true,
+      terminusY: 880,
+      vitalityStops: [
+        { y: 0, v: 1 },
+        { y: 420, v: 1 },
+        { y: 560, v: 0 },
+        { y: 1080, v: 0 },
+      ],
+      nodes,
+      seps: [],
+      width: 1200,
+      height: 1080,
+      riverHalfWidth: 21,
+    });
+    assert.ok(scene);
+    assert.ok(scene.headwater, 'expected springhead endpoint');
+    assert.ok(scene.terminus, 'expected terminal lagoon endpoint');
+    assert.ok(scene.riverPts[0]!.y >= 40, `river should start cleanly below header banner, got y=${scene.riverPts[0]!.y}`);
+    assert.ok(scene.riverPts[scene.riverPts.length - 1]!.y <= 900, `river should terminate before .path-end, got y=${scene.riverPts[scene.riverPts.length - 1]!.y}`);
+    assert.ok(scene.banks.shoreContourPath && scene.banks.shoreContourPath.includes('Z'), 'expected closed perimeter shoreContourPath');
+    for (const rf of scene.riverFeatures) {
+      assert.ok(rf.y > scene.headwater!.y + 8 && rf.y < scene.terminus!.y - 10, `river feature leaked past endpoints at y=${rf.y}`);
+    }
+    const upperIdx = scene.riverPts.findIndex((pt) => pt.y >= 260 && pt.y <= 320);
+    const lowerIdx = scene.riverPts.findIndex((pt) => pt.y >= 640 && pt.y <= 700);
+    assert.ok(upperIdx > 0 && lowerIdx > upperIdx);
+    const upperLeft = scene.banks.leftEdgePts[Math.min(scene.banks.leftEdgePts.length - 1, upperIdx * 3)]!;
+    const upperRight = scene.banks.rightEdgePts[Math.min(scene.banks.rightEdgePts.length - 1, upperIdx * 3)]!;
+    const lowerLeft = scene.banks.leftEdgePts[Math.min(scene.banks.leftEdgePts.length - 1, lowerIdx * 3)]!;
+    const lowerRight = scene.banks.rightEdgePts[Math.min(scene.banks.rightEdgePts.length - 1, lowerIdx * 3)]!;
+    const upperW = Math.hypot(upperRight.x - upperLeft.x, upperRight.y - upperLeft.y);
+    const lowerW = Math.hypot(lowerRight.x - lowerLeft.x, lowerRight.y - lowerLeft.y);
+    assert.ok(upperW > lowerW + 6, `expected lush upper reach (${upperW.toFixed(1)}) wider than dry lower reach (${lowerW.toFixed(1)})`);
+  });
+});

@@ -1,0 +1,534 @@
+{
+  "lesson": {
+    "id": "lsn:slon-2-14",
+    "interleave": true,
+    "title": "Скелет гиганта: кости, череп и суставы",
+    "review": {
+      "status": "draft",
+      "notes": "Волна Б, этап 2 (тело и чувства). Пересобран как цельный урок о скелете и суставах (без почек, внутренних семенников и энергетики мозга). Источники: shoshani-1996-proboscidea (гл. 2, с. 9–11), kingdon-2013-proboscidea, fowler-mikota-2006-bms (гл. 19, 20), fowler-zawm-ch53 (гл. 53), sanders-2023-fossil (гл. 7), eaza-2020-bpg (разд. 2.8.1), steel-1885-manual (гл. X). Ограничение: оригинальная статья Crelin (1988) о ligamentum teres не загружена отдельно и приведена по библиографической ссылке в Fowler & Mikota (2006) и данным Steel (1885); недоказанные выводы о «неспособности ходить по склонам» исключены."
+    },
+    "intro_cards": [
+      {
+        "heading": "Длинные кости без костномозговой полости",
+        "body": "У большинства млекопитающих длинные трубчатые кости конечностей полые внутри и заполнены жидким или жировым костным мозгом. У слонов всё иначе: в поперечном срезе бедренной или плечевой кости нет свободной костномозговой полости. Вместо неё внутреннее пространство заполнено плотной трёхмерной сетью губчатой кости (cancellous bone). Через ячейки этой сети проходят кровеносные сосуды для полноценного кроветворения, а сама кость становится гораздо прочнее на сжатие и лучше выдерживает многотонную вертикальную нагрузку."
+      },
+      {
+        "heading": "Череп весом 300 кг: пазухи и диплоэ против челюсти",
+        "body": "Голова взрослого самца африканского слона может весить около 300 кг. Чтобы облегчить её без потери прочности, кости свода черепа сильно пневматизированы: они пронизаны воздушными пазухами и ячеистой костной тканью — диплоэ (diploë). Такая архитектура увеличивает внешнюю площадь для крепления мощных затылочных и височных мышц, удерживающих бивни и хобот (у саванного слона пневматизация выражена сильнее, чем у лесного). Напротив, нижняя челюсть лишена диплоэ — она остаётся сплошной и очень тяжёлой."
+      },
+      {
+        "heading": "Шейный рычаг, скрещённое предплечье и таз",
+        "body": "Тяжёлый череп сидит на короткой шее из 7 сжатых позвонков, которую поддерживает мощная выйная связка, уходящая к высоким остистым отросткам грудных позвонков. На передней ноге лучевая и локтевая кости не срастаются, но постоянно зафиксированы крест-накрест в положении пронации, образуя устойчивую колонну под весом тела. Ещё одна яркая анатомическая особенность современных слонов — подтверждённое вскрытиями отсутствие круглой связки головки бедра (ligamentum teres) в тазобедренном суставе."
+      },
+      {
+        "heading": "Вертикальная нагрузка на суставы в природе и неволе",
+        "body": "Дегенеративная болезнь суставов (остеоартрит, DJD) встречается как у диких, так и у живущих в неволе пожилых слонов, оставаясь одной из самых частых патологий опорно-двигательного аппарата в зоопарках. По наблюдениям специалистов, риск развития DJD повышают повторяющиеся ударные нагрузки на твёрдых искусственных грунтах, недостаток движения, избыточная масса тела, длительное привязывание и особенности сложения. В свою очередь, мягкие грунты с возможностью копания и доступ к плаванию помогают разгружать суставы."
+      }
+    ],
+    "source_ids": [
+      "src:evolution/shoshani-1996-proboscidea",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/fowler-zawm-ch53",
+      "src:evolution/sanders-2023-fossil",
+      "src:guide/eaza-2020-bpg",
+      "src:vet/steel-1885-manual"
+    ],
+    "exercise_ids": [
+      "ex:slon-2-14-01",
+      "ex:slon-2-14-02",
+      "ex:slon-2-14-03",
+      "ex:slon-2-14-04",
+      "ex:slon-2-14-05",
+      "ex:slon-2-14-06"
+    ],
+    "exercise_support": {
+      "ex:slon-2-14-01": [
+        {
+          "card": 0,
+          "quote": "в поперечном срезе бедренной или плечевой кости нет свободной костномозговой полости. Вместо неё внутреннее пространство заполнено плотной трёхмерной сетью губчатой кости (cancellous bone)."
+        },
+        {
+          "card": 0,
+          "quote": "проходят кровеносные сосуды для полноценного кроветворения, а сама кость становится гораздо прочнее на сжатие"
+        }
+      ],
+      "ex:slon-2-14-02": [
+        {
+          "card": 1,
+          "quote": "кости свода черепа сильно пневматизированы: они пронизаны воздушными пазухами и ячеистой костной тканью — диплоэ (diploë). Такая архитектура увеличивает внешнюю площадь для крепления мощных затылочных и височных мышц"
+        }
+      ],
+      "ex:slon-2-14-03": [
+        {
+          "card": 1,
+          "quote": "Напротив, нижняя челюсть лишена диплоэ — она остаётся сплошной и очень тяжёлой."
+        }
+      ],
+      "ex:slon-2-14-04": [
+        {
+          "card": 2,
+          "quote": "лучевая и локтевая кости не срастаются, но постоянно зафиксированы крест-накрест в положении пронации, образуя устойчивую колонну под весом тела."
+        }
+      ],
+      "ex:slon-2-14-05": [
+        {
+          "card": 2,
+          "quote": "подтверждённое вскрытиями отсутствие круглой связки головки бедра (ligamentum teres) в тазобедренном суставе."
+        }
+      ],
+      "ex:slon-2-14-06": [
+        {
+          "card": 3,
+          "quote": "риск развития DJD повышают повторяющиеся ударные нагрузки на твёрдых искусственных грунтах, недостаток движения, избыточная масса тела, длительное привязывание"
+        },
+        {
+          "card": 3,
+          "quote": "мягкие грунты с возможностью копания и доступ к плаванию помогают разгружать суставы."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-2-14-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 2, с. 9: no marrow cavity; space occupied by dense cancellous bone for haemopoiesis and greater strength",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 20, с. 274: marrow cavity replaced with dense cancellous bone, provides hematopoiesis and stronger bones",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Как устроены длинные трубчатые кости конечностей слона внутри и что это даёт?",
+      "options": [
+        "Они заполнены воздушными пазухами для снижения общего веса ног",
+        "В них расширена полая трубка, чтобы снизить вязкость костного мозга",
+        "Полости нет: внутри находится сеть губчатой кости для прочности и кроветворения",
+        "Кроветворение полностью перенесено из костей ног в селезёнку и печень"
+      ],
+      "correct_index": 2,
+      "explanation": "В длинных костях слона отсутствует свободная костномозговая полость: её заменяет плотная сеть губчатой кости, через которую проходят сосуды для кроветворения при высокой прочности на сжатие.",
+      "option_notes": [
+        "Воздушные ячейки (диплоэ) и пазухи облегчают череп, а не кости ног.",
+        "Полой трубки в длинных костях слона вообще нет.",
+        null,
+        "Кроветворение сохраняется именно в ячеистой сети губчатой кости."
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 2, с. 9–11: cranium compartmentalized to form diploë, makes skull lighter and yields room for muscle attachments (~300 kg head)",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Table 7: L. africana cranium much pneumatized vs L. cyclotis less pneumatized",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем свод черепа слона пронизан воздушными пазухами и ячеистым диплоэ?",
+      "options": [
+        "Облегчает ~300-килограммовую голову и даёт площадь крепления мышцам",
+        "Служит главным резервуаром сжатого воздуха для ныряния под водой",
+        "Полностью заменяет носовые каналы хобота при охлаждении мозга",
+        "Обеспечивает упругость нижней челюсти при перетирании коры и веток"
+      ],
+      "correct_index": 0,
+      "explanation": "Воздушные пазухи и перегородчатое диплоэ в костях свода черепа снижают массу гигантской головы и одновременно создают широкую опору для затылочных и височных мышц.",
+      "option_notes": [
+        null,
+        "При плавании слон дышит через хобот; пазухи черепа — не воздушный баллон.",
+        "Воздух согревается и охлаждается в носовых каналах хобота, а не в диплоэ.",
+        "Нижняя челюсть как раз лишена диплоэ и остаётся монолитной."
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 2, с. 11: The mandible, on the other hand, does not contain diploë; it is solid and relatively very heavy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Чем строение нижней челюсти слона отличается от костей свода черепа?",
+      "options": [
+        "Она целиком состоит из хряща и никогда не окостеневает у взрослых",
+        "В ней больше воздушных пазух, чем в лобных и теменных костях",
+        "Она состоит из пяти раздельных сегментов, соединённых связками",
+        "Она лишена ячеистого диплоэ, оставаясь сплошной и очень тяжёлой"
+      ],
+      "correct_index": 3,
+      "explanation": "В отличие от «раздутых» воздушными ячейками костей черепной коробки, нижняя челюсть не содержит диплоэ и представляет собой массивную плотную кость.",
+      "option_notes": [
+        "Нижняя челюсть — плотная костная структура, а не хрящ.",
+        "Напротив, в ней нет ни диплоэ, ни воздушных ячеек.",
+        "Правая и левая ветви срастаются в прочном симфизе, а не делятся на пять частей.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Proboscidea chapter: The radius and ulna are separate, permanently crossed in pronation position",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 19, с. 262: The ulna is larger than the radius, and these 2 bones are obliquely crossed",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Как устроены лучевая и локтевая кости в передней конечности слона?",
+      "options": [
+        "Они разделены, но постоянно скрещены в положении пронации для опоры",
+        "Они свободно вращаются на 180 градусов для захвата веток стопой",
+        "Локтевая кость полностью редуцирована, как у лошадей и антилоп",
+        "Обе кости срастаются в единый стержень ещё в первую неделю жизни"
+      ],
+      "correct_index": 0,
+      "explanation": "Лучевая и локтевая кости не срастаются в одну кость, но постоянно зафиксированы крест-накрест в пронации, создавая жёсткую и устойчивую опору под тяжестью передней части тела.",
+      "option_notes": [
+        null,
+        "Супинация у слонов невозможна — предплечье постоянно в пронации.",
+        "Локтевая кость у слона не редуцирована, а наоборот крупнее лучевой.",
+        "Кости остаются раздельными, хотя и скрещены."
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 19 (библиография Crelin 1988 — Ligament of the head of the femur in the orang-utan and Indian elephant)",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "basis": "full_text",
+          "evidence_note": "гл. X, с. xlix: absence of round ligament of the hip joint",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Какая анатомическая особенность отличает тазобедренный сустав современных слонов?",
+      "options": [
+        "Головка бедренной кости намертво сращена с тазом неподвижным швом",
+        "У них отсутствует круглая связка головки бедра (ligamentum teres)",
+        "В суставе развита дополнительная костная чашка, как в коленном суставе",
+        "Суставная впадина таза направлена строго вбок, а не вниз"
+      ],
+      "correct_index": 1,
+      "explanation": "Анатомические вскрытия подтверждают отсутствие у современных слонов круглой связки головки бедра (ligamentum teres), характерной для большинства других млекопитающих.",
+      "option_notes": [
+        "Тазобедренный сустав подвижен и не сращён.",
+        null,
+        "Надколенник есть в коленном суставе, а не в тазобедренном.",
+        "Вертлужная впадина у слона направлена вниз под вертикальную ногу."
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 19, с. 264: DJD factors—repetitive loading on hard surfaces, lack of exercise, excess weight, chaining; forgiving substrates and swimming help",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: osteoarthritis common in older captive and wild elephants; softer substrates and weight loss reduce joint stress",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Какие факторы, по данным наблюдений, чаще всего повышают риск остеоартрита (DJD) у слонов и что помогает разгрузить суставы?",
+      "options": [
+        "Отказ от купания в реках; помогает замена мягкого песка на гладкий бетон",
+        "Длительный бег галопом в природе; помогает полное ограничение ходьбы",
+        "Твёрдые грунты, гиподинамия и лишний вес; помогают мягкий грунт и плавание",
+        "Питание корой деревьев; помогает добавление в рацион только зерновых"
+      ],
+      "correct_index": 2,
+      "explanation": "Повторяющиеся удары на твёрдом покрытии, нехватка движения, лишний вес и привязывание усиливают износ суставов, тогда как упругие грунты для копания и плавание снижают нагрузку.",
+      "option_notes": [
+        "Бетон и другие жёсткие покрытия как раз усиливают ударную травму суставов.",
+        "Слоны не бегают галопом, а гиподинамия относится к факторам риска, а не к лечению.",
+        null,
+        "Рацион с избытком концентратов лишь способствует ожирению и нагрузке на суставы."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-2-14",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Skeleton of a Giant: Bones, Skull, and Joints",
+        "cards": [
+          {
+            "heading": "Long Bones Without a Marrow Cavity",
+            "body": "In most mammals, long limb bones are hollow tubes filled with liquid or fatty marrow. Elephants are different: cross-sections of the femur or humerus reveal no open medullary cavity. Instead, the interior is filled with a dense three-dimensional mesh of cancellous bone. Blood vessels pass through these trabecular spaces to support normal hematopoiesis, while the solid-mesh architecture makes the bone far stronger in compression to bear multi-tonne vertical loads."
+          },
+          {
+            "heading": "A 300 kg Skull: Sinuses and Diploë vs. the Mandible",
+            "body": "The head of an adult African bull elephant can weigh around 300 kg. To reduce weight without sacrificing strength, cranial vault bones are heavily pneumatized with air sinuses and honeycombed bone tissue called diploë. This expands the outer surface for attaching massive occipital and temporal muscles that support the tusks and trunk (pneumatization is more pronounced in savanna than forest elephants). By contrast, the mandible lacks diploë and remains solid and very heavy."
+          },
+          {
+            "heading": "Neck Lever, Crossed Forearm, and Hip Anatomy",
+            "body": "The heavy skull rests on a short neck of 7 compressed vertebrae supported by a massive nuchal ligament anchored to tall thoracic neural spines. In the forelimb, the radius and ulna remain separate bones yet stay permanently crossed in pronation, forming a stable weight-bearing column. Another distinctive feature confirmed by anatomical dissections in modern elephants is the absence of the round ligament of the femoral head (ligamentum teres) inside the hip joint."
+          },
+          {
+            "heading": "Vertical Joint Loading in the Wild and Captivity",
+            "body": "Degenerative joint disease (osteoarthritis, DJD) occurs in older elephants both in the wild and in human care, ranking among the most common musculoskeletal conditions in zoos. Clinical observations indicate that repetitive loading on hard artificial surfaces, insufficient exercise, excess body weight, prolonged chaining, and conformation issues raise DJD risk. Conversely, forgiving substrates that allow digging and access to swimming help relieve weight-bearing stress on joints."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How are the interiors of an elephant's long limb bones structured, and what advantage does this give?",
+        "options": [
+          "They are filled with air sinuses to reduce overall leg weight",
+          "They feature a widened hollow tube to lower bone marrow viscosity",
+          "There is no cavity: a cancellous bone mesh adds strength and hematopoiesis",
+          "Blood cell production shifts entirely from leg bones to the spleen and liver"
+        ],
+        "explanation": "Elephant long bones lack an open marrow cavity; instead, dense cancellous bone houses blood vessels for hematopoiesis while greatly increasing compressive strength.",
+        "option_notes": [
+          "Air cells (diploë) and sinuses lighten the cranium, not the leg bones.",
+          "Elephant long bones have no open tubular cavity at all.",
+          null,
+          "Hematopoiesis remains active inside the cancellous bone mesh."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is the elephant cranial vault permeated by air sinuses and honeycombed diploë?",
+        "options": [
+          "Lightens the ~300 kg head and expands surface area for muscle attachment",
+          "Acts as the main compressed-air tank for deep underwater diving",
+          "Completely replaces the trunk's nasal passages for cooling the brain",
+          "Provides flexibility to the lower jaw when grinding bark and branches"
+        ],
+        "explanation": "Air sinuses and compartmentalized diploë in the cranial vault reduce the mass of the huge head while creating broad surfaces for occipital and temporal muscles.",
+        "option_notes": [
+          null,
+          "Elephants breathe through the trunk while swimming; cranial sinuses are not air tanks.",
+          "Inhaled air is conditioned in the trunk's nasal passages, not in cranial diploë.",
+          "The mandible specifically lacks diploë and remains solid."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the structure of an elephant's mandible differ from the bones of the cranial vault?",
+        "options": [
+          "It consists entirely of cartilage and never ossifies in adults",
+          "It holds more air sinuses than the frontal and parietal bones",
+          "It comprises five separate segments joined together by ligaments",
+          "It lacks honeycombed diploë, remaining solid and very heavy"
+        ],
+        "explanation": "Unlike the inflated, compartmentalized bones of the cranium, the mandible contains no diploë and stays solid and dense.",
+        "option_notes": [
+          "The mandible is dense bone, not cartilage.",
+          "On the contrary, it lacks both diploë and air cells.",
+          "The left and right dentaries fuse solidly rather than forming five segments.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How are the radius and ulna arranged in the elephant forelimb?",
+        "options": [
+          "Separate bones permanently crossed in pronation for weight-bearing support",
+          "Freely rotating 180 degrees to grasp branches with the forefoot",
+          "The ulna is completely lost, just as in horses and antelopes",
+          "Both bones fuse into a single rod during the first week of life"
+        ],
+        "explanation": "The radius and ulna stay separate yet permanently crossed in pronation, forming a stable weight-bearing column under the heavy forequarters.",
+        "option_notes": [
+          null,
+          "Supination is impossible; the forearm remains fixed in pronation.",
+          "The ulna is not lost—in fact, it is larger than the radius.",
+          "They remain separate bones rather than fusing."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which anatomical feature distinguishes the hip joint of living elephants?",
+        "options": [
+          "The femoral head fuses solidly to the pelvis by an immobile suture",
+          "They lack the round ligament of the femoral head (ligamentum teres)",
+          "An extra bony kneecap-like shield develops inside the hip socket",
+          "The pelvic socket faces strictly sideways rather than downward"
+        ],
+        "explanation": "Anatomical dissections confirm that modern elephants lack the round ligament of the femoral head (ligamentum teres) present in most other mammals.",
+        "option_notes": [
+          "The hip joint is mobile and not fused.",
+          null,
+          "The patella is in the knee joint, not the hip joint.",
+          "The acetabular fossa faces downward over the vertical hindlimb."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What factors most commonly raise osteoarthritis (DJD) risk in elephants, and what helps relieve joint stress?",
+        "options": [
+          "Skipping river baths; replacing soft sand with smooth concrete helps",
+          "Prolonged wild galloping; restricting walking altogether helps",
+          "Hard substrates, inactivity, and obesity; soft ground and swimming help",
+          "Eating tree bark; switching to a grain-only diet helps"
+        ],
+        "explanation": "Repetitive impact on hard surfaces, lack of exercise, excess weight, and chaining increase joint wear, whereas forgiving digging substrates and swimming reduce joint load.",
+        "option_notes": [
+          "Concrete and hard surfaces worsen repetitive mechanical stress on joints.",
+          "Elephants do not gallop, and inactivity is a risk factor rather than a remedy.",
+          null,
+          "Concentrate-heavy diets promote obesity and worsen joint loading."
+        ]
+      }
+    }
+  ]
+}

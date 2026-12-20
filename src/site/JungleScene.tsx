@@ -16,7 +16,12 @@ import {
   SavannaRiverFeatureArt,
   StoneFordCrossing,
 } from './SavannaArt';
-import { computeSavannaLife } from './savannaLife';
+import { computeJungleLife } from './jungleLife';
+import {
+  buildEcologicalStopProfile,
+  computeSavannaLife,
+  computeSavannaRiverVitalityStops,
+} from './savannaLife';
 
 export interface JungleSceneProps {
   courseSlug?: string;
@@ -33,6 +38,8 @@ export interface JungleSceneProps {
   topFade?: boolean;
   startAtCenter?: boolean;
   endAtCenter?: boolean;
+  naturalHeadwater?: boolean;
+  terminusY?: number;
 }
 
 /** Arched wooden plank footbridge with stone approaches, handrails, and hanging vines. */
@@ -438,12 +445,27 @@ export function JungleScene({
   topFade = false,
   startAtCenter = false,
   endAtCenter = false,
+  naturalHeadwater = false,
+  terminusY,
 }: JungleSceneProps) {
   const uid = useId().replace(/:/g, '');
   const compact = width <= 520;
   const isSavanna = biome === 'savanna';
   const riverHalfWidth = isSavanna ? (compact ? 17 : 21) : compact ? 20 : 26;
   const slug = courseSlug ?? biome;
+
+  const ecoMaxY = useMemo(
+    () =>
+      nextBiome && nextBiome !== biome && transitionHeight > 0 && height > transitionHeight
+        ? height - transitionHeight + 18
+        : undefined,
+    [nextBiome, biome, transitionHeight, height],
+  );
+
+  const vitalityStops = useMemo(() => {
+    if (!isSavanna || !units?.length || height <= 0) return undefined;
+    return computeSavannaRiverVitalityStops(nodes, units, height, ecoMaxY);
+  }, [isSavanna, nodes, units, height, ecoMaxY]);
 
   const scene = useMemo(() => {
     const base = buildRiverScene({
@@ -453,6 +475,9 @@ export function JungleScene({
       transitionHeight,
       startAtCenter,
       endAtCenter,
+      naturalHeadwater,
+      terminusY,
+      vitalityStops,
       nodes,
       seps,
       width,
@@ -460,17 +485,6 @@ export function JungleScene({
       riverHalfWidth,
     });
     if (!base) return null;
-    if (isSavanna) {
-      return {
-        ...base,
-        canopyFarL: '',
-        canopyFarR: '',
-        canopyMidL: '',
-        canopyMidR: '',
-        canopyNearL: '',
-        canopyNearR: '',
-      };
-    }
     const canopyHeight = base.transitionStartY !== undefined ? Math.min(height, base.transitionStartY + 130) : height;
     const canopyFarL = buildCanopySilhouette('left', width, canopyHeight, compact ? 52 : 128, 72, 0.4);
     const canopyFarR = buildCanopySilhouette('right', width, canopyHeight, compact ? 52 : 128, 72, 1.9);
@@ -487,7 +501,23 @@ export function JungleScene({
       canopyNearL,
       canopyNearR,
     };
-  }, [slug, biome, nextBiome, transitionHeight, startAtCenter, endAtCenter, isSavanna, nodes, seps, width, height, riverHalfWidth, compact]);
+  }, [
+    slug,
+    biome,
+    nextBiome,
+    transitionHeight,
+    startAtCenter,
+    endAtCenter,
+    naturalHeadwater,
+    terminusY,
+    vitalityStops,
+    nodes,
+    seps,
+    width,
+    height,
+    riverHalfWidth,
+    compact,
+  ]);
 
   const savannaLife = useMemo(() => {
     if (!isSavanna || !scene) return null;
@@ -499,6 +529,8 @@ export function JungleScene({
       nodes,
       units,
       riverPts: scene.riverPts,
+      crossings: scene.crossings,
+      existingProps: scene.props,
       width,
       height,
       compact,
@@ -506,6 +538,39 @@ export function JungleScene({
       maxY,
     });
   }, [isSavanna, scene, nextBiome, biome, nodes, units, width, height, compact, riverHalfWidth]);
+
+  const jungleLife = useMemo(() => {
+    if (isSavanna || !scene) return null;
+    const maxY =
+      nextBiome && nextBiome !== biome && scene.transitionStartY !== undefined
+        ? scene.transitionStartY + 18
+        : undefined;
+    return computeJungleLife({
+      nodes,
+      riverPts: scene.riverPts,
+      crossings: scene.crossings,
+      width,
+      height,
+      compact,
+      riverHalfWidth,
+      maxY,
+    });
+  }, [isSavanna, scene, nextBiome, biome, nodes, width, height, compact, riverHalfWidth]);
+
+  const recStops = useMemo(
+    () =>
+      isSavanna && savannaLife
+        ? buildEcologicalStopProfile(savannaLife.unitStates, height, (u) => u.restoration)
+        : [],
+    [isSavanna, savannaLife, height],
+  );
+  const forestStops = useMemo(
+    () =>
+      isSavanna && savannaLife
+        ? buildEcologicalStopProfile(savannaLife.unitStates, height, (u) => u.forestMaturity)
+        : [],
+    [isSavanna, savannaLife, height],
+  );
 
   if (!scene) return null;
 
@@ -516,13 +581,13 @@ export function JungleScene({
   const hasTransition = Boolean(nextBiome && nextBiome !== biome && scene.transitionStartY !== undefined);
   const targetBiome: PathBiome = hasTransition ? nextBiome! : biome;
   const tStart = Math.round(scene.transitionStartY ?? height);
-  const yGround0 = Math.max(0, tStart - 12);
-  const yGround1 = Math.min(height, tStart + 148);
+  const yGround0 = Math.max(0, tStart - 24);
+  const yGround1 = Math.min(height, tStart + Math.max(176, Math.round(transitionHeight * 0.62)));
   const yCanopy0 = Math.max(0, tStart - 20);
-  const yCanopy1 = Math.min(height, tStart + 110);
-  const yRiv0 = Math.max(0, tStart - 16);
-  const yRiv1 = Math.min(height, tStart + 38);
-  const waveY = tStart + 28;
+  const yCanopy1 = Math.min(height, tStart + Math.max(130, Math.round(transitionHeight * 0.42)));
+  const yRiv0 = Math.max(0, tStart - 20);
+  const yRiv1 = Math.min(height, tStart + 64);
+  const waveY = tStart + 34;
   const wavePath = `M 0 ${Math.max(0, waveY - 38)} L ${width} ${Math.max(0, waveY - 38)} L ${width} ${waveY} C ${Math.round(width * 0.78)} ${waveY - 22}, ${Math.round(width * 0.62)} ${waveY + 24}, ${Math.round(width * 0.5)} ${waveY + 6} C ${Math.round(width * 0.34)} ${waveY - 18}, ${Math.round(width * 0.16)} ${waveY + 20}, 0 ${waveY - 6} Z`;
 
   const savannaGroundProps = scene.props.filter(
@@ -553,12 +618,26 @@ export function JungleScene({
   const vStopTop = Math.min(4, Math.round((34 / Math.max(height, 1)) * 1000) / 10);
   const vStopBot = Math.max(95.5, 100 - Math.min(4.5, Math.round((48 / Math.max(height, 1)) * 1000) / 10));
 
+  const hasRecoveryLayer = Boolean(
+    isSavanna && savannaLife && (savannaLife.doneCount > 0 || savannaLife.unitStates.some((u) => u.restoration > 0.01)),
+  );
+  const hasForestLayer = Boolean(
+    isSavanna && savannaLife && savannaLife.unitStates.some((u) => u.forestMaturity > 0.05),
+  );
+
+  const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+  const shoreStrokePath = scene.banks.shoreContourPath;
+
   const renderRiverLayer = (layerBiome: PathBiome, isNext: boolean) => {
     const pre = isNext ? '--jf-next' : '--jf';
     const gradUrl = isNext ? `url(#${uid}-next-river)` : `url(#${uid}-river)`;
     const savannaLayer = layerBiome === 'savanna';
     return (
       <>
+        {/* Organic widened riverbed polygon ensures natural meander pools & coves are fully filled with water */}
+        {scene.banks.riverBedPath && (
+          <path d={scene.banks.riverBedPath} fill={gradUrl} />
+        )}
         {savannaLayer ? (
           <>
             <path
@@ -615,6 +694,30 @@ export function JungleScene({
           </>
         )}
 
+        {/* Calm outer-bend cove / backwater ripples tucked gently inside wide meanders */}
+        {scene.backwaters && scene.backwaters.length > 0 && (
+          <g className="jf-backwaters">
+            {scene.backwaters.map((bw, idx) => (
+              <g key={`bw-${idx}`} transform={`translate(${bw.x}, ${bw.y}) rotate(${bw.angleDeg})`}>
+                <ellipse
+                  rx={bw.rx}
+                  ry={bw.ry}
+                  fill={`var(${pre}-river-stream)`}
+                  opacity={savannaLayer ? '0.26' : '0.22'}
+                />
+                <ellipse
+                  rx={Math.max(4, bw.rx * 0.62)}
+                  ry={Math.max(8, bw.ry * 0.62)}
+                  fill="none"
+                  stroke={`var(${pre}-water-foam)`}
+                  strokeWidth="1.2"
+                  opacity="0.46"
+                />
+              </g>
+            ))}
+          </g>
+        )}
+
         <path
           d={scene.riverPath}
           fill="none"
@@ -651,22 +754,33 @@ export function JungleScene({
         />
 
         {!savannaLayer && (
-          <>
+          shoreStrokePath ? (
             <path
-              d={scene.banks.leftShorePath}
+              d={shoreStrokePath}
               fill="none"
               stroke={`var(${pre}-water-foam)`}
               strokeWidth="8"
               strokeLinecap="round"
+              strokeLinejoin="round"
             />
-            <path
-              d={scene.banks.rightShorePath}
-              fill="none"
-              stroke={`var(${pre}-water-foam)`}
-              strokeWidth="8"
-              strokeLinecap="round"
-            />
-          </>
+          ) : (
+            <>
+              <path
+                d={scene.banks.leftShorePath}
+                fill="none"
+                stroke={`var(${pre}-water-foam)`}
+                strokeWidth="8"
+                strokeLinecap="round"
+              />
+              <path
+                d={scene.banks.rightShorePath}
+                fill="none"
+                stroke={`var(${pre}-water-foam)`}
+                strokeWidth="8"
+                strokeLinecap="round"
+              />
+            </>
+          )
         )}
       </>
     );
@@ -703,6 +817,7 @@ export function JungleScene({
       className="jungle-backdrop"
       style={backdropStyle}
       data-savanna-life={lifeBand}
+      data-backwater-count={scene.backwaters?.length ?? 0}
       aria-hidden="true"
     >
       <svg
@@ -718,15 +833,21 @@ export function JungleScene({
             <stop offset="50%" stopColor="var(--jf-river-mid)" />
             <stop offset="100%" stopColor="var(--jf-river-bot)" />
           </linearGradient>
-          <linearGradient id={`${uid}-left-bank`} x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id={`${uid}-left-bank`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
             <stop offset="0%" stopColor="var(--jf-bank-deep)" />
-            <stop offset="68%" stopColor="var(--jf-bank)" />
-            <stop offset="100%" stopColor="var(--jf-bank-hi)" />
+            <stop offset="30%" stopColor="var(--jf-bank)" />
+            <stop offset="47%" stopColor="var(--jf-bank-hi)" />
+            <stop offset="53%" stopColor="var(--jf-bank-hi)" />
+            <stop offset="70%" stopColor="var(--jf-bank)" />
+            <stop offset="100%" stopColor="var(--jf-bank-deep)" />
           </linearGradient>
-          <linearGradient id={`${uid}-right-bank`} x1="1" y1="0" x2="0" y2="0">
+          <linearGradient id={`${uid}-right-bank`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
             <stop offset="0%" stopColor="var(--jf-bank-deep)" />
-            <stop offset="68%" stopColor="var(--jf-bank)" />
-            <stop offset="100%" stopColor="var(--jf-bank-hi)" />
+            <stop offset="30%" stopColor="var(--jf-bank)" />
+            <stop offset="47%" stopColor="var(--jf-bank-hi)" />
+            <stop offset="53%" stopColor="var(--jf-bank-hi)" />
+            <stop offset="70%" stopColor="var(--jf-bank)" />
+            <stop offset="100%" stopColor="var(--jf-bank-deep)" />
           </linearGradient>
           {hasTransition && (
             <>
@@ -894,35 +1015,93 @@ export function JungleScene({
               <stop offset="100%" stopColor={u.color} stopOpacity="0" />
             </linearGradient>
           ))}
-          {isSavanna && savannaLife && savannaLife.doneCount > 0 && (
+          {hasRecoveryLayer && savannaLife && (
             <>
-              <radialGradient id={`${uid}-sf-oasis`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="var(--sf-life-ground)" stopOpacity="0.92" />
-                <stop offset="52%" stopColor="var(--sf-life-ground-mid)" stopOpacity="0.56" />
-                <stop offset="82%" stopColor="var(--sf-life-ground-mid)" stopOpacity="0.18" />
-                <stop offset="100%" stopColor="var(--sf-life-ground-mid)" stopOpacity="0" />
+              <linearGradient id={`${uid}-rec-bank`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
+                <stop offset="0%" stopColor="var(--sf-rec-bank-deep)" />
+                <stop offset="30%" stopColor="var(--sf-rec-bank)" />
+                <stop offset="47%" stopColor="var(--sf-rec-bank-hi)" />
+                <stop offset="53%" stopColor="var(--sf-rec-bank-hi)" />
+                <stop offset="70%" stopColor="var(--sf-rec-bank)" />
+                <stop offset="100%" stopColor="var(--sf-rec-bank-deep)" />
+              </linearGradient>
+              <linearGradient id={`${uid}-rec-grad`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={Math.max(1, height)}>
+                {recStops.map((s, idx) => (
+                  <stop key={`rs-${idx}`} offset={`${Math.round((s.y / Math.max(1, height)) * 1000) / 10}%`} stopColor="#ffffff" stopOpacity={s.v} />
+                ))}
+              </linearGradient>
+              <radialGradient id={`${uid}-rec-oasis-alpha`} cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
+                <stop offset="56%" stopColor="#ffffff" stopOpacity="0.62" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
               </radialGradient>
-              <radialGradient id={`${uid}-sf-trail-wash`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="var(--sf-life-ground)" stopOpacity="0.72" />
-                <stop offset="60%" stopColor="var(--sf-life-ground-mid)" stopOpacity="0.34" />
-                <stop offset="100%" stopColor="var(--sf-life-ground-mid)" stopOpacity="0" />
-              </radialGradient>
-              {savannaLife.unitStates.map((u, idx) =>
-                u.washStrength > 0 ? (
-                  <linearGradient key={`sf-ug-${u.id}`} id={`${uid}-sf-uwash-${idx}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--sf-life-unit)" stopOpacity="0" />
-                    <stop offset="18%" stopColor="var(--sf-life-unit)" stopOpacity={u.washStrength} />
-                    <stop offset="82%" stopColor="var(--sf-life-unit)" stopOpacity={u.washStrength} />
-                    <stop offset="100%" stopColor="var(--sf-life-unit)" stopOpacity="0" />
-                  </linearGradient>
-                ) : null,
-              )}
-              <clipPath id={`${uid}-sf-bank-left-clip`}>
-                <path d={scene.banks.leftBankPath} />
-              </clipPath>
-              <clipPath id={`${uid}-sf-bank-right-clip`}>
-                <path d={scene.banks.rightBankPath} />
-              </clipPath>
+              <mask id={`${uid}-rec-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
+                <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-rec-grad)`} />
+                {savannaLife.nodeOases.map((o) => (
+                  <ellipse
+                    key={`rm-${o.id}`}
+                    cx={o.x}
+                    cy={o.y + 6}
+                    rx={o.groundRx * 1.18}
+                    ry={o.groundRy * 1.18}
+                    fill={`url(#${uid}-rec-oasis-alpha)`}
+                    opacity={o.groundOpacity}
+                  />
+                ))}
+                {savannaLife.trailPatches.map((tp) => (
+                  <ellipse
+                    key={`rmt-${tp.key}`}
+                    cx={tp.x}
+                    cy={tp.y}
+                    rx={tp.rx * 1.15}
+                    ry={tp.ry * 1.15}
+                    transform={`rotate(${tp.angleDeg} ${tp.x} ${tp.y})`}
+                    fill={`url(#${uid}-rec-oasis-alpha)`}
+                    opacity={tp.strength * 0.78}
+                  />
+                ))}
+              </mask>
+            </>
+          )}
+          {hasForestLayer && savannaLife && (
+            <>
+              <linearGradient id={`${uid}-forest-bank`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
+                <stop offset="0%" stopColor="var(--jf-forest-bank-deep)" />
+                <stop offset="30%" stopColor="var(--jf-forest-bank)" />
+                <stop offset="47%" stopColor="var(--jf-forest-bank-hi)" />
+                <stop offset="53%" stopColor="var(--jf-forest-bank-hi)" />
+                <stop offset="70%" stopColor="var(--jf-forest-bank)" />
+                <stop offset="100%" stopColor="var(--jf-forest-bank-deep)" />
+              </linearGradient>
+              <linearGradient id={`${uid}-forest-river`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="var(--jf-forest-river-top)" />
+                <stop offset="50%" stopColor="var(--jf-forest-river-mid)" />
+                <stop offset="100%" stopColor="var(--jf-forest-river-bot)" />
+              </linearGradient>
+              <linearGradient id={`${uid}-forest-grad`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={Math.max(1, height)}>
+                {forestStops.map((s, idx) => (
+                  <stop key={`fs-${idx}`} offset={`${Math.round((s.y / Math.max(1, height)) * 1000) / 10}%`} stopColor="#ffffff" stopOpacity={s.v} />
+                ))}
+              </linearGradient>
+              <mask id={`${uid}-forest-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
+                <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-forest-grad)`} />
+                {savannaLife.unitStates.map((u, idx) => {
+                  const next = idx < savannaLife.unitStates.length - 1 ? savannaLife.unitStates[idx + 1]! : null;
+                  if (!next || Math.abs(u.forestMaturity - next.forestMaturity) < 0.25) return null;
+                  const by = Math.round(u.yEnd + 32);
+                  const higher = Math.max(u.forestMaturity, next.forestMaturity);
+                  const goingDown = u.forestMaturity > next.forestMaturity;
+                  const crestY = goingDown ? by - 26 : by + 26;
+                  const lobePath = `M 0 ${by} C ${Math.round(width * 0.14)} ${crestY + (goingDown ? 44 : -44)}, ${Math.round(width * 0.3)} ${crestY - (goingDown ? 10 : -10)}, ${Math.round(width * 0.46)} ${by + (goingDown ? 18 : -18)} C ${Math.round(width * 0.62)} ${by - (goingDown ? 16 : -16)}, ${Math.round(width * 0.82)} ${crestY + (goingDown ? 42 : -42)}, ${width} ${by + (goingDown ? 6 : -6)} L ${width} ${crestY} L 0 ${crestY} Z`;
+                  return (
+                    <g key={`fw-${u.id}`}>
+                      <path d={lobePath} fill="#ffffff" opacity={0.86 * higher} />
+                      <ellipse cx={Math.round(width * 0.14)} cy={by + (goingDown ? 8 : -8)} rx={Math.round(width * 0.18)} ry="28" fill="#ffffff" opacity={0.62 * higher} />
+                      <ellipse cx={Math.round(width * 0.84)} cy={by + (goingDown ? 10 : -10)} rx={Math.round(width * 0.2)} ry="30" fill="#ffffff" opacity={0.62 * higher} />
+                    </g>
+                  );
+                })}
+              </mask>
             </>
           )}
         </defs>
@@ -973,23 +1152,126 @@ export function JungleScene({
         {hasTransition ? (
           <>
             <g clipPath={`url(#${uid}-riv-top-clip)`}>
-              <path d={scene.banks.leftShorePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" />
-              <path d={scene.banks.rightShorePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" />
+              {shoreStrokePath ? (
+                <path d={shoreStrokePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" strokeLinejoin="round" />
+              ) : (
+                <>
+                  <path d={scene.banks.leftShorePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" />
+                  <path d={scene.banks.rightShorePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" />
+                </>
+              )}
             </g>
             <g clipPath={`url(#${uid}-riv-bot-clip)`}>
-              <path d={scene.banks.leftShorePath} fill="none" stroke="var(--jf-next-shore-line)" strokeWidth={targetBiome === 'savanna' ? '1.7' : '2.2'} strokeLinecap="round" />
-              <path d={scene.banks.rightShorePath} fill="none" stroke="var(--jf-next-shore-line)" strokeWidth={targetBiome === 'savanna' ? '1.7' : '2.2'} strokeLinecap="round" />
+              {shoreStrokePath ? (
+                <path d={shoreStrokePath} fill="none" stroke="var(--jf-next-shore-line)" strokeWidth={targetBiome === 'savanna' ? '1.7' : '2.2'} strokeLinecap="round" strokeLinejoin="round" />
+              ) : (
+                <>
+                  <path d={scene.banks.leftShorePath} fill="none" stroke="var(--jf-next-shore-line)" strokeWidth={targetBiome === 'savanna' ? '1.7' : '2.2'} strokeLinecap="round" />
+                  <path d={scene.banks.rightShorePath} fill="none" stroke="var(--jf-next-shore-line)" strokeWidth={targetBiome === 'savanna' ? '1.7' : '2.2'} strokeLinecap="round" />
+                </>
+              )}
             </g>
             <g mask={`url(#${uid}-river-blend-mask)`}>
-              <path d={scene.banks.leftShorePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" />
-              <path d={scene.banks.rightShorePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" />
+              {shoreStrokePath ? (
+                <path d={shoreStrokePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" strokeLinejoin="round" />
+              ) : (
+                <>
+                  <path d={scene.banks.leftShorePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" />
+                  <path d={scene.banks.rightShorePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" />
+                </>
+              )}
             </g>
           </>
+        ) : shoreStrokePath ? (
+          <path d={shoreStrokePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" strokeLinejoin="round" />
         ) : (
           <>
             <path d={scene.banks.leftShorePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" />
             <path d={scene.banks.rightShorePath} fill="none" stroke="var(--jf-shore-line)" strokeWidth={isSavanna ? '1.7' : '2.2'} strokeLinecap="round" />
           </>
+        )}
+
+        {/* Layer 2: Recovering savanna steppe turf & damp stream sheen emerging along partially completed sections */}
+        {hasRecoveryLayer && (
+          <g className="sf-recovery-layer" mask={`url(#${uid}-rec-mask)`}>
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke="var(--sf-rec-stream)"
+              strokeWidth={compact ? 11 : 15}
+              strokeLinecap="round"
+              opacity="0.34"
+            />
+            <path d={scene.banks.leftBankPath} fill={`url(#${uid}-rec-bank)`} />
+            <path d={scene.banks.rightBankPath} fill={`url(#${uid}-rec-bank)`} />
+            {shoreStrokePath ? (
+              <path d={shoreStrokePath} fill="none" stroke="var(--sf-rec-shore)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.68" />
+            ) : (
+              <>
+                <path d={scene.banks.leftShorePath} fill="none" stroke="var(--sf-rec-shore)" strokeWidth="2.8" strokeLinecap="round" opacity="0.68" />
+                <path d={scene.banks.rightShorePath} fill="none" stroke="var(--sf-rec-shore)" strokeWidth="2.8" strokeLinecap="round" opacity="0.68" />
+              </>
+            )}
+          </g>
+        )}
+
+        {/* Layer 3: Full mature forest ecosystem (deep forest river, emerald banks, shoreline foam & 3-layer canopy silhouettes) */}
+        {hasForestLayer && (
+          <g className="sf-forest-layer" mask={`url(#${uid}-forest-mask)`}>
+            {scene.banks.riverBedPath && (
+              <path d={scene.banks.riverBedPath} fill={`url(#${uid}-forest-river)`} />
+            )}
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke="var(--jf-forest-shore)"
+              strokeWidth={riverHalfWidth * 2.4 + 14}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke={`url(#${uid}-forest-river)`}
+              strokeWidth={riverHalfWidth * 2.38 + 10}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke="var(--jf-forest-river-stream)"
+              strokeWidth={compact ? 14 : 18}
+              strokeLinecap="round"
+              opacity="0.72"
+            />
+            {shoreStrokePath ? (
+              <path d={shoreStrokePath} fill="none" stroke="var(--jf-forest-water-foam)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+            ) : (
+              <>
+                <path d={scene.banks.leftShorePath} fill="none" stroke="var(--jf-forest-water-foam)" strokeWidth="7" strokeLinecap="round" />
+                <path d={scene.banks.rightShorePath} fill="none" stroke="var(--jf-forest-water-foam)" strokeWidth="7" strokeLinecap="round" />
+              </>
+            )}
+            <path d={scene.banks.leftBankPath} fill={`url(#${uid}-forest-bank)`} />
+            <path d={scene.banks.rightBankPath} fill={`url(#${uid}-forest-bank)`} />
+            {shoreStrokePath ? (
+              <path d={shoreStrokePath} fill="none" stroke="var(--jf-forest-shore-line)" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+            ) : (
+              <>
+                <path d={scene.banks.leftShorePath} fill="none" stroke="var(--jf-forest-shore-line)" strokeWidth="2.3" strokeLinecap="round" />
+                <path d={scene.banks.rightShorePath} fill="none" stroke="var(--jf-forest-shore-line)" strokeWidth="2.3" strokeLinecap="round" />
+              </>
+            )}
+            <g className="sf-forest-canopy">
+              <path d={scene.canopyFarL} fill="var(--jf-forest-sil)" opacity="0.22" />
+              <path d={scene.canopyFarR} fill="var(--jf-forest-sil)" opacity="0.22" />
+              <path d={scene.canopyMidL} fill="var(--jf-forest-sil)" opacity="0.42" />
+              <path d={scene.canopyMidR} fill="var(--jf-forest-sil)" opacity="0.42" />
+              <path d={scene.canopyNearL} fill="var(--jf-forest-sil)" opacity="0.68" />
+              <path d={scene.canopyNearR} fill="var(--jf-forest-sil)" opacity="0.68" />
+            </g>
+          </g>
         )}
 
         {/* 3-layer forest depth silhouettes flanking the jungle clearing (fade cleanly on biome boundaries) */}
@@ -1119,163 +1401,189 @@ export function JungleScene({
           </g>
         )}
 
-        {/* Savanna-only living ground washes: strictly clipped to sandy banks so water stays pure blue */}
-        {isSavanna && savannaLife && savannaLife.doneCount > 0 && (
-          <g className="sf-life-ground-layer">
-            <g clipPath={`url(#${uid}-sf-bank-left-clip)`}>
-              {savannaLife.unitStates.map((u, idx) =>
-                u.washStrength > 0 && u.yEnd > u.yStart ? (
-                  <rect
-                    key={`sf-ul-${u.id}`}
-                    x="0"
-                    y={u.yStart}
-                    width={width}
-                    height={u.yEnd - u.yStart}
-                    fill={`url(#${uid}-sf-uwash-${idx})`}
-                    className={`sf-life-unit-wash${u.completed ? ' is-complete' : ''}`}
-                  />
-                ) : null,
-              )}
-              {savannaLife.trailPatches.map((tp) => (
-                <ellipse
-                  key={`sf-tpl-${tp.key}`}
-                  cx={tp.x}
-                  cy={tp.y}
-                  rx={tp.rx}
-                  ry={tp.ry}
-                  transform={`rotate(${tp.angleDeg} ${tp.x} ${tp.y})`}
-                  fill={`url(#${uid}-sf-trail-wash)`}
-                  opacity={tp.strength}
-                />
-              ))}
-              {savannaLife.nodeOases.map((o) => (
-                <ellipse
-                  key={`sf-ol-${o.id}`}
-                  cx={o.x}
-                  cy={o.y + 6}
-                  rx={o.groundRx}
-                  ry={o.groundRy}
-                  fill={`url(#${uid}-sf-oasis)`}
-                  opacity={o.groundOpacity}
-                />
-              ))}
+        {/* Watershed springhead source boulders, ripples & reeds below header banner */}
+        {scene.headwater && (() => {
+          const hw = scene.headwater;
+          const localF = isSavanna && savannaLife ? savannaLife.forestAtY(hw.y) : isSavanna ? 0 : 1;
+          const stoneClass = localF >= 0.55 ? 'jf-stone' : 'sf-ford-stone';
+          const altStoneClass = localF >= 0.55 ? 'jf-stone' : 'sf-ford-stone-alt';
+          return (
+            <g className="jf-watershed-head" transform={`translate(${hw.x}, ${hw.y})`}>
+              <ellipse cx="0" cy="-2" rx={hw.rx * 0.9} ry={hw.ry * 0.65} fill="none" stroke="var(--jf-water-foam)" strokeWidth="1.4" opacity="0.62" />
+              <ellipse cx="0" cy="2" rx={hw.rx * 0.45} ry={hw.ry * 0.32} fill="none" stroke="var(--jf-water-foam)" strokeWidth="1.1" opacity="0.72" />
+              <path d={`M ${-hw.rx - 5} ${-hw.ry * 0.35} C ${-hw.rx - 6} ${-hw.ry - 6}, ${-hw.rx * 0.25} ${-hw.ry - 9}, ${hw.rx * 0.1} ${-hw.ry - 3} C ${hw.rx * 0.35} ${-hw.ry + 1}, ${-hw.rx * 0.15} ${-hw.ry * 0.2}, ${-hw.rx - 5} ${-hw.ry * 0.35} Z`} className={stoneClass} />
+              <path d={`M ${hw.rx + 4} ${-hw.ry * 0.25} C ${hw.rx + 6} ${-hw.ry - 5}, ${hw.rx * 0.25} ${-hw.ry - 8}, ${-hw.rx * 0.05} ${-hw.ry - 3} C ${-hw.rx * 0.2} ${-hw.ry}, ${hw.rx * 0.2} ${-hw.ry * 0.15}, ${hw.rx + 4} ${-hw.ry * 0.25} Z`} className={altStoneClass} />
+              <ellipse cx={-hw.rx - 3} cy={hw.ry * 0.2} rx="4.5" ry="3" className={altStoneClass} />
+              <ellipse cx={hw.rx + 3} cy={hw.ry * 0.25} rx="4" ry="2.8" className={stoneClass} />
             </g>
-            <g clipPath={`url(#${uid}-sf-bank-right-clip)`}>
-              {savannaLife.unitStates.map((u, idx) =>
-                u.washStrength > 0 && u.yEnd > u.yStart ? (
-                  <rect
-                    key={`sf-ur-${u.id}`}
-                    x="0"
-                    y={u.yStart}
-                    width={width}
-                    height={u.yEnd - u.yStart}
-                    fill={`url(#${uid}-sf-uwash-${idx})`}
-                    className={`sf-life-unit-wash${u.completed ? ' is-complete' : ''}`}
-                  />
-                ) : null,
+          );
+        })()}
+
+        {/* Watershed terminal oasis lagoon basin cleanly above .path-end */}
+        {scene.terminus && (() => {
+          const tm = scene.terminus;
+          const localF = isSavanna && savannaLife ? savannaLife.forestAtY(tm.y) : isSavanna ? 0 : 1;
+          const stoneClass = localF >= 0.55 ? 'jf-stone' : 'sf-ford-stone';
+          const altStoneClass = localF >= 0.55 ? 'jf-stone' : 'sf-ford-stone-alt';
+          return (
+            <g className="jf-watershed-terminus" transform={`translate(${tm.x}, ${tm.y})`}>
+              <ellipse cx="0" cy="0" rx={tm.rx * 0.72} ry={tm.ry * 0.62} fill={localF >= 0.55 ? 'var(--jf-forest-river-stream)' : 'var(--jf-river-stream)'} opacity="0.26" />
+              <ellipse cx="0" cy="1" rx={tm.rx * 0.48} ry={tm.ry * 0.42} fill="none" stroke="var(--jf-water-foam)" strokeWidth="1.4" opacity="0.58" />
+              <ellipse cx={-tm.rx * 0.86} cy={tm.ry * 0.36} rx="6.5" ry="4" className={stoneClass} />
+              <ellipse cx={-tm.rx * 0.58} cy={tm.ry * 0.72} rx="5" ry="3.2" className={altStoneClass} />
+              <ellipse cx={tm.rx * 0.82} cy={tm.ry * 0.4} rx="7" ry="4.2" className={altStoneClass} />
+              <ellipse cx={tm.rx * 0.52} cy={tm.ry * 0.76} rx="4.5" ry="2.9" className={stoneClass} />
+              {localF >= 0.48 && (
+                <g opacity={clamp01((localF - 0.48) / 0.35)}>
+                  <RiverFeatureArt feature={{ kind: 'lilypad', x: 10, y: 2, scale: 0.92, rotation: -18, hasFlower: true, paired: false }} />
+                </g>
               )}
-              {savannaLife.trailPatches.map((tp) => (
-                <ellipse
-                  key={`sf-tpr-${tp.key}`}
-                  cx={tp.x}
-                  cy={tp.y}
-                  rx={tp.rx}
-                  ry={tp.ry}
-                  transform={`rotate(${tp.angleDeg} ${tp.x} ${tp.y})`}
-                  fill={`url(#${uid}-sf-trail-wash)`}
-                  opacity={tp.strength}
-                />
-              ))}
-              {savannaLife.nodeOases.map((o) => (
-                <ellipse
-                  key={`sf-or-${o.id}`}
-                  cx={o.x}
-                  cy={o.y + 6}
-                  rx={o.groundRx}
-                  ry={o.groundRy}
-                  fill={`url(#${uid}-sf-oasis)`}
-                  opacity={o.groundOpacity}
-                />
-              ))}
             </g>
-          </g>
-        )}
+          );
+        })()}
 
-        {/* Ground texture patches (dry cracks & sand hollows in savanna / transition) */}
-        {savannaGroundProps.map((prop, idx) => (
-          <SavannaPropArt
-            key={`sground-${idx}`}
-            prop={prop}
-            life={isSavanna && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined}
-          />
-        ))}
-
-        {/* Terraced terracotta canyon bluffs along savanna margins */}
-        {savannaCliffProps.map((prop, idx) => (
-          <SavannaPropArt key={`scliff-${idx}`} prop={prop} />
-        ))}
-
-        {/* Water features (matched per river section biome across boundary) */}
-        {scene.riverFeatures.map((rf, idx) =>
-          (rf.biome ?? biome) === 'savanna' ? (
-            <SavannaRiverFeatureArt
-              key={`rf-${idx}`}
-              feature={rf}
-              life={isSavanna && savannaLife ? savannaLife.riverLife.vitality : undefined}
+        {/* Ground texture patches (dry cracks & sand hollows dissolve naturally as forest matures) */}
+        {savannaGroundProps.map((prop, idx) => {
+          const localF = isSavanna && savannaLife ? savannaLife.forestAtY(prop.y) : 0;
+          const fade = clamp01(1 - localF * 1.25);
+          if (fade < 0.04) return null;
+          return (
+            <SavannaPropArt
+              key={`sground-${idx}`}
+              prop={fade < 0.99 ? { ...prop, opacity: (prop.opacity ?? 1) * fade } : prop}
+              life={isSavanna && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined}
             />
-          ) : (
-            <RiverFeatureArt key={`rf-${idx}`} feature={rf} />
-          ),
-        )}
+          );
+        })}
 
-        {/* Soft sunlit clearings under nodes and companion elephants */}
+        {/* Terraced terracotta canyon bluffs fade softly away when forest canopy reclaims a section */}
+        {savannaCliffProps.map((prop, idx) => {
+          const localF = isSavanna && savannaLife ? savannaLife.forestAtY(prop.y) : 0;
+          const fade = clamp01(1 - (localF - 0.18) / 0.55);
+          if (fade < 0.04) return null;
+          return (
+            <SavannaPropArt
+              key={`scliff-${idx}`}
+              prop={fade < 0.99 ? { ...prop, opacity: (prop.opacity ?? 1) * fade } : prop}
+            />
+          );
+        })}
+
+        {/* Water features (desert pebbles & glints fade smoothly as forest lotus lily pads take over) */}
+        {scene.riverFeatures.map((rf, idx) => {
+          if ((rf.biome ?? biome) === 'savanna') {
+            const localF = isSavanna && savannaLife ? savannaLife.forestAtY(rf.y) : 0;
+            const op = clamp01(1 - (localF - 0.45) / 0.5);
+            if (op < 0.04) return null;
+            return (
+              <g key={`rf-${idx}`} opacity={op < 0.99 ? op : undefined}>
+                <SavannaRiverFeatureArt
+                  feature={rf}
+                  life={isSavanna && savannaLife ? savannaLife.riverLife.vitality : undefined}
+                />
+              </g>
+            );
+          }
+          return <RiverFeatureArt key={`rf-${idx}`} feature={rf} />;
+        })}
+
+        {/* Forest-stage floating lotus lilypads & mossy pebbles emerging inside mature reaches */}
+        {isSavanna && savannaLife && savannaLife.forestRiverFeatures.map((rf, idx) => (
+          <g key={`frf-${idx}`} opacity={rf.opacity}>
+            <RiverFeatureArt feature={rf.feature} />
+          </g>
+        ))}
+
+        {/* Soft sunlit clearings under nodes and companion elephants, blended across dry -> steppe -> forest */}
         {nodes.map((n) => {
           const padRx = compact ? 52 : 58;
           const padRy = compact ? 27 : 30;
           const castOffset = n.castSide === 'left' ? (compact ? -124 : -144) : (compact ? 124 : 144);
+          const localRec = isSavanna && savannaLife ? savannaLife.restorationAtY(n.y) : 0;
+          const localFor = isSavanna && savannaLife ? savannaLife.forestAtY(n.y) : 0;
+          const baseOp = isSavanna ? clamp01(1 - localFor * 0.85) : 1;
           return (
             <g key={`clr-${n.id}`}>
-              <ellipse cx={n.x} cy={n.y + 10} rx={padRx} ry={padRy} fill={`url(#${uid}-clearing)`} />
-              {n.hasCast && n.castSide && (
-                <ellipse
-                  cx={n.x + castOffset}
-                  cy={n.y + 20}
-                  rx={compact ? 48 : 56}
-                  ry={compact ? 18 : 21}
-                  fill={`url(#${uid}-clearing)`}
-                />
+              {baseOp > 0.03 && (
+                <g opacity={baseOp < 0.99 ? baseOp : undefined}>
+                  <ellipse cx={n.x} cy={n.y + 10} rx={padRx} ry={padRy} fill={`url(#${uid}-clearing)`} />
+                  {n.hasCast && n.castSide && (
+                    <ellipse
+                      cx={n.x + castOffset}
+                      cy={n.y + 20}
+                      rx={compact ? 48 : 56}
+                      ry={compact ? 18 : 21}
+                      fill={`url(#${uid}-clearing)`}
+                    />
+                  )}
+                </g>
+              )}
+              {isSavanna && localRec > 0.05 && localFor < 0.92 && (
+                <g opacity={localRec * (1 - localFor * 0.7) * 0.65}>
+                  <ellipse cx={n.x} cy={n.y + 10} rx={padRx * 1.08} ry={padRy * 1.08} fill="var(--sf-rec-clearing)" />
+                </g>
+              )}
+              {isSavanna && localFor > 0.08 && (
+                <g opacity={localFor * 0.76}>
+                  <ellipse cx={n.x} cy={n.y + 10} rx={padRx * 1.06} ry={padRy * 1.06} fill="var(--jf-forest-clearing)" />
+                  {n.hasCast && n.castSide && (
+                    <ellipse
+                      cx={n.x + castOffset}
+                      cy={n.y + 20}
+                      rx={compact ? 48 : 56}
+                      ry={compact ? 18 : 21}
+                      fill="var(--jf-forest-clearing)"
+                    />
+                  )}
+                </g>
               )}
             </g>
           );
         })}
 
-        {/* Savanna-only sprouting grass tufts & small wildflowers around completed nodes and trails */}
+        {/* Savanna-only sprouting grass tufts & wildflowers around completed nodes and trails */}
         {isSavanna && savannaLife && savannaLife.doneCount > 0 && (
           <g className="sf-life-flora-layer">
-            {savannaLife.trailPatches.flatMap((tp) =>
-              tp.tufts.map((tuft, idx) => (
-                <SavannaLifeTuft key={`sft-${tp.key}-${idx}`} tuft={tuft} />
-              )),
-            )}
-            {savannaLife.nodeOases.map((o) => (
-              <g key={`sfo-${o.id}`} className="sf-life-oasis">
-                {o.tufts.map((tuft, idx) => (
-                  <SavannaLifeTuft key={`sfot-${o.id}-${idx}`} tuft={tuft} />
-                ))}
-                {o.sprouts.map((sp, idx) => (
-                  <SavannaLifeSprout key={`sfos-${o.id}-${idx}`} sprout={sp} />
-                ))}
-              </g>
-            ))}
+            {savannaLife.trailPatches.flatMap((tp) => {
+              const op = clamp01(1 - (savannaLife.forestAtY(tp.y) - 0.55) / 0.45);
+              if (op < 0.06) return [];
+              return tp.tufts.map((tuft, idx) => (
+                <g key={`sft-${tp.key}-${idx}`} opacity={op < 0.99 ? op : undefined}>
+                  <SavannaLifeTuft tuft={tuft} />
+                </g>
+              ));
+            })}
+            {savannaLife.nodeOases.map((o) => {
+              const op = clamp01(1 - (savannaLife.forestAtY(o.y) - 0.62) / 0.38);
+              if (op < 0.06) return null;
+              return (
+                <g key={`sfo-${o.id}`} className="sf-life-oasis" opacity={op < 0.99 ? op : undefined}>
+                  {o.tufts.map((tuft, idx) => (
+                    <SavannaLifeTuft key={`sfot-${o.id}-${idx}`} tuft={tuft} />
+                  ))}
+                  {o.sprouts.map((sp, idx) => (
+                    <SavannaLifeSprout key={`sfos-${o.id}-${idx}`} sprout={sp} />
+                  ))}
+                </g>
+              );
+            })}
           </g>
         )}
 
         {/* Bolus starting rock outcrop */}
         <g transform={`translate(${bolusRockX}, ${bolusRockY})`}>
-          <ellipse cx="0" cy="4.5" rx="22" ry="7.5" className={isSavanna ? 'sf-cast-shadow' : 'jf-cast-shadow'} />
-          <path d="M-19 2 C-18 -8, -8 -12, 2 -11 C13 -10, 20 -3, 18 3 Z" className={isSavanna ? 'sf-ford-stone' : 'jf-stone'} />
-          {!isSavanna && <path d="M-11 -7 C-4 -9, 6 -8, 12 -4" className="jf-stone-moss" />}
-          {isSavanna && <path d="M-10 -6.5 C-3 -8.5, 6 -7.5, 11 -3.5" className="sf-stone-hi" />}
+          {(() => {
+            const rockForest = isSavanna && savannaLife ? savannaLife.forestAtY(bolusRockY) : isSavanna ? 0 : 1;
+            const useForestRock = rockForest >= 0.55;
+            return (
+              <>
+                <ellipse cx="0" cy="4.5" rx="22" ry="7.5" className={useForestRock ? 'jf-cast-shadow' : 'sf-cast-shadow'} />
+                <path d="M-19 2 C-18 -8, -8 -12, 2 -11 C13 -10, 20 -3, 18 3 Z" className={useForestRock ? 'jf-stone' : 'sf-ford-stone'} />
+                {useForestRock && <path d="M-11 -7 C-4 -9, 6 -8, 12 -4" className="jf-stone-moss" />}
+                {!useForestRock && <path d="M-10 -6.5 C-3 -8.5, 6 -7.5, 11 -3.5" className="sf-stone-hi" />}
+              </>
+            );
+          })()}
         </g>
 
         {/* Jungle meadow grass patches */}
@@ -1283,31 +1591,80 @@ export function JungleScene({
           <FloraProp key={`grass-${idx}`} prop={prop} />
         ))}
 
-        {/* Stream crossings (stone ford in savanna — strictly over water — or arched timber bridge in jungle) */}
-        {scene.crossings.map((c, idx) =>
-          isSavanna ? (
-            <StoneFordCrossing
-              key={`cross-${idx}`}
-              crossing={c}
-              compact={compact}
-              life={savannaLife?.riverLife.vitality}
-            />
-          ) : (
-            <CrossingBridge key={`cross-${idx}`} crossing={c} compact={compact} />
-          ),
+        {/* Jungle-only progression restoration layer reusing existing FloraProp assets */}
+        {!isSavanna && jungleLife && jungleLife.doneCount > 0 && (
+          <g className="jf-life-flora-layer" pointerEvents="none">
+            {jungleLife.groundPatches.map((prop, idx) => (
+              <FloraProp key={`jlg-${idx}`} prop={prop} />
+            ))}
+            {jungleLife.flora.map((prop, idx) => (
+              <FloraProp key={`jlf-${idx}`} prop={prop} />
+            ))}
+          </g>
         )}
 
-        {/* Foreground biome flora & wildlife (smoothly mixed across biome transition) */}
-        {floraProps.map((prop, idx) =>
-          (prop.biome ?? biome) === 'savanna' ? (
-            <SavannaPropArt
-              key={`sprop-${idx}`}
-              prop={prop}
-              life={isSavanna && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined}
-            />
-          ) : (
-            <FloraProp key={`prop-${idx}`} prop={prop} />
-          ),
+        {/* Stream crossings: Stone Ford crossfades smoothly into Arched Timber Footbridge as section matures into forest */}
+        {scene.crossings.map((c, idx) => {
+          if (!isSavanna) {
+            return <CrossingBridge key={`cross-${idx}`} crossing={c} compact={compact} />;
+          }
+          const localF = savannaLife ? savannaLife.forestAtY(c.y) : 0;
+          const bridgeOp = clamp01((localF - 0.35) / 0.38);
+          const fordOp = clamp01(1 - bridgeOp);
+          return (
+            <g key={`cross-${idx}`} className="sf-crossing-blend">
+              {fordOp > 0.03 && (
+                <g opacity={fordOp < 0.99 ? fordOp : undefined}>
+                  <StoneFordCrossing
+                    crossing={c}
+                    compact={compact}
+                    life={savannaLife?.riverLife.vitality}
+                  />
+                </g>
+              )}
+              {bridgeOp > 0.03 && (
+                <g opacity={bridgeOp < 0.99 ? bridgeOp : undefined}>
+                  <CrossingBridge crossing={c} compact={compact} />
+                </g>
+              )}
+            </g>
+          );
+        })}
+
+        {/* Foreground biome flora & wildlife (desert species fade gracefully as forest succession claims each reach) */}
+        {floraProps.map((prop, idx) => {
+          if ((prop.biome ?? biome) === 'savanna') {
+            const localF = isSavanna && savannaLife ? savannaLife.forestAtY(prop.y) : 0;
+            const isXeric = prop.kind === 'cactus' || prop.kind === 'termiteMound' || prop.kind === 'lizardRock';
+            const fade = isXeric
+              ? clamp01(1 - (localF - 0.25) / 0.52)
+              : clamp01(1 - (localF - 0.38) / 0.56);
+            if (fade < 0.04) return null;
+            return (
+              <SavannaPropArt
+                key={`sprop-${idx}`}
+                prop={fade < 0.99 ? { ...prop, opacity: (prop.opacity ?? 1) * fade } : prop}
+                life={isSavanna && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined}
+              />
+            );
+          }
+          return <FloraProp key={`prop-${idx}`} prop={prop} />;
+        })}
+
+        {/* Ecological succession layer: existing forest trees, ferns, berry bushes & wildlife emerging in maturing/completed savanna units */}
+        {isSavanna && savannaLife && savannaLife.forestProps.length > 0 && (
+          <g className="sf-forest-flora-layer" data-sf-forest-count={savannaLife.forestProps.length}>
+            {savannaLife.forestProps.map((fp, idx) => (
+              <g
+                key={`sff-${fp.unitId}-${idx}`}
+                className="sf-forest-accent"
+                opacity={fp.opacity}
+                data-forest-unit={fp.unitId}
+              >
+                <FloraProp prop={fp.prop} />
+              </g>
+            ))}
+          </g>
         )}
 
         {/* Daytime drifting sunlit motes */}

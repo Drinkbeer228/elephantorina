@@ -21908,6 +21908,1026 @@
         null,
         "Селективный отстрел этически и экологически спорный и не решает проблему фрагментации ландшафта."
       ]
+    },
+    {
+      "id": "ex:slon-7-12-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
+          "basis": "full_text",
+          "evidence_note": "Results & Methods: 232 genomes (181 savanna, 51 forest) from 29 locations across 17 countries; samples primarily collected in the 1990s as a baseline predating 21st-century poaching",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Какую выборку проанализировали в исследовании Pečnerová et al. (2026) и почему важен возраст этих образцов?",
+      "options": [
+        "232 генома из 17 стран Африки (сбор 1990-х гг.), что даёт базовый срез до кризиса XXI века",
+        "500 геномов из навоза 2024 года, собранных исключительно в заповедниках Восточной Африки",
+        "120 полных геномов из 5 стран Южной Африки, полученных для оценки численности в 2025 году",
+        "249 геномов только лесных слонов из Центральной Африки, собранных за последние три года"
+      ],
+      "correct_index": 0,
+      "explanation": "После контроля качества в анализ вошли 232 генома (181 саванного и 51 лесного слона) из 17 стран Африки, секвенированные по биобанкированным образцам 1990-х годов. Они фиксируют состояние популяций примерно на поколение раньше современной волны браконьерства.",
+      "option_notes": [
+        null,
+        "Образцы крови и тканей собирали преимущественно в 1990-х годах, а выборка охватила 17 стран по всему континенту.",
+        "Итоговая выборка составила 232 генома обоих африканских видов из 29 точек в 17 странах.",
+        "Из 249 исходных геномов после контроля качества остались 232, причём большинство (181) принадлежало саванным слонам."
+      ]
+    },
+    {
+      "id": "ex:slon-7-12-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
+          "basis": "full_text",
+          "evidence_note": "Results: between-species FST = 0.64 vs within-species FST 0.067 (savanna) and 0.054 (forest); mean HO 3.46e-3 in forest vs 1.02e-3 in savanna",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Как по данным 232 геномов соотносятся межвидовая дифференциация и генетическое разнообразие двух африканских видов?",
+      "options": [
+        "Межвидовой FST = 0,067, а саванные слоны втрое разнообразнее лесных за счёт широкого ареала",
+        "Межвидовой FST = 0,64 (внутри видов 0,054–0,067), а гетерозиготность лесных втрое выше",
+        "Межвидовой FST равен нулю, и оба вида имеют одинаковую среднюю гетерозиготность",
+        "Внутривидовой FST у саванных слонов превышает 0,64, а у лесных слонов разнообразие близко к нулю"
+      ],
+      "correct_index": 1,
+      "explanation": "Средний FST между саванными и лесными слонами достигает 0,64 против 0,067 и 0,054 внутри видов, а наблюдаемая гетерозиготность лесных слонов (3,46 × 10⁻³) более чем втрое выше, чем у саванных (1,02 × 10⁻³).",
+      "option_notes": [
+        "0,067 — это внутривидовой FST у саванных слонов, а более высокая гетерозиготность характерна именно для лесных слонов.",
+        null,
+        "Напротив, PC1 объясняет 86,7% различий именно между видами, а лесные слоны заметно разнообразнее саванных.",
+        "Внутривидовая структура обоих видов слабая (0,054–0,067) из-за высокой подвижности и расселения самцов."
+      ]
+    },
+    {
+      "id": "ex:slon-7-12-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
+          "basis": "full_text",
+          "evidence_note": "Results (PSMC): sharp decline of savanna Ne after 2 Mya; authors speculate ecological competition with Palaeoloxodon recki but caution more data are needed",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Как авторы исследования интерпретируют падение эффективной численности саванных слонов после ~2 млн лет назад?",
+      "options": [
+        "Однозначно доказывают, что виновато только высыхание саванн без участия конкурентов",
+        "Считают, что падение численности произошло лишь в XX веке из-за торговли слоновой костью",
+        "Фиксируют спад по PSMC и выдвигают гипотезу конкуренции с P. recki, отмечая нехватку данных",
+        "Утверждают, что численность саванных слонов последний миллион лет была выше, чем у лесных"
+      ],
+      "correct_index": 2,
+      "explanation": "Метод PSMC действительно показывает резкое снижение эффективной численности саванных слонов после ~2 млн лет назад, но конкуренцию с пастбищным Palaeoloxodon recki авторы приводят как гипотезу и осторожно отмечают, что нужны дополнительные данные.",
+      "option_notes": [
+        "Авторы прямо предостерегают от однозначных выводов и указывают на возможную роль других факторов.",
+        "Речь идёт о древнем спаде эффективной численности на шкале около 2 млн лет назад, а не только о недавнем веке.",
+        null,
+        "Напротив, последний миллион лет эффективная численность лесных слонов оставалась выше, чем у саванных."
+      ]
+    },
+    {
+      "id": "ex:slon-7-12-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
+          "basis": "full_text",
+          "evidence_note": "Results (Fig. 8): heterozygous genetic load higher in savanna than forest elephants; represents masked deleterious variation not affecting current generation; purging pattern in Eritrea/Ethiopia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Что именно отражает более высокий гетерозиготный генетический груз у саванных слонов по сравнению с лесными?",
+      "options": [
+        "Текущую массовую смертность взрослых саванных слонов от наследственных болезней",
+        "Полное отсутствие скрытых вредных мутаций в популяциях Эритреи и Эфиопии",
+        "Неспособность лесных слонов выживать даже в течение одного поколения при сокращении ареала",
+        "Запас скрытых вредных аллелей, способных проявиться у потомков при усилении инбридинга"
+      ],
+      "correct_index": 3,
+      "explanation": "Гетерозиготный груз измеряет «замаскированную» часть вредной изменчивости: она не снижает жизнеспособность нынешнего поколения напрямую, но может выразиться в будущем при инбридинге (как и сдвиг к очищению от самых тяжёлых мутаций в Эритрее и Эфиопии).",
+      "option_notes": [
+        "Это не прямая оценка текущей заболеваемости или «общего здоровья» живущих особей.",
+        "В Эритрее и Эфиопии снизилась доля лишь самых тяжёлых мутаций на фоне роста умеренно вредных (признак purging).",
+        "Напротив, более низкий гетерозиготный груз у лесных слонов авторы оценивают как позитивный фактор для их краткосрочного выживания.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-7-12-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
+          "basis": "full_text",
+          "evidence_note": "Results: recent hybridization 2–6 generations ago in QENP (Mweya >20% forest ancestry) and Garamba (>10% savanna ancestry); ~0.5% trace forest ancestry across savanna",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Что показали полногеномные данные о гибридизации в зонах QENP и Гарамба и за их пределами?",
+      "options": [
+        "Недавнее скрещивание 2–6 поколений назад в QENP и Гарамбе, а также ~0,5% лесной примеси по саванне",
+        "Гибридизация происходила только 4 млн лет назад и полностью прекратилась до появления человека",
+        "В Мвейе (QENP) саванные слоны не имеют лесной примеси, а в Гарамбе примесь превышает 90%",
+        "Следы лесной примеси в саванне равномерно растут по мере удаления от лесов бассейна Конго"
+      ],
+      "correct_index": 0,
+      "explanation": "В QENP (особенно в Мвейе, >20% лесной примеси) и Гарамбе (>10% саванной примеси) выявлены особи от скрещиваний 2–6 поколений назад, а за пределами гибридных зон многие саванные популяции несут ~0,5% лесной примеси, убывающей с расстоянием от леса.",
+      "option_notes": [
+        null,
+        "Наряду с древним потоком генов, в QENP и Гарамбе зафиксирована недавняя гибридизация 2–6 поколений назад.",
+        "В Мвейе выявлено более 20% лесной примеси, а у лесных слонов Гарамбы — более 10% саванной.",
+        "Напротив, корреляция показывает, что лесная примесь в саванне убывает по мере удаления от тропических лесов."
+      ]
+    },
+    {
+      "id": "ex:slon-7-12-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
+          "basis": "full_text",
+          "evidence_note": "Results: Eritrea isolated >400 km (HO=0.72e-3, large ROH) vs high connectivity in KAZA (FST 0–0.002 across northern Botswana and Zimbabwe)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/population-genetics-and-phylogeography"
+      },
+      "type": "single_choice",
+      "prompt": "Какой природоохранный вывод следует из сравнения изолированной популяции Эритреи и трансграничной зоны KAZA?",
+      "options": [
+        "Малые изолированные популяции автоматически сохраняют максимальное разнообразие без коридоров",
+        "Поддержание связности между парками (как в KAZA, FST = 0–0,002) сдерживает дрейф и инбридинг",
+        "В регионе KAZA слоны настолько изолированы друг от друга, что их FST превышает 0,5",
+        "Отрыв популяции более чем на 400 км не влияет ни на гетерозиготность, ни на длину участков ROH"
+      ],
+      "correct_index": 1,
+      "explanation": "В Эритрее изоляция более чем на 400 км привела к снижению гетерозиготности (HO = 0,72 × 10⁻³) и росту длинных ROH, тогда как в KAZA высокая связность между парками Ботсваны и Зимбабве удерживает FST на уровне 0–0,002 и сохраняет разнообразие.",
+      "option_notes": [
+        "Изолированные популяции Эритреи, Эфиопии и Намибии, напротив, теряют разнообразие из-за дрейфа и инбридинга.",
+        null,
+        "Напротив, FST в KAZA один из самых низких в Африке (0–0,002, кроме Сенгвы 0,040–0,043).",
+        "Изоляция Эритреи (>400 км) прямо отразилась в минимальной гетерозиготности и крупных фрагментах ROH."
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Ch. 7 (L. cyclotis): more frugivorous than savanna elephants, seasonal shift to bark and leaves; major seed dispersers (secondary citation of Blake et al., 2009; full text of Blake et al. not open in registry)",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Ch. 5: Tchamba & Seme (1993) spoor analysis in Cameroon found forest elephant diet mainly grasses and fruits",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Чем экология питания африканского лесного слона (Loxodonta cyclotis) выделяется на фоне саванного вида?",
+      "options": [
+        "Он питается исключительно молодой травой и полностью избегает древесных плодов",
+        "Он заметно более плодояден, сезонно переходит на кору и листья и активно разносит семена",
+        "Он ест только кору старых деревьев и не участвует в распространении семян в Конго",
+        "Он переваривает пищу вдвое медленнее саванного слона, разрушая все семена в желудке"
+      ],
+      "correct_index": 1,
+      "explanation": "Лесной слон гораздо более плодояден, чем саванный (с сезонным переходом на кору и листья), и служит ключевым распространителем семян крупных тропических деревьев в Центральной Африке.",
+      "option_notes": [
+        "Напротив, лесной слон сильнее других видов зависит от плодов, хотя и включает в рацион травы и листья.",
+        null,
+        "Напротив, Блейк и соавторы (2009) назвали лесных слонов «лесопосадчиками Конго» именно за перенос семян.",
+        "У всех слонов сходное строение кишечника и быстрый транзит корма, позволяющий семенам выходить жизнеспособными."
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Ch. 7 (p. 285): secondary citation of Berzaghi et al., 2019 (printed as Berzhagi et al., 2019 in Sanders; full text of Berzaghi not in NotebookLM) — loss of diversity of smaller tree species and increase in larger trees with higher wood density",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Как лесные слоны изменяют структуру древостоя в тропических лесах Центральной Африки?",
+      "options": [
+        "Уничтожают исключительно самые старые и высокие деревья, оставляя густой низкий подлесок",
+        "Выравнивают численность всех пород деревьев, повышая долю мелких быстрорастущих видов",
+        "Снижают разнообразие мелких деревьев и увеличивают долю крупных деревьев с плотной древесиной",
+        "Полностью превращают влажный тропический лес в открытую безлесную травянистую саванну"
+      ],
+      "correct_index": 2,
+      "explanation": "Выедая и вытаптывая тонкие саженцы подлеска, лесные слоны освобождают ресурсы для крупных деревьев с плотной древесиной, что повышает запас углерода в лесу.",
+      "option_notes": [
+        "Происходит обратное: страдает именно мелкий подлесок, а крупные деревья с плотной древесиной выигрывают.",
+        "Мелкие быстрорастущие виды как раз прореживаются и теряют в разнообразии.",
+        null,
+        "Тропические дождевые леса при участии лесных слонов сохраняют сомкнутый полог из крупных деревьев."
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Ch. 7: secondary citation of Berzaghi et al., 2019 (printed as Berzhagi et al., 2019 in Sanders; full text of Berzaghi not in NotebookLM) — increase in aboveground biomass by 26–60 t/ha, ecosystem/stand-level model estimate, not per individual elephant",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Как правильно понимать оценку 26–60 т/га прироста надземной биомассы из работы Berzaghi et al. (2019)?",
+      "options": [
+        "Столько тонн углекислого газа выдыхает один взрослый лесной слон за целый год жизни",
+        "Это средний вес плодов и листьев, которые съедает одна семья слонов на гектаре за сезон",
+        "Столько углерода накапливается в бивнях и костях одного слона к моменту его старости",
+        "Это модельный экосистемный результат для всего лесного массива, а не вклад одной особи"
+      ],
+      "correct_index": 3,
+      "explanation": "Цифра 26–60 т/га характеризует разницу в надземной биомассе лесного массива в модели при наличии популяции лесных слонов, а не индивидуальный «вклад» одного животного.",
+      "option_notes": [
+        "Речь идёт о накоплении биомассы в древостое леса, а не о дыхании животного.",
+        "Показатель измеряет прирост надземной биомассы крупных деревьев, а не объём съеденного корма.",
+        "26–60 т/га относится к растительной биомассе на гектар леса, а не к массе тела слона.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "Ch. 17: Forest elephant females aggregate at bais (salt pans) or along coastal strips where social relationships can be maintained",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Geophagia of sodium-rich soils and enriched termitarium soils; smaller forest groups",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Какие две ключевые функции выполняют открытые лесные поляны (bais) в жизни лесных слонов?",
+      "options": [
+        "Дают богатую натрием почву (геофагия) и место встреч для малых семей по 2–4 особи",
+        "Используются исключительно для зимовки самцов и защиты от лесных пожаров",
+        "Являются единственным местом, где растут плодовые деревья и куда не заходят самки",
+        "Заменяют слонам водопои на весь год, поскольку там никогда не бывает дождя"
+      ],
+      "correct_index": 0,
+      "explanation": "На солончаковых полянах bais лесные слоны восполняют нехватку натрия через геофагию, а мелкие лесные группы (в среднем 2–4 особи) собираются вместе и поддерживают социальные связи.",
+      "option_notes": [
+        null,
+        "На поляны выходят и самки с детёнышами для социальных контактов и минеральной подкормки, а не для «зимовки».",
+        "Плодовые деревья растут в глубине леса, а на bais собираются именно самки и семьи.",
+        "Поляны расположены во влажных тропических лесах и привлекают слонов прежде всего минералами и общением."
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Dublin et al. (1990): in savanna ecosystems elephants and fire interact to shift woodlands to grasslands, while elephants alone can maintain the grassland state",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Savanna elephants + fire (Dublin et al. 1990) vs forest elephants thinning understory and dispersing seeds",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Чем экосистемная инженерия саванного слона отличается от влияния лесного слона в джунглях?",
+      "options": [
+        "В саванне слоны увеличивают биомассу плотных деревьев, а в лесу сжигают подлесок",
+        "В саванне сдвиг к степи требует связки слонов с пожарами, а в лесу идёт через семена и подлесок",
+        "Саванные слоны никогда не трогают деревья, а лесные слоны питаются только на лугах",
+        "Оба вида одинаково превращают любой лес в открытую саванну без участия других факторов"
+      ],
+      "correct_index": 1,
+      "explanation": "По модели Дублина и соавторов (1990), в саванне переход от леса к травянистой равнине требует совместного действия слонов и пожаров, тогда как лесной слон в беcпожарном дождевом лесу формирует высокий полог через перенос семян и прореживание молоди.",
+      "option_notes": [
+        "Роли перепутаны: именно лесные слоны повышают долю крупных деревьев с плотной древесиной.",
+        null,
+        "Саванные слоны активно валят деревья и сдирают кору, особенно самцы.",
+        "В дождевых лесах Центральной Африки лесные слоны, напротив, поддерживают существование высокоствольного леса."
+      ]
+    },
+    {
+      "id": "ex:slon-8-6-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "Ch. 7 (p. 286): secondary citations — IUCN Red List lists L. cyclotis as Critically Endangered (Gobush et al., 2021) and slow intrinsic growth rate (Turkalo et al., 2017)",
+          "verified": false
+        },
+        {
+          "source_id": "src:iucn-press-2021-03-25",
+          "basis": "press_release",
+          "evidence_note": "Пресс-релиз МСОП от 25 марта 2021 г.: L. cyclotis получил статус Critically Endangered (заменена ссылка на Pečnerová et al., 2026; отдельная запись оценки Red List для L. cyclotis пока отсутствует в content/sources.json)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/conservation/forest-elephant-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Почему сокращение численности Loxodonta cyclotis создаёт долгосрочную угрозу для тропических лесов Африки?",
+      "options": [
+        "Вид находится на грани исчезновения (Critically Endangered), медленно восстанавливается и незаменим для крупных семян",
+        "Лесные слоны размножаются вдвое быстрее саванных, но при снижении численности сразу уходят в пустыни",
+        "Без лесных слонов тропические леса мгновенно сгорают из-за прекращения геофагии на полянах",
+        "МСОП относит лесного слона к видам вне опасности, поэтому его охрана не влияет на экосистемы"
+      ],
+      "correct_index": 0,
+      "explanation": "Лесной слон имеет статус Critically Endangered в Красном списке МСОП и крайне медленный темп естественного прироста (Turkalo et al., 2017); его исчезновение прерывает перенос крупных семян и снижает долю крупных углеродоёмких деревьев.",
+      "option_notes": [
+        null,
+        "Напротив, лесные слоны отличаются очень медленным ростом популяций, и восстановление после браконьерства занимает десятилетия.",
+        "Угроза связана с потерей распространителя семян и регулятора подлеска, а не с пожарами от прекращения геофагии.",
+        "С первой раздельной оценки 2020–2021 гг. лесной слон имеет высшую угрожаемую категорию Critically Endangered."
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 2.8.1: five bony digits in front and hind foot; toenails vary between subspecies and individually",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. 7 (вторично по Turkalo & Barnes 2013): forest elephants tend to exhibit 5 nails in forefoot and 4 in hindfoot vs 4 and 3 in savanna elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Почему число наружных ногтей у слонов отличается от числа костных пальцев в стопе?",
+      "options": [
+        "У саванного слона в стопе всего четыре костных луча, а у азиатского — пять",
+        "Все слоны имеют 5 костных пальцев, но ногти развиваются не на каждом и варьируют",
+        "Передние конечности лишены костных фаланг, поэтому опора идёт только на когти",
+        "Наружные ногти отрастают лишь у самцов после срастания концевых фаланг"
+      ],
+      "correct_index": 1,
+      "explanation": "Костных пальцев (DI–DV) всегда пять на каждой ноге, но не все концевые фаланги несут наружный ноготь; обычно 5/4 у азиатского и лесного и 4/3 у саванного слона.",
+      "option_notes": [
+        "Костных лучей всегда пять у обоих родов, меняется только число наружных ногтей.",
+        null,
+        "Фаланг три на пальцах II–IV (меньше на I и V), а концевая P3 крепится к ногтю пластинками.",
+        "Наличие ногтей не зависит от пола и не связано со срастанием фаланг."
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 2.8.1 (вторично по Hutchinson et al. 2011; Weissengruber et al. 2006): cartilaginous prepollux/prehallux without touching ground",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 20, с. 274: cartilaginous prepollex/prehallux extends into digital cushion, presumed to stabilize carpus and digits",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Что представляют собой структуры prepollex и prehallux в стопе слона?",
+      "options": [
+        "Окостеневшие шестые пальцы с собственным ногтем для сцепления на склонах",
+        "Мышечные тяжи, подтягивающие роговую подошву вверх при каждом шаге",
+        "Рудиментарные копыта, соединённые напрямую с третьей фалангой",
+        "Хрящевые сесамовидные предпальцы в подушке, не касающиеся земли напрямую"
+      ],
+      "correct_index": 3,
+      "explanation": "Prepollex и prehallux — это хрящевые сесамовидные структуры без фаланг, которые делят жировую подушку на камеры и стабилизируют кости стопы, не опираясь прямо на грунт.",
+      "option_notes": [
+        "У них нет костных фаланг и ногтей, и они не касаются грунта.",
+        "Это хрящевые опорные элементы, а не мышечные тяжи.",
+        "Слоны не имеют копыт, а эти структуры лежат проксимальнее внутри подушки.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 2.8.1 (вторично по Weissengruber et al. 2006): digital cushion absorbs shock, allows silent walking, stores and returns strain energy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Какую механическую роль при ходьбе играет фиброзно-жировая подушка стопы слона?",
+      "options": [
+        "Гасит удар, делает шаг бесшумным и возвращает упругую энергию деформации",
+        "Жёстко фиксирует пясть и плюсну, полностью исключая их сжатие под весом",
+        "Переносит весь вес тела исключительно на роговые края наружных ногтей",
+        "Заменяет собой синовиальную жидкость во всех суставах конечности"
+      ],
+      "correct_index": 0,
+      "explanation": "Камеры из соединительной ткани с жиром сжимаются при опоре, смягчая ударную нагрузку, заглушая шаг и возвращая часть упругой энергии при отталкивании.",
+      "option_notes": [
+        null,
+        "Напротив, подушка упруго деформируется, а не блокирует движение.",
+        "Ногти слона вообще не несут массу тела и не работают как копыта.",
+        "Подушка находится под костями стопы и не заменяет синовию суставов."
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 20, с. 274–275: 6000 kg male, 1638.7 cm2 slipper -> 0.92, 1.22, 1.83 kg/cm2",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 2.8.1 (вторично по Panagiotopoulou et al. 2012, 2016): peak pressures in lateral digits; center of pressure along median",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Чем данные датчиков давления на стопу слона отличаются от упрощённого расчёта средней нагрузки (0,92–1,83 кг/см²)?",
+      "options": [
+        "Датчики показали нулевую нагрузку на пальцы и опору лишь на край пятки",
+        "Давление по всей площади подошвы оказалось строго одинаковым на каждом шаге",
+        "Пиковое давление концентрируется на наружных пальцах, а не распределяется ровно",
+        "При шаге на двух ногах нагрузка на каждую подошву снижается вдвое от стояния"
+      ],
+      "correct_index": 2,
+      "explanation": "Арифметическая модель делит массу 6 000 кг на всю площадь подошвы (1 638,7 см²), тогда как прямые замеры показывают концентрацию пикового давления на латеральных пальцах.",
+      "option_notes": [
+        "Центр давления проходит по средней линии от пятки к центральному пальцу, а не стоит на пятке.",
+        "Равномерное распределение — это упрощение расчётной модели, не подтверждённое датчиками.",
+        null,
+        "При уменьшении числа опорных ног с четырёх до двух расчётное давление на ногу удваивается (0,92 → 1,83 кг/см²)."
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 1.2 (вторично по Ren et al. 2008): rather large mobility particularly in the distal joints",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 5 (вторично по Haynes 1991): scapular articulation is flexible and unfused, allowing climbing relatively steep slopes",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Что показали современные кинематические исследования о подвижности конечностей слона, выглядящих как жёсткие колонны?",
+      "options": [
+        "Локтевой и коленный суставы полностью срастаются к десяти годам жизни",
+        "Дистальные суставы заметно подвижны, а гибкая лопатка помогает на склонах",
+        "Ноги двигаются только в тазобедренном суставе без сгибания стопы и кисти",
+        "Лопатка жёстко прирастает к грудине, фиксируя передние ноги при подъёме"
+      ],
+      "correct_index": 1,
+      "explanation": "При общей колоннообразной стойке дистальные суставы ног обладают существенной подвижностью, а несращённая гибкая лопатка обеспечивает вращение при подъёме по крутым склонам.",
+      "option_notes": [
+        "В локте и колене гибкость ограничена, но суставы не срастаются.",
+        null,
+        "Кинематика показала именно высокую подвижность дистальных отделов конечности.",
+        "Напротив, сочленение лопатки гибкое и не сращено жёстко."
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 1.2 (вторично по Hutchinson et al. 2003, Genin et al. 2010): high speed motion lacks aerial phase; max speeds ~25 km/h",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 5 (вторично по McNeill Alexander 1999): move at up to 40 km/hr without lifting all limbs off ground",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Как соотносятся отсутствие фазы полёта и оценки максимальной скорости передвижения слона?",
+      "options": [
+        "Слоны переходят в галоп с отрывом всех ног, разгоняясь до 25 км/ч",
+        "Без фазы полёта слон физически не может двигаться быстрее 10 км/ч",
+        "Полевые замеры дают 25 км/ч, а приборные тесты в зоопарках — до 40 км/ч",
+        "Фазы полёта нет; приборы фиксируют до 25 км/ч, а полевые оценки — до 40 км/ч"
+      ],
+      "correct_index": 3,
+      "explanation": "При быстром амблинге слон не отрывает все четыре ноги от земли одновременно; инструментально измеренная скорость достигает ~25 км/ч, а в полевых оценках приводится до 40 км/ч.",
+      "option_notes": [
+        "Слоны не переходят на рысь или галоп и не имеют фазы полёта.",
+        "Быстрая походка без фазы полёта всё равно позволяет развивать высокую скорость.",
+        "Соотношение обратное: ~25 км/ч получены в инструментальных исследованиях, а 40 км/ч — полевая оценка.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 2, с. 9: no marrow cavity; space occupied by dense cancellous bone for haemopoiesis and greater strength",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 20, с. 274: marrow cavity replaced with dense cancellous bone, provides hematopoiesis and stronger bones",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Как устроены длинные трубчатые кости конечностей слона внутри и что это даёт?",
+      "options": [
+        "Они заполнены воздушными пазухами для снижения общего веса ног",
+        "В них расширена полая трубка, чтобы снизить вязкость костного мозга",
+        "Полости нет: внутри находится сеть губчатой кости для прочности и кроветворения",
+        "Кроветворение полностью перенесено из костей ног в селезёнку и печень"
+      ],
+      "correct_index": 2,
+      "explanation": "В длинных костях слона отсутствует свободная костномозговая полость: её заменяет плотная сеть губчатой кости, через которую проходят сосуды для кроветворения при высокой прочности на сжатие.",
+      "option_notes": [
+        "Воздушные ячейки (диплоэ) и пазухи облегчают череп, а не кости ног.",
+        "Полой трубки в длинных костях слона вообще нет.",
+        null,
+        "Кроветворение сохраняется именно в ячеистой сети губчатой кости."
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 2, с. 9–11: cranium compartmentalized to form diploë, makes skull lighter and yields room for muscle attachments (~300 kg head)",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Table 7: L. africana cranium much pneumatized vs L. cyclotis less pneumatized",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем свод черепа слона пронизан воздушными пазухами и ячеистым диплоэ?",
+      "options": [
+        "Облегчает ~300-килограммовую голову и даёт площадь крепления мышцам",
+        "Служит главным резервуаром сжатого воздуха для ныряния под водой",
+        "Полностью заменяет носовые каналы хобота при охлаждении мозга",
+        "Обеспечивает упругость нижней челюсти при перетирании коры и веток"
+      ],
+      "correct_index": 0,
+      "explanation": "Воздушные пазухи и перегородчатое диплоэ в костях свода черепа снижают массу гигантской головы и одновременно создают широкую опору для затылочных и височных мышц.",
+      "option_notes": [
+        null,
+        "При плавании слон дышит через хобот; пазухи черепа — не воздушный баллон.",
+        "Воздух согревается и охлаждается в носовых каналах хобота, а не в диплоэ.",
+        "Нижняя челюсть как раз лишена диплоэ и остаётся монолитной."
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/shoshani-1996-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "гл. 2, с. 11: The mandible, on the other hand, does not contain diploë; it is solid and relatively very heavy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Чем строение нижней челюсти слона отличается от костей свода черепа?",
+      "options": [
+        "Она целиком состоит из хряща и никогда не окостеневает у взрослых",
+        "В ней больше воздушных пазух, чем в лобных и теменных костях",
+        "Она состоит из пяти раздельных сегментов, соединённых связками",
+        "Она лишена ячеистого диплоэ, оставаясь сплошной и очень тяжёлой"
+      ],
+      "correct_index": 3,
+      "explanation": "В отличие от «раздутых» воздушными ячейками костей черепной коробки, нижняя челюсть не содержит диплоэ и представляет собой массивную плотную кость.",
+      "option_notes": [
+        "Нижняя челюсть — плотная костная структура, а не хрящ.",
+        "Напротив, в ней нет ни диплоэ, ни воздушных ячеек.",
+        "Правая и левая ветви срастаются в прочном симфизе, а не делятся на пять частей.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Proboscidea chapter: The radius and ulna are separate, permanently crossed in pronation position",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 19, с. 262: The ulna is larger than the radius, and these 2 bones are obliquely crossed",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Как устроены лучевая и локтевая кости в передней конечности слона?",
+      "options": [
+        "Они разделены, но постоянно скрещены в положении пронации для опоры",
+        "Они свободно вращаются на 180 градусов для захвата веток стопой",
+        "Локтевая кость полностью редуцирована, как у лошадей и антилоп",
+        "Обе кости срастаются в единый стержень ещё в первую неделю жизни"
+      ],
+      "correct_index": 0,
+      "explanation": "Лучевая и локтевая кости не срастаются в одну кость, но постоянно зафиксированы крест-накрест в пронации, создавая жёсткую и устойчивую опору под тяжестью передней части тела.",
+      "option_notes": [
+        null,
+        "Супинация у слонов невозможна — предплечье постоянно в пронации.",
+        "Локтевая кость у слона не редуцирована, а наоборот крупнее лучевой.",
+        "Кости остаются раздельными, хотя и скрещены."
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 19 (библиография Crelin 1988 — Ligament of the head of the femur in the orang-utan and Indian elephant)",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/steel-1885-manual",
+          "basis": "full_text",
+          "evidence_note": "гл. X, с. xlix: absence of round ligament of the hip joint",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Какая анатомическая особенность отличает тазобедренный сустав современных слонов?",
+      "options": [
+        "Головка бедренной кости намертво сращена с тазом неподвижным швом",
+        "У них отсутствует круглая связка головки бедра (ligamentum teres)",
+        "В суставе развита дополнительная костная чашка, как в коленном суставе",
+        "Суставная впадина таза направлена строго вбок, а не вниз"
+      ],
+      "correct_index": 1,
+      "explanation": "Анатомические вскрытия подтверждают отсутствие у современных слонов круглой связки головки бедра (ligamentum teres), характерной для большинства других млекопитающих.",
+      "option_notes": [
+        "Тазобедренный сустав подвижен и не сращён.",
+        null,
+        "Надколенник есть в коленном суставе, а не в тазобедренном.",
+        "Вертлужная впадина у слона направлена вниз под вертикальную ногу."
+      ]
+    },
+    {
+      "id": "ex:slon-2-14-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 19, с. 264: DJD factors—repetitive loading on hard surfaces, lack of exercise, excess weight, chaining; forgiving substrates and swimming help",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: osteoarthritis common in older captive and wild elephants; softer substrates and weight loss reduce joint stress",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/giant-skeleton-and-joints"
+      },
+      "type": "single_choice",
+      "prompt": "Какие факторы, по данным наблюдений, чаще всего повышают риск остеоартрита (DJD) у слонов и что помогает разгрузить суставы?",
+      "options": [
+        "Отказ от купания в реках; помогает замена мягкого песка на гладкий бетон",
+        "Длительный бег галопом в природе; помогает полное ограничение ходьбы",
+        "Твёрдые грунты, гиподинамия и лишний вес; помогают мягкий грунт и плавание",
+        "Питание корой деревьев; помогает добавление в рацион только зерновых"
+      ],
+      "correct_index": 2,
+      "explanation": "Повторяющиеся удары на твёрдом покрытии, нехватка движения, лишний вес и привязывание усиливают износ суставов, тогда как упругие грунты для копания и плавание снижают нагрузку.",
+      "option_notes": [
+        "Бетон и другие жёсткие покрытия как раз усиливают ударную травму суставов.",
+        "Слоны не бегают галопом, а гиподинамия относится к факторам риска, а не к лечению.",
+        null,
+        "Рацион с избытком концентратов лишь способствует ожирению и нагрузке на суставы."
+      ]
     }
   ],
   "terms": [

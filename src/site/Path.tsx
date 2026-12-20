@@ -48,6 +48,7 @@ import { ErrorBox, LangSwitch, Loading, Page, StatusBadge, TransBadge } from './
 
 import {
   buildUnifiedPath,
+  mergeAdjacentBiomeBands,
   resolveThemeImageUrl,
   type UnifiedNodeInfo,
   type UnifiedPathBand,
@@ -376,6 +377,7 @@ function BiomeBandView({
     nodes: JungleNodeSpot[];
     seps: JungleSepSpot[];
     units: JungleUnitBand[];
+    riverTerminusY?: number;
   }>({ width: 0, height: 0, nodes: [], seps: [], units: [] });
 
   useLayoutEffect(() => {
@@ -456,7 +458,14 @@ function BiomeBandView({
           prevSpot && nextSpot
             ? Math.round(((prevSpot.x + nextSpot.x) / 2) * 10) / 10
             : Math.round((width / 2) * 10) / 10;
-        measuredSeps.push({ ...meta, x, y });
+        let crossingY: number | undefined;
+        if (el.classList.contains('is-section-break') && el.classList.contains('has-ford') && prevSpot && nextSpot) {
+          const delayedY = Math.round((r.bottom - wrapRect.top - 15) * 10) / 10;
+          if (delayedY > prevSpot.y + 32 && delayedY < nextSpot.y - 24) {
+            crossingY = delayedY;
+          }
+        }
+        measuredSeps.push({ ...meta, x, y, ...(crossingY !== undefined ? { crossingY } : {}) });
       });
 
       const measuredUnits: JungleUnitBand[] = [];
@@ -469,20 +478,26 @@ function BiomeBandView({
         if (yEnd > yStart) measuredUnits.push({ id: el.id, yStart, yEnd, color });
       });
 
+      const pathEndEl = isLastBand ? wrap.querySelector<HTMLElement>('.path-end') : null;
+      const riverTerminusY = pathEndEl
+        ? Math.round((pathEndEl.getBoundingClientRect().top - wrapRect.top - 22) * 10) / 10
+        : undefined;
+
       setMetrics((prev) => {
         if (
           prev.width === width &&
           prev.height === height &&
+          prev.riverTerminusY === riverTerminusY &&
           prev.nodes.length === measuredNodes.length &&
           prev.seps.length === measuredSeps.length &&
           prev.units.length === measuredUnits.length &&
           prev.nodes.every((pn, idx) => pn.id === measuredNodes[idx]?.id && pn.x === measuredNodes[idx]?.x && pn.y === measuredNodes[idx]?.y && pn.done === measuredNodes[idx]?.done) &&
-          prev.seps.every((ps, idx) => ps.id === measuredSeps[idx]?.id && ps.x === measuredSeps[idx]?.x && ps.y === measuredSeps[idx]?.y) &&
+          prev.seps.every((ps, idx) => ps.id === measuredSeps[idx]?.id && ps.x === measuredSeps[idx]?.x && ps.y === measuredSeps[idx]?.y && ps.crossingY === measuredSeps[idx]?.crossingY) &&
           prev.units.every((pu, idx) => pu.id === measuredUnits[idx]?.id && pu.yStart === measuredUnits[idx]?.yStart && pu.yEnd === measuredUnits[idx]?.yEnd)
         ) {
           return prev;
         }
-        return { width, height, nodes: measuredNodes, seps: measuredSeps, units: measuredUnits };
+        return { width, height, nodes: measuredNodes, seps: measuredSeps, units: measuredUnits, ...(riverTerminusY !== undefined ? { riverTerminusY } : {}) };
       });
     };
 
@@ -496,7 +511,7 @@ function BiomeBandView({
       alive = false;
       window.removeEventListener('resize', measure);
     };
-  }, [band.entries, castPlans, lang, overlays, t]);
+  }, [band.entries, castPlans, isLastBand, lang, overlays, t]);
 
   const crossTrailSegments = useMemo(() => {
     if (metrics.width <= 0 || metrics.height <= 0 || metrics.nodes.length === 0) return [];
@@ -568,6 +583,8 @@ function BiomeBandView({
         topFade={!isFirstBand}
         startAtCenter={!isFirstBand}
         endAtCenter={hasTransition || !isLastBand}
+        naturalHeadwater={isFirstBand}
+        terminusY={isLastBand && !hasTransition ? metrics.riverTerminusY : undefined}
       />
       {crossTrailSegments.length > 0 && (
         <svg
@@ -655,36 +672,39 @@ function BiomeBandView({
               </div>
             )}
             <div className="path">
-              {entry.nodes.map((n, i) => {
-                const off = offsetFor(before + i);
-                const obstacle = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
-                const obsOffset = obstacle
-                  ? Math.round((off + (i + 1 < entry.nodes.length ? offsetFor(before + i + 1) : off)) / 2)
-                  : 0;
-                return renderPathNode({
-                  entry,
-                  n,
-                  i,
-                  off,
-                  hasBiome: true,
-                  biomeName: biome,
-                  nodeCast: plan.nodes[i],
-                  isFirstGlobalNode: entry.nodeStartIndex + i === 0,
-                  p,
-                  lang,
-                  t,
-                  ov,
-                  open,
-                  setOpen,
-                  currentLessonId,
-                  bolusPlacement,
-                  jumpState,
-                  bolusMoverRef,
-                  sprouting,
-                  seenOnEnter,
-                  obsOffset,
+              {(() => {
+                const entryDone = entry.nodes.length > 0 && entry.nodes.every((n) => n.done);
+                return entry.nodes.map((n, i) => {
+                  const off = offsetFor(before + i);
+                  const obstacle = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
+                  const obsOffset = obstacle
+                    ? Math.round((off + (i + 1 < entry.nodes.length ? offsetFor(before + i + 1) : off)) / 2)
+                    : 0;
+                  return renderPathNode({
+                    entry,
+                    n,
+                    i,
+                    off,
+                    hasBiome: true,
+                    biomeName: entryDone ? 'jungle' : biome,
+                    nodeCast: plan.nodes[i],
+                    isFirstGlobalNode: entry.nodeStartIndex + i === 0,
+                    p,
+                    lang,
+                    t,
+                    ov,
+                    open,
+                    setOpen,
+                    currentLessonId,
+                    bolusPlacement,
+                    jumpState,
+                    bolusMoverRef,
+                    sprouting,
+                    seenOnEnter,
+                    obsOffset,
+                  });
                 });
-              })}
+              })()}
             </div>
           </section>
         );
@@ -910,6 +930,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   const readyCourses = man.state === 'ready' && allCourses.state === 'ready' ? allCourses.value : [];
   const model = useMemo(() => buildUnifiedPath(readyCourses, p), [readyCourses, p]);
+  const bands = useMemo(() => mergeAdjacentBiomeBands(model.bands), [model.bands]);
   const overlays = allOverlays.state === 'ready' ? allOverlays.value : {};
   const langManifest = lm.state === 'ready' ? lm.value : null;
 
@@ -1138,11 +1159,11 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           onSelect={handleJumpToSection}
         />
       )}
-      {model.bands.map((band, bi) => {
+      {bands.map((band, bi) => {
         const shared: SharedBandProps = {
           band,
           isFirstBand: bi === 0,
-          isLastBand: bi === model.bands.length - 1,
+          isLastBand: bi === bands.length - 1,
           p,
           lang,
           t,

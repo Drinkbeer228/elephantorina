@@ -15653,6 +15653,702 @@
           "Culling is ethically contested and fails to resolve habitat fragmentation."
         ]
       }
+    },
+    {
+      "id": "lsn:slon-7-12",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Genomics of 232 Elephants: Isolation, Hybrids, and the Species' Future",
+        "cards": [
+          {
+            "heading": "232 Genomes Across 17 Countries: A 1990s Baseline",
+            "body": "In the first continent-wide whole-genome study of African elephants, Pečnerová et al. (2026; Nature Communications, DOI: 10.1038/s41467-026-71262-w) examined 249 genomes and retained 232 high-coverage genomes after quality control (mean 39× on LoxAfr4): 181 savanna (Loxodonta africana) and 51 forest (L. cyclotis) elephants from 29 sites across 17 countries. Biobanked blood and tissue samples were collected mainly in the 1990s—roughly one generation ago, predating the recent 21st-century poaching surge and providing a rare historical baseline."
+          },
+          {
+            "heading": "Species Barrier (FST = 0.64) and Contrasting Diversity",
+            "body": "Whole-genome data confirmed deep divergence between the two African species: mean inter-species FST was 0.64 (with PC1 explaining 86.7% of variance), whereas within-species differentiation was an order of magnitude lower—0.067 in savanna and 0.054 in forest elephants—reflecting high mobility. Forest elephants showed over threefold higher observed heterozygosity (mean HO = 3.46 × 10⁻³ vs 1.02 × 10⁻³ in savanna). PSMC modeling revealed a sharp decline in savanna effective population size after ~2 Mya; the authors suggest possible competition with grazing Palaeoloxodon recki while cautioning that more data are needed."
+          },
+          {
+            "heading": "Inbreeding and Genetic Load: What the Numbers Mean",
+            "body": "Savanna elephants carry higher inbreeding in runs of homozygosity (ROH) and a statistically higher heterozygous genetic load (high- and moderate-impact deleterious variants) than forest elephants. Crucially, genetic load must not be oversimplified into a species 'health score': heterozygous load reflects masked deleterious alleles that do not harm the current generation but can reduce offspring fitness if expressed through homozygosity. Lower load in forest elephants is encouraging short term, while isolated Eritrea and Ethiopia show signs of purging severe mutations."
+          },
+          {
+            "heading": "Hybrid Zones, Eritrean Isolation, and KAZA Connectivity",
+            "body": "Beyond ancient gene flow, recent hybridization 2–6 generations ago appears in Queen Elizabeth NP (QENP, Uganda: >20% forest ancestry in Mweya) and Garamba (DRC: >10% savanna ancestry), while trace (~0.5%) forest ancestry spans savanna populations and declines with distance from rainforests. At the other extreme, Eritrea's elephants (isolated by >400 km, HO = 0.72 × 10⁻³, large ROH) and Ethiopia show drift and inbreeding. Conversely, across the KAZA transfrontier region (Botswana and Zimbabwe), FST is near zero (0–0.002), demonstrating that park corridors preserve diversity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What sample set did Pečnerová et al. (2026) analyze, and why is the age of those samples important?",
+        "options": [
+          "232 genomes from 17 countries (1990s sampling), giving a pre-21st-century baseline",
+          "500 fecal genomes from 2024 collected exclusively inside East African national parks",
+          "120 whole genomes from 5 Southern African countries sampled to estimate 2025 census sizes",
+          "249 genomes of forest elephants only from Central Africa collected over the past three years"
+        ],
+        "explanation": "After quality control, the study analyzed 232 genomes (181 savanna and 51 forest elephants) across 17 countries from biobanked 1990s samples, capturing populations roughly one generation prior to recent poaching.",
+        "option_notes": [
+          null,
+          "Tissue and blood samples were collected mainly in the 1990s across 17 countries continent-wide.",
+          "The final dataset comprised 232 genomes of both African species from 29 locations across 17 countries.",
+          "Of 249 initial genomes, 232 passed QC, and most (181) belonged to savanna elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do inter-species differentiation and genetic diversity compare between the two African elephant species?",
+        "options": [
+          "Inter-species FST = 0.067, and savanna elephants are three times more diverse due to their wider range",
+          "Inter-species FST = 0.64 (within-species 0.054–0.067), and forest elephant heterozygosity is threefold higher",
+          "Inter-species FST is zero, and both species share identical average genome-wide heterozygosity",
+          "Within-species FST in savanna elephants exceeds 0.64, while forest elephant diversity is near zero"
+        ],
+        "explanation": "Mean FST between savanna and forest elephants is 0.64 compared with 0.067 and 0.054 within species, while forest elephant observed heterozygosity (3.46 × 10⁻³) is over three times higher than in savanna elephants (1.02 × 10⁻³).",
+        "option_notes": [
+          "0.067 is the within-species FST for savanna elephants, whereas higher heterozygosity occurs in forest elephants.",
+          null,
+          "In fact, PC1 explains 86.7% of variance between the two species, and forest elephants are substantially more diverse.",
+          "Within-species structure is weak in both species (0.054–0.067) owing to high mobility and male-mediated gene flow."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the authors interpret the drop in savanna elephant effective population size after ~2 million years ago?",
+        "options": [
+          "They prove conclusively that savanna drying alone caused the drop without any competitors",
+          "They conclude that population decline occurred only in the 20th century from ivory hunting",
+          "They observe the decline in PSMC and hypothesize P. recki competition while noting more data are needed",
+          "They argue that savanna elephant effective size remained higher than forest elephants for the past million years"
+        ],
+        "explanation": "PSMC shows a sharp savanna Ne decline after ~2 Mya, and the authors propose ecological competition with grazing Palaeoloxodon recki as a hypothesis while cautioning that additional data are needed.",
+        "option_notes": [
+          "The authors explicitly caution against definitive claims and note other factors may have contributed.",
+          "The PSMC drop refers to a deep-time decline around 2 Mya, not solely the 20th century.",
+          null,
+          "On the contrary, forest elephant effective population size stayed higher than savanna elephants over the last million years."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What does higher heterozygous genetic load in savanna elephants compared with forest elephants actually represent?",
+        "options": [
+          "Widespread current mortality among adult savanna elephants caused by inherited diseases",
+          "Complete absence of any hidden harmful mutations in isolated Eritrea and Ethiopia",
+          "Inability of forest elephants to survive even one generation under habitat contraction",
+          "Masked deleterious alleles that could affect future offspring if expressed through inbreeding"
+        ],
+        "explanation": "Heterozygous load measures the masked portion of deleterious variation: it does not affect the current generation directly, but poses future fitness risks if exposed by inbreeding (alongside signs of purging in Eritrea and Ethiopia).",
+        "option_notes": [
+          "It is not a direct measure of current disease mortality or an overall species 'health score'.",
+          "Eritrea and Ethiopia show fewer high-impact but elevated moderate-impact variants, consistent with partial purging.",
+          "On the contrary, lower heterozygous load in forest elephants is a positive sign for their short-term survival.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did whole-genome data reveal about hybridization in QENP, Garamba, and outside hybrid zones?",
+        "options": [
+          "Recent admixture 2–6 generations ago in QENP and Garamba, plus ~0.5% trace forest ancestry across savannas",
+          "Hybridization happened only 4 million years ago and stopped completely before human arrival",
+          "QENP Mweya savanna elephants lack forest ancestry, whereas Garamba has over 90% savanna ancestry",
+          "Trace forest ancestry in savanna elephants increases steadily with distance from Congo Basin forests"
+        ],
+        "explanation": "QENP (Mweya >20% forest ancestry) and Garamba (>10% savanna ancestry) show recent admixture 2–6 generations ago, while many distant savanna populations carry ~0.5% trace forest ancestry that declines with distance from rainforests.",
+        "option_notes": [
+          null,
+          "Alongside ancient gene flow, recent hybridization 2–6 generations ago is documented in QENP and Garamba.",
+          "Mweya carries over 20% forest ancestry, and Garamba forest elephants carry over 10% savanna ancestry.",
+          "In reality, trace forest ancestry in savanna populations declines with increasing distance from tropical forests."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-7-12-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What conservation takeaway emerges from comparing isolated Eritrea with the transfrontier KAZA region?",
+        "options": [
+          "Small isolated populations automatically retain peak diversity without needing corridors",
+          "Maintaining park connectivity (as in KAZA, FST = 0–0.002) buffers against drift and inbreeding",
+          "Elephants in KAZA are so isolated from one another that pairwise FST exceeds 0.5",
+          "Separation by more than 400 km has no effect on heterozygosity or runs of homozygosity"
+        ],
+        "explanation": "Eritrea's >400 km isolation reduced heterozygosity (HO = 0.72 × 10⁻³) and left large ROH, whereas KAZA connectivity keeps FST near 0–0.002 and preserves genetic diversity.",
+        "option_notes": [
+          "Isolated populations in Eritrea, Ethiopia, and Namibia show reduced diversity from drift and inbreeding.",
+          null,
+          "KAZA shows some of the lowest FST values in Africa (0–0.002, except Sengwa at 0.040–0.043).",
+          "Eritrea's >400 km isolation directly corresponds to its low diversity and elevated large ROH."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-8-6",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Forest Elephant: Architect of Tropical Rainforests",
+        "cards": [
+          {
+            "heading": "Frugivorous Gardener: Diet and Seed Dispersal",
+            "body": "The African forest elephant (Loxodonta cyclotis) differs from the savanna elephant not only in smaller size and straighter tusks, but also in diet: it is markedly more frugivorous, shifting seasonally to bark and leaves when fruit is scarce (while spoor analyses in Cameroon also recorded grasses and fruits). By eating large tropical fruits, forest elephants disperse seeds across long distances and cycle nutrients, earning them the title 'tree planters of the Congo' (Blake et al., 2009)."
+          },
+          {
+            "heading": "Large Trees and Forest Carbon Biomass",
+            "body": "In Central African forests, forest elephants thin the understory: their foraging reduces the diversity of smaller tree species while increasing the abundance of larger trees with higher wood density. According to Berzaghi et al. (2019; cited in Sanders, 2023), this shift increases aboveground forest biomass by 26–60 t/ha. Crucially, 26–60 t/ha is a model-based ecosystem estimate for a forest stand with elephants present, rather than the direct carbon contribution of any single individual animal."
+          },
+          {
+            "heading": "Forest Clearings (Bais): Salt, Minerals, and Gatherings",
+            "body": "Unlike savanna elephants that often obtain sodium from mineral-rich waterholes, rainforest elephants frequently face sodium scarcity. They regularly visit open forest clearings (bais / salt pans) and coastal strips to eat sodium-rich soils and termitaria (geophagia). These clearings also serve a key social function: in dense forest, females travel in tiny groups averaging just 2–4 individuals, whereas open bais allow families to aggregate and maintain wider social relationships."
+          },
+          {
+            "heading": "Forest vs. Savanna and the Cost of Losing the Architect",
+            "body": "The two African species reshape habitats differently. In savannas, elephants alone rarely convert woodlands into grasslands—this shift requires interaction with natural fires, after which elephants maintain open grasslands (Dublin et al., 1990). In fire-free rainforests, L. cyclotis shapes canopy structure by dispersing seeds and thinning small stems. Because populations grow slowly, the forest elephant is highly vulnerable and has been listed as Critically Endangered on the IUCN Red List since 2020–2021."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the feeding ecology of the African forest elephant (Loxodonta cyclotis) stand out from the savanna species?",
+        "options": [
+          "It feeds exclusively on young grass and completely avoids woody fruits",
+          "It is much more frugivorous, shifts seasonally to bark and leaves, and disperses seeds",
+          "It eats only old tree bark and plays no role in seed dispersal in the Congo Basin",
+          "It digests food twice as slowly as savanna elephants, destroying all seeds in the gut"
+        ],
+        "explanation": "Forest elephants are much more frugivorous than savanna elephants—shifting seasonally to bark and leaves—and serve as vital seed dispersers for large-fruited Central African trees.",
+        "option_notes": [
+          "On the contrary, forest elephants rely more heavily on fruit than other elephants, alongside grasses and browse.",
+          null,
+          "Blake et al. (2009) specifically called forest elephants 'tree planters of the Congo' for their seed dispersal.",
+          "All elephants share rapid gut transit and similar digestive morphology that lets seeds pass intact."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do forest elephants alter tree stand structure in Central African rainforests?",
+        "options": [
+          "They destroy only the oldest canopy giants while leaving a dense low understory",
+          "They equalize all tree species, increasing the share of small fast-growing stems",
+          "They reduce small-tree diversity while increasing larger trees with higher wood density",
+          "They completely convert humid tropical rainforests into open treeless savanna"
+        ],
+        "explanation": "By browsing and trampling small understory saplings, forest elephants free resources for larger trees with higher wood density, raising forest carbon storage.",
+        "option_notes": [
+          "The opposite occurs: smaller understory stems decline while large, dense-wooded trees increase.",
+          "Small fast-growing trees are thinned out rather than favored.",
+          null,
+          "In Central Africa, forest elephants maintain tall, closed-canopy forests dominated by large trees."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How should the 26–60 t/ha aboveground biomass gain from Berzaghi et al. (2019) be interpreted?",
+        "options": [
+          "The tonnes of carbon dioxide exhaled by a single adult forest elephant each year",
+          "The average weight of fruits and leaves eaten by one elephant family per hectare each season",
+          "The total carbon stored in a single forest elephant's tusks and bones by old age",
+          "A model ecosystem estimate for a forest stand with elephants, not one animal's direct share"
+        ],
+        "explanation": "The 26–60 t/ha figure represents a modeled stand-level difference in aboveground forest biomass when forest elephants are present, not the direct contribution of a single elephant.",
+        "option_notes": [
+          "The estimate measures tree biomass storage in the forest stand, not animal respiration.",
+          "It quantifies aboveground woody biomass gain, not seasonal forage intake.",
+          "26–60 t/ha refers to forest vegetation per hectare, not an elephant's body mass.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What two key functions do open forest clearings (bais) serve in forest elephant ecology?",
+        "options": [
+          "Providing sodium-rich soil (geophagia) and social gathering sites for small 2–4-elephant families",
+          "Serving exclusively as winter bull refuges and protection against tropical forest fires",
+          "Acting as the only places where fruit trees grow and where females never enter",
+          "Replacing drinking water year-round because rainfall never reaches rainforest clearings"
+        ],
+        "explanation": "At mineral-rich bais, forest elephants obtain scarce sodium via geophagia, while small forest groups (averaging 2–4 individuals) aggregate to maintain wider social ties.",
+        "option_notes": [
+          null,
+          "Females and calves regularly visit bais for minerals and social contact, not for winter shelter.",
+          "Fruit trees grow in the forest interior, whereas females gather specifically at open bais.",
+          "Bais lie within humid rainforests and attract elephants for minerals and social aggregation."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does ecosystem engineering by savanna elephants differ from that of forest elephants?",
+        "options": [
+          "Savanna elephants increase dense-wooded giant trees, while forest elephants burn understory",
+          "Savanna shifts require fire plus elephants, while forest elephants act via seeds and thinning",
+          "Savanna elephants never damage trees, whereas forest elephants graze exclusively on open meadows",
+          "Both species convert any forest into open grassland without any other ecological drivers"
+        ],
+        "explanation": "Per Dublin et al. (1990), shifting savanna woodlands to grasslands requires elephants interacting with fire, whereas fire-free rainforests are shaped by L. cyclotis dispersing seeds and thinning small trees.",
+        "option_notes": [
+          "The roles are reversed: forest elephants promote large dense-wooded trees without fire.",
+          null,
+          "Savanna elephants frequently push down trees and strip bark, especially bulls.",
+          "In Central African rainforests, forest elephants sustain tall, closed-canopy forest ecosystems."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-6-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does the decline of Loxodonta cyclotis pose a long-term threat to Africa's tropical forests?",
+        "options": [
+          "It is Critically Endangered, recovers very slowly, and is irreplaceable for dispersing large seeds",
+          "Forest elephants breed twice as fast as savanna elephants but immediately migrate into deserts",
+          "Without forest elephants, rainforests instantly burn down once geophagia at bais stops",
+          "IUCN lists forest elephants as Least Concern, so their numbers have no ecosystem impact"
+        ],
+        "explanation": "Listed as Critically Endangered on the IUCN Red List with a slow intrinsic growth rate (Turkalo et al., 2017), losing L. cyclotis disrupts large-seed dispersal and reduces high-carbon canopy trees.",
+        "option_notes": [
+          null,
+          "On the contrary, forest elephants have a slow intrinsic growth rate and take decades to recover from poaching.",
+          "The ecological threat stems from lost seed dispersal and understory thinning, not fires from stopped geophagia.",
+          "Since the 2020–2021 separate IUCN assessments, L. cyclotis has held the Critically Endangered status."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-2-13",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Foot Architecture and Gait Biomechanics",
+        "cards": [
+          {
+            "heading": "Five Bony Digits and Variable Toenails",
+            "body": "Both the forefeet and hindfeet of all elephants form five bony digits (DI–DV), although external toenails are usually fewer. Only digits II, III, and IV carry a full set of three phalanges; digit I has one phalanx or only a metacarpal/metatarsal, digit V has two, and the distal phalanx (P3) often does not articulate with P2, attaching to the nail via laminae. Asian and forest elephants typically have 5 forefoot and 4 hindfoot nails, versus 4 and 3 in savanna elephants, with individual variation."
+          },
+          {
+            "heading": "The Digital Cushion and Cartilaginous Predigit",
+            "body": "Beneath the foot bones lies an elastic digital cushion made of fibrous connective-tissue compartments filled with adipose tissue. It absorbs impact shock, enables nearly silent walking, and stores and returns elastic strain energy. Inside the cushion runs a cartilaginous structure—the prepollex in the forefoot and prehallux in the hindfoot. Rather than a normal sixth toe with phalanges, this sesamoid predigit never touches the ground directly, subdivides the cushion, and stabilizes the overlying foot bones."
+          },
+          {
+            "heading": "Calculated Pressure vs. Direct Footpad Mapping",
+            "body": "Elephants are semidigitigrade in the forefeet and semiplantigrade in the hindfeet. In a simplified calculation for a 6,000 kg African bull with a 1,638.7 cm² slipper area, uniform pressure equals 0.92 kg/cm² standing on four legs, 1.22 kg/cm² walking on three, and 1.83 kg/cm² when supported on two. However, direct pressure-pad sensors reveal uneven loading: peak pressures concentrate on the lateral digits, while the center of pressure tracks along the sole's midline toward the central toe."
+          },
+          {
+            "heading": "Mobile Distal Joints and Fast Walking Without Flight",
+            "body": "Although standing elephant limbs look like rigid columns, kinematic studies reveal substantial mobility in the distal joints, and a flexible, unfused scapula aids climbing steep slopes. Because of their vertical bone alignment, elephants do not trot, gallop, or jump. Even during fast locomotion (ambling), they lack an aerial phase—all four feet never leave the ground together. Instrumented measurements record top speeds around 25 km/h, whereas field estimates cite up to 40 km/h."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does the number of external toenails in elephants differ from the number of bony digits in the foot?",
+        "options": [
+          "Savanna elephants only form four bony rays per foot, whereas Asian elephants form five",
+          "All elephants have 5 bony digits, yet nails do not form on every digit and vary",
+          "The forelimbs lack bony phalanges, so body weight rests solely on external claws",
+          "External toenails only develop in bulls after the distal phalanges fuse"
+        ],
+        "explanation": "Every elephant foot has five bony digits (DI–DV), but not every distal phalanx forms an external nail; Asian and forest elephants typically show 5/4 nails versus 4/3 in savanna elephants.",
+        "option_notes": [
+          "All elephants form five bony digits per foot; only nail counts differ.",
+          null,
+          "Digits II–IV have three phalanges (fewer on I and V), and P3 attaches to the nail via laminae.",
+          "Toenail counts are not sex-specific and are unrelated to phalangeal fusion."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the prepollex and prehallux structures in the elephant foot?",
+        "options": [
+          "Ossified sixth toes with separate toenails used for gripping steep slopes",
+          "Muscular bands that pull the horny sole upward with every step",
+          "Vestigial hooves connected directly to the third phalanx",
+          "Cartilaginous sesamoid predigits inside the cushion that do not touch the ground"
+        ],
+        "explanation": "The prepollex and prehallux are cartilaginous sesamoid structures without phalanges that compartmentalize the digital cushion and stabilize the foot bones without contacting the ground directly.",
+        "option_notes": [
+          "They lack bony phalanges and nails and do not touch the ground.",
+          "They are cartilaginous supportive rods rather than muscular bands.",
+          "Elephants lack hooves, and these rods sit proximally inside the cushion.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What mechanical role does the fibro-fatty digital cushion play during elephant walking?",
+        "options": [
+          "Absorbs impact, quiets steps, and stores and returns elastic strain energy",
+          "Rigidly locks the carpus and tarsus to prevent any compression under weight",
+          "Transfers total body weight exclusively onto the horny rims of lateral toenails",
+          "Replaces synovial fluid inside all joints of the limb"
+        ],
+        "explanation": "Connective-tissue compartments filled with fat compress under load, cushioning shock, silencing footsteps, and returning elastic strain energy during walking.",
+        "option_notes": [
+          null,
+          "On the contrary, the cushion deforms elastically rather than locking motion.",
+          "Elephant toenails are not weight-bearing structures.",
+          "The cushion lies beneath the foot bones and does not replace joint synovia."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do direct foot-pressure sensor readings differ from simplified average load calculations (0.92–1.83 kg/cm²)?",
+        "options": [
+          "Sensors recorded zero load on the digits and support only on the heel edge",
+          "Pressure across the entire sole proved strictly uniform on every step",
+          "Peak pressures concentrate on the lateral digits rather than spreading evenly",
+          "When walking on two legs, pressure per sole drops by half compared to standing"
+        ],
+        "explanation": "The arithmetic model divides 6,000 kg evenly across 1,638.7 cm², whereas direct sensor measurements show peak pressures concentrated on the lateral digits.",
+        "option_notes": [
+          "The center of pressure runs along the sole's midline toward the central toe.",
+          "Uniform distribution is an assumption of the simplified calculation, not sensor data.",
+          null,
+          "Reducing support from four legs to two doubles calculated pressure per foot (0.92 to 1.83 kg/cm²)."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What have modern kinematic studies revealed about the mobility of an elephant's column-like limbs?",
+        "options": [
+          "Elbow and knee joints completely fuse by ten years of age",
+          "Distal joints are quite mobile, and a flexible unfused scapula aids on slopes",
+          "Legs move only at the hip joint without flexing the foot or wrist",
+          "The scapula fuses rigidly to the sternum to lock forelimbs during climbs"
+        ],
+        "explanation": "Despite their columnar appearance while standing, elephant limbs show substantial distal joint mobility, and an unfused flexible scapula aids rotation when climbing steep slopes.",
+        "option_notes": [
+          "Elbow and knee flexion is limited, but these joints do not fuse.",
+          null,
+          "Kinematic tracking specifically demonstrated large mobility in distal joints.",
+          "On the contrary, scapular articulation is flexible and unfused."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do the absence of an aerial phase and maximum speed estimates relate in elephants?",
+        "options": [
+          "Elephants switch to a gallop with full flight, reaching 25 km/h",
+          "Without an aerial phase, elephants cannot physically exceed 10 km/h",
+          "Field tracks measure 25 km/h, while zoo instrumentation records 40 km/h",
+          "There is no aerial phase; instruments record ~25 km/h and field estimates 40 km/h"
+        ],
+        "explanation": "During fast ambling, elephants never lift all four feet off the ground at once; instrumented measurements reach ~25 km/h, while field estimates report up to 40 km/h.",
+        "option_notes": [
+          "Elephants do not trot or gallop and lack an aerial phase.",
+          "Fast ambling without an aerial phase still achieves high speeds.",
+          "The sources are reversed: ~25 km/h comes from instrumented tests and 40 km/h from field estimates.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-2-14",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Skeleton of a Giant: Bones, Skull, and Joints",
+        "cards": [
+          {
+            "heading": "Long Bones Without a Marrow Cavity",
+            "body": "In most mammals, long limb bones are hollow tubes filled with liquid or fatty marrow. Elephants are different: cross-sections of the femur or humerus reveal no open medullary cavity. Instead, the interior is filled with a dense three-dimensional mesh of cancellous bone. Blood vessels pass through these trabecular spaces to support normal hematopoiesis, while the solid-mesh architecture makes the bone far stronger in compression to bear multi-tonne vertical loads."
+          },
+          {
+            "heading": "A 300 kg Skull: Sinuses and Diploë vs. the Mandible",
+            "body": "The head of an adult African bull elephant can weigh around 300 kg. To reduce weight without sacrificing strength, cranial vault bones are heavily pneumatized with air sinuses and honeycombed bone tissue called diploë. This expands the outer surface for attaching massive occipital and temporal muscles that support the tusks and trunk (pneumatization is more pronounced in savanna than forest elephants). By contrast, the mandible lacks diploë and remains solid and very heavy."
+          },
+          {
+            "heading": "Neck Lever, Crossed Forearm, and Hip Anatomy",
+            "body": "The heavy skull rests on a short neck of 7 compressed vertebrae supported by a massive nuchal ligament anchored to tall thoracic neural spines. In the forelimb, the radius and ulna remain separate bones yet stay permanently crossed in pronation, forming a stable weight-bearing column. Another distinctive feature confirmed by anatomical dissections in modern elephants is the absence of the round ligament of the femoral head (ligamentum teres) inside the hip joint."
+          },
+          {
+            "heading": "Vertical Joint Loading in the Wild and Captivity",
+            "body": "Degenerative joint disease (osteoarthritis, DJD) occurs in older elephants both in the wild and in human care, ranking among the most common musculoskeletal conditions in zoos. Clinical observations indicate that repetitive loading on hard artificial surfaces, insufficient exercise, excess body weight, prolonged chaining, and conformation issues raise DJD risk. Conversely, forgiving substrates that allow digging and access to swimming help relieve weight-bearing stress on joints."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How are the interiors of an elephant's long limb bones structured, and what advantage does this give?",
+        "options": [
+          "They are filled with air sinuses to reduce overall leg weight",
+          "They feature a widened hollow tube to lower bone marrow viscosity",
+          "There is no cavity: a cancellous bone mesh adds strength and hematopoiesis",
+          "Blood cell production shifts entirely from leg bones to the spleen and liver"
+        ],
+        "explanation": "Elephant long bones lack an open marrow cavity; instead, dense cancellous bone houses blood vessels for hematopoiesis while greatly increasing compressive strength.",
+        "option_notes": [
+          "Air cells (diploë) and sinuses lighten the cranium, not the leg bones.",
+          "Elephant long bones have no open tubular cavity at all.",
+          null,
+          "Hematopoiesis remains active inside the cancellous bone mesh."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is the elephant cranial vault permeated by air sinuses and honeycombed diploë?",
+        "options": [
+          "Lightens the ~300 kg head and expands surface area for muscle attachment",
+          "Acts as the main compressed-air tank for deep underwater diving",
+          "Completely replaces the trunk's nasal passages for cooling the brain",
+          "Provides flexibility to the lower jaw when grinding bark and branches"
+        ],
+        "explanation": "Air sinuses and compartmentalized diploë in the cranial vault reduce the mass of the huge head while creating broad surfaces for occipital and temporal muscles.",
+        "option_notes": [
+          null,
+          "Elephants breathe through the trunk while swimming; cranial sinuses are not air tanks.",
+          "Inhaled air is conditioned in the trunk's nasal passages, not in cranial diploë.",
+          "The mandible specifically lacks diploë and remains solid."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does the structure of an elephant's mandible differ from the bones of the cranial vault?",
+        "options": [
+          "It consists entirely of cartilage and never ossifies in adults",
+          "It holds more air sinuses than the frontal and parietal bones",
+          "It comprises five separate segments joined together by ligaments",
+          "It lacks honeycombed diploë, remaining solid and very heavy"
+        ],
+        "explanation": "Unlike the inflated, compartmentalized bones of the cranium, the mandible contains no diploë and stays solid and dense.",
+        "option_notes": [
+          "The mandible is dense bone, not cartilage.",
+          "On the contrary, it lacks both diploë and air cells.",
+          "The left and right dentaries fuse solidly rather than forming five segments.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How are the radius and ulna arranged in the elephant forelimb?",
+        "options": [
+          "Separate bones permanently crossed in pronation for weight-bearing support",
+          "Freely rotating 180 degrees to grasp branches with the forefoot",
+          "The ulna is completely lost, just as in horses and antelopes",
+          "Both bones fuse into a single rod during the first week of life"
+        ],
+        "explanation": "The radius and ulna stay separate yet permanently crossed in pronation, forming a stable weight-bearing column under the heavy forequarters.",
+        "option_notes": [
+          null,
+          "Supination is impossible; the forearm remains fixed in pronation.",
+          "The ulna is not lost—in fact, it is larger than the radius.",
+          "They remain separate bones rather than fusing."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which anatomical feature distinguishes the hip joint of living elephants?",
+        "options": [
+          "The femoral head fuses solidly to the pelvis by an immobile suture",
+          "They lack the round ligament of the femoral head (ligamentum teres)",
+          "An extra bony kneecap-like shield develops inside the hip socket",
+          "The pelvic socket faces strictly sideways rather than downward"
+        ],
+        "explanation": "Anatomical dissections confirm that modern elephants lack the round ligament of the femoral head (ligamentum teres) present in most other mammals.",
+        "option_notes": [
+          "The hip joint is mobile and not fused.",
+          null,
+          "The patella is in the knee joint, not the hip joint.",
+          "The acetabular fossa faces downward over the vertical hindlimb."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-14-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What factors most commonly raise osteoarthritis (DJD) risk in elephants, and what helps relieve joint stress?",
+        "options": [
+          "Skipping river baths; replacing soft sand with smooth concrete helps",
+          "Prolonged wild galloping; restricting walking altogether helps",
+          "Hard substrates, inactivity, and obesity; soft ground and swimming help",
+          "Eating tree bark; switching to a grain-only diet helps"
+        ],
+        "explanation": "Repetitive impact on hard surfaces, lack of exercise, excess weight, and chaining increase joint wear, whereas forgiving digging substrates and swimming reduce joint load.",
+        "option_notes": [
+          "Concrete and hard surfaces worsen repetitive mechanical stress on joints.",
+          "Elephants do not gallop, and inactivity is a risk factor rather than a remedy.",
+          null,
+          "Concentrate-heavy diets promote obesity and worsen joint loading."
+        ]
+      }
     }
   ]
 }

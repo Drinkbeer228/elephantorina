@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { SiteCourse } from '../content-model/siteData';
 import type { Progress } from './store';
-import { buildUnifiedPath, resolveSectionBiome, resolveThemeImageUrl } from './unifiedPath';
+import { buildUnifiedPath, mergeAdjacentBiomeBands, resolveSectionBiome, resolveThemeImageUrl } from './unifiedPath';
 
 const EMPTY_PROGRESS: Progress = { v: 1, lessons: {}, ex: {}, migrated: true, trainersMigrated: true };
 
@@ -70,6 +70,16 @@ test('buildUnifiedPath merges savanna->jungle with transition and keeps unthemed
   );
   assert.equal(model.bands[2]?.theme, undefined);
   assert.equal(model.bands[3]?.theme?.accent, '#8b5e3c');
+
+  const unified = mergeAdjacentBiomeBands(model.bands);
+  assert.deepEqual(
+    unified.map((b) => ({ kind: b.kind, biome: b.biome, count: b.entries.length })),
+    [
+      { kind: 'biome', biome: 'savanna', count: 4 },
+      { kind: 'neutral', biome: undefined, count: 1 },
+      { kind: 'neutral', biome: undefined, count: 1 },
+    ],
+  );
 });
 
 test('adding a theme later changes only visual band grouping without changing node IDs or order', () => {
