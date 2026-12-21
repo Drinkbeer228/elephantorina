@@ -172,3 +172,88 @@ export function buildJumpKeyframes(dx: number, dy: number): JumpKeyframe[] {
     { offset: 1, x: 0, y: 0, scaleX: 1, scaleY: 1, rotateDeg: 0 },
   ];
 }
+
+export type BolusPhase = 'idle' | 'hold' | 'prep' | 'air' | 'land';
+
+export const BOLUS_HOP_TIMING = {
+  /** Pause on the current node after returning to the map before starting the hop. */
+  holdMs: 1500,
+  /** Short anticipation crouch before liftoff. */
+  prepMs: 260,
+  /** Smooth airborne parabolic leap. */
+  airMs: 640,
+  /** Soft landing squash and brief balance recovery before idle resumes. */
+  landMs: 320,
+} as const;
+
+/**
+ * Generates the active hop timeline keyframes (anticipation -> dense parabolic arc ->
+ * soft landing squash -> balance recovery) from delta (dx, dy) to (0, 0).
+ */
+export function buildHopSequenceKeyframes(dx: number, dy: number): JumpKeyframe[] {
+  const { prepMs, airMs, landMs } = BOLUS_HOP_TIMING;
+  const total = prepMs + airMs + landMs;
+  const oPrepEnd = prepMs / total;
+  const oAirEnd = (prepMs + airMs) / total;
+  const round = (v: number) => Math.round(v * 1000) / 1000;
+  const round1 = (v: number) => Math.round(v * 10) / 10;
+
+  const dist = Math.hypot(dx, dy);
+  const downwardDrop = dy < 0 ? Math.abs(dy) * 0.55 : 0;
+  const arc = Math.min(130, Math.max(48, dist * 0.34, downwardDrop + Math.abs(dx) * 0.14 + 32));
+  const lean = dx === 0 ? 0 : Math.max(-8, Math.min(8, -dx * 0.055));
+
+  const pt = (u: number) => {
+    // Gentle ease-in-out horizontally while preserving a crisp gravity parabola vertically.
+    const easeX = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    const x = dx * (1 - easeX);
+    const linearY = dy * (1 - u);
+    const lift = arc * 4 * u * (1 - u);
+    return { x: round1(x), y: round1(linearY - lift) };
+  };
+
+  const airStart = round(oPrepEnd);
+  const frames: JumpKeyframe[] = [
+    // Anticipation: settle gently, crouch, compress with forward readiness, then push off
+    { offset: 0, x: round1(dx), y: round1(dy), scaleX: 1, scaleY: 1, rotateDeg: 0 },
+    { offset: round(oPrepEnd * 0.42), x: round1(dx), y: round1(dy + 3.5), scaleX: 1.09, scaleY: 0.87, rotateDeg: round1(-lean * 0.25) },
+    { offset: round(oPrepEnd * 0.78), x: round1(dx), y: round1(dy + 4.8), scaleX: 1.13, scaleY: 0.83, rotateDeg: round1(lean * 0.4) },
+    { offset: airStart, x: round1(dx), y: round1(dy - 2), scaleX: 0.91, scaleY: 1.11, rotateDeg: round1(lean * 0.75) },
+  ];
+
+  // Smooth multi-point parabolic flight (gravity arc with subtle stretch/tilt progression)
+  const samples = [0.16, 0.33, 0.5, 0.67, 0.84];
+  const shapes: Array<{ sx: number; sy: number; r: number }> = [
+    { sx: 0.92, sy: 1.09, r: lean * 0.85 },
+    { sx: 0.95, sy: 1.05, r: lean * 0.55 },
+    { sx: 0.99, sy: 1.02, r: lean * 0.15 },
+    { sx: 0.95, sy: 1.05, r: -lean * 0.28 },
+    { sx: 0.92, sy: 1.08, r: -lean * 0.45 },
+  ];
+  for (let i = 0; i < samples.length; i++) {
+    const u = samples[i]!;
+    const p = pt(u);
+    const sh = shapes[i]!;
+    frames.push({
+      offset: round(oPrepEnd + (oAirEnd - oPrepEnd) * u),
+      x: p.x,
+      y: p.y,
+      scaleX: sh.sx,
+      scaleY: sh.sy,
+      rotateDeg: round1(sh.r),
+    });
+  }
+
+  // Soft landing squash & natural balance recovery
+  const landSpan = 1 - oAirEnd;
+  frames.push(
+    { offset: round(oAirEnd), x: 0, y: 1.5, scaleX: 1.04, scaleY: 0.95, rotateDeg: round1(-lean * 0.35) },
+    { offset: round(oAirEnd + landSpan * 0.24), x: 0, y: 4.5, scaleX: 1.14, scaleY: 0.84, rotateDeg: round1(-lean * 0.2) },
+    { offset: round(oAirEnd + landSpan * 0.54), x: 0, y: -3.2, scaleX: 0.95, scaleY: 1.06, rotateDeg: round1(lean * 0.24) },
+    { offset: round(oAirEnd + landSpan * 0.78), x: 0, y: 1.4, scaleX: 1.03, scaleY: 0.97, rotateDeg: round1(-lean * 0.1) },
+    { offset: round(oAirEnd + landSpan * 0.92), x: 0, y: -0.4, scaleX: 0.99, scaleY: 1.01, rotateDeg: 0 },
+    { offset: 1, x: 0, y: 0, scaleX: 1, scaleY: 1, rotateDeg: 0 },
+  );
+
+  return frames;
+}

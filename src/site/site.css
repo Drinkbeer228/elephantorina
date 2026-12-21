@@ -1021,19 +1021,40 @@ h3{font-size:16px;margin:.8em 0 .3em}
 @keyframes bolus-blink{0%,86%,94%,100%{transform:scaleY(1)}90%{transform:scaleY(.12)}}
 @keyframes bolus-sack-pendulum{0%,50%,100%{transform:rotate(0deg)}26%{transform:rotate(3.5deg)}76%{transform:rotate(-2.5deg)}}
 
-.bolus-fig:not(.is-jumping) .bolus-squash{animation:bolus-idle-squash 3.8s ease-in-out infinite}
-.bolus-fig:not(.is-jumping) .bolus-body{animation:bolus-idle-body 6.4s ease-in-out infinite}
-.bolus-fig:not(.is-jumping) .bolus-sprout{animation:bolus-sprout-sway 4.6s ease-in-out infinite}
-.bolus-fig:not(.is-jumping) .bolus-eyes{animation:bolus-blink 6.2s ease-in-out infinite}
-.bolus-fig:not(.is-jumping) .bolus-sack{animation:bolus-sack-pendulum 4.6s ease-in-out infinite}
+.bolus-fig:not(.is-jumping):not(.is-prep):not(.is-landing) .bolus-squash{animation:bolus-idle-squash 3.8s ease-in-out infinite}
+.bolus-fig:not(.is-jumping):not(.is-prep):not(.is-landing) .bolus-body{animation:bolus-idle-body 6.4s ease-in-out infinite}
+.bolus-fig:not(.is-jumping):not(.is-prep):not(.is-landing) .bolus-sprout{animation:bolus-sprout-sway 4.6s ease-in-out infinite}
+.bolus-fig:not(.is-jumping):not(.is-prep):not(.is-landing) .bolus-eyes{animation:bolus-blink 6.2s ease-in-out infinite}
+.bolus-fig:not(.is-jumping):not(.is-prep):not(.is-landing) .bolus-sack{animation:bolus-sack-pendulum 4.6s ease-in-out infinite}
 
-.bolus-fig.is-jumping .bolus-shadow{transform:scale(.55,.65);opacity:.38;transition:transform .2s ease,opacity .2s ease}
-@keyframes bolus-jump-stick{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-9deg)}}
+@keyframes bolus-prep-shadow{0%{transform:scale(1,1);opacity:1}72%{transform:scale(1.16,1.08);opacity:1}100%{transform:scale(.88,.9);opacity:.82}}
+@keyframes bolus-prep-stick{0%{transform:rotate(0deg)}72%{transform:rotate(8deg)}100%{transform:rotate(-5deg)}}
+@keyframes bolus-prep-sprout{0%{transform:rotate(0deg)}72%{transform:rotate(-9deg)}100%{transform:rotate(6deg)}}
+@keyframes bolus-prep-sack{0%{transform:rotate(0deg)}72%{transform:rotate(9deg)}100%{transform:rotate(-6deg)}}
+.bolus-fig.is-prep .bolus-shadow{animation:bolus-prep-shadow .26s ease-in-out 1 both}
+.bolus-fig.is-prep .bolus-stick{animation:bolus-prep-stick .26s ease-in-out 1 both}
+.bolus-fig.is-prep .bolus-sprout{animation:bolus-prep-sprout .26s ease-in-out 1 both}
+.bolus-fig.is-prep .bolus-sack{animation:bolus-prep-sack .26s ease-in-out 1 both}
+.bolus-fig.is-prep .bolus-squash,.bolus-fig.is-prep .bolus-body,.bolus-fig.is-prep .bolus-eyes{animation:none}
+
+.bolus-fig.is-jumping .bolus-shadow{transform:scale(.52,.6);opacity:.34;transition:transform .18s ease,opacity .18s ease}
+@keyframes bolus-jump-stick{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-10deg)}}
 @keyframes bolus-jump-arm-r{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-12deg)}}
-@keyframes bolus-jump-sprout{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(8deg)}}
-.bolus-fig.is-jumping .bolus-stick{animation:bolus-jump-stick .86s ease-in-out 1}
-.bolus-fig.is-jumping .bolus-arm-r{animation:bolus-jump-arm-r .86s ease-in-out 1}
-.bolus-fig.is-jumping .bolus-sprout{animation:bolus-jump-sprout .86s ease-in-out 1}
+@keyframes bolus-jump-sprout{0%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}100%{transform:rotate(-4deg)}}
+.bolus-fig.is-jumping .bolus-stick{animation:bolus-jump-stick .64s ease-in-out 1 both}
+.bolus-fig.is-jumping .bolus-arm-r{animation:bolus-jump-arm-r .64s ease-in-out 1 both}
+.bolus-fig.is-jumping .bolus-sprout{animation:bolus-jump-sprout .64s ease-in-out 1 both}
+.bolus-fig.is-jumping .bolus-squash,.bolus-fig.is-jumping .bolus-body,.bolus-fig.is-jumping .bolus-eyes,.bolus-fig.is-jumping .bolus-sack{animation:none}
+
+@keyframes bolus-land-shadow{0%{transform:scale(.76,.8);opacity:.65}28%{transform:scale(1.2,1.1);opacity:1}58%{transform:scale(.92,.95);opacity:.88}100%{transform:scale(1,1);opacity:1}}
+@keyframes bolus-land-sprout{0%{transform:rotate(10deg)}30%{transform:rotate(-11deg)}62%{transform:rotate(5deg)}85%{transform:rotate(-2deg)}100%{transform:rotate(0deg)}}
+@keyframes bolus-land-sack{0%{transform:rotate(-9deg)}32%{transform:rotate(10deg)}64%{transform:rotate(-4deg)}100%{transform:rotate(0deg)}}
+@keyframes bolus-land-stick{0%{transform:rotate(-6deg)}30%{transform:rotate(6deg)}64%{transform:rotate(-2deg)}100%{transform:rotate(0deg)}}
+.bolus-fig.is-landing .bolus-shadow{animation:bolus-land-shadow .32s ease-out 1 both}
+.bolus-fig.is-landing .bolus-sprout{animation:bolus-land-sprout .32s ease-out 1 both}
+.bolus-fig.is-landing .bolus-sack{animation:bolus-land-sack .32s ease-out 1 both}
+.bolus-fig.is-landing .bolus-stick{animation:bolus-land-stick .32s ease-out 1 both}
+.bolus-fig.is-landing .bolus-squash,.bolus-fig.is-landing .bolus-body,.bolus-fig.is-landing .bolus-eyes{animation:none}
 
 /* ── Тропический лес и река для первого модуля («Кто такой слон») ── */
 .jungle-scene{
@@ -1056,6 +1077,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --jf-reed-stem:#3b874f;--jf-reed-tip:#825634;
   --jf-flora-stroke:#24363d;--jf-trail:#f59e0b;--jf-trail-done:#fbbf24;
   --jf-beam:#e4f5a8;
+  --jf-cloud-fill:rgba(247,253,245,.38);--jf-cloud-base:rgba(196,226,210,.24);
+  --jf-bird-fill:rgba(24,66,41,.42);--jf-sky-haze:rgba(220,245,214,.26);
+  --jf-mist-color:rgba(232,248,236,.44);
 }
 [data-theme="dark"] .jungle-scene{
   --jf-canopy-bg:#102420;--jf-bank-deep:#122a23;--jf-bank:#1f4b38;--jf-bank-hi:#296045;
@@ -1076,6 +1100,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --jf-reed-stem:#2c6a4a;--jf-reed-tip:#70492b;
   --jf-flora-stroke:#132024;--jf-trail:#eab308;--jf-trail-done:#fbbf24;
   --jf-beam:transparent;
+  --jf-cloud-fill:rgba(148,198,224,.15);--jf-cloud-base:rgba(10,28,36,.28);
+  --jf-bird-fill:rgba(186,230,253,.34);--jf-sky-haze:rgba(56,189,248,.09);
+  --jf-mist-color:rgba(125,211,252,.14);
 }
 @media (prefers-color-scheme:dark){
   [data-theme="auto"] .jungle-scene{
@@ -1097,6 +1124,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
     --jf-reed-stem:#2c6a4a;--jf-reed-tip:#70492b;
     --jf-flora-stroke:#132024;--jf-trail:#eab308;--jf-trail-done:#fbbf24;
     --jf-beam:transparent;
+    --jf-cloud-fill:rgba(148,198,224,.15);--jf-cloud-base:rgba(10,28,36,.28);
+    --jf-bird-fill:rgba(186,230,253,.34);--jf-sky-haze:rgba(56,189,248,.09);
+    --jf-mist-color:rgba(125,211,252,.14);
   }
 }
 
@@ -1221,18 +1251,35 @@ h3{font-size:16px;margin:.8em 0 .3em}
 
 .jf-daylight{opacity:1}
 .jf-sunbeams{opacity:.72}
+.jf-ambience,.jf-mist{pointer-events:none}
+.jf-cloud-puff{fill:var(--jf-cloud-fill)}
+.jf-cloud-base{fill:var(--jf-cloud-base)}
+.jf-bird{fill:var(--jf-bird-fill)}
+.jf-sky-open{pointer-events:none}
 .jf-moonwash,.jf-fireflies{display:none}
 [data-theme="dark"] .jf-daylight,[data-theme="dark"] .jf-sunbeams{display:none}
-[data-theme="dark"] .jf-sky-glow{opacity:.42}
+[data-theme="dark"] .jf-sky-glow{opacity:.48}
 [data-theme="dark"] .jf-moonwash,[data-theme="dark"] .jf-fireflies{display:block}
 @media (prefers-color-scheme:dark){
   [data-theme="auto"] .jf-daylight,[data-theme="auto"] .jf-sunbeams{display:none}
-  [data-theme="auto"] .jf-sky-glow{opacity:.42}
+  [data-theme="auto"] .jf-sky-glow{opacity:.48}
   [data-theme="auto"] .jf-moonwash,[data-theme="auto"] .jf-fireflies{display:block}
 }
 
 @keyframes jf-river-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 @keyframes jf-breeze{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(2.1deg)}}
+@keyframes jf-cloud-drift{
+  from{transform:translate(calc(var(--cloud-drift,30px) * -0.5),0)}
+  to{transform:translate(calc(var(--cloud-drift,30px) * 0.5),0)}
+}
+@keyframes jf-birds-glide{
+  from{transform:translate(calc(var(--bird-glide,14px) * -0.5),2px)}
+  to{transform:translate(calc(var(--bird-glide,14px) * 0.5),-3px)}
+}
+@keyframes jf-mist-drift{
+  from{transform:translate(-9px,0);opacity:.72}
+  to{transform:translate(9px,-2px);opacity:1}
+}
 @keyframes jf-firefly-pulse{
   0%,100%{opacity:.22;transform:translate(0,0) scale(.86)}
   45%{opacity:.98;transform:translate(4px,-7px) scale(1.14)}
@@ -1249,6 +1296,11 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .jf-ripple{animation:jf-river-flow 7s linear infinite}
 .jf-ripple-slow{animation-duration:10.5s}
 .jf-sway{animation:jf-breeze 5.8s ease-in-out infinite}
+.jf-cloud{animation:jf-cloud-drift 42s ease-in-out infinite alternate}
+.jf-birds{animation:jf-birds-glide 36s ease-in-out infinite alternate}
+.jf-mist-band{animation:jf-mist-drift 22s ease-in-out infinite alternate}
+.jf-mist-wisp{animation:jf-mist-drift 18s ease-in-out infinite alternate}
+.jf-mist-wisp-alt{animation-duration:25s;animation-direction:alternate-reverse}
 .jf-firefly{transform-box:fill-box;transform-origin:center;animation:none}
 [data-theme="dark"] .jf-firefly{animation:jf-firefly-pulse 5s ease-in-out infinite}
 .jf-sunmote{transform-box:fill-box;transform-origin:center;animation:none}
@@ -1261,7 +1313,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .jungle-scene .nodebox[data-bank="left"] .pop{left:calc(50% + 34px)}
 .jungle-scene .nodebox[data-bank="left"] .pop:before{left:calc(50% - 34px)}
 @media (prefers-reduced-motion:reduce){
-  .jf-ripple,.jf-sway,.jf-firefly,.jf-sunmote,.jf-bf-flutter{animation:none!important}
+  .jf-ripple,.jf-sway,.jf-firefly,.jf-sunmote,.jf-bf-flutter,.jf-cloud,.jf-birds,.jf-mist-band,.jf-mist-wisp{animation:none!important}
 }
 
 /* Препятствия на тропе, расчищаемые прогрессом */
@@ -1631,6 +1683,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --jf-forest-river-top:#1a9cd4;--jf-forest-river-mid:#35bee9;--jf-forest-river-bot:#26aad9;
   --jf-forest-river-stream:#7be1fc;--jf-forest-water-foam:rgba(240,253,255,.68);
   --jf-forest-sil:#184229;
+  --jf-cloud-fill:rgba(255,252,242,.56);--jf-cloud-base:rgba(238,206,146,.30);
+  --jf-bird-fill:rgba(78,48,24,.48);--jf-sky-haze:rgba(254,240,184,.34);
+  --jf-mist-color:rgba(246,242,226,.38);
 }
 [data-theme="dark"] .jungle-scene[data-biome="savanna"],[data-theme="dark"] .jungle-scene-seg[data-biome="savanna"]{
   --jf-canopy-bg:#15120e;--jf-bank-deep:#1a1510;--jf-bank:#292118;--jf-bank-hi:#392d20;
@@ -1660,6 +1715,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --jf-forest-river-top:#1775a8;--jf-forest-river-mid:#279ed4;--jf-forest-river-bot:#1c83b8;
   --jf-forest-river-stream:#60d4f7;--jf-forest-water-foam:rgba(186,230,253,.48);
   --jf-forest-sil:#081612;
+  --jf-cloud-fill:rgba(176,198,220,.14);--jf-cloud-base:rgba(20,16,12,.30);
+  --jf-bird-fill:rgba(214,228,240,.32);--jf-sky-haze:rgba(125,211,252,.07);
+  --jf-mist-color:rgba(186,218,234,.13);
 }
 @media (prefers-color-scheme:dark){
   [data-theme="auto"] .jungle-scene[data-biome="savanna"],[data-theme="auto"] .jungle-scene-seg[data-biome="savanna"]{
@@ -1690,6 +1748,9 @@ h3{font-size:16px;margin:.8em 0 .3em}
     --jf-forest-river-top:#1775a8;--jf-forest-river-mid:#279ed4;--jf-forest-river-bot:#1c83b8;
     --jf-forest-river-stream:#60d4f7;--jf-forest-water-foam:rgba(186,230,253,.48);
     --jf-forest-sil:#081612;
+    --jf-cloud-fill:rgba(176,198,220,.14);--jf-cloud-base:rgba(20,16,12,.30);
+    --jf-bird-fill:rgba(214,228,240,.32);--jf-sky-haze:rgba(125,211,252,.07);
+    --jf-mist-color:rgba(186,218,234,.13);
   }
 }
 

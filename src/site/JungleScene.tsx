@@ -52,22 +52,44 @@ interface AmbienceCloud { x: number; y: number; s: number; drift: number; dur: n
 interface AmbienceBird { x: number; y: number; s: number; dur: number; delay: number; glide: number }
 
 /** Soft drifting cumulus puffs — pure decoration, never intercepts touches. */
-function AmbienceCloud({ c }: { c: AmbienceCloud }) {
+function AmbienceCloud({ c, opacity }: { c: AmbienceCloud; opacity?: number }) {
   return (
-    <g className="jf-cloud" style={{ animationDuration: `${c.dur}s`, animationDelay: `-${c.delay}s` }} transform={`translate(${c.x}, ${c.y}) scale(${c.s})`}>
-      <ellipse cx="0" cy="0" rx="34" ry="11" className="jf-cloud-puff" />
-      <ellipse cx="-16" cy="-4" rx="15" ry="9" className="jf-cloud-puff" />
-      <ellipse cx="4" cy="-8" rx="19" ry="11" className="jf-cloud-puff" />
-      <ellipse cx="20" cy="-3" rx="13" ry="8" className="jf-cloud-puff" />
-      <ellipse cx="0" cy="4" rx="30" ry="7" className="jf-cloud-base" />
+    <g
+      className="jf-cloud"
+      style={
+        {
+          animationDuration: `${c.dur}s`,
+          animationDelay: `-${c.delay}s`,
+          '--cloud-drift': `${c.drift}px`,
+        } as CSSProperties
+      }
+      opacity={opacity}
+    >
+      <g transform={`translate(${c.x}, ${c.y}) scale(${c.s})`}>
+        <ellipse cx="0" cy="0" rx="34" ry="11" className="jf-cloud-puff" />
+        <ellipse cx="-16" cy="-4" rx="15" ry="9" className="jf-cloud-puff" />
+        <ellipse cx="4" cy="-8" rx="19" ry="11" className="jf-cloud-puff" />
+        <ellipse cx="20" cy="-3" rx="13" ry="8" className="jf-cloud-puff" />
+        <ellipse cx="0" cy="4" rx="30" ry="7" className="jf-cloud-base" />
+      </g>
     </g>
   );
 }
 
 /** Tiny gliding bird flock chevrons crossing the open sky. */
-function AmbienceBirds({ b }: { b: AmbienceBird }) {
+function AmbienceBirds({ b, opacity }: { b: AmbienceBird; opacity?: number }) {
   return (
-    <g className="jf-birds" style={{ animationDuration: `${b.dur}s`, animationDelay: `-${b.delay}s`, ['--bird-glide' as string]: `${b.glide}px` }}>
+    <g
+      className="jf-birds"
+      style={
+        {
+          animationDuration: `${b.dur}s`,
+          animationDelay: `-${b.delay}s`,
+          '--bird-glide': `${b.glide}px`,
+        } as CSSProperties
+      }
+      opacity={opacity}
+    >
       <g transform={`translate(${b.x}, ${b.y}) scale(${b.s})`}>
         <path d="M0 0 Q4 -4 8 0 Q4 -2 0 0 Z" className="jf-bird" />
         <path d="M12 5 Q16 1 20 5 Q16 3 12 5 Z" className="jf-bird" />
@@ -610,19 +632,21 @@ export function JungleScene({
   // Deterministic ambient sky life: drifting clouds, gliding birds, mist density at the transition seam.
   const ambience = useMemo(() => {
     const seedBase = slug.length * 31 + Math.round(width) + height;
+    const skySpan = Math.min(200, Math.max(96, Math.round(height * 0.14)));
     const clouds: AmbienceCloud[] = [];
     const cloudCount = isSavanna ? 4 : 3;
     for (let i = 0; i < cloudCount; i++) {
       const r1 = ambRand(seedBase + i * 7);
       const r2 = ambRand(seedBase + i * 7 + 1);
       const r3 = ambRand(seedBase + i * 7 + 2);
+      const slotX = (i + 0.2 + 0.6 * r1) / cloudCount;
       clouds.push({
-        x: Math.round(width * (0.08 + 0.8 * r1)),
-        y: Math.round(46 + 130 * r2),
-        s: 0.7 + 0.75 * r3,
-        drift: Math.round(24 + 30 * r1),
-        dur: Math.round((34 + 26 * r2) * 10) / 10,
-        delay: Math.round((r3 * 40) * 10) / 10,
+        x: Math.round(width * (0.1 + 0.8 * slotX)),
+        y: Math.round(64 + skySpan * r2),
+        s: isSavanna ? 0.72 + 0.62 * r3 : 0.64 + 0.5 * r3,
+        drift: Math.round((18 + 24 * r1) * (compact ? 0.8 : 1)),
+        dur: Math.round((36 + 26 * r2) * 10) / 10,
+        delay: Math.round(r3 * 40 * 10) / 10,
       });
     }
     const birds: AmbienceBird[] = [];
@@ -631,17 +655,18 @@ export function JungleScene({
       const r1 = ambRand(seedBase + 53 + i * 5);
       const r2 = ambRand(seedBase + 53 + i * 5 + 1);
       const r3 = ambRand(seedBase + 53 + i * 5 + 2);
+      const slotX = (i + 0.25 + 0.5 * r1) / birdCount;
       birds.push({
-        x: Math.round(width * (0.12 + 0.7 * r1)),
-        y: Math.round(70 + 120 * r2),
-        s: 0.85 + 0.5 * r3,
+        x: Math.round(width * (0.12 + 0.76 * slotX)),
+        y: Math.round(86 + skySpan * r2),
+        s: 0.85 + 0.45 * r3,
         dur: Math.round((30 + 20 * r2) * 10) / 10,
         delay: Math.round(r3 * 36 * 10) / 10,
-        glide: Math.round(10 + 14 * r1),
+        glide: Math.round(12 + 14 * r1),
       });
     }
     return { clouds, birds };
-  }, [slug, width, height, isSavanna]);
+  }, [slug, width, height, isSavanna, compact]);
 
   if (!scene) return null;
 
@@ -1015,8 +1040,8 @@ export function JungleScene({
             <stop offset="100%" stopColor="var(--jf-clearing)" stopOpacity="0" />
           </radialGradient>
           <radialGradient id={`${uid}-sun-wash`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="var(--jf-beam)" stopOpacity={isSavanna ? '0.24' : '0.13'} />
-            <stop offset="55%" stopColor="var(--jf-beam)" stopOpacity={isSavanna ? '0.10' : '0.05'} />
+            <stop offset="0%" stopColor="var(--jf-beam)" stopOpacity={isSavanna ? '0.26' : '0.10'} />
+            <stop offset="55%" stopColor="var(--jf-beam)" stopOpacity={isSavanna ? '0.11' : '0.04'} />
             <stop offset="100%" stopColor="var(--jf-beam)" stopOpacity="0" />
           </radialGradient>
           <radialGradient id={`${uid}-sunmote`}>
@@ -1034,11 +1059,27 @@ export function JungleScene({
             <stop offset="35%" stopColor="#fde047" stopOpacity="0.65" />
             <stop offset="100%" stopColor="#fde047" stopOpacity="0" />
           </radialGradient>
-          <radialGradient id={`${uid}-sky-glow`} cx="50%" cy="18%" r="58%">
-            <stop offset="0%" stopColor="var(--jf-sky-glow)" stopOpacity={isSavanna ? '0.22' : '0.14'} />
-            <stop offset="58%" stopColor="var(--jf-sky-glow)" stopOpacity={isSavanna ? '0.08' : '0.05'} />
+          <radialGradient id={`${uid}-sky-glow`} cx="50%" cy="18%" r="60%">
+            <stop offset="0%" stopColor="var(--jf-sky-glow)" stopOpacity={isSavanna ? '0.28' : '0.12'} />
+            <stop offset="58%" stopColor="var(--jf-sky-glow)" stopOpacity={isSavanna ? '0.11' : '0.045'} />
             <stop offset="100%" stopColor="var(--jf-sky-glow)" stopOpacity="0" />
           </radialGradient>
+          <linearGradient id={`${uid}-sky-open`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--jf-sky-haze)" stopOpacity="0.92" />
+            <stop offset="48%" stopColor="var(--jf-sky-haze)" stopOpacity="0.44" />
+            <stop offset="100%" stopColor="var(--jf-sky-haze)" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id={`${uid}-mist-puff`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="var(--jf-mist-color)" stopOpacity="0.82" />
+            <stop offset="52%" stopColor="var(--jf-mist-color)" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="var(--jf-mist-color)" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`${uid}-mist-band`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--jf-mist-color)" stopOpacity="0" />
+            <stop offset="38%" stopColor="var(--jf-mist-color)" stopOpacity="0.58" />
+            <stop offset="68%" stopColor="var(--jf-mist-color)" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="var(--jf-mist-color)" stopOpacity="0" />
+          </linearGradient>
           <linearGradient id={`${uid}-vignette`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="var(--jf-canopy-sil)" stopOpacity={isSavanna ? '0.2' : '0.34'} />
             <stop offset="9%" stopColor="var(--jf-canopy-sil)" stopOpacity="0" />
@@ -1398,12 +1439,20 @@ export function JungleScene({
         )}
 
         {/* Ambient biome lighting (under foreground flora so colors stay rich and never wash out) */}
+        <rect
+          className="jf-sky-open"
+          x="0"
+          y="0"
+          width={width}
+          height={Math.min(isSavanna ? 420 : 300, Math.round(height * (isSavanna ? 0.36 : 0.24)))}
+          fill={`url(#${uid}-sky-open)`}
+        />
         <ellipse
           className="jf-sky-glow"
           cx={Math.round(width * 0.5)}
           cy={Math.min(200, Math.round(height * 0.14))}
-          rx={Math.round(width * 0.56)}
-          ry="240"
+          rx={Math.round(width * (isSavanna ? 0.64 : 0.58))}
+          ry={isSavanna ? '280' : '250'}
           fill={`url(#${uid}-sky-glow)`}
         />
         <g className="jf-daylight">
@@ -1411,17 +1460,17 @@ export function JungleScene({
             <>
               {/* Warm golden savanna sunlight radiating softly across the upper open plain */}
               <ellipse
-                cx={Math.round(width * 0.24)}
+                cx={Math.round(width * 0.26)}
                 cy={Math.min(180, Math.round(height * 0.12))}
-                rx={Math.round(width * 0.48)}
-                ry="260"
+                rx={Math.round(width * 0.52)}
+                ry="280"
                 fill={`url(#${uid}-sun-wash)`}
               />
               <ellipse
                 cx={Math.round(width * 0.72)}
                 cy={Math.min(540, Math.round(height * 0.34))}
-                rx={Math.round(width * 0.42)}
-                ry="280"
+                rx={Math.round(width * 0.44)}
+                ry="290"
                 fill={`url(#${uid}-sun-wash)`}
               />
             </>
@@ -1431,15 +1480,15 @@ export function JungleScene({
               <ellipse
                 cx={Math.round(width * 0.34)}
                 cy={Math.min(260, Math.round(height * 0.16))}
-                rx={Math.round(width * 0.38)}
-                ry="240"
+                rx={Math.round(width * 0.46)}
+                ry="290"
                 fill={`url(#${uid}-sun-wash)`}
               />
               <ellipse
                 cx={Math.round(width * 0.66)}
                 cy={Math.min(560, Math.round(height * 0.36))}
-                rx={Math.round(width * 0.34)}
-                ry="250"
+                rx={Math.round(width * 0.42)}
+                ry="300"
                 fill={`url(#${uid}-sun-wash)`}
               />
             </>
@@ -1471,6 +1520,93 @@ export function JungleScene({
             ))}
           </g>
         )}
+
+        {/* Ambient sky layer: drifting clouds & gliding birds strictly behind flora, props, and interactive nodes */}
+        <g className="jf-ambience" pointerEvents="none">
+          {ambience.clouds.map((c, idx) => {
+            const localF = isSavanna && savannaLife ? savannaLife.forestAtY(c.y) : isSavanna ? 0 : 1;
+            const cloudOp = isSavanna ? clamp01(1 - localF * 0.4) : 0.72;
+            return <AmbienceCloud key={`cl-${idx}`} c={c} opacity={cloudOp < 0.99 ? Math.round(cloudOp * 100) / 100 : undefined} />;
+          })}
+          {ambience.birds.map((b, idx) => {
+            const localF = isSavanna && savannaLife ? savannaLife.forestAtY(b.y) : isSavanna ? 0 : 1;
+            const birdOp = isSavanna ? clamp01(1 - localF * 0.35) : 0.68;
+            return <AmbienceBirds key={`bd-${idx}`} b={b} opacity={birdOp < 0.99 ? Math.round(birdOp * 100) / 100 : undefined} />;
+          })}
+        </g>
+
+        {/* Soft atmospheric mist along forest transitions & succession seams (gradient-only for smooth mobile perf) */}
+        <g className="jf-mist" pointerEvents="none">
+          {hasTransition && (() => {
+            const bandH = Math.max(130, Math.round(transitionHeight * 0.56));
+            const bandY = Math.max(0, tStart - 22);
+            return (
+              <>
+                <rect
+                  x="-16"
+                  y={bandY}
+                  width={width + 32}
+                  height={Math.min(bandH, height - bandY)}
+                  fill={`url(#${uid}-mist-band)`}
+                  className="jf-mist-band"
+                />
+                <ellipse
+                  cx={Math.round(width * 0.24)}
+                  cy={bandY + Math.round(bandH * 0.46)}
+                  rx={Math.round(width * 0.44)}
+                  ry="44"
+                  fill={`url(#${uid}-mist-puff)`}
+                  className="jf-mist-wisp"
+                />
+                <ellipse
+                  cx={Math.round(width * 0.78)}
+                  cy={bandY + Math.round(bandH * 0.62)}
+                  rx={Math.round(width * 0.42)}
+                  ry="40"
+                  fill={`url(#${uid}-mist-puff)`}
+                  className="jf-mist-wisp jf-mist-wisp-alt"
+                />
+              </>
+            );
+          })()}
+          {isSavanna && savannaLife && savannaLife.unitStates.map((u, idx) => {
+            const next = idx < savannaLife.unitStates.length - 1 ? savannaLife.unitStates[idx + 1]! : null;
+            if (!next || Math.abs(u.forestMaturity - next.forestMaturity) < 0.25) return null;
+            const by = Math.round(u.yEnd + 32);
+            const strength = Math.max(u.forestMaturity, next.forestMaturity);
+            return (
+              <g key={`mist-u-${u.id}`} opacity={Math.round(strength * 85) / 100}>
+                <ellipse
+                  cx={Math.round(width * 0.3)}
+                  cy={by - 6}
+                  rx={Math.round(width * 0.46)}
+                  ry="42"
+                  fill={`url(#${uid}-mist-puff)`}
+                  className="jf-mist-wisp"
+                />
+                <ellipse
+                  cx={Math.round(width * 0.72)}
+                  cy={by + 10}
+                  rx={Math.round(width * 0.44)}
+                  ry="38"
+                  fill={`url(#${uid}-mist-puff)`}
+                  className="jf-mist-wisp jf-mist-wisp-alt"
+                />
+              </g>
+            );
+          })}
+          {!isSavanna && topFade && (
+            <rect
+              x="-16"
+              y="0"
+              width={width + 32}
+              height={Math.min(148, height)}
+              fill={`url(#${uid}-mist-band)`}
+              className="jf-mist-band"
+              opacity="0.72"
+            />
+          )}
+        </g>
 
         {/* Watershed springhead source boulders, ripples & reeds below header banner */}
         {scene.headwater && (() => {

@@ -1,8 +1,11 @@
 import type { CSSProperties } from 'react';
+import type { BolusPhase } from './bolusLogic';
 
 export interface BolusProps {
   /** True while Bolus is mid-air during a level-completion jump. */
   jumping?: boolean;
+  /** Optional explicit visual phase of the hop sequence. */
+  phase?: BolusPhase;
   /** Optional class name for positioning/container states. */
   className?: string;
 }
@@ -30,11 +33,27 @@ function pivot(x: number, y: number): CSSProperties {
  * Художественно адаптирован под векторный стиль персонажей «Слоновета»
  * с раздельной артикуляцией тела, ростка, глаз, веток-конечностей и узелка на палке.
  */
-export function Bolus({ jumping = false, className = '' }: BolusProps) {
+export function Bolus({ jumping = false, phase, className = '' }: BolusProps) {
+  const visualPhase: BolusPhase = phase ?? (jumping ? 'air' : 'idle');
+  const isAir = visualPhase === 'air';
+  const phaseClass =
+    visualPhase === 'prep'
+      ? ' is-prep'
+      : visualPhase === 'air'
+        ? ' is-jumping'
+        : visualPhase === 'land'
+          ? ' is-landing'
+          : '';
+  const dataState =
+    visualPhase === 'air'
+      ? 'jumping'
+      : visualPhase === 'prep' || visualPhase === 'land'
+        ? visualPhase
+        : 'idle';
   return (
     <span
-      className={`bolus-fig${jumping ? ' is-jumping' : ''}${className ? ` ${className}` : ''}`}
-      data-bolus-state={jumping ? 'jumping' : 'idle'}
+      className={`bolus-fig${phaseClass}${className ? ` ${className}` : ''}`}
+      data-bolus-state={dataState}
       aria-hidden="true"
     >
       <svg className="bolus-svg" viewBox="0 0 100 106" width={62} height={66} fill="none">
@@ -47,7 +66,7 @@ export function Bolus({ jumping = false, className = '' }: BolusProps) {
           <g className="bolus-stick" style={pivot(44, 48)}>
             <path
               d={
-                jumping
+                isAir
                   ? 'M11 49 L77 16'
                   : 'M12 67 L79 25'
               }
@@ -57,7 +76,7 @@ export function Bolus({ jumping = false, className = '' }: BolusProps) {
             />
             <path
               d={
-                jumping
+                isAir
                   ? 'M11 49 L77 16'
                   : 'M12 67 L79 25'
               }
@@ -67,7 +86,7 @@ export function Bolus({ jumping = false, className = '' }: BolusProps) {
             />
             <path
               d={
-                jumping
+                isAir
                   ? 'M23 43 L62 23.5'
                   : 'M24 59.5 L64 34.5'
               }
@@ -80,9 +99,9 @@ export function Bolus({ jumping = false, className = '' }: BolusProps) {
             {/* Узелок на конце палки */}
             <g
               className="bolus-sack"
-              style={pivot(jumping ? 70 : 73, jumping ? 19.5 : 29)}
+              style={pivot(isAir ? 70 : 73, isAir ? 19.5 : 29)}
             >
-              {jumping ? (
+              {isAir ? (
                 <g>
                   {/* Ушки узла сверху */}
                   <path d="M67 19 C65 13, 69 11, 71 17" fill={SACK_BASE} stroke={OUTLINE} strokeWidth="2" strokeLinejoin="round" />
@@ -119,7 +138,7 @@ export function Bolus({ jumping = false, className = '' }: BolusProps) {
           </g>
 
           {/* Ножки-веточки */}
-          {jumping ? (
+          {isAir ? (
             <>
               <g className="bolus-leg-l" style={pivot(39, 79)}>
                 <path d="M39 78 L36 88 L40 93 L37 97" stroke={OUTLINE} strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -147,7 +166,7 @@ export function Bolus({ jumping = false, className = '' }: BolusProps) {
 
           {/* Левая рука-веточка */}
           <g className="bolus-arm-l" style={pivot(27, 50)}>
-            {jumping ? (
+            {isAir ? (
               <g>
                 <path d="M27 50 L18 48 L15 43" stroke={OUTLINE} strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M27 50 L18 48 L15 43" stroke={TWIG} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
@@ -164,7 +183,7 @@ export function Bolus({ jumping = false, className = '' }: BolusProps) {
 
           {/* Правая рука-веточка */}
           <g className="bolus-arm-r" style={pivot(69, 50)}>
-            {jumping ? (
+            {isAir ? (
               <g>
                 <path d="M69 50 L79 41 L84 32" stroke={OUTLINE} strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M69 50 L79 41 L84 32" stroke={TWIG} strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
@@ -243,7 +262,7 @@ export function Bolus({ jumping = false, className = '' }: BolusProps) {
             </g>
 
             {/* Рот: спокойная полоска в покое, радостная приоткрытая улыбка в прыжке */}
-            {jumping ? (
+            {isAir ? (
               <ellipse cx="48.5" cy="46.5" rx="3.4" ry="2.2" fill={OUTLINE} />
             ) : (
               <path d="M44.5 46.5 Q48.5 47.6 52.5 46.2" stroke={OUTLINE} strokeWidth="2.1" strokeLinecap="round" />
@@ -251,7 +270,7 @@ export function Bolus({ jumping = false, className = '' }: BolusProps) {
           </g>
 
           {/* Мелкие комочки-пылинки в воздухе во время прыжка */}
-          {jumping && (
+          {isAir && (
             <g className="bolus-crumbs" fill={MUD_DARK}>
               <circle cx="63" cy="24" r="1.5" />
               <circle cx="31" cy="27" r="1.2" />

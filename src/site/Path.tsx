@@ -4,13 +4,15 @@ import { shownStatus } from '../content-model/status';
 import type { Term } from '../content-model/types';
 import { Bolus } from './Bolus';
 import {
+  BOLUS_HOP_TIMING,
   BOLUS_START_ID,
-  buildJumpKeyframes,
+  buildHopSequenceKeyframes,
   getBolusPlacement,
   getCurrentLessonId,
   loadBolusAnchors,
   resolveBolusTransition,
   saveBolusAnchors,
+  type BolusPhase,
 } from './bolusLogic';
 import { loadChangelog, loadCourse, loadLangCourse, loadLangManifest, loadManifest, useAsync, type ChangelogEntry, type ChangelogType } from './data';
 import { IconArrowLeft, IconBook, IconCheck, IconChevronDown, IconGuidebook, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
@@ -176,6 +178,7 @@ interface SharedBandProps {
   currentLessonId: string | undefined;
   bolusPlacement: ReturnType<typeof getBolusPlacement>;
   jumpState: { fromId: string; toId: string; key: string } | null;
+  bolusPhase: BolusPhase;
   bolusMoverRef: React.MutableRefObject<HTMLSpanElement | null>;
   sprouting: Map<string, NodeSproutPlan>;
   seenOnEnter: Set<string>;
@@ -200,6 +203,7 @@ function renderPathNode({
   currentLessonId,
   bolusPlacement,
   jumpState,
+  bolusPhase,
   bolusMoverRef,
   sprouting,
   seenOnEnter,
@@ -222,6 +226,7 @@ function renderPathNode({
   currentLessonId: string | undefined;
   bolusPlacement: ReturnType<typeof getBolusPlacement>;
   jumpState: { fromId: string; toId: string; key: string } | null;
+  bolusPhase: BolusPhase;
   bolusMoverRef: React.MutableRefObject<HTMLSpanElement | null>;
   sprouting: Map<string, NodeSproutPlan>;
   seenOnEnter: Set<string>;
@@ -309,7 +314,7 @@ function renderPathNode({
           <span className="bolus-spot bolus-spot-node" data-bolus-node={n.id} aria-hidden="true">
             {isBolusNodeHere && (
               <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={n.id}>
-                <Bolus jumping={Boolean(jumpState)} />
+                <Bolus phase={isBolusJumpingHere ? bolusPhase : 'idle'} />
               </span>
             )}
           </span>
@@ -348,6 +353,7 @@ function BiomeBandView({
   currentLessonId,
   bolusPlacement,
   jumpState,
+  bolusPhase,
   bolusMoverRef,
   sprouting,
   seenOnEnter,
@@ -698,6 +704,7 @@ function BiomeBandView({
                     currentLessonId,
                     bolusPlacement,
                     jumpState,
+                    bolusPhase,
                     bolusMoverRef,
                     sprouting,
                     seenOnEnter,
@@ -737,6 +744,7 @@ function NeutralBandView({
   currentLessonId,
   bolusPlacement,
   jumpState,
+  bolusPhase,
   bolusMoverRef,
   sprouting,
   seenOnEnter,
@@ -875,6 +883,7 @@ function NeutralBandView({
                   currentLessonId,
                   bolusPlacement,
                   jumpState,
+                  bolusPhase,
                   bolusMoverRef,
                   sprouting,
                   seenOnEnter,
@@ -972,10 +981,12 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   }, [readyCourses, slug, unit]);
 
   const [jumpState, setJumpState] = useState<{ fromId: string; toId: string; key: string } | null>(null);
+  const [bolusPhase, setBolusPhase] = useState<BolusPhase>('idle');
   const [sprouting, setSprouting] = useState<Map<string, NodeSproutPlan>>(() => new Map());
   const pathRootRef = useRef<HTMLDivElement | null>(null);
   const bolusMoverRef = useRef<HTMLSpanElement | null>(null);
   const resolvedBolusKeyRef = useRef<string>('');
+  const completedJumpKeyRef = useRef<string | null>(null);
   const prevProgressRef = useRef<P | null>(null);
   const sproutTimerRef = useRef<number | null>(null);
 
@@ -1076,39 +1087,98 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   useLayoutEffect(() => {
     if (!jumpState) return;
+    if (completedJumpKeyRef.current === jumpState.key) {
+      setBolusPhase('idle');
+      setJumpState(null);
+      return;
+    }
+
     const root = pathRootRef.current;
     const mover = bolusMoverRef.current;
     if (!root || !mover) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const fromEl =
-      jumpState.fromId === BOLUS_START_ID
-        ? root.querySelector<HTMLElement>('[data-bolus-start="1"]')
-        : root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.fromId)}"]`);
-    const toEl = root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.toId)}"]`);
-    if (!fromEl || !toEl || typeof mover.animate !== 'function') return;
+    const resetDone = () => {
+      mover.style.transform = '';
+      completedJumpKeyRef.current = jumpState.key;
+      setBolusPhase('idle');
+      setJumpState(null);
+    };
 
-    const fromRect = fromEl.getBoundingClientRect();
-    const toRect = toEl.getBoundingClientRect();
-    const dx = fromRect.left - toRect.left;
-    const dy = fromRect.top - toRect.top;
-    if (Math.hypot(dx, dy) < 4) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      resetDone();
+      return;
+    }
 
-    const steps = buildJumpKeyframes(dx, dy).map((k) => ({
-      offset: k.offset,
-      transform: `translate(${k.x}px, ${k.y}px) scale(${k.scaleX}, ${k.scaleY}) rotate(${k.rotateDeg}deg)`,
-    }));
+    const measureDelta = () => {
+      const fromEl =
+        jumpState.fromId === BOLUS_START_ID
+          ? root.querySelector<HTMLElement>('[data-bolus-start="1"]')
+          : root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.fromId)}"]`);
+      const toEl = root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.toId)}"]`);
+      if (!fromEl || !toEl) return null;
+      const fromRect = fromEl.getBoundingClientRect();
+      const toRect = toEl.getBoundingClientRect();
+      return { dx: fromRect.left - toRect.left, dy: fromRect.top - toRect.top };
+    };
 
-    const anim = mover.animate(steps, {
-      duration: 860,
-      easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
-      fill: 'none',
-    });
+    const initial = measureDelta();
+    if (!initial || Math.hypot(initial.dx, initial.dy) < 4 || typeof mover.animate !== 'function') {
+      resetDone();
+      return;
+    }
 
-    const finish = () => { mover.style.transform = ''; };
-    anim.onfinish = finish;
-    anim.oncancel = finish;
-    return () => { anim.cancel(); };
+    // 1. Park Bolus calmly on the previous node before first paint.
+    mover.style.transform = `translate(${initial.dx}px, ${initial.dy}px)`;
+    setBolusPhase('hold');
+
+    let anim: Animation | null = null;
+    let cancelled = false;
+    const timers: number[] = [];
+    const { holdMs, prepMs, airMs, landMs } = BOLUS_HOP_TIMING;
+    const activeMs = prepMs + airMs + landMs;
+
+    // 2. Wait ~1.5s, then play anticipation -> arc -> soft landing -> recovery.
+    timers.push(window.setTimeout(() => {
+      if (cancelled) return;
+      const live = measureDelta() ?? initial;
+      const steps = buildHopSequenceKeyframes(live.dx, live.dy).map((k) => ({
+        offset: k.offset,
+        transform: `translate(${k.x}px, ${k.y}px) scale(${k.scaleX}, ${k.scaleY}) rotate(${k.rotateDeg}deg)`,
+      }));
+
+      setBolusPhase('prep');
+      anim = mover.animate(steps, {
+        duration: activeMs,
+        easing: 'linear',
+        fill: 'forwards',
+      });
+      mover.style.transform = '';
+
+      timers.push(window.setTimeout(() => {
+        if (!cancelled) setBolusPhase('air');
+      }, prepMs));
+
+      timers.push(window.setTimeout(() => {
+        if (!cancelled) setBolusPhase('land');
+      }, prepMs + airMs));
+
+      const finish = () => {
+        if (cancelled) return;
+        anim?.cancel();
+        resetDone();
+      };
+      anim.onfinish = finish;
+      anim.oncancel = () => {
+        if (!cancelled) mover.style.transform = '';
+      };
+    }, holdMs));
+
+    return () => {
+      cancelled = true;
+      for (const id of timers) window.clearTimeout(id);
+      if (anim) anim.cancel();
+      mover.style.transform = '';
+    };
   }, [jumpState]);
 
   const handleJumpToSection = (targetSlug: string) => {
@@ -1174,6 +1244,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           currentLessonId,
           bolusPlacement,
           jumpState,
+          bolusPhase,
           bolusMoverRef,
           sprouting,
           seenOnEnter,

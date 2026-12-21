@@ -1,7 +1,9 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  BOLUS_HOP_TIMING,
   BOLUS_START_ID,
+  buildHopSequenceKeyframes,
   buildJumpKeyframes,
   getBolusPlacement,
   getCurrentLessonId,
@@ -138,5 +140,37 @@ describe('bolusLogic (frontier semantics)', () => {
     // Mid-air peak rises above the higher endpoint (y < min(0, dy))
     const mid = kf[3]!;
     assert.ok(mid.y < -96, `Expected parabolic apex above -96, got ${mid.y}`);
+  });
+
+  it('builds sequenced hop keyframes with 1.5s hold timing, anticipation, arc, landing squash, and recovery', () => {
+    assert.equal(BOLUS_HOP_TIMING.holdMs, 1500);
+    assert.ok(BOLUS_HOP_TIMING.prepMs > 0);
+    assert.ok(BOLUS_HOP_TIMING.airMs > 0);
+    assert.ok(BOLUS_HOP_TIMING.landMs > 0);
+
+    const kf = buildHopSequenceKeyframes(-62, -96);
+    assert.equal(kf[0]!.offset, 0);
+    assert.equal(kf[0]!.x, -62);
+    assert.equal(kf[0]!.y, -96);
+
+    // Offsets strictly increase from 0 to 1
+    for (let i = 1; i < kf.length; i++) {
+      assert.ok(kf[i]!.offset > kf[i - 1]!.offset, `Expected strictly increasing offset at ${i}`);
+    }
+
+    // Anticipation crouches down slightly at origin before takeoff
+    const crouch = kf.find((f) => f.scaleY < 0.86 && f.x === -62);
+    assert.ok(crouch && crouch.y > -96, 'Expected anticipation crouch before liftoff');
+
+    // Parabolic flight rises strictly above the higher endpoint
+    const peak = Math.min(...kf.map((f) => f.y));
+    assert.ok(peak < -120, `Expected high parabolic arc above -120, got ${peak}`);
+
+    // Soft landing squashes at target node before rebounding and resting
+    const squash = kf.find((f) => f.offset > 0.7 && f.x === 0 && f.scaleY < 0.9);
+    assert.ok(squash && squash.y > 0, 'Expected landing squash at destination');
+
+    const last = kf[kf.length - 1]!;
+    assert.deepEqual(last, { offset: 1, x: 0, y: 0, scaleX: 1, scaleY: 1, rotateDeg: 0 });
   });
 });

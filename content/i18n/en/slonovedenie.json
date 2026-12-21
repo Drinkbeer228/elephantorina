@@ -13219,6 +13219,354 @@
       }
     },
     {
+      "id": "lsn:slon-9-11",
+      "src_hash": "8958968e4c8d",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Great Retreat: 4,000 Years of Elephants in China",
+        "cards": [
+          {
+            "heading": "4,000 Years Ago: From Beijing to Yunnan",
+            "body": "Four thousand years ago, wild Asian elephants lived as far north as the area around modern Beijing. When an elephant jawbone was unearthed in the 1930s at Anyang (the Shang capital, c. 1400 BCE), scholars mistook it for a Southeast Asian import. Later, Wen Huanran mapped 90 historical and fossil records to trace their retreat: still along the Yellow River in 900 BCE, pushed south of the Yangzi by 580 CE, and restricted to the far south by 1450 CE. Qin and Han southern place-names—such as 'District of the Elephants' in Guangxi and 'Elephant Pass' in Sichuan—confirm their once vast range."
+          },
+          {
+            "heading": "Mark Elvin's Three-Front War",
+            "body": "Historian Mark Elvin (2004) called the elephants' retreat the reverse map of Chinese agricultural expansion: even during warmer intervals (700–200 BCE), herds barely returned north because forests had been cleared. The 'war' ran on three fronts. First was deforestation for farmland: Mencius (4th century BCE) praised the Duke of Zhou for driving away tigers, rhinos, and elephants, while Song chronicles record 'elephant hideouts' turned into fields. Second was defending crops, and third was hunting for ivory officials' tablets and trunks prized as a gourmet delicacy."
+          },
+          {
+            "heading": "Ivory Taxes and Powerless Laws",
+            "body": "Peasant choices often hinged on tax policy rather than sentiment. A late twelfth-century report from Zhangzhou notes that farmers tolerated crop-raiding elephants until officials stopped demanding tusks and feet as tax; once allowed to keep the ivory, trapping quickly resumed. Charles Sanft's research shows Qin and Western Han statutes banned hunting and felling in spring and summer. Yet, as Elvin argues, neither these laws nor Daoist and Buddhist reverence halted deforestation in the face of power and profit."
+          },
+          {
+            "heading": "Tai Plowmen and the Ming 'Ritual Circus'",
+            "body": "Human-elephant relations were not uniform across China. Tang records note that the non-Han Tai people called Manshi reared elephants to plow fields and burned their dung as fuel. Warfare differed too: in 1388 CE in Yunnan, non-Han Bai-yi forces deployed armored war elephants against Ming cavalry. After defeating them and closing its short-lived Trained-Elephant Guard, the Ming kept elephants only as border remnants in Yunnan (168–400 animals by late-twentieth-century estimates) and as a ceremonial honor guard outside palace gates."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-01",
+      "src_hash": "d4f741b4e117",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why were the elephant bones found in the 1930s at Anyang (the Shang capital, c. 1400 BCE) initially misinterpreted?",
+        "options": [
+          "They were mistaken for Pleistocene woolly mammoths extinct long before Shang times",
+          "Scholars thought they were imported from Southeast Asia, unaware of a native range",
+          "They were dismissed as antiquities forgeries because the elephant script came later",
+          "Archaeologists assumed Indian sea merchants carried the bones to Guangdong"
+        ],
+        "explanation": "In the 1930s it was not yet known that wild elephants once ranged across most of China, so the Shang remains were assumed to be tamed gifts from Southeast Asia.",
+        "option_notes": [
+          "The remains belonged to Asian elephants found alongside other wild Shang-era fauna.",
+          null,
+          "The archaic character for elephant (xiang) already appeared on the earliest Shang oracle bones.",
+          "The 1930s conjecture was based on historical records of Southeast Asian royal gifts, not Indian sea trade."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-02",
+      "src_hash": "a4546fe16c35",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Mark Elvin (2004), what proves that climate cooling alone does not explain the elephants' retreat in China?",
+        "options": [
+          "Elephants vanished completely from tropical Yunnan before the Common Era",
+          "Chronicles report herds swimming across the sea to settle Taiwan and Japan",
+          "The northern range limit in China held steady until the seventeenth century CE",
+          "During warmer periods (700–200 BCE), herds barely returned due to forest clearing"
+        ],
+        "explanation": "Elvin points out that even during the warmer interval from 700 to 200 BCE, elephants only briefly reached the Huai River and largely failed to recolonize the north because forests were gone.",
+        "option_notes": [
+          "Small wild populations survive in Yunnan to the present day.",
+          "Chinese historical sources do not record elephant migrations to Taiwan or Japan.",
+          "By 900 BCE the northern boundary had already shifted south to the Yellow River valley.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-03",
+      "src_hash": "eed43773a18c",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What attitude toward wild forests and large mammals is reflected in Mencius's account of the Duke of Zhou?",
+        "options": [
+          "Driving away predators and elephants to clear farmland was praised as virtuous order",
+          "Rulers were expected to preserve wild elephant forests to supply war animals",
+          "Elephants were treated as sacred and relocated to temple groves near the capital",
+          "Hunting wild elephants during the Zhou era carried a mandatory death penalty"
+        ],
+        "explanation": "In the Mencius (4th century BCE), the Duke of Zhou's driving away of tigers, leopards, rhinoceroses, and elephants is celebrated as restoring order and expanding farming culture.",
+        "option_notes": [
+          null,
+          "Protected elephant forests (gaja-vanas) were an ancient Indian institution, not a Chinese one.",
+          "Mencius describes driving wild beasts far away rather than keeping them in temple groves.",
+          "The death penalty for killing a wild elephant comes from India's Arthashastra, not Mencius."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-04",
+      "src_hash": "c872ddfcae0f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did a late twelfth-century report from Zhangzhou reveal about why farmers either tolerated or trapped elephants?",
+        "options": [
+          "Farmers avoided pit traps only when elephants caused no damage to rice crops",
+          "Once the tusk tax ended, local villages began breeding elephants in captivity",
+          "Trapping resumed once officials let villagers keep the tusks instead of taxing them",
+          "The main driver of trapping in Zhangzhou was supplying meat to the imperial court"
+        ],
+        "explanation": "When officials demanded tusks and feet as tax, peasants endured crop damage rather than kill elephants; allowing families to keep the valuable tusks tilted the balance toward trapping.",
+        "option_notes": [
+          "The report explicitly notes elephants trampled and ate crops, yet tax demands deterred killing them.",
+          "The villagers were trapping wild elephants in pit snares, not breeding them.",
+          null,
+          "Ivory cash was the decisive factor, even though elephant trunks were eaten in the Far South."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-05",
+      "src_hash": "66d6f37d2e4f",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What role did Qin and Western Han seasonal statutes (studied by Charles Sanft) and philosophy play in China's forests?",
+        "options": [
+          "Buddhism completely halted elephant hunting in southern China after the sixth century CE",
+          "They showed conservationist intent yet failed to stop clearing driven by power and profit",
+          "Qin seasonal bans remained enforced until 1800 and saved the Yangzi valley forests",
+          "No wildlife conservation statutes existed in ancient China even on paper"
+        ],
+        "explanation": "Sanft's work reveals conservationist intent in Qin and Western Han seasonal laws, yet Elvin shows that philosophical reverence and laws alike lost out to power and profit.",
+        "option_notes": [
+          "Elephant retreat in southern China continued through the Song and Ming eras (1050–1450 CE).",
+          null,
+          "Yangzi valley forests were cleared and elephants pushed further south by the sixth century CE.",
+          "Qin and Western Han statutes did prohibit hunting and timber felling during spring and summer."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-06",
+      "src_hash": "86b2b7c55645",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did elephant use among non-Han peoples in southern China differ from late-imperial Han practice?",
+        "options": [
+          "Non-Han peoples in Yunnan exterminated elephants earlier than Han farmers to plant rice",
+          "Han farmers plowed with elephants on the Yellow River while southerners ran zoos",
+          "Southerners plowed with and rode elephants in war, while the Ming kept palace guards",
+          "The Ming imported war elephants from northern China to defend the Great Wall"
+        ],
+        "explanation": "Tai Manshi peoples plowed with elephants and burned their dung, and Bai-yi forces in Yunnan fought with war elephants in 1388; late-imperial China kept them mostly as palace honor guards.",
+        "option_notes": [
+          "On the contrary, non-Han peoples in the southwest maintained live elephant use longest.",
+          "Plowing with elephants was recorded among the Tai Manshi in the Far South during Tang times.",
+          null,
+          "Ming cavalry actually fought and neutralized Bai-yi war elephants in the southwest before closing the capture guard."
+        ]
+      }
+    },
+    {
+      "id": "lsn:slon-9-12",
+      "src_hash": "3a81476fbb4a",
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "India's Elephant Forests: From the Arthashastra to the Nineteenth Century",
+        "cards": [
+          {
+            "heading": "The Four-Cornered Relation and Capture Economics",
+            "body": "Why did ancient India develop state protection for wild elephants? Historian Thomas Trautmann (2015) explains that kings needed war elephants, yet raising a calf in stables for some 20 years before it could work was uneconomical. Armies therefore relied on capturing wild adults. This created a four-cornered relation: king, elephant, forest, and forest people (atavi). To secure military supply, rulers had a direct interest in protecting wild forests along kingdom borders against farmland expansion."
+          },
+          {
+            "heading": "Eight Gaja-Vanas and the Arthashastra",
+            "body": "The Sanskrit treatise Arthashastra (~2,000 years ago or earlier) divides forests into materials forests (dravya-vana) and eight border elephant forests (gaja-vana), ranking the eastern Pracya forest highest. Killing a wild elephant carried the death penalty, while anyone bringing ivory from an animal that died naturally received a coin reward. Forest keepers and forest people disguised their scent with elephant urine and dung, patrolled with five to seven female decoys, and kept a written census of herds, loners, and musth bulls."
+          },
+          {
+            "heading": "Pay Scales in Panas and the Contrast with China",
+            "body": "The Arthashastra's salary scale underscores how highly forest protection was valued: elephant-forest wardens earned 4,000 panas (matching army corps overseers), while elephant trainers and physicians earned 2,000 panas plus village land grants—far above scribes at 500 panas and attendants or mahouts at 60. Trautmann contrasts two 'land ethics': China's refusal of the war elephant left forests without royal protection, whereas in India, royal military interest slowed forest clearing for centuries."
+          },
+          {
+            "heading": "Two Millennia of Persistence and the Crash After 1800",
+            "body": "Trautmann cautions that ancient texts cannot measure historical poaching rates directly. Yet comparing the eight gaja-vanas with Irfan Habib's Atlas of the Mughal Empire (1600–1800 CE) shows that while elephants retreated from the Indus valley and upper Deccan, Central India's continuous forest belt persisted for nearly two millennia. The sharp crash began only after ~1800 under British rule, driven by European sport hunting with rifles, rapid human population growth, and clearing forest people from state reserves."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-12-01",
+      "src_hash": "ffc8b1fa34fd",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did Indian kings have a direct economic interest in protecting wild elephant forests (gaja-vanas)?",
+        "options": [
+          "To sell felled timber to China and Egypt in exchange for cavalry horses",
+          "To bar forest people from kingdom borders and seize their hunting grounds",
+          "Raising calves for 20 years was costly, so armies captured wild adults",
+          "Ancient Indian laws banned keeping tamed elephants in city stables altogether"
+        ],
+        "explanation": "Because elephants are not fit for work until around age 20, captive breeding in stables was uneconomical; kingdoms depended on capturing wild adults and therefore protected their forests.",
+        "option_notes": [
+          "Materials forests (dravya-vana) were managed separately from elephant forests.",
+          "On the contrary, kings relied on forest people (atavi) as skilled trackers and guards.",
+          null,
+          "Captured adult elephants were routinely trained and maintained in royal stables."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-12-02",
+      "src_hash": "673c3cbc26ac",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the Arthashastra regulate ivory collection inside protected elephant forests?",
+        "options": [
+          "Killing a wild elephant meant death, while naturally shed ivory earned a coin reward",
+          "Ivory hunting was permitted once a year if a tenth of the tusks went to the treasury",
+          "Tusks could be sawed only from young elephants to avoid harming herd leaders",
+          "Ivory was banned across ancient India even for royal ornaments and craftwork"
+        ],
+        "explanation": "The treatise prescribed execution for anyone killing an elephant, but offered a monetary reward to anyone bringing in tusks from an elephant that had died naturally.",
+        "option_notes": [
+          null,
+          "The Arthashastra allowed no annual hunting season for ivory.",
+          "The rule addressed collecting ivory from naturally dead elephants, not trimming live calves.",
+          "Ivory demand existed, but was meant to be met strictly from naturally perished animals."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-12-03",
+      "src_hash": "47151117d93a",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Beyond guarding against poachers, what duties did gaja-vana staff perform under the Arthashastra?",
+        "options": [
+          "Burning dry-season scrub to drive wild herds closer to village rice fields",
+          "Culling old solitary bulls so they would not compete with younger breeders",
+          "Eradicating forest predators and building stone walls around every reserve",
+          "Masking scent with 5–7 female decoys and logging herds by tracks and dung"
+        ],
+        "explanation": "Keepers disguised their scent with elephant urine and dung, used 5 to 7 female decoys, and maintained written records of herds, loners, young, and musth bulls.",
+        "option_notes": [
+          "Burning grasslands or forests was not part of elephant-forest management.",
+          "Killing wild elephants was punishable by death.",
+          "Walled animal parks resembled Persian paradises rather than open border gaja-vanas.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-12-04",
+      "src_hash": "c7b32930c439",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did the Arthashastra pay scale rank elephant-forest wardens and trainers relative to scribes and attendants?",
+        "options": [
+          "Scribes earned four times more than forest wardens because literacy ranked highest",
+          "Wardens earned 4,000 panas and trainers 2,000 plus land, vs 500 for scribes and 60 for mahouts",
+          "All forest and stable personnel received a flat royal stipend of 500 panas",
+          "Ordinary mahouts earned double the pay of trainers and physicians due to injury risk"
+        ],
+        "explanation": "Forest wardens earned 4,000 panas (equal to army corps overseers), while trainers and physicians received 2,000 panas plus village land—far above scribes (500) and attendants (60).",
+        "option_notes": [
+          "Scribes and accountants were paid 500 panas compared to 4,000 for wardens.",
+          null,
+          "The salary table sharply separated senior specialists from lower-ranked attendants.",
+          "Trautmann notes that trainers ranked far above ordinary mahouts, who sat at the 60-pana tier."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-12-05",
+      "src_hash": "88548e30a546",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What core conclusion does T. Trautmann draw by comparing the land ethics of ancient India and China?",
+        "options": [
+          "Rejecting war elephants saved China's forests, while India's forests vanished early",
+          "Indian kings protected forests purely out of religious bans on felling any trees",
+          "Indian royal war needs protected forests, whereas China's refusal sped up clearing",
+          "India's climate stayed static while China's elephants died solely from ice-age cold"
+        ],
+        "explanation": "Trautmann emphasizes pragmatic state self-interest: the war-elephant institution gave Indian kings a reason to defend forests from farmland expansion, unlike in China.",
+        "option_notes": [
+          "The opposite happened: China lost most of its elephant range while India's persisted for millennia.",
+          "Trautmann stresses that protection stemmed from king-centered self-interest, not sentiment.",
+          null,
+          "Trautmann notes southern China's monsoon forests suited elephants well, yet kings cleared them."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-12-06",
+      "src_hash": "0d4d91c171bd",
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the Mughal atlas (1600–1800 CE) reveal, and when did India's sharp elephant decline begin?",
+        "options": [
+          "Central India's range held nearly 2,000 years, then crashed sharply after ~1800",
+          "Elephants vanished from Central India during Mughal rule before Europeans arrived",
+          "Ancient military capture destroyed 90% of India's wild forests by the 1500s",
+          "After 1800, India's elephant range expanded once royal hunting parties ended"
+        ],
+        "explanation": "Comparing the Arthashastra with Irfan Habib's Mughal atlas shows Central India's continuous elephant range persisted until ~1800, crashing under British rule with sport hunting and population growth.",
+        "option_notes": [
+          null,
+          "Mughal sources from 1600–1800 CE still record a continuous sea-to-sea range across Central India.",
+          "More than a millennium of live capture for armies caused no visible collapse in the core range.",
+          "After 1800, British rule brought rifle sport hunting, population growth, and habitat fragmentation."
+        ]
+      }
+    },
+    {
       "id": "lsn:slon-9-9",
       "src_hash": null,
       "review": {

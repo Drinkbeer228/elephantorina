@@ -1,0 +1,501 @@
+{
+  "lesson": {
+    "id": "lsn:slon-9-11",
+    "interleave": true,
+    "title": "Великое отступление: 4000 лет слонов в Китае",
+    "review": {
+      "status": "draft",
+      "notes": "Этап 9 «Слоны и человек» (Волна В). Собран строго из src:conservation/elvin-2004-retreat (гл. 2) и src:conservation/trautmann-2015-kings (гл. 1, 2, 8). Отстроен от lsn:slon-8-3 (общая география сдвига ареала и спор Вэня/Элвина) и lsn:slon-9-7 (эпизод в царстве Чу 506 г. до н.э.)."
+    },
+    "intro_cards": [
+      {
+        "heading": "4000 лет назад: от Пекина до Юньнани",
+        "body": "Четыре тысячи лет назад дикие азиатские слоны обитали даже в районе будущего Пекина. Когда в 1930-х годах в Аньяне (столице династии Шан около 1400 года до н.э.) нашли челюсть слона, учёные сочли её даром из Юго-Восточной Азии. Позднее Вэнь Хуаньжань по 90 точкам находок и хроник восстановил карту отступления слонов: в 900 году до н.э. они ещё жили у Хуанхэ, к 580 году н.э. отступили к Янцзы, а к 1450 году — на крайний юг. О былом изобилии говорят южные топонимы эпох Цинь и Хань: «Округ слонов» в Гуанси и «Слоновий перевал» в Сычуани."
+      },
+      {
+        "heading": "Война на три фронта по Марку Элвину",
+        "body": "Историк Марк Элвин (2004) назвал отступление слонов «обратной картой» роста китайского земледелия: даже в тёплые периоды (700–200 гг. до н.э.) стада почти не возвращались на север, потому что леса были вырублены. «Война» шла на трёх фронтах. Первый — сведение лесов под пашню: ещё философ Мэн-цзы (IV в. до н.э.) хвалил герцога Чжоу за изгнание тигров, носорогов и слонов, а хроники эпохи Сун прямо описывают превращение «убежищ слонов» в поля. Второй — защита урожая, и третий — охота за бивнями (для табличек чиновников) и хоботами как деликатесом."
+      },
+      {
+        "heading": "Налоги на бивни и бессилие законов",
+        "body": "Выбор крестьян нередко определяли не чувства, а налоги. В конце XII века в Чжанчжоу земледельцы терпели потравы и не ставили ямы-ловушки, пока чиновники требовали сдавать бивни и ноги убитых слонов как налог; но стоило префекту оставить бивни крестьянам, как охота возобновилась. По исследованию Чарльза Санфта, при Цинь и Западной Хань существовали сезонные запреты на охоту весной и летом. Однако, как подчёркивает Элвин, ни эти законы, ни даосизм с буддизмом не остановили вырубку лесов перед лицом погони за властью и прибылью."
+      },
+      {
+        "heading": "Тайские пахари и «ритуальный цирк» Мин",
+        "body": "Отношение к слонам в Китае не было единым. Хроники эпохи Тан отмечают, что неханьский народ манши (тайской ветви) на дальнем юге разводил слонов для пахоты и топил очаги их навозом. По-иному складывалась и военная история: в 1388 году в Юньнани против минской кавалерии выступили неханьские отряды Бай-и с бронированными слонами. После победы и расформирования «Гвардии обученных слонов» слоны сохранились в Китае лишь в пограничных анклавах Юньнани (168–400 особей по оценкам конца XX века) и как почётный караул у ворот императорского дворца."
+      }
+    ],
+    "source_ids": [
+      "src:conservation/elvin-2004-retreat",
+      "src:conservation/trautmann-2015-kings"
+    ],
+    "exercise_ids": [
+      "ex:slon-9-11-01",
+      "ex:slon-9-11-02",
+      "ex:slon-9-11-03",
+      "ex:slon-9-11-04",
+      "ex:slon-9-11-05",
+      "ex:slon-9-11-06"
+    ],
+    "exercise_support": {
+      "ex:slon-9-11-01": [
+        {
+          "card": 0,
+          "quote": "Когда в 1930-х годах в Аньяне (столице династии Шан около 1400 года до н.э.) нашли челюсть слона, учёные сочли её даром из Юго-Восточной Азии."
+        }
+      ],
+      "ex:slon-9-11-02": [
+        {
+          "card": 1,
+          "quote": "даже в тёплые периоды (700–200 гг. до н.э.) стада почти не возвращались на север, потому что леса были вырублены."
+        }
+      ],
+      "ex:slon-9-11-03": [
+        {
+          "card": 1,
+          "quote": "философ Мэн-цзы (IV в. до н.э.) хвалил герцога Чжоу за изгнание тигров, носорогов и слонов"
+        }
+      ],
+      "ex:slon-9-11-04": [
+        {
+          "card": 2,
+          "quote": "земледельцы терпели потравы и не ставили ямы-ловушки, пока чиновники требовали сдавать бивни и ноги убитых слонов как налог; но стоило префекту оставить бивни крестьянам, как охота возобновилась."
+        }
+      ],
+      "ex:slon-9-11-05": [
+        {
+          "card": 2,
+          "quote": "при Цинь и Западной Хань существовали сезонные запреты на охоту весной и летом. Однако, как подчёркивает Элвин, ни эти законы, ни даосизм с буддизмом не остановили вырубку лесов"
+        }
+      ],
+      "ex:slon-9-11-06": [
+        {
+          "card": 3,
+          "quote": "неханьский народ манши (тайской ветви) на дальнем юге разводил слонов для пахоты и топил очаги их навозом."
+        },
+        {
+          "card": 3,
+          "quote": "После победы и расформирования «Гвардии обученных слонов» слоны сохранились в Китае лишь в пограничных анклавах Юньнани"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-9-11-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "гл. 1 и 2: Yin (Shang) ruins at Anyang c. 1400 BCE; in the 1930s elephant remains were interpreted as imported tamed elephants from Southeast Asia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-21",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/culture/china-retreat-of-elephants"
+      },
+      "type": "single_choice",
+      "prompt": "Почему находку костей слона в Аньяне (столице Шан, ~1400 г. до н.э.) в 1930-х годах истолковали неверно?",
+      "options": [
+        "Их приняли за останки плейстоценовых мамонтов, вымерших задолго до Шан",
+        "Считалось, что слонов ввезли из Юго-Восточной Азии, не зная об их местном ареале",
+        "Их сочли подделкой торговцев древностями, так как иероглиф слона появился позже",
+        "Решили, что кости принесли морские купцы из Индии через порт в Гуандуне"
+      ],
+      "correct_index": 1,
+      "explanation": "В 1930-х годах ещё не было известно, что дикие слоны некогда населяли почти весь Китай, поэтому шанскую находку сочли привозными приручёнными животными из Юго-Восточной Азии.",
+      "option_notes": [
+        "Находка относилась к азиатским слонам и сопровождалась костями диких зверей эпохи Шан.",
+        null,
+        "Иероглиф «сян» (слон) присутствовал уже на самых ранних шанских гадательных костях.",
+        "Речь шла о предположении даров от правителей Юго-Восточной Азии, а не о морских купцах из Индии."
+      ]
+    },
+    {
+      "id": "ex:slon-9-11-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/elvin-2004-retreat",
+          "basis": "full_text",
+          "evidence_note": "гл. 2: even in warmer periods (700–200 BCE) elephant populations did not recover northwards; retreat maps in reverse Chinese farming expansion",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-21",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/culture/china-retreat-of-elephants"
+      },
+      "type": "single_choice",
+      "prompt": "Какой факт, по Марку Элвину (2004), доказывает, что отступление слонов в Китае вызвано не только похолоданием?",
+      "options": [
+        "Слоны полностью исчезли из Юньнани ещё до начала новой эры, несмотря на тропики",
+        "По данным хроник, слоны массово мигрировали морем на Тайвань и в Японию",
+        "Ареал слонов в Северном Китае не сокращался вплоть до XVII века н.э.",
+        "В тёплые периоды (700–200 гг. до н.э.) они почти не возвращались из-за вырубки лесов"
+      ],
+      "correct_index": 3,
+      "explanation": "Элвин отмечает, что при потеплении между 700 и 200 гг. до н.э. слоны лишь ненадолго доходили до реки Хуай и почти не возвращались на север из-за распашки и сведения лесов.",
+      "option_notes": [
+        "Небольшие популяции в Юньнани сохранились до наших дней.",
+        "Китайские хроники не описывают переселений слонов на Тайвань или в Японию.",
+        "Уже к 900 г. до н.э. северная граница ареала сдвинулась к долине Хуанхэ.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-9-11-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/elvin-2004-retreat",
+          "basis": "full_text",
+          "evidence_note": "гл. 2: Mencius on Duke of Zhou driving away tigers, leopards, rhinoceroses, and elephants; consolidation of farming culture",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-21",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/culture/china-retreat-of-elephants"
+      },
+      "type": "single_choice",
+      "prompt": "Какое отношение к диким лесам и крупным зверям отражает рассказ Мэн-цзы о герцоге Чжоу?",
+      "options": [
+        "Изгнание хищников и слонов ради расчистки пашни считалось благом для порядка",
+        "Правитель обязан был создавать заповедные леса для отлова боевых слонов",
+        "Слонов почитали священными и переселяли в храмовые рощи вблизи столицы",
+        "Охота на слонов в эпоху Чжоу полностью запрещалась под страхом смертной казни"
+      ],
+      "correct_index": 0,
+      "explanation": "В трактате «Мэн-цзы» (IV в. до н.э.) изгнание герцогом Чжоу тигров, леопардов, носорогов и слонов описано как восстановление порядка и победа земледельческой культуры.",
+      "option_notes": [
+        null,
+        "Заповедные слоновьи леса (gaja-vana) — институт древней Индии, а не Китая.",
+        "У Мэн-цзы речь идёт об изгнании диких зверей, а не о содержании их в храмах.",
+        "Смертная казнь за убийство дикого слона описана в индийской «Артхашастре», а не у Мэн-цзы."
+      ]
+    },
+    {
+      "id": "ex:slon-9-11-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/elvin-2004-retreat",
+          "basis": "full_text",
+          "evidence_note": "гл. 2: late 12th c. Zhangzhou report — farmers avoided killing crop-raiding elephants when officials taxed feet and tusks, resumed when allowed to keep tusks",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-21",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/culture/china-retreat-of-elephants"
+      },
+      "type": "single_choice",
+      "prompt": "Что показал отчёт из Чжанчжоу (конец XII века) о том, почему крестьяне то терпели слонов, то убивали их?",
+      "options": [
+        "Крестьяне переставали ставить ямы, только если слоны не трогали рисовые поля",
+        "После запрета на сдачу бивней в налог крестьяне массово занялись разведением слонов",
+        "Охота вспыхнула, когда власти разрешили оставлять добытые бивни себе, а не в налог",
+        "Главным стимулом к охоте в Чжанчжоу были поставки мяса слонов императорскому двору"
+      ],
+      "correct_index": 2,
+      "explanation": "Когда чиновники взыскивали бивни и ноги как подать, крестьяне предпочитали терпеть потравы; разрешение оставлять ценные бивни себе сделало отлов выгодным несмотря на риск.",
+      "option_notes": [
+        "В отчёте прямо сказано, что слоны вытаптывали поля, но страх перед налогом сдерживал охоту.",
+        "Речь шла об отлове диких слонов в ямах, а не об их разведении.",
+        null,
+        "Решающим стимулом была продажа бивней, хотя хобот в Китае тоже употребляли в пищу."
+      ]
+    },
+    {
+      "id": "ex:slon-9-11-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "гл. 1: Charles Sanft (2010) Qin/Western Han seasonal prohibitions; Elvin (2004): attitudes of reverence were ineffective against pursuit of power and profit",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-21",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/culture/china-retreat-of-elephants"
+      },
+      "type": "single_choice",
+      "prompt": "Какую роль сыграли сезонные законы Цинь и Западной Хань (по Ч. Санфту) и философия в судьбе слонов Китая?",
+      "options": [
+        "Буддизм полностью остановил охоту на слонов в Южном Китае после VI века н.э.",
+        "Они показывали замысел беречь природу, но не остановили вырубку ради власти и выгоды",
+        "Сезонные запреты Цинь действовали вплоть до XIX века и спасли леса долины Янцзы",
+        "Никаких природоохранных указов в древнем Китае не существовало даже на бумаге"
+      ],
+      "correct_index": 1,
+      "explanation": "Исследование Санфта уточняет тезис о «войне с природой», показывая наличие сезонных запретов, однако Элвин доказывает, что на практике они проиграли погоне за властью и прибылью.",
+      "option_notes": [
+        "Отступление слонов в Южном Китае продолжалось и в эпохи Сун и Мин (1050–1450 гг.).",
+        null,
+        "Леса Янцзы были сведены, и слоны отступили южнее реки уже к VI веку н.э.",
+        "Уставы Цинь и Западной Хань действительно запрещали охоту и рубку весной и летом."
+      ]
+    },
+    {
+      "id": "ex:slon-9-11-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:conservation/elvin-2004-retreat",
+          "basis": "full_text",
+          "evidence_note": "гл. 2: Tang account of Tai Manshi using elephants to plow and dung as fuel; Ming Veritable Records (1388) Bai-yi war elephants & closure of Trained-Elephant Guard",
+          "verified": false
+        },
+        {
+          "source_id": "src:conservation/trautmann-2015-kings",
+          "basis": "full_text",
+          "evidence_note": "гл. 8: Bai-yi (Si Lun-fa) war elephants in Yunnan 1388; Mu Ying closed Trained-Elephant Guard; war elephant never became an institution in Han China",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-21",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/culture/china-retreat-of-elephants"
+      },
+      "type": "single_choice",
+      "prompt": "Чем отношение к слонам у неханьских народов юга Китая отличалось от позднеимперской ханьской практики?",
+      "options": [
+        "Неханьские народы Юньнани истребили слонов раньше ханьцев, чтобы добыть землю под рис",
+        "Ханьцы массово пахали на слонах в долине Хуанхэ, а южане держали их лишь в зоопарках",
+        "На юге слонов запрягали в плуг и водили в бой, а в столице Мин они стали парадной охраной",
+        "При династии Мин боевых слонов завезли из Северного Китая для защиты Великой стены"
+      ],
+      "correct_index": 2,
+      "explanation": "Тайские народы манши пахали на слонах и топили навозом, а отряды Бай-и в Юньнани воевали на слонах ещё в 1388 г.; в имперском же Китае боевые слоны не прижились, оставшись лишь церемониальной стражей.",
+      "option_notes": [
+        "Напротив, именно неханьский юго-запад сохранял традицию использования живых слонов.",
+        "Пахота на слонах описана именно у тайских народов манши на дальнем юге при династии Тан.",
+        null,
+        "Минские войска, напротив, расстреливали боевых слонов Бай-и на юго-западе и распустили гвардию отлова."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-9-11",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "The Great Retreat: 4,000 Years of Elephants in China",
+        "cards": [
+          {
+            "heading": "4,000 Years Ago: From Beijing to Yunnan",
+            "body": "Four thousand years ago, wild Asian elephants lived as far north as the area around modern Beijing. When an elephant jawbone was unearthed in the 1930s at Anyang (the Shang capital, c. 1400 BCE), scholars mistook it for a Southeast Asian import. Later, Wen Huanran mapped 90 historical and fossil records to trace their retreat: still along the Yellow River in 900 BCE, pushed south of the Yangzi by 580 CE, and restricted to the far south by 1450 CE. Qin and Han southern place-names—such as 'District of the Elephants' in Guangxi and 'Elephant Pass' in Sichuan—confirm their once vast range."
+          },
+          {
+            "heading": "Mark Elvin's Three-Front War",
+            "body": "Historian Mark Elvin (2004) called the elephants' retreat the reverse map of Chinese agricultural expansion: even during warmer intervals (700–200 BCE), herds barely returned north because forests had been cleared. The 'war' ran on three fronts. First was deforestation for farmland: Mencius (4th century BCE) praised the Duke of Zhou for driving away tigers, rhinos, and elephants, while Song chronicles record 'elephant hideouts' turned into fields. Second was defending crops, and third was hunting for ivory officials' tablets and trunks prized as a gourmet delicacy."
+          },
+          {
+            "heading": "Ivory Taxes and Powerless Laws",
+            "body": "Peasant choices often hinged on tax policy rather than sentiment. A late twelfth-century report from Zhangzhou notes that farmers tolerated crop-raiding elephants until officials stopped demanding tusks and feet as tax; once allowed to keep the ivory, trapping quickly resumed. Charles Sanft's research shows Qin and Western Han statutes banned hunting and felling in spring and summer. Yet, as Elvin argues, neither these laws nor Daoist and Buddhist reverence halted deforestation in the face of power and profit."
+          },
+          {
+            "heading": "Tai Plowmen and the Ming 'Ritual Circus'",
+            "body": "Human-elephant relations were not uniform across China. Tang records note that the non-Han Tai people called Manshi reared elephants to plow fields and burned their dung as fuel. Warfare differed too: in 1388 CE in Yunnan, non-Han Bai-yi forces deployed armored war elephants against Ming cavalry. After defeating them and closing its short-lived Trained-Elephant Guard, the Ming kept elephants only as border remnants in Yunnan (168–400 animals by late-twentieth-century estimates) and as a ceremonial honor guard outside palace gates."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why were the elephant bones found in the 1930s at Anyang (the Shang capital, c. 1400 BCE) initially misinterpreted?",
+        "options": [
+          "They were mistaken for Pleistocene woolly mammoths extinct long before Shang times",
+          "Scholars thought they were imported from Southeast Asia, unaware of a native range",
+          "They were dismissed as antiquities forgeries because the elephant script came later",
+          "Archaeologists assumed Indian sea merchants carried the bones to Guangdong"
+        ],
+        "explanation": "In the 1930s it was not yet known that wild elephants once ranged across most of China, so the Shang remains were assumed to be tamed gifts from Southeast Asia.",
+        "option_notes": [
+          "The remains belonged to Asian elephants found alongside other wild Shang-era fauna.",
+          null,
+          "The archaic character for elephant (xiang) already appeared on the earliest Shang oracle bones.",
+          "The 1930s conjecture was based on historical records of Southeast Asian royal gifts, not Indian sea trade."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "According to Mark Elvin (2004), what proves that climate cooling alone does not explain the elephants' retreat in China?",
+        "options": [
+          "Elephants vanished completely from tropical Yunnan before the Common Era",
+          "Chronicles report herds swimming across the sea to settle Taiwan and Japan",
+          "The northern range limit in China held steady until the seventeenth century CE",
+          "During warmer periods (700–200 BCE), herds barely returned due to forest clearing"
+        ],
+        "explanation": "Elvin points out that even during the warmer interval from 700 to 200 BCE, elephants only briefly reached the Huai River and largely failed to recolonize the north because forests were gone.",
+        "option_notes": [
+          "Small wild populations survive in Yunnan to the present day.",
+          "Chinese historical sources do not record elephant migrations to Taiwan or Japan.",
+          "By 900 BCE the northern boundary had already shifted south to the Yellow River valley.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What attitude toward wild forests and large mammals is reflected in Mencius's account of the Duke of Zhou?",
+        "options": [
+          "Driving away predators and elephants to clear farmland was praised as virtuous order",
+          "Rulers were expected to preserve wild elephant forests to supply war animals",
+          "Elephants were treated as sacred and relocated to temple groves near the capital",
+          "Hunting wild elephants during the Zhou era carried a mandatory death penalty"
+        ],
+        "explanation": "In the Mencius (4th century BCE), the Duke of Zhou's driving away of tigers, leopards, rhinoceroses, and elephants is celebrated as restoring order and expanding farming culture.",
+        "option_notes": [
+          null,
+          "Protected elephant forests (gaja-vanas) were an ancient Indian institution, not a Chinese one.",
+          "Mencius describes driving wild beasts far away rather than keeping them in temple groves.",
+          "The death penalty for killing a wild elephant comes from India's Arthashastra, not Mencius."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did a late twelfth-century report from Zhangzhou reveal about why farmers either tolerated or trapped elephants?",
+        "options": [
+          "Farmers avoided pit traps only when elephants caused no damage to rice crops",
+          "Once the tusk tax ended, local villages began breeding elephants in captivity",
+          "Trapping resumed once officials let villagers keep the tusks instead of taxing them",
+          "The main driver of trapping in Zhangzhou was supplying meat to the imperial court"
+        ],
+        "explanation": "When officials demanded tusks and feet as tax, peasants endured crop damage rather than kill elephants; allowing families to keep the valuable tusks tilted the balance toward trapping.",
+        "option_notes": [
+          "The report explicitly notes elephants trampled and ate crops, yet tax demands deterred killing them.",
+          "The villagers were trapping wild elephants in pit snares, not breeding them.",
+          null,
+          "Ivory cash was the decisive factor, even though elephant trunks were eaten in the Far South."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What role did Qin and Western Han seasonal statutes (studied by Charles Sanft) and philosophy play in China's forests?",
+        "options": [
+          "Buddhism completely halted elephant hunting in southern China after the sixth century CE",
+          "They showed conservationist intent yet failed to stop clearing driven by power and profit",
+          "Qin seasonal bans remained enforced until 1800 and saved the Yangzi valley forests",
+          "No wildlife conservation statutes existed in ancient China even on paper"
+        ],
+        "explanation": "Sanft's work reveals conservationist intent in Qin and Western Han seasonal laws, yet Elvin shows that philosophical reverence and laws alike lost out to power and profit.",
+        "option_notes": [
+          "Elephant retreat in southern China continued through the Song and Ming eras (1050–1450 CE).",
+          null,
+          "Yangzi valley forests were cleared and elephants pushed further south by the sixth century CE.",
+          "Qin and Western Han statutes did prohibit hunting and timber felling during spring and summer."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-11-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did elephant use among non-Han peoples in southern China differ from late-imperial Han practice?",
+        "options": [
+          "Non-Han peoples in Yunnan exterminated elephants earlier than Han farmers to plant rice",
+          "Han farmers plowed with elephants on the Yellow River while southerners ran zoos",
+          "Southerners plowed with and rode elephants in war, while the Ming kept palace guards",
+          "The Ming imported war elephants from northern China to defend the Great Wall"
+        ],
+        "explanation": "Tai Manshi peoples plowed with elephants and burned their dung, and Bai-yi forces in Yunnan fought with war elephants in 1388; late-imperial China kept them mostly as palace honor guards.",
+        "option_notes": [
+          "On the contrary, non-Han peoples in the southwest maintained live elephant use longest.",
+          "Plowing with elephants was recorded among the Tai Manshi in the Far South during Tang times.",
+          null,
+          "Ming cavalry actually fought and neutralized Bai-yi war elephants in the southwest before closing the capture guard."
+        ]
+      }
+    }
+  ]
+}
