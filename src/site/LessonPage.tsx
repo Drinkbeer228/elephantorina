@@ -266,7 +266,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
         if (leaveTo) { setLeaveTo(null); return; }
         return;
       }
-      if (leaveTo || (showTheory && window.innerWidth < 960)) return;
+      if (leaveTo || showTheory) return;
       if (inRetryIntro) {
         if (e.key === 'Enter') { e.preventDefault(); next(); }
         return;

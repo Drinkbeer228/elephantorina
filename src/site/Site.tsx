@@ -77,7 +77,6 @@ export function Site() {
   }
 
   const isPath = route.page === 'home' || route.page === 'course';
-  const wide = !isPath && route.page !== 'demo-sort';
   const settingsActive = route.page === 'settings';
 
   return (
@@ -98,26 +97,15 @@ export function Site() {
         })}
         <a
           href={href.settings}
-          className={`tab tab-mobile-only${settingsActive ? ' on' : ''}`}
+          className={`tab${settingsActive ? ' on' : ''}`}
           aria-current={settingsActive ? 'page' : undefined}
           data-testid="tabbar-settings"
         >
           <IconSettings size={24} /><span>{t('tab.settings')}</span>
         </a>
-        <div className="side-tools">
-          <a
-            href={href.settings}
-            className={`side-settings${settingsActive ? ' on' : ''}`}
-            aria-current={settingsActive ? 'page' : undefined}
-            data-testid="sidebar-settings"
-          >
-            <IconSettings size={18} />
-            <span>{t('tab.settings')}</span>
-          </a>
-        </div>
       </nav>
       <div className="main">
-        <div className={`content${wide ? ' wide' : ''}${isPath ? ' path-flush' : ''}`}>
+        <div className={`content${isPath ? ' path-flush' : ''}`}>
           <div className="page-fade" key={pageKey}>{page}</div>
         </div>
       </div>
