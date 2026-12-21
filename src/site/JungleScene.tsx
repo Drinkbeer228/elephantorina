@@ -42,6 +42,41 @@ export interface JungleSceneProps {
   terminusY?: number;
 }
 
+/** Deterministic 0..1 pseudo-random from an integer seed (mirrors jungleLayout's PRNG). */
+function ambRand(seed: number): number {
+  const s = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+  return s - Math.floor(s);
+}
+
+interface AmbienceCloud { x: number; y: number; s: number; drift: number; dur: number; delay: number }
+interface AmbienceBird { x: number; y: number; s: number; dur: number; delay: number; glide: number }
+
+/** Soft drifting cumulus puffs — pure decoration, never intercepts touches. */
+function AmbienceCloud({ c }: { c: AmbienceCloud }) {
+  return (
+    <g className="jf-cloud" style={{ animationDuration: `${c.dur}s`, animationDelay: `-${c.delay}s` }} transform={`translate(${c.x}, ${c.y}) scale(${c.s})`}>
+      <ellipse cx="0" cy="0" rx="34" ry="11" className="jf-cloud-puff" />
+      <ellipse cx="-16" cy="-4" rx="15" ry="9" className="jf-cloud-puff" />
+      <ellipse cx="4" cy="-8" rx="19" ry="11" className="jf-cloud-puff" />
+      <ellipse cx="20" cy="-3" rx="13" ry="8" className="jf-cloud-puff" />
+      <ellipse cx="0" cy="4" rx="30" ry="7" className="jf-cloud-base" />
+    </g>
+  );
+}
+
+/** Tiny gliding bird flock chevrons crossing the open sky. */
+function AmbienceBirds({ b }: { b: AmbienceBird }) {
+  return (
+    <g className="jf-birds" style={{ animationDuration: `${b.dur}s`, animationDelay: `-${b.delay}s`, ['--bird-glide' as string]: `${b.glide}px` }}>
+      <g transform={`translate(${b.x}, ${b.y}) scale(${b.s})`}>
+        <path d="M0 0 Q4 -4 8 0 Q4 -2 0 0 Z" className="jf-bird" />
+        <path d="M12 5 Q16 1 20 5 Q16 3 12 5 Z" className="jf-bird" />
+        <path d="M-9 6 Q-5 2 -1 6 Q-5 4 -9 6 Z" className="jf-bird" />
+      </g>
+    </g>
+  );
+}
+
 /** Arched wooden plank footbridge with stone approaches, handrails, and hanging vines. */
 function CrossingBridge({ crossing, compact }: { crossing: RiverCrossing; compact: boolean }) {
   // Keep bridge upright (arch always curves upward) with gentle natural tilt toward target bank
@@ -571,6 +606,42 @@ export function JungleScene({
         : [],
     [isSavanna, savannaLife, height],
   );
+
+  // Deterministic ambient sky life: drifting clouds, gliding birds, mist density at the transition seam.
+  const ambience = useMemo(() => {
+    const seedBase = slug.length * 31 + Math.round(width) + height;
+    const clouds: AmbienceCloud[] = [];
+    const cloudCount = isSavanna ? 4 : 3;
+    for (let i = 0; i < cloudCount; i++) {
+      const r1 = ambRand(seedBase + i * 7);
+      const r2 = ambRand(seedBase + i * 7 + 1);
+      const r3 = ambRand(seedBase + i * 7 + 2);
+      clouds.push({
+        x: Math.round(width * (0.08 + 0.8 * r1)),
+        y: Math.round(46 + 130 * r2),
+        s: 0.7 + 0.75 * r3,
+        drift: Math.round(24 + 30 * r1),
+        dur: Math.round((34 + 26 * r2) * 10) / 10,
+        delay: Math.round((r3 * 40) * 10) / 10,
+      });
+    }
+    const birds: AmbienceBird[] = [];
+    const birdCount = isSavanna ? 3 : 2;
+    for (let i = 0; i < birdCount; i++) {
+      const r1 = ambRand(seedBase + 53 + i * 5);
+      const r2 = ambRand(seedBase + 53 + i * 5 + 1);
+      const r3 = ambRand(seedBase + 53 + i * 5 + 2);
+      birds.push({
+        x: Math.round(width * (0.12 + 0.7 * r1)),
+        y: Math.round(70 + 120 * r2),
+        s: 0.85 + 0.5 * r3,
+        dur: Math.round((30 + 20 * r2) * 10) / 10,
+        delay: Math.round(r3 * 36 * 10) / 10,
+        glide: Math.round(10 + 14 * r1),
+      });
+    }
+    return { clouds, birds };
+  }, [slug, width, height, isSavanna]);
 
   if (!scene) return null;
 
