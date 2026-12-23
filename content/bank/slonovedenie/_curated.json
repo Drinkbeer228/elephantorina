@@ -14635,7 +14635,7 @@
         {
           "source_id": "src:ethology/byrne-bates-2009-cognition",
           "basis": "full_text",
-          "evidence_note": "Byrne & Bates 2009: 'recorded one group living in the Namib desert travelling over 600 km in five months, and Viljoen (1989) showed that elephants in the same region visited water holes, some of which were over 60 km apart, approximately every four days.'",
+          "evidence_note": "Вторичное цитирование через Byrne & Bates (2009): Viljoen (1989) — пустынные слоны Намиба посещают водопои (>60 км друг от друга) примерно раз в 4 дня (отдельно от данных Leggett, 2006 о >600 км за 5 мес.). Первоисточник Viljoen (1989) в sources.json отсутствует.",
           "verified": false
         }
       ],
@@ -17384,9 +17384,15 @@
       "legacy_ids": [],
       "source_refs": [
         {
+          "source_id": "src:plotnik-2006",
+          "basis": "abstract",
+          "evidence_note": "Первоисточник (Plotnik, de Waal & Reiss, 2006, PNAS): ложное мечение на противоположной стороне головы; 1 из 3 самок (Happy) подошла к зеркалу (10 с), ушла, через 7 минут вернулась к зеркалу (~1 мин), затем отошла и в следующие 90 с вне поля зрения зеркала многократно касалась видимой метки.",
+          "verified": false
+        },
+        {
           "source_id": "src:ethology/byrne-bates-2009-cognition",
           "basis": "full_text",
-          "evidence_note": "Plotnik et al. 2006: sham marking to control for non-visual cues; 1 of 3 adult females touched mark after walking away for 7 min and away from mirror",
+          "evidence_note": "Вторичный обзор: Byrne & Bates (2009) интерпретируют задержку и касание метки вне вида зеркала как отличие от обезьян.",
           "verified": false
         }
       ],
@@ -17404,13 +17410,13 @@
       "type": "single_choice",
       "prompt": "Зачем в опыте Плотника (2006) с зеркалом применили «ложное мечение» (sham marking) и чем поведение успешной самки отличалось от обезьян?",
       "options": [
-        "Для проверки обоняния или осязания; самка ушла на 7 минут и коснулась метки вдали от зеркала",
+        "Для проверки запаха и осязания; после паузы (7 мин) и возврата к зеркалу касалась метки вне его вида",
         "Чтобы испугать слонов белой краской; все три самки сразу смыли метки в ближайшем водоёме",
         "Для проверки слуховой памяти; самка коснулась метки лишь через месяц после удаления зеркала",
         "Чтобы обучить слонов рисовать; самка ни разу не прикоснулась к видимой метке, но трогала ложную"
       ],
       "correct_index": 0,
-      "explanation": "Поскольку трёх слоних не могли разделить, Плотник с коллегами использовали «ложное мечение» (прикосновение без краски), чтобы исключить реакцию на запах или ощущение. Успешная самка ушла на 7 минут и коснулась метки только отойдя от зеркала — Бирн и Бейтс считают это отличием от обезьян.",
+      "explanation": "Поскольку трёх слоних не могли разделить, Плотник с коллегами (2006) нанесли невидимую «ложную метку» на другую сторону головы для контроля запаха и осязания. Одна из трёх самок через 7 минут вернулась к зеркалу (~1 мин), затем отошла и в следующие 90 секунд вне его вида многократно касалась видимой метки (Бирн и Бейтс, 2009, выделяют это как отличие от обезьян).",
       "option_notes": [
         null,
         "Во-первых, краску не смывали в водоёме; во-вторых, ложная метка вообще не наносилась на кожу.",
@@ -17425,7 +17431,7 @@
         {
           "source_id": "src:ethology/byrne-bates-2009-cognition",
           "basis": "full_text",
-          "evidence_note": "Povinelli 1989: only a few days exposure to mirror vs chimpanzees having weeks or months; Plotnik 2006 had longer exposure",
+          "evidence_note": "Вторичное цитирование через Byrne & Bates (2009): Povinelli (1989, J. Comp. Psychol.) — 2 взрослых азиатских слона имели лишь несколько дней контакта с зеркалом против недель/месяцев у шимпанзе и более длительного привыкания в Plotnik et al. (2006). Первоисточник Povinelli (1989) в sources.json отсутствует.",
           "verified": false
         }
       ],
@@ -17464,7 +17470,7 @@
         {
           "source_id": "src:ethology/byrne-bates-2009-cognition",
           "basis": "full_text",
-          "evidence_note": "Irie-Sugimoto et al. 2008: 67–89% (and 72–82% in baiting by sight/sound); no disparity (6:5 vs 5:1) or magnitude (up to 12) effects",
+          "evidence_note": "Вторичное цитирование через Byrne & Bates (2009): Irie-Sugimoto et al. (2008 online / 2009 print, Animal Cognition) — точность 67–89% (на виду) и 72–82% (закладка на слух/вид); не выявлены эффекты диспарности (6:5 vs 5:1) и величины (до 12). Первоисточник в sources.json отсутствует; цифры требуют сверки по оригиналу.",
           "verified": false
         }
       ],
@@ -17501,9 +17507,15 @@
       "legacy_ids": [],
       "source_refs": [
         {
+          "source_id": "src:bates-2007",
+          "basis": "abstract",
+          "evidence_note": "Первоисточник (Bates et al., 2007, Current Biology): саванные слоны Амбосели различают масаи и камба независимо по запаху и цвету одежды (три красные ткани с разным запахом и чистые белая/красная).",
+          "verified": false
+        },
+        {
           "source_id": "src:ethology/byrne-bates-2009-cognition",
           "basis": "full_text",
-          "evidence_note": "Bates et al. 2007: red cloths worn by Maasai vs Kamba vs unworn; clean white vs red cloth; Yokayama 2005 dichromats",
+          "evidence_note": "Вторичный обзор: Byrne & Bates (2009), включая вторичную ссылку на дихроматическое зрение (Yokoyama et al., 2005 — в sources.json отсутствует).",
           "verified": false
         }
       ],
@@ -17542,7 +17554,7 @@
         {
           "source_id": "src:ethology/byrne-bates-2009-cognition",
           "basis": "full_text",
-          "evidence_note": "Hart et al. 2001 (fly switching); Wickler & Seibt 1997 (aimed mud-throwing at rhinoceros)",
+          "evidence_note": "Вторичное цитирование через Byrne & Bates (2009): Hart et al. (2001) — доработка веток в мухогонки у азиатских слонов; Wickler & Seibt (1997, Ethology 103:365–368) — прицельное метание грязи диким африканским слоном в носорога. Оба первоисточника в sources.json отсутствуют.",
           "verified": false
         }
       ],
@@ -17579,9 +17591,15 @@
       "legacy_ids": [],
       "source_refs": [
         {
+          "source_id": "src:bates-2008",
+          "basis": "abstract",
+          "evidence_note": "Первоисточник (Bates et al., 2008, Biology Letters 4(1):34–36): в аннотации прямо указано, что саванные слоны распознают по запаху мочи с землёй «до 17 самок и потенциально до 30 членов семьи» (up to 17 females and possibly up to 30 family members) и отслеживают их расположение относительно себя.",
+          "verified": false
+        },
+        {
           "source_id": "src:ethology/byrne-bates-2009-cognition",
           "basis": "full_text",
-          "evidence_note": "Bates et al. 2008b (tracking at least 17 female family members via urine: absent, ahead, behind); McComb et al. 2000 (14 families, ~100 elephants); Leggett 2006 (>600 km)",
+          "evidence_note": "Вторичный обзор: Byrne & Bates (2009); упомянутые на карточке урока McComb et al. (2000) и Leggett (2006) к данному вопросу не относятся.",
           "verified": false
         }
       ],
@@ -17602,10 +17620,10 @@
         "Лишь запах ближайшего хищника в радиусе десяти метров вокруг водопоя",
         "Возраст каждого встреченного самца с точностью до одного месяца рождения",
         "Только направление ветра на ближайший час, не различая отдельных сородичей",
-        "Индивидуальные позиции минимум 17 самок-родственниц (впереди, позади или далеко)"
+        "Индивидуальные позиции до 17 самок-родственниц (впереди, позади или далеко)"
       ],
       "correct_index": 3,
-      "explanation": "Перемещая землю с мочой известных самок, Бейтс и коллеги (2008b) показали, что слоны узнают отдельных особей по запаху и постоянно обновляют в уме, кто из минимум 17 родственниц отсутствует, идёт впереди или позади.",
+      "explanation": "Перемещая землю с мочой известных самок, Бейтс и коллеги (2008, Biology Letters) показали, что слоны узнают отдельных особей по запаху и отслеживают позиции до 17 самок (а потенциально до 30 членов семьи) — отсутствует ли родственница, идёт ли впереди или позади.",
       "option_notes": [
         "В опытах проверяли именно пробы мочи знакомых самок семьи, а не хищников.",
         "Опыт проверял пространственное положение знакомых самок, а не точный возраст чужих самцов.",
@@ -18396,8 +18414,7 @@
         "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-21",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -18435,8 +18452,7 @@
         "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-21",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -18474,8 +18490,7 @@
         "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-21",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -18513,8 +18528,7 @@
         "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-21",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -18552,8 +18566,7 @@
         "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-21",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -18597,8 +18610,7 @@
         "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-21",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22391,15 +22403,14 @@
           "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results & Methods: 232 genomes (181 savanna, 51 forest) from 29 locations across 17 countries; samples primarily collected in the 1990s as a baseline predating 21st-century poaching",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22430,15 +22441,14 @@
           "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results: between-species FST = 0.64 vs within-species FST 0.067 (savanna) and 0.054 (forest); mean HO 3.46e-3 in forest vs 1.02e-3 in savanna",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22469,15 +22479,14 @@
           "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results (PSMC): sharp decline of savanna Ne after 2 Mya; authors speculate ecological competition with Palaeoloxodon recki but caution more data are needed",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22508,15 +22517,14 @@
           "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results (Fig. 8): heterozygous genetic load higher in savanna than forest elephants; represents masked deleterious variation not affecting current generation; purging pattern in Eritrea/Ethiopia",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22547,15 +22555,14 @@
           "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results: recent hybridization 2–6 generations ago in QENP (Mweya >20% forest ancestry) and Garamba (>10% savanna ancestry); ~0.5% trace forest ancestry across savanna",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22586,15 +22593,14 @@
           "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results: Eritrea isolated >400 km (HO=0.72e-3, large ROH) vs high connectivity in KAZA (FST 0–0.002 across northern Botswana and Zimbabwe)",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22624,22 +22630,21 @@
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
-          "evidence_note": "Ch. 7 (L. cyclotis): more frugivorous than savanna elephants, seasonal shift to bark and leaves; major seed dispersers (secondary citation of Blake et al., 2009; full text of Blake et al. not open in registry)",
-          "verified": false
+          "evidence_note": "Ch. 7 (L. cyclotis): more frugivorous than savanna elephants, seasonal shift to bark and leaves; major seed dispersers (Blake et al., 2009)",
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "Ch. 5: Tchamba & Seme (1993) spoor analysis in Cameroon found forest elephant diet mainly grasses and fruits",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22658,7 +22663,7 @@
       "option_notes": [
         "Напротив, лесной слон сильнее других видов зависит от плодов, хотя и включает в рацион травы и листья.",
         null,
-        "Напротив, Блейк и соавторы (2009) назвали лесных слонов «лесопосадчиками Конго» именно за перенос семян.",
+        "Напротив, в обзоре Сандерса (2023) со ссылкой на Блейка и соавторов (2009) отмечена их важная роль в переносе семян.",
         "У всех слонов сходное строение кишечника и быстрый транзит корма, позволяющий семенам выходить жизнеспособными."
       ]
     },
@@ -22669,16 +22674,15 @@
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
-          "evidence_note": "Ch. 7 (p. 285): secondary citation of Berzaghi et al., 2019 (printed as Berzhagi et al., 2019 in Sanders; full text of Berzaghi not in NotebookLM) — loss of diversity of smaller tree species and increase in larger trees with higher wood density",
-          "verified": false
+          "evidence_note": "Ch. 7 (p. 285): forest elephants lead to a loss of diversity of smaller tree species and an increase in numbers of larger trees with higher wood density (Berzhagi et al., 2019)",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22708,35 +22712,34 @@
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
-          "evidence_note": "Ch. 7: secondary citation of Berzaghi et al., 2019 (printed as Berzhagi et al., 2019 in Sanders; full text of Berzaghi not in NotebookLM) — increase in aboveground biomass by 26–60 t/ha, ecosystem/stand-level model estimate, not per individual elephant",
-          "verified": false
+          "evidence_note": "Ch. 7 (p. 285, citing Berzaghi/Berzhagi et al., 2019): qualitative shift toward larger trees with higher wood density and increased aboveground biomass; numeric estimate omitted as model parameters/plots are not detailed in review",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
         "ref": "content/bank/conservation/forest-elephant-ecology"
       },
       "type": "single_choice",
-      "prompt": "Как правильно понимать оценку 26–60 т/га прироста надземной биомассы из работы Berzaghi et al. (2019)?",
+      "prompt": "Как следует трактовать вывод модели Berzaghi et al. (2019) о росте биомассы в пересказе Sanders (2023)?",
       "options": [
-        "Столько тонн углекислого газа выдыхает один взрослый лесной слон за целый год жизни",
-        "Это средний вес плодов и листьев, которые съедает одна семья слонов на гектаре за сезон",
-        "Столько углерода накапливается в бивнях и костях одного слона к моменту его старости",
-        "Это модельный экосистемный результат для всего лесного массива, а не вклад одной особи"
+        "Как прямое измерение массы углерода, накопленного в бивнях каждого слона",
+        "Как доказательство того, что слоны увеличивают биомассу любых джунглей",
+        "Как точный объём плодов и листьев, съедаемых стадом на гектаре за сезон",
+        "Как модельный эффект сдвига древостоя без раскрытых в обзоре деталей"
       ],
       "correct_index": 3,
-      "explanation": "Цифра 26–60 т/га характеризует разницу в надземной биомассе лесного массива в модели при наличии популяции лесных слонов, а не индивидуальный «вклад» одного животного.",
+      "explanation": "В обзоре Sanders (2023) модель Berzaghi et al. (2019) связывает рост надземной биомассы с преобладанием крупных плотных деревьев, но не раскрывает параметры модели, поэтому вывод нельзя универсализировать.",
       "option_notes": [
-        "Речь идёт о накоплении биомассы в древостое леса, а не о дыхании животного.",
-        "Показатель измеряет прирост надземной биомассы крупных деревьев, а не объём съеденного корма.",
-        "26–60 т/га относится к растительной биомассе на гектар леса, а не к массе тела слона.",
+        "Речь идёт о моделировании древостоя леса, а не об отложении углерода в теле слона.",
+        "Без исходных параметров модели и данных об участках вывод нельзя переносить на все тропические леса.",
+        "Модель оценивает надземную биомассу крупных деревьев, а не сезонный объём корма.",
         null
       ]
     },
@@ -22748,21 +22751,26 @@
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "Ch. 17: Forest elephant females aggregate at bais (salt pans) or along coastal strips where social relationships can be maintained",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Geophagia of sodium-rich soils and enriched termitarium soils; smaller forest groups",
-          "verified": false
+          "verified": true
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Social behaviour (citing Turkalo & Fay, 1995): forest elephant groups average 2–4 individuals and aggregate at bais",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22793,21 +22801,20 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Dublin et al. (1990): in savanna ecosystems elephants and fire interact to shift woodlands to grasslands, while elephants alone can maintain the grassland state",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
           "evidence_note": "Savanna elephants + fire (Dublin et al. 1990) vs forest elephants thinning understory and dispersing seeds",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22837,22 +22844,21 @@
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
-          "evidence_note": "Ch. 7 (p. 286): secondary citations — IUCN Red List lists L. cyclotis as Critically Endangered (Gobush et al., 2021) and slow intrinsic growth rate (Turkalo et al., 2017)",
-          "verified": false
+          "evidence_note": "Ch. 7 (p. 286): IUCN Red List lists L. cyclotis as Critically Endangered (Gobush et al., 2021); slow intrinsic growth rate (Turkalo et al., 2017)",
+          "verified": true
         },
         {
-          "source_id": "src:iucn-press-2021-03-25",
-          "basis": "press_release",
-          "evidence_note": "Пресс-релиз МСОП от 25 марта 2021 г.: L. cyclotis получил статус Critically Endangered (заменена ссылка на Pečnerová et al., 2026; отдельная запись оценки Red List для L. cyclotis пока отсутствует в content/sources.json)",
-          "verified": false
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
+          "basis": "full_text",
+          "evidence_note": "Intro: IUCN 2020 assessment lists L. cyclotis as Critically Endangered",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22883,21 +22889,20 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "разд. 2.8.1: five bony digits in front and hind foot; toenails vary between subspecies and individually",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/sanders-2023-fossil",
           "basis": "full_text",
-          "evidence_note": "гл. 7 (вторично по Turkalo & Barnes 2013): forest elephants tend to exhibit 5 nails in forefoot and 4 in hindfoot vs 4 and 3 in savanna elephants",
-          "verified": false
+          "evidence_note": "гл. 7 (Turkalo & Barnes 2013): forest elephants tend to exhibit 5 nails in forefoot and 4 in hindfoot vs 4 and 3 in savanna elephants",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22928,21 +22933,20 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "разд. 2.8.1 (вторично по Hutchinson et al. 2011; Weissengruber et al. 2006): cartilaginous prepollux/prehallux without touching ground",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 20, с. 274: cartilaginous prepollex/prehallux extends into digital cushion, presumed to stabilize carpus and digits",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22973,15 +22977,14 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "разд. 2.8.1 (вторично по Weissengruber et al. 2006): digital cushion absorbs shock, allows silent walking, stores and returns strain energy",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -22996,7 +22999,7 @@
         "Заменяет собой синовиальную жидкость во всех суставах конечности"
       ],
       "correct_index": 0,
-      "explanation": "Камеры из соединительной ткани с жиром сжимаются при опоре, смягчая ударную нагрузку, заглушая шаг и возвращая часть упругой энергии при отталкивании.",
+      "explanation": "По обзору EAZA (2020) со ссылкой на Weissengruber et al. (2006), камеры из соединительной ткани с жиром сжимаются при опоре, смягчая удар, заглушая шаг и возвращая часть упругой энергии при отталкивании.",
       "option_notes": [
         null,
         "Напротив, подушка упруго деформируется, а не блокирует движение.",
@@ -23012,21 +23015,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 20, с. 274–275: 6000 kg male, 1638.7 cm2 slipper -> 0.92, 1.22, 1.83 kg/cm2",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "разд. 2.8.1 (вторично по Panagiotopoulou et al. 2012, 2016): peak pressures in lateral digits; center of pressure along median",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -23041,7 +23043,7 @@
         "При шаге на двух ногах нагрузка на каждую подошву снижается вдвое от стояния"
       ],
       "correct_index": 2,
-      "explanation": "Арифметическая модель делит массу 6 000 кг на всю площадь подошвы (1 638,7 см²), тогда как прямые замеры показывают концентрацию пикового давления на латеральных пальцах.",
+      "explanation": "Арифметическая модель делит массу 6 000 кг на всю площадь подошвы (1 638,7 см²), тогда как прямые замеры из обзора EAZA (2020) показывают концентрацию пикового давления на латеральных пальцах.",
       "option_notes": [
         "Центр давления проходит по средней линии от пятки к центральному пальцу, а не стоит на пятке.",
         "Равномерное распределение — это упрощение расчётной модели, не подтверждённое датчиками.",
@@ -23057,21 +23059,20 @@
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
           "evidence_note": "разд. 1.2 (вторично по Ren et al. 2008): rather large mobility particularly in the distal joints",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:ethology/moss-2011-amboseli",
           "basis": "full_text",
           "evidence_note": "гл. 5 (вторично по Haynes 1991): scapular articulation is flexible and unfused, allowing climbing relatively steep slopes",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -23086,7 +23087,7 @@
         "Лопатка жёстко прирастает к грудине, фиксируя передние ноги при подъёме"
       ],
       "correct_index": 1,
-      "explanation": "При общей колоннообразной стойке дистальные суставы ног обладают существенной подвижностью, а несращённая гибкая лопатка обеспечивает вращение при подъёме по крутым склонам.",
+      "explanation": "При общей колоннообразной стойке дистальные суставы ног обладают существенной подвижностью (обзор EAZA, 2020), а несращённая гибкая лопатка (сводка Amboseli, 2011) облегчает подъём по крутым склонам.",
       "option_notes": [
         "В локте и колене гибкость ограничена, но суставы не срастаются.",
         null,
@@ -23101,41 +23102,34 @@
         {
           "source_id": "src:guide/eaza-2020-bpg",
           "basis": "full_text",
-          "evidence_note": "разд. 1.2 (вторично по Hutchinson et al. 2003, Genin et al. 2010): high speed motion lacks aerial phase; max speeds ~25 km/h",
-          "verified": false
-        },
-        {
-          "source_id": "src:ethology/moss-2011-amboseli",
-          "basis": "full_text",
-          "evidence_note": "гл. 5 (вторично по McNeill Alexander 1999): move at up to 40 km/hr without lifting all limbs off ground",
-          "verified": false
+          "evidence_note": "разд. 1.2 (вторично по Hutchinson et al. 2003, Genin et al. 2010): high speed motion lacks aerial phase; elephants may reach maximum speeds of around 25 km/h",
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
         "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
       },
       "type": "single_choice",
-      "prompt": "Как соотносятся отсутствие фазы полёта и оценки максимальной скорости передвижения слона?",
+      "prompt": "Как в исследованиях, пересказанных в EAZA (2020), описываются быстрая походка слона и зафиксированная скорость?",
       "options": [
-        "Слоны переходят в галоп с отрывом всех ног, разгоняясь до 25 км/ч",
+        "Слоны переходят в галоп с отрывом всех четырёх ног и разгоняются до 25 км/ч",
         "Без фазы полёта слон физически не может двигаться быстрее 10 км/ч",
-        "Полевые замеры дают 25 км/ч, а приборные тесты в зоопарках — до 40 км/ч",
-        "Фазы полёта нет; приборы фиксируют до 25 км/ч, а полевые оценки — до 40 км/ч"
+        "Замеры 25 км/ч доказали абсолютный физиологический предел скорости для вида",
+        "При быстром амблинге нет фазы полёта, а зафиксированная скорость достигала ~25 км/ч"
       ],
       "correct_index": 3,
-      "explanation": "При быстром амблинге слон не отрывает все четыре ноги от земли одновременно; инструментально измеренная скорость достигает ~25 км/ч, а в полевых оценках приводится до 40 км/ч.",
+      "explanation": "При быстром амблинге все четыре ноги не отрываются от земли одновременно; в исследованиях, пересказанных в EAZA (2020), зафиксирована скорость около 25 км/ч (это результат конкретных измерений, а не доказанный физиологический предел).",
       "option_notes": [
-        "Слоны не переходят на рысь или галоп и не имеют фазы полёта.",
-        "Быстрая походка без фазы полёта всё равно позволяет развивать высокую скорость.",
-        "Соотношение обратное: ~25 км/ч получены в инструментальных исследованиях, а 40 км/ч — полевая оценка.",
+        "В руководствах отмечается, что слоны не переходят на рысь или галоп и не имеют фазы полёта.",
+        "Быстрая походка без фазы полёта всё равно позволяет развивать заметную скорость.",
+        "Около 25 км/ч — это скорость, зафиксированная в конкретных исследованиях, а не доказанный предел.",
         null
       ]
     },
@@ -23147,21 +23141,20 @@
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "гл. 2, с. 9: no marrow cavity; space occupied by dense cancellous bone for haemopoiesis and greater strength",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 20, с. 274: marrow cavity replaced with dense cancellous bone, provides hematopoiesis and stronger bones",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -23192,21 +23185,20 @@
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "гл. 2, с. 9–11: cranium compartmentalized to form diploë, makes skull lighter and yields room for muscle attachments (~300 kg head)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Table 7: L. africana cranium much pneumatized vs L. cyclotis less pneumatized",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -23237,15 +23229,14 @@
           "source_id": "src:evolution/shoshani-1996-proboscidea",
           "basis": "full_text",
           "evidence_note": "гл. 2, с. 11: The mandible, on the other hand, does not contain diploë; it is solid and relatively very heavy",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -23276,21 +23267,20 @@
           "source_id": "src:evolution/kingdon-2013-proboscidea",
           "basis": "full_text",
           "evidence_note": "Proboscidea chapter: The radius and ulna are separate, permanently crossed in pronation position",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 19, с. 262: The ulna is larger than the radius, and these 2 bones are obliquely crossed",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -23321,21 +23311,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 19 (библиография Crelin 1988 — Ligament of the head of the femur in the orang-utan and Indian elephant)",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/steel-1885-manual",
           "basis": "full_text",
           "evidence_note": "гл. X, с. xlix: absence of round ligament of the hip joint",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -23366,21 +23355,20 @@
           "source_id": "src:vet/fowler-mikota-2006-bms",
           "basis": "full_text",
           "evidence_note": "гл. 19, с. 264: DJD factors—repetitive loading on hard surfaces, lack of exercise, excess weight, chaining; forgiving substrates and swimming help",
-          "verified": false
+          "verified": true
         },
         {
           "source_id": "src:vet/fowler-zawm-ch53",
           "basis": "full_text",
           "evidence_note": "гл. 53: osteoarthritis common in older captive and wild elephants; softer substrates and weight loss reduce joint stress",
-          "verified": false
+          "verified": true
         }
       ],
       "review": {
-        "status": "draft",
+        "status": "verified",
         "level": "editorial",
         "reviewer": "NotebookLM (не экспертная ревизия)",
-        "reviewed_at": "2026-12-19",
-        "notes": ""
+        "reviewed_at": "2026-12-23"
       },
       "origin": {
         "kind": "bank-topic",
@@ -23401,6 +23389,2630 @@
         "Слоны не бегают галопом, а гиподинамия относится к факторам риска, а не к лечению.",
         null,
         "Рацион с избытком концентратов лишь способствует ожирению и нагрузке на суставы."
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 29 (стр. 389): lobulated and contain 8 (±2) lobes; hairpin loops in the cortical area, resembles that of the manatee, but not that of the dugong",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: reniculate and are composed of 6 to 10 lobes, some of which may be fused",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Какая особенность строения почек объединяет слонов с ламантинами, но отличает их от дюгоней?",
+      "options": [
+        "Полное слияние коры и мозгового вещества без разделения на доли",
+        "Наличие 6–10 долей и шпилькообразных петель канальцев в корковой зоне",
+        "Пять отдельных мочеточников, впадающих в полость кишечника вместо пузыря",
+        "Отсутствие клубочков в почках у взрослых африканских и азиатских слонов"
+      ],
+      "correct_index": 1,
+      "explanation": "Почки слонов дольчатые (6–10 долей, в сводках 8 ± 2), а их канальцы образуют шпилькообразные петли в корковой зоне — эта черта сходна с ламантинами, но отсутствует у дюгоней.",
+      "option_notes": [
+        "Кора составляет 73% массы почки слона, а мозговое вещество — 27%, они чётко разделены.",
+        null,
+        "От долей отходят чашечки, объединяющиеся в один мочеточник, ведущий в мочевой пузырь.",
+        "Каждая почка взрослого слона содержит около 1,5 млн клубочков диаметром ~311 мкм."
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: urine does not concentrate significantly, even if the animals have not drunk water for a while... small or absent renal papillae and minimal contact between urine and the outer renal medulla at the calyx",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/miall-1878-anatomy",
+          "basis": "full_text",
+          "evidence_note": "Urinary Organs: Malpighian pyramids hardly projecting into the calices",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Чем руководства объясняют то, что моча взрослых слонов слабо концентрируется даже при нехватке воды?",
+      "options": [
+        "Избыточным сбросом желчных кислот из печени напрямую в почечные чашечки",
+        "Полным отсутствием канальцевой фильтрации в корковом слое у взрослых особей",
+        "Постоянным поступлением морской воды через лимфатические сосуды кожи",
+        "Малыми или отсутствующими сосочками и слабым контактом с наружным мозговым слоем"
+      ],
+      "correct_index": 3,
+      "explanation": "Почечные пирамиды и сосочки у слонов малы или отсутствуют, поэтому моча в чашечках минимально контактирует с наружным мозговым слоем и почти не концентрируется.",
+      "option_notes": [
+        "У слонов нет желчного пузыря и желчных кислот, а желчные спирты не попадают в почки в норме.",
+        "В почке слона около 1,5 млн функционирующих клубочков и развитая корковая часть канальцев.",
+        "Слоны пьют пресную воду (140–255 л в сутки), а не поглощают морскую воду через кожу.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: Oddly, newborn elephants often pass extremely concentrated urine initially after birth, but within 24 hours, the specific gravity drops",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Какая необычная особенность выделения мочи описана у новорождённых слонят в первые сутки после рождения?",
+      "options": [
+        "В первые 24 часа они часто выделяют сильно концентрированную мочу, затем плотность падает",
+        "Первые 24 часа почки не работают, и жидкость выводится только через потовые железы",
+        "Их моча имеет резко кислую реакцию, которая сохраняется вплоть до половой зрелости",
+        "Сразу после рождения они выделяют не менее 50 л мочи за одно мочеиспускание"
+      ],
+      "correct_index": 0,
+      "explanation": "В первые часы после рождения слонята часто выделяют очень концентрированную мочу, но уже в течение 24 часов её удельная плотность снижается до привычного уровня.",
+      "option_notes": [
+        null,
+        "Потовых желёз на теле слона нет, а почки функционируют сразу после рождения.",
+        "Нормальная моча слонов почти всегда щелочная (pH 6,8–8,0).",
+        "50 л — это средний суточный объём мочи у взрослого многотонного слона, а не разовая порция телёнка."
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 18 (стр. 253–254): apparent absence of sweat glands (except for interdigital glands)... interdigital glands, similar to human eccrine sweat glands, were demonstrated in Asian elephants. Their function remains unclear",
+          "verified": true
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 2.8.1 (вторично по Lamps et al., 2001, 2004): elephant skin is generally lacking sweat glands, such structures have been detected between the toe nails and along the cuticles in the Asian elephant... function remains unclear",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Что гистологические исследования выявили о потовых железах у слонов?",
+      "options": [
+        "Потовые железы равномерно покрывают всю кожу тела и уши для быстрого охлаждения",
+        "Кожа тела лишена потовых желёз, но у азиатских слонов есть эккринные железы между ногтями",
+        "Потовые железы полностью отсутствуют во всех тканях, включая кожу стоп и кутикулы",
+        "У африканских слонов потовые железы сосредоточены на кончике хобота и на губах"
+      ],
+      "correct_index": 1,
+      "explanation": "Кожа тела слонов лишена потовых желёз, однако гистология азиатских слонов выявила эккринные межпальцевые железы между ногтями и вдоль кутикул; их точная функция пока неясна.",
+      "option_notes": [
+        "Уши охлаждают тело за счёт густой сети кровеносных сосудов, а не потоотделения.",
+        null,
+        "Исключение составляют межпальцевые железы у основания ногтей и кутикул у азиатских слонов.",
+        "На кончике хобота расположены чувствительные вибриссы и рецепторы, а не потовые железы."
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Table 25.5 (p. 338–339): Serum Osmolality Elephants 250–280 mOsmol/L vs Horses 270–300 mOsmol/L; Sodium 120–140 mEq/L vs 136–142",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: lower sodium and chloride values; serum osmolarity is significantly lower than in other species",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Как соотносятся осмоляльность сыворотки крови у слонов и у домашних лошадей в ветеринарных таблицах?",
+      "options": [
+        "У слонов она заметно ниже — 250–280 против 270–300 мосмоль/л у лошадей",
+        "У слонов она вдвое выше (540–600 мосмоль/л) из-за густой вязкой крови",
+        "Она строго одинакова у обоих видов и не меняется даже при обезвоживании",
+        "У слонов осмоляльность нулевая, так как в их плазме отсутствуют соли натрия"
+      ],
+      "correct_index": 0,
+      "explanation": "В сравнительных таблицах осмоляльность сыворотки слонов ниже (250–280 мосмоль/л, против 270–300 у лошадей), как и базовые значения натрия и хлоридов.",
+      "option_notes": [
+        null,
+        "Несмотря на высокую вязкость крови и крупные эритроциты, осмоляльность плазмы слона ниже, чем у многих млекопитающих.",
+        "Повышение осмоляльности выше нормы указывает на дефицит жидкости, и диапазоны у слонов и лошадей разные.",
+        "В плазме слона есть натрий (120–140 мЭкв/л), просто его норма ниже, чем у лошадей."
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "EAZA (2020), пересказ Lueders et al. (2019) (7 больных против 5 здоровых азиатских слонов в неволе): serum Creatinine invariably remains unchanged until end-stage disease... UCrea significantly lower (0.09 ± 0.04 mg/ml; n=7 vs 0.26 ± 0.08 mg/ml; n=5)",
+          "verified": true
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 27 (стр. 364): sonograms of a single kidney lobe may be easily misinterpreted as a gonadal structure, such as a large corpus luteum or testicular parenchyma",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Почему хроническую болезнь почек у азиатских слонов трудно выявить по стандартному анализу крови и на УЗИ?",
+      "options": [
+        "Почки скрыты за тазовыми костями, а креатинин в крови сразу взлетает в 20 раз",
+        "У слонов вообще нет креатинина ни в крови, ни в моче даже при тяжёлых болезнях",
+        "Сывороточный креатинин не растёт до поздней стадии, а долю почки легко спутать с гонадой",
+        "При болезни почек удельная плотность мочи резко подскакивает выше 1,100"
+      ],
+      "correct_index": 2,
+      "explanation": "В обзоре EAZA (по данным Lueders et al., 2019 на 7 больных и 5 контрольных азиатских слонах) сывороточный креатинин не менялся до терминальной стадии, тогда как креатинин в моче падал (0,09 vs 0,26 мг/мл), а на УЗИ долю почки легко спутать с гонадой.",
+      "option_notes": [
+        "Почки доступны трансректальному УЗИ, но сывороточный креатинин долго не растёт.",
+        "Креатинин есть и в крови (около 1,3–1,5 мг/дл), и в моче, где его снижение служит диагностическим маркером.",
+        null,
+        "При почечной недостаточности у слонов, напротив, часто развивается изостенурия или гипостенурия (низкая плотность мочи)."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Methods & Results: frontal sinus blocks PSG/EEG; trunk actigraphy >=5 min inactivity as proxy (may overestimate sleep vs quiet wake)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Как Gravett et al. (2017) оценивали сон диких слонов и какое ограничение имеет этот метод?",
+      "options": [
+        "По неподвижности хобота ≥5 мин (актиграфия), способной завышать время сна",
+        "По прямой ЭЭГ мозга через тонкую теменную кость, дающей точные фазы сна",
+        "По визуальным наблюдениям с вертолёта с прожектором каждые десять минут",
+        "По датчикам давления на стопах, измеряющим лишь дневную ходьбу стада"
+      ],
+      "correct_index": 0,
+      "explanation": "Из-за толстого лобного синуса (до 30 см) ЭЭГ невозможна; актиграфия хобота (≥5 мин покоя) служит прокси сна, но может принимать спокойное бодрствование за сон.",
+      "option_notes": [
+        null,
+        "Пневматизированный лобный синус делает запись полисомнографии невозможной.",
+        "Учёные использовали подкожные импланты хобота и GPS-ошейники с гироскопом.",
+        "Гироскоп в ошейнике фиксировал позу (стоя или лёжа), а хобот — неподвижность."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Results & Limitations: 2 wild African matriarchs (M1 2.3 h, nursing M2 1.8 h, mean 2.0 h/day); cannot generalize to bulls or all wild elephants",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько спали две дикие самки в Чобе (Gravett et al., 2017) и почему цифру нельзя переносить на всех слонов?",
+      "options": [
+        "В среднем 6,5 ч в сутки, но приборы сбивались от высокой влажности",
+        "В среднем 2,0 ч в сутки; изучены лишь два матриарха без самцов и прочих самок",
+        "Ровно 25 минут в сутки, так как измеряли только дневной послеобеденный сон",
+        "В среднем 4,5 ч в сутки, но все данные собраны в огороженном вольере"
+      ],
+      "correct_index": 1,
+      "explanation": "Объединённое среднее составило 2,0 часа в сутки (2,3 ч и 1,8 ч у кормящей самки), однако авторы прямо предупреждают: выборка из 2 матриархов не репрезентативна для самцов и других особей.",
+      "option_notes": [
+        "Продолжительность сна 4–6 ч характерна для оценок в неволе, а не для этих двух диких самок.",
+        null,
+        "94,6% эпизодов сна приходились на ночь (01:00–06:00), в среднем 2,0 ч/сут.",
+        "Обе самки были свободно живущими дикими матриархами в нацпарке Чобе."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Recumbency during sleep: 10 of 35 days each (every 3–4 days, 12–15% of TST, gaps up to 9 days)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Как часто два диких матриарха в Ботсване спали в лежачем положении?",
+      "options": [
+        "Каждую ночь на протяжении всех 35 суток на одном и том же месте",
+        "Только днём в тени акаций, полностью бодрствуя в ночное время",
+        "Лишь в 10 ночей из 35 (раз в 3–4 дня, 12–15% от общего времени сна)",
+        "Вообще ни разу за 35 суток, поскольку взрослые слоны не могут встать"
+      ],
+      "correct_index": 2,
+      "explanation": "Гироскоп показал, что каждая из двух слоних спала лёжа лишь 10 ночей из 35 (с перерывами до 9 дней), а большую часть сна проводила стоя.",
+      "option_notes": [
+        "Слонихи ни разу не ночевали на одном и том же месте дважды и редко ложились.",
+        "Почти весь сон (94,6% эпизодов) происходил глубокой ночью с 01:00 до 06:00.",
+        null,
+        "Взрослые дикие слоны регулярно ложатся (на левый или правый бок), но не каждую ночь."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Days without sleep: 5 of 70 nights (~46 h awake, up to 41.68 km); no sleep rebound in TST or recumbent sleep",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Что происходило после ночей, когда дикие матриархи не спали около 46 часов подряд?",
+      "options": [
+        "В следующие трое суток они спали по 10 часов, чтобы восполнить дефицит",
+        "Заметного «отката» (удлинения сна или лежания) в следующие дни не было",
+        "Обе самки падали на бок сразу после рассвета и спали 6 часов днём",
+        "Стадо оставалось на месте без движения на протяжении целой недели"
+      ],
+      "correct_index": 1,
+      "explanation": "После 5 случаев ~46-часового бодрствования (включая марш-бросок до 41,7 км за ~10,5 часа) последующие сутки не показали устойчивого удлинения общего сна или лежачего отдыха (sleep rebound).",
+      "option_notes": [
+        "В среднем в следующие 4 дня длительность сна не превышала обычные 1,0–2,8 ч.",
+        null,
+        "Лишь в одном из пяти случаев в следующие дни был короткий 25-минутный сон лёжа.",
+        "Авторы допускают лишь компенсацию за счёт большей глубины сна, но не его длительности."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Discussion REM sleep: either REM only in recumbency every 3–4 days (up to 9 days gap) or brief standing REM via medial locus coeruleus",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Какую загадку о фазе быстрого сна (REM) у слонов обозначили редкие ночи лежания в работе Gravett et al. (2017)?",
+      "options": [
+        "У слонов вообще отсутствует мозг в области ствола, отвечающей за сон",
+        "Быстрый сон в природе длится 18 часов, но только у молодых телят",
+        "Для фазы REM нужна потеря тонуса: либо она идёт раз в 3–4 дня, либо стоя",
+        "Слоны видят сны исключительно во время плавания в глубоких реках"
+      ],
+      "correct_index": 2,
+      "explanation": "Без ЭЭГ вопрос открыт: если REM возможен только лёжа, он случается раз в 3–4 дня (до 9 дней перерыва); альтернатива — краткие эпизоды стоя с опорой или особым тонусом.",
+      "option_notes": [
+        "Напротив, у слонов описан уникальный медиальный отдел голубого пятна (locus coeruleus).",
+        "Общее время сна у этих самок составляло около 2 часов, а не 18.",
+        null,
+        "Ни в одном исследовании не связывали быстрый сон слонов с плаванием."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: onset/offset not tied to sunset/sunrise; WBGT explained 67–80% of onset variance and ~94.5% of offset variance",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Что лучше всего предсказывало время засыпания и пробуждения диких слоних в Чобе?",
+      "options": [
+        "Точное время заката и рассвета с задержкой ровно 30 минут",
+        "Протяжённость маршрута, пройденного стадом за предыдущий день",
+        "Исключительно фаза полнолуния независимо от погоды",
+        "Комплексный индекс тепловой нагрузки WBGT (среда)"
+      ],
+      "correct_index": 3,
+      "explanation": "Закат и восход не коррелировали со сном (слоны засыпали в среднем через 7,5 ч после заката), тогда как индекс WBGT объяснял 67–80% дисперсии засыпания и ~94,5% пробуждения.",
+      "option_notes": [
+        "Сон начинался примерно в 01:20–01:45, сильно позже всех видов сумерек.",
+        "Корреляции между пройденным путём (16–17 км) и длиной сна не обнаружено.",
+        "Сдвиг лежания к тёмной луне был лишь слабой статистически незначимой тенденцией.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "Methods: front-leg HOBO accelerometer >=50 deg tilt measures recumbence (lying), not standing sleep or EEG stages",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "Почему результаты ножных акселерометров в работе Holdgate et al. (2016) нельзя считать полной продолжительностью сна?",
+      "options": [
+        "Датчики фиксируют лишь наклон ноги при лежании, не учитывая сон стоя",
+        "Приборы автоматически отключались в тёмное время суток с 20:00 до 07:00 утра",
+        "Акселерометры измеряли только температуру воздуха в ночном вольере",
+        "У слонов в зоопарках передние ноги не сгибаются при опускании на бок"
+      ],
+      "correct_index": 0,
+      "explanation": "Акселерометр на передней ноге фиксирует только наклон ≥50° (лежачую позу), но не отличает бодрствование лёжа от сна и не учитывает сон стоя.",
+      "option_notes": [
+        null,
+        "Напротив, приборы работали круглосуточно (277 полных суток из 344) и ловили пик в 04:00.",
+        "Погоду выбирали по архивам, а датчики на ноге измеряли ускорение и угол наклона.",
+        "При переходе в боковое лежание передняя нога меняет угол ≥50°."
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "Results: African 2.1 h/day (39 min/bout) vs Asian 3.2 h/day (66 min/bout), P < 0.001; both 3.1 bouts/night",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "За счёт чего азиатские самки в 40 зоопарках лежали дольше африканских (3,2 против 2,1 ч/сут)?",
+      "options": [
+        "Они ложились в десять раз чаще — по 30 коротких эпизодов за ночь",
+        "Они ложились исключительно днём в обеденное время, а ночью стояли на ногах",
+        "Число эпизодов было одинаковым (3,1), но каждый длился дольше (66 vs 39 мин)",
+        "Все африканские самки в выборке были новорождёнными телятами"
+      ],
+      "correct_index": 2,
+      "explanation": "Оба вида ложились в среднем по 3,1 раза за ночь, но у азиатских самок один эпизод длился 66 минут против 39 минут у африканских (P < 0,001).",
+      "option_notes": [
+        "Частота ночных эпизодов у обоих видов совпала: 3,1 за ночь (P = 0,96).",
+        "У обоих видов лежание происходило почти исключительно ночью с пиком около 04:00.",
+        null,
+        "Средний возраст африканских самок был 32,6 года (20–52), азиатских — 40,0 лет (16–61)."
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: 7 highly non-recumbent (<1 h/5 days) + 15 intermittently non-recumbent (~1/3); non-consecutive nights precluded rebound test",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "Какую долю выборки составили слонихи с отказом от лежания и почему авторы не смогли проверить последующую компенсацию?",
+      "options": [
+        "Около трети (22 из 72); запись шла в непоследовательные дни месяца",
+        "Менее 1% выборки; все слоны сбежали с площадок после первой ночи",
+        "Ровно 100% африканских слонов, так как они не ложатся в неволе",
+        "Половину группы; приборы отклеились из-за дождя на вторую ночь"
+      ],
+      "correct_index": 0,
+      "explanation": "7 слоних лежали <1 ч за 5 суток и 15 пропускали лежание в отдельные дни (~1/3 выборки), но из-за непоследовательного графика записи авторы не проверили компенсацию на следующую ночь.",
+      "option_notes": [
+        null,
+        "Нарушения лежания отмечены у 22 из 72 слоних (статистической разницы между видами нет).",
+        "В среднем африканские слонихи в зоопарках лежали по 2,1 часа в сутки.",
+        "Кожаные браслеты на ноге работали стабильно в рамках выбранных 5 непоследовательных дней."
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "African model: all-hard substrate -0.6 h/day; each additional acre of outdoor night space +0.48 h/day",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "Как твёрдый грунт и ночное уличное пространство были связаны с лежанием африканских слонов в модели Holdgate et al. (2016)?",
+      "options": [
+        "Бетон был связан с ростом лежания вдвое, а уличный выгул снижал его до нуля",
+        "Грунт и площадь не имели статистической связи — всё зависело только от возраста",
+        "Сплошной твёрдый грунт: -0,6 ч/сут, а каждый акр ночного выгула: +0,48 ч/сут",
+        "Слоны ложились только в закрытых бетонных боксах площадью менее 30 м² за ночь"
+      ],
+      "correct_index": 2,
+      "explanation": "У африканских самок время на сплошном твёрдом покрытии статистически ассоциировалось со снижением лежания на 0,6 ч/сут, а каждый дополнительный акр ночного уличного пространства — с +0,48 ч/сут.",
+      "option_notes": [
+        "Зависимость обратная: жёсткий бетон снижал лежачий отдых и вредил суставам.",
+        "Именно грунт оказался самым сильным предиктором почти во всех моделях.",
+        null,
+        "Напротив, расширение ночного уличного пространства статистически увеличивало лежачий отдых."
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "Asian model: all-soft substrate +1.1 h/day; housed alone at night +0.77 h/day (with Age as confounder)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "Какие факторы статистически ассоциировались с большим временем лежания у азиатских слонов в модели Holdgate et al. (2016)?",
+      "options": [
+        "Сплошной бетон на полу и громкая ночная музыка в закрытом вольере",
+        "Мягкий грунт (+1,1 ч/сут) и отдельное ночное размещение (+0,77 ч/сут)",
+        "Уменьшение ночного вольера вдвое и кормление исключительно сухим сеном",
+        "Привязывание обеих задних ног цепями на 16 часов каждые сутки подряд"
+      ],
+      "correct_index": 1,
+      "explanation": "В многофакторной модели для азиатских слонов 100% мягкий грунт (песок, трава, резина) был статистически связан с +1,1 ч/сут лежания, а раздельная ночёвка — с +0,77 ч/сут (с поправкой на возраст).",
+      "option_notes": [
+        "Бетон, напротив, ассоциируется с травмами подошвы и снижением лежачего отдыха.",
+        null,
+        "Сокращение пространства и ночные раздражители не способствуют длительному отдыху.",
+        "Ограничение подвижности не улучшает показатели благополучия и отдыха."
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "Discussion: non-recumbence could be arthritis/stress OR sentinel vigilance; automated feeders in 01:00–05:00 peak can interrupt recumbence",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "Какую практическую рекомендацию по ночному режиму в зоопарках даёт знание пика лежания (01:00–05:00)?",
+      "options": [
+        "Убирать ночные автокормушки и шум персонала в часы пикового отдыха",
+        "Включать яркий свет в 04:00, чтобы слоны не спали слишком долго",
+        "Заменять мягкий песок на гладкий бетон в стойле ровно в два часа ночи",
+        "Собирать всех слонов в тесный коридор перед каждым рассветом"
+      ],
+      "correct_index": 0,
+      "explanation": "Поскольку пик лежачего отдыха приходится на 01:00–05:00 (максимум в 04:00), ночные автокормушки и визиты персонала в это время способны прерывать важный отдых слонов.",
+      "option_notes": [
+        null,
+        "Нарушение ночного покоя грозит депривацией сна и ухудшением благополучия.",
+        "В 45% зоопарков всё ещё встречалось сплошное твёрдое покрытие, и авторы призывают менять его на мягкое.",
+        "Стеснение и беспокойство в ночные часы снижают комфорт и время отдыха."
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:plotnik-2011",
+          "basis": "full_text",
+          "evidence_note": "Delayed Release: delays up to 45 s; six elephants waited for partners in 88–97% of trials (mean 93.33 ± 3.72%)",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "Как вели себя слоны-лидеры в опыте Plotnik et al. (2011), когда их выпускали к верёвке раньше партнёра?",
+      "options": [
+        "Мгновенно выдёргивали верёвку и ломали стол, не дожидаясь напарника",
+        "Ждали партнёра до 45 секунд перед тягой в 88–97% испытательных попыток",
+        "Уходили с площадки при любой задержке партнёра дольше трёх секунд",
+        "Тянули стол только после громкой голосовой команды погонщика со стороны"
+      ],
+      "correct_index": 1,
+      "explanation": "При отложенном выпуске (до 45 с) обученные слоны удерживались от преждевременной тяги и дожидались напарника в среднем в 93,33% попыток.",
+      "option_notes": [
+        "Одиночная тяга лишь вытаскивала верёвку из стола и лишала обоих награды.",
+        null,
+        "Напротив, слоны спокойно ждали партнёра даже на ранее не встречавшихся интервалах 26–45 с.",
+        "После команды старта погонщики отворачивались и молчали до конца попытки."
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:plotnik-2011",
+          "basis": "full_text",
+          "evidence_note": "No-Rope Control: 4 of 5 elephants pulled significantly less often when partner lacked rope access and retreated unprompted",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "Что показал контрольный опыт Plotnik et al. (2011), в котором верёвка партнёра была недоступна?",
+      "options": [
+        "Четыре из пяти слонов тянули значимо реже и нередко уходили до команды",
+        "Все слоны продолжали тянуть свой конец с той же скоростью, что и в парах",
+        "Лидеры перелезали через волейбольную сетку, чтобы распутать чужую верёвку",
+        "Ни один слон не замечал отсутствия верёвки у напарника в соседнем коридоре"
+      ],
+      "correct_index": 0,
+      "explanation": "В контроле слоны не просто ждали присутствия сородича, а учитывали его доступ к верёвке: при недоступной верёвке партнёра они тормозили тягу и сами возвращались на старт.",
+      "option_notes": [
+        null,
+        "Один слон (WL) не тянул вообще ни разу, а ещё трое тянули статистически значимо реже.",
+        "Волейбольная сетка и верёвочный барьер не позволяли животным подходить к столу.",
+        "Возвращение к старту ещё до сигнала погонщика подтверждает понимание невозможности успеха."
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:plotnik-2011",
+          "basis": "full_text",
+          "evidence_note": "Results: three distinct strategies—(i) approach, wait, pull (n=5); (ii) NU stood on rope end; (iii) JO waited at release point",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "Какую альтернативную стратегию в опыте Plotnik et al. (2011) изобрела молодая самка NU?",
+      "options": [
+        "Перегрызала верёвку, чтобы забрать оба лотка кукурузы в одиночку",
+        "Трубила на всю площадку, подзывая погонщиков на помощь к столу",
+        "Наступала ногой на свой конец, заставляя напарника тянуть за двоих",
+        "Ждала партнёра в десяти метрах на старте, не подходя к верёвке"
+      ],
+      "correct_index": 2,
+      "explanation": "Вместо того чтобы тянуть хоботом, пятилетняя самка NU фиксировала свой конец верёвки ногой, позволяя партнёру самому подтянуть весь стол.",
+      "option_notes": [
+        "Животные не перегрызали верёвку, а координировали её удержание или натяжение.",
+        "Слоны в этом опыте работали почти молча, ориентируясь на звук и запах шагов.",
+        null,
+        "Ожидание на старте в 10 м от стола применял самец JO, а не самка NU."
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/li-2021-cooperation-competition",
+          "basis": "full_text",
+          "evidence_note": "Results: 9 semi-wild Asian elephants in Myanmar; 2-tray Phase I had 80.8% cooperation rate (1,451 of 1,795 trials across 45 sessions)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "Каким был уровень кооперации в группе из 9 полувольных слонов в Мьянме (Li et al., 2021) при двух лотках корма?",
+      "options": [
+        "Около 12%, так как доминанты сразу прогоняли остальных от аппарата",
+        "80,8% успешных попыток (1 451 из 1 795), несмотря на частую конкуренцию",
+        "Ровно 50%, поскольку самцы и самки отказывались подходить к одному столу",
+        "Нулевым в первые 30 сессий и не более 20% в конце эксперимента"
+      ],
+      "correct_index": 1,
+      "explanation": "При наличии двух раздельных лотков полувольные слоны свободно выбирали партнёров и успешно сотрудничали в 80,8% попыток, гася возникающие трения.",
+      "option_notes": [
+        "Доминанты действительно участвовали чаще, но терпимость удерживала успех выше 80%.",
+        null,
+        "В группе из 4 самцов и 5 самок пары формировались свободно и успешно.",
+        "Напротив, уровень кооперации быстро вырос и стабильно держался высоким."
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/li-2021-cooperation-competition",
+          "basis": "full_text",
+          "evidence_note": "Phase I mitigation: fought back against lower-ranking or closely affiliated initiators; submissive/left toward higher-ranking or weakly affiliated",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "От чего зависел выбор тактики смягчения конфликта у слонов в исследовании Li et al. (2021)?",
+      "options": [
+        "Только от времени суток и температуры воздуха на площадке",
+        "От цвета бананов и веса деревянного стола с верёвками",
+        "Исключительно от возраста матери, независимо от партнёра",
+        "От разницы в ранге и степени социальной близости с конкурентом"
+      ],
+      "correct_index": 3,
+      "explanation": "Модели показали, что слоны чаще уступали или уходили от более высокоранговых и чужих особей, но давали отпор младшим по рангу и близким сородичам.",
+      "option_notes": [
+        "Сессии проводили в прохладное время, а поведение определяли социальные связи.",
+        "Награды распределялись случайно и не объясняли выбор из пяти тактик.",
+        "Ключевыми предикторами в байесовских моделях стали ранг и индекс аффилиации.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/li-2021-cooperation-competition",
+          "basis": "full_text",
+          "evidence_note": "Phase II 1-tray: monopoly and fight increased (P < 0.001); cooperation fell to zero from session 18 onward",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "Что произошло в опыте Li et al. (2021), когда два лотка корма заменили одним центральным лотком?",
+      "options": [
+        "Выросли монополизация и драки, и сотрудничество упало до нуля",
+        "Слоны стали делиться ещё охотнее, подняв успех до 99% за сессию",
+        "Все девять слонов научились тянуть верёвку втроём ради общей кучи",
+        "Уровень конфликтов не изменился по сравнению с фазой двух лотков"
+      ],
+      "correct_index": 0,
+      "explanation": "Когда один доминант смог захватывать всю награду в единственном лотке, монополизация и драки резко возросли (P < 0,001), а кооперация полностью прекратилась.",
+      "option_notes": [
+        null,
+        "Напротив, с 18-й сессии второй фазы сотрудничество упало до нуля.",
+        "Аппарат имел два конца верёвки, а неравная выгода разрушила мотивацию партнёров.",
+        "Частота монополизации и драк выросла статистически значимо (P < 0,001)."
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/smet-byrne-2013-pointing",
+          "basis": "full_text",
+          "evidence_note": "Results: body-centered whole-arm pointing mean 67.5% vs 46.7% control; no improvement between first and second half of trials",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Что показал опыт Smet & Byrne (2013) на 11 саванных слонах при указании рукой на одно из двух вёдер?",
+      "options": [
+        "Слоны выбирали верное ведро в 67,5% проб без предварительного обучения",
+        "Слоны научились понимать этот жест только после 200 тренировочных попыток в паре",
+        "Без голосовой команды слоны вообще не подходили ни к одному ведру",
+        "Все слоны ориентировались исключительно по запаху яблока внутри ведра"
+      ],
+      "correct_index": 0,
+      "explanation": "Саванные слоны спонтанно следовали указанию рукой (67,5% против 46,7% в контроле) и не улучшали результат по ходу опыта, что исключает постепенную выучку.",
+      "option_notes": [
+        null,
+        "Сравнение первой и второй половины проб не выявило обучения; жест работал с первой пробы.",
+        "Погонщики в сафари не использовали указание рукой, но слоны поняли его без голоса.",
+        "Контрольные пробы без жеста дали 46,7%, подтвердив отсутствие опоры на запах корма."
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/smet-byrne-2013-pointing",
+          "basis": "full_text",
+          "evidence_note": "Experiment 2: gaze alone 45.0% (chance); elbow cross-body point 52.4% (chance), unlike dogs/chimps",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Как саванные слоны в исследовании Smet & Byrne (2013) реагировали на условие «только взгляд» и на локтевой жест?",
+      "options": [
+        "Безошибочно следовали за взглядом (90%), но игнорировали вытянутую руку",
+        "Выбирали ведро со стороны торчащего локтя ниже уровня случайности",
+        "На один взгляд (45,0%) и на локтевой жест (52,4%) отвечали случайно",
+        "Пугались поворота головы человека и убегали к своим погонщикам"
+      ],
+      "correct_index": 2,
+      "explanation": "Направление только головы и глаз (45,0%) и локоть, выступающий в другую сторону (52,4%), не сработали как сигналы — слоны опирались на саму ось предплечья и кисти.",
+      "option_notes": [
+        "Напротив, сработала вытянутая рука (67,5–72,4%), а один взгляд без руки — нет.",
+        "Такую ошибку «торчащего контура» делали собаки и шимпанзе, а слоны отвечали случайно.",
+        null,
+        "Слоны спокойно выбирали одно из вёдер, но в этих двух условиях — на уровне 50/50."
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/plotnik-2013-visual-cues",
+          "basis": "full_text",
+          "evidence_note": "Results: failed visual cues as a group (only 1/7 in one condition), but succeeded on vocal commands (Median 21.0/24 J.M.P., 18.0/24 mahout)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Что удалось доказать в эксперименте Plotnik et al. (2013), когда 7 азиатских слонов не справились со зрительными подсказками?",
+      "options": [
+        "Слоны не способны понимать никакие сигналы человека, даже привычные речевые",
+        "Те же слоны успешно находили ведро по знакомым голосовым командам",
+        "Животные различали только красный цвет ведра, но не форму руки",
+        "Азиатские слоны полностью слепы на расстоянии ближе пяти метров"
+      ],
+      "correct_index": 1,
+      "explanation": "В контрольной серии все 7 слонов успешно следовали голосовым командам экспериментатора (медиана 21/24), что указывает на ведущую роль слуха и обоняния.",
+      "option_notes": [
+        "Голосовая серия доказала, что слоны отлично используют достаточно заметные звуковые сигналы.",
+        null,
+        "Оба ведра были одинаковыми; проверялись указание пальцем, поворот корпуса и голос.",
+        "У слонов дихроматическое зрение и невысокая острота, но они не слепы вблизи."
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/smet-byrne-2013-pointing",
+          "basis": "full_text",
+          "evidence_note": "Methods: every pointing cue included continuous gaze alternation until choice",
+          "verified": false
+        },
+        {
+          "source_id": "src:cognition/plotnik-2013-visual-cues",
+          "basis": "full_text",
+          "evidence_note": "Methods: 5-second visual cue prior to table presentation without gaze alternation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Почему нельзя объяснять разницу результатов Smet & Byrne (2013) и Plotnik et al. (2013) только видовыми различиями слонов?",
+      "options": [
+        "Обе статьи проверяли один и тот же вид африканского лесного слона в разных парках",
+        "В Зимбабве слонам давали мясо, а в Таиланде — только пустые вёдра",
+        "Эксперименты различались протоколом: чередованием взгляда и временем показа",
+        "В Таиланде тестировали новорождённых телят, а в Зимбабве — старых самцов"
+      ],
+      "correct_index": 2,
+      "explanation": "У Смета и Бирна человек постоянно чередовал взгляд до выбора слона, тогда как у Плотника 5-секундная подсказка убиралась до подачи стола — разница методик могла повлиять на итог.",
+      "option_notes": [
+        "Смет и Бирн тестировали L. africana, а Плотник и коллеги — E. maximus.",
+        "В обоих опытах наградой служили фрукты или лакомства в одном из вёдер.",
+        null,
+        "В исследовании Плотника возраст слонов составлял от 3 до 42 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/jim-2021-reputation",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: neither Exp 1 (string-pulling, n=8) nor Exp 2 (begging, n=10) supported indirect or direct reputation formation of humans",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Какой результат получили Jim et al. (2021), проверяя формирование репутации людей у азиатских слонов?",
+      "options": [
+        "Все 14 слонов сразу выбирали щедрого человека после одного наблюдения",
+        "После прямого опыта слоны выбирали щедрого, но не «подслушивали» со стороны",
+        "Слоны всегда предпочитали скупого человека, игнорируя кооперативного",
+        "Статистически подтверждённого предпочтения ни по опыту, ни по наблюдению не нашли"
+      ],
+      "correct_index": 3,
+      "explanation": "Ни в задаче с верёвкой (n = 8), ни в выпрашивании (n = 10) азиатские слоны не показали достоверного предпочтения кооперативного или щедрого человека.",
+      "option_notes": [
+        "Кажущийся эффект в одном тесте оказался ложноположительным из-за смещения в базовой фазе.",
+        "Ни непрямой опыт («подслушивание»), ни прямой опыт по отдельности не дали устойчивого выбора.",
+        "В базовой фазе 8 из 10 слонов случайно подошли к одному партнёру, а затем выбор был около 50/50.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/jim-2021-reputation",
+          "basis": "full_text",
+          "evidence_note": "Discussion: small sample (16 and 40 data points), visual modality, and low ecological validity (tiny food reward vs costly wild encounters)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Как авторы Jim et al. (2021) объясняют свой отрицательный результат, не отрицая саму способность слонов оценивать людей?",
+      "options": [
+        "Малой выборкой, зрительным уклоном и низкой ценой ошибки (кусочек фрукта)",
+        "Тем, что у слонов полностью отсутствует долговременная память на лица и голос людей",
+        "Высокой агрессивностью диких слонов в Таиланде во время проведения эксперимента",
+        "Полным отсутствием у азиатских слонов обоняния и слухового восприятия"
+      ],
+      "correct_index": 0,
+      "explanation": "При рационе ~250 кг/сут потеря одного кусочка яблока малозначима (низкая экологическая валидность), к тому же тест опирался на зрение и малую выборку (16 и 40 точек).",
+      "option_notes": [
+        null,
+        "Напротив, содержащиеся слоны годами узнают своих махаутов и ветеринаров.",
+        "Все 14 слонов жили в неволе в туристическом центре и не проявляли агрессии.",
+        "Именно опора на слух и обоняние, по мнению авторов, мешала слонам в зрительном тесте."
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/campos-arceiz-2011-dispersal",
+          "basis": "full_text",
+          "evidence_note": "1.2: adult Asian elephant spends up to 18 h/day eating ~150 kg; hindgut fermenters poor at dealing with plant defensive toxins, reduce intake via dietary diversity (~100 plant species)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем азиатский слон при однокамерном желудке и брожении в толстой кишке поедает около 100 видов растений?",
+      "options": [
+        "Чтобы получать достаточную дозу токсинов для защиты от кишечных паразитов",
+        "Чтобы разнообразием корма снижать концентрацию защитных токсинов отдельных видов",
+        "Потому что каждый вид растений даёт слону только один конкретный микроэлемент",
+        "Из-за отсутствия микробиома, способного переваривать клетчатку одного растения"
+      ],
+      "correct_index": 1,
+      "explanation": "Ферментация в задней кишке плохо нейтрализует защитные растительные токсины, поэтому слоны разбавляют их долю за счёт широкого разнообразия кормов.",
+      "option_notes": [
+        "Напротив, слоны избегают накопления растительных токсинов, а не ищут их.",
+        null,
+        "Причина в разбавлении вторичных метаболитов и токсинов, а не в поиске отдельных микроэлементов.",
+        "Микробиом толстой кишки переваривает клетчатку, но не защищает от всех растительных ядов."
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/ong-2023-ecological-filters",
+          "basis": "full_text",
+          "evidence_note": "Abstract: In mature forest, strong preference for monocots (PR = 5.1), particularly large palms (PR = 5.4), while trees were negatively selected (PR = 0.14)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Какие растения слоны в исследовании Ong et al. (2023) избирательно предпочитали в зрелом лесу Крау?",
+      "options": [
+        "Однодольные растения и особенно крупные пальмы, избегая при этом деревьев",
+        "Только зрелые диптерокарповые деревья высотой более тридцати метров",
+        "Исключительно саженцы пионерных деревьев макаранги, игнорируя все пальмы",
+        "Лишь стелющиеся злаки открытых полян, полностью избегая лесной тени"
+      ],
+      "correct_index": 0,
+      "explanation": "В зрелом лесу Крау коэффициент предпочтения однодольных составил 5,1 (крупных пальм — 5,4), тогда как деревья выбирались отрицательно (PR = 0,14).",
+      "option_notes": [
+        null,
+        "Деревья в зрелом лесу имели отрицательную избирательность (PR = 0,14).",
+        "Крупные саженцы макаранги и маллотуса слоны выбирали на ранней сукцессии, а не в зрелом лесу.",
+        "В зрелом диптерокарповом лесу основу выбора составляли пальмы и однодольные."
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/ong-2023-ecological-filters",
+          "basis": "full_text",
+          "evidence_note": "Results: In early successional patches, elephants targeted large saplings of pioneer tree species (Macaranga, Mallotus, PR = 1.6); positive feedbacks impeding succession",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Каким образом питание слонов на ранней сукцессии и опушках влияет на смену растительности в лесу?",
+      "options": [
+        "Ускоряет смыкание крон, так как слоны защищают молодые саженцы от лиан",
+        "Не влияет на сукцессию, поскольку слоны едят здесь только сухую кору",
+        "Сдерживает зарастание, избирательно ломая саженцы пионерных деревьев",
+        "Уничтожает все травы и пальмы, превращая опушку в чистый ельник"
+      ],
+      "correct_index": 2,
+      "explanation": "На ранней сукцессии слоны выбирают крупные саженцы быстрорастущих пионерных деревьев (PR = 1,6), замедляя восстановление полога и расширяя светлые окна.",
+      "option_notes": [
+        "Напротив, слоны тормозят сукцессию, повреждая молодые пионерные деревья.",
+        "На ранней сукцессии слоны активно вырывают и ломают крупные саженцы.",
+        null,
+        "Хвойных лесов в сундаикской равнинной зоне Крау нет, а окна поддерживают кормовые травы и пальмы."
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/ong-2023-ecological-filters",
+          "basis": "full_text",
+          "evidence_note": "Results: Out of 369 damaged stems tagged, 46% had been eaten and 54% had been damaged without being fed upon",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Что показали метки 369 повреждённых стволов о соотношении съеденных и просто сломанных растений?",
+      "options": [
+        "Слоны съедали 98% всех сломанных стволов, почти не оставляя нетронутых",
+        "Только 5% стволов были съедены, остальные пострадали при беге стада",
+        "Поедались исключительно корни, а надземные побеги никогда не ломались",
+        "Съедено было 46% помеченных стволов, а 54% повреждены без поедания"
+      ],
+      "correct_index": 3,
+      "explanation": "Больше половины (54%) отмеченных повреждённых стволов слоны сломали или вырвали по ходу кормления и перемещения, даже не съев их.",
+      "option_notes": [
+        "Доля несъеденных повреждённых стволов превысила половину (54%).",
+        "Почти половина (46%) помеченных стволов была именно съедена.",
+        "Слоны ломали стволы на высоте около 1,1 м и срывали лианы, а не только выкапывали корни.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/ong-2023-ecological-filters",
+          "basis": "full_text",
+          "evidence_note": "Abstract: 39,000 saplings/yr in mature forest vs 73,000 in early succession; 0.2–0.6% of sapling population at 0.05–0.18 elephants/km2",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Как в модели Ong et al. (2023) различается годовая нагрузка одного слона на саженцы в двух типах леса?",
+      "options": [
+        "В зрелом лесу повреждается вдвое больше саженцев, чем на вырубках",
+        "Около 39 000 саженцев в год в зрелом лесу и около 73 000 на ранней сукцессии",
+        "Около 50% всех саженцев леса погибает за один год при любой плотности слонов",
+        "Урон на ранней сукцессии равен нулю, так как слоны туда не заходят"
+      ],
+      "correct_index": 1,
+      "explanation": "При кормлении только на ранней сукцессии расчётное число повреждаемых саженцев почти вдвое выше (73 000 против 39 000 в зрелом лесу), что при низкой плотности слонов даёт 0,2–0,6% популяции в год.",
+      "option_notes": [
+        "Наоборот, почти вдвое выше урон на ранней сукцессии (73 000 против 39 000).",
+        null,
+        "При плотности 0,05–0,18 слона/км² ежегодная доля составляет 0,2–0,6%, а не 50%.",
+        "На ранней сукцессии нагрузка на саженцы как раз максимальна."
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/ong-2023-ecological-filters",
+          "basis": "full_text",
+          "evidence_note": "Discussion: all five elephants were captive females (no large tusks to push over trees); wild elephants absent from Krau for >20 years (high palm abundance)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Почему количественные оценки из исследования в Крау нельзя без оговорок переносить на все азиатские леса?",
+      "options": [
+        "Наблюдали лишь пять самок без бивней в лесу, где диких слонов не было >20 лет",
+        "В эксперименте участвовали только молодые африканские слоны из зоопарка",
+        "Наблюдения велись с вертолёта, поэтому мелкие растения не учитывались",
+        "В лесах Малайзии вообще отсутствуют пальмы и лианы в подлеске"
+      ],
+      "correct_index": 0,
+      "explanation": "Все пять животных были самками без крупных бивней (которые реже валят взрослые деревья, чем самцы), а 20-летнее отсутствие диких слонов в Крау могло искусственно повысить обилие пальм.",
+      "option_notes": [
+        null,
+        "Наблюдались пять дикорожденных азиатских слоних из центра NECC.",
+        "Исследователи вели прямые пешие наблюдения вплотную к животным в лесу.",
+        "Напротив, в Крау пальмы были особенно многочисленны именно из-за отсутствия диких слонов."
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/campos-arceiz-2011-dispersal",
+          "basis": "full_text",
+          "evidence_note": "Abstract & 1.2: African forest elephants are most frugivorous (>=500 plant species in Ndoki, Congo; 88% >1 km, max 57 km), followed by Asian (~100 species) and savanna elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "Как соотносятся африканский лесной и азиатский слоны по степени плодоядности в обзоре Campos-Arceiz & Blake (2011)?",
+      "options": [
+        "Азиатский слон ест вдвое больше видов плодов, чем лесной африканский",
+        "Наиболее плодояден африканский лесной слон, а азиатский занимает второе место",
+        "Азиатские слоны вообще не проглатывают крупные плоды из-за узкой глотки",
+        "Оба вида переносят семена строго на одинаковое расстояние до 57 км"
+      ],
+      "correct_index": 1,
+      "explanation": "Обзор показывает, что наиболее плодоядны африканские лесные слоны (в Конго зафиксирован перенос до 57 км), а азиатские слоны менее плодоядны, но всё равно служат ключевыми распространителями.",
+      "option_notes": [
+        "В Ндоки (Конго) лесные слоны едят не менее 500 видов растений, тогда как азиатские — около 100.",
+        null,
+        "Широкий зев азиатских слонов позволяет глотать крупные плоды вроде Platymitra macrocarpa.",
+        "В Шри-Ланке и Мьянме у азиатских слонов зафиксирован максимум 6 км (57 км — данные из Конго)."
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/campos-arceiz-2011-dispersal",
+          "basis": "full_text",
+          "evidence_note": "4.3 & Table 4: Campos-Arceiz et al. (2008b) 6 elephants in Sri Lanka and Myanmar: mean 1–2 km, max 6 km; Tamarindus indica 75.1% survival, mean GPT 39.5 h (max 113.8 h)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "На какое расстояние азиатские слоны переносили семена по замерам у 6 особей в Шри-Ланке и Мьянме?",
+      "options": [
+        "В среднем на 1–2 км, а максимально до 6 км при времени транзита ~39,5 ч",
+        "Строго на 50 метров вокруг материнского дерева из-за быстрого пищеварения",
+        "В среднем на 25–30 км и максимально свыше 150 км через морские проливы",
+        "Не более 100 метров, поскольку все семена разрушаются за 5 часов в желудке"
+      ],
+      "correct_index": 0,
+      "explanation": "При среднем прохождении семян тамаринда 39,5 ч (до 113,8 ч) слоны в Шри-Ланке и Мьянме уносили семена в среднем на 1–2 км и до 6 км.",
+      "option_notes": [
+        null,
+        "Перенос на 1–2 км значительно превышает дальность других животных в тех же лесах.",
+        "Средний перенос составил 1–2 км (максимум 6 км), а 57 км — рекорд лесного слона в Конго.",
+        "Напротив, в опытах с тамариндом 75,1% семян оставались жизнеспособными."
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/mcconkey-2018-platymitra",
+          "basis": "full_text",
+          "evidence_note": "Abstract & Results: Elephants most effective (37% of seedlings; SDE = 0.0051) via high quality/low quantity vs sambar (17%, high quantity/low quality) and gibbons (21%)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "За счёт какой стратегии слоны дали 37% всходов Platymitra macrocarpa, обойдя более частых едоков — гиббонов и замбаров?",
+      "options": [
+        "За счёт массового поедания всех плодов на ветках до их опадания на землю",
+        "За счёт высокого качества переноса при редких визитах к плодоносящим деревьям",
+        "За счёт закапывания каждого отдельного плода в глиняные норки под корнями",
+        "За счёт полного переваривания кожуры и моментального роста за одну ночь"
+      ],
+      "correct_index": 1,
+      "explanation": "Гиббоны и замбары потребляли плоды гораздо чаще (высокое количество), но большинство их семян погибало; слоны приходили редко, но обеспечивали максимальную выживаемость всходов.",
+      "option_notes": [
+        "Слоны подбирали опавшие плоды, посещая деревья нерегулярно (низкое количество).",
+        null,
+        "Слоны заглатывают плоды и оставляют семена в кучах навоза, а не закапывают в норы.",
+        "Напротив, прорастание в навозе задерживалось до 10 месяцев."
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/mcconkey-2018-platymitra",
+          "basis": "full_text",
+          "evidence_note": "Discussion: beetles infested exposed seeds in 6–22 d and triggered early germination at 4 mo (cool dry winter); seeds in dung germinated at 10 mo (wet season, 16% vs 1% survival)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "Почему задержка прорастания семян P. macrocarpa в слоновьем навозе до 10 месяцев повышает выживаемость всходов?",
+      "options": [
+        "За 10 месяцев семена успевают вырасти до метра ещё внутри навозной кучи",
+        "Задержка убивает зародыши жуков и позволяет прорасти только зимой в мороз",
+        "Навоз защищает от жуков, а всходы появляются в тёплый сезон дождей, а не в сухую зиму",
+        "Через 10 месяцев материнские деревья полностью сбрасывают листья и корни"
+      ],
+      "correct_index": 2,
+      "explanation": "Открытые семена за 6–22 дня повреждаются жуками и преждевременно прорастают на 4-й месяц в сухой сезон (гибель 100%); навоз защищает их до влажного сезона на 10-й месяц.",
+      "option_notes": [
+        "Через 10 месяцев появляются только первые всходы (16% выживаемости через 2 месяца), а не метровые деревья.",
+        "Зимнее (4-месячное) прорастание как раз приводило к гибели всех всходов от засухи.",
+        null,
+        "Выживаемость связана с совпадением с сезоном дождей и защитой от жуков, а не со сбросом листьев."
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/mcconkey-2018-platymitra",
+          "basis": "full_text",
+          "evidence_note": "Discussion: long fruiting period (~6 months, up to 20 mo) and steady fruit fall ensure availability to irregular passing elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "Какая черта плодоношения P. macrocarpa помогает дереву «дождаться» редко проходящих слонов?",
+      "options": [
+        "Все плоды созревают и сгнивают одновременно за три дня в январе",
+        "Ярко-красный цвет плодов привлекает слонов с высоты крон на расстоянии 20 км",
+        "Плоды остаются на верхних ветвях на высоте 40 м, не падая на лесную подстилку",
+        "Растянутое примерно на 6 месяцев плодоношение с постепенным опадением плодов"
+      ],
+      "correct_index": 3,
+      "explanation": "Долгий период плодоношения (~6 месяцев) и равномерное опадение плодов повышают шанс, что кочующие по большим участкам слоны наткнутся на корм.",
+      "option_notes": [
+        "Напротив, дерево плодоносит около полугода (до 20 месяцев у одного дерева).",
+        "Плоды P. macrocarpa тускло-коричневые, что типично для «мегафаунных» плодов.",
+        "Около 67% урожая опадает на землю, где становится доступным наземным животным.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/mcconkey-2018-platymitra",
+          "basis": "full_text",
+          "evidence_note": "Methods & Results: 3 of 91 dung piles had seeds; 1 pile (n=75) monitored to emergence (proxy for bear/gibbon); >40% fruit undispersed (anachronistic fruit)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "Как в работе McConkey et al. (2018) соотносятся наблюдения за прорастанием, выживаемость семян и оценка вклада слонов?",
+      "options": [
+        "Прорастание отследили в 1 куче (16% выживаемости), а 37% — расчётный вклад в модели SDE",
+        "Прорастание изучили в 91 куче, и в каждой выжили 100% всходов через 4 месяца",
+        "Выживаемость у медведей и гиббонов измерили напрямую по 500 экскрементам",
+        "Все плоды P. macrocarpa в лесу полностью съедаются и разносятся слонами за неделю"
+      ],
+      "correct_index": 0,
+      "explanation": "Семена нашли в 3 из 91 кучи навоза, а до всходов довели 1 кучу (n=75, 16% выживаемости через 2 месяца); эти данные послужили прокси и для медведей/гиббонов, а 37% — итоговый расчёт модели SDE.",
+      "option_notes": [
+        null,
+        "Из 91 осмотренной кучи навоза семена содержали 3, а отследить до всходов удалось только 1.",
+        "Экскременты медведей и гиббонов находили слишком редко, поэтому использовали данные из навоза слона как прокси.",
+        "Свыше 40% плодов P. macrocarpa на участке остаются неразнесёнными."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/thapa-2019-nepal-churia",
+          "basis": "full_text",
+          "evidence_note": "Methods & Results: 152 camera trap locations originally designed for tigers (2,097 trap nights, 81 independent elephant events) + 643 km sign survey (331 km winter, 312 km summer)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Каким образом Thapa et al. (2019) собрали первые количественные данные о слонах в холмах Чурия в Непале?",
+      "options": [
+        "Через спутниковые GPS-ошейники, надетые на двадцать вожаков стад",
+        "Совместив зимние «тигриные» фотоловушки и сезонный учёт следов на 643 км",
+        "При помощи еженедельных вертолётных облётов над долиной Мади летом",
+        "Собрав анкеты у туристов, посещавших водопады заповедника Валмики"
+      ],
+      "correct_index": 1,
+      "explanation": "Учёные использовали 152 фотоловушки программы мониторинга тигров (слоны ходят по тем же тропам) и дополнили их учётом следов на 643 км маршрутов зимой и летом.",
+      "option_notes": [
+        "В исследовании Чурии использовались неинвазивные фотоловушки и учёт следов, а не ошейники.",
+        null,
+        "Густой лиственный лес и холмы Чурии обследовались наземными пешими маршрутами.",
+        "Данные получены полевыми учётами на тропах и камерами, а не опросом туристов."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/thapa-2019-nepal-churia",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: crepuscular/nocturnal activity in winter peaking after sunset (~6:00 PM) and near sunrise (~6:00 AM), likely avoiding daytime heat up to 32°C",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Какой суточный ритм активности слонов зафиксировали фотоловушки в холмах Чурия зимой?",
+      "options": [
+        "Преимущественно ночной ритм с пиками на закате (~18:00) и рассвете (~6:00)",
+        "Строго дневной ритм с пиком кормёжки ровно в полдень при +32 °C",
+        "Круглосуточную непрерывную ходьбу без остановок на отдых ночью",
+        "Полное оцепенение в пещерах с декабря по март из-за ночных заморозков"
+      ],
+      "correct_index": 0,
+      "explanation": "Даже зимой дневная температура в Чурии поднимается до 32 °C, поэтому слоны активны главным образом ночью с сумеречными пиками около 18:00 и 6:00.",
+      "option_notes": [
+        null,
+        "Днём слоны избегают перегрева в тени, а не выходят на пик активности в полдень.",
+        "Камеры зафиксировали чёткие сумеречно-ночные пики, а не равномерную дневную активность.",
+        "Температура в субтропической Чурии зимой доходит днём до 32 °C, слоны не впадают в оцепенение."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/thapa-2019-nepal-churia",
+          "basis": "full_text",
+          "evidence_note": "Discussion: eastern section 67% habitat use vs 24% western (contiguous with Parsa NP); NDVI (cumulative AIC weight 98%) strongly drove site-specific habitat use",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Почему в Чурии восточный участок использовался слонами заметно чаще западного (67% против 24%)?",
+      "options": [
+        "На западе полностью отсутствуют хищники, что отпугивает стада слонов",
+        "Восточный участок выше 2 000 м и покрыт вечными ледниками круглый год",
+        "Восток связан с парком Парса и богаче продуктивной растительностью (NDVI)",
+        "В восточной части Читвана слонов ежедневно подкармливают сахарным тростником"
+      ],
+      "correct_index": 2,
+      "explanation": "Восточная Чурия образует непрерывный массив с национальным парком Парса и отличается более высокой продуктивностью растительности (NDVI, вес модели 98%).",
+      "option_notes": [
+        "Обитание слонов определялось связностью лесов и кормом (NDVI), а не отсутствием тигров.",
+        "Высоты холмов Чурия в исследовании составляют от 150 до 714 м над уровнем моря.",
+        null,
+        "Использование востока объясняется естественным кормом (бамбуком, финиковой пальмой) и связностью."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/thapa-2019-nepal-churia",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: detection probability dropped in summer (0.69 vs 0.89 winter) due to fragile substrate, yet habitat use rose (~4%) as lowlands burned earlier while Churia kept bamboo/herbs",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Какую методическую ошибку можно было бы допустить без поправки на сезон в летних учётах в Чурии?",
+      "options": [
+        "Принять снижение заметности следов (0,69 vs 0,89) за уход слонов, хотя реальное использование выросло",
+        "Решить, что зимой слоны улетают из парка, так как их следы летом в десять раз крупнее",
+        "Посчитать все следы тигров за следы слонят из-за летних проливных дождей в горах",
+        "Сделать вывод, что пожары на холмах Чурии начинаются на три месяца раньше, чем в низинах"
+      ],
+      "correct_index": 0,
+      "explanation": "Из-за рыхлого сухого грунта летом следы находят реже (0,69 против 0,89 зимой), но модель с поправкой на детекцию показала рост использования холмов (~+4%) — там позже случаются пожары и сохраняется бамбук.",
+      "option_notes": [
+        null,
+        "Напротив, летом следы хуже сохраняются на рыхлом субстрате.",
+        "Следы слона и тигра не путались; речь шла о разнице в вероятности обнаружения признаков.",
+        "Пожары в Чурии происходят позже, чем на соседних равнинах, поэтому корм там держится дольше."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "1 Introduction & 2.1: Nilgiris (~8,500 elephants) dry forests lose carrying capacity in dry season; Wayanad plateau swamps and perennial streams act as key dry-season refuge",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Какую экологическую роль плато Ваянад исторически играет для слонов массива Нилгири в Южной Индии?",
+      "options": [
+        "Места зимней спячки стад на высокогорных лугах выше трёх тысяч метров",
+        "Степного коридора, где слоны переходят от лесного корма к морским водорослям",
+        "Сухосезонного рефугиума с болотами и ручьями, когда сухие леса Нилгири скудеют",
+        "Изолированного острова, куда заходят только молодые одинокие самцы"
+      ],
+      "correct_index": 2,
+      "explanation": "Когда обширные сухие леса Нилгири теряют кормную ёмкость в сухой сезон, плато Ваянад с низинными болотами и ручьями бассейна Кабини обеспечивает слонам круглогодичный корм и воду.",
+      "option_notes": [
+        "Слоны не впадают в спячку, а Ваянад — это влажное плато с болотами, а не высокогорье 3 000 м.",
+        "Ваянад расположен внутри Западных Гат и дренируется рекой Кабини, а не у моря.",
+        null,
+        "Массив Нилгири содержит крупнейшую размножающуюся популяцию Азии (~8 500 слонов)."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "1 & 2.1 & 4.1: cited background — district forest loss 1,816.5 to 852.7 km2 (1950–1980, ~53%, Anoop & Ganesh unpubl.), ~70% plateau forest loss in recent decades (Nair et al., 1978 / review), ~30% sanctuary invaded by Senna spectabilis (Anoop et al., 2021)",
+          "verified": false
+        },
+        {
+          "source_id": "src:ecology/thapa-2019-nepal-churia",
+          "basis": "full_text",
+          "evidence_note": "Methods: camera trap survey conducted only in winter (Dec 2010–Mar 2011)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Какие два фактора особенно подорвали качество сухосезонного рефугиума в Ваянаде с середины XX века?",
+      "options": [
+        "Леса Ваянада упали на ~53% (1950–1980) и ~70% в целом, ~30% заняла Senna spectabilis",
+        "Площадь лесов Ваянада выросла на 70% с 1950 года благодаря посадке пальм",
+        "Инвазивное дерево Senna spectabilis служит основным кормом, удваивая численность стад",
+        "Непальские фотоловушки работали 10 лет подряд, отслеживая все сезоны в горах"
+      ],
+      "correct_index": 1,
+      "explanation": "В обзоре Anoop et al. (2023) приведены данные об утрате ~53% лесов округа в 1950–1980 гг. и ~70% на плато за последние десятилетия, а также оценка Anoop et al. (2021) о ~30% инвазии Senna spectabilis; в Непале камеры работали лишь зимой.",
+      "option_notes": [
+        "Река Кабини остаётся постоянной (perennial), а главная проблема — сведение лесов и инвазия.",
+        null,
+        "В Западных Гатах обитают только дикие азиатские слоны, а не африканские.",
+        "В Ваянаде выпадает 1 200–1 700 мм осадков в год благодаря двум муссонам."
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:fernando-2003",
+          "basis": "full_text",
+          "evidence_note": "Abstract & Results: fixed unique beta-haplotype BD (~300,000 yrs divergence), low microsatellite diversity (H0=0–0.07), high FST (0.32–0.63) -> separate ESU, interbreeding contraindicated",
+          "verified": true
+        }
+      ],
+      "review": {
+        "status": "verified",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23"
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "Какой вывод для охраны природы сделал генетический анализ Fernando et al. (2003) по слонам Борнео?",
+      "options": [
+        "Борнейские слоны — отдельная ESU, их нельзя скрещивать с материковыми ex situ",
+        "Они генетически идентичны слонам Шри-Ланки, их следует объединить в зоопарках",
+        "Популяция состоит из гибридов с орангутанами и не подлежит международной охране",
+        "Слоны Борнео были завезены из Индии в 1750 году и являются инвазивным видом"
+      ],
+      "correct_index": 0,
+      "explanation": "Фиксированный гаплотип BD (~300 тыс. лет дивергенции) и высокое отличие по микросателлитам (FST 0,32–0,63) выделяют борнейских слонов в отдельную ESU, исключая межпопуляционное скрещивание в неволе.",
+      "option_notes": [
+        null,
+        "Тесты присвоения (assignment) показали крайне низкую вероятность происхождения из Индии, Суматры или Малайзии.",
+        "Межвидовой гибридизации с приматами не существует; сравнивались только азиатские слоны из 10 стран.",
+        "Анализ отверг гипотезу недавнего завоза в XVI–XVIII веках как объяснение гаплотипа BD."
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/alfred-2012-borneo-homerange",
+          "basis": "full_text",
+          "evidence_note": "Introduction: Cranbrook et al. postulated translocation from Java via Sulu 500–600 years ago due to single maternal lineage and lack of fossils in Niah/Madai caves",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "На чём держится альтернативная гипотеза о недавнем (500–600 лет назад) появлении слонов на Борнео, упомянутая у Alfred et al. (2012)?",
+      "options": [
+        "На наскальных рисунках султана Сулу с точным списком всех завезённых кораблей",
+        "На одной материнской линии и отсутствии костей слонов в раскопках пещер Ниа и Мадаи",
+        "На открытии в Сабахе слонов с двадцатью двумя парами рёбер, как у тапиров",
+        "На полном совпадении ДНК слонов Борнео с современными слонами из Мьянмы"
+      ],
+      "correct_index": 1,
+      "explanation": "Сторонники гипотезы завоза с Явы (Cranbrook et al.) указывают на единственную материнскую линию мтДНК (в отличие от орангутанов) и отсутствие достоверных находок в пещерах Ниа и Мадаи.",
+      "option_notes": [
+        "Исторические хроники не фиксируют, когда и сколько слонов перевезли с Сулу на Борнео.",
+        null,
+        "Речь в дискуссии идёт о палеонтологии пещер и мтДНК, а не о числе рёбер.",
+        "Как раз уникальность гаплотипа BD и отличает слонов Борнео от материковых."
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/alfred-2012-borneo-homerange",
+          "basis": "full_text",
+          "evidence_note": "Results: non-fragmented 250–400 km2 (1.30 km/day) vs fragmented Lower Kinabatangan ~600 km2 (HM 593.02 km2; 1.81 km/day, +40%)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "Как фрагментация леса в Сабахе изменила участки обитания и скорость хода борнейских слоних по GPS-данным?",
+      "options": [
+        "Участок сократился до 20 км², а слонихи почти перестали ходить по ночам",
+        "Слонихи полностью переселились в горы выше 1 500 м, сократив ход на 40%",
+        "Показатели в сплошном и фрагментированном лесу оказались строго одинаковы",
+        "Участок вырос с 250–400 до ~600 км², а суточная скорость хода выросла на 40%"
+      ],
+      "correct_index": 3,
+      "explanation": "Из-за нехватки корма и пресной воды между фрагментами слонихи вынуждены чаще переходить от пятна к пятну: участок удваивается до ~600 км², а скорость растёт с 1,30 до 1,81 км/сут (+40%).",
+      "option_notes": [
+        "Напротив, годовой участок во фрагментированном ландшафте стал почти вдвое больше.",
+        "Слоны держатся в низинах ниже 300 м, а скорость перемещения выросла, а не упала.",
+        "Разница оказалась двукратной по площади и +40% по суточной скорости.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/alfred-2012-borneo-homerange",
+          "basis": "full_text",
+          "evidence_note": "Discussion & Conclusion: prefer lowland dipterocarp forest <300 m; avoid ultramafic forests (low water/food + toxic heavy metals in leaves) and oil palm for foraging",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "Какие леса критически важны для борнейского слона и почему он избегает лесов на ультраосновных почвах?",
+      "options": [
+        "Критичны низинные диптерокарповые леса <300 м; на ультраосновных мало воды и есть тяжёлые металлы",
+        "Критичны высокогорные сосняки >1 000 м; на ультраосновных слишком много пресной воды",
+        "Слоны предпочитают зрелые плантации масличной пальмы и избегают диптерокарповых лесов",
+        "Слоны живут только в мангровых болотах и избегают любых лесов ниже 300 метров"
+      ],
+      "correct_index": 0,
+      "explanation": "Стада проводили 65–95% времени в низинных диптерокарповых лесах (<300 м), избегая ультраосновных лесов из-за дефицита воды, корма и токсичных тяжёлых металлов в листьях.",
+      "option_notes": [
+        null,
+        "Предпочитаемые местообитания расположены на равнинах и пологих склонах ниже 300 м.",
+        "В плантациях масличной пальмы отсутствуют естественные кормовые растения слонов.",
+        "Постоянных болот слоны избегают (исключение в Кинабатангане связано с потерей низинных лесов)."
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/othman-2022-sabah-oilpalm",
+          "basis": "full_text",
+          "evidence_note": "Discussion Barriers 1–3: vague RSPO/MSPO guidance and audit fear when elephants die -> taboo/reluctance to report; young palms <5 yrs vulnerable + guarding costs; manager turnover",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "Какой неожиданный институциональный барьер выявили фокус-группы с менеджерами плантаций в Сабахе (Othman et al., 2022)?",
+      "options": [
+        "Полное отсутствие интереса мировых покупателей к экологической сертификации пальмового масла",
+        "Слишком низкие цены на землю, делающие электроизгороди выгоднее выращивания пальм",
+        "Неясность стандартов RSPO/MSPO и страх проверок при гибели слона, порождающие замалчивание",
+        "Обязательный закон штата, обязывающий каждую плантацию содержать минимум десять слонов"
+      ],
+      "correct_index": 2,
+      "explanation": "RSPO и MSPO требуют беречь биоразнообразие без чётких технических инструкций по слонам, а гибель слона на плантации грозит потерей сертификата — поэтому менеджеры боятся сообщать о слонах и предпочитают не пускать их на территорию.",
+      "option_notes": [
+        "Напротив, именно страх потерять сертификацию RSPO/MSPO перед международным рынком пугает менеджеров.",
+        "Затраты на охрану и ремонт как раз названы серьёзным финансовым барьером.",
+        null,
+        "Рекомендации по управлению конфликтами в Сабахе носят добровольный характер (SOP)."
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:fernando-2003",
+          "basis": "full_text",
+          "evidence_note": "Discussion: sample size 15 and 5 microsatellite loci gives low power for bottleneck heterozygosity-excess test",
+          "verified": false
+        },
+        {
+          "source_id": "src:ecology/alfred-2012-borneo-homerange",
+          "basis": "full_text",
+          "evidence_note": "Results: GPS collar reliability 33.8–46.2% over one year in dense forest",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "Какие технические ограничения признаются в работах Fernando et al. (2003) и Alfred et al. (2012)?",
+      "options": [
+        "Выборка 15 особей и 5 локусов снижает мощность теста, а надёжность ошейников под пологом 33,8–46,2%",
+        "Оба исследования опирались только на опросы туристов и не использовали ни ДНК, ни спутники",
+        "В 2003 году секвенировали только ядерный геном 1 000 слонов, а в 2012 г. ошейники работали 100%",
+        "Все пять GPS-ошейников надели исключительно на слонов, живших в городских зоопарках"
+      ],
+      "correct_index": 0,
+      "explanation": "Фернандо и коллеги оговаривают низкую статистическую мощность теста на «бутылочное горлышко» при n=15 и 5 локусах, а Альфред и др. — потерю спутникового сигнала под пологом леса (надёжность 33,8–46,2%).",
+      "option_notes": [
+        null,
+        "Обе работы использовали прямые лабораторные и полевые методы (секвенирование мтДНК/микросателлитов и GPS-телеметрию).",
+        "В 2003 г. изучали мтДНК и 5 микросателлитных локусов, а под пологом леса GPS-сигнал часто терялся.",
+        "В 2012 г. отслеживали пять диких самок в лесах Сабаха."
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "4.1: Contrary to forest-scarcity assumption, crop-raiding in Wayanad peaks during monsoon when forest forage/water are high, driven by ripe jackfruit, mango (May–Aug) and paddy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Что опровергло гипотезу о том, что слоны в Ваянаде выходят на поля исключительно из-за голода в лесу?",
+      "options": [
+        "Пик набегов идёт в сезон муссонов ради зрелого джекфрута и манго, когда лес полон корма",
+        "Слоны заходят на поля только зимой, когда на фермах нет ни одного растения",
+        "Все 156 фермеров подтвердили, что слоны никогда не едят ни плоды, ни зерно",
+        "Набеги случаются лишь в годы полного высыхания всех рек и озёр Западных Гат"
+      ],
+      "correct_index": 0,
+      "explanation": "В сезон муссонов в лесу достаточно корма и воды, но слонов привлекают высокопитательные зрелые плоды джекфрута и манго (май–август) и затем рис, а размытый грунт облегчает прорыв преград.",
+      "option_notes": [
+        null,
+        "Пик приходится на муссонное созревание джекфрута/манго и последующий сезон риса.",
+        "Самыми частыми объектами набегов стали банан, кофе, кокос, арека, рис и плоды.",
+        "В муссон выпадает максимум осадков (из 1 200–1 700 мм/год), засухи в этот пик нет."
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "3.1 & 3.3: 85% households & ID of 16 individuals show only adult bulls raid along 7.8 km trails; 45 of 72 dung heaps held jackfruit or mango seeds",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Кто в основном прокладывает многокилометровые «тропы набегов» к садам Ваянада и что нашли в их навозе?",
+      "options": [
+        "Семейные группы с новорождёнными телятами; в навозе найдены только ветки сосны",
+        "Взрослые самцы (выявлено 16 особей); в 45 из 72 куч были семена джекфрута и манго",
+        "Старые самки-матриархи в дневное время; навоз содержал исключительно кофейные зёрна",
+        "Молодые слонята до двух лет; в 100% куч навоза найдены только плоды лимона"
+      ],
+      "correct_index": 1,
+      "explanation": "Фотоидентификация и обследование 7,8 км троп показали, что по ним ходят преимущественно взрослые самцы (группами 1–7 особей, 93% ночью) ради джекфрута и манго.",
+      "option_notes": [
+        "Семейные группы редко заходят далеко на фермы, а сосен в этих садах нет.",
+        null,
+        "Матриархи с семьями избегают высоких рисков в открытых садах; на поля ходят в основном самцы.",
+        "Лимоны и цитрусовые, напротив, непривлекательны для слонов."
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "3.1: 68% stopped palatable crops, 52% harvest unripe jackfruit, 10% felled jackfruit trees; 97% report elephants lost fear of firecrackers/torches",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Как фермеры Ваянада меняют свои сады из-за набегов слонов и почему старое отпугивание перестало работать?",
+      "options": [
+        "Они массово высаживают джекфрут на границе леса, а слоны боятся даже слабого света",
+        "Фермеры заменяют рис на тропические лианы, а петарды отпугивают 100% стад",
+        "68% бросили ряд культур, а 97% респондентов считают, что слоны привыкли к отпугиванию",
+        "Большинство семей переселилось в заповедник, а поля заросли бамбуком без охраны"
+      ],
+      "correct_index": 2,
+      "explanation": "По данным собственного опроса 156 хозяйств (Anoop et al., 2023), 68% отказались от ряда культур, 52% снимают зелёный джекфрут, а 97% фермеров оценивают слонов как утративших страх перед петардами и фонарями.",
+      "option_notes": [
+        "Наоборот, 10% фермеров вырубили джекфрут, а 52% срывают плоды незрелыми.",
+        "Эффективность петард и фонарей резко упала из-за обучения и привыкания слонов.",
+        null,
+        "Фермеры не переселяются в заповедник, хотя часть бедных хозяйств бросает земли."
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/wong-2021-malaysia-planning",
+          "basis": "full_text",
+          "evidence_note": "Issue 5 (citing Tan, 2016 & Wadey et al., 2018): 68% range reduction in human-occupied landscapes over 40 years; East-West highway reduces crossing tendency by 70%; need corridors (Central Forest Spine)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Какой барьерный эффект дорог отмечен в матрице проблем Малайзии (Wong et al., 2021 со ссылкой на Wadey et al., 2018)?",
+      "options": [
+        "Шоссе Восток–Запад увеличило частоту переходов слонов вдвое из-за тёплого асфальта",
+        "Слоны свободно переходят восьмиполосные шоссе каждый день без снижения активности",
+        "Потеря ареала в освоенных землях составила 5%, а дороги не влияют на маршруты",
+        "Шоссе Восток–Запад снизило склонность слонов переходить между лесами на 70%"
+      ],
+      "correct_index": 3,
+      "explanation": "В обзоре Wong et al. (2021) приведены оценки Tan (2016) о сокращении ареала до 68% за 40 лет и данные Wadey et al. (2018) о падении вероятности перехода шоссе Восток–Запад на 70%.",
+      "option_notes": [
+        "Напротив, шоссе работает как жёсткий барьер, снижая переходы на 70%.",
+        "Исследование фиксирует именно резкое падение вероятности пересечения трассы.",
+        "Сокращение ареала в освоенных ландшафтах за 40 лет достигло 68%.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/wong-2021-malaysia-planning",
+          "basis": "full_text",
+          "evidence_note": "Issue 9 (citing Quilter, 2019): 99% of damages to oil palm trees occur to palms aged 5 years and below",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Какой возрастной порог масличной пальмы позволяет плантациям совмещать охрану урожая и проход слонов?",
+      "options": [
+        "99% ущерба приходится на пальмы до 5 лет, поэтому зрелые посадки можно открывать для прохода",
+        "Слоны едят только 30-летние пальмы, поэтому молодые саженцы защищать не нужно",
+        "Ущерб распределён поровну между всеми возрастами пальм от 1 года до 50 лет",
+        "Слоны никогда не едят масличную пальму, а лишь ломают зрелые кокосовые деревья"
+      ],
+      "correct_index": 0,
+      "explanation": "По данным Quilter (2019), приведённым в обзоре Wong et al. (2021), 99% повреждений приходится на молодые пальмы (≤5 лет), поэтому точечная защита нужна в молодых блоках, а зрелые пригодны для транзита.",
+      "option_notes": [
+        null,
+        "Именно молодые посадки до 5 лет несут почти весь ущерб (99%).",
+        "Зависимость резко смещена к молодым деревьям (99% при возрасте ≤5 лет).",
+        "На молодых плантациях слоны охотно поедают нежную точку роста пальм."
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/wong-2021-malaysia-planning",
+          "basis": "full_text",
+          "evidence_note": "Abstract & SROI section: own model estimates Johor population >= MYR 7.3M (USD 1.8M)/yr, 3-yr SROI 3.72, 5-yr projected SROI 18.96 (with explicit caveats against using outside SROI context)",
+          "verified": false
+        },
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "4.1 & 4.2: non-attractive crops (Citrus sinensis in Sri Lanka, lemon/avocado with coffee) and early-warning WISN/acoustic systems",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Какие альтернативные меры сосуществования предлагают авторы для Малайзии и Западных Гат (Wong 2021; Anoop 2023)?",
+      "options": [
+        "Сплошную вырубку всех плодовых деревьев в 50 км от леса и отстрел всех самцов",
+        "Коридоры Central Forest Spine с оценкой SROI, раннее оповещение и несъедобные культуры",
+        "Переселение всех диких слонов на острова Борнео и Суматра в обмен на субсидии",
+        "Замену кофе на масличную пальму без ограждений и отказ от любых компенсаций"
+      ],
+      "correct_index": 1,
+      "explanation": "В Малайзии делают ставку на коридоры связности и планирование через SROI (18,96 за 5 лет, с оговоркой об условности цифры), а в Индии — на раннее оповещение и культуры вроде цитрусовых и авокадо.",
+      "option_notes": [
+        "Ануп и др. (2023) прямо выступают против вырубки джекфрута как неэффективной меры.",
+        null,
+        "Переселение слонов без работы с ландшафтом не решает проблему фрагментации.",
+        "Замена на молодые пальмы без защиты лишь усиливает конфликт."
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/gfas-2019-sanctuaries",
+          "basis": "full_text",
+          "evidence_note": "H-1.16 & H-1.17: travel a minimum of 10km (7 miles) on a daily basis; indoor 2600 sq. ft. (240 sq. m) per 4 adult females; bull stalls 1200 sq. ft. (110 sq. m)",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/ehrg-2004",
+          "basis": "full_text",
+          "evidence_note": "AZA Standards (2001/1997): minimum of 400 sq. ft (37.2 sq. m) indoor and 1,800 sq. ft. (167.2 sq. m) outdoor for a single adult individual",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Какое требование к дневному маршруту на улице задают стандарты GFAS (2019) по сравнению со старыми минимумами AZA (2001)?",
+      "options": [
+        "Достаточно прогулок по 1 км в день, но только на поводке",
+        "Пространство для прохождения минимум 10 км в день против 167,2 м² двора",
+        "Запрет любых уличных прогулок в пользу крытых залов по 37,2 м²",
+        "Одинаковый для всех приютов минимум — ровно 500 м² на одно стадо"
+      ],
+      "correct_index": 1,
+      "explanation": "Стандарт GFAS H-1.16 требует, чтобы уличный вольер позволял здоровым слонам проходить минимум 10 км (7 миль) в день при естественном поведении, тогда как прежние нормы AZA (2001) задавали лишь 167,2 м² снаружи на первого слона.",
+      "option_notes": [
+        "GFAS требует свободного передвижения в естественных условиях без поводков.",
+        null,
+        "GFAS требует круглосуточного доступа на улицу при отсутствии угроз погоды или здоровья.",
+        "Порог 500 м² относится лишь к кратковременному отсаживанию самца в EAZA, а не к GFAS."
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/gfas-2019-sanctuaries",
+          "basis": "full_text",
+          "evidence_note": "H-3.13 & H-3.3: All outdoor shift yards have a minimum of 50% of the surface area in natural substrate; bare concrete floors, especially damp floors, are not considered suitable substrate",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Как стандарты GFAS (2019) оценивают голые бетонные полы и грунты в уличных переходных дворах?",
+      "options": [
+        "Голый бетон признан идеальным в жарком климате, а грунт запрещён",
+        "Разрешён только асфальт, так как он быстрее сохнет после уборки",
+        "Переходные дворы полностью заливают бетоном, оставляя 10% песка",
+        "Голый бетон непригоден; в переходных дворах ≥50% естественного грунта"
+      ],
+      "correct_index": 3,
+      "explanation": "Согласно H-3, голый бетон (особенно влажный) слишком холоден и не подходит как субстрат даже при тёплом воздухе, а в уличных shift yards минимум половину площади должен занимать естественный грунт.",
+      "option_notes": [
+        "Стандарт прямо запрещает считать голый бетон пригодным даже при тёплой температуре воздуха.",
+        "Требуются естественные субстраты (земля, песок, трава) с хорошим дренажем и глубокой подстилкой.",
+        "Бетон может составлять не более 50% площади переходного двора ради дренажа и санитарии.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/gfas-2019-sanctuaries",
+          "basis": "full_text",
+          "evidence_note": "V-7.1: No intentional propagation of elephants occurs... a facility may not breed any animals in captivity, even highly endangered animals in order to create a sustainable population, without a definite release plan in place",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Какое условие по стандарту GFAS V-7 (2019) действует в отношении размножения слонов в приюте?",
+      "options": [
+        "Преднамеренное разведение запрещено, если нет готового участка и плана выпуска",
+        "Искусственное осеменение обязательно для сохранения численности стада",
+        "Разведение разрешено всем приютам при наличии трёх отдельных вольеров",
+        "Новорождённых слонят сразу переводят на искусственное вскармливание"
+      ],
+      "correct_index": 0,
+      "explanation": "GFAS запрещает преднамеренное разведение даже ради поддержания популяции вида: исключение возможно только для программ сохранения с определённым участком и планом возврата в природу и без искусственного осеменения.",
+      "option_notes": [
+        null,
+        "Пункт V-7.1 прямо запрещает искусственное осеменение в рамках программ разведения.",
+        "Требование трёх вольеров для размножения относится к зоопаркам EAZA, а не к приютам GFAS.",
+        "По V-7.4 случайно рождённые слонята остаются с матерью, кроме случаев угрозы их жизни."
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/gfas-2019-sanctuaries",
+          "basis": "full_text",
+          "evidence_note": "W-6.1 & W-6.5: humans do not enter enclosures with elephants... Protected contact... Free contact may be appropriate for elephants being hand-reared for release; chains never used simply for convenience; sticks/bats/electric prods prohibited",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Какой режим контакта и ограничения на цепи и инструменты устанавливает стандарт GFAS W-6 (2019)?",
+      "options": [
+        "Свободный контакт в вольере с палками для контроля самцов в мусте",
+        "Защищённый контакт и запрет палок, электрошокеров и цепей для удобства",
+        "Обязательное цепное удержание на ночь, чтобы слоны не дрались",
+        "Свободный вход посетителей к взрослым слонам под присмотром волонтёров"
+      ],
+      "correct_index": 1,
+      "explanation": "По W-6.1 и W-6.5 люди не заходят в вольер (кроме выкармливания сирот к выпуску), палки, биты, электрошокеры и наказания запрещены, а цепи не применяют ради удобства.",
+      "option_notes": [
+        "Взрослые слоны обслуживаются в защищённом контакте; палки и удары запрещены.",
+        null,
+        "GFAS разрешает цепи лишь на минимальное время для безопасности (например, при транспортировке).",
+        "Посторонним и посетителям вход в вольеры запрещён (H-1.7, W-6.1)."
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/ehrg-2004",
+          "basis": "full_text",
+          "evidence_note": "EHRG (2004): tethering not continuously for >16 hours without exercise; Elephant Ride Guidelines (17 points)",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "EAZA (2020) Public demonstrations: staff, mahouts or guest must not ride on elephants; circus-style behaviours should not be trained; public demonstrations of natural abilities permitted",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Чем подход руководства EHRG (2004) и норм AZA (2001) к цепям и катаниям отличается от современных правил EAZA (2020)?",
+      "options": [
+        "EHRG и AZA 2001 разрешали цепи до 16 часов и катания, а EAZA 2020 их запретила",
+        "EHRG полностью запрещало цепи, тогда как EAZA 2020 разрешила катание гостей",
+        "Оба документа рекомендуют 17 правил катания и цирковые стойки на ногах",
+        "EAZA 2020 разрешает свободный контакт для любых туристических шоу"
+      ],
+      "correct_index": 0,
+      "explanation": "В EHRG (2004) описывались нормы временного привязывания до 16 часов и 17 правил катания посетителей; в EAZA (2020) катания, цирковые трюки и свободный контакт на демонстрациях запрещены.",
+      "option_notes": [
+        null,
+        "Напротив, именно EHRG допускало временное привязывание и содержало правила катания.",
+        "EAZA (2020) прямо запрещает как катания, так и неестественные цирковые трюки.",
+        "EAZA (2020) исключает свободный контакт на публичных демонстрациях из соображений безопасности."
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/gfas-2019-sanctuaries",
+          "basis": "full_text",
+          "evidence_note": "R-3, R-4.2, R-7.2, R-8.4: priority for animals with little human contact; quarantine minimum 66 ft (20m) from residents; new caregivers no contact for first 2 weeks; genetic and survival assessment",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Какие меры биобезопасности при подготовке слонов к возвращению в природу задаёт раздел R стандартов GFAS (2019)?",
+      "options": [
+        "Выпуск в любой национальный парк без проверки генетики и контакта с резидентами",
+        "Приоритет слонам с долгим опытом шоу и совместный выгул с резидентами",
+        "Изоляция минимум в 20 м от резидентов и 2-недельный запрет контакта для новичков",
+        "Ежедневное фотографирование выпускных телят с туристами для социализации"
+      ],
+      "correct_index": 2,
+      "explanation": "Раздел R требует отделять выпускных слонов от резидентов минимум на 20 м (с учётом ветра), проверять персонал на антропонозы с двухнедельным карантином новичков и оценивать генетику с навыками выживания.",
+      "option_notes": [
+        "По R-8.4 и R-9 обязательно проверяют соответствие подвиду/популяции и ёмкость среды участка.",
+        "Приоритет на выпуск получают животные, имевшие минимум контактов с людьми (R-3.1).",
+        null,
+        "Напротив, от контактов с людьми и привыкания выпускных слонов максимально оберегают."
       ]
     }
   ],

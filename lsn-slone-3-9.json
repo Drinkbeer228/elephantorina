@@ -1,0 +1,530 @@
+{
+  "lesson": {
+    "id": "lsn:slon-3-9",
+    "interleave": true,
+    "title": "Почки и водный баланс гиганта",
+    "review": {
+      "status": "draft",
+      "notes": "Этап 3 «Питание и работа организма» (дополнительный урок, свободный ID). Собран строго из src:vet/fowler-mikota-2006-bms (гл. 6, 25, 27, 29), src:vet/fowler-zawm-ch53 (гл. 53), src:guide/eaza-2020-bpg (Lueders et al. 2019), src:evolution/kingdon-2013-proboscidea (Proboscidea), src:vet/miall-1878-anatomy. Без дублирования конструкции поилок (3-6), глоточного мешка (2-9) и потовых желёз (2-10). Вторичное цитирование Gaeth et al. (1999), Wright & Luck (1984), Lueders et al. (2019), Ruedi (1995), Leggett (2004, 2006), Kahl & Armstrong (2000) явно отмечено в verify.md."
+    },
+    "intro_cards": [
+      {
+        "heading": "Дольчатая почка и петли в коре",
+        "body": "Почки слонов имеют дольчатое строение: обычно они состоят из 6–10 долей (в сводках чаще указывают 8 ± 2 доли, часть из них может срастаться), причём левая почка лежит каудальнее правой. В каждой почке около 1,5 млн клубочков средним диаметром 311 мкм; кора занимает 73% массы почки, а мозговое вещество — 27%. Почечные канальцы образуют шпилькообразные петли прямо в корковой зоне — редкая черта, сходная с ламантином, но отсутствующая у дюгоня. У эмбрионов слонов в мезонефросе кратковременно находят нефростомы."
+      },
+      {
+        "heading": "Почему моча почти не концентрируется",
+        "body": "Выпивая 140–200 л воды в сутки (азиатские слоны по ряду отчётов — до 200–255 л), взрослый слон выделяет в среднем 50 л щелочной мочи (pH 6,8–8,0) порциями по 5–11 л. Удельная плотность держится в пределах 1,004–1,033 (в среднем 1,018–1,020), и даже при нехватке воды моча у взрослых слонов концентрируется слабо. Руководства связывают это с малыми или отсутствующими почечными сосочками и слабым контактом мочи с наружным мозговым слоем. При этом новорождённые слонята в первые 24 часа жизни часто выделяют концентрированную мочу."
+      },
+      {
+        "heading": "Вода в жару и выживание в засуху",
+        "body": "Несмотря на отсутствие потовых желёз, слон теряет много воды испарением через кожу: у африканского слона массой 1 200 кг потери оценены в среднем в 0,23 л/м²/ч (около 2,5 л/ч при площади кожи 11 м²). При этом в пустыне Намиб слоны могут обходиться без питья до 4–5 дней, а для охлаждения обливают себя песком, смоченным мочой. В тяжёлую засуху в Зимбабве наблюдали, как молодые слоны пили мочу взрослых или ели их влажный помёт ради влаги. Осмоляльность сыворотки крови у слонов ниже, чем у лошадей (250–280 против 270–300 мосмоль/л)."
+      },
+      {
+        "heading": "Скрытые болезни почек и ловушки УЗИ",
+        "body": "Выявить хроническую почечную недостаточность у слонов трудно: уровень азота мочевины в крови (BUN) в норме низкий (4,64–12 мг/дл), а сывороточный креатинин у азиатских слонов может не расти вплоть до терминальной стадии. Из-за слабой концентрации мочи её удельная плотность не позволяет уверенно различать виды азотемии. Более надёжным маркером у азиатских слонов оказалось падение креатинина в моче (0,09 ± 0,04 против 0,26 ± 0,08 мг/мл в норме) и трансректальное УЗИ, где одиночную долю почки важно не спутать с гонадой."
+      }
+    ],
+    "source_ids": [
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/fowler-zawm-ch53",
+      "src:guide/eaza-2020-bpg",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:vet/miall-1878-anatomy"
+    ],
+    "exercise_ids": [
+      "ex:slon-3-9-01",
+      "ex:slon-3-9-02",
+      "ex:slon-3-9-03",
+      "ex:slon-3-9-04",
+      "ex:slon-3-9-05",
+      "ex:slon-3-9-06"
+    ],
+    "exercise_support": {
+      "ex:slon-3-9-01": [
+        {
+          "card": 0,
+          "quote": "обычно они состоят из 6–10 долей (в сводках чаще указывают 8 ± 2 доли, часть из них может срастаться)"
+        },
+        {
+          "card": 0,
+          "quote": "Почечные канальцы образуют шпилькообразные петли прямо в корковой зоне — редкая черта, сходная с ламантином, но отсутствующая у дюгоня."
+        }
+      ],
+      "ex:slon-3-9-02": [
+        {
+          "card": 1,
+          "quote": "даже при нехватке воды моча у взрослых слонов концентрируется слабо. Руководства связывают это с малыми или отсутствующими почечными сосочками и слабым контактом мочи с наружным мозговым слоем."
+        }
+      ],
+      "ex:slon-3-9-03": [
+        {
+          "card": 1,
+          "quote": "новорождённые слонята в первые 24 часа жизни часто выделяют концентрированную мочу."
+        }
+      ],
+      "ex:slon-3-9-04": [
+        {
+          "card": 2,
+          "quote": "у африканского слона массой 1 200 кг потери оценены в среднем в 0,23 л/м²/ч (около 2,5 л/ч при площади кожи 11 м²)."
+        },
+        {
+          "card": 2,
+          "quote": "в пустыне Намиб слоны могут обходиться без питья до 4–5 дней"
+        }
+      ],
+      "ex:slon-3-9-05": [
+        {
+          "card": 2,
+          "quote": "Осмоляльность сыворотки крови у слонов ниже, чем у лошадей (250–280 против 270–300 мосмоль/л)."
+        }
+      ],
+      "ex:slon-3-9-06": [
+        {
+          "card": 3,
+          "quote": "сывороточный креатинин у азиатских слонов может не расти вплоть до терминальной стадии."
+        },
+        {
+          "card": 3,
+          "quote": "Более надёжным маркером у азиатских слонов оказалось падение креатинина в моче (0,09 ± 0,04 против 0,26 ± 0,08 мг/мл в норме) и трансректальное УЗИ, где одиночную долю почки важно не спутать с гонадой."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-3-9-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 29 (стр. 389): lobulated and contain 8 (±2) lobes; hairpin loops in the cortical area, resembles that of the manatee, but not that of the dugong",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: reniculate and are composed of 6 to 10 lobes, some of which may be fused",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Какая особенность строения почек объединяет слонов с ламантинами, но отличает их от дюгоней?",
+      "options": [
+        "Полное слияние коры и мозгового вещества без разделения на доли",
+        "Наличие 6–10 долей и шпилькообразных петель канальцев в корковой зоне",
+        "Пять отдельных мочеточников, впадающих в полость кишечника вместо пузыря",
+        "Отсутствие клубочков в почках у взрослых африканских и азиатских слонов"
+      ],
+      "correct_index": 1,
+      "explanation": "Почки слонов дольчатые (6–10 долей, в сводках 8 ± 2), а их канальцы образуют шпилькообразные петли в корковой зоне — эта черта сходна с ламантинами, но отсутствует у дюгоней.",
+      "option_notes": [
+        "Кора составляет 73% массы почки слона, а мозговое вещество — 27%, они чётко разделены.",
+        null,
+        "От долей отходят чашечки, объединяющиеся в один мочеточник, ведущий в мочевой пузырь.",
+        "Каждая почка взрослого слона содержит около 1,5 млн клубочков диаметром ~311 мкм."
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: urine does not concentrate significantly, even if the animals have not drunk water for a while... small or absent renal papillae and minimal contact between urine and the outer renal medulla at the calyx",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/miall-1878-anatomy",
+          "basis": "full_text",
+          "evidence_note": "Urinary Organs: Malpighian pyramids hardly projecting into the calices",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Чем руководства объясняют то, что моча взрослых слонов слабо концентрируется даже при нехватке воды?",
+      "options": [
+        "Избыточным сбросом желчных кислот из печени напрямую в почечные чашечки",
+        "Полным отсутствием канальцевой фильтрации в корковом слое у взрослых особей",
+        "Постоянным поступлением морской воды через лимфатические сосуды кожи",
+        "Малыми или отсутствующими сосочками и слабым контактом с наружным мозговым слоем"
+      ],
+      "correct_index": 3,
+      "explanation": "Почечные пирамиды и сосочки у слонов малы или отсутствуют, поэтому моча в чашечках минимально контактирует с наружным мозговым слоем и почти не концентрируется.",
+      "option_notes": [
+        "У слонов нет желчного пузыря и желчных кислот, а желчные спирты не попадают в почки в норме.",
+        "В почке слона около 1,5 млн функционирующих клубочков и развитая корковая часть канальцев.",
+        "Слоны пьют пресную воду (140–255 л в сутки), а не поглощают морскую воду через кожу.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: Oddly, newborn elephants often pass extremely concentrated urine initially after birth, but within 24 hours, the specific gravity drops",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Какая необычная особенность выделения мочи описана у новорождённых слонят в первые сутки после рождения?",
+      "options": [
+        "В первые 24 часа они часто выделяют сильно концентрированную мочу, затем плотность падает",
+        "Первые 24 часа почки не работают, и жидкость выводится только через потовые железы",
+        "Их моча имеет резко кислую реакцию, которая сохраняется вплоть до половой зрелости",
+        "Сразу после рождения они выделяют не менее 50 л мочи за одно мочеиспускание"
+      ],
+      "correct_index": 0,
+      "explanation": "В первые часы после рождения слонята часто выделяют очень концентрированную мочу, но уже в течение 24 часов её удельная плотность снижается до привычного уровня.",
+      "option_notes": [
+        null,
+        "Потовых желёз на теле слона нет, а почки функционируют сразу после рождения.",
+        "Нормальная моча слонов почти всегда щелочная (pH 6,8–8,0).",
+        "50 л — это средний суточный объём мочи у взрослого многотонного слона, а не разовая порция телёнка."
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:evolution/kingdon-2013-proboscidea",
+          "basis": "full_text",
+          "evidence_note": "Wright & Luck (1984): 1200 kg elephant lost 0.23 l/m2/h (~2.5 l/h over 11 m2) despite lacking sweat glands; Viljoen & Bothma (1990), Leggett (2006b): up to 5 days without water in Namibia",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько воды теряет через кожу африканский слон массой 1 200 кг и как долго пустынные слоны могут не пить?",
+      "options": [
+        "Потери через кожу нулевые без пота, но без воды пустынные слоны гибнут за 12 часов",
+        "Около 2,5 л/ч через кожу (0,23 л/м²/ч), при этом в Намибе обходятся без питья до 4–5 дней",
+        "До 50 л/ч через кожу при площади 11 м², поэтому они пьют каждые 30 минут",
+        "Около 0,01 л/ч через кожу, а без водопоя в Намибе выдерживают не более 1 месяца"
+      ],
+      "correct_index": 1,
+      "explanation": "По оценке Wright & Luck (1984), у слона массой 1 200 кг испарение через кожу без потовых желёз достигает ~0,23 л/м²/ч (~2,5 л/ч), но в Намибии слоны способны не пить до 4–5 дней.",
+      "option_notes": [
+        "Отсутствие потовых желёз не исключает пассивного транскутанного испарения воды.",
+        null,
+        "50 л — суточный объём мочи взрослого слона, а не часовая потеря влаги через кожу.",
+        "Подтверждённый предел без водопоя у пустынных слонов Намибии — до 4–5 дней, а не месяц."
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "Table 25.5 (p. 338–339): Serum Osmolality Elephants 250–280 mOsmol/L vs Horses 270–300 mOsmol/L; Sodium 120–140 mEq/L vs 136–142",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-zawm-ch53",
+          "basis": "full_text",
+          "evidence_note": "гл. 53: lower sodium and chloride values; serum osmolarity is significantly lower than in other species",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Как соотносятся осмоляльность сыворотки крови у слонов и у домашних лошадей в ветеринарных таблицах?",
+      "options": [
+        "У слонов она заметно ниже — 250–280 против 270–300 мосмоль/л у лошадей",
+        "У слонов она вдвое выше (540–600 мосмоль/л) из-за густой вязкой крови",
+        "Она строго одинакова у обоих видов и не меняется даже при обезвоживании",
+        "У слонов осмоляльность нулевая, так как в их плазме отсутствуют соли натрия"
+      ],
+      "correct_index": 0,
+      "explanation": "В сравнительных таблицах осмоляльность сыворотки слонов ниже (250–280 мосмоль/л, против 270–300 у лошадей), как и базовые значения натрия и хлоридов.",
+      "option_notes": [
+        null,
+        "Несмотря на высокую вязкость крови и крупные эритроциты, осмоляльность плазмы слона ниже, чем у многих млекопитающих.",
+        "Повышение осмоляльности выше нормы указывает на дефицит жидкости, и диапазоны у слонов и лошадей разные.",
+        "В плазме слона есть натрий (120–140 мЭкв/л), просто его норма ниже, чем у лошадей."
+      ]
+    },
+    {
+      "id": "ex:slon-3-9-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "Lueders et al. (2019): serum Creatinine invariably remains unchanged until end-stage disease; UCrea significantly lower (0.09 ± 0.04 mg/ml vs 0.26 ± 0.08 mg/ml)",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 27 (стр. 364): sonograms of a single kidney lobe may be easily misinterpreted as a gonadal structure, such as a large corpus luteum or testicular parenchyma",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/urinary-system-and-water-balance"
+      },
+      "type": "single_choice",
+      "prompt": "Почему хроническую болезнь почек у азиатских слонов трудно выявить по стандартному анализу крови и на УЗИ?",
+      "options": [
+        "Почки скрыты за тазовыми костями, а креатинин в крови сразу взлетает в 20 раз",
+        "У слонов вообще нет креатинина ни в крови, ни в моче даже при тяжёлых болезнях",
+        "Сывороточный креатинин не растёт до поздней стадии, а долю почки легко спутать с гонадой",
+        "При болезни почек удельная плотность мочи резко подскакивает выше 1,100"
+      ],
+      "correct_index": 2,
+      "explanation": "По данным Lueders et al. (2019), сывороточный креатинин остаётся в норме почти до терминальной стадии, а надёжнее ориентироваться на падение креатинина в моче (0,09 vs 0,26 мг/мл) и УЗИ, учитывая сходство доли почки с гонадой.",
+      "option_notes": [
+        "Дорсальная часть почек лежит в 1,5–2,0 м от ануса и доступна трансректальному УЗИ, но сывороточный креатинин долго не растёт.",
+        "Креатинин есть и в крови (около 1,3–1,5 мг/дл), и в моче, где его снижение служит диагностическим маркером.",
+        null,
+        "При почечной недостаточности у слонов, напротив, часто развивается изостенурия или гипостенурия (низкая плотность мочи)."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-3-9",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Kidneys and Water Balance of a Giant",
+        "cards": [
+          {
+            "heading": "Lobulated Kidneys and Cortical Hairpin Loops",
+            "body": "Elephant kidneys are reniculate, typically containing 6–10 lobes (often reported as 8 ± 2 lobes, some fused), with the left kidney positioned farther caudally than the right. Each kidney holds roughly 1.5 million glomeruli averaging 311 µm in diameter; the cortex forms 73% of renal mass and the medulla 27%. Renal tubules form hairpin loops within the cortex—a rare trait shared with manatees but absent in dugongs. Nephrostomes also appear briefly in the embryonic mesonephros."
+          },
+          {
+            "heading": "Why Adult Urine Barely Concentrates",
+            "body": "Drinking 140–200 L of water daily (with Asian elephants reported up to 200–255 L), an adult elephant voids an average of 50 L of alkaline urine (pH 6.8–8.0) in 5–11 L bouts. Specific gravity ranges from 1.004 to 1.033 (mean 1.018–1.020), and adult urine does not concentrate markedly even after water deprivation. Manuals link this to small or absent renal papillae and minimal contact with the outer medulla. Oddly, newborns often pass concentrated urine during their first 24 hours."
+          },
+          {
+            "heading": "Heat Loss and Surviving Droughts",
+            "body": "Despite lacking sweat glands, elephants lose substantial water through the skin: in a 1,200 kg African elephant, evaporative loss averaged 0.23 L/m²/h (about 2.5 L/h over 11 m²). Yet Namib Desert elephants can go up to 4–5 days without drinking and throw urine-soaked sand onto themselves to cool down. During severe drought in Zimbabwe, juveniles were seen drinking adult urine or eating moist dung for water. Serum osmolality is also lower in elephants than in horses (250–280 vs 270–300 mOsmol/L)."
+          },
+          {
+            "heading": "Hidden Renal Disease and Ultrasound Traps",
+            "body": "Chronic kidney failure is hard to detect in elephants: baseline blood urea nitrogen (BUN) is low (4.64–12 mg/dL), and serum creatinine in Asian elephants can remain unchanged until end-stage disease. Because urine barely concentrates, specific gravity cannot reliably distinguish prerenal from renal azotemia. A drop in urinary creatinine (0.09 ± 0.04 vs 0.26 ± 0.08 mg/mL in controls) and transrectal ultrasound are more reliable, though a single renal lobe can mimic a gonad on scans."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-9-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which kidney feature do elephants share with manatees while differing from dugongs?",
+        "options": [
+          "Complete fusion of cortex and medulla without any separate renal lobes",
+          "Presence of 6–10 lobes and cortical hairpin loops in the renal tubules",
+          "Five separate ureters draining directly into the hindgut instead of a bladder",
+          "Total absence of glomeruli in the kidneys of adult African and Asian elephants"
+        ],
+        "explanation": "Elephants have lobulated kidneys (6–10 lobes, or 8 ± 2) with hairpin loops in the cortical tubules—a trait shared with manatees but not with dugongs.",
+        "option_notes": [
+          "The cortex (73%) and medulla (27%) remain distinct within each renal lobe.",
+          null,
+          "Calyces merge into a single ureter that empties into the urinary bladder.",
+          "Each adult elephant kidney contains roughly 1.5 million glomeruli (~311 µm wide)."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-9-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do veterinary manuals explain why adult elephant urine barely concentrates even during water deprivation?",
+        "options": [
+          "Excess bile acids from the liver drain directly into the renal calyces",
+          "Tubular filtration in the renal cortex stops completely in adult elephants",
+          "Seawater is continuously absorbed through lymphatic vessels in the skin",
+          "Small or absent renal papillae limit contact with the outer renal medulla"
+        ],
+        "explanation": "Because renal papillae are small or absent, urine at the calyx has minimal contact with the outer renal medulla and concentrates very little.",
+        "option_notes": [
+          "Elephants lack a gallbladder and bile acids, and bile alcohols do not enter healthy kidneys.",
+          "Adult elephant kidneys have ~1.5 million active glomeruli and cortical tubule loops.",
+          "Elephants drink fresh water (140–255 L/day) rather than absorbing seawater through skin.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-9-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What unusual urinary pattern is documented in newborn elephant calves during their first day of life?",
+        "options": [
+          "They often pass very concentrated urine at first, then specific gravity drops within 24 hours",
+          "Their kidneys stay inactive for 24 hours, so fluids exit only through sweat glands",
+          "Their urine is strongly acidic and remains so until the elephant reaches puberty",
+          "Right after birth they void at least 50 L of urine in a single urination bout"
+        ],
+        "explanation": "Newborn elephants often pass highly concentrated urine initially after birth, but within 24 hours specific gravity drops to the typical adult range.",
+        "option_notes": [
+          null,
+          "Elephants lack sweat glands on the body, and their kidneys function right after birth.",
+          "Normal elephant urine is nearly always alkaline (pH 6.8–8.0).",
+          "50 L is an adult elephant's daily average output, not a calf's single void."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-9-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How much water does a 1,200 kg African elephant lose through the skin, and how long can desert elephants go without drinking?",
+        "options": [
+          "Skin loss is zero without sweat, yet desert elephants die within 12 hours without water",
+          "About 2.5 L/h through skin (0.23 L/m²/h), while Namib elephants last up to 4–5 days",
+          "Up to 50 L/h across 11 m² of skin, forcing them to drink every 30 minutes",
+          "Around 0.01 L/h through skin, and in the Namib they survive up to one full month"
+        ],
+        "explanation": "Wright & Luck (1984) estimated evaporative skin loss in a 1,200 kg elephant at ~0.23 L/m²/h (~2.5 L/h), while Namib Desert elephants can go 4–5 days without drinking.",
+        "option_notes": [
+          "Lacking sweat glands does not prevent passive transcutaneous water evaporation.",
+          null,
+          "50 L is an adult elephant's daily urine volume, not hourly skin water loss.",
+          "Documented intervals without drinking in Namib Desert elephants reach 4–5 days, not a month."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-9-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does serum osmolality in elephants compare with that of horses in veterinary reference tables?",
+        "options": [
+          "It is lower in elephants at 250–280 mOsmol/L versus 270–300 mOsmol/L in horses",
+          "It is twice as high in elephants (540–600 mOsmol/L) due to viscous blood",
+          "It is identical in both species and never shifts even during severe dehydration",
+          "It equals zero in elephants because their blood plasma contains no sodium salts"
+        ],
+        "explanation": "Veterinary reference tables list lower serum osmolality for elephants (250–280 mOsmol/L vs 270–300 in horses), along with lower baseline sodium and chloride.",
+        "option_notes": [
+          null,
+          "Despite high blood viscosity and large red blood cells, plasma osmolality is lower than in horses.",
+          "Elevated osmolality indicates fluid deficit, and reference ranges differ between the two species.",
+          "Elephant plasma contains sodium (120–140 mEq/L), simply at lower baseline levels than in horses."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-9-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why is chronic kidney disease in Asian elephants difficult to spot using standard blood tests and ultrasound?",
+        "options": [
+          "The pelvic bones hide the kidneys completely and blood creatinine jumps 20-fold at once",
+          "Elephants have no creatinine in either blood or urine even during severe illness",
+          "Serum creatinine stays flat until late stages, and one renal lobe can mimic a gonad",
+          "Kidney disease causes urine specific gravity to spike above 1.100 in most elephants"
+        ],
+        "explanation": "Lueders et al. (2019) showed serum creatinine stays unchanged until end-stage disease, making low urinary creatinine (0.09 vs 0.26 mg/mL) and ultrasound (avoiding gonad confusion) more reliable.",
+        "option_notes": [
+          "The kidneys lie 1.5–2.0 m cranial to the anus for rectal ultrasound, and serum creatinine rises very late.",
+          "Creatinine is present in both blood (~1.3–1.5 mg/dL) and urine, where a drop signals disease.",
+          null,
+          "Renal disease in elephants typically lowers urine concentration (isosthenuria or hyposthenuria)."
+        ]
+      }
+    }
+  ]
+}

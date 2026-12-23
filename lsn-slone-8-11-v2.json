@@ -1,0 +1,497 @@
+{
+  "lesson": {
+    "id": "lsn:slon-8-11",
+    "interleave": true,
+    "title": "Сосуществование с человеком в мозаичных ландшафтах Азии",
+    "review": {
+      "status": "draft",
+      "notes": "Новая волна (Этап 8, мозаика «лес — сельское хозяйство» в Азии). Собран из src:ecology/anoop-2023-wayanad-hec и src:ecology/wong-2021-malaysia-planning. v2: чётко разделены первичные данные авторов (опрос 97% фермеров в Anoop 2023; модель SROI 18,96/3,72 в Wong 2021) и вторичные оценки в матрице Wong et al. (2021) (Tan 2016: 68%; Wadey 2018: -70%; Quilter 2019: 99%)."
+    },
+    "intro_cards": [
+      {
+        "heading": "Западные Гаты: цена жизни на краю леса",
+        "body": "В мозаике лесов и плантаций на плато Ваянад (Западные Гаты, Индия) Ануп и коллеги (2023) опросили 156 хозяйств (96% — фермеры) и изучили 3 584 заявки на компенсацию за 2017–2018 гг. Конфликт отметили 82,6% семей, причём в 94,5% случаев главной проблемой были потравы (в компенсациях — 97,5%, выплачено $259 083,8; пик — 396 инцидентов в июле 2018 г.). За 2009–2018 гг. слоны стали причиной 67,5% смертей людей от диких животных (27 из 40 случаев), а 93% фермеров назвали систему выплат слишком сложной и скудной."
+      },
+      {
+        "heading": "Почему самцы уходят на фермы в сезон дождей",
+        "body": "Традиционно набеги объясняли голодом в лесу в сухой сезон, но в Ваянаде всё наоборот: пик набегов приходится на муссон, когда в лесу много корма и воды. Слонов тянут на поля зрелые плоды — сначала джекфрут и манго (май–август; семена в 45 из 72 куч навоза на 7,8 км троп), затем рис (июнь–декабрь). По 85% опросов и фотоидентификации 16 рейдеров на поля заходят почти лишь самцы. По первичным опросам Анупа и др. (2023), 68% фермеров бросили любимые слонами культуры, 52% срывают зелёный джекфрут, а 97% считают, что слоны перестали бояться петард и фонарей."
+      },
+      {
+        "heading": "Малайзия: барьер шоссе и немаргинальные поля",
+        "body": "Схожую матрицу в полуостровной Малайзии разобрали Вонг и коллеги (2021), сведя в матрицу проблем данные предшествующих работ: сокращение ареала в освоенных землях до 68% за 40 лет (Tan, 2016), снижение склонности переходить шоссе Восток–Запад на 70% (Wadey et al., 2018) и 99% ущерба масличной пальме на посадках до 5 лет (Quilter, 2019). Сельхозземли — не «маргинальный», а высокопитательный корм, поэтому запереть слонов в нацпарках не удаётся: стране нужна сеть коридоров Central Forest Spine."
+      },
+      {
+        "heading": "Экономика сосуществования и смена культур",
+        "body": "Собственная экономическая модель Вонга и др. (2021) — «Теория перемен» и расчёт социальной отдачи от инвестиций (SROI): в штате Джохор минимальная внутренняя ценность слонов оценена в 7,3 млн ринггитов ($1,8 млн) в год, базовый SROI на 3 года составил 3,72, а прогноз на 5 лет — 18,96 (при строгой оговорке авторов не переносить расчёт за пределы SROI). В Индии вместо вырубки садов Ануп и др. (2023) предлагают раннее оповещение и переход на непривлекательные культуры (апельсины Citrus sinensis, лимон, авокадо)."
+      }
+    ],
+    "source_ids": [
+      "src:ecology/anoop-2023-wayanad-hec",
+      "src:ecology/wong-2021-malaysia-planning"
+    ],
+    "exercise_ids": [
+      "ex:slon-8-11-01",
+      "ex:slon-8-11-02",
+      "ex:slon-8-11-03",
+      "ex:slon-8-11-04",
+      "ex:slon-8-11-05",
+      "ex:slon-8-11-06"
+    ],
+    "exercise_support": {
+      "ex:slon-8-11-01": [
+        {
+          "card": 1,
+          "quote": "пик набегов приходится на муссон, когда в лесу много корма и воды. Слонов тянут на поля зрелые плоды — сначала джекфрут и манго"
+        }
+      ],
+      "ex:slon-8-11-02": [
+        {
+          "card": 1,
+          "quote": "семена в 45 из 72 куч навоза на 7,8 км троп"
+        }
+      ],
+      "ex:slon-8-11-03": [
+        {
+          "card": 1,
+          "quote": "По первичным опросам Анупа и др. (2023), 68% фермеров бросили любимые слонами культуры, 52% срывают зелёный джекфрут, а 97% считают, что слоны перестали бояться петард и фонарей."
+        }
+      ],
+      "ex:slon-8-11-04": [
+        {
+          "card": 2,
+          "quote": "сокращение ареала в освоенных землях до 68% за 40 лет (Tan, 2016), снижение склонности переходить шоссе Восток–Запад на 70% (Wadey et al., 2018)"
+        }
+      ],
+      "ex:slon-8-11-05": [
+        {
+          "card": 2,
+          "quote": "99% ущерба масличной пальме на посадках до 5 лет (Quilter, 2019)."
+        }
+      ],
+      "ex:slon-8-11-06": [
+        {
+          "card": 3,
+          "quote": "прогноз на 5 лет — 18,96 (при строгой оговорке авторов не переносить расчёт за пределы SROI). В Индии вместо вырубки садов Ануп и др. (2023) предлагают раннее оповещение и переход на непривлекательные культуры"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-8-11-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "4.1: Contrary to forest-scarcity assumption, crop-raiding in Wayanad peaks during monsoon when forest forage/water are high, driven by ripe jackfruit, mango (May–Aug) and paddy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Что опровергло гипотезу о том, что слоны в Ваянаде выходят на поля исключительно из-за голода в лесу?",
+      "options": [
+        "Пик набегов идёт в сезон муссонов ради зрелого джекфрута и манго, когда лес полон корма",
+        "Слоны заходят на поля только зимой, когда на фермах нет ни одного растения",
+        "Все 156 фермеров подтвердили, что слоны никогда не едят ни плоды, ни зерно",
+        "Набеги случаются лишь в годы полного высыхания всех рек и озёр Западных Гат"
+      ],
+      "correct_index": 0,
+      "explanation": "В сезон муссонов в лесу достаточно корма и воды, но слонов привлекают высокопитательные зрелые плоды джекфрута и манго (май–август) и затем рис, а размытый грунт облегчает прорыв преград.",
+      "option_notes": [
+        null,
+        "Пик приходится на муссонное созревание джекфрута/манго и последующий сезон риса.",
+        "Самыми частыми объектами набегов стали банан, кофе, кокос, арека, рис и плоды.",
+        "В муссон выпадает максимум осадков (из 1 200–1 700 мм/год), засухи в этот пик нет."
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "3.1 & 3.3: 85% households & ID of 16 individuals show only adult bulls raid along 7.8 km trails; 45 of 72 dung heaps held jackfruit or mango seeds",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Кто в основном прокладывает многокилометровые «тропы набегов» к садам Ваянада и что нашли в их навозе?",
+      "options": [
+        "Семейные группы с новорождёнными телятами; в навозе найдены только ветки сосны",
+        "Взрослые самцы (выявлено 16 особей); в 45 из 72 куч были семена джекфрута и манго",
+        "Старые самки-матриархи в дневное время; навоз содержал исключительно кофейные зёрна",
+        "Молодые слонята до двух лет; в 100% куч навоза найдены только плоды лимона"
+      ],
+      "correct_index": 1,
+      "explanation": "Фотоидентификация и обследование 7,8 км троп показали, что по ним ходят преимущественно взрослые самцы (группами 1–7 особей, 93% ночью) ради джекфрута и манго.",
+      "option_notes": [
+        "Семейные группы редко заходят далеко на фермы, а сосен в этих садах нет.",
+        null,
+        "Матриархи с семьями избегают высоких рисков в открытых садах; на поля ходят в основном самцы.",
+        "Лимоны и цитрусовые, напротив, непривлекательны для слонов."
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "3.1: 68% stopped palatable crops, 52% harvest unripe jackfruit, 10% felled jackfruit trees; 97% report elephants lost fear of firecrackers/torches",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Как фермеры Ваянада меняют свои сады из-за набегов слонов и почему старое отпугивание перестало работать?",
+      "options": [
+        "Они массово высаживают джекфрут на границе леса, а слоны боятся даже слабого света",
+        "Фермеры заменяют рис на тропические лианы, а петарды отпугивают 100% стад",
+        "68% бросили ряд культур, а 97% респондентов считают, что слоны привыкли к отпугиванию",
+        "Большинство семей переселилось в заповедник, а поля заросли бамбуком без охраны"
+      ],
+      "correct_index": 2,
+      "explanation": "По данным собственного опроса 156 хозяйств (Anoop et al., 2023), 68% отказались от ряда культур, 52% снимают зелёный джекфрут, а 97% фермеров оценивают слонов как утративших страх перед петардами и фонарями.",
+      "option_notes": [
+        "Наоборот, 10% фермеров вырубили джекфрут, а 52% срывают плоды незрелыми.",
+        "Эффективность петард и фонарей резко упала из-за обучения и привыкания слонов.",
+        null,
+        "Фермеры не переселяются в заповедник, хотя часть бедных хозяйств бросает земли."
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/wong-2021-malaysia-planning",
+          "basis": "full_text",
+          "evidence_note": "Issue 5 (citing Tan, 2016 & Wadey et al., 2018): 68% range reduction in human-occupied landscapes over 40 years; East-West highway reduces crossing tendency by 70%; need corridors (Central Forest Spine)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Какой барьерный эффект дорог отмечен в матрице проблем Малайзии (Wong et al., 2021 со ссылкой на Wadey et al., 2018)?",
+      "options": [
+        "Шоссе Восток–Запад увеличило частоту переходов слонов вдвое из-за тёплого асфальта",
+        "Слоны свободно переходят восьмиполосные шоссе каждый день без снижения активности",
+        "Потеря ареала в освоенных землях составила 5%, а дороги не влияют на маршруты",
+        "Шоссе Восток–Запад снизило склонность слонов переходить между лесами на 70%"
+      ],
+      "correct_index": 3,
+      "explanation": "В обзоре Wong et al. (2021) приведены оценки Tan (2016) о сокращении ареала до 68% за 40 лет и данные Wadey et al. (2018) о падении вероятности перехода шоссе Восток–Запад на 70%.",
+      "option_notes": [
+        "Напротив, шоссе работает как жёсткий барьер, снижая переходы на 70%.",
+        "Исследование фиксирует именно резкое падение вероятности пересечения трассы.",
+        "Сокращение ареала в освоенных ландшафтах за 40 лет достигло 68%.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/wong-2021-malaysia-planning",
+          "basis": "full_text",
+          "evidence_note": "Issue 9 (citing Quilter, 2019): 99% of damages to oil palm trees occur to palms aged 5 years and below",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Какой возрастной порог масличной пальмы позволяет плантациям совмещать охрану урожая и проход слонов?",
+      "options": [
+        "99% ущерба приходится на пальмы до 5 лет, поэтому зрелые посадки можно открывать для прохода",
+        "Слоны едят только 30-летние пальмы, поэтому молодые саженцы защищать не нужно",
+        "Ущерб распределён поровну между всеми возрастами пальм от 1 года до 50 лет",
+        "Слоны никогда не едят масличную пальму, а лишь ломают зрелые кокосовые деревья"
+      ],
+      "correct_index": 0,
+      "explanation": "По данным Quilter (2019), приведённым в обзоре Wong et al. (2021), 99% повреждений приходится на молодые пальмы (≤5 лет), поэтому точечная защита нужна в молодых блоках, а зрелые пригодны для транзита.",
+      "option_notes": [
+        null,
+        "Именно молодые посадки до 5 лет несут почти весь ущерб (99%).",
+        "Зависимость резко смещена к молодым деревьям (99% при возрасте ≤5 лет).",
+        "На молодых плантациях слоны охотно поедают нежную точку роста пальм."
+      ]
+    },
+    {
+      "id": "ex:slon-8-11-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/wong-2021-malaysia-planning",
+          "basis": "full_text",
+          "evidence_note": "Abstract & SROI section: own model estimates Johor population >= MYR 7.3M (USD 1.8M)/yr, 3-yr SROI 3.72, 5-yr projected SROI 18.96 (with explicit caveats against using outside SROI context)",
+          "verified": false
+        },
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "4.1 & 4.2: non-attractive crops (Citrus sinensis in Sri Lanka, lemon/avocado with coffee) and early-warning WISN/acoustic systems",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-human-coexistence"
+      },
+      "type": "single_choice",
+      "prompt": "Какие альтернативные меры сосуществования предлагают авторы для Малайзии и Западных Гат (Wong 2021; Anoop 2023)?",
+      "options": [
+        "Сплошную вырубку всех плодовых деревьев в 50 км от леса и отстрел всех самцов",
+        "Коридоры Central Forest Spine с оценкой SROI, раннее оповещение и несъедобные культуры",
+        "Переселение всех диких слонов на острова Борнео и Суматра в обмен на субсидии",
+        "Замену кофе на масличную пальму без ограждений и отказ от любых компенсаций"
+      ],
+      "correct_index": 1,
+      "explanation": "В Малайзии делают ставку на коридоры связности и планирование через SROI (18,96 за 5 лет, с оговоркой об условности цифры), а в Индии — на раннее оповещение и культуры вроде цитрусовых и авокадо.",
+      "option_notes": [
+        "Ануп и др. (2023) прямо выступают против вырубки джекфрута как неэффективной меры.",
+        null,
+        "Переселение слонов без работы с ландшафтом не решает проблему фрагментации.",
+        "Замена на молодые пальмы без защиты лишь усиливает конфликт."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-8-11",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Human–Elephant Coexistence in Asia's Mosaic Landscapes",
+        "cards": [
+          {
+            "heading": "Western Ghats: Living on the Forest Edge",
+            "body": "In the forest–farmland mosaic of Wayanad (Western Ghats, India), Anoop et al. (2023) interviewed 156 households (96% farmers) and analyzed 3,584 compensation claims from 2017–2018. Some 82.6% of households reported conflict, overwhelmingly crop raiding (94.5% in surveys; 97.5% of claims totaling US$259,083.8, peaking at 396 events in July 2018). Between 2009 and 2018, elephants caused 67.5% of wildlife-related human fatalities (27 of 40), while 93% of farmers found compensation slow and inadequate."
+          },
+          {
+            "heading": "Why Bulls Raid Farms During the Monsoon",
+            "body": "Traditional views blamed dry-season forest hunger, yet Wayanad shows the reverse: raids peak during the monsoon when forest food and water are abundant. Elephants seek ripe crops—first jackfruit and mango (May–August; seeds in 45 of 72 dung heaps along 7.8 km of trails), then paddy (June–December). Per 85% of interviews and 16 identified raiders, adult bulls dominate raids. In Anoop et al.'s (2023) own survey, 68% of farmers dropped elephant-preferred crops, 52% pick unripe jackfruit, and 97% feel elephants no longer fear firecrackers or spotlights."
+          },
+          {
+            "heading": "Malaysia: Highway Barriers and Prime Farmland",
+            "body": "Wong et al. (2021) analyzed a similar matrix in Peninsular Malaysia, synthesizing earlier findings: range loss up to 68% in settled landscapes over 40 years (Tan, 2016), a 70% drop in East-West highway crossings (Wadey et al., 2018), and 99% of oil palm damage occurring on palms ≤5 years old (Quilter, 2019). Farmland offers prime nutrition rather than marginal forage, so fencing elephants strictly inside parks fails; Malaysia needs Central Forest Spine corridors linking forest patches."
+          },
+          {
+            "heading": "Coexistence Economics and Crop Shifts",
+            "body": "Wong et al.'s (2021) own economic model applied Theory of Change and Social Return on Investment (SROI): in Johor, wild elephants' conservative intrinsic value was at least MYR 7.3M (USD 1.8M) per year, yielding a 3-year SROI of 3.72 and a 5-year projection of 18.96 (with strict caveats not to generalize beyond SROI). In India, rather than felling orchards, Anoop et al. (2023) recommend early warning systems and switching to unpalatable crops like Citrus sinensis, lemon, and avocado."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-11-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What disproved the idea that Wayanad elephants raid farms solely due to forest food scarcity?",
+        "options": [
+          "Raids peak during the monsoon for ripe jackfruit and mango when forests are lush",
+          "Elephants only enter fields in winter when zero crops grow on farms",
+          "All 156 farmers confirmed elephants never consume fruits or grain",
+          "Raids occur strictly in years when every Western Ghats river dries up"
+        ],
+        "explanation": "During the monsoon, forest water and forage are plentiful, yet elephants target energy-rich ripe jackfruit, mango (May–August), and paddy, aided by damp, easily breached soils.",
+        "option_notes": [
+          null,
+          "Raids peak with monsoon jackfruit/mango and subsequent paddy harvests.",
+          "Top raided crops included plantain, coffee, coconut, areca, paddy, and fruit.",
+          "The monsoon peak brings heavy rain (of 1,200–1,700 mm/year), not drought."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-11-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Who mainly forms the multi-kilometer raiding trails into Wayanad farms, and what was in their dung?",
+        "options": [
+          "Cow-calf family herds; dung contained only pine needles",
+          "Adult bulls (16 IDs); 45 of 72 dung piles held jackfruit or mango",
+          "Elderly matriarchs by day; dung contained exclusively coffee berries",
+          "Calves under two years; 100% of dung piles held only lemon seeds"
+        ],
+        "explanation": "Photo IDs and 7.8 km trail surveys showed adult bulls (in groups of 1–7, 93% nocturnal) drive the raids for jackfruit and mango.",
+        "option_notes": [
+          "Family herds rarely venture deep into farms, and pine does not grow in these orchards.",
+          null,
+          "Matriarch herds avoid high-risk farms; adult bulls drive crop raiding.",
+          "Lemons and citrus are unpalatable rather than targeted by elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-11-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How are Wayanad farmers altering orchards due to raids, and why are old deterrents failing?",
+        "options": [
+          "They plant extra jackfruit on forest edges while elephants flee weak flashlights",
+          "Farmers replace paddy with forest lianas while firecrackers stop 100% of herds",
+          "68% dropped preferred crops, and 97% feel elephants lost fear of deterrents",
+          "Most families moved inside the sanctuary, leaving unguarded bamboo fields"
+        ],
+        "explanation": "In Anoop et al.'s (2023) survey of 156 households, 68% stopped growing several crops, 52% harvest unripe jackfruit, and 97% perceive elephants as having lost fear of firecrackers and spotlights.",
+        "option_notes": [
+          "Instead, 10% felled jackfruit trees and 52% harvest unripe fruit.",
+          "Firecracker and torch deterrence has declined sharply as elephants habituate.",
+          null,
+          "Farmers remain on their holdings, though some marginal farms are abandoned."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-11-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What road barrier effect is highlighted in Malaysia's problem matrix (Wong et al., 2021 citing Wadey et al., 2018)?",
+        "options": [
+          "The East–West Highway doubled elephant crossings due to warm asphalt",
+          "Elephants cross eight-lane highways daily with zero drop in movement",
+          "Range loss in settled areas was 5%, and roads never affect elephant routes",
+          "The East–West Highway cut elephant crossing probability between forests by 70%"
+        ],
+        "explanation": "Wong et al. (2021) cite Tan (2016) on a 68% range drop over 40 years and Wadey et al. (2018) showing the East-West highway reduces elephants' tendency to cross between forests by 70%.",
+        "option_notes": [
+          "On the contrary, the highway acts as a severe barrier cutting crossings by 70%.",
+          "The study documents a steep drop in highway crossing tendency.",
+          "Range reduction in human-occupied landscapes reached 68% over 40 years.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-11-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which age threshold in oil palm lets plantations combine crop protection with elephant passage?",
+        "options": [
+          "99% of damage hits palms <=5 years old, so mature blocks can allow transit",
+          "Elephants eat only 30-year-old palms, so young seedlings need no protection",
+          "Damage is spread evenly across all palm ages from 1 to 50 years",
+          "Elephants never eat oil palm and only push down mature coconut trees"
+        ],
+        "explanation": "Per Quilter (2019), cited in Wong et al. (2021), 99% of damage hits palms ≤5 years old, so targeted fencing protects young blocks while mature stands can remain open as transit corridors.",
+        "option_notes": [
+          null,
+          "Young palms aged 5 years and below suffer nearly all damage (99%).",
+          "Damage is heavily skewed toward young plantings (<=5 years).",
+          "Elephants target tender growing shoots in young oil palm plantings."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-11-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What coexistence measures do Wong et al. (2021) and Anoop et al. (2023) propose for Malaysia and India?",
+        "options": [
+          "Clear-cutting all fruit trees within 50 km of forests and culling all bulls",
+          "Central Forest Spine corridors with SROI planning, early warnings, and unpalatable crops",
+          "Relocating all wild elephants to Borneo and Sumatra in exchange for subsidies",
+          "Replacing coffee with unfenced oil palm and ending all compensation claims"
+        ],
+        "explanation": "Malaysia prioritizes corridor connectivity and SROI planning (18.96 over 5 years, with model caveats), while India combines early-warning sensors with citrus/avocado crop shifts.",
+        "option_notes": [
+          "Anoop et al. (2023) argue against felling jackfruit trees as an ineffective fix.",
+          null,
+          "Translocation without landscape connectivity does not solve fragmentation.",
+          "Planting unfenced young oil palm only escalates conflict."
+        ]
+      }
+    }
+  ]
+}

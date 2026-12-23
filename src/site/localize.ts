@@ -22,6 +22,11 @@ export function stripStagePrefix(title: string): string {
   const stripped = title.replace(/^\s*(?:Этап|Stage)\s+\d+\s*\.\s*/i, '');
   return stripped || title;
 }
+
+/** Форматирует название этапа для шапки урока: «Этап 1. Знакомство» → «Этап 1 · Знакомство». */
+export function formatStageLabel(title: string): string {
+  return title.replace(/^\s*((?:Этап|Stage)\s+\d+)\s*\.\s*/i, '$1 · ').trim();
+}
 export function locLesson(l: SiteLesson, ov: CourseOverlay | null): Loc<{ title: string; cards: IntroCard[] }> & { cardsTranslated: boolean } {
   const it = ov?.lessons[l.id];
   if (!it) return { text: { title: l.title, cards: l.cards }, translated: false, cardsTranslated: false };

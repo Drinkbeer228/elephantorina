@@ -26,7 +26,7 @@
       }
     ],
     "source_ids": [
-      "src:conservation/pecnerova-2026-genomics"
+      "src:evolution/pecnerova-2026-connectivity"
     ],
     "exercise_ids": [
       "ex:slon-7-12-01",
@@ -81,7 +81,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results & Methods: 232 genomes (181 savanna, 51 forest) from 29 locations across 17 countries; samples primarily collected in the 1990s as a baseline predating 21st-century poaching",
           "verified": false
@@ -120,7 +120,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results: between-species FST = 0.64 vs within-species FST 0.067 (savanna) and 0.054 (forest); mean HO 3.46e-3 in forest vs 1.02e-3 in savanna",
           "verified": false
@@ -159,7 +159,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results (PSMC): sharp decline of savanna Ne after 2 Mya; authors speculate ecological competition with Palaeoloxodon recki but caution more data are needed",
           "verified": false
@@ -198,7 +198,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results (Fig. 8): heterozygous genetic load higher in savanna than forest elephants; represents masked deleterious variation not affecting current generation; purging pattern in Eritrea/Ethiopia",
           "verified": false
@@ -237,7 +237,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results: recent hybridization 2–6 generations ago in QENP (Mweya >20% forest ancestry) and Garamba (>10% savanna ancestry); ~0.5% trace forest ancestry across savanna",
           "verified": false
@@ -276,7 +276,7 @@
       "legacy_ids": [],
       "source_refs": [
         {
-          "source_id": "src:conservation/pecnerova-2026-genomics",
+          "source_id": "src:evolution/pecnerova-2026-connectivity",
           "basis": "full_text",
           "evidence_note": "Results: Eritrea isolated >400 km (HO=0.72e-3, large ROH) vs high connectivity in KAZA (FST 0–0.002 across northern Botswana and Zimbabwe)",
           "verified": false

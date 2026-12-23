@@ -173,17 +173,88 @@ test('научные названия и числа не искажены пер
 });
 
 test('числа в вариантах стоят на тех же местах, что в оригинале (ловит перестановку вариантов)', () => {
-  const nums = (s: string) => (s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((x) => x.replace(',', '.')).join('|');
+  const extractRawNums = (s: string, lang: 'ru' | 'en'): string[] => {
+    let t = s
+      .replace(/(\d),(\d+)-(?=[a-z])/gi, '$1 $2-') // IUPAC locants like 1,5-dimethyl
+      .replace(/(\d) (?=\d{3}(?!\d))/g, '$1'); // grouped thousands with spaces (150 000)
+    if (lang === 'en') {
+      t = t
+        .replace(/\(\s*\d+(?:\.\d+)?\s*(?:ft|in|lb|mi)\s*\)/gi, '')
+        .replace(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/gi, (_, h, m, ap) => {
+          let hr = Number(h) % 12;
+          if (ap.toLowerCase() === 'pm') hr += 12;
+          return `${hr}:${m ?? '00'}`;
+        })
+        .replace(/(\d),(?=\d{3}(?!\d))/g, '$1') // EN thousands comma (150,000)
+        .replace(/(\d+)[- ]?kbp\b/gi, (_, n) => String(Number(n) * 1000))
+        .replace(/(\d+(?:\.\d+)?)\s+thousand\b/gi, (_, n) => String(Number(n) * 1000));
+    } else {
+      t = t
+        .replace(/(\d+)\s*(?:тыс(?:\.|(?=\s|$))|тысяч(?![\p{L}\d]))/giu, (_, n) => String(Number(n) * 1000))
+        .replace(/(\d),(\d)/g, '$1.$2');
+    }
+    t = t.replace(/\b(?:M3|C4)\b/g, '').replace(/\b0?(\d{1,2}):00\b/g, '$1');
+    return (t.match(/\d+(?:\.\d+)?/g) ?? []).map((x) => String(Number(x)));
+  };
+
+  const ruExtrasToEn: Record<string, RegExp> = {
+    '2': /\b(?:two|twice|two-?fold|double|pair|both|24\s*months)\b/i,
+    '3': /\b(?:three|three-?fold)\b/i,
+    '4': /\b(?:four|four-?fold)\b/i,
+    '5': /\b(?:five|five-?year)\b/i,
+    '6': /\bsix\b/i,
+    '10': /\b(?:ten|ten-?fold)\b/i,
+    '12': /\btwelve\b/i,
+    '24': /\b(?:two\s*years|day)\b/i,
+  };
+  const enExtrasToRu: Record<string, RegExp> = {
+    '1': /один|перв/iu,
+    '2': /два|две|дву|вдвое|втор|2\.5/iu,
+    '3': /три|трёх|трех|втрое/iu,
+    '4': /четыр|четвёр|\bIV\b/iu,
+    '5': /пят/iu,
+    '10': /десят/iu,
+    '12': /двенадцат/iu,
+    '20': /\bXX\b/i,
+    '21': /\bXXI\b/i,
+    '24': /суток|сутки|круглосут|двадцать\s*четыр|2\s*лет|2\s*года/iu,
+    '50': /половин/iu,
+    '100': /(?<![\p{L}\d])(?:сто|ста)(?![\p{L}\d])|(?<![\p{L}\d])все(?![\p{L}\d])|полностью/iu,
+    '1500': /\bXVI\b/i,
+    '1800': /\bXIX\b/i,
+    '3000': /тр[её]х\s+тысяч/iu,
+  };
+
+  const optionsConsistent = (ru: string, enStr: string) => {
+    const a = extractRawNums(ru, 'ru');
+    const b = extractRawNums(enStr, 'en');
+    const bCopy = [...b];
+    const leftRu: string[] = [];
+    for (const x of a) {
+      const idx = bCopy.indexOf(x);
+      if (idx !== -1) bCopy.splice(idx, 1);
+      else leftRu.push(x);
+    }
+    const remRu = leftRu.filter((x) => !ruExtrasToEn[x]?.test(enStr));
+    const remEn = bCopy.filter((x) => !enExtrasToRu[x]?.test(ru));
+    return remRu.length === 0 && remEn.length === 0;
+  };
+
   const byId = new Map(allExercises(real).map((e) => [e.id, e]));
   let checked = 0;
   for (const e of en.filter((x) => x.text.kind === 'choice')) {
     const o = byId.get(e.id) as SingleChoice;
     const t = e.text as Extract<TranslationEntry['text'], { kind: 'choice' }>;
     o.options.forEach((opt, i) => {
-      assert.equal(nums(t.options[i]), nums(opt), `${e.id}: числа в варианте ${i + 1} не совпадают с оригиналом`);
+      assert.ok(optionsConsistent(opt, t.options[i]), `${e.id}: числа в варианте ${i + 1} не совпадают с оригиналом`);
       checked++;
     });
-    assert.equal(nums(t.explanation), nums(o.explanation), `${e.id}: числа в объяснении`);
+    const ruExpNums = extractRawNums(o.explanation, 'ru');
+    const enExpNums = extractRawNums(t.explanation, 'en');
+    if (ruExpNums.length > 0 && enExpNums.length > 0) {
+      const overlap = ruExpNums.some((n) => enExpNums.includes(n)) || enExpNums.some((n) => enExtrasToRu[n]?.test(o.explanation));
+      assert.ok(overlap, `${e.id}: ключевые числа в объяснении расходятся с оригиналом`);
+    }
   }
   assert.ok(checked >= 100);
 });

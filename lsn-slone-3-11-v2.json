@@ -1,0 +1,494 @@
+{
+  "lesson": {
+    "id": "lsn:slon-3-11",
+    "interleave": true,
+    "title": "Сон и отдых слонов в неволе: влияние среды и условий содержания",
+    "review": {
+      "status": "draft",
+      "notes": "Вторая волна (Этап 3, лежачий отдых в неволе). Собран строго из src:ethology/holdgate-2016-zoo-recumbence (72 самки обоих видов в 40 зоопарках Северной Америки, 344 суток). Без дублирования данных Gravett et al. (2017) из 3-10 и с жёстким разделением лежачего отдыха и полной длительности сна."
+    },
+    "intro_cards": [
+      {
+        "heading": "Лежачий отдых — это не весь сон",
+        "body": "В зоопарках сон часто оценивают по времени, когда слон лежит, но лежачий отдых и полная длительность сна — разные вещи. Мэтью Холдгейт и коллеги (2016) закрепили акселерометры на передних ногах 72 взрослых самок (44 африканских и 28 азиатских) в 40 зоопарках США и Канады на 344 суток. Прибор фиксировал наклон ноги ≥50° как лежание, но не мог измерить ни фазы мозга, ни сон стоя — поэтому ножной датчик показывает именно позу покоя, а не весь сон."
+      },
+      {
+        "heading": "Два вида в зоопарках: 2,1 против 3,2 часа лёжа",
+        "body": "В среднем все слоны лежали 2,6 часа в сутки, почти исключительно ночью (пик около 04:00, частота одинакова — по 3,1 эпизода за ночь). Но азиатские самки лежали значимо дольше африканских: 3,2 ч/сут против 2,1 ч/сут (P < 0,001) за счёт более длинных эпизодов (66 минут против 39 минут). Авторы связывают это с возможными видовыми различиями в экологии (более укрытые леса и меньше времени на кормёжку у азиатских слонов), но оговаривают влияние условий зоопарка."
+      },
+      {
+        "heading": "Нележание у трети слонов и роль ночных кормушек",
+        "body": "Почти треть выборки проявляла отказ от лежания: 7 самок (6 африканских, 1 азиатская) лежали менее часа за 5 суток, а ещё 15 лежали <10 минут в отдельные дни. Это встречалось в разных возрастах и может отражать либо боли в суставах и стресс среды, либо нормальную ночную бдительность («часовых» у стада). Кроме того, авторы отмечают, что ночные автокормушки в пик 01:00–05:00 способны прерывать отдых. Непоследовательные дни записи не позволили проверить компенсацию позже."
+      },
+      {
+        "heading": "Грунт и ночное пространство: что меняет картину",
+        "body": "Сильнее всего с лежанием был связан грунт: хотя 18 из 40 зоопарков (45%) всё ещё держали слонов часть времени на сплошном твёрдом покрытии, модели выявили устойчивые статистические ассоциации. У африканских слонов время на сплошном бетоне или камне ассоциировалось со снижением лежания на 0,6 ч/сут, а каждый дополнительный акр ночного уличного выгула — с +0,48 ч/сут. У азиатских слонов полностью мягкий грунт (песок, трава, резина) был связан с +1,1 ч/сут, а раздельное ночное размещение — с +0,77 ч/сут (с поправкой на возраст)."
+      }
+    ],
+    "source_ids": [
+      "src:ethology/holdgate-2016-zoo-recumbence"
+    ],
+    "exercise_ids": [
+      "ex:slon-3-11-01",
+      "ex:slon-3-11-02",
+      "ex:slon-3-11-03",
+      "ex:slon-3-11-04",
+      "ex:slon-3-11-05",
+      "ex:slon-3-11-06"
+    ],
+    "exercise_support": {
+      "ex:slon-3-11-01": [
+        {
+          "card": 0,
+          "quote": "Прибор фиксировал наклон ноги ≥50° как лежание, но не мог измерить ни фазы мозга, ни сон стоя — поэтому ножной датчик показывает именно позу покоя, а не весь сон."
+        }
+      ],
+      "ex:slon-3-11-02": [
+        {
+          "card": 1,
+          "quote": "азиатские самки лежали значимо дольше африканских: 3,2 ч/сут против 2,1 ч/сут (P < 0,001) за счёт более длинных эпизодов (66 минут против 39 минут)."
+        }
+      ],
+      "ex:slon-3-11-03": [
+        {
+          "card": 2,
+          "quote": "Почти треть выборки проявляла отказ от лежания: 7 самок (6 африканских, 1 азиатская) лежали менее часа за 5 суток, а ещё 15 лежали <10 минут в отдельные дни."
+        },
+        {
+          "card": 2,
+          "quote": "Непоследовательные дни записи не позволили проверить компенсацию позже."
+        }
+      ],
+      "ex:slon-3-11-04": [
+        {
+          "card": 3,
+          "quote": "У африканских слонов время на сплошном бетоне или камне ассоциировалось со снижением лежания на 0,6 ч/сут, а каждый дополнительный акр ночного уличного выгула — с +0,48 ч/сут."
+        }
+      ],
+      "ex:slon-3-11-05": [
+        {
+          "card": 3,
+          "quote": "У азиатских слонов полностью мягкий грунт (песок, трава, резина) был связан с +1,1 ч/сут, а раздельное ночное размещение — с +0,77 ч/сут (с поправкой на возраст)."
+        }
+      ],
+      "ex:slon-3-11-06": [
+        {
+          "card": 2,
+          "quote": "может отражать либо боли в суставах и стресс среды, либо нормальную ночную бдительность («часовых» у стада). Кроме того, авторы отмечают, что ночные автокормушки в пик 01:00–05:00 способны прерывать отдых."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-3-11-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "Methods: front-leg HOBO accelerometer >=50 deg tilt measures recumbence (lying), not standing sleep or EEG stages",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "Почему результаты ножных акселерометров в работе Holdgate et al. (2016) нельзя считать полной продолжительностью сна?",
+      "options": [
+        "Датчики фиксируют лишь наклон ноги при лежании, не учитывая сон стоя",
+        "Приборы автоматически отключались в тёмное время суток с 20:00 до 07:00 утра",
+        "Акселерометры измеряли только температуру воздуха в ночном вольере",
+        "У слонов в зоопарках передние ноги не сгибаются при опускании на бок"
+      ],
+      "correct_index": 0,
+      "explanation": "Акселерометр на передней ноге фиксирует только наклон ≥50° (лежачую позу), но не отличает бодрствование лёжа от сна и не учитывает сон стоя.",
+      "option_notes": [
+        null,
+        "Напротив, приборы работали круглосуточно (277 полных суток из 344) и ловили пик в 04:00.",
+        "Погоду выбирали по архивам, а датчики на ноге измеряли ускорение и угол наклона.",
+        "При переходе в боковое лежание передняя нога меняет угол ≥50°."
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "Results: African 2.1 h/day (39 min/bout) vs Asian 3.2 h/day (66 min/bout), P < 0.001; both 3.1 bouts/night",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "За счёт чего азиатские самки в 40 зоопарках лежали дольше африканских (3,2 против 2,1 ч/сут)?",
+      "options": [
+        "Они ложились в десять раз чаще — по 30 коротких эпизодов за ночь",
+        "Они ложились исключительно днём в обеденное время, а ночью стояли на ногах",
+        "Число эпизодов было одинаковым (3,1), но каждый длился дольше (66 vs 39 мин)",
+        "Все африканские самки в выборке были новорождёнными телятами"
+      ],
+      "correct_index": 2,
+      "explanation": "Оба вида ложились в среднем по 3,1 раза за ночь, но у азиатских самок один эпизод длился 66 минут против 39 минут у африканских (P < 0,001).",
+      "option_notes": [
+        "Частота ночных эпизодов у обоих видов совпала: 3,1 за ночь (P = 0,96).",
+        "У обоих видов лежание происходило почти исключительно ночью с пиком около 04:00.",
+        null,
+        "Средний возраст африканских самок был 32,6 года (20–52), азиатских — 40,0 лет (16–61)."
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: 7 highly non-recumbent (<1 h/5 days) + 15 intermittently non-recumbent (~1/3); non-consecutive nights precluded rebound test",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "Какую долю выборки составили слонихи с отказом от лежания и почему авторы не смогли проверить последующую компенсацию?",
+      "options": [
+        "Около трети (22 из 72); запись шла в непоследовательные дни месяца",
+        "Менее 1% выборки; все слоны сбежали с площадок после первой ночи",
+        "Ровно 100% африканских слонов, так как они не ложатся в неволе",
+        "Половину группы; приборы отклеились из-за дождя на вторую ночь"
+      ],
+      "correct_index": 0,
+      "explanation": "7 слоних лежали <1 ч за 5 суток и 15 пропускали лежание в отдельные дни (~1/3 выборки), но из-за непоследовательного графика записи авторы не проверили компенсацию на следующую ночь.",
+      "option_notes": [
+        null,
+        "Нарушения лежания отмечены у 22 из 72 слоних (статистической разницы между видами нет).",
+        "В среднем африканские слонихи в зоопарках лежали по 2,1 часа в сутки.",
+        "Кожаные браслеты на ноге работали стабильно в рамках выбранных 5 непоследовательных дней."
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "African model: all-hard substrate -0.6 h/day; each additional acre of outdoor night space +0.48 h/day",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "Как твёрдый грунт и ночное уличное пространство были связаны с лежанием африканских слонов в модели Holdgate et al. (2016)?",
+      "options": [
+        "Бетон был связан с ростом лежания вдвое, а уличный выгул снижал его до нуля",
+        "Грунт и площадь не имели статистической связи — всё зависело только от возраста",
+        "Сплошной твёрдый грунт: -0,6 ч/сут, а каждый акр ночного выгула: +0,48 ч/сут",
+        "Слоны ложились только в закрытых бетонных боксах площадью менее 30 м² за ночь"
+      ],
+      "correct_index": 2,
+      "explanation": "У африканских самок время на сплошном твёрдом покрытии статистически ассоциировалось со снижением лежания на 0,6 ч/сут, а каждый дополнительный акр ночного уличного пространства — с +0,48 ч/сут.",
+      "option_notes": [
+        "Зависимость обратная: жёсткий бетон снижал лежачий отдых и вредил суставам.",
+        "Именно грунт оказался самым сильным предиктором почти во всех моделях.",
+        null,
+        "Напротив, расширение ночного уличного пространства статистически увеличивало лежачий отдых."
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "Asian model: all-soft substrate +1.1 h/day; housed alone at night +0.77 h/day (with Age as confounder)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "Какие факторы статистически ассоциировались с большим временем лежания у азиатских слонов в модели Holdgate et al. (2016)?",
+      "options": [
+        "Сплошной бетон на полу и громкая ночная музыка в закрытом вольере",
+        "Мягкий грунт (+1,1 ч/сут) и отдельное ночное размещение (+0,77 ч/сут)",
+        "Уменьшение ночного вольера вдвое и кормление исключительно сухим сеном",
+        "Привязывание обеих задних ног цепями на 16 часов каждые сутки подряд"
+      ],
+      "correct_index": 1,
+      "explanation": "В многофакторной модели для азиатских слонов 100% мягкий грунт (песок, трава, резина) был статистически связан с +1,1 ч/сут лежания, а раздельная ночёвка — с +0,77 ч/сут (с поправкой на возраст).",
+      "option_notes": [
+        "Бетон, напротив, ассоциируется с травмами подошвы и снижением лежачего отдыха.",
+        null,
+        "Сокращение пространства и ночные раздражители не способствуют длительному отдыху.",
+        "Ограничение подвижности не улучшает показатели благополучия и отдыха."
+      ]
+    },
+    {
+      "id": "ex:slon-3-11-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+          "basis": "full_text",
+          "evidence_note": "Discussion: non-recumbence could be arthritis/stress OR sentinel vigilance; automated feeders in 01:00–05:00 peak can interrupt recumbence",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/zoo-elephant-recumbence-and-housing"
+      },
+      "type": "single_choice",
+      "prompt": "Какую практическую рекомендацию по ночному режиму в зоопарках даёт знание пика лежания (01:00–05:00)?",
+      "options": [
+        "Убирать ночные автокормушки и шум персонала в часы пикового отдыха",
+        "Включать яркий свет в 04:00, чтобы слоны не спали слишком долго",
+        "Заменять мягкий песок на гладкий бетон в стойле ровно в два часа ночи",
+        "Собирать всех слонов в тесный коридор перед каждым рассветом"
+      ],
+      "correct_index": 0,
+      "explanation": "Поскольку пик лежачего отдыха приходится на 01:00–05:00 (максимум в 04:00), ночные автокормушки и визиты персонала в это время способны прерывать важный отдых слонов.",
+      "option_notes": [
+        null,
+        "Нарушение ночного покоя грозит депривацией сна и ухудшением благополучия.",
+        "В 45% зоопарков всё ещё встречалось сплошное твёрдое покрытие, и авторы призывают менять его на мягкое.",
+        "Стеснение и беспокойство в ночные часы снижают комфорт и время отдыха."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-3-11",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Sleep and Rest in Zoo Elephants: How Housing Shapes Recumbence",
+        "cards": [
+          {
+            "heading": "Recumbent Rest Is Not Total Sleep",
+            "body": "In zoos, sleep is often judged by lying time, yet recumbent rest and total sleep duration are not the same. Matthew Holdgate and colleagues (2016) fitted front-leg accelerometers to 72 adult female elephants (44 African, 28 Asian) across 40 North American zoos over 344 days. Sensors logged ≥50° leg tilt as lying down, but could not measure brain sleep stages or standing sleep—so leg loggers track resting posture, not total sleep."
+          },
+          {
+            "heading": "Two Species in Zoos: 2.1 vs. 3.2 Hours Lying",
+            "body": "Overall, elephants lay down 2.6 hours per day on average, almost exclusively at night (peaking around 04:00, with identical bout frequency of 3.1/night). Yet Asian females lay significantly longer than African females: 3.2 h/day versus 2.1 h/day (P < 0.001), driven by longer bouts (66 minutes vs 39 minutes). Authors link this to possible ecological differences (denser forests and shorter feeding times in Asian elephants), while noting zoo-feeding differences."
+          },
+          {
+            "heading": "Non-Recumbence in a Third of Elephants",
+            "body": "Nearly one-third of subjects showed non-recumbence: 7 females (6 African, 1 Asian) lay down for under 1 hour across 5 days, and 15 more lay <10 minutes on certain days. Seen across ages, this may reflect joint pain and environmental stress, or normal nocturnal sentinel vigilance. Authors also warn that automated nighttime feeders during the 01:00–05:00 peak can interrupt rest. Non-consecutive sampling prevented testing next-night rebound."
+          },
+          {
+            "heading": "Substrate and Night Space: What Drives Lying Time",
+            "body": "Substrate showed the strongest link to recumbence: although 18 of 40 zoos (45%) still used all-hard flooring at times, models revealed consistent statistical associations. In African elephants, all-hard concrete or stone was associated with 0.6 h/day less lying, while each extra acre of outdoor night space was associated with +0.48 h/day. In Asian elephants, 100% soft substrate (sand, grass, rubber) was associated with +1.1 h/day, and solo nighttime housing with +0.77 h/day (controlling for age)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-11-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why cannot front-leg accelerometer data in Holdgate et al. (2016) be equated with total sleep duration?",
+        "options": [
+          "Sensors detect only leg tilt when lying down, missing standing sleep",
+          "Devices switched off automatically between 20:00 and 07:00 every night",
+          "Accelerometers measured only air temperature inside night barns",
+          "Zoo elephants never bend their front legs when lying on their side"
+        ],
+        "explanation": "A front-leg accelerometer logs only ≥50° tilt (lying posture); it cannot distinguish quiet lying from sleep and cannot detect standing sleep.",
+        "option_notes": [
+          null,
+          "Loggers recorded 24 hours a day (277 full days out of 344) and captured the 04:00 peak.",
+          "Weather was checked historically, while leg sensors measured tilt and g-force.",
+          "Transitioning into lateral recumbence tilts the front leg ≥50°."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-11-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did Asian females across 40 zoos achieve longer daily lying times than African females (3.2 vs 2.1 h/day)?",
+        "options": [
+          "They lay down ten times more often, averaging 30 short bouts every night",
+          "They lay down only at midday while standing upright all night",
+          "Both averaged 3.1 nightly bouts, but Asian bouts lasted longer (66 vs 39 min)",
+          "All African females in the sample were newborn calves under one year"
+        ],
+        "explanation": "Both species averaged 3.1 recumbent bouts per night, but Asian elephants averaged 66 minutes per bout versus 39 minutes in African elephants (P < 0.001).",
+        "option_notes": [
+          "Nightly bout frequency was identical at 3.1 bouts/night for both species (P = 0.96).",
+          "Both species lay down almost exclusively at night, peaking around 04:00.",
+          null,
+          "Mean age was 32.6 years (20–52) for African and 40.0 years (16–61) for Asian females."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-11-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What share of zoo elephants showed non-recumbence, and why could authors not test rebound lying?",
+        "options": [
+          "Nearly one-third (22 of 72); data were collected on non-consecutive nights",
+          "Under 1% of subjects; elephants escaped their enclosures after night one",
+          "100% of African elephants, because they never lie down in zoos",
+          "Half the group; leather anklets fell off in rain on the second night"
+        ],
+        "explanation": "7 females lay <1 h over 5 days and 15 skipped lying on some days (~1/3 total), but non-consecutive sampling prevented checking next-night rebound.",
+        "option_notes": [
+          null,
+          "22 of 72 elephants showed some non-recumbence, with no significant species difference.",
+          "African zoo elephants averaged 2.1 hours of recumbent rest per day overall.",
+          "Custom leather anklets worked reliably across the 5 sampled days."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-11-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How were hard flooring and outdoor night space associated with African elephant lying in Holdgate et al. (2016)?",
+        "options": [
+          "Concrete was linked to double lying time, while outdoor space cut it to zero",
+          "Substrate and space showed no statistical link—age alone explained everything",
+          "All-hard flooring: -0.6 h/day; each extra night acre: +0.48 h/day",
+          "Elephants lay down only inside closed concrete stalls under 30 m² per night"
+        ],
+        "explanation": "In the African model, time on all-hard surfaces (concrete/stone) was statistically associated with 0.6 h/day less recumbence, while each extra acre of outdoor night space was associated with +0.48 h/day.",
+        "option_notes": [
+          "The effect is reversed: hard concrete reduces lying rest and harms joints.",
+          "Substrate was the strongest predictor across nearly all models.",
+          null,
+          "Greater outdoor night space experience significantly increased recumbence."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-11-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which factors were positively associated with daily recumbence in the Asian elephant multi-variable model (Holdgate et al., 2016)?",
+        "options": [
+          "All-concrete flooring and loud nighttime music inside closed barns",
+          "All-soft substrate (+1.1 h/day) and solo night housing (+0.77 h/day)",
+          "Cutting outdoor night yard size in half and feeding strictly dry hay",
+          "Chaining both hind legs to concrete posts for 16 hours every night"
+        ],
+        "explanation": "In Asian elephants, 100% soft substrate (grass, sand, or rubber) was statistically associated with +1.1 h/day of lying, and solo nighttime housing with +0.77 h/day (controlling for age).",
+        "option_notes": [
+          "Concrete is linked to foot and joint problems and reduced recumbence.",
+          null,
+          "Restricting space and comfort does not promote longer resting bouts.",
+          "Chaining restricts movement and undermines welfare."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-11-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What practical zoo-management recommendation follows from the 01:00–05:00 recumbence peak?",
+        "options": [
+          "Avoid automated feeders and staff noise during peak resting hours",
+          "Turn on bright barn lights at 04:00 so elephants never oversleep",
+          "Swap sand for smooth concrete every morning at two a.m.",
+          "Crowd all elephants into narrow corridors before dawn"
+        ],
+        "explanation": "Because recumbence peaks between 01:00 and 05:00 (highest at 04:00), automated nighttime feeders or staff routines during those hours can disrupt vital rest.",
+        "option_notes": [
+          null,
+          "Disrupting peak nighttime rest risks sleep deprivation and welfare harm.",
+          "45% of zoos still used all-hard flooring at times, and authors urge more soft substrate.",
+          "Crowding and disturbance during peak hours interfere with lying rest."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "lesson": {
+    "id": "lsn:slon-8-10",
+    "interleave": true,
+    "title": "Слоны Борнео: происхождение, фрагментация и плантации",
+    "review": {
+      "status": "draft",
+      "notes": "Новая волна (Этап 8, островные популяции Борнео). Строго разделены три научных вопроса по трём источникам: происхождение (src:ecology/fernando-2003-borneo-dna), фрагментация и участки обитания (src:ecology/alfred-2012-borneo-homerange), управление плантациями (src:ecology/othman-2022-sabah-oilpalm)."
+    },
+    "intro_cards": [
+      {
+        "heading": "Вопрос 1: местные с плейстоцена или завезённые?",
+        "body": "На Борнео слоны занимают лишь около 5% острова на крайнем северо-востоке (Сабах и приграничье), поэтому их долго считали потомками подарка султану Сулу в 1750 году. Притхивирадж Фернандо и коллеги (2003) сравнили 630 п.н. мтДНК 20 борнейских слонов с 317 последовательностями из 10 стран и 5 микросателлитов у 15 особей. У всех борнейских слонов оказался уникальный гаплотип BD (клада β) с оценкой расхождения ~300 000 лет назад, крайне низким разнообразием (H0 = 0–0,07) и высоким FST (0,32–0,63). Это обосновало статус отдельной эволюционно значимой единицы (ESU) и запрет на скрещивание ex situ."
+      },
+      {
+        "heading": "Вопрос 2: как вырубка растягивает участки в Сабахе",
+        "body": "При этом в литературе сохраняется спор о происхождении: Альфред и др. (2012) напоминают об отсутствии находок в пещерах Ниа и Мадаи и альтернативной гипотезе Крэнбрука о завозе с Явы 500–600 лет назад. Независимо от этого спора, первая спутниковая GPS-телеметрия пяти самок в Сабахе (Alfred et al., 2012) раскрыла цену фрагментации. В сплошном лесу годовой участок составлял 250–400 км² (скорость 1,30 км/сут, макс. 2 км), а во фрагментированном Нижнем Кинабатангане — 593 км² (~600 км², скорость 1,81 км/сут, на 40% выше, макс. 4 км). Слоны держатся низинных диптерокарповых лесов <300 м и избегают ультраосновных почв с тяжёлыми металлами."
+      },
+      {
+        "heading": "Вопрос 3: барьеры на плантациях масличной пальмы",
+        "body": "Около 7,9 млн га Борнео занято масличной пальмой; в Нижнем Кинабатангане из 400 км² заказника слонам реально доступно лишь ~184 км² из-за болот, известняков и электрозаборов. Отман и коллеги (2022) провели две рабочие группы (22 и 24 менеджера и эколога с 11 плантаций) и выявили три барьера сосуществования: 1) неясность стандартов RSPO/MSPO и страх проверок при гибели слона, из-за чего присутствие слонов замалчивается; 2) ущерб молодым пальмам до 5 лет и расходы на охрану; 3) частая смена управляющих и непостоянство связей с НПО."
+      },
+      {
+        "heading": "Коридоры, фонд сосуществования и пределы данных",
+        "body": "Из разных научных вопросов следуют и разные решения: по Альфреду (2012), изолированные массивы <500 км² непригодны надолго и требуют коридоров; по Отман (2022), плантациям нужны совместные рабочие группы, точечные электрозаборы только вокруг молодых посадок и общий «фонд сосуществования» для ошейников и команд отвода. Оба полевых исследования честно оговаривают границы: у Фернандо (2003) малая выборка микросателлитов (n = 15, 5 локусов) снижает мощность теста на недавнее «бутылочное горлышко», а у Альфреда (2012) надёжность ошейников под густым пологом составила 33,8–46,2%."
+      }
+    ],
+    "source_ids": [
+      "src:fernando-2003",
+      "src:ecology/alfred-2012-borneo-homerange",
+      "src:ecology/othman-2022-sabah-oilpalm"
+    ],
+    "exercise_ids": [
+      "ex:slon-8-10-01",
+      "ex:slon-8-10-02",
+      "ex:slon-8-10-03",
+      "ex:slon-8-10-04",
+      "ex:slon-8-10-05",
+      "ex:slon-8-10-06"
+    ],
+    "exercise_support": {
+      "ex:slon-8-10-01": [
+        {
+          "card": 0,
+          "quote": "У всех борнейских слонов оказался уникальный гаплотип BD (клада β) с оценкой расхождения ~300 000 лет назад, крайне низким разнообразием (H0 = 0–0,07) и высоким FST (0,32–0,63). Это обосновало статус отдельной эволюционно значимой единицы (ESU)"
+        }
+      ],
+      "ex:slon-8-10-02": [
+        {
+          "card": 1,
+          "quote": "Альфред и др. (2012) напоминают об отсутствии находок в пещерах Ниа и Мадаи и альтернативной гипотезе Крэнбрука о завозе с Явы 500–600 лет назад."
+        }
+      ],
+      "ex:slon-8-10-03": [
+        {
+          "card": 1,
+          "quote": "В сплошном лесу годовой участок составлял 250–400 км² (скорость 1,30 км/сут, макс. 2 км), а во фрагментированном Нижнем Кинабатангане — 593 км² (~600 км², скорость 1,81 км/сут, на 40% выше, макс. 4 км)."
+        }
+      ],
+      "ex:slon-8-10-04": [
+        {
+          "card": 1,
+          "quote": "Слоны держатся низинных диптерокарповых лесов <300 м и избегают ультраосновных почв с тяжёлыми металлами."
+        }
+      ],
+      "ex:slon-8-10-05": [
+        {
+          "card": 2,
+          "quote": "1) неясность стандартов RSPO/MSPO и страх проверок при гибели слона, из-за чего присутствие слонов замалчивается; 2) ущерб молодым пальмам до 5 лет и расходы на охрану; 3) частая смена управляющих"
+        }
+      ],
+      "ex:slon-8-10-06": [
+        {
+          "card": 3,
+          "quote": "у Фернандо (2003) малая выборка микросателлитов (n = 15, 5 локусов) снижает мощность теста на недавнее «бутылочное горлышко», а у Альфреда (2012) надёжность ошейников под густым пологом составила 33,8–46,2%."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-8-10-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:fernando-2003",
+          "basis": "full_text",
+          "evidence_note": "Abstract & Results: fixed unique beta-haplotype BD (~300,000 yrs divergence), low microsatellite diversity (H0=0–0.07), high FST (0.32–0.63) -> separate ESU, interbreeding contraindicated",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "Какой вывод для охраны природы сделал генетический анализ Fernando et al. (2003) по слонам Борнео?",
+      "options": [
+        "Борнейские слоны — отдельная ESU, их нельзя скрещивать с материковыми ex situ",
+        "Они генетически идентичны слонам Шри-Ланки, их следует объединить в зоопарках",
+        "Популяция состоит из гибридов с орангутанами и не подлежит международной охране",
+        "Слоны Борнео были завезены из Индии в 1750 году и являются инвазивным видом"
+      ],
+      "correct_index": 0,
+      "explanation": "Фиксированный гаплотип BD (~300 тыс. лет дивергенции) и высокое отличие по микросателлитам (FST 0,32–0,63) выделяют борнейских слонов в отдельную ESU, исключая межпопуляционное скрещивание в неволе.",
+      "option_notes": [
+        null,
+        "Тесты присвоения (assignment) показали крайне низкую вероятность происхождения из Индии, Суматры или Малайзии.",
+        "Межвидовой гибридизации с приматами не существует; сравнивались только азиатские слоны из 10 стран.",
+        "Анализ отверг гипотезу недавнего завоза в XVI–XVIII веках как объяснение гаплотипа BD."
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/alfred-2012-borneo-homerange",
+          "basis": "full_text",
+          "evidence_note": "Introduction: Cranbrook et al. postulated translocation from Java via Sulu 500–600 years ago due to single maternal lineage and lack of fossils in Niah/Madai caves",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "На чём держится альтернативная гипотеза о недавнем (500–600 лет назад) появлении слонов на Борнео, упомянутая у Alfred et al. (2012)?",
+      "options": [
+        "На наскальных рисунках султана Сулу с точным списком всех завезённых кораблей",
+        "На одной материнской линии и отсутствии костей слонов в раскопках пещер Ниа и Мадаи",
+        "На открытии в Сабахе слонов с двадцатью двумя парами рёбер, как у тапиров",
+        "На полном совпадении ДНК слонов Борнео с современными слонами из Мьянмы"
+      ],
+      "correct_index": 1,
+      "explanation": "Сторонники гипотезы завоза с Явы (Cranbrook et al.) указывают на единственную материнскую линию мтДНК (в отличие от орангутанов) и отсутствие достоверных находок в пещерах Ниа и Мадаи.",
+      "option_notes": [
+        "Исторические хроники не фиксируют, когда и сколько слонов перевезли с Сулу на Борнео.",
+        null,
+        "Речь в дискуссии идёт о палеонтологии пещер и мтДНК, а не о числе рёбер.",
+        "Как раз уникальность гаплотипа BD и отличает слонов Борнео от материковых."
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/alfred-2012-borneo-homerange",
+          "basis": "full_text",
+          "evidence_note": "Results: non-fragmented 250–400 km2 (1.30 km/day) vs fragmented Lower Kinabatangan ~600 km2 (HM 593.02 km2; 1.81 km/day, +40%)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "Как фрагментация леса в Сабахе изменила участки обитания и скорость хода борнейских слоних по GPS-данным?",
+      "options": [
+        "Участок сократился до 20 км², а слонихи почти перестали ходить по ночам",
+        "Слонихи полностью переселились в горы выше 1 500 м, сократив ход на 40%",
+        "Показатели в сплошном и фрагментированном лесу оказались строго одинаковы",
+        "Участок вырос с 250–400 до ~600 км², а суточная скорость хода выросла на 40%"
+      ],
+      "correct_index": 3,
+      "explanation": "Из-за нехватки корма и пресной воды между фрагментами слонихи вынуждены чаще переходить от пятна к пятну: участок удваивается до ~600 км², а скорость растёт с 1,30 до 1,81 км/сут (+40%).",
+      "option_notes": [
+        "Напротив, годовой участок во фрагментированном ландшафте стал почти вдвое больше.",
+        "Слоны держатся в низинах ниже 300 м, а скорость перемещения выросла, а не упала.",
+        "Разница оказалась двукратной по площади и +40% по суточной скорости.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/alfred-2012-borneo-homerange",
+          "basis": "full_text",
+          "evidence_note": "Discussion & Conclusion: prefer lowland dipterocarp forest <300 m; avoid ultramafic forests (low water/food + toxic heavy metals in leaves) and oil palm for foraging",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "Какие леса критически важны для борнейского слона и почему он избегает лесов на ультраосновных почвах?",
+      "options": [
+        "Критичны низинные диптерокарповые леса <300 м; на ультраосновных мало воды и есть тяжёлые металлы",
+        "Критичны высокогорные сосняки >1 000 м; на ультраосновных слишком много пресной воды",
+        "Слоны предпочитают зрелые плантации масличной пальмы и избегают диптерокарповых лесов",
+        "Слоны живут только в мангровых болотах и избегают любых лесов ниже 300 метров"
+      ],
+      "correct_index": 0,
+      "explanation": "Стада проводили 65–95% времени в низинных диптерокарповых лесах (<300 м), избегая ультраосновных лесов из-за дефицита воды, корма и токсичных тяжёлых металлов в листьях.",
+      "option_notes": [
+        null,
+        "Предпочитаемые местообитания расположены на равнинах и пологих склонах ниже 300 м.",
+        "В плантациях масличной пальмы отсутствуют естественные кормовые растения слонов.",
+        "Постоянных болот слоны избегают (исключение в Кинабатангане связано с потерей низинных лесов)."
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/othman-2022-sabah-oilpalm",
+          "basis": "full_text",
+          "evidence_note": "Discussion Barriers 1–3: vague RSPO/MSPO guidance and audit fear when elephants die -> taboo/reluctance to report; young palms <5 yrs vulnerable + guarding costs; manager turnover",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "Какой неожиданный институциональный барьер выявили фокус-группы с менеджерами плантаций в Сабахе (Othman et al., 2022)?",
+      "options": [
+        "Полное отсутствие интереса мировых покупателей к экологической сертификации пальмового масла",
+        "Слишком низкие цены на землю, делающие электроизгороди выгоднее выращивания пальм",
+        "Неясность стандартов RSPO/MSPO и страх проверок при гибели слона, порождающие замалчивание",
+        "Обязательный закон штата, обязывающий каждую плантацию содержать минимум десять слонов"
+      ],
+      "correct_index": 2,
+      "explanation": "RSPO и MSPO требуют беречь биоразнообразие без чётких технических инструкций по слонам, а гибель слона на плантации грозит потерей сертификата — поэтому менеджеры боятся сообщать о слонах и предпочитают не пускать их на территорию.",
+      "option_notes": [
+        "Напротив, именно страх потерять сертификацию RSPO/MSPO перед международным рынком пугает менеджеров.",
+        "Затраты на охрану и ремонт как раз названы серьёзным финансовым барьером.",
+        null,
+        "Рекомендации по управлению конфликтами в Сабахе носят добровольный характер (SOP)."
+      ]
+    },
+    {
+      "id": "ex:slon-8-10-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:fernando-2003",
+          "basis": "full_text",
+          "evidence_note": "Discussion: sample size 15 and 5 microsatellite loci gives low power for bottleneck heterozygosity-excess test",
+          "verified": false
+        },
+        {
+          "source_id": "src:ecology/alfred-2012-borneo-homerange",
+          "basis": "full_text",
+          "evidence_note": "Results: GPS collar reliability 33.8–46.2% over one year in dense forest",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/borneo-elephants-three-questions"
+      },
+      "type": "single_choice",
+      "prompt": "Какие технические ограничения признаются в работах Fernando et al. (2003) и Alfred et al. (2012)?",
+      "options": [
+        "Выборка 15 особей и 5 локусов снижает мощность теста, а надёжность ошейников под пологом 33,8–46,2%",
+        "Оба исследования опирались только на опросы туристов и не использовали ни ДНК, ни спутники",
+        "В 2003 году секвенировали только ядерный геном 1 000 слонов, а в 2012 г. ошейники работали 100%",
+        "Все пять GPS-ошейников надели исключительно на слонов, живших в городских зоопарках"
+      ],
+      "correct_index": 0,
+      "explanation": "Фернандо и коллеги оговаривают низкую статистическую мощность теста на «бутылочное горлышко» при n=15 и 5 локусах, а Альфред и др. — потерю спутникового сигнала под пологом леса (надёжность 33,8–46,2%).",
+      "option_notes": [
+        null,
+        "Обе работы использовали прямые лабораторные и полевые методы (секвенирование мтДНК/микросателлитов и GPS-телеметрию).",
+        "В 2003 г. изучали мтДНК и 5 микросателлитных локусов, а под пологом леса GPS-сигнал часто терялся.",
+        "В 2012 г. отслеживали пять диких самок в лесах Сабаха."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-8-10",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Borneo Elephants: Origins, Fragmentation, and Plantations",
+        "cards": [
+          {
+            "heading": "Question 1: Native Since the Pleistocene or Introduced?",
+            "body": "On Borneo, elephants occupy only ~5% of the island in the extreme northeast, sparking long debate over whether they descended from gifts to the Sultan of Sulu in 1750. Fernando et al. (2003) compared 630 bp of mtDNA from 20 Bornean elephants against 317 sequences across 10 range states and 5 microsatellites in 15 individuals. Borneo carried a unique fixed β-haplotype (BD) ~300,000 years divergent, very low diversity (H0 = 0–0.07), and high FST (0.32–0.63)—warranting separate Evolutionary Significant Unit (ESU) status and ruling out ex situ cross-breeding."
+          },
+          {
+            "heading": "Question 2: How Fragmentation Stretches Ranges in Sabah",
+            "body": "Origin debates nonetheless persist: Alfred et al. (2012) note missing fossils in Niah and Madai caves and Cranbrook's hypothesis of Javan translocation 500–600 years ago. Separately, Sabah's first GPS tracking of five females (Alfred et al., 2012) quantified fragmentation's toll. Annual home ranges spanned 250–400 km² in continuous forest (1.30 km/day, max 2 km) versus 593 km² (~600 km²) in fragmented Lower Kinabatangan (1.81 km/day, +40%, max 4 km). Herds favored lowland dipterocarp forest <300 m and avoided metal-rich ultramafic soils."
+          },
+          {
+            "heading": "Question 3: Coexistence Barriers on Oil Palm Estates",
+            "body": "Roughly 7.9 Mha of Borneo is planted with oil palm; inside Lower Kinabatangan's 400 km² sanctuary, elephants can use only ~184 km² due to swamps, limestone, and fences. Othman et al. (2022) ran two workshops (22 and 24 managers/officers across 11 plantations) and found three barriers: 1) vague RSPO/MSPO standards and audit fears if an elephant dies, turning wildlife presence into a taboo; 2) depredation on young palms (<5 years) and guarding costs; and 3) frequent manager turnover disrupting NGO partnerships."
+          },
+          {
+            "heading": "Corridors, Coexistence Funds, and Data Limits",
+            "body": "Distinct questions yield distinct solutions: Alfred et al. (2012) warn that isolated patches <500 km² cannot sustain herds long term without corridors, while Othman et al. (2022) recommend multi-stakeholder working groups, targeted fencing around young palms, and a shared coexistence fund for collars and response teams. Both studies note clear limits: Fernando's small microsatellite sample (n=15, 5 loci) gave low bottleneck-test power, and Alfred's GPS collars achieved 33.8–46.2% fix reliability under dense canopy."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-10-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What conservation policy conclusion did Fernando et al. (2003) draw from Borneo elephant DNA?",
+        "options": [
+          "Bornean elephants form a distinct ESU and must not be cross-bred ex situ",
+          "They match Sri Lankan elephants genetically and should be merged in zoos",
+          "They are hybrids with orangutans and lack international protection value",
+          "They were brought from India in 1750 and represent an invasive population"
+        ],
+        "explanation": "A fixed unique haplotype (BD, ~300,000 years divergent) and strong microsatellite differentiation (FST 0.32–0.63) justify separate ESU status and prohibit ex situ interbreeding.",
+        "option_notes": [
+          null,
+          "Assignment tests showed minimal likelihood of recent origin from India, Sumatra, or Malaysia.",
+          "Comparisons only involved Asian elephant populations across ten range states.",
+          "The study rejected 16th–18th-century human introduction as the origin of haplotype BD."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-10-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What evidence supports the alternative 500–600-year introduction hypothesis cited in Alfred et al. (2012)?",
+        "options": [
+          "Royal shipping manifests from the Sultan of Sulu listing every elephant",
+          "A single maternal lineage and zero fossils in Niah or Madai cave digs",
+          "Discovery of twenty-two rib pairs in Sabah resembling tapir skeletons",
+          "An exact DNA match between Bornean herds and modern Myanmar elephants"
+        ],
+        "explanation": "Cranbrook et al. cite Borneo's single mtDNA maternal lineage (unlike Pleistocene orangutans) and the absence of elephant fossils in excavated Niah and Madai caves.",
+        "option_notes": [
+          "Historical records do not specify when or how many founders arrived via Sulu.",
+          null,
+          "The debate centers on cave stratigraphy and mtDNA lineages, not rib counts.",
+          "Borneo's unique BD haplotype is precisely what separates it from mainland populations."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-10-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did forest fragmentation in Sabah alter Bornean female home ranges and travel rates on GPS?",
+        "options": [
+          "Home ranges shrank to 20 km² and herds stopped moving at night",
+          "Herds moved above 1,500 m in mountains and slowed travel by 40%",
+          "Home ranges and daily speeds stayed identical across both landscapes",
+          "Home ranges grew from 250–400 to ~600 km² and travel rose by 40%"
+        ],
+        "explanation": "Scarce food and water across fragments forced herds to travel farther between patches, doubling home range to ~600 km² and raising daily movement from 1.30 to 1.81 km/day (+40%).",
+        "option_notes": [
+          "Annual home range roughly doubled in fragmented Lower Kinabatangan.",
+          "Elephants stayed in lowlands (<300 m) and increased travel speed.",
+          "Both range area and travel rate rose substantially in fragmented habitat.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-10-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which habitat is vital for Bornean elephants, and why do they avoid ultramafic forests?",
+        "options": [
+          "Lowland dipterocarp forest <300 m; ultramafic soils carry heavy metals",
+          "Montane pine forests >1,000 m are vital; ultramafic soils hold too much fresh water",
+          "Elephants prefer mature oil palm estates and avoid dipterocarp forests",
+          "Herds live solely in mangrove swamps and avoid all forests below 300 m"
+        ],
+        "explanation": "Herds spent 65–95% of their time in lowland dipterocarp forest (<300 m) and avoided ultramafic forests with scarce water/food and toxic heavy metals in leaves.",
+        "option_notes": [
+          null,
+          "Preferred habitats are flat or gentle lowland dipterocarp forests under 300 m.",
+          "Oil palm monocultures lack natural forage plants for elephants.",
+          "Elephants normally avoid permanent swamp forest unless lowland forest is lost."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-10-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What unexpected institutional barrier emerged from Sabah oil palm manager workshops (Othman et al., 2022)?",
+        "options": [
+          "Global palm oil buyers show zero interest in sustainability standards",
+          "Cheap land makes electric fences more profitable than growing palms",
+          "Vague RSPO/MSPO rules and audit fears over elephant deaths create reporting taboos",
+          "State law forces every plantation to house at least ten captive elephants"
+        ],
+        "explanation": "RSPO/MSPO mandate wildlife protection without clear elephant protocols, and an elephant death risks non-compliance audits—making managers reluctant to report or host elephants.",
+        "option_notes": [
+          "Fear of losing RSPO/MSPO sustainability certification was a central concern.",
+          "Guarding and mitigation costs were cited as a major financial burden.",
+          null,
+          "Sabah's conflict-mitigation SOPs are voluntary rather than mandatory."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-10-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What technical limitations are acknowledged in Fernando et al. (2003) and Alfred et al. (2012)?",
+        "options": [
+          "15 samples and 5 loci limit bottleneck power; canopy cut GPS reliability to 33.8–46.2%",
+          "Both papers relied solely on tourist questionnaires without DNA or satellites",
+          "The 2003 study sequenced 1,000 full nuclear genomes and 2012 GPS worked 100%",
+          "All five GPS collars were placed exclusively on elephants in city zoos"
+        ],
+        "explanation": "Fernando et al. note low power for bottleneck tests with n=15 and 5 loci, while Alfred et al. report 33.8–46.2% satellite fix reliability under dense rainforest canopy.",
+        "option_notes": [
+          null,
+          "Both studies used direct lab genetics and satellite GPS telemetry.",
+          "Fernando et al. used mtDNA and 5 microsatellites, and dense canopy reduced GPS fix rates.",
+          "Alfred et al. collared five wild-ranging female elephants in Sabah."
+        ]
+      }
+    }
+  ]
+}

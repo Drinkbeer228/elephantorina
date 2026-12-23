@@ -1,0 +1,491 @@
+{
+  "lesson": {
+    "id": "lsn:slon-8-7",
+    "interleave": true,
+    "title": "Азиатские слоны как экологический фильтр",
+    "review": {
+      "status": "draft",
+      "notes": "Новая волна (Этап 8, экология азиатских слонов). Собран из src:ecology/ong-2023-ecological-filters (основной) и src:ecology/campos-arceiz-2011-dispersal (контекст рациона). Отстроен от lsn:slon-8-6 (экология африканского лесного слона)."
+    },
+    "intro_cards": [
+      {
+        "heading": "Зачем изучать влияние слонов на азиатский лес",
+        "body": "Дикий азиатский слон (Elephas maximus) тратит до 18 часов в сутки на кормёжку, съедая около 150 кг растительности и включая в рацион примерно 100 видов растений, чтобы снижать нагрузку растительных токсинов (Campos-Arceiz & Blake, 2011). Но как именно эта пастьба меняет структуру тропических лесов Юго-Восточной Азии? В исследовании Лизы Онг и коллег (2023) в лесах Крау на полуострове Малайзия провели 40 контролируемых сессий прямых наблюдений за пятью дикорожденными слонихами из природоохранного центра: 24 сессии в зрелом диптерокарповом лесу и 16 на ранних стадиях сукцессии."
+      },
+      {
+        "heading": "Зрелый лес против опушки: смена предпочтений",
+        "body": "Наблюдения показали, что выбор корма резко зависит от типа леса. В зрелом лесу основу выбора составляли однодольные растения (коэффициент предпочтения PR = 5,1) и особенно крупные пальмы (PR = 5,4), тогда как двудольных деревьев слоны избегали (PR = 0,14). Напротив, на зарастающих вырубках и опушках (ранней сукцессии) слоны целенаправленно выбирали крупные саженцы пионерных деревьев вроде макаранги и маллотуса (PR = 1,6). Подавляя пальмы в тенистом лесу и сдерживая молодые деревья на прогалинах, слоны поддерживают мозаику открытых окон и подлеска."
+      },
+      {
+        "heading": "Масштаб повреждений и роль «чистильщиков леса»",
+        "body": "Питание слонов часто губительно для растений: из 369 помеченных повреждённых стволов 46% были съедены, а 54% сломаны или вырваны без поедания (в зрелом лесу вырывалось 49% затронутых пальм). Сломанные деревца имели средний диаметр 1,7 ± 1,1 см (до 7 см) и обламывались на высоте 1,1 ± 0,5 м. По расчётам авторов, одна особь способна повредить около 39 000 саженцев в год в зрелом лесу и 73 000 на ранней сукцессии (0,2–0,6% популяции саженцев при плотности 0,05–0,18 слона/км²). Стягивание лиан и вырывание подлеска объясняет, почему народ оранг-асли называет слонов «чистильщиками леса»."
+      },
+      {
+        "heading": "Границы исследования: самки и лес без диких стад",
+        "body": "Авторы подчёркивают важные ограничения, не позволяющие переносить цифры из Крау на все леса Азии. Во-первых, в наблюдениях участвовали только пять содержащихся самок без бивней; крупные самцы с бивнями чаще валят взрослые деревья. Во-вторых, дикие слоны исчезли из Крау более 20 лет назад, поэтому плотность пальм там могла быть выше, чем в лесах с постоянным присутствием стад. Тем не менее прямые наблюдения впервые доказали: даже при широком рационе азиатский слон действует как избирательный экологический фильтр, подавляя предпочитаемые им растения."
+      }
+    ],
+    "source_ids": [
+      "src:ecology/ong-2023-ecological-filters",
+      "src:ecology/campos-arceiz-2011-dispersal"
+    ],
+    "exercise_ids": [
+      "ex:slon-8-7-01",
+      "ex:slon-8-7-02",
+      "ex:slon-8-7-03",
+      "ex:slon-8-7-04",
+      "ex:slon-8-7-05",
+      "ex:slon-8-7-06"
+    ],
+    "exercise_support": {
+      "ex:slon-8-7-01": [
+        {
+          "card": 0,
+          "quote": "включая в рацион примерно 100 видов растений, чтобы снижать нагрузку растительных токсинов (Campos-Arceiz & Blake, 2011)"
+        }
+      ],
+      "ex:slon-8-7-02": [
+        {
+          "card": 1,
+          "quote": "В зрелом лесу основу выбора составляли однодольные растения (коэффициент предпочтения PR = 5,1) и особенно крупные пальмы (PR = 5,4), тогда как двудольных деревьев слоны избегали (PR = 0,14)."
+        }
+      ],
+      "ex:slon-8-7-03": [
+        {
+          "card": 1,
+          "quote": "на зарастающих вырубках и опушках (ранней сукцессии) слоны целенаправленно выбирали крупные саженцы пионерных деревьев вроде макаранги и маллотуса (PR = 1,6)"
+        }
+      ],
+      "ex:slon-8-7-04": [
+        {
+          "card": 2,
+          "quote": "из 369 помеченных повреждённых стволов 46% были съедены, а 54% сломаны или вырваны без поедания"
+        }
+      ],
+      "ex:slon-8-7-05": [
+        {
+          "card": 2,
+          "quote": "одна особь способна повредить около 39 000 саженцев в год в зрелом лесу и 73 000 на ранней сукцессии (0,2–0,6% популяции саженцев при плотности 0,05–0,18 слона/км²)"
+        }
+      ],
+      "ex:slon-8-7-06": [
+        {
+          "card": 3,
+          "quote": "в наблюдениях участвовали только пять содержащихся самок без бивней; крупные самцы с бивнями чаще валят взрослые деревья. Во-вторых, дикие слоны исчезли из Крау более 20 лет назад"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-8-7-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/campos-arceiz-2011-dispersal",
+          "basis": "full_text",
+          "evidence_note": "1.2: adult Asian elephant spends up to 18 h/day eating ~150 kg; hindgut fermenters poor at dealing with plant defensive toxins, reduce intake via dietary diversity (~100 plant species)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Зачем азиатский слон при однокамерном желудке и брожении в толстой кишке поедает около 100 видов растений?",
+      "options": [
+        "Чтобы получать достаточную дозу токсинов для защиты от кишечных паразитов",
+        "Чтобы разнообразием корма снижать концентрацию защитных токсинов отдельных видов",
+        "Потому что каждый вид растений даёт слону только один конкретный микроэлемент",
+        "Из-за отсутствия микробиома, способного переваривать клетчатку одного растения"
+      ],
+      "correct_index": 1,
+      "explanation": "Ферментация в задней кишке плохо нейтрализует защитные растительные токсины, поэтому слоны разбавляют их долю за счёт широкого разнообразия кормов.",
+      "option_notes": [
+        "Напротив, слоны избегают накопления растительных токсинов, а не ищут их.",
+        null,
+        "Причина в разбавлении вторичных метаболитов и токсинов, а не в поиске отдельных микроэлементов.",
+        "Микробиом толстой кишки переваривает клетчатку, но не защищает от всех растительных ядов."
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/ong-2023-ecological-filters",
+          "basis": "full_text",
+          "evidence_note": "Abstract: In mature forest, strong preference for monocots (PR = 5.1), particularly large palms (PR = 5.4), while trees were negatively selected (PR = 0.14)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Какие растения слоны в исследовании Ong et al. (2023) избирательно предпочитали в зрелом лесу Крау?",
+      "options": [
+        "Однодольные растения и особенно крупные пальмы, избегая при этом деревьев",
+        "Только зрелые диптерокарповые деревья высотой более тридцати метров",
+        "Исключительно саженцы пионерных деревьев макаранги, игнорируя все пальмы",
+        "Лишь стелющиеся злаки открытых полян, полностью избегая лесной тени"
+      ],
+      "correct_index": 0,
+      "explanation": "В зрелом лесу Крау коэффициент предпочтения однодольных составил 5,1 (крупных пальм — 5,4), тогда как деревья выбирались отрицательно (PR = 0,14).",
+      "option_notes": [
+        null,
+        "Деревья в зрелом лесу имели отрицательную избирательность (PR = 0,14).",
+        "Крупные саженцы макаранги и маллотуса слоны выбирали на ранней сукцессии, а не в зрелом лесу.",
+        "В зрелом диптерокарповом лесу основу выбора составляли пальмы и однодольные."
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/ong-2023-ecological-filters",
+          "basis": "full_text",
+          "evidence_note": "Results: In early successional patches, elephants targeted large saplings of pioneer tree species (Macaranga, Mallotus, PR = 1.6); positive feedbacks impeding succession",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Каким образом питание слонов на ранней сукцессии и опушках влияет на смену растительности в лесу?",
+      "options": [
+        "Ускоряет смыкание крон, так как слоны защищают молодые саженцы от лиан",
+        "Не влияет на сукцессию, поскольку слоны едят здесь только сухую кору",
+        "Сдерживает зарастание, избирательно ломая саженцы пионерных деревьев",
+        "Уничтожает все травы и пальмы, превращая опушку в чистый ельник"
+      ],
+      "correct_index": 2,
+      "explanation": "На ранней сукцессии слоны выбирают крупные саженцы быстрорастущих пионерных деревьев (PR = 1,6), замедляя восстановление полога и расширяя светлые окна.",
+      "option_notes": [
+        "Напротив, слоны тормозят сукцессию, повреждая молодые пионерные деревья.",
+        "На ранней сукцессии слоны активно вырывают и ломают крупные саженцы.",
+        null,
+        "Хвойных лесов в сундаикской равнинной зоне Крау нет, а окна поддерживают кормовые травы и пальмы."
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/ong-2023-ecological-filters",
+          "basis": "full_text",
+          "evidence_note": "Results: Out of 369 damaged stems tagged, 46% had been eaten and 54% had been damaged without being fed upon",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Что показали метки 369 повреждённых стволов о соотношении съеденных и просто сломанных растений?",
+      "options": [
+        "Слоны съедали 98% всех сломанных стволов, почти не оставляя нетронутых",
+        "Только 5% стволов были съедены, остальные пострадали при беге стада",
+        "Поедались исключительно корни, а надземные побеги никогда не ломались",
+        "Съедено было 46% помеченных стволов, а 54% повреждены без поедания"
+      ],
+      "correct_index": 3,
+      "explanation": "Больше половины (54%) отмеченных повреждённых стволов слоны сломали или вырвали по ходу кормления и перемещения, даже не съев их.",
+      "option_notes": [
+        "Доля несъеденных повреждённых стволов превысила половину (54%).",
+        "Почти половина (46%) помеченных стволов была именно съедена.",
+        "Слоны ломали стволы на высоте около 1,1 м и срывали лианы, а не только выкапывали корни.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/ong-2023-ecological-filters",
+          "basis": "full_text",
+          "evidence_note": "Abstract: 39,000 saplings/yr in mature forest vs 73,000 in early succession; 0.2–0.6% of sapling population at 0.05–0.18 elephants/km2",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Как в модели Ong et al. (2023) различается годовая нагрузка одного слона на саженцы в двух типах леса?",
+      "options": [
+        "В зрелом лесу повреждается вдвое больше саженцев, чем на вырубках",
+        "Около 39 000 саженцев в год в зрелом лесу и около 73 000 на ранней сукцессии",
+        "Около 50% всех саженцев леса погибает за один год при любой плотности слонов",
+        "Урон на ранней сукцессии равен нулю, так как слоны туда не заходят"
+      ],
+      "correct_index": 1,
+      "explanation": "При кормлении только на ранней сукцессии расчётное число повреждаемых саженцев почти вдвое выше (73 000 против 39 000 в зрелом лесу), что при низкой плотности слонов даёт 0,2–0,6% популяции в год.",
+      "option_notes": [
+        "Наоборот, почти вдвое выше урон на ранней сукцессии (73 000 против 39 000).",
+        null,
+        "При плотности 0,05–0,18 слона/км² ежегодная доля составляет 0,2–0,6%, а не 50%.",
+        "На ранней сукцессии нагрузка на саженцы как раз максимальна."
+      ]
+    },
+    {
+      "id": "ex:slon-8-7-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/ong-2023-ecological-filters",
+          "basis": "full_text",
+          "evidence_note": "Discussion: all five elephants were captive females (no large tusks to push over trees); wild elephants absent from Krau for >20 years (high palm abundance)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-ecological-filter"
+      },
+      "type": "single_choice",
+      "prompt": "Почему количественные оценки из исследования в Крау нельзя без оговорок переносить на все азиатские леса?",
+      "options": [
+        "Наблюдали лишь пять самок без бивней в лесу, где диких слонов не было >20 лет",
+        "В эксперименте участвовали только молодые африканские слоны из зоопарка",
+        "Наблюдения велись с вертолёта, поэтому мелкие растения не учитывались",
+        "В лесах Малайзии вообще отсутствуют пальмы и лианы в подлеске"
+      ],
+      "correct_index": 0,
+      "explanation": "Все пять животных были самками без крупных бивней (которые реже валят взрослые деревья, чем самцы), а 20-летнее отсутствие диких слонов в Крау могло искусственно повысить обилие пальм.",
+      "option_notes": [
+        null,
+        "Наблюдались пять дикорожденных азиатских слоних из центра NECC.",
+        "Исследователи вели прямые пешие наблюдения вплотную к животным в лесу.",
+        "Напротив, в Крау пальмы были особенно многочисленны именно из-за отсутствия диких слонов."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-8-7",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Asian Elephants as Ecological Filters",
+        "cards": [
+          {
+            "heading": "Why Study Elephant Impacts in Asian Forests?",
+            "body": "A wild Asian elephant (Elephas maximus) spends up to 18 hours a day feeding, consuming roughly 150 kg of vegetation across about 100 plant species to dilute plant defensive toxins (Campos-Arceiz & Blake, 2011). Yet how does this foraging reshape Southeast Asian rainforests? In Peninsular Malaysia's Krau landscape, Lisa Ong and colleagues (2023) ran 40 controlled direct-observation sessions with five wild-born captive females—24 sessions in mature dipterocarp forest and 16 in early successional patches."
+          },
+          {
+            "heading": "Mature Forest vs. Early Succession: Shifting Choices",
+            "body": "Food selection shifted sharply with habitat type. In mature forest, elephants strongly preferred monocots (preference ratio, PR = 5.1) and especially large palms (PR = 5.4), while avoiding dicot trees (PR = 0.14). In contrast, in regenerating gaps and edges (early succession), they positively selected large saplings of pioneer trees such as Macaranga and Mallotus (PR = 1.6). By suppressing understory palms and holding back pioneer saplings on edges, elephants maintain forest structural heterogeneity."
+          },
+          {
+            "heading": "Stem Damage Scale and the 'Forest Cleaners'",
+            "body": "Foraging often harms plants beyond consumption: among 369 tagged damaged stems, 46% were eaten while 54% were broken or uprooted without being fed upon (in mature forest, 49% of handled palms were uprooted). Broken saplings averaged 1.7 ± 1.1 cm in diameter (up to 7 cm) and snapped at 1.1 ± 0.5 m height. Annual damage was estimated at ~39,000 saplings per elephant in mature forest and ~73,000 in early succession (0.2–0.6% of saplings at 0.05–0.18 elephants/km²), explaining why Orang Asli call elephants 'forest cleaners.'"
+          },
+          {
+            "heading": "Study Boundaries: Females and a Predator-Free Palm Legacy",
+            "body": "The authors stress key limitations before generalizing Krau numbers across Asia. First, all five subjects were captive females lacking large tusks; wild bulls with tusks push over mature trees more frequently. Second, wild elephants had been absent from Krau for over 20 years, likely leaving abnormally high palm densities. Even so, direct close-range observations demonstrated that despite a broad diet, Asian elephants act as selective ecological filters that suppress their preferred food plants."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-7-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why do hindgut-fermenting Asian elephants eat around 100 different plant species?",
+        "options": [
+          "To build up plant toxins as a natural defense against gut parasites",
+          "To dilute plant defensive toxins by spreading intake across many species",
+          "Because each rainforest plant supplies only a single trace mineral",
+          "Because their gut lacks microbes capable of digesting fiber from one plant"
+        ],
+        "explanation": "As monogastric hindgut fermenters, elephants neutralize plant defensive toxins poorly, so high dietary diversity keeps any single toxin below harmful levels.",
+        "option_notes": [
+          "On the contrary, elephants diversify food to minimize toxin intake rather than accumulate it.",
+          null,
+          "Dietary breadth primarily reduces exposure to secondary plant compounds, not single-mineral scarcity.",
+          "Hindgut microbes digest plant fiber well, but do not detoxify all plant secondary metabolites."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-7-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which plants did elephants selectively prefer in mature Krau forest in Ong et al. (2023)?",
+        "options": [
+          "Monocots and especially large palms, while negatively selecting dicot trees",
+          "Only canopy dipterocarp trees taller than thirty meters above ground",
+          "Exclusively pioneer Macaranga saplings while ignoring all forest palms",
+          "Only open-meadow grasses while avoiding shaded forest understory"
+        ],
+        "explanation": "In mature forest, elephants showed strong preference for monocots (PR = 5.1) and large palms (PR = 5.4), while avoiding trees (PR = 0.14).",
+        "option_notes": [
+          null,
+          "Dicot trees had a negative selection ratio (PR = 0.14) in mature forest.",
+          "Large Macaranga and Mallotus saplings were positively selected in early succession, not mature forest.",
+          "In mature dipterocarp forest, palms and monocots formed the preferred bulk."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-7-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does elephant foraging in early successional patches affect forest regeneration?",
+        "options": [
+          "It speeds canopy closure by clearing competing lianas away from saplings",
+          "It has no effect on succession because elephants eat only dry bark there",
+          "It slows succession by selectively breaking large pioneer tree saplings",
+          "It wipes out grasses and palms, turning forest edges into pure conifers"
+        ],
+        "explanation": "By targeting large saplings of fast-growing pioneer trees (PR = 1.6), elephants impede succession along edges and keep light gaps open.",
+        "option_notes": [
+          "Instead of protecting pioneer saplings, elephants actively uproot and snap them.",
+          "Elephants heavily browse and break large saplings in early successional areas.",
+          null,
+          "Sundaic lowland forests lack conifers, and gaps favor preferred food plants like palms and herbs."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-7-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did 369 tagged damaged stems reveal about eaten versus merely broken plants?",
+        "options": [
+          "Elephants consumed 98% of every stem they snapped, leaving few untouched",
+          "Only 5% of stems were eaten, while the rest broke during herd stampedes",
+          "Only underground roots were eaten, and stems above ground stayed intact",
+          "Roughly 46% of tagged stems were eaten, while 54% were damaged uneaten"
+        ],
+        "explanation": "More than half (54%) of tagged damaged stems were snapped or uprooted during foraging and movement without actually being eaten.",
+        "option_notes": [
+          "Over half of damaged stems (54%) were left uneaten.",
+          "Nearly half (46%) of tagged stems were consumed.",
+          "Elephants snapped stems around 1.1 m high and pulled down lianas, not just roots.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-7-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How does Ong et al.'s (2023) annual sapling damage estimate differ between the two habitats?",
+        "options": [
+          "Mature forest suffers twice as much sapling damage as regenerating gaps",
+          "About 39,000 saplings/year in mature forest vs. ~73,000 in early succession",
+          "Around 50% of all forest saplings are killed annually at any elephant density",
+          "Sapling damage in early succession drops to zero because elephants avoid edges"
+        ],
+        "explanation": "Estimated annual damage almost doubles in early succession (73,000 vs. 39,000 saplings), representing 0.2–0.6% of the sapling population at 0.05–0.18 elephants/km².",
+        "option_notes": [
+          "The pattern is reversed: early succession shows nearly double the damage (73,000 vs. 39,000).",
+          null,
+          "At 0.05–0.18 elephants/km², annual sapling damage is 0.2–0.6%, not 50%.",
+          "Early successional patches experience the highest sapling damage."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-7-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why should quantitative rates from Krau not be generalized uncritically across all Asian forests?",
+        "options": [
+          "Only five tuskless females were studied in a forest lacking wild herds >20 years",
+          "The trial observed only juvenile African savanna elephants from a city zoo",
+          "Observations came from helicopter surveys that missed understory plants",
+          "Malaysian dipterocarp forests naturally lack all palms and liana species"
+        ],
+        "explanation": "Only five captive females without large tusks were observed (bulls push over more trees), and 20+ years without wild elephants likely inflated Krau's palm density.",
+        "option_notes": [
+          null,
+          "The study used five wild-born Asian elephant females managed at NECC.",
+          "Researchers conducted direct, close-range ground observations in the forest.",
+          "Krau actually had abundant palms, partly because wild elephants had been absent for decades."
+        ]
+      }
+    }
+  ]
+}

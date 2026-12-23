@@ -755,6 +755,7 @@ export function planContentImport(
     importedEntityIds.add(lesson.id);
 
     lesson.review = ensureDraftReview(lesson.review, `${packagePath} (${lesson.id})`, pkgWarnings);
+    if (lesson.origin === undefined) lesson.origin = 'notebooklm';
 
     const pkgExerciseMap = new Map<string, Exercise>();
     for (let i = 0; i < exercises.length; i++) {

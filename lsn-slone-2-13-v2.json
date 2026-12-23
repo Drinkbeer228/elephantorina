@@ -1,0 +1,527 @@
+{
+  "lesson": {
+    "id": "lsn:slon-2-13",
+    "interleave": true,
+    "title": "Архитектура стопы и биомеханика походки",
+    "review": {
+      "status": "draft",
+      "notes": "Волна Б, этап 2 (тело и чувства), v2. Собран из загруженных источников: eaza-2020-bpg (разд. 1.2, 2.8.1), fowler-mikota-2006-bms (гл. 19, 20), fowler-zawm-ch53 (гл. 53), kingdon-2013-proboscidea, sanders-2023-fossil (гл. 7), moss-2011-amboseli (гл. 5). Без повторения венозного насоса и расширения окружности стопы из lsn:slon-2-8. Вторичное цитирование (Weissengruber 2006, Hutchinson 2003/2011, Ren 2008, Genin 2010, Panagiotopoulou 2012/2016, Turkalo & Barnes 2013, Haynes 1991) явно атрибутировано сводкам EAZA (2020), Sanders (2023) и Amboseli (2011). Оценка скорости 40 км/ч (McNeill Alexander 1999 в Amboseli 2011) исключена из карточек и заданий из-за отсутствия методики в сводке и оставлена только в verify-v2.md; ~25 км/ч поданы как зафиксированная в исследованиях скорость, а не физиологический предел."
+    },
+    "intro_cards": [
+      {
+        "heading": "Пять костных пальцев и изменчивые ногти",
+        "body": "На каждой передней и задней ноге всех слонов формируются пять костных пальцев (DI–DV), хотя наружных ногтей обычно меньше. Полный набор из трёх фаланг имеют лишь пальцы II, III и IV, первый палец несёт одну фалангу или только пястную кость, пятый — две, а концевая фаланга (P3) часто не сочленяется со средней и крепится к ногтю пластинками. Обычно у азиатского и лесного слонов по 5 ногтей спереди и 4 сзади, у саванного — 4 и 3, но возможны индивидуальные вариации."
+      },
+      {
+        "heading": "Жировая подушка и хрящевой предпалец",
+        "body": "Под костями стопы лежит упругая пальцевая подушка из фиброзных соединительнотканных камер, заполненных жировой тканью. Она гасит удар при шаге, делает поступь слона почти бесшумной и, как отмечается в обзоре EAZA (2020), способна запасать и возвращать упругую энергию деформации. Внутри подушки проходит хрящевая структура — prepollex на передней ноге и prehallux на задней. Это не обычный шестой палец с фалангами, а сесамовидный предпалец, который не касается земли, делит подушку на камеры и стабилизирует кости стопы над ней."
+      },
+      {
+        "heading": "Расчётное давление и реальная карта опоры",
+        "body": "Передняя конечность слона опирается полупальцеходяще, а задняя — полустопоходяще. В упрощённом расчёте (Fowler & Mikota, 2006) для африканского самца массой 6 000 кг с площадью подошвы 1 638,7 см² равномерное давление составляет 0,92 кг/см² стоя на четырёх ногах, 1,22 кг/см² при шаге на трёх ногах и 1,83 кг/см² при опоре на две. Однако измерения датчиками, приведённые в обзоре EAZA (2020), показывают неравномерную картину: пиковые нагрузки сосредоточены на наружных пальцах, а центр давления проходит по средней линии подошвы к центральному пальцу."
+      },
+      {
+        "heading": "Подвижные суставы и быстрая ходьба без полёта",
+        "body": "Хотя стоящие ноги слона напоминают жёсткие колонны, кинематические работы из обзора EAZA (2020) выявили значительную подвижность в их дистальных суставах, а гибкая несращённая лопатка, по сводке Amboseli (2011), помогает преодолевать крутые склоны. В руководствах отмечается, что слоны не переходят на рысь или галоп и не прыгают. При быстром движении (амблинге) у них отсутствует фаза полёта — все четыре ноги не отрываются от земли одновременно. В исследованиях, пересказанных в EAZA (2020), максимальная зафиксированная скорость составила около 25 км/ч."
+      }
+    ],
+    "source_ids": [
+      "src:guide/eaza-2020-bpg",
+      "src:vet/fowler-mikota-2006-bms",
+      "src:vet/fowler-zawm-ch53",
+      "src:evolution/kingdon-2013-proboscidea",
+      "src:evolution/sanders-2023-fossil",
+      "src:ethology/moss-2011-amboseli"
+    ],
+    "exercise_ids": [
+      "ex:slon-2-13-01",
+      "ex:slon-2-13-02",
+      "ex:slon-2-13-03",
+      "ex:slon-2-13-04",
+      "ex:slon-2-13-05",
+      "ex:slon-2-13-06"
+    ],
+    "exercise_support": {
+      "ex:slon-2-13-01": [
+        {
+          "card": 0,
+          "quote": "На каждой передней и задней ноге всех слонов формируются пять костных пальцев (DI–DV), хотя наружных ногтей обычно меньше."
+        },
+        {
+          "card": 0,
+          "quote": "Обычно у азиатского и лесного слонов по 5 ногтей спереди и 4 сзади, у саванного — 4 и 3, но возможны индивидуальные вариации."
+        }
+      ],
+      "ex:slon-2-13-02": [
+        {
+          "card": 1,
+          "quote": "Это не обычный шестой палец с фалангами, а сесамовидный предпалец, который не касается земли, делит подушку на камеры и стабилизирует кости стопы над ней."
+        }
+      ],
+      "ex:slon-2-13-03": [
+        {
+          "card": 1,
+          "quote": "Она гасит удар при шаге, делает поступь слона почти бесшумной и, как отмечается в обзоре EAZA (2020), способна запасать и возвращать упругую энергию деформации."
+        }
+      ],
+      "ex:slon-2-13-04": [
+        {
+          "card": 2,
+          "quote": "составляет 0,92 кг/см² стоя на четырёх ногах, 1,22 кг/см² при шаге на трёх ногах и 1,83 кг/см² при опоре на две."
+        },
+        {
+          "card": 2,
+          "quote": "измерения датчиками, приведённые в обзоре EAZA (2020), показывают неравномерную картину: пиковые нагрузки сосредоточены на наружных пальцах, а центр давления проходит по средней линии подошвы к центральному пальцу."
+        }
+      ],
+      "ex:slon-2-13-05": [
+        {
+          "card": 3,
+          "quote": "кинематические работы из обзора EAZA (2020) выявили значительную подвижность в их дистальных суставах, а гибкая несращённая лопатка, по сводке Amboseli (2011), помогает преодолевать крутые склоны."
+        }
+      ],
+      "ex:slon-2-13-06": [
+        {
+          "card": 3,
+          "quote": "отсутствует фаза полёта — все четыре ноги не отрываются от земли одновременно. В исследованиях, пересказанных в EAZA (2020), максимальная зафиксированная скорость составила около 25 км/ч."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-2-13-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 2.8.1: five bony digits in front and hind foot; toenails vary between subspecies and individually",
+          "verified": false
+        },
+        {
+          "source_id": "src:evolution/sanders-2023-fossil",
+          "basis": "full_text",
+          "evidence_note": "гл. 7 (Turkalo & Barnes 2013): forest elephants tend to exhibit 5 nails in forefoot and 4 in hindfoot vs 4 and 3 in savanna elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Почему число наружных ногтей у слонов отличается от числа костных пальцев в стопе?",
+      "options": [
+        "У саванного слона в стопе всего четыре костных луча, а у азиатского — пять",
+        "Все слоны имеют 5 костных пальцев, но ногти развиваются не на каждом и варьируют",
+        "Передние конечности лишены костных фаланг, поэтому опора идёт только на когти",
+        "Наружные ногти отрастают лишь у самцов после срастания концевых фаланг"
+      ],
+      "correct_index": 1,
+      "explanation": "Костных пальцев (DI–DV) всегда пять на каждой ноге, но не все концевые фаланги несут наружный ноготь; обычно 5/4 у азиатского и лесного и 4/3 у саванного слона.",
+      "option_notes": [
+        "Костных лучей всегда пять у обоих родов, меняется только число наружных ногтей.",
+        null,
+        "Фаланг три на пальцах II–IV (меньше на I и V), а концевая P3 крепится к ногтю пластинками.",
+        "Наличие ногтей не зависит от пола и не связано со срастанием фаланг."
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 2.8.1 (вторично по Hutchinson et al. 2011; Weissengruber et al. 2006): cartilaginous prepollux/prehallux without touching ground",
+          "verified": false
+        },
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 20, с. 274: cartilaginous prepollex/prehallux extends into digital cushion, presumed to stabilize carpus and digits",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Что представляют собой структуры prepollex и prehallux в стопе слона?",
+      "options": [
+        "Окостеневшие шестые пальцы с собственным ногтем для сцепления на склонах",
+        "Мышечные тяжи, подтягивающие роговую подошву вверх при каждом шаге",
+        "Рудиментарные копыта, соединённые напрямую с третьей фалангой",
+        "Хрящевые сесамовидные предпальцы в подушке, не касающиеся земли напрямую"
+      ],
+      "correct_index": 3,
+      "explanation": "Prepollex и prehallux — это хрящевые сесамовидные структуры без фаланг, которые делят жировую подушку на камеры и стабилизируют кости стопы, не опираясь прямо на грунт.",
+      "option_notes": [
+        "У них нет костных фаланг и ногтей, и они не касаются грунта.",
+        "Это хрящевые опорные элементы, а не мышечные тяжи.",
+        "Слоны не имеют копыт, а эти структуры лежат проксимальнее внутри подушки.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 2.8.1 (вторично по Weissengruber et al. 2006): digital cushion absorbs shock, allows silent walking, stores and returns strain energy",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Какую механическую роль при ходьбе играет фиброзно-жировая подушка стопы слона?",
+      "options": [
+        "Гасит удар, делает шаг бесшумным и возвращает упругую энергию деформации",
+        "Жёстко фиксирует пясть и плюсну, полностью исключая их сжатие под весом",
+        "Переносит весь вес тела исключительно на роговые края наружных ногтей",
+        "Заменяет собой синовиальную жидкость во всех суставах конечности"
+      ],
+      "correct_index": 0,
+      "explanation": "По обзору EAZA (2020) со ссылкой на Weissengruber et al. (2006), камеры из соединительной ткани с жиром сжимаются при опоре, смягчая удар, заглушая шаг и возвращая часть упругой энергии при отталкивании.",
+      "option_notes": [
+        null,
+        "Напротив, подушка упруго деформируется, а не блокирует движение.",
+        "Ногти слона вообще не несут массу тела и не работают как копыта.",
+        "Подушка находится под костями стопы и не заменяет синовию суставов."
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:vet/fowler-mikota-2006-bms",
+          "basis": "full_text",
+          "evidence_note": "гл. 20, с. 274–275: 6000 kg male, 1638.7 cm2 slipper -> 0.92, 1.22, 1.83 kg/cm2",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 2.8.1 (вторично по Panagiotopoulou et al. 2012, 2016): peak pressures in lateral digits; center of pressure along median",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Чем данные датчиков давления на стопу слона отличаются от упрощённого расчёта средней нагрузки (0,92–1,83 кг/см²)?",
+      "options": [
+        "Датчики показали нулевую нагрузку на пальцы и опору лишь на край пятки",
+        "Давление по всей площади подошвы оказалось строго одинаковым на каждом шаге",
+        "Пиковое давление концентрируется на наружных пальцах, а не распределяется ровно",
+        "При шаге на двух ногах нагрузка на каждую подошву снижается вдвое от стояния"
+      ],
+      "correct_index": 2,
+      "explanation": "Арифметическая модель делит массу 6 000 кг на всю площадь подошвы (1 638,7 см²), тогда как прямые замеры из обзора EAZA (2020) показывают концентрацию пикового давления на латеральных пальцах.",
+      "option_notes": [
+        "Центр давления проходит по средней линии от пятки к центральному пальцу, а не стоит на пятке.",
+        "Равномерное распределение — это упрощение расчётной модели, не подтверждённое датчиками.",
+        null,
+        "При уменьшении числа опорных ног с четырёх до двух расчётное давление на ногу удваивается (0,92 → 1,83 кг/см²)."
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 1.2 (вторично по Ren et al. 2008): rather large mobility particularly in the distal joints",
+          "verified": false
+        },
+        {
+          "source_id": "src:ethology/moss-2011-amboseli",
+          "basis": "full_text",
+          "evidence_note": "гл. 5 (вторично по Haynes 1991): scapular articulation is flexible and unfused, allowing climbing relatively steep slopes",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Что показали современные кинематические исследования о подвижности конечностей слона, выглядящих как жёсткие колонны?",
+      "options": [
+        "Локтевой и коленный суставы полностью срастаются к десяти годам жизни",
+        "Дистальные суставы заметно подвижны, а гибкая лопатка помогает на склонах",
+        "Ноги двигаются только в тазобедренном суставе без сгибания стопы и кисти",
+        "Лопатка жёстко прирастает к грудине, фиксируя передние ноги при подъёме"
+      ],
+      "correct_index": 1,
+      "explanation": "При общей колоннообразной стойке дистальные суставы ног обладают существенной подвижностью (обзор EAZA, 2020), а несращённая гибкая лопатка (сводка Amboseli, 2011) облегчает подъём по крутым склонам.",
+      "option_notes": [
+        "В локте и колене гибкость ограничена, но суставы не срастаются.",
+        null,
+        "Кинематика показала именно высокую подвижность дистальных отделов конечности.",
+        "Напротив, сочленение лопатки гибкое и не сращено жёстко."
+      ]
+    },
+    {
+      "id": "ex:slon-2-13-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "разд. 1.2 (вторично по Hutchinson et al. 2003, Genin et al. 2010): high speed motion lacks aerial phase; elephants may reach maximum speeds of around 25 km/h",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-19",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/foot-biomechanics-and-locomotion"
+      },
+      "type": "single_choice",
+      "prompt": "Как в исследованиях, пересказанных в EAZA (2020), описываются быстрая походка слона и зафиксированная скорость?",
+      "options": [
+        "Слоны переходят в галоп с отрывом всех четырёх ног и разгоняются до 25 км/ч",
+        "Без фазы полёта слон физически не может двигаться быстрее 10 км/ч",
+        "Замеры 25 км/ч доказали абсолютный физиологический предел скорости для вида",
+        "При быстром амблинге нет фазы полёта, а зафиксированная скорость достигала ~25 км/ч"
+      ],
+      "correct_index": 3,
+      "explanation": "При быстром амблинге все четыре ноги не отрываются от земли одновременно; в исследованиях, пересказанных в EAZA (2020), зафиксирована скорость около 25 км/ч (это результат конкретных измерений, а не доказанный физиологический предел).",
+      "option_notes": [
+        "В руководствах отмечается, что слоны не переходят на рысь или галоп и не имеют фазы полёта.",
+        "Быстрая походка без фазы полёта всё равно позволяет развивать заметную скорость.",
+        "Около 25 км/ч — это скорость, зафиксированная в конкретных исследованиях, а не доказанный предел.",
+        null
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-2-13",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Foot Architecture and Gait Biomechanics",
+        "cards": [
+          {
+            "heading": "Five Bony Digits and Variable Toenails",
+            "body": "Both the forefeet and hindfeet of all elephants form five bony digits (DI–DV), although external toenails are usually fewer. Only digits II, III, and IV carry a full set of three phalanges; digit I has one phalanx or only a metacarpal/metatarsal, digit V has two, and the distal phalanx (P3) often does not articulate with P2, attaching to the nail via laminae. Asian and forest elephants typically have 5 forefoot and 4 hindfoot nails, versus 4 and 3 in savanna elephants, with individual variation."
+          },
+          {
+            "heading": "The Digital Cushion and Cartilaginous Predigit",
+            "body": "Beneath the foot bones lies an elastic digital cushion made of fibrous connective-tissue compartments filled with adipose tissue. It absorbs impact shock, enables nearly silent walking, and—as noted in the EAZA (2020) review—stores and returns elastic strain energy. Inside the cushion runs a cartilaginous structure: the prepollex in the forefoot and prehallux in the hindfoot. Rather than a normal sixth toe with phalanges, this sesamoid predigit never touches the ground directly, subdivides the cushion, and stabilizes the overlying foot bones."
+          },
+          {
+            "heading": "Calculated Pressure vs. Direct Footpad Mapping",
+            "body": "Elephants are semidigitigrade in the forefeet and semiplantigrade in the hindfeet. In a simplified calculation (Fowler & Mikota, 2006) for a 6,000 kg African bull with a 1,638.7 cm² slipper area, uniform pressure equals 0.92 kg/cm² standing on four legs, 1.22 kg/cm² walking on three, and 1.83 kg/cm² on two. However, direct sensor readings cited in the EAZA (2020) review reveal uneven loading: peak pressures concentrate on the lateral digits, while the center of pressure tracks along the sole's midline toward the central toe."
+          },
+          {
+            "heading": "Mobile Distal Joints and Fast Walking Without Flight",
+            "body": "Although standing elephant limbs look like rigid columns, kinematic studies in the EAZA (2020) review reveal substantial mobility in the distal joints, while a flexible, unfused scapula—noted in the Amboseli (2011) synthesis—aids climbing steep slopes. Manuals note that elephants do not trot, gallop, or jump. Even during fast locomotion (ambling), they lack an aerial phase—all four feet never leave the ground together. In studies summarized by EAZA (2020), the maximum recorded speed reached around 25 km/h."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does the number of external toenails in elephants differ from the number of bony digits in the foot?",
+        "options": [
+          "Savanna elephants only form four bony rays per foot, whereas Asian elephants form five",
+          "All elephants have 5 bony digits, yet nails do not form on every digit and vary",
+          "The forelimbs lack bony phalanges, so body weight rests solely on external claws",
+          "External toenails only develop in bulls after the distal phalanges fuse"
+        ],
+        "explanation": "Every elephant foot has five bony digits (DI–DV), but not every distal phalanx forms an external nail; Asian and forest elephants typically show 5/4 nails versus 4/3 in savanna elephants.",
+        "option_notes": [
+          "All elephants form five bony digits per foot; only nail counts differ.",
+          null,
+          "Digits II–IV have three phalanges (fewer on I and V), and P3 attaches to the nail via laminae.",
+          "Toenail counts are not sex-specific and are unrelated to phalangeal fusion."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What are the prepollex and prehallux structures in the elephant foot?",
+        "options": [
+          "Ossified sixth toes with separate toenails used for gripping steep slopes",
+          "Muscular bands pulling the horny sole upward with every walking step",
+          "Vestigial hooves attached directly to the third phalanx of each toe",
+          "Cartilaginous sesamoid predigits inside the cushion that do not touch the ground"
+        ],
+        "explanation": "The prepollex and prehallux are cartilaginous sesamoid structures without phalanges that compartmentalize the digital cushion and stabilize the foot bones without contacting the ground directly.",
+        "option_notes": [
+          "They lack bony phalanges and nails and do not touch the ground.",
+          "They are cartilaginous supportive rods rather than muscular bands.",
+          "Elephants lack hooves, and these rods sit proximally inside the cushion.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What mechanical role does the fibro-fatty digital cushion play during elephant walking?",
+        "options": [
+          "Absorbs impact, quiets steps, and stores and returns elastic strain energy",
+          "Rigidly locks the carpus and tarsus to prevent any compression under weight",
+          "Transfers total body weight exclusively onto the horny rims of lateral toenails",
+          "Replaces synovial fluid inside every joint of the weight-bearing limb"
+        ],
+        "explanation": "Per the EAZA (2020) review (citing Weissengruber et al., 2006), fat-filled connective-tissue compartments compress under load, cushioning shock, silencing footsteps, and returning elastic strain energy.",
+        "option_notes": [
+          null,
+          "On the contrary, the cushion deforms elastically rather than locking motion.",
+          "Elephant toenails are not weight-bearing structures.",
+          "The cushion lies beneath the foot bones and does not replace joint synovia."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do direct foot-pressure sensor readings differ from simplified average load calculations (0.92–1.83 kg/cm²)?",
+        "options": [
+          "Sensors recorded zero load on the digits and support only on the heel edge",
+          "Pressure across the entire sole proved strictly uniform on every step",
+          "Peak pressures concentrate on the lateral digits rather than spreading evenly",
+          "When walking on two legs, pressure per sole drops by half compared to standing"
+        ],
+        "explanation": "The arithmetic model divides 6,000 kg evenly across 1,638.7 cm², whereas direct sensor measurements cited in the EAZA (2020) review show peak pressures concentrated on the lateral digits.",
+        "option_notes": [
+          "The center of pressure runs along the sole's midline toward the central toe.",
+          "Uniform distribution is an assumption of the simplified calculation, not sensor data.",
+          null,
+          "Reducing support from four legs to two doubles calculated pressure per foot (0.92 to 1.83 kg/cm²)."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What have modern kinematic studies revealed about the mobility of an elephant's column-like limbs?",
+        "options": [
+          "Elbow and knee joints completely fuse together by ten years of age",
+          "Distal joints are quite mobile, and a flexible unfused scapula aids on slopes",
+          "Legs move only at the hip joint without flexing the foot or wrist",
+          "The scapula fuses rigidly to the sternum to lock forelimbs during climbs"
+        ],
+        "explanation": "Despite their columnar appearance while standing, elephant limbs show substantial distal joint mobility (EAZA, 2020 review), and an unfused flexible scapula (Amboseli, 2011) aids climbing steep slopes.",
+        "option_notes": [
+          "Elbow and knee flexion is limited, but these joints do not fuse.",
+          null,
+          "Kinematic tracking specifically demonstrated large mobility in distal joints.",
+          "On the contrary, scapular articulation is flexible and unfused."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-2-13-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do studies summarized in EAZA (2020) describe an elephant's fast gait and recorded top speed?",
+        "options": [
+          "Elephants switch into a gallop with all four feet airborne and reach 25 km/h",
+          "Without an aerial phase, an elephant is physically unable to move faster than 10 km/h",
+          "The 25 km/h measurements proved an absolute physiological speed limit for the species",
+          "Fast ambling lacks an aerial phase, and recorded top speeds reached around 25 km/h"
+        ],
+        "explanation": "During fast ambling, all four feet never leave the ground simultaneously; studies summarized by EAZA (2020) recorded speeds around 25 km/h (a measured result, not a proven physiological limit).",
+        "option_notes": [
+          "Manuals note that elephants do not trot or gallop and lack an aerial phase.",
+          "Fast walking without an aerial phase still allows substantial speed.",
+          "Around 25 km/h is the speed recorded in specific studies, not a proven species-wide limit.",
+          null
+        ]
+      }
+    }
+  ]
+}

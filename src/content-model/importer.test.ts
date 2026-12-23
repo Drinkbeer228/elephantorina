@@ -34,6 +34,7 @@ function makeMinimalContentSet(): ContentSet {
     id: 'lsn:slon-1-1',
     title: 'Базовый урок',
     review: { status: 'verified', level: 'editorial', reviewer: 'editor', reviewed_at: '2026-01-01', notes: '' },
+    origin: 'notebooklm',
     intro_cards: [
       {
         heading: 'Введение',
@@ -63,6 +64,7 @@ function makeMinimalContentSet(): ContentSet {
     id: 'lsn:vet-1-1',
     title: 'Ветеринария старт',
     review: { status: 'verified' },
+    origin: 'notebooklm',
     intro_cards: [{ heading: 'Вет', body: 'Основа осмотра.' }],
     source_ids: ['src:test/primary'],
     exercise_ids: [],

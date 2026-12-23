@@ -8,7 +8,7 @@ import { shownStatus, type ShownStatus } from './status';
 import { TRANSLATION_LANGS, effectiveReviews, hashText, sourceText, translatables, type Lang, type TextOf } from './i18n';
 import { resolveCourseOrder, resolveRegistryBiome, type BiomeTemplate } from './courseRegistry';
 import { effectiveBiome, type SectionTheme } from './pathLayout';
-import type { ContentSet, Course, Exercise, IntroCard, Lesson, Review, Source, Term } from './types';
+import type { ContentSet, Course, Exercise, IntroCard, Lesson, LessonOrigin, Review, Source, Term } from './types';
 
 export const SITE_SCHEMA = 'slonolingo.site/1';
 
@@ -20,6 +20,7 @@ export interface SiteLesson {
   auto_title?: Lesson['auto_title'];
   status: ShownStatus;
   review: Review;
+  origin?: LessonOrigin;
   cards: IntroCard[];
   /** Только для уроков с `interleave`: id задания → номер последней карточки, нужной для ответа. */
   card_of?: Record<string, number>;
@@ -97,7 +98,8 @@ export function buildSiteData(set: ContentSet, version: string): SiteData {
         for (const sid of l.source_ids ?? []) use(sid, c, u.id, l);
         for (const e of [...exercises, ...terms]) for (const r of e.source_refs) use(r.source_id, c, u.id, l);
         const card_of = l.interleave ? Object.fromEntries(exercises.map((e) => [e.id, Math.max(...l.exercise_support![e.id]!.map((r) => r.card))])) : undefined;
-        return [{ ...(card_of ? { card_of } : {}), id: l.id, title: l.title, ...(l.auto_title ? { auto_title: l.auto_title } : {}), status: shownStatus(review), review, cards: l.intro_cards ?? [], source_ids: l.source_ids ?? [], legacy_lesson_ids: l.legacy_lesson_ids ?? [], exercises, terms }];
+        const origin = l.origin === 'notebooklm' || l.origin === 'legacy' ? l.origin : undefined;
+        return [{ ...(card_of ? { card_of } : {}), id: l.id, title: l.title, ...(l.auto_title ? { auto_title: l.auto_title } : {}), status: shownStatus(review), review, ...(origin ? { origin } : {}), cards: l.intro_cards ?? [], source_ids: l.source_ids ?? [], legacy_lesson_ids: l.legacy_lesson_ids ?? [], exercises, terms }];
       }),
     }));
     // Раздел без уроков и курс без разделов в каталог не идут (исходные материалы остаются в content/).

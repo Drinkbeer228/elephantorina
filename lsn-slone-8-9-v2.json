@@ -1,0 +1,497 @@
+{
+  "lesson": {
+    "id": "lsn:slon-8-9",
+    "interleave": true,
+    "title": "Сезонные ритмы и миграции в муссонных лесах",
+    "review": {
+      "status": "draft",
+      "notes": "Новая волна (Этап 8, сезонные перемещения и местообитания в Азии). Собран из src:ecology/thapa-2019-nepal-churia и блока о Нилгири–Ваянад из src:ecology/anoop-2023-wayanad-hec. v2: разделены собственные данные Anoop et al. (2023) и цитируемые фоновые оценки (перепись 2010 г., Nair 1978, сокращение 1950–1980 гг. на ~53% vs ~70% за последние десятилетия, Anoop et al. 2021 по Senna)."
+    },
+    "intro_cards": [
+      {
+        "heading": "«Забытые тропы» Непала: как изучали холмы Чурия",
+        "body": "На границе Непала и Индии тянутся холмы Чурия (Сивалик) — сезонно сухие лиственные леса на высоте 150–714 м с тонким каменистым грунтом и летними пожарами. В нацпарке Читван они занимают 639 км², связывая равнинные резерваты с индийским тигриным заповедником Валмики и парком Парса. Канчан Тапа и коллеги (2019) использовали данные 152 фотоловушек, изначально поставленных на тигра зимой 2010–2011 гг. (2 097 ловушко-ночей, 81 независимая встреча слонов), и дополнили их учётом следов и помёта на 643 км троп (331 км зимой, 312 км летом)."
+      },
+      {
+        "heading": "Зимний график, продуктивность и летний сдвиг в Чурии",
+        "body": "Зимой при дневной температуре до 32 °C слоны в Чурии были преимущественно ночными с пиками активности на закате (~18:00) и рассвете (~6:00). Модель заселённости (occupancy) показала резкую разницу между частями хребта: вероятность использования восточной Чурии, примыкающей к парку Парса, достигала 67% против 24% на западе, а главным драйвером выбора участков стала продуктивность растительности NDVI (вес модели 98%). Летом вероятность заметить следы падала с 0,89 до 0,69 из-за рыхлого грунта, но само использование Чурии вырастало (~+4%): низины выгорают раньше, а на холмах дольше сохраняются бамбук и травы."
+      },
+      {
+        "heading": "Южная Индия: сухосезонный рефугиум Ваянада",
+        "body": "В Западных Гатах на юге Индии сезонная логика иная, и её нельзя смешивать с непальской моделью. В обзоре Анупа и коллег (2023) по предшествующим данным переписи 2010 года (Gajah, 2010) массив Нилгири вмещает около 8 500 слонов, а его сухие леса в засушливый сезон теряют кормовую ёмкость. Ссылаясь на полевые работы прошлых лет (Nair et al., 1978; Easa, 1999), авторы отмечают, что плато Ваянад с низинными болотами и ручьями бассейна Кабини исторически служило ключевым сухосезонным рефугиумом для стад."
+      },
+      {
+        "heading": "Фрагментация путей и границы непальской съёмки",
+        "body": "Сезонные пути в обоих регионах уязвимы. По неопубликованным данным Анупа и Ганеша в обзоре 2023 г., в округе Ваянад с 1950 по 1980 гг. леса сократились с 1 816,5 до 852,7 км² (~53%), а за последние десятилетия утрачено около 70% лесов плато. Кроме того, по прежней работе авторов (Anoop et al., 2021), ~30% заповедника Ваянад заняло инвазивное дерево Senna spectabilis. В Чурии угрозу несут линейные стройки и пожары, а ограничение Тапы (2019) — фотоловушки работали лишь зимой."
+      }
+    ],
+    "source_ids": [
+      "src:ecology/thapa-2019-nepal-churia",
+      "src:ecology/anoop-2023-wayanad-hec"
+    ],
+    "exercise_ids": [
+      "ex:slon-8-9-01",
+      "ex:slon-8-9-02",
+      "ex:slon-8-9-03",
+      "ex:slon-8-9-04",
+      "ex:slon-8-9-05",
+      "ex:slon-8-9-06"
+    ],
+    "exercise_support": {
+      "ex:slon-8-9-01": [
+        {
+          "card": 0,
+          "quote": "использовали данные 152 фотоловушек, изначально поставленных на тигра зимой 2010–2011 гг. (2 097 ловушко-ночей, 81 независимая встреча слонов), и дополнили их учётом следов и помёта на 643 км троп"
+        }
+      ],
+      "ex:slon-8-9-02": [
+        {
+          "card": 1,
+          "quote": "Зимой при дневной температуре до 32 °C слоны в Чурии были преимущественно ночными с пиками активности на закате (~18:00) и рассвете (~6:00)."
+        }
+      ],
+      "ex:slon-8-9-03": [
+        {
+          "card": 1,
+          "quote": "вероятность использования восточной Чурии, примыкающей к парку Парса, достигала 67% против 24% на западе, а главным драйвером выбора участков стала продуктивность растительности NDVI (вес модели 98%)."
+        }
+      ],
+      "ex:slon-8-9-04": [
+        {
+          "card": 1,
+          "quote": "Летом вероятность заметить следы падала с 0,89 до 0,69 из-за рыхлого грунта, но само использование Чурии вырастало (~+4%): низины выгорают раньше, а на холмах дольше сохраняются бамбук и травы."
+        }
+      ],
+      "ex:slon-8-9-05": [
+        {
+          "card": 2,
+          "quote": "плато Ваянад с низинными болотами и ручьями бассейна Кабини исторически служило ключевым сухосезонным рефугиумом для стад."
+        }
+      ],
+      "ex:slon-8-9-06": [
+        {
+          "card": 3,
+          "quote": "в округе Ваянад с 1950 по 1980 гг. леса сократились с 1 816,5 до 852,7 км² (~53%), а за последние десятилетия утрачено около 70% лесов плато. Кроме того, по прежней работе авторов (Anoop et al., 2021), ~30% заповедника Ваянад заняло инвазивное дерево Senna spectabilis."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-8-9-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/thapa-2019-nepal-churia",
+          "basis": "full_text",
+          "evidence_note": "Methods & Results: 152 camera trap locations originally designed for tigers (2,097 trap nights, 81 independent elephant events) + 643 km sign survey (331 km winter, 312 km summer)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Каким образом Thapa et al. (2019) собрали первые количественные данные о слонах в холмах Чурия в Непале?",
+      "options": [
+        "Через спутниковые GPS-ошейники, надетые на двадцать вожаков стад",
+        "Совместив зимние «тигриные» фотоловушки и сезонный учёт следов на 643 км",
+        "При помощи еженедельных вертолётных облётов над долиной Мади летом",
+        "Собрав анкеты у туристов, посещавших водопады заповедника Валмики"
+      ],
+      "correct_index": 1,
+      "explanation": "Учёные использовали 152 фотоловушки программы мониторинга тигров (слоны ходят по тем же тропам) и дополнили их учётом следов на 643 км маршрутов зимой и летом.",
+      "option_notes": [
+        "В исследовании Чурии использовались неинвазивные фотоловушки и учёт следов, а не ошейники.",
+        null,
+        "Густой лиственный лес и холмы Чурии обследовались наземными пешими маршрутами.",
+        "Данные получены полевыми учётами на тропах и камерами, а не опросом туристов."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/thapa-2019-nepal-churia",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: crepuscular/nocturnal activity in winter peaking after sunset (~6:00 PM) and near sunrise (~6:00 AM), likely avoiding daytime heat up to 32°C",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Какой суточный ритм активности слонов зафиксировали фотоловушки в холмах Чурия зимой?",
+      "options": [
+        "Преимущественно ночной ритм с пиками на закате (~18:00) и рассвете (~6:00)",
+        "Строго дневной ритм с пиком кормёжки ровно в полдень при +32 °C",
+        "Круглосуточную непрерывную ходьбу без остановок на отдых ночью",
+        "Полное оцепенение в пещерах с декабря по март из-за ночных заморозков"
+      ],
+      "correct_index": 0,
+      "explanation": "Даже зимой дневная температура в Чурии поднимается до 32 °C, поэтому слоны активны главным образом ночью с сумеречными пиками около 18:00 и 6:00.",
+      "option_notes": [
+        null,
+        "Днём слоны избегают перегрева в тени, а не выходят на пик активности в полдень.",
+        "Камеры зафиксировали чёткие сумеречно-ночные пики, а не равномерную дневную активность.",
+        "Температура в субтропической Чурии зимой доходит днём до 32 °C, слоны не впадают в оцепенение."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/thapa-2019-nepal-churia",
+          "basis": "full_text",
+          "evidence_note": "Discussion: eastern section 67% habitat use vs 24% western (contiguous with Parsa NP); NDVI (cumulative AIC weight 98%) strongly drove site-specific habitat use",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Почему в Чурии восточный участок использовался слонами заметно чаще западного (67% против 24%)?",
+      "options": [
+        "На западе полностью отсутствуют хищники, что отпугивает стада слонов",
+        "Восточный участок выше 2 000 м и покрыт вечными ледниками круглый год",
+        "Восток связан с парком Парса и богаче продуктивной растительностью (NDVI)",
+        "В восточной части Читвана слонов ежедневно подкармливают сахарным тростником"
+      ],
+      "correct_index": 2,
+      "explanation": "Восточная Чурия образует непрерывный массив с национальным парком Парса и отличается более высокой продуктивностью растительности (NDVI, вес модели 98%).",
+      "option_notes": [
+        "Обитание слонов определялось связностью лесов и кормом (NDVI), а не отсутствием тигров.",
+        "Высоты холмов Чурия в исследовании составляют от 150 до 714 м над уровнем моря.",
+        null,
+        "Использование востока объясняется естественным кормом (бамбуком, финиковой пальмой) и связностью."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/thapa-2019-nepal-churia",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: detection probability dropped in summer (0.69 vs 0.89 winter) due to fragile substrate, yet habitat use rose (~4%) as lowlands burned earlier while Churia kept bamboo/herbs",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Какую методическую ошибку можно было бы допустить без поправки на сезон в летних учётах в Чурии?",
+      "options": [
+        "Принять снижение заметности следов (0,69 vs 0,89) за уход слонов, хотя реальное использование выросло",
+        "Решить, что зимой слоны улетают из парка, так как их следы летом в десять раз крупнее",
+        "Посчитать все следы тигров за следы слонят из-за летних проливных дождей в горах",
+        "Сделать вывод, что пожары на холмах Чурии начинаются на три месяца раньше, чем в низинах"
+      ],
+      "correct_index": 0,
+      "explanation": "Из-за рыхлого сухого грунта летом следы находят реже (0,69 против 0,89 зимой), но модель с поправкой на детекцию показала рост использования холмов (~+4%) — там позже случаются пожары и сохраняется бамбук.",
+      "option_notes": [
+        null,
+        "Напротив, летом следы хуже сохраняются на рыхлом субстрате.",
+        "Следы слона и тигра не путались; речь шла о разнице в вероятности обнаружения признаков.",
+        "Пожары в Чурии происходят позже, чем на соседних равнинах, поэтому корм там держится дольше."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "1 Introduction & 2.1: Nilgiris (~8,500 elephants) dry forests lose carrying capacity in dry season; Wayanad plateau swamps and perennial streams act as key dry-season refuge",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Какую экологическую роль плато Ваянад исторически играет для слонов массива Нилгири в Южной Индии?",
+      "options": [
+        "Места зимней спячки стад на высокогорных лугах выше трёх тысяч метров",
+        "Степного коридора, где слоны переходят от лесного корма к морским водорослям",
+        "Сухосезонного рефугиума с болотами и ручьями, когда сухие леса Нилгири скудеют",
+        "Изолированного острова, куда заходят только молодые одинокие самцы"
+      ],
+      "correct_index": 2,
+      "explanation": "Когда обширные сухие леса Нилгири теряют кормную ёмкость в сухой сезон, плато Ваянад с низинными болотами и ручьями бассейна Кабини обеспечивает слонам круглогодичный корм и воду.",
+      "option_notes": [
+        "Слоны не впадают в спячку, а Ваянад — это влажное плато с болотами, а не высокогорье 3 000 м.",
+        "Ваянад расположен внутри Западных Гат и дренируется рекой Кабини, а не у моря.",
+        null,
+        "Массив Нилгири содержит крупнейшую размножающуюся популяцию Азии (~8 500 слонов)."
+      ]
+    },
+    {
+      "id": "ex:slon-8-9-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/anoop-2023-wayanad-hec",
+          "basis": "full_text",
+          "evidence_note": "1 & 2.1 & 4.1: cited background — district forest loss 1,816.5 to 852.7 km2 (1950–1980, ~53%, Anoop & Ganesh unpubl.), ~70% plateau forest loss in recent decades (Nair et al., 1978 / review), ~30% sanctuary invaded by Senna spectabilis (Anoop et al., 2021)",
+          "verified": false
+        },
+        {
+          "source_id": "src:ecology/thapa-2019-nepal-churia",
+          "basis": "full_text",
+          "evidence_note": "Methods: camera trap survey conducted only in winter (Dec 2010–Mar 2011)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seasonal-movements"
+      },
+      "type": "single_choice",
+      "prompt": "Какие два фактора особенно подорвали качество сухосезонного рефугиума в Ваянаде с середины XX века?",
+      "options": [
+        "Леса Ваянада упали на ~53% (1950–1980) и ~70% в целом, ~30% заняла Senna spectabilis",
+        "Площадь лесов Ваянада выросла на 70% с 1950 года благодаря посадке пальм",
+        "Инвазивное дерево Senna spectabilis служит основным кормом, удваивая численность стад",
+        "Непальские фотоловушки работали 10 лет подряд, отслеживая все сезоны в горах"
+      ],
+      "correct_index": 1,
+      "explanation": "В обзоре Anoop et al. (2023) приведены данные об утрате ~53% лесов округа в 1950–1980 гг. и ~70% на плато за последние десятилетия, а также оценка Anoop et al. (2021) о ~30% инвазии Senna spectabilis; в Непале камеры работали лишь зимой.",
+      "option_notes": [
+        "Река Кабини остаётся постоянной (perennial), а главная проблема — сведение лесов и инвазия.",
+        null,
+        "В Западных Гатах обитают только дикие азиатские слоны, а не африканские.",
+        "В Ваянаде выпадает 1 200–1 700 мм осадков в год благодаря двум муссонам."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-8-9",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Seasonal Rhythms and Migrations in Monsoon Forests",
+        "cards": [
+          {
+            "heading": "Nepal's 'Forgotten Trails': Surveying the Churia Hills",
+            "body": "Along the Nepal–India border rise the Churia (Siwalik) hills—seasonally dry deciduous forests at 150–714 m elevation with thin stony soils and summer fires. Covering 639 km² inside Chitwan National Park, they link Parsa National Park with India's Valmiki Tiger Reserve. Kanchan Thapa and colleagues (2019) repurposed 152 camera-trap stations originally set for tigers in winter 2010–2011 (2,097 trap-nights, 81 independent elephant events) and combined them with 643 km of sign surveys (331 km winter, 312 km summer)."
+          },
+          {
+            "heading": "Winter Schedules, Productivity, and Summer Shifts in Churia",
+            "body": "Even in winter, daytime temperatures reached 32 °C, and elephants were mainly nocturnal with crepuscular peaks around 18:00 and 6:00. Occupancy modeling showed strong spatial contrast: habitat use reached 67% in eastern Churia (contiguous with Parsa) versus 24% in the west, driven primarily by vegetation productivity NDVI (98% AIC weight). In summer, sign detection fell from 0.89 to 0.69 due to fragile dry soil, yet true habitat use rose (~+4%) as lowlands burned earlier while Churia retained bamboo and herbs."
+          },
+          {
+            "heading": "Southern India: The Wayanad Dry-Season Refuge",
+            "body": "In southern India's Western Ghats, seasonal movement follows a different logic that cannot be merged into the Nepal model. Citing earlier 2010 census data (Gajah, 2010), Anoop et al. (2023) note that the Nilgiris landscape holds roughly 8,500 elephants, whose dry forests lose carrying capacity in the dry season. Drawing on prior studies (Nair et al., 1978; Easa, 1999), they explain that Wayanad's low-lying swamps and perennial Kabini streams historically served as a key dry-season refuge."
+          },
+          {
+            "heading": "Disrupted Corridors and Survey Boundaries",
+            "body": "Seasonal routes in both regions face pressures. Per unpublished data by Anoop and Ganesh cited in the 2023 review, Wayanad district's forest fell from 1,816.5 to 852.7 km² between 1950 and 1980 (~53%), and ~70% of plateau forests were lost in recent decades. Also, an earlier study (Anoop et al., 2021) found ~30% of Wayanad sanctuary invaded by Senna spectabilis. In Nepal's Churia, linear projects and fires threaten corridors, while Thapa et al. (2019) note camera traps ran only in winter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-9-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did Thapa et al. (2019) gather the first quantitative elephant data in Nepal's Churia hills?",
+        "options": [
+          "By fitting satellite GPS collars onto twenty herd matriarchs",
+          "By combining winter tiger camera traps with 643 km of seasonal sign surveys",
+          "Through weekly summer helicopter counts over the Madi Valley",
+          "By interviewing tourists visiting waterfalls in Valmiki Reserve"
+        ],
+        "explanation": "Because elephants travel along the same trails as tigers, researchers used 152 tiger camera-trap stations alongside 643 km of winter and summer sign transects.",
+        "option_notes": [
+          "The Churia study relied on non-invasive camera traps and sign surveys, not collars.",
+          null,
+          "Undulating deciduous forests were surveyed on foot along 600 m trail transects.",
+          "Data came from systematic field transects and cameras rather than tourist surveys."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-9-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What daily activity pattern did winter camera traps record for elephants in Churia?",
+        "options": [
+          "Mainly nocturnal with crepuscular peaks at ~6 PM and ~6 AM",
+          "Strictly diurnal activity peaking at midday under 32 °C heat",
+          "Continuous 24-hour marching with no nocturnal resting bouts",
+          "Complete winter hibernation inside caves due to freezing temperatures"
+        ],
+        "explanation": "With daytime temperatures reaching 32 °C even in winter, elephants avoided midday heat and peaked around 6:00 PM and 6:00 AM.",
+        "option_notes": [
+          null,
+          "Elephants seek shade during hot midday hours rather than peaking at noon.",
+          "Camera timestamps showed clear crepuscular-nocturnal peaks.",
+          "Subtropical Churia reaches 32 °C in winter days; elephants do not hibernate."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-9-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why did elephants use eastern Churia far more heavily than western Churia (67% vs. 24%)?",
+        "options": [
+          "The west completely lacks predators, which scares away elephant herds",
+          "Eastern Churia rises above 2,000 m with year-round alpine glaciers",
+          "The east links to Parsa Park and has higher plant productivity (NDVI)",
+          "Park staff feed elephants sugarcane daily in eastern Chitwan"
+        ],
+        "explanation": "Eastern Churia connects continuously with Parsa National Park and offers wider areas of high vegetation productivity (NDVI, 98% AIC weight).",
+        "option_notes": [
+          "Habitat use was driven by forest connectivity and forage productivity (NDVI), not tiger absence.",
+          "Churia hills in the study range from 150 to 714 m above sea level.",
+          null,
+          "Eastern use reflects natural forage (bamboo, date palm) and contiguous habitat."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-9-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What bias would arise in Churia summer surveys without correcting for seasonal detection probability?",
+        "options": [
+          "Confusing lower sign detection (0.69 vs. 0.89) with a drop in elephant use",
+          "Assuming elephants fly away in winter because summer tracks are ten times larger",
+          "Counting tiger pugmarks as calf footprints during mountain monsoons",
+          "Concluding that Churia fires start three months earlier than lowland fires"
+        ],
+        "explanation": "Dry, fragile summer substrates make tracks harder to spot (0.69 vs. 0.89), yet occupancy modeling showed summer use rose (~+4%) as lowlands burned earlier.",
+        "option_notes": [
+          null,
+          "Summer substrates actually degrade sign visibility rather than enlarging tracks.",
+          "Detection probability specifically measured elephant sign along 600 m transects.",
+          "Fires occur later in Churia than in adjacent lowlands, preserving summer forage."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-9-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What ecological role has the Wayanad plateau historically played for Nilgiris elephants in South India?",
+        "options": [
+          "A winter hibernation zone on alpine meadows above 3,000 meters",
+          "A coastal corridor where herds switch from forest browse to seaweed",
+          "A dry-season refuge with swamps and perennial streams as dry forests wane",
+          "An isolated island visited only by solitary young bull elephants"
+        ],
+        "explanation": "When surrounding Nilgiris dry forests lose carrying capacity in the dry season, Wayanad's swamps and perennial Kabini streams sustain year-round forage and water.",
+        "option_notes": [
+          "Elephants do not hibernate, and Wayanad is a wetland-rich plateau, not a 3,000 m alpine zone.",
+          "Wayanad lies inland in the Western Ghats draining into the Kabini River.",
+          null,
+          "The Nilgiris landscape supports Asia's largest breeding elephant population (~8,500)."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-9-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which two factors severely degraded the Wayanad dry-season refuge since the mid-20th century?",
+        "options": [
+          "Wayanad forests dropped ~53% (1950–1980) and ~70% overall; ~30% has Senna spectabilis",
+          "Wayanad forest cover grew by 70% since 1950 due to commercial palm planting",
+          "Invasive Senna spectabilis is a prime elephant food that doubles herd numbers",
+          "Nepal's camera traps ran continuously for 10 years across every season"
+        ],
+        "explanation": "Anoop et al. (2023) cite a ~53% district forest drop (1950–1980) and ~70% plateau loss over recent decades, plus Anoop et al. (2021) on ~30% Senna spectabilis invasion; Thapa et al. (2019) ran cameras only in winter.",
+        "option_notes": [
+          "The Kabini remains a perennial river; the crisis stems from forest loss and invasive plants.",
+          null,
+          "Only native Asian elephants inhabit the Western Ghats.",
+          "Wayanad receives 1,200–1,700 mm of annual rainfall across two monsoons."
+        ]
+      }
+    }
+  ]
+}

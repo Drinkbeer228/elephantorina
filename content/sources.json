@@ -1612,23 +1612,6 @@
       "checked_at": "2026-12-04"
     },
     {
-      "id": "src:byrne-2009",
-      "kind": "paper",
-      "title": "Elephant cognition in primate perspective",
-      "authors": [
-        "Byrne R. W.",
-        "Bates L. A.",
-        "Moss C. J."
-      ],
-      "year": 2009,
-      "doi": "10.3819/ccbr.2009.40009",
-      "rights": "link_only",
-      "bibliography_status": "verified",
-      "citation": "Byrne R. W., Bates L. A., Moss C. J. (2009). Elephant cognition in primate perspective. Comparative Cognition & Behavior Reviews, 4. https://doi.org/10.3819/ccbr.2009.40009",
-      "checked_via": "Crossref и OpenAlex: выходные данные и аннотация (полный текст закрыт)",
-      "checked_at": "2026-12-04"
-    },
-    {
       "id": "src:gheerbrant-2009",
       "kind": "paper",
       "title": "Paleocene emergence of elephant relatives and the rapid radiation of African ungulates",
@@ -3911,6 +3894,278 @@
       "discipline": "ethology",
       "citation": "Byrne R. W., Bates L. A., Moss C. J. (2009). Elephant cognition in primate perspective. Comparative Cognition & Behavior Reviews 4: 65–79.",
       "doi": "10.3819/ccbr.2009.40009"
+    },
+    {
+      "id": "src:cognition/li-2021-cooperation-competition",
+      "kind": "paper",
+      "title": "Cooperating elephants mitigate competition until the stakes get too high",
+      "authors": [
+        "Li L.-L.",
+        "Plotnik J. M.",
+        "Xia S.-W.",
+        "Meaux E.",
+        "Quan R.-C."
+      ],
+      "year": 2021,
+      "doi": "10.1371/journal.pbio.3001391",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "cognition",
+      "citation": "Li L.-L., Plotnik J. M., Xia S.-W., Meaux E., Quan R.-C. (2021). Cooperating elephants mitigate competition until the stakes get too high. PLOS Biology, 19(9), e3001391. https://doi.org/10.1371/journal.pbio.3001391",
+      "checked_via": "Локальный slon-wave2_verify.md; требуется финальная сверка Crossref"
+    },
+    {
+      "id": "src:cognition/smet-byrne-2013-pointing",
+      "kind": "paper",
+      "title": "African Elephants Can Use Human Pointing Cues to Find Hidden Food",
+      "authors": [
+        "Smet A. F.",
+        "Byrne R. W."
+      ],
+      "year": 2013,
+      "doi": "10.1016/j.cub.2013.08.037",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "cognition",
+      "citation": "Smet A. F., Byrne R. W. (2013). African Elephants Can Use Human Pointing Cues to Find Hidden Food. Current Biology, 23(20), 2033–2037. https://doi.org/10.1016/j.cub.2013.08.037",
+      "checked_via": "Локальный slon-wave2_verify.md; требуется финальная сверка Crossref"
+    },
+    {
+      "id": "src:cognition/plotnik-2013-visual-cues",
+      "kind": "paper",
+      "title": "Visual Cues Given by Humans Are Not Sufficient for Asian Elephants (Elephas maximus) to Find Hidden Food",
+      "authors": [
+        "Plotnik J. M.",
+        "Pokorny J. J.",
+        "Keratimanochaya T.",
+        "Webb C.",
+        "Beronja H. F.",
+        "Hennessy A.",
+        "et al.",
+        "Clayton N. S."
+      ],
+      "year": 2013,
+      "doi": "10.1371/journal.pone.0061174",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "cognition",
+      "citation": "Plotnik J. M., Pokorny J. J., Keratimanochaya T. et al. (2013). Visual Cues Given by Humans Are Not Sufficient for Asian Elephants (Elephas maximus) to Find Hidden Food. PLOS ONE, 8(4), e61174. https://doi.org/10.1371/journal.pone.0061174",
+      "checked_via": "Локальный slon-wave2_verify.md; дополнить полный список авторов и сверить Crossref"
+    },
+    {
+      "id": "src:cognition/jim-2021-reputation",
+      "kind": "paper",
+      "title": "Investigating Indirect and Direct Reputation Formation in Asian Elephants (Elephas maximus)",
+      "authors": [
+        "Jim H.-L.",
+        "Plooij L. J.",
+        "Plotnik J. M."
+      ],
+      "year": 2021,
+      "doi": "10.3389/fpsyg.2020.604372",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "cognition",
+      "citation": "Jim H.-L., Plooij L. J., Plotnik J. M. (2021). Investigating Indirect and Direct Reputation Formation in Asian Elephants (Elephas maximus). Frontiers in Psychology, 11, 604372. https://doi.org/10.3389/fpsyg.2020.604372",
+      "checked_via": "Локальный slon-wave2_verify.md (уточнить год публикации онлайн/тома: 2020 vs 2021 по Crossref)"
+    },
+    {
+      "id": "src:ethology/holdgate-2016-zoo-recumbence",
+      "kind": "paper",
+      "title": "Recumbence Behavior in Zoo Elephants: Determination of Patterns and Frequency of Recumbent Rest and Associated Environmental and Social Factors",
+      "authors": [
+        "Holdgate M. R.",
+        "Meehan C. L.",
+        "Hogan J. N.",
+        "Miller L. J.",
+        "Soltis J.",
+        "Andrews J.",
+        "Shepherdson D. J."
+      ],
+      "year": 2016,
+      "doi": "10.1371/journal.pone.0153301",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "ethology",
+      "citation": "Holdgate M. R., Meehan C. L., Hogan J. N., Miller L. J., Soltis J., Andrews J., Shepherdson D. J. (2016). Recumbence Behavior in Zoo Elephants: Determination of Patterns and Frequency of Recumbent Rest and Associated Environmental and Social Factors. PLOS ONE, 11(7), e0153301. https://doi.org/10.1371/journal.pone.0153301",
+      "checked_via": "Локальный slon-wave2_verify.md; требуется финальная сверка Crossref"
+    },
+    {
+      "id": "src:ecology/ong-2023-ecological-filters",
+      "kind": "paper",
+      "title": "Asian elephants as ecological filters in Sundaic forests",
+      "authors": [
+        "Ong L.",
+        "Tan W. H.",
+        "Davenport L. C.",
+        "McConkey K. R.",
+        "Mat Amin M. K.",
+        "Campos-Arceiz A.",
+        "Terborgh J. W."
+      ],
+      "year": 2023,
+      "doi": "10.3389/ffgc.2023.1143633",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "ecology",
+      "citation": "Ong L., Tan W. H., Davenport L. C., McConkey K. R., Mat Amin M. K., Campos-Arceiz A., Terborgh J. W. (2023). Asian elephants as ecological filters in Sundaic forests. Frontiers in Forests and Global Change, 6, 1143633. https://doi.org/10.3389/ffgc.2023.1143633",
+      "checked_via": "slon-8-7-8-11_verify-v2.md + контрольный веб-поиск DOI (подтверждён)"
+    },
+    {
+      "id": "src:ecology/campos-arceiz-2011-dispersal",
+      "kind": "paper",
+      "title": "Megagardeners of the forest – the role of elephants in seed dispersal",
+      "authors": [
+        "Campos-Arceiz A.",
+        "Blake S."
+      ],
+      "year": 2011,
+      "doi": "10.1016/j.actao.2011.01.014",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "ecology",
+      "citation": "Campos-Arceiz A., Blake S. (2011). Megagardeners of the forest – the role of elephants in seed dispersal. Acta Oecologica, 37(6), 542–553. https://doi.org/10.1016/j.actao.2011.01.014",
+      "checked_via": "slon-8-7-8-11_verify-v2.md + веб-поиск DOI (найден 10.1016/j.actao.2011.01.014)"
+    },
+    {
+      "id": "src:ecology/mcconkey-2018-platymitra",
+      "kind": "paper",
+      "title": "Different megafauna vary in their seed dispersal effectiveness of the megafaunal fruit Platymitra macrocarpa (Annonaceae)",
+      "authors": [
+        "McConkey K. R.",
+        "Nathalang A.",
+        "Brockelman W. Y.",
+        "Saralamba C.",
+        "Santon J.",
+        "Matmoon U.",
+        "Somnuk R.",
+        "Srinoppawan K."
+      ],
+      "year": 2018,
+      "doi": "10.1371/journal.pone.0198960",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "ecology",
+      "citation": "McConkey K. R. et al. (2018). Different megafauna vary in their seed dispersal effectiveness of the megafaunal fruit Platymitra macrocarpa (Annonaceae). PLOS ONE, 13(7), e0198960. https://doi.org/10.1371/journal.pone.0198960",
+      "checked_via": "slon-8-7-8-11_verify-v2.md; требуется финальная сверка Crossref"
+    },
+    {
+      "id": "src:ecology/thapa-2019-nepal-churia",
+      "kind": "paper",
+      "title": "Elephant (Elephas maximus) temporal activity, distribution, and habitat use patterns on the tiger’s forgotten trails across the seasonally dry, subtropical, hilly Churia forests of Nepal",
+      "authors": [
+        "Thapa K.",
+        "Kelly M. J.",
+        "Pradhan N. M. B."
+      ],
+      "year": 2019,
+      "doi": "10.1371/journal.pone.0216504",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "ecology",
+      "citation": "Thapa K., Kelly M. J., Pradhan N. M. B. (2019). Elephant (Elephas maximus) temporal activity, distribution, and habitat use patterns on the tiger’s forgotten trails across the seasonally dry, subtropical, hilly Churia forests of Nepal. PLOS ONE, 14(5), e0216504. https://doi.org/10.1371/journal.pone.0216504",
+      "checked_via": "slon-8-7-8-11_verify-v2.md; требуется финальная сверка Crossref"
+    },
+    {
+      "id": "src:ecology/alfred-2012-borneo-homerange",
+      "kind": "paper",
+      "title": "Home Range and Ranging Behaviour of Bornean Elephant (Elephas maximus borneensis) Females",
+      "authors": [
+        "Alfred R.",
+        "Ahmad A. H.",
+        "Payne J.",
+        "Williams C.",
+        "Ambu L. N.",
+        "How P. M.",
+        "Goossens B."
+      ],
+      "year": 2012,
+      "doi": "10.1371/journal.pone.0031400",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "ecology",
+      "citation": "Alfred R. et al. (2012). Home Range and Ranging Behaviour of Bornean Elephant (Elephas maximus borneensis) Females. PLOS ONE, 7(2), e31400. https://doi.org/10.1371/journal.pone.0031400",
+      "checked_via": "slon-8-7-8-11_verify-v2.md; требуется финальная сверка Crossref"
+    },
+    {
+      "id": "src:ecology/othman-2022-sabah-oilpalm",
+      "kind": "paper",
+      "title": "Understanding barriers and benefits to adopting elephant coexistence practices in oil palm plantation landscapes in Lower Kinabatangan, Sabah",
+      "authors": [
+        "Othman N.",
+        "Goossens B.",
+        "Cheah C.",
+        "et al."
+      ],
+      "year": 2022,
+      "doi": "10.3389/fcosc.2022.989833",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "ecology",
+      "citation": "Othman N., Goossens B., Cheah C. et al. (2022). Understanding barriers and benefits to adopting elephant coexistence practices in oil palm plantation landscapes in Lower Kinabatangan, Sabah. Frontiers in Conservation Science, 3, 989833. https://doi.org/10.3389/fcosc.2022.989833",
+      "checked_via": "slon-8-7-8-11_verify-v2.md + контрольный веб-поиск DOI (подтверждён; дополнить полный список авторов)"
+    },
+    {
+      "id": "src:ecology/anoop-2023-wayanad-hec",
+      "kind": "paper",
+      "title": "Elephants in the farm – changing temporal and seasonal patterns of human-elephant interactions in a forest-agriculture matrix in the Western Ghats, India",
+      "authors": [
+        "Anoop N. R.",
+        "Krishnan S.",
+        "Ganesh T."
+      ],
+      "year": 2023,
+      "doi": "10.3389/fcosc.2023.1142325",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "ecology",
+      "citation": "Anoop N. R., Krishnan S., Ganesh T. (2023). Elephants in the farm – changing temporal and seasonal patterns of human-elephant interactions in a forest-agriculture matrix in the Western Ghats, India. Frontiers in Conservation Science, 4, 1142325. https://doi.org/10.3389/fcosc.2023.1142325",
+      "checked_via": "slon-8-7-8-11_verify-v2.md + контрольный веб-поиск DOI (подтверждён)"
+    },
+    {
+      "id": "src:ecology/wong-2021-malaysia-planning",
+      "kind": "paper",
+      "title": "Living With Elephants: Evidence-Based Planning to Conserve Wild Elephants in a Megadiverse South East Asian Country",
+      "authors": [
+        "Wong E. P.",
+        "Campos-Arceiz A.",
+        "Zulaikha N.",
+        "et al."
+      ],
+      "year": 2021,
+      "doi": "10.3389/fcosc.2021.682590",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "discipline": "ecology",
+      "citation": "Wong E. P., Campos-Arceiz A., Zulaikha N. et al. (2021). Living With Elephants: Evidence-Based Planning to Conserve Wild Elephants in a Megadiverse South East Asian Country. Frontiers in Conservation Science, 2, 682590. https://doi.org/10.3389/fcosc.2021.682590",
+      "checked_via": "slon-8-7-8-11_verify-v2.md + контрольный веб-поиск DOI (подтверждён; дополнить полный список авторов)"
+    },
+    {
+      "id": "src:guide/gfas-2019-sanctuaries",
+      "kind": "report",
+      "title": "Standards for Elephant Sanctuaries (Version: December 2019)",
+      "authors": [
+        "Global Federation of Animal Sanctuaries (GFAS)"
+      ],
+      "year": 2019,
+      "url": "https://sanctuaryfederation.org/wp-content/uploads/2020/02/ElephantStandard2019.pdf",
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "citation": "Global Federation of Animal Sanctuaries (2019, December). Standards for Elephant Sanctuaries. https://sanctuaryfederation.org/wp-content/uploads/2020/02/ElephantStandard2019.pdf",
+      "checked_via": "slon-9-13_verify.md + веб-поиск прямой ссылки PDF (проверить доступность ссылки при финальной сверке)"
+    },
+    {
+      "id": "src:guide/ehrg-2004",
+      "kind": "book",
+      "title": "Elephant Husbandry Resource Guide",
+      "authors": [
+        "Olson D. (ed.)"
+      ],
+      "year": 2004,
+      "rights": "link_only",
+      "bibliography_status": "unverified",
+      "citation": "Olson D. (ed.) (2004). Elephant Husbandry Resource Guide. Allen Press, Lawrence, KS (при участии AZA Elephant TAG, EMA и IEF).",
+      "checked_via": "slon-9-13_verify.md, slon-wave-abc-integration-guide.md + веб-поиск (издатель Allen Press подтверждён; ISBN не подтверждён)"
     }
   ]
 }

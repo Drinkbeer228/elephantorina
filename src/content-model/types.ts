@@ -34,6 +34,9 @@ export interface Origin {
   ref: string;
 }
 
+/** Происхождение материала урока (для дисклеймера на сайте; обязательно для опубликованных уроков). */
+export type LessonOrigin = 'notebooklm' | 'legacy';
+
 /** Ссылка на источник. `verified` — человек сверил именно это утверждение с этим источником. */
 export interface SourceRef {
   source_id: string;
@@ -182,7 +185,8 @@ export interface Lesson {
   auto_title?: { kind: 'questions'; from: number; to: number } | { kind: 'terms' };
   /** Состояние проверки карточек и урока в целом; без поля действует состояние курса. */
   review?: Review;
-  origin?: Origin;
+  /** Происхождение материала: "notebooklm" | "legacy" (обязательно для опубликованных уроков; в скрытых черновиках также допускается объект Origin). */
+  origin?: LessonOrigin | Origin;
   /** Уроки старого курса, из которых собран этот урок. */
   legacy_lesson_ids?: string[];
   intro_cards?: IntroCard[];

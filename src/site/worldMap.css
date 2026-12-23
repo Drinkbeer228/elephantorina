@@ -1,0 +1,834 @@
+/* ── Переключатель режима Пути (Обычный Путь / Карта мира) ── */
+.path-mode-switch{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  padding:3px;
+  border-radius:12px;
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.22);
+  flex:none;
+}
+.path-mode-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:30px;
+  padding:4px 9px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:rgba(255,255,255,.88);
+  font-size:11px;
+  font-weight:800;
+  line-height:1.1;
+  white-space:nowrap;
+  transition:background-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.path-mode-btn:hover:not(.on){
+  background:rgba(255,255,255,.12);
+  color:#fff;
+}
+.path-mode-btn.on{
+  background:#fff;
+  color:var(--section-accent,var(--unit,var(--green-d)));
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.path-mode-lbl-full{display:none}
+.path-mode-lbl-short{display:inline}
+.banner-guide-lbl{display:none}
+@media(min-width:460px){
+  .path-mode-lbl-full{display:inline}
+  .path-mode-lbl-short{display:none}
+  .banner-guide-lbl{display:inline}
+}
+/* В узкой 480px колонке обычного Пути оставляем компактные подписи, чтобы заголовок не сжимался */
+.banner .path-mode-lbl-full{display:none}
+.banner .path-mode-lbl-short{display:inline}
+.banner .banner-guide-lbl{display:none}
+.banner .banner-guide{min-height:36px;padding:6px 8px}
+
+/* В режиме Карты мира расширяем оболочку на весь экран десктопа */
+.shell.is-path.is-world-map{
+  max-width:none;
+  width:100%;
+  box-shadow:none;
+}
+.shell.is-path.is-world-map .content.path-flush{
+  max-width:none;
+  width:100%;
+  padding:0;
+}
+.shell.is-path.is-world-map .tabbar{
+  max-width:min(480px,calc(100% - 24px));
+}
+
+/* ── Переменные палитры Карты мира (светлая / тёмная темы) ── */
+.wm-root{
+  --wm-outline:#2d3c42;
+  --wm-shadow:rgba(36,52,32,.22);
+  --wm-savanna-1:#ebd59e;
+  --wm-savanna-2:#dcbf80;
+  --wm-savanna-3:#cfb06f;
+  --wm-jungle-1:#79b26b;
+  --wm-jungle-2:#5e9959;
+  --wm-meadow:#98ca6f;
+  --wm-meadow-soft:rgba(132,196,92,.48);
+  --wm-shore:#f0deb0;
+  --wm-shore-d:#d8bd84;
+  --wm-water-deep:#2d84ad;
+  --wm-water-mid:#46a7d1;
+  --wm-water-shallow:#79cce3;
+  --wm-water-foam:rgba(240,252,255,.78);
+  --wm-mud:#8b694f;
+  --wm-mud-rim:#b6936a;
+  --wm-mud-ele:#856f5d;
+  --wm-mud-ele-d:#665344;
+  --wm-ele:#98a8b2;
+  --wm-ele-d:#778894;
+  --wm-bark:#855e42;
+  --wm-baobab-bark:#a98160;
+  --wm-dry-bark:#9d7d5e;
+  --wm-dry-bush:#b58c4d;
+  --wm-foliage:#61ac4d;
+  --wm-foliage-d:#45883e;
+  --wm-foliage-hi:#87cf61;
+  --wm-stone:#939ea6;
+  --wm-stone-d:#77828b;
+  --wm-terracotta:#c98856;
+  --wm-footprint:#9d7c49;
+  --wm-tent:#e4d7b7;
+  --wm-tent-d:#c7b793;
+  --wm-tent-door:#4b4032;
+  --wm-lantern:rgba(255,214,102,.28);
+  --wm-trail:#c29e65;
+  --wm-trail-dash:#8f6d3f;
+  --wm-drybed-cracked:#b99664;
+  --wm-sign-bg:rgba(255,252,244,.94);
+  --wm-sign-ink:#24333a;
+  --wm-sign-mut:#5d6c73;
+  --wm-sign-border:rgba(66,84,90,.24);
+  --wm-hud-bg:rgba(255,252,246,.88);
+  --wm-hud-ink:#1e293b;
+  --wm-hud-line:rgba(15,23,42,.12);
+  --wm-course-bg:rgba(40,68,52,.88);
+
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  background:var(--wm-savanna-2);
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+}
+
+[data-theme="dark"] .wm-root{
+  --wm-outline:#172228;
+  --wm-shadow:rgba(4,10,16,.44);
+  --wm-savanna-1:#2e3834;
+  --wm-savanna-2:#252f2f;
+  --wm-savanna-3:#1e2729;
+  --wm-jungle-1:#223e34;
+  --wm-jungle-2:#19312b;
+  --wm-meadow:#2c5640;
+  --wm-meadow-soft:rgba(48,108,76,.45);
+  --wm-shore:#4e4a3d;
+  --wm-shore-d:#3b372e;
+  --wm-water-deep:#123e57;
+  --wm-water-mid:#1d5e7e;
+  --wm-water-shallow:#2d7d9c;
+  --wm-water-foam:rgba(182,232,248,.48);
+  --wm-mud:#4a392d;
+  --wm-mud-rim:#5c4838;
+  --wm-mud-ele:#5f5146;
+  --wm-mud-ele-d:#483c34;
+  --wm-ele:#748692;
+  --wm-ele-d:#596b78;
+  --wm-bark:#5c4332;
+  --wm-baobab-bark:#6d5542;
+  --wm-dry-bark:#655343;
+  --wm-dry-bush:#745e3b;
+  --wm-foliage:#366d46;
+  --wm-foliage-d:#265136;
+  --wm-foliage-hi:#4b8f59;
+  --wm-stone:#5d6c75;
+  --wm-stone-d:#49565e;
+  --wm-terracotta:#7b5239;
+  --wm-footprint:#5a4a33;
+  --wm-tent:#8d816a;
+  --wm-tent-d:#6e6452;
+  --wm-tent-door:#26211c;
+  --wm-lantern:rgba(255,196,76,.72);
+  --wm-trail:#5d4f38;
+  --wm-trail-dash:#8b7553;
+  --wm-drybed-cracked:#524432;
+  --wm-sign-bg:rgba(25,36,44,.94);
+  --wm-sign-ink:#eef4f8;
+  --wm-sign-mut:#9eb2c0;
+  --wm-sign-border:rgba(148,184,204,.28);
+  --wm-hud-bg:rgba(20,30,38,.88);
+  --wm-hud-ink:#f1f5f9;
+  --wm-hud-line:rgba(255,255,255,.12);
+  --wm-course-bg:rgba(26,56,48,.92);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .wm-root{
+    --wm-outline:#172228;
+    --wm-shadow:rgba(4,10,16,.44);
+    --wm-savanna-1:#2e3834;
+    --wm-savanna-2:#252f2f;
+    --wm-savanna-3:#1e2729;
+    --wm-jungle-1:#223e34;
+    --wm-jungle-2:#19312b;
+    --wm-meadow:#2c5640;
+    --wm-meadow-soft:rgba(48,108,76,.45);
+    --wm-shore:#4e4a3d;
+    --wm-shore-d:#3b372e;
+    --wm-water-deep:#123e57;
+    --wm-water-mid:#1d5e7e;
+    --wm-water-shallow:#2d7d9c;
+    --wm-water-foam:rgba(182,232,248,.48);
+    --wm-mud:#4a392d;
+    --wm-mud-rim:#5c4838;
+    --wm-mud-ele:#5f5146;
+    --wm-mud-ele-d:#483c34;
+    --wm-ele:#748692;
+    --wm-ele-d:#596b78;
+    --wm-bark:#5c4332;
+    --wm-baobab-bark:#6d5542;
+    --wm-dry-bark:#655343;
+    --wm-dry-bush:#745e3b;
+    --wm-foliage:#366d46;
+    --wm-foliage-d:#265136;
+    --wm-foliage-hi:#4b8f59;
+    --wm-stone:#5d6c75;
+    --wm-stone-d:#49565e;
+    --wm-terracotta:#7b5239;
+    --wm-footprint:#5a4a33;
+    --wm-tent:#8d816a;
+    --wm-tent-d:#6e6452;
+    --wm-tent-door:#26211c;
+    --wm-lantern:rgba(255,196,76,.72);
+    --wm-trail:#5d4f38;
+    --wm-trail-dash:#8b7553;
+    --wm-drybed-cracked:#524432;
+    --wm-sign-bg:rgba(25,36,44,.94);
+    --wm-sign-ink:#eef4f8;
+    --wm-sign-mut:#9eb2c0;
+    --wm-sign-border:rgba(148,184,204,.28);
+    --wm-hud-bg:rgba(20,30,38,.88);
+    --wm-hud-ink:#f1f5f9;
+    --wm-hud-line:rgba(255,255,255,.12);
+    --wm-course-bg:rgba(26,56,48,.92);
+  }
+}
+
+/* ── Плавающая верхняя панель Карты мира ── */
+.wm-topbar{
+  position:absolute;
+  top:calc(10px + env(safe-area-inset-top));
+  left:12px;
+  right:12px;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+}
+.wm-topbar-in{
+  pointer-events:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  max-width:960px;
+  min-height:56px;
+  padding:8px 12px 8px 14px;
+  border-radius:18px;
+  background:color-mix(in srgb,var(--wm-course-bg) 90%,transparent);
+  backdrop-filter:blur(12px) saturate(1.15);
+  -webkit-backdrop-filter:blur(12px) saturate(1.15);
+  border:1.5px solid rgba(255,255,255,.2);
+  box-shadow:0 10px 28px rgba(0,0,0,.22);
+  color:#fff;
+}
+.wm-top-copy{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  flex:1;
+}
+.wm-top-title{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:15px;
+  font-weight:800;
+  line-height:1.15;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.wm-top-sub{
+  font-size:11px;
+  font-weight:700;
+  opacity:.86;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.wm-top-badge{
+  display:none;
+  align-items:center;
+  gap:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.14);
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.wm-vital-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#5eead4;
+  box-shadow:0 0 8px rgba(94,234,212,.8);
+}
+@media(min-width:720px){
+  .wm-top-badge{display:inline-flex}
+}
+
+/* ── Область камеры и трансформируемый мир ── */
+.wm-viewport{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  cursor:grab;
+  touch-action:none;
+}
+.wm-viewport:active{
+  cursor:grabbing;
+}
+.wm-stage{
+  position:absolute;
+  top:0;
+  left:0;
+  transform-origin:0 0;
+  will-change:transform;
+  opacity:0;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 24px 68px rgba(15,23,42,.22),0 0 0 4px rgba(255,255,255,.18);
+  transition:opacity .25s ease;
+}
+.wm-stage.is-ready{
+  opacity:1;
+}
+.wm-stage.is-animating{
+  transition:transform .42s cubic-bezier(0.22, 0.85, 0.3, 1), opacity .25s ease;
+}
+.wm-svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+/* ── Вода, течения, брызги, мягкое дыхание мира ── */
+@keyframes wm-water-flow{
+  from{stroke-dashoffset:0}
+  to{stroke-dashoffset:-64}
+}
+@keyframes wm-ripple-pulse{
+  0%,100%{opacity:.45;transform:scale(.95)}
+  50%{opacity:.85;transform:scale(1.06)}
+}
+@keyframes wm-sway{
+  0%,100%{transform:rotate(-2.2deg)}
+  50%{transform:rotate(2.2deg)}
+}
+@keyframes wm-bird-drift{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+@keyframes wm-butterfly-flit{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(8px,-6px) scale(.92,1.05)}
+  66%{transform:translate(-5px,-10px) scale(1.05,.92)}
+}
+@keyframes wm-spray-pulse{
+  0%,100%{opacity:.7;transform:translateY(0)}
+  50%{opacity:1;transform:translateY(-2px)}
+}
+@keyframes wm-node-ring{
+  0%{transform:scale(.95);opacity:.85}
+  70%{transform:scale(1.36);opacity:0}
+  100%{transform:scale(1.36);opacity:0}
+}
+@keyframes wm-bloom-ring{
+  0%{transform:scale(.5);opacity:.95;border-width:6px}
+  100%{transform:scale(2.4);opacity:0;border-width:1px}
+}
+@keyframes wm-lantern{
+  0%,100%{opacity:.55}
+  50%{opacity:.95}
+}
+
+.wm-river-flow{
+  stroke-dasharray:18 14;
+  animation:wm-water-flow 3.6s linear infinite;
+}
+.wm-canal-flow{
+  stroke-dasharray:12 12;
+  animation:wm-water-flow 3.1s linear infinite;
+}
+.wm-waterfall-foam{
+  stroke-dasharray:8 8;
+  animation:wm-water-flow 1.4s linear infinite;
+}
+.wm-ripple{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:wm-ripple-pulse 4.2s ease-in-out infinite;
+}
+.wm-sway{
+  animation:wm-sway var(--wm-sway-dur,6.5s) ease-in-out var(--wm-sway-delay,0s) infinite;
+}
+.wm-bird{
+  animation:wm-bird-drift var(--wm-sway-dur,5.2s) ease-in-out var(--wm-sway-delay,0s) infinite;
+}
+.wm-butterfly{
+  animation:wm-butterfly-flit var(--wm-sway-dur,4.8s) ease-in-out var(--wm-sway-delay,0s) infinite;
+}
+.wm-spray{
+  animation:wm-spray-pulse 2.2s ease-in-out infinite;
+}
+.wm-lantern-glow{
+  animation:wm-lantern 3.4s ease-in-out infinite;
+}
+
+/* ── Заголовки курсов и ветвей внутри мира ── */
+.wm-region-banner{
+  position:absolute;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 18px;
+  border-radius:16px;
+  background:var(--wm-course-bg);
+  color:#fff;
+  border:2px solid rgba(255,255,255,.26);
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+  pointer-events:none;
+  white-space:nowrap;
+}
+.wm-region-kicker{
+  font-size:10.5px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  opacity:.82;
+}
+.wm-region-title{
+  font-family:'Source Serif 4 Variable',Georgia,serif;
+  font-size:19px;
+  font-weight:700;
+  line-height:1.1;
+}
+.wm-region-prog{
+  font-size:12px;
+  font-weight:800;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.16);
+}
+
+.wm-branch-sign{
+  position:absolute;
+  z-index:3;
+  transform:translateY(-50%);
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  max-width:310px;
+  padding:4px 10px 4px 8px;
+  border-radius:12px;
+  background:var(--wm-sign-bg);
+  color:var(--wm-sign-ink);
+  border:1.5px solid var(--wm-sign-border);
+  box-shadow:0 4px 12px rgba(0,0,0,.14);
+  font-size:11.5px;
+  line-height:1.2;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:transform .12s ease,border-color .15s ease;
+}
+.wm-branch-sign.align-center{
+  transform:translate(-50%,-50%);
+}
+.wm-branch-sign:hover{
+  border-color:var(--branch-accent,var(--green));
+}
+.wm-branch-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--branch-accent,var(--green));
+  flex:none;
+}
+.wm-branch-title{
+  font-weight:800;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.wm-branch-count{
+  font-size:10.5px;
+  font-weight:800;
+  color:var(--wm-sign-mut);
+  font-variant-numeric:tabular-nums;
+  flex:none;
+}
+.wm-branch-sign.is-complete .wm-branch-count{
+  color:var(--green2);
+}
+
+/* ── Игровые узлы уроков и повторения ── */
+.wm-node-wrap{
+  position:absolute;
+  z-index:5;
+  width:60px;
+  height:60px;
+  margin-left:-30px;
+  margin-top:-30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.wm-node-wrap.is-cur{z-index:8}
+.wm-node-wrap.is-open{z-index:11}
+
+.wm-node-btn{
+  --nc:var(--branch-accent,var(--green));
+  --nd:color-mix(in srgb,var(--nc) 68%,#000);
+  position:relative;
+  width:52px;
+  height:48px;
+  border:2.5px solid #fff;
+  border-radius:50%;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.32) 0 36%,transparent 36% 100%),
+    var(--nc);
+  color:#fff;
+  box-shadow:
+    0 5px 0 var(--nd),
+    0 9px 14px rgba(15,23,42,.26);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .1s ease,box-shadow .1s ease;
+}
+.wm-node-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:
+    0 7px 0 var(--nd),
+    0 12px 18px rgba(15,23,42,.28);
+}
+.wm-node-btn:active{
+  transform:translateY(3px);
+  box-shadow:
+    0 2px 0 var(--nd),
+    0 4px 8px rgba(15,23,42,.22);
+}
+.wm-node-btn.is-done{
+  --nc:#2bb673;
+  --nd:#1a7a4b;
+}
+.wm-node-btn.is-review{
+  --nc:#f5b800;
+  --nd:#b87e00;
+  color:#5b3500;
+}
+.wm-node-btn.is-todo{
+  --nc:color-mix(in srgb,var(--branch-accent,var(--green)) 78%,#7c8b96);
+  --nd:color-mix(in srgb,var(--nc) 64%,#000);
+}
+.wm-node-btn.is-cur{
+  --nc:#2bb673;
+  --nd:#167a48;
+  width:58px;
+  height:54px;
+  box-shadow:
+    0 0 0 4px rgba(255,255,255,.78),
+    0 6px 0 var(--nd),
+    0 14px 22px rgba(15,23,42,.3);
+}
+.wm-node-btn.is-selected{
+  box-shadow:
+    0 0 0 4px var(--blue),
+    0 6px 0 var(--nd),
+    0 14px 22px rgba(15,23,42,.32);
+}
+
+.wm-cur-ring{
+  position:absolute;
+  inset:-10px;
+  border-radius:50%;
+  border:3px solid #fef08a;
+  pointer-events:none;
+  animation:wm-node-ring 2.1s ease-out infinite;
+}
+.wm-bloom{
+  position:absolute;
+  inset:-6px;
+  border-radius:50%;
+  border:5px solid #4ade80;
+  pointer-events:none;
+  animation:wm-bloom-ring 1.3s ease-out forwards;
+}
+.wm-cur-bubble{
+  position:absolute;
+  bottom:calc(100% + 6px);
+  left:50%;
+  transform:translateX(-50%);
+  padding:3px 9px;
+  border-radius:9px;
+  background:#fff;
+  color:#197a4b;
+  border:2px solid var(--wm-outline);
+  font-size:10.5px;
+  font-weight:900;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  box-shadow:0 4px 10px rgba(0,0,0,.18);
+  pointer-events:none;
+}
+.wm-bolus-slot{
+  position:absolute;
+  left:-44px;
+  top:-14px;
+  pointer-events:none;
+  transform:scale(.82);
+  transform-origin:center bottom;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.22));
+}
+.wm-node-stars{
+  position:absolute;
+  bottom:-13px;
+  left:50%;
+  transform:translateX(-50%);
+  display:inline-flex;
+  gap:1px;
+  padding:1px 4px;
+  border-radius:999px;
+  background:rgba(15,23,42,.62);
+  pointer-events:none;
+}
+.wm-node-stars .on{color:#fbbf24}
+.wm-node-stars .off{color:rgba(255,255,255,.35)}
+
+/* ── Плавающие кнопки камеры ── */
+.wm-hud-controls{
+  position:fixed;
+  right:14px;
+  bottom:calc(98px + env(safe-area-inset-bottom));
+  z-index:22;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:8px;
+}
+.wm-hud-group{
+  display:flex;
+  flex-direction:column;
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--wm-hud-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1.5px solid var(--wm-hud-line);
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.wm-hud-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:44px;
+  min-height:42px;
+  padding:0 10px;
+  border:0;
+  background:transparent;
+  color:var(--wm-hud-ink);
+  font-size:16px;
+  font-weight:800;
+  transition:background-color .14s ease;
+}
+.wm-hud-group .wm-hud-btn + .wm-hud-btn{
+  border-top:1px solid var(--wm-hud-line);
+}
+.wm-hud-btn:hover{
+  background:color-mix(in srgb,var(--blue) 12%,transparent);
+}
+.wm-hud-recenter{
+  border-radius:14px;
+  padding:0 14px;
+  min-height:44px;
+  font-size:13px;
+  background:var(--green);
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,.28);
+  border-bottom:4px solid var(--green-d);
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+}
+.wm-hud-recenter:hover{
+  background:var(--green2);
+}
+.wm-hud-recenter:active{
+  transform:translateY(2px);
+  border-bottom-width:2px;
+}
+
+.wm-hint-pill{
+  position:fixed;
+  left:14px;
+  bottom:calc(98px + env(safe-area-inset-bottom));
+  z-index:18;
+  display:none;
+  padding:6px 12px;
+  border-radius:999px;
+  background:var(--wm-hud-bg);
+  color:var(--mut);
+  border:1px solid var(--wm-hud-line);
+  font-size:12px;
+  font-weight:600;
+  backdrop-filter:blur(10px);
+  pointer-events:none;
+  transition:opacity .15s ease;
+}
+.wm-root[data-has-popover="1"] .wm-hint-pill{
+  opacity:0;
+  pointer-events:none;
+}
+@media(min-width:760px){
+  .wm-hint-pill{display:inline-flex}
+}
+
+/* ── Карточка выбранного урока (поповер / нижняя панель на мобильном) ── */
+.wm-pop{
+  position:fixed;
+  left:12px;
+  right:12px;
+  bottom:calc(96px + env(safe-area-inset-bottom));
+  z-index:30;
+  max-width:380px;
+  margin:0 auto;
+  padding:16px 18px;
+  border-radius:20px;
+  background:var(--surface);
+  color:var(--ink);
+  border:2px solid var(--line);
+  border-top:5px solid var(--pop-accent,var(--green));
+  box-shadow:0 16px 40px rgba(0,0,0,.28);
+  animation:wm-pop-in .18s ease-out both;
+}
+@media(min-width:760px){
+  .wm-pop{
+    left:16px;
+    right:auto;
+    bottom:calc(96px + env(safe-area-inset-bottom));
+    width:360px;
+    margin:0;
+  }
+}
+@keyframes wm-pop-in{
+  from{opacity:0;transform:translateY(10px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.wm-pop-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.wm-pop-kicker{
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--pop-accent,var(--green2));
+}
+.wm-pop-title{
+  margin:2px 0 4px;
+  font-family:'Source Serif 4 Variable',Georgia,serif;
+  font-size:19px;
+  font-weight:700;
+  line-height:1.25;
+}
+.wm-pop-close{
+  flex:none;
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--surface2);
+  color:var(--mut);
+  font-size:18px;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.wm-pop-close:hover{
+  color:var(--ink);
+  border-color:var(--blue);
+}
+.wm-pop-sub{
+  margin:2px 0 14px;
+  font-size:13.5px;
+  color:var(--mut);
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.wm-pop-actions{
+  display:flex;
+  gap:8px;
+}
+.wm-pop-actions .btn{
+  flex:1;
+  text-align:center;
+  padding:11px 14px;
+  font-size:13.5px;
+}
+.wm-pop-actions .btn.alt{
+  flex:0 0 auto;
+}
+
+/* ── Доступность: prefers-reduced-motion ── */
+@media(prefers-reduced-motion:reduce){
+  .wm-river-flow,
+  .wm-canal-flow,
+  .wm-waterfall-foam,
+  .wm-ripple,
+  .wm-sway,
+  .wm-bird,
+  .wm-butterfly,
+  .wm-spray,
+  .wm-lantern-glow,
+  .wm-cur-ring,
+  .wm-bloom,
+  .wm-pop{
+    animation:none !important;
+  }
+  .wm-stage.is-animating{
+    transition:none !important;
+  }
+}

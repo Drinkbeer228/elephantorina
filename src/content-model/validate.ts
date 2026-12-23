@@ -172,7 +172,24 @@ export function validateContent(set: ContentSet): Finding[] {
         const lw = `${cw}/${l.id}`;
         claim(l.id, lw);
         unknownKeys(l, KEYS.lesson, lw, out);
-        if ((l.intro_cards?.length ?? 0) > 0 && !(l.source_ids?.length)) out.push(f((l.review ?? c.review).status === 'verified' ? 'error' : 'warning', 'lesson_cards_no_source', lw, 'у вводных карточек не указаны источники'));
+        const lessonStatus = (l.review ?? c.review).status;
+        const isLessonOrigin = l.origin === 'notebooklm' || l.origin === 'legacy';
+        const isLegacyObjOrigin =
+          typeof l.origin === 'object' &&
+          l.origin !== null &&
+          !Array.isArray(l.origin) &&
+          typeof (l.origin as { kind?: unknown }).kind === 'string' &&
+          typeof (l.origin as { ref?: unknown }).ref === 'string';
+        if (lessonStatus === 'verified') {
+          if (l.origin === undefined) {
+            out.push(f('error', 'lesson_origin_missing', lw, 'у опубликованного урока не указано поле origin ("notebooklm" или "legacy")'));
+          } else if (!isLessonOrigin) {
+            out.push(f('error', 'lesson_origin_invalid', lw, 'поле origin опубликованного урока должно быть "notebooklm" или "legacy"'));
+          }
+        } else if (l.origin !== undefined && !isLessonOrigin && !isLegacyObjOrigin) {
+          out.push(f('error', 'lesson_origin_invalid', lw, 'поле origin урока должно быть "notebooklm" или "legacy"'));
+        }
+        if ((l.intro_cards?.length ?? 0) > 0 && !(l.source_ids?.length)) out.push(f(lessonStatus === 'verified' ? 'error' : 'warning', 'lesson_cards_no_source', lw, 'у вводных карточек не указаны источники'));
         for (const sid of l.source_ids ?? []) {
           if (!sourceIds.has(sid)) out.push(f('error', 'source_missing', lw, `источника «${sid}» нет`));
           else if (c.review.status === 'verified' && !c.sources.some((x) => x.source_id === sid)) out.push(f('error', 'lesson_source_not_in_course', lw, `источника «${sid}» нет в списке источников курса`));

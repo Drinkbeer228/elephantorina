@@ -40,7 +40,7 @@ export function setLang(l: Lang): void {
   apply();
   subs.forEach((s) => s());
 }
-export const useLang = (): Lang => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, getLang);
+export const useLang = (): Lang => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, getLang, getLang);
 
 type Params = Record<string, string | number>;
 const fill = (s: string, p?: Params) => (p ? s.replace(/\{(\w+)\}/g, (_, k: string) => String(p[k] ?? `{${k}}`)) : s);

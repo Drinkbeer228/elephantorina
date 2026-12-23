@@ -25,6 +25,7 @@ import {
   type JungleUnitBand,
 } from './jungleLayout';
 import { JungleScene } from './JungleScene';
+import { FarRidges } from './FarRidges.tsx';
 import {
   buildSproutSchedule,
   computeNewlyUnlockedNodeIds,
@@ -49,13 +50,19 @@ import { THEMES, setTheme, useTheme, type Theme } from './theme';
 import { ErrorBox, LangSwitch, Loading, Page, StatusBadge, TransBadge } from './ui';
 
 import {
+  applyFirstSectionVisualPreview,
   buildUnifiedPath,
+  computeFirstSectionSeason,
+  isFirstSectionPreviewEnabled,
   mergeAdjacentBiomeBands,
+  parseSeasonPreviewParam,
   resolveThemeImageUrl,
   type UnifiedNodeInfo,
   type UnifiedPathBand,
   type UnifiedUnitEntry,
 } from './unifiedPath';
+import { setPathMode, usePathMode } from './pathMode';
+import { PathModeToggle, WorldMapView } from './WorldMap';
 
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
@@ -341,6 +348,8 @@ function renderPathNode({
 /** Биомная полоса (саванна или джунгли): река, берега, мосты/брод, декор и плавный переход к следующему биому. */
 function BiomeBandView({
   band,
+  savannaSeason,
+  savannaSeasonRealDone,
   isFirstBand,
   isLastBand,
   p,
@@ -357,7 +366,7 @@ function BiomeBandView({
   bolusMoverRef,
   sprouting,
   seenOnEnter,
-}: SharedBandProps) {
+}: SharedBandProps & { savannaSeason?: number; savannaSeasonRealDone?: Readonly<Record<string, boolean>> }) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const biome = band.biome!;
   const hasTransition = Boolean(band.nextBiome && band.nextBiome !== biome);
@@ -581,6 +590,9 @@ function BiomeBandView({
         biome={biome}
         nextBiome={hasTransition ? band.nextBiome! : null}
         transitionHeight={transitionHeight}
+        savannaSeason={biome === 'savanna' ? savannaSeason : undefined}
+        savannaSeasonRealDone={biome === 'savanna' ? savannaSeasonRealDone : undefined}
+        savannaSeasonActiveId={biome === 'savanna' && savannaSeasonRealDone ? currentLessonId : undefined}
         nodes={metrics.nodes}
         seps={metrics.seps}
         units={metrics.units}
@@ -592,6 +604,7 @@ function BiomeBandView({
         naturalHeadwater={isFirstBand}
         terminusY={isLastBand && !hasTransition ? metrics.riverTerminusY : undefined}
       />
+      <FarRidges biome={biome} />
       {crossTrailSegments.length > 0 && (
         <svg
           className="path-cross-trail"
@@ -787,6 +800,7 @@ function NeutralBandView({
           style={{ backgroundImage: `url("${bgImageUrl}")` }}
         />
       )}
+      <FarRidges biome="neutral" />
       <header className="section-landmark neutral-section-head" data-section-slug={firstEntry.course.slug} style={{ ['--unit' as string]: band.theme?.accent ?? unitColor(firstEntry.courseIndex, 0) }}>
         <span className="section-landmark-kicker">{t('modules.n', { n: firstEntry.courseIndex + 1 })}</span>
         <h2 className="section-landmark-title" {...(lang !== 'ru' && !firstCourseMeta.translated ? { lang: 'ru' } : {})}>
@@ -908,6 +922,7 @@ function NeutralBandView({
 export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const { t, lang } = useT();
   const p = useProgress();
+  const pathMode = usePathMode();
   const man = useAsync(loadManifest, []);
 
   const allSlugsKey = man.state === 'ready' ? man.value.courses.map((c) => c.slug).join('|') : '';
@@ -937,9 +952,40 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   useEffect(() => { if (open) window.setTimeout(() => document.getElementById(`pop-${open}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 30); }, [open]);
 
+  const [urlQuery, setUrlQuery] = useState(() =>
+    typeof window === 'undefined' ? '' : `${window.location.search}${window.location.hash}`,
+  );
+  useEffect(() => {
+    const sync = () => setUrlQuery(`${window.location.search}${window.location.hash}`);
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
+  }, []);
+  const previewFirstSection = isFirstSectionPreviewEnabled(urlQuery);
+
   const readyCourses = man.state === 'ready' && allCourses.state === 'ready' ? allCourses.value : [];
   const model = useMemo(() => buildUnifiedPath(readyCourses, p), [readyCourses, p]);
-  const bands = useMemo(() => mergeAdjacentBiomeBands(model.bands), [model.bands]);
+  const seasonPreviewOverride = parseSeasonPreviewParam(urlQuery);
+  const firstSectionSeason = useMemo(
+    () => computeFirstSectionSeason(model, urlQuery),
+    [model, urlQuery],
+  );
+  const firstSectionRealDone = useMemo<Readonly<Record<string, boolean>> | undefined>(() => {
+    if (seasonPreviewOverride !== undefined) return undefined;
+    const first = model.entries.find((e) => e.globalUnitIndex === 0);
+    if (!first) return undefined;
+    const map: Record<string, boolean> = {};
+    for (const n of first.nodes) map[n.id] = n.done;
+    return map;
+  }, [model, seasonPreviewOverride]);
+  const visualModel = useMemo(
+    () => applyFirstSectionVisualPreview(model, previewFirstSection),
+    [model, previewFirstSection],
+  );
+  const bands = useMemo(() => mergeAdjacentBiomeBands(visualModel.bands), [visualModel.bands]);
   const overlays = allOverlays.state === 'ready' ? allOverlays.value : {};
   const langManifest = lm.state === 'ready' ? lm.value : null;
 
@@ -1012,7 +1058,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
 
   useLayoutEffect(() => {
     const root = document.documentElement;
-    if (activeColor) {
+    if (pathMode === 'classic' && activeColor) {
       root.style.setProperty('--section-accent', activeColor);
       root.dataset.sectionAccent = '1';
     } else {
@@ -1023,7 +1069,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       root.style.removeProperty('--section-accent');
       delete root.dataset.sectionAccent;
     };
-  }, [activeColor]);
+  }, [activeColor, pathMode]);
 
   const bolusPlacement = useMemo(() => getBolusPlacement(model.nodes), [model.nodes]);
   const currentLessonId = useMemo(() => getCurrentLessonId(model.nodes), [model.nodes]);
@@ -1194,6 +1240,23 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   if (allCourses.state === 'error') return <Page><ErrorBox message={allCourses.message} /></Page>;
   if (!activeEntry) return <Page><div className="state">{t('path.end')}</div></Page>;
 
+  if (pathMode === 'world-map') {
+    return (
+      <WorldMapView
+        model={visualModel}
+        realModel={model}
+        progress={p}
+        overlays={overlays}
+        langManifest={langManifest}
+        currentLessonId={currentLessonId}
+        pathMode={pathMode}
+        onChangeMode={setPathMode}
+        focusUnitId={unit}
+        focusCourseSlug={slug}
+      />
+    );
+  }
+
   const activeOv = overlays[activeEntry.course.slug] ?? null;
   const activeUt = locUnitTitle(activeEntry.unit, activeOv);
   const activeCourseMeta = locCourseMeta(activeEntry.course, langManifest);
@@ -1214,9 +1277,10 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             <IconChevronDown size={16} />
           </button>
           <div className="banner-actions">
-            <a className="banner-guide" href={href.guide(activeEntry.course.slug, activeEntry.unit.id)}>
+            <PathModeToggle mode={pathMode} onChange={setPathMode} />
+            <a className="banner-guide" href={href.guide(activeEntry.course.slug, activeEntry.unit.id)} title={t('path.guidebook')} aria-label={t('path.guidebook')}>
               <IconGuidebook size={18} />
-              <span>{t('path.guidebook')}</span>
+              <span className="banner-guide-lbl">{t('path.guidebook')}</span>
             </a>
           </div>
         </div>
@@ -1249,8 +1313,16 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           sprouting,
           seenOnEnter,
         };
+        const hasFirstSection = band.entries.some((e) => e.globalUnitIndex === 0);
         return band.kind === 'biome'
-          ? <BiomeBandView key={band.key} {...shared} />
+          ? (
+              <BiomeBandView
+                key={band.key}
+                {...shared}
+                savannaSeason={hasFirstSection ? firstSectionSeason : undefined}
+                savannaSeasonRealDone={hasFirstSection ? firstSectionRealDone : undefined}
+              />
+            )
           : <NeutralBandView key={band.key} {...shared} />;
       })}
     </div>
@@ -1385,8 +1457,8 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
                         <article key={ci} className="guide-note">
                           <h4>{card.heading}</h4>
                           <Markup text={card.body} />
-                          {card.images && (
-                            <>
+                          {card.images && card.images.length > 0 && (
+                            <div className="cardpics-wrap">
                               <div className="cardpics">
                                 {card.images.map((pic) => (
                                   <figure key={pic.file}>
@@ -1395,8 +1467,8 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
                                   </figure>
                                 ))}
                               </div>
-                              <p className="mut small">{t('lesson.aiDrawings')}</p>
-                            </>
+                              <p className="cardpics-note">{t('lesson.aiDrawings')}</p>
+                            </div>
                           )}
                         </article>
                       ))}

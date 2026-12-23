@@ -316,6 +316,82 @@
     {
       "source_id": "src:conservation/nyumba-2020-mara",
       "role": "required"
+    },
+    {
+      "source_id": "src:evolution/pecnerova-2026-connectivity",
+      "role": "required"
+    },
+    {
+      "source_id": "src:gravett-2017",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ethology/holdgate-2016-zoo-recumbence",
+      "role": "required"
+    },
+    {
+      "source_id": "src:plotnik-2011",
+      "role": "required"
+    },
+    {
+      "source_id": "src:cognition/li-2021-cooperation-competition",
+      "role": "required"
+    },
+    {
+      "source_id": "src:cognition/smet-byrne-2013-pointing",
+      "role": "required"
+    },
+    {
+      "source_id": "src:cognition/plotnik-2013-visual-cues",
+      "role": "required"
+    },
+    {
+      "source_id": "src:cognition/jim-2021-reputation",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ecology/ong-2023-ecological-filters",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ecology/campos-arceiz-2011-dispersal",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ecology/mcconkey-2018-platymitra",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ecology/thapa-2019-nepal-churia",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ecology/anoop-2023-wayanad-hec",
+      "role": "required"
+    },
+    {
+      "source_id": "src:fernando-2003",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ecology/alfred-2012-borneo-homerange",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ecology/othman-2022-sabah-oilpalm",
+      "role": "required"
+    },
+    {
+      "source_id": "src:ecology/wong-2021-malaysia-planning",
+      "role": "required"
+    },
+    {
+      "source_id": "src:guide/gfas-2019-sanctuaries",
+      "role": "required"
+    },
+    {
+      "source_id": "src:guide/ehrg-2004",
+      "role": "required"
     }
   ],
   "review": {

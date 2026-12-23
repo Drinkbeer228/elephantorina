@@ -2,6 +2,25 @@ import type { CSSProperties } from 'react';
 import type { BankProp, RiverCrossing, RiverFeature } from './jungleLayout';
 import { computeSavannaPropVitality, type SavannaSprout, type SavannaTuft } from './savannaLife';
 
+/** Deterministic per-plant sway timing so neighboring trees and tufts never swing in lockstep. */
+function savannaSwayVars(x: number, y: number, baseDur = 6.0, span = 3.2): CSSProperties {
+  const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+  const r = s - Math.floor(s);
+  const s2 = Math.sin(x * 39.346 + y * 11.135) * 24634.6345;
+  const r2 = s2 - Math.floor(s2);
+  const dur = Math.round((baseDur + r * span) * 10) / 10;
+  const delay = Math.round(r2 * dur * 10) / 10;
+  return {
+    '--jf-sway-dur': `${dur}s`,
+    '--jf-sway-delay': `-${delay}s`,
+  } as CSSProperties;
+}
+
+function savannaShouldSway(x: number, y: number, chance = 0.34): boolean {
+  const s = Math.sin(x * 47.17 + y * 91.37) * 19381.13;
+  return s - Math.floor(s) < chance;
+}
+
 /** Stepping-stone ford across the savanna creek strictly where the trail switches banks (no log decks on sand). */
 export function StoneFordCrossing({
   crossing,
@@ -88,40 +107,50 @@ export function SavannaLifeTuft({ tuft }: { tuft: SavannaTuft }) {
         ? 'sf-life-flower amber'
         : 'sf-life-flower cream';
 
+  const tuftSways = savannaShouldSway(tuft.x, tuft.y, 0.32);
+  const swayStyle: CSSProperties | undefined = tuftSways
+    ? {
+        transformOrigin: '0px 3.5px',
+        ...savannaSwayVars(tuft.x, tuft.y, 5.2, 3.0),
+      }
+    : undefined;
+
   return (
     <g transform={tf} className="sf-life-tuft">
       <ellipse cx="0" cy="3.5" rx="9.5" ry="3.2" className="sf-life-tuft-shadow" />
-      {tuft.variant === 0 && (
-        <>
-          <path d="M-4 3 Q-8 -3 -11 -7 M-1 3 Q-3 -4 -4 -10 M1 3 Q1 -5 2 -11 M3 3 Q6 -4 9 -8" className="sf-life-blade-dark" />
-          <path d="M-2.5 3 Q-5 -3 -7 -8 M0 3 Q0 -4 0.5 -10 M2 3 Q5 -3 7 -7" className="sf-life-blade" />
-          {tuft.hasFlower && (
-            <>
-              <circle cx="0.6" cy="-10.2" r="1.9" className={flowerClass} />
-              <circle cx="-6.8" cy="-8" r="1.4" className="sf-life-flower cream" />
-            </>
-          )}
-        </>
-      )}
-      {tuft.variant === 1 && (
-        <>
-          <path d="M-5 3 Q-9 -2 -12 -5 M-2 3 Q-4 -4 -5 -9 M1 3 Q3 -4 5 -9 M4 3 Q8 -2 11 -5" className="sf-life-blade-dark" />
-          <path d="M-3 3 Q-6 -2 -8 -6 M0 3 Q0 -5 1 -10 M3 3 Q6 -2 8 -6" className="sf-life-blade" />
-          {tuft.hasFlower && <circle cx="1.2" cy="-10.2" r="2" className={flowerClass} />}
-        </>
-      )}
-      {tuft.variant === 2 && (
-        <>
-          <path d="M-4 3 Q-6 -3 -9 -6 M0 3 Q-1 -4 -1 -9 M2 3 Q5 -3 8 -7" className="sf-life-blade-dark" />
-          <path d="M-1.5 3 Q-3 -2 -4.5 -7 M1.5 3 Q3 -2 4.5 -7" className="sf-life-blade" />
-          {tuft.hasFlower && (
-            <>
-              <circle cx="-1" cy="-9.2" r="1.7" className={flowerClass} />
-              <circle cx="4.6" cy="-7.2" r="1.35" className="sf-life-flower cream" />
-            </>
-          )}
-        </>
-      )}
+      <g className={tuftSways ? 'jf-sway jf-sway-soft' : undefined} style={swayStyle}>
+        {tuft.variant === 0 && (
+          <>
+            <path d="M-4 3 Q-8 -3 -11 -7 M-1 3 Q-3 -4 -4 -10 M1 3 Q1 -5 2 -11 M3 3 Q6 -4 9 -8" className="sf-life-blade-dark" />
+            <path d="M-2.5 3 Q-5 -3 -7 -8 M0 3 Q0 -4 0.5 -10 M2 3 Q5 -3 7 -7" className="sf-life-blade" />
+            {tuft.hasFlower && (
+              <>
+                <circle cx="0.6" cy="-10.2" r="1.9" className={flowerClass} />
+                <circle cx="-6.8" cy="-8" r="1.4" className="sf-life-flower cream" />
+              </>
+            )}
+          </>
+        )}
+        {tuft.variant === 1 && (
+          <>
+            <path d="M-5 3 Q-9 -2 -12 -5 M-2 3 Q-4 -4 -5 -9 M1 3 Q3 -4 5 -9 M4 3 Q8 -2 11 -5" className="sf-life-blade-dark" />
+            <path d="M-3 3 Q-6 -2 -8 -6 M0 3 Q0 -5 1 -10 M3 3 Q6 -2 8 -6" className="sf-life-blade" />
+            {tuft.hasFlower && <circle cx="1.2" cy="-10.2" r="2" className={flowerClass} />}
+          </>
+        )}
+        {tuft.variant === 2 && (
+          <>
+            <path d="M-4 3 Q-6 -3 -9 -6 M0 3 Q-1 -4 -1 -9 M2 3 Q5 -3 8 -7" className="sf-life-blade-dark" />
+            <path d="M-1.5 3 Q-3 -2 -4.5 -7 M1.5 3 Q3 -2 4.5 -7" className="sf-life-blade" />
+            {tuft.hasFlower && (
+              <>
+                <circle cx="-1" cy="-9.2" r="1.7" className={flowerClass} />
+                <circle cx="4.6" cy="-7.2" r="1.35" className="sf-life-flower cream" />
+              </>
+            )}
+          </>
+        )}
+      </g>
     </g>
   );
 }
@@ -131,17 +160,26 @@ export function SavannaLifeSprout({ sprout }: { sprout: SavannaSprout }) {
   const sx = sprout.flip ? -sprout.scale : sprout.scale;
   const sy = sprout.scale;
   const tf = `translate(${sprout.x}, ${sprout.y}) scale(${sx}, ${sy})`;
+  const sproutSways = savannaShouldSway(sprout.x, sprout.y, 0.34);
+  const swayStyle: CSSProperties | undefined = sproutSways
+    ? {
+        transformOrigin: '0px 4.5px',
+        ...savannaSwayVars(sprout.x, sprout.y, 5.8, 3.2),
+      }
+    : undefined;
 
   if (sprout.kind === 'bloomClump') {
     return (
       <g transform={tf} className="sf-life-sprout">
         <ellipse cx="0" cy="5.5" rx="13" ry="3.8" className="sf-life-tuft-shadow" />
-        <path d="M-9 5 C-11 0, -6 -5, -1 -4 C3 -8, 10 -6, 11 0 C13 4, 7 6, 0 6 C-5 6, -8 6, -9 5 Z" className="sf-life-bush-dark" />
-        <path d="M-7 3 C-8 -1, -4 -4, 0 -3 C3 -6, 8 -4, 8 1 C6 4, -4 4, -7 3 Z" className="sf-life-bush-mid" />
-        <path d="M-5 4 Q-8 -3 -11 -7 M5 4 Q8 -3 11 -6 M0 4 Q0 -5 1 -10" className="sf-life-blade" />
-        <circle cx="-4" cy="-2.2" r="1.7" className="sf-life-flower cream" />
-        <circle cx="1.2" cy="-10.2" r="1.9" className="sf-life-flower gold" />
-        <circle cx="5.2" cy="-1.5" r="1.5" className="sf-life-flower cream" />
+        <g className={sproutSways ? 'jf-sway jf-sway-soft' : undefined} style={swayStyle}>
+          <path d="M-9 5 C-11 0, -6 -5, -1 -4 C3 -8, 10 -6, 11 0 C13 4, 7 6, 0 6 C-5 6, -8 6, -9 5 Z" className="sf-life-bush-dark" />
+          <path d="M-7 3 C-8 -1, -4 -4, 0 -3 C3 -6, 8 -4, 8 1 C6 4, -4 4, -7 3 Z" className="sf-life-bush-mid" />
+          <path d="M-5 4 Q-8 -3 -11 -7 M5 4 Q8 -3 11 -6 M0 4 Q0 -5 1 -10" className="sf-life-blade" />
+          <circle cx="-4" cy="-2.2" r="1.7" className="sf-life-flower cream" />
+          <circle cx="1.2" cy="-10.2" r="1.9" className="sf-life-flower gold" />
+          <circle cx="5.2" cy="-1.5" r="1.5" className="sf-life-flower cream" />
+        </g>
       </g>
     );
   }
@@ -149,16 +187,33 @@ export function SavannaLifeSprout({ sprout }: { sprout: SavannaSprout }) {
   return (
     <g transform={tf} className="sf-life-sprout">
       <ellipse cx="0" cy="5" rx="12" ry="3.5" className="sf-life-tuft-shadow" />
-      <path d="M-10 3 C-12 -2, -7 -6, -2 -5 C1 -10, 8 -9, 9 -4 C12 -4, 13 1, 10 4 C5 6, -6 6, -10 3 Z" className="sf-life-bush-dark" />
-      <path d="M-7 1 C-8 -3, -4 -6, -1 -4 C2 -8, 7 -7, 7 -2 C4 2, -4 2, -7 1 Z" className="sf-life-bush-mid" />
-      <ellipse cx="0" cy="-3.5" rx="3.4" ry="1.8" className="sf-life-bush-light" />
-      <circle cx="4.5" cy="0.5" r="1.35" className="sf-life-flower amber" />
+      <g className={sproutSways ? 'jf-sway jf-sway-soft' : undefined} style={swayStyle}>
+        <path d="M-10 3 C-12 -2, -7 -6, -2 -5 C1 -10, 8 -9, 9 -4 C12 -4, 13 1, 10 4 C5 6, -6 6, -10 3 Z" className="sf-life-bush-dark" />
+        <path d="M-7 1 C-8 -3, -4 -6, -1 -4 C2 -8, 7 -7, 7 -2 C4 2, -4 2, -7 1 Z" className="sf-life-bush-mid" />
+        <ellipse cx="0" cy="-3.5" rx="3.4" ry="1.8" className="sf-life-bush-light" />
+        <circle cx="4.5" cy="0.5" r="1.35" className="sf-life-flower amber" />
+      </g>
     </g>
   );
 }
 
+export interface SavannaPropSeasonMod {
+  canopyFullness: number;
+  canopyScale: number;
+  bloomStrength: number;
+  dryBranchOpacity?: number;
+}
+
 /** Sunlit Savanna & Sands botanical, geological & wildlife props styled after the reference screenshot. */
-export function SavannaPropArt({ prop, life }: { prop: BankProp; life?: number }) {
+export function SavannaPropArt({
+  prop,
+  life,
+  season,
+}: {
+  prop: BankProp;
+  life?: number;
+  season?: SavannaPropSeasonMod;
+}) {
   const sx = prop.flip ? -prop.scale : prop.scale;
   const sy = prop.scale;
   const tf = `translate(${prop.x}, ${prop.y}) scale(${sx}, ${sy})`;
@@ -168,15 +223,43 @@ export function SavannaPropArt({ prop, life }: { prop: BankProp; life?: number }
   const pv = hasLifeTrack ? computeSavannaPropVitality(lifeVal, prop.x, prop.y, prop.kind) : null;
   const effLife = pv ? pv.vitality : 0;
   const living = hasLifeTrack && effLife >= 0.08;
-  const lush = hasLifeTrack && effLife >= 0.52;
-  const propStyle = hasLifeTrack && pv
-    ? ({
-        '--sf-prop-life': pv.vitality,
-        '--sf-canopy-op': pv.foliageOpacity,
-        '--sf-canopy-scale': pv.foliageScale,
-        '--sf-bloom-op': pv.bloomOpacity,
-      } as CSSProperties)
-    : undefined;
+  const lush = hasLifeTrack && effLife >= 0.52 && (!season || season.bloomStrength >= 0.35);
+  const effectiveCanopyOp = pv
+    ? Math.round(pv.foliageOpacity * (season ? season.canopyFullness : 1) * 1000) / 1000
+    : season
+      ? season.canopyFullness
+      : 1;
+  const effectiveCanopyScale = pv
+    ? Math.round(pv.foliageScale * (season ? season.canopyScale : 1) * 1000) / 1000
+    : season
+      ? season.canopyScale
+      : 1;
+  const effectiveBloomOp = pv
+    ? Math.round(
+        (season
+          ? Math.max(pv.bloomOpacity * season.bloomStrength, season.bloomStrength * 0.78)
+          : pv.bloomOpacity) * 1000,
+      ) / 1000
+    : season
+      ? season.bloomStrength
+      : 0;
+  const propStyle =
+    hasLifeTrack && pv
+      ? ({
+          '--sf-prop-life': pv.vitality,
+          '--sf-canopy-op': effectiveCanopyOp,
+          '--sf-canopy-scale': effectiveCanopyScale,
+          '--sf-bloom-op': effectiveBloomOp,
+          ...(season?.dryBranchOpacity !== undefined ? { '--sf-dry-branch-op': season.dryBranchOpacity } : {}),
+        } as CSSProperties)
+      : season
+        ? ({
+            '--sf-canopy-op': effectiveCanopyOp,
+            '--sf-canopy-scale': effectiveCanopyScale,
+            '--sf-bloom-op': effectiveBloomOp,
+            ...(season.dryBranchOpacity !== undefined ? { '--sf-dry-branch-op': season.dryBranchOpacity } : {}),
+          } as CSSProperties)
+        : undefined;
   const trackCls = hasLifeTrack ? ' is-savanna-prop' : '';
   const lifeCls = `${trackCls}${living ? (lush ? ' is-living is-lush' : ' is-living') : ' is-dormant'}`;
   const stageAttrs = pv
@@ -455,7 +538,10 @@ export function SavannaPropArt({ prop, life }: { prop: BankProp; life?: number }
           />
         )}
         {/* Flat umbrella canopy: fades & fills smoothly from dormant sparse grey-olive crown to lush living green */}
-        <g className="jf-sway" style={{ transformOrigin: '0px -10px' }}>
+        {(() => {
+          const sways = savannaShouldSway(prop.x, prop.y, 0.48);
+          return (
+            <g className={sways ? 'jf-sway jf-sway-soft' : undefined} style={sways ? { transformOrigin: '0px -10px', ...savannaSwayVars(prop.x, prop.y, 6.4, 3.2) } : undefined}>
           <g className={hasLifeTrack ? 'sf-canopy' : undefined} style={hasLifeTrack ? { transformOrigin: '0px -16px' } : undefined}>
             <path
               d="M-36 -13 C-38 -20, -24 -24, -10 -22 C-2 -27, 14 -26, 22 -21 C34 -22, 41 -17, 37 -11 C25 -8, -24 -8, -36 -13 Z"
@@ -475,8 +561,10 @@ export function SavannaPropArt({ prop, life }: { prop: BankProp; life?: number }
                 <circle cx="15" cy="-21" r="1.6" className="sf-life-flower cream" />
               </g>
             )}
+            </g>
           </g>
-        </g>
+          );
+        })()}
       </g>
     );
   }
@@ -504,7 +592,10 @@ export function SavannaPropArt({ prop, life }: { prop: BankProp; life?: number }
           />
         )}
         {/* Three distinct clustered leafy pads capping the splayed branches */}
-        <g className="jf-sway" style={{ transformOrigin: '0px -18px' }}>
+        {(() => {
+          const sways = savannaShouldSway(prop.x, prop.y, 0.45);
+          return (
+            <g className={sways ? 'jf-sway jf-sway-soft' : undefined} style={sways ? { transformOrigin: '0px -18px', ...savannaSwayVars(prop.x, prop.y, 6.8, 3.4) } : undefined}>
           <g transform="translate(-17, -21)">
             <g className={hasLifeTrack ? 'sf-canopy' : undefined}>
               <ellipse cx="0" cy="1.5" rx="10" ry="5.5" className="sf-leaf-dark" />
@@ -533,6 +624,8 @@ export function SavannaPropArt({ prop, life }: { prop: BankProp; life?: number }
             </g>
           </g>
         </g>
+          );
+        })()}
       </g>
     );
   }
@@ -575,53 +668,63 @@ export function SavannaPropArt({ prop, life }: { prop: BankProp; life?: number }
             className="sf-dry-branch"
           />
         )}
-        <g className={hasLifeTrack ? 'sf-canopy' : undefined} style={hasLifeTrack ? { transformOrigin: '0px 2px' } : undefined}>
-          {/* Layer 1: dark olive scrub shadow */}
-          <path
-            d="M-16 4 C-19 -2, -13 -9, -6 -7 C-3 -14, 7 -14, 10 -7 C16 -8, 19 -1, 15 4 C9 7, -9 7, -16 4 Z"
-            className="sf-leaf-dark"
-          />
-          {/* Layer 2: mid savanna olive */}
-          <path
-            d="M-12 1 C-14 -5, -8 -9, -3 -7 C0 -13, 8 -12, 10 -6 C14 -7, 15 -1, 12 3 C6 5, -6 5, -12 1 Z"
-            className="sf-leaf-mid"
-          />
-          <ellipse cx="-2" cy="-6" rx="5.5" ry="3.2" className="sf-leaf-light" />
-          {v === 0 && (
-            <g className={hasLifeTrack ? 'sf-bloom-accent' : undefined}>
-              <circle cx="-6" cy="1" r="1.5" className="sf-berry-ochre" />
-              <circle cx="6" cy="0" r="1.5" className="sf-berry-ochre" />
+        {(() => {
+          const sways = savannaShouldSway(prop.x, prop.y, 0.32);
+          return (
+            <g className={sways ? 'jf-sway jf-sway-soft' : undefined} style={sways ? { transformOrigin: '0px 4px', ...savannaSwayVars(prop.x, prop.y, 6.0, 3.4) } : undefined}>
+              <g className={hasLifeTrack ? 'sf-canopy' : undefined} style={hasLifeTrack ? { transformOrigin: '0px 2px' } : undefined}>
+                {/* Layer 1: dark olive scrub shadow */}
+                <path
+                  d="M-16 4 C-19 -2, -13 -9, -6 -7 C-3 -14, 7 -14, 10 -7 C16 -8, 19 -1, 15 4 C9 7, -9 7, -16 4 Z"
+                  className="sf-leaf-dark"
+                />
+                {/* Layer 2: mid savanna olive */}
+                <path
+                  d="M-12 1 C-14 -5, -8 -9, -3 -7 C0 -13, 8 -12, 10 -6 C14 -7, 15 -1, 12 3 C6 5, -6 5, -12 1 Z"
+                  className="sf-leaf-mid"
+                />
+                <ellipse cx="-2" cy="-6" rx="5.5" ry="3.2" className="sf-leaf-light" />
+                {v === 0 && (
+                  <g className={hasLifeTrack ? 'sf-bloom-accent' : undefined}>
+                    <circle cx="-6" cy="1" r="1.5" className="sf-berry-ochre" />
+                    <circle cx="6" cy="0" r="1.5" className="sf-berry-ochre" />
+                  </g>
+                )}
+                {hasLifeTrack && (
+                  <g className="sf-bloom-accent">
+                    <circle cx="1" cy="-6.5" r="1.5" className="sf-life-flower cream" />
+                    <circle cx="-7" cy="-3.2" r="1.3" className="sf-life-flower gold" />
+                  </g>
+                )}
+              </g>
             </g>
-          )}
-          {hasLifeTrack && (
-            <g className="sf-bloom-accent">
-              <circle cx="1" cy="-6.5" r="1.5" className="sf-life-flower cream" />
-              <circle cx="-7" cy="-3.2" r="1.3" className="sf-life-flower gold" />
-            </g>
-          )}
-        </g>
+          );
+        })()}
       </g>
     );
   }
 
   if (prop.kind === 'thornBush') {
+    const sways = savannaShouldSway(prop.x, prop.y, 0.28);
     return (
       <g transform={tf} opacity={op} style={propStyle} className={`sf-prop sf-thorn${lifeCls}`} {...stageAttrs}>
         <ellipse cx="0" cy="8" rx="15" ry="4" className="sf-cast-shadow" />
-        <path d="M0 7 L-2 -2 M0 7 L2 -1" className="sf-thorn-stem" />
-        <path d="M-1 2 Q-9 -4 -14 -9 M-6 -2 L-11 0 M1 1 Q9 -5 14 -10 M6 -3 L11 -1 M0 -1 L-4 -12 M0 -2 L5 -12" className="sf-thorn-twig" />
-        <g className={hasLifeTrack ? 'sf-canopy' : undefined} style={hasLifeTrack ? { transformOrigin: '0px -4px' } : undefined}>
-          <ellipse cx="-12" cy="-8" rx="2.5" ry="1.4" transform="rotate(-28 -12 -8)" className="sf-leaf-mid" />
-          <ellipse cx="12" cy="-9" rx="2.4" ry="1.4" transform="rotate(24 12 -9)" className="sf-leaf-mid" />
-          <ellipse cx="4" cy="-11" rx="2.2" ry="1.3" className="sf-leaf-light" />
-          <ellipse cx="-6" cy="-6" rx="2.2" ry="1.3" transform="rotate(-18 -6 -6)" className="sf-leaf-light" />
-          <ellipse cx="7" cy="-5" rx="2.1" ry="1.2" transform="rotate(20 7 -5)" className="sf-leaf-mid" />
-          {hasLifeTrack && (
-            <g className="sf-bloom-accent">
-              <circle cx="-11" cy="-9" r="1.4" className="sf-life-flower cream" />
-              <circle cx="5" cy="-12" r="1.3" className="sf-life-flower gold" />
-            </g>
-          )}
+        <g className={sways ? 'jf-sway jf-sway-soft' : undefined} style={sways ? { transformOrigin: '0px 6px', ...savannaSwayVars(prop.x, prop.y, 6.2, 3.2) } : undefined}>
+          <path d="M0 7 L-2 -2 M0 7 L2 -1" className="sf-thorn-stem" />
+          <path d="M-1 2 Q-9 -4 -14 -9 M-6 -2 L-11 0 M1 1 Q9 -5 14 -10 M6 -3 L11 -1 M0 -1 L-4 -12 M0 -2 L5 -12" className="sf-thorn-twig" />
+          <g className={hasLifeTrack ? 'sf-canopy' : undefined} style={hasLifeTrack ? { transformOrigin: '0px -4px' } : undefined}>
+            <ellipse cx="-12" cy="-8" rx="2.5" ry="1.4" transform="rotate(-28 -12 -8)" className="sf-leaf-mid" />
+            <ellipse cx="12" cy="-9" rx="2.4" ry="1.4" transform="rotate(24 12 -9)" className="sf-leaf-mid" />
+            <ellipse cx="4" cy="-11" rx="2.2" ry="1.3" className="sf-leaf-light" />
+            <ellipse cx="-6" cy="-6" rx="2.2" ry="1.3" transform="rotate(-18 -6 -6)" className="sf-leaf-light" />
+            <ellipse cx="7" cy="-5" rx="2.1" ry="1.2" transform="rotate(20 7 -5)" className="sf-leaf-mid" />
+            {hasLifeTrack && (
+              <g className="sf-bloom-accent">
+                <circle cx="-11" cy="-9" r="1.4" className="sf-life-flower cream" />
+                <circle cx="5" cy="-12" r="1.3" className="sf-life-flower gold" />
+              </g>
+            )}
+          </g>
         </g>
       </g>
     );
@@ -629,25 +732,28 @@ export function SavannaPropArt({ prop, life }: { prop: BankProp; life?: number }
 
   if (prop.kind === 'dryGrass') {
     const blades = v === 0 ? 5 : 4;
+    const sways = savannaShouldSway(prop.x, prop.y, 0.28);
     return (
       <g transform={tf} opacity={op} style={propStyle} className={`sf-dry-grass${lifeCls}`} {...stageAttrs}>
         <ellipse cx="0" cy="5.5" rx="11" ry="2.6" className="sf-cast-shadow" />
-        <path
-          d={
-            blades === 5
-              ? 'M-2 5 Q-7 -2 -12 -7 M-1 5 Q-4 -4 -6 -11 M0 5 Q0 -5 1 -13 M1 5 Q5 -4 8 -10 M3 5 Q8 -1 13 -5'
-              : 'M-2 5 Q-7 -2 -11 -7 M0 5 Q-2 -5 -3 -11 M1 5 Q3 -5 5 -11 M3 5 Q8 -2 11 -6'
-          }
-          className="sf-grass-blade"
-        />
-        {v === 0 && (
-          <circle
-            cx="1"
-            cy="-13.2"
-            r="1.5"
-            className={`sf-life-flower gold${hasLifeTrack ? ' sf-bloom-accent' : ''}`}
+        <g className={sways ? 'jf-sway jf-sway-soft' : undefined} style={sways ? { transformOrigin: '0px 5px', ...savannaSwayVars(prop.x, prop.y, 5.1, 3.0) } : undefined}>
+          <path
+            d={
+              blades === 5
+                ? 'M-2 5 Q-7 -2 -12 -7 M-1 5 Q-4 -4 -6 -11 M0 5 Q0 -5 1 -13 M1 5 Q5 -4 8 -10 M3 5 Q8 -1 13 -5'
+                : 'M-2 5 Q-7 -2 -11 -7 M0 5 Q-2 -5 -3 -11 M1 5 Q3 -5 5 -11 M3 5 Q8 -2 11 -6'
+            }
+            className="sf-grass-blade"
           />
-        )}
+          {v === 0 && (
+            <circle
+              cx="1"
+              cy="-13.2"
+              r="1.5"
+              className={`sf-life-flower gold${hasLifeTrack ? ' sf-bloom-accent' : ''}`}
+            />
+          )}
+        </g>
       </g>
     );
   }

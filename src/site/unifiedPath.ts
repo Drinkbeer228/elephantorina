@@ -210,3 +210,84 @@ export function resolveThemeImageUrl(raw: string | undefined, baseUrl = '/'): st
   const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   return `${base}${trimmed.replace(/^\.\//, '')}`;
 }
+
+/**
+ * Постоянный визуальный предпросмотр прогресса для разработки и проверки оформления:
+ * первый раздел Пути (`globalUnitIndex === 0`) отображается как полностью пройденный.
+ * Отключается флагом `?preview=0` в URL (search или hash) либо заменой этой константы на `false`.
+ */
+export const PREVIEW_FIRST_SECTION_COMPLETE = true;
+
+/** Определяет, активен ли визуальный предпросмотр первого раздела для текущего URL. */
+export function isFirstSectionPreviewEnabled(
+  searchAndHash: string,
+  defaultEnabled: boolean = PREVIEW_FIRST_SECTION_COMPLETE,
+): boolean {
+  const match = /[?&]preview=(0|1)(?:[&#]|$)/.exec(searchAndHash);
+  if (match) return match[1] === '1';
+  return defaultEnabled;
+}
+
+/**
+ * Возвращает визуальную копию модели пути, в которой все узлы первого раздела
+ * (`globalUnitIndex === 0`) отмечены как пройденные (`done: true`).
+ * Остальные разделы, исходная модель, реальный прогресс, Bolus и localStorage не изменяются.
+ */
+export function applyFirstSectionVisualPreview(
+  model: UnifiedPathModel,
+  enabled: boolean,
+): UnifiedPathModel {
+  if (!enabled) return model;
+
+  const markFirstDone = (entry: UnifiedUnitEntry): UnifiedUnitEntry =>
+    entry.globalUnitIndex === 0
+      ? {
+          ...entry,
+          nodes: entry.nodes.map((node) => (node.done ? node : { ...node, done: true })),
+        }
+      : entry;
+
+  const entries = model.entries.map(markFirstDone);
+  const firstEntry = entries.find((e) => e.globalUnitIndex === 0);
+  const nodes = entries.flatMap((entry) => entry.nodes);
+  const bands = model.bands.map((band) =>
+    firstEntry && band.entries.some((e) => e.globalUnitIndex === 0)
+      ? {
+          ...band,
+          entries: band.entries.map((e) => (e.globalUnitIndex === 0 ? firstEntry : e)),
+        }
+      : band,
+  );
+
+  return { entries, nodes, bands };
+}
+
+/**
+ * Разбирает URL-параметр предпросмотра стадии сезона (`?season=0`, `0.25`, `0.5`, `0.75`, `1`).
+ * Принимает любое число в `[0, 1]` из query или hash; при отсутствии возвращает `undefined`.
+ */
+export function parseSeasonPreviewParam(searchAndHash: string): number | undefined {
+  const match = /[?&]season=(-?\d+(?:\.\d+)?)(?:[&#]|$)/.exec(searchAndHash);
+  if (!match) return undefined;
+  const num = Number(match[1]);
+  if (!Number.isFinite(num)) return undefined;
+  return Math.max(0, Math.min(1, num));
+}
+
+/**
+ * Вычисляет визуальную стадию сезона `[0, 1]` строго для первого раздела пути (`globalUnitIndex === 0`).
+ * Без `?season=...` опирается исключительно на РЕАЛЬНЫЙ прогресс из исходной модели `realModel`
+ * и не подвержен влиянию `PREVIEW_FIRST_SECTION_COMPLETE`.
+ */
+export function computeFirstSectionSeason(
+  realModel: UnifiedPathModel,
+  searchAndHash = '',
+): number {
+  const override = parseSeasonPreviewParam(searchAndHash);
+  if (override !== undefined) return override;
+
+  const firstEntry = realModel.entries.find((e) => e.globalUnitIndex === 0);
+  if (!firstEntry || firstEntry.nodes.length === 0) return 0;
+  const doneCount = firstEntry.nodes.filter((n) => n.done).length;
+  return Math.max(0, Math.min(1, doneCount / firstEntry.nodes.length));
+}

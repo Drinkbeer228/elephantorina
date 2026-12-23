@@ -1,0 +1,491 @@
+{
+  "lesson": {
+    "id": "lsn:slon-6-13",
+    "interleave": true,
+    "title": "Кооперация и цена конкуренции",
+    "review": {
+      "status": "draft",
+      "notes": "Вторая волна (Этап 6, кооперация и конкуренция). Собран строго из src:cognition/plotnik-2011-cooperation (12 обученных слонов в неволе, Таиланд) и src:cognition/li-2021-cooperation-competition (9 полувольных рабочих слонов, Мьянма). Чётко разведены выборки в неволе и полувольные животные."
+    },
+    "intro_cards": [
+      {
+        "heading": "Тест с одной верёвкой: зачем ждать партнёра",
+        "body": "В природе слоны защищают телят и помогают сородичам, но проверяется ли это в эксперименте? Джошуа Плотник и коллеги (2011) испытали 12 обученных азиатских слонов в неволе (Таиланд) на задаче с одной верёвкой, протянутой вокруг выдвижного стола. Если тянул один слон, верёвка выскальзывала и стол оставался на месте; при одновременной тяге пара получала кукурузу. Когда второго слона выпускали с задержкой до 45 секунд, лидеры ждали партнёра в 88–97% попыток (в среднем 93,33 ± 3,72%)."
+      },
+      {
+        "heading": "Понимание роли партнёра и три стратегии",
+        "body": "Чтобы исключить простое правило «видишь партнёра — тяни», провели контроль: верёвка второго слона была свёрнута и недоступна. Четыре из пяти слонов тянули значимо реже или почти не тянули, а нередко сами возвращались к старту до команды погонщика. Кроме того, среди семи испытанных особей (шести основных лидеров и одного дополнительно проверенного партнёра) проявились три стратегии: пятеро ждали у стола, одна молодая самка (NU) наступала на свой конец, заставляя напарника тянуть за двоих, а один самец (JO) ждал напарницу ещё на старте."
+      },
+      {
+        "heading": "От пары к группе: терпимость в Мьянме",
+        "body": "Лили Ли и коллеги (2021) пошли дальше и проверили открытый выбор партнёров на 9 полувольных рабочих азиатских слонах в Мьянме, свободно пасущихся ночью в лесу. Когда на столе стояли два лотка с бананами или тамариндом, группа сотрудничала в 80,8% попыток (1 451 из 1 795 за 45 сессий). Конкуренция возникала почти наравне с кооперацией, но слоны гасили её высокой терпимостью («без реакции») и пятью тактиками: уступкой, уходом, блокировкой, отпором или переходом к другому краю."
+      },
+      {
+        "heading": "Один лоток: почему сотрудничество рушится",
+        "body": "Выбор тактики зависел от ранга и дружбы (аффилиации): перед более высоким по рангу или малознакомым слоном чаще уступали и уходили, а с близкими или младшими по рангу давали отпор. Но во второй фазе всю награду собрали в один центральный лоток, который мог занять один доминант. Монополизация и драки резко выросли (P < 0,001), а с 18-й сессии кооперация упала до нуля и держалась на нуле 6 сессий подряд. Оба опыта проведены на неагрессивных к людям слонах Азии; дикие слоны в таких тестах не проверялись."
+      }
+    ],
+    "source_ids": [
+      "src:plotnik-2011",
+      "src:cognition/li-2021-cooperation-competition"
+    ],
+    "exercise_ids": [
+      "ex:slon-6-13-01",
+      "ex:slon-6-13-02",
+      "ex:slon-6-13-03",
+      "ex:slon-6-13-04",
+      "ex:slon-6-13-05",
+      "ex:slon-6-13-06"
+    ],
+    "exercise_support": {
+      "ex:slon-6-13-01": [
+        {
+          "card": 0,
+          "quote": "Когда второго слона выпускали с задержкой до 45 секунд, лидеры ждали партнёра в 88–97% попыток (в среднем 93,33 ± 3,72%)."
+        }
+      ],
+      "ex:slon-6-13-02": [
+        {
+          "card": 1,
+          "quote": "верёвка второго слона была свёрнута и недоступна. Четыре из пяти слонов тянули значимо реже или почти не тянули, а нередко сами возвращались к старту до команды погонщика."
+        }
+      ],
+      "ex:slon-6-13-03": [
+        {
+          "card": 1,
+          "quote": "одна молодая самка (NU) наступала на свой конец, заставляя напарника тянуть за двоих, а один самец (JO) ждал напарницу ещё на старте."
+        }
+      ],
+      "ex:slon-6-13-04": [
+        {
+          "card": 2,
+          "quote": "Когда на столе стояли два лотка с бананами или тамариндом, группа сотрудничала в 80,8% попыток (1 451 из 1 795 за 45 сессий)."
+        }
+      ],
+      "ex:slon-6-13-05": [
+        {
+          "card": 3,
+          "quote": "перед более высоким по рангу или малознакомым слоном чаще уступали и уходили, а с близкими или младшими по рангу давали отпор."
+        }
+      ],
+      "ex:slon-6-13-06": [
+        {
+          "card": 3,
+          "quote": "всю награду собрали в один центральный лоток, который мог занять один доминант. Монополизация и драки резко выросли (P < 0,001), а с 18-й сессии кооперация упала до нуля и держалась на нуле 6 сессий подряд."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-6-13-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:plotnik-2011",
+          "basis": "full_text",
+          "evidence_note": "Delayed Release: delays up to 45 s; six elephants waited for partners in 88–97% of trials (mean 93.33 ± 3.72%)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "Как вели себя слоны-лидеры в опыте Plotnik et al. (2011), когда их выпускали к верёвке раньше партнёра?",
+      "options": [
+        "Мгновенно выдёргивали верёвку и ломали стол, не дожидаясь напарника",
+        "Ждали партнёра до 45 секунд перед тягой в 88–97% испытательных попыток",
+        "Уходили с площадки при любой задержке партнёра дольше трёх секунд",
+        "Тянули стол только после громкой голосовой команды погонщика со стороны"
+      ],
+      "correct_index": 1,
+      "explanation": "При отложенном выпуске (до 45 с) обученные слоны удерживались от преждевременной тяги и дожидались напарника в среднем в 93,33% попыток.",
+      "option_notes": [
+        "Одиночная тяга лишь вытаскивала верёвку из стола и лишала обоих награды.",
+        null,
+        "Напротив, слоны спокойно ждали партнёра даже на ранее не встречавшихся интервалах 26–45 с.",
+        "После команды старта погонщики отворачивались и молчали до конца попытки."
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:plotnik-2011",
+          "basis": "full_text",
+          "evidence_note": "No-Rope Control: 4 of 5 elephants pulled significantly less often when partner lacked rope access and retreated unprompted",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "Что показал контрольный опыт Plotnik et al. (2011), в котором верёвка партнёра была недоступна?",
+      "options": [
+        "Четыре из пяти слонов тянули значимо реже и нередко уходили до команды",
+        "Все слоны продолжали тянуть свой конец с той же скоростью, что и в парах",
+        "Лидеры перелезали через волейбольную сетку, чтобы распутать чужую верёвку",
+        "Ни один слон не замечал отсутствия верёвки у напарника в соседнем коридоре"
+      ],
+      "correct_index": 0,
+      "explanation": "В контроле слоны не просто ждали присутствия сородича, а учитывали его доступ к верёвке: при недоступной верёвке партнёра они тормозили тягу и сами возвращались на старт.",
+      "option_notes": [
+        null,
+        "Один слон (WL) не тянул вообще ни разу, а ещё трое тянули статистически значимо реже.",
+        "Волейбольная сетка и верёвочный барьер не позволяли животным подходить к столу.",
+        "Возвращение к старту ещё до сигнала погонщика подтверждает понимание невозможности успеха."
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:plotnik-2011",
+          "basis": "full_text",
+          "evidence_note": "Results: three distinct strategies—(i) approach, wait, pull (n=5); (ii) NU stood on rope end; (iii) JO waited at release point",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "Какую альтернативную стратегию в опыте Plotnik et al. (2011) изобрела молодая самка NU?",
+      "options": [
+        "Перегрызала верёвку, чтобы забрать оба лотка кукурузы в одиночку",
+        "Трубила на всю площадку, подзывая погонщиков на помощь к столу",
+        "Наступала ногой на свой конец, заставляя напарника тянуть за двоих",
+        "Ждала партнёра в десяти метрах на старте, не подходя к верёвке"
+      ],
+      "correct_index": 2,
+      "explanation": "Вместо того чтобы тянуть хоботом, пятилетняя самка NU фиксировала свой конец верёвки ногой, позволяя партнёру самому подтянуть весь стол.",
+      "option_notes": [
+        "Животные не перегрызали верёвку, а координировали её удержание или натяжение.",
+        "Слоны в этом опыте работали почти молча, ориентируясь на звук и запах шагов.",
+        null,
+        "Ожидание на старте в 10 м от стола применял самец JO, а не самка NU."
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/li-2021-cooperation-competition",
+          "basis": "full_text",
+          "evidence_note": "Results: 9 semi-wild Asian elephants in Myanmar; 2-tray Phase I had 80.8% cooperation rate (1,451 of 1,795 trials across 45 sessions)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "Каким был уровень кооперации в группе из 9 полувольных слонов в Мьянме (Li et al., 2021) при двух лотках корма?",
+      "options": [
+        "Около 12%, так как доминанты сразу прогоняли остальных от аппарата",
+        "80,8% успешных попыток (1 451 из 1 795), несмотря на частую конкуренцию",
+        "Ровно 50%, поскольку самцы и самки отказывались подходить к одному столу",
+        "Нулевым в первые 30 сессий и не более 20% в конце эксперимента"
+      ],
+      "correct_index": 1,
+      "explanation": "При наличии двух раздельных лотков полувольные слоны свободно выбирали партнёров и успешно сотрудничали в 80,8% попыток, гася возникающие трения.",
+      "option_notes": [
+        "Доминанты действительно участвовали чаще, но терпимость удерживала успех выше 80%.",
+        null,
+        "В группе из 4 самцов и 5 самок пары формировались свободно и успешно.",
+        "Напротив, уровень кооперации быстро вырос и стабильно держался высоким."
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/li-2021-cooperation-competition",
+          "basis": "full_text",
+          "evidence_note": "Phase I mitigation: fought back against lower-ranking or closely affiliated initiators; submissive/left toward higher-ranking or weakly affiliated",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "От чего зависел выбор тактики смягчения конфликта у слонов в исследовании Li et al. (2021)?",
+      "options": [
+        "Только от времени суток и температуры воздуха на площадке",
+        "От цвета бананов и веса деревянного стола с верёвками",
+        "Исключительно от возраста матери, независимо от партнёра",
+        "От разницы в ранге и степени социальной близости с конкурентом"
+      ],
+      "correct_index": 3,
+      "explanation": "Модели показали, что слоны чаще уступали или уходили от более высокоранговых и чужих особей, но давали отпор младшим по рангу и близким сородичам.",
+      "option_notes": [
+        "Сессии проводили в прохладное время, а поведение определяли социальные связи.",
+        "Награды распределялись случайно и не объясняли выбор из пяти тактик.",
+        "Ключевыми предикторами в байесовских моделях стали ранг и индекс аффилиации.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-13-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/li-2021-cooperation-competition",
+          "basis": "full_text",
+          "evidence_note": "Phase II 1-tray: monopoly and fight increased (P < 0.001); cooperation fell to zero from session 18 onward",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-cooperation-and-competition"
+      },
+      "type": "single_choice",
+      "prompt": "Что произошло в опыте Li et al. (2021), когда два лотка корма заменили одним центральным лотком?",
+      "options": [
+        "Выросли монополизация и драки, и сотрудничество упало до нуля",
+        "Слоны стали делиться ещё охотнее, подняв успех до 99% за сессию",
+        "Все девять слонов научились тянуть верёвку втроём ради общей кучи",
+        "Уровень конфликтов не изменился по сравнению с фазой двух лотков"
+      ],
+      "correct_index": 0,
+      "explanation": "Когда один доминант смог захватывать всю награду в единственном лотке, монополизация и драки резко возросли (P < 0,001), а кооперация полностью прекратилась.",
+      "option_notes": [
+        null,
+        "Напротив, с 18-й сессии второй фазы сотрудничество упало до нуля.",
+        "Аппарат имел два конца верёвки, а неравная выгода разрушила мотивацию партнёров.",
+        "Частота монополизации и драк выросла статистически значимо (P < 0,001)."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-6-13",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Cooperation and the Cost of Competition",
+        "cards": [
+          {
+            "heading": "The Loose-String Task: Why Wait for a Partner",
+            "body": "Wild elephants defend calves and assist herd members, but can they coordinate experimentally? Joshua Plotnik and colleagues (2011) tested 12 trained captive Asian elephants in Thailand on a loose-string pulling table. Pulling one rope end alone unthreaded it, leaving the table out of reach; only simultaneous pulling delivered corn. When a partner's release was delayed by up to 45 seconds, lead elephants waited before pulling in 88–97% of trials (mean 93.33 ± 3.72%)."
+          },
+          {
+            "heading": "Understanding the Partner's Role and Three Strategies",
+            "body": "To rule out a simple 'see partner, pull rope' rule, researchers ran a no-rope control where the partner's rope end lay out of reach. Four of five focal elephants pulled significantly less often or almost never, and often retreated to the start unprompted. Among seven tested subjects (six primary leaders and one additionally tested partner), three strategies emerged: five waited at the table, one young female (NU) stepped on her rope so her partner pulled both sides, and one male (JO) waited at the release point."
+          },
+          {
+            "heading": "From Pairs to a Group: Tolerance in Myanmar",
+            "body": "Li-Li Li and colleagues (2021) tested open partner choice in 9 semi-wild working Asian elephants in Myanmar that roam freely in forests at night. When two trays held bananas or tamarind balls, the group cooperated in 80.8% of attempts (1,451 of 1,795 trials across 45 sessions). Competitive acts appeared nearly as often as cooperation, yet elephants sustained teamwork through high tolerance ('no response') and five mitigation tactics: submission, leaving, blocking, fighting back, or moving sides."
+          },
+          {
+            "heading": "One Tray: Why Cooperation Breaks Down",
+            "body": "Mitigation choices depended on rank difference and social affiliation: elephants submitted or left more often when approached by higher-ranking or weakly affiliated peers, but fought back against lower-ranking or closely bonded initiators. In Phase II, all food was clumped into one central tray that a dominant individual could monopolize. Monopoly and fights jumped (P < 0.001), and cooperation fell to zero from session 18 onward for 6 consecutive sessions. Both studies tested tame Asian elephants; wild herds remain untested."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-13-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did lead elephants behave in Plotnik et al. (2011) when released to the rope earlier than their partner?",
+        "options": [
+          "They yanked the rope immediately and broke the table before the partner arrived",
+          "They waited up to 45 seconds before pulling in 88–97% of test trials",
+          "They walked away whenever a partner was delayed by more than three seconds",
+          "They pulled the table only after loud vocal commands from a watching mahout"
+        ],
+        "explanation": "Under delayed release up to 45 seconds, trained elephants inhibited premature pulling and waited for their partner in an average of 93.33% of trials.",
+        "option_notes": [
+          "Pulling alone unthreaded the rope from the table and cost both elephants the reward.",
+          null,
+          "On the contrary, elephants waited reliably even on untrained 26–45 s delay intervals.",
+          "After releasing the elephants, mahouts turned away and stayed silent until the trial ended."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-13-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did the no-rope control in Plotnik et al. (2011) reveal when the partner's rope was out of reach?",
+        "options": [
+          "Four of five elephants pulled much less often and retreated unprompted",
+          "All elephants kept pulling their own rope end at full paired speed",
+          "Lead elephants climbed over the volleyball net to untangle the second rope",
+          "No elephant noticed whether its partner had rope access in the next lane"
+        ],
+        "explanation": "In control trials, elephants accounted for whether the partner could actually pull: most inhibited pulling and retreated early without waiting for a mahout command.",
+        "option_notes": [
+          null,
+          "One elephant (WL) never pulled once, and three others pulled significantly less often.",
+          "The volleyball net and wire barrier kept elephants from approaching the table.",
+          "Retreating early before recall shows they recognized the task could not succeed."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-13-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What alternative strategy did the young female NU invent in Plotnik et al. (2011)?",
+        "options": [
+          "Chewing through the rope to drag both corn bowls out alone",
+          "Trumpeting loudly to summon mahouts to push the table forward",
+          "Stepping on her rope end so the partner had to pull for both",
+          "Waiting 10 meters back at the release line instead of approaching"
+        ],
+        "explanation": "Rather than pulling with her trunk, 5-year-old female NU anchored her rope end underfoot so her partner did all the pulling for equal reward.",
+        "option_notes": [
+          "Elephants never chewed the rope; they coordinated holding or pulling it.",
+          "Elephants worked almost silently, relying on approach sounds and scents.",
+          null,
+          "Waiting 10 meters back at the release point was the strategy used by male JO, not NU."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-13-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What cooperation rate did the 9 semi-wild Myanmar elephants achieve in Li et al. (2021) with two food trays?",
+        "options": [
+          "Around 12%, because dominant individuals chased everyone away immediately",
+          "80.8% successful trials (1,451 of 1,795) despite frequent competition",
+          "Exactly 50%, as males and females refused to pull at the same table",
+          "Zero in the first 30 sessions and under 20% by the end of testing"
+        ],
+        "explanation": "With two separate food trays, the semi-wild elephants chose partners freely and succeeded in 80.8% of attempts while mitigating competition.",
+        "option_notes": [
+          "Dominants participated more often, yet high tolerance kept success above 80%.",
+          null,
+          "In the group of 4 males and 5 females, mixed pairs formed freely and succeeded.",
+          "Cooperation rose quickly and remained high throughout the 2-tray phase."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-13-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What shaped an elephant's choice of conflict-mitigation tactic in Li et al. (2021)?",
+        "options": [
+          "Only the time of day and air temperature at the test arena",
+          "The color of the bananas and weight of the wooden rope table",
+          "Solely the mother's age, regardless of which partner approached",
+          "Rank difference and social affiliation with the competing partner"
+        ],
+        "explanation": "Bayesian models showed elephants were more likely to submit or leave for higher-ranking and less affiliated peers, while fighting back against lower-ranking or closely bonded ones.",
+        "option_notes": [
+          "Sessions ran in cool hours, and social relationships governed tactical choices.",
+          "Food rewards were randomized and did not drive the five mitigation tactics.",
+          "Rank difference and affiliation index were the key predictors in the models.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-13-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened in Li et al. (2021) when the two separate trays were replaced by one central tray?",
+        "options": [
+          "Monopoly and fights surged, and cooperation collapsed to zero",
+          "Elephants shared even more willingly, raising success to 99%",
+          "All nine elephants learned to pull together as a trio for one pile",
+          "Conflict levels stayed identical to the two-tray testing phase"
+        ],
+        "explanation": "Once a single dominant elephant could monopolize the central tray, monopoly and fighting jumped (P < 0.001) and cooperation dropped to zero from session 18 onward.",
+        "option_notes": [
+          null,
+          "Instead, cooperation broke down completely to zero after 17 sessions.",
+          "The apparatus had two rope ends, and unequal reward destroyed partner motivation.",
+          "Monopoly and fighting frequencies increased significantly (P < 0.001)."
+        ]
+      }
+    }
+  ]
+}

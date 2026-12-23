@@ -1,0 +1,502 @@
+{
+  "lesson": {
+    "id": "lsn:slon-3-10",
+    "interleave": true,
+    "title": "Сон диких слонов: как спит гигант в природе",
+    "review": {
+      "status": "draft",
+      "notes": "Вторая волна (Этап 3, сон диких слонов в природе). Собран строго из src:ethology/gravett-2017-wild-sleep (2 диких свободно живущих матриарха L. africana в Чобе, Ботсвана, 35 суток). Без дублирования данных зоопаркового лежания Holdgate et al. (2016) из 3-11 и без обобщения 2 матриархов на всех слонов."
+    },
+    "intro_cards": [
+      {
+        "heading": "Как измерить сон на свободе без ЭЭГ",
+        "body": "Записать электроэнцефалограмму мозга (полисомнографию) у слона мешает губчатый лобный синус толщиной до 30 см. Поэтому Надин Граветт и коллеги (2017) впервые изучили сон в природе косвенно: на 35 суток вживили под кожу хобота актиграфы двум диким матриархам саванного слона в парке Чобе (Ботсвана) и надели GPS-ошейники с гироскопом. Неподвижность хобота ≥5 минут считали эпизодом сна — хотя актиграфия может завышать оценку, путая спокойное бодрствование со сном."
+      },
+      {
+        "heading": "Два часа в сутки и редкие ночи лёжа",
+        "body": "Две дикие самки спали в среднем 2,0 часа в сутки (матриарх 1 — 2,3 ч, кормящий матриарх 2 — 1,8 ч), почти всегда ночью (94,6% эпизодов с 01:00 до 06:00) — меньше любого изученного млекопитающего. Лёжа они спали лишь в 10 ночей из 35 (примерно раз в 3–4 дня, 12–15% всего сна, с перерывами до 9 суток), каждую ночь меняя место без выбора типа леса. Данные относятся только к двум матриархам (одна с телёнком до года) и не распространяются на самцов или всех слонов."
+      },
+      {
+        "heading": "46 часов без сна и загадка быстрого сна (REM)",
+        "body": "В 5 из 70 слоно-суток самки не спали вовсе (~46 часов бодрствования подряд, в том числе с марш-бросками до 41,7 км за ~10,5 часа — вероятно, уходя от львов, браконьеров или самца в мусте), и потом не «досыпали» дольше нормы. Позы сна ставят загадку о фазе быстрого сна (REM), требующей потери мышечного тонуса: либо REM у этих матриархов бывает лишь раз в 3–4 дня лёжа (до 9 дней без него), либо короткие эпизоды идут стоя за счёт особого ядра мозга."
+      },
+      {
+        "heading": "Не закат и рассвет, а температура и влажность",
+        "body": "Время засыпания (в среднем через 7,5 часа после заката) и пробуждения не зависело от захода или восхода солнца, равно как и от пройденной днём дистанции. Зато комплексный индекс тепловой нагрузки WBGT (температура, влажность, ветер и солнечная радиация) объяснял 67–80% разброса времени засыпания и ~94,5% времени пробуждения. Выявлена слабая, но статистически незначимая тенденция чаще ложиться при тёмной луне (<50% освещённости). Инструментальных данных по сну диких азиатских слонов пока нет."
+      }
+    ],
+    "source_ids": [
+      "src:gravett-2017"
+    ],
+    "exercise_ids": [
+      "ex:slon-3-10-01",
+      "ex:slon-3-10-02",
+      "ex:slon-3-10-03",
+      "ex:slon-3-10-04",
+      "ex:slon-3-10-05",
+      "ex:slon-3-10-06"
+    ],
+    "exercise_support": {
+      "ex:slon-3-10-01": [
+        {
+          "card": 0,
+          "quote": "Записать электроэнцефалограмму мозга (полисомнографию) у слона мешает губчатый лобный синус толщиной до 30 см."
+        },
+        {
+          "card": 0,
+          "quote": "Неподвижность хобота ≥5 минут считали эпизодом сна — хотя актиграфия может завышать оценку, путая спокойное бодрствование со сном."
+        }
+      ],
+      "ex:slon-3-10-02": [
+        {
+          "card": 1,
+          "quote": "Две дикие самки спали в среднем 2,0 часа в сутки (матриарх 1 — 2,3 ч, кормящий матриарх 2 — 1,8 ч), почти всегда ночью (94,6% эпизодов с 01:00 до 06:00)"
+        },
+        {
+          "card": 1,
+          "quote": "Данные относятся только к двум матриархам (одна с телёнком до года) и не распространяются на самцов или всех слонов."
+        }
+      ],
+      "ex:slon-3-10-03": [
+        {
+          "card": 1,
+          "quote": "Лёжа они спали лишь в 10 ночей из 35 (примерно раз в 3–4 дня, 12–15% всего сна, с перерывами до 9 суток)"
+        }
+      ],
+      "ex:slon-3-10-04": [
+        {
+          "card": 2,
+          "quote": "В 5 из 70 слоно-суток самки не спали вовсе (~46 часов бодрствования подряд, в том числе с марш-бросками до 41,7 км за ~10,5 часа — вероятно, уходя от львов, браконьеров или самца в мусте), и потом не «досыпали» дольше нормы."
+        }
+      ],
+      "ex:slon-3-10-05": [
+        {
+          "card": 2,
+          "quote": "либо REM у этих матриархов бывает лишь раз в 3–4 дня лёжа (до 9 дней без него), либо короткие эпизоды идут стоя за счёт особого ядра мозга."
+        }
+      ],
+      "ex:slon-3-10-06": [
+        {
+          "card": 3,
+          "quote": "Время засыпания (в среднем через 7,5 часа после заката) и пробуждения не зависело от захода или восхода солнца"
+        },
+        {
+          "card": 3,
+          "quote": "комплексный индекс тепловой нагрузки WBGT (температура, влажность, ветер и солнечная радиация) объяснял 67–80% разброса времени засыпания и ~94,5% времени пробуждения."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-3-10-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Methods & Results: frontal sinus blocks PSG/EEG; trunk actigraphy >=5 min inactivity as proxy (may overestimate sleep vs quiet wake)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Как Gravett et al. (2017) оценивали сон диких слонов и какое ограничение имеет этот метод?",
+      "options": [
+        "По неподвижности хобота ≥5 мин (актиграфия), способной завышать время сна",
+        "По прямой ЭЭГ мозга через тонкую теменную кость, дающей точные фазы сна",
+        "По визуальным наблюдениям с вертолёта с прожектором каждые десять минут",
+        "По датчикам давления на стопах, измеряющим лишь дневную ходьбу стада"
+      ],
+      "correct_index": 0,
+      "explanation": "Из-за толстого лобного синуса (до 30 см) ЭЭГ невозможна; актиграфия хобота (≥5 мин покоя) служит прокси сна, но может принимать спокойное бодрствование за сон.",
+      "option_notes": [
+        null,
+        "Пневматизированный лобный синус делает запись полисомнографии невозможной.",
+        "Учёные использовали подкожные импланты хобота и GPS-ошейники с гироскопом.",
+        "Гироскоп в ошейнике фиксировал позу (стоя или лёжа), а хобот — неподвижность."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Results & Limitations: 2 wild African matriarchs (M1 2.3 h, nursing M2 1.8 h, mean 2.0 h/day); cannot generalize to bulls or all wild elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Сколько спали две дикие самки в Чобе (Gravett et al., 2017) и почему цифру нельзя переносить на всех слонов?",
+      "options": [
+        "В среднем 6,5 ч в сутки, но приборы сбивались от высокой влажности",
+        "В среднем 2,0 ч в сутки; изучены лишь два матриарха без самцов и прочих самок",
+        "Ровно 25 минут в сутки, так как измеряли только дневной послеобеденный сон",
+        "В среднем 4,5 ч в сутки, но все данные собраны в огороженном вольере"
+      ],
+      "correct_index": 1,
+      "explanation": "Объединённое среднее составило 2,0 часа в сутки (2,3 ч и 1,8 ч у кормящей самки), однако авторы прямо предупреждают: выборка из 2 матриархов не репрезентативна для самцов и других особей.",
+      "option_notes": [
+        "Продолжительность сна 4–6 ч характерна для оценок в неволе, а не для этих двух диких самок.",
+        null,
+        "94,6% эпизодов сна приходились на ночь (01:00–06:00), в среднем 2,0 ч/сут.",
+        "Обе самки были свободно живущими дикими матриархами в нацпарке Чобе."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Recumbency during sleep: 10 of 35 days each (every 3–4 days, 12–15% of TST, gaps up to 9 days)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Как часто два диких матриарха в Ботсване спали в лежачем положении?",
+      "options": [
+        "Каждую ночь на протяжении всех 35 суток на одном и том же месте",
+        "Только днём в тени акаций, полностью бодрствуя в ночное время",
+        "Лишь в 10 ночей из 35 (раз в 3–4 дня, 12–15% от общего времени сна)",
+        "Вообще ни разу за 35 суток, поскольку взрослые слоны не могут встать"
+      ],
+      "correct_index": 2,
+      "explanation": "Гироскоп показал, что каждая из двух слоних спала лёжа лишь 10 ночей из 35 (с перерывами до 9 дней), а большую часть сна проводила стоя.",
+      "option_notes": [
+        "Слонихи ни разу не ночевали на одном и том же месте дважды и редко ложились.",
+        "Почти весь сон (94,6% эпизодов) происходил глубокой ночью с 01:00 до 06:00.",
+        null,
+        "Взрослые дикие слоны регулярно ложатся (на левый или правый бок), но не каждую ночь."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Days without sleep: 5 of 70 nights (~46 h awake, up to 41.68 km); no sleep rebound in TST or recumbent sleep",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Что происходило после ночей, когда дикие матриархи не спали около 46 часов подряд?",
+      "options": [
+        "В следующие трое суток они спали по 10 часов, чтобы восполнить дефицит",
+        "Заметного «отката» (удлинения сна или лежания) в следующие дни не было",
+        "Обе самки падали на бок сразу после рассвета и спали 6 часов днём",
+        "Стадо оставалось на месте без движения на протяжении целой недели"
+      ],
+      "correct_index": 1,
+      "explanation": "После 5 случаев ~46-часового бодрствования (включая марш-бросок до 41,7 км за ~10,5 часа) последующие сутки не показали устойчивого удлинения общего сна или лежачего отдыха (sleep rebound).",
+      "option_notes": [
+        "В среднем в следующие 4 дня длительность сна не превышала обычные 1,0–2,8 ч.",
+        null,
+        "Лишь в одном из пяти случаев в следующие дни был короткий 25-минутный сон лёжа.",
+        "Авторы допускают лишь компенсацию за счёт большей глубины сна, но не его длительности."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Discussion REM sleep: either REM only in recumbency every 3–4 days (up to 9 days gap) or brief standing REM via medial locus coeruleus",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Какую загадку о фазе быстрого сна (REM) у слонов обозначили редкие ночи лежания в работе Gravett et al. (2017)?",
+      "options": [
+        "У слонов вообще отсутствует мозг в области ствола, отвечающей за сон",
+        "Быстрый сон в природе длится 18 часов, но только у молодых телят",
+        "Для фазы REM нужна потеря тонуса: либо она идёт раз в 3–4 дня, либо стоя",
+        "Слоны видят сны исключительно во время плавания в глубоких реках"
+      ],
+      "correct_index": 2,
+      "explanation": "Без ЭЭГ вопрос открыт: если REM возможен только лёжа, он случается раз в 3–4 дня (до 9 дней перерыва); альтернатива — краткие эпизоды стоя с опорой или особым тонусом.",
+      "option_notes": [
+        "Напротив, у слонов описан уникальный медиальный отдел голубого пятна (locus coeruleus).",
+        "Общее время сна у этих самок составляло около 2 часов, а не 18.",
+        null,
+        "Ни в одном исследовании не связывали быстрый сон слонов с плаванием."
+      ]
+    },
+    {
+      "id": "ex:slon-3-10-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:gravett-2017",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: onset/offset not tied to sunset/sunrise; WBGT explained 67–80% of onset variance and ~94.5% of offset variance",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/anatomy/wild-elephant-sleep-ecology"
+      },
+      "type": "single_choice",
+      "prompt": "Что лучше всего предсказывало время засыпания и пробуждения диких слоних в Чобе?",
+      "options": [
+        "Точное время заката и рассвета с задержкой ровно 30 минут",
+        "Протяжённость маршрута, пройденного стадом за предыдущий день",
+        "Исключительно фаза полнолуния независимо от погоды",
+        "Комплексный индекс тепловой нагрузки WBGT (среда)"
+      ],
+      "correct_index": 3,
+      "explanation": "Закат и восход не коррелировали со сном (слоны засыпали в среднем через 7,5 ч после заката), тогда как индекс WBGT объяснял 67–80% дисперсии засыпания и ~94,5% пробуждения.",
+      "option_notes": [
+        "Сон начинался примерно в 01:20–01:45, сильно позже всех видов сумерек.",
+        "Корреляции между пройденным путём (16–17 км) и длиной сна не обнаружено.",
+        "Сдвиг лежания к тёмной луне был лишь слабой статистически незначимой тенденцией.",
+        null
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-3-10",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Sleep in Wild Elephants: How the Giant Rests in Nature",
+        "cards": [
+          {
+            "heading": "Measuring Wild Sleep Without EEG",
+            "body": "Recording brainwaves (polysomnography) in elephants is blocked by a honeycombed frontal sinus up to 30 cm thick. Nadine Gravett and colleagues (2017) therefore studied wild sleep indirectly: for 35 days, they implanted trunk actigraphs under the skin of two wild African savanna matriarchs in Chobe National Park (Botswana) paired with GPS-gyroscope collars. Trunk inactivity ≥5 minutes served as a sleep proxy—though actigraphy can overestimate sleep by counting quiet wakefulness."
+          },
+          {
+            "heading": "Two Hours a Day and Rare Recumbent Nights",
+            "body": "The two wild females averaged just 2.0 hours of sleep per day (Matriarch 1: 2.3 h; nursing Matriarch 2: 1.8 h), mostly at night (94.6% between 01:00 and 06:00)—the shortest recorded in any mammal. They slept lying down on only 10 of 35 nights (about every 3–4 days, 12–15% of total sleep, with gaps up to 9 days), choosing a new site every night without habitat preference. Results apply only to two matriarchs, not bulls or all wild elephants."
+          },
+          {
+            "heading": "46 Hours Without Sleep and the REM Puzzle",
+            "body": "On 5 of 70 recorded elephant-days, the matriarchs did not sleep at all (~46 hours awake continuously, including bursts up to 41.7 km in ~10.5 hours—likely avoiding lions, poachers, or musth bulls), with no subsequent sleep rebound. Rare lying raises a puzzle for REM sleep, which requires muscle atonia: either these matriarchs enter REM only every 3–4 days while recumbent (up to 9 days without it), or brief standing REM occurs via a specialized brainstem locus coeruleus."
+          },
+          {
+            "heading": "Temperature and Humidity Over Sunset and Sunrise",
+            "body": "Sleep onset (averaging 7.5 hours after sunset) and awakening did not track sunset, sunrise, or prior distance walked. Instead, Wet-Bulb Globe Temperature (WBGT)—combining heat, humidity, radiation, and wind—explained 67–80% of variance in sleep onset and ~94.5% in awakening. A slight trend toward more recumbent sleep during darker lunar phases (<50% illumination) was not statistically significant. No instrumental sleep data yet exist for wild Asian elephants."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-10-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did Gravett et al. (2017) measure sleep in wild elephants, and what is the method's main limitation?",
+        "options": [
+          "Trunk immobility ≥5 min (actigraphy), which can overestimate sleep time",
+          "Direct brain EEG through thin parietal bone showing exact sleep stages",
+          "Visual helicopter surveys using spotlights every ten minutes",
+          "Foot-pressure sensors that only record daytime herd walking"
+        ],
+        "explanation": "Because the ~30 cm frontal sinus prevents EEG, trunk actigraphy (≥5 min inactivity) was used as a proxy, though it can mistake quiet wakefulness for sleep.",
+        "option_notes": [
+          null,
+          "The thick pneumatized frontal sinus prevents standard polysomnographic EEG recording.",
+          "Researchers used subcutaneous trunk implants and GPS collars with gyroscopes.",
+          "Collar gyroscopes tracked posture (standing vs lying), while trunk sensors tracked stillness."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-10-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How long did the two wild Chobe females sleep in Gravett et al. (2017), and why cannot this be generalized to all elephants?",
+        "options": [
+          "6.5 hours daily on average, though sensors failed in high humidity",
+          "2.0 hours daily on average; only two matriarchs were studied, with no bulls",
+          "25 minutes daily, because only midday resting naps were measured",
+          "4.5 hours daily on average, recorded inside a fenced savanna paddock"
+        ],
+        "explanation": "Combined sleep averaged 2.0 h/day (2.3 h and 1.8 h for the nursing mother), but the authors caution that two herd matriarchs cannot represent bulls or non-matriarch females.",
+        "option_notes": [
+          "Sleep estimates of 4–6 h come from captive studies, not these two wild females.",
+          null,
+          "94.6% of sleep episodes occurred at night (01:00–06:00), averaging 2.0 h/day.",
+          "Both females were completely free-roaming wild matriarchs in Chobe National Park."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-10-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How often did the two wild matriarchs in Botswana sleep in a recumbent (lying) posture?",
+        "options": [
+          "Every single night across all 35 days at the exact same sleeping site",
+          "Only during daytime shade rests while staying awake all night",
+          "On only 10 of 35 nights (every 3–4 days, 12–15% of total sleep)",
+          "Never once in 35 days because adult wild elephants cannot stand back up"
+        ],
+        "explanation": "Collar gyroscopes showed each elephant slept lying down on only 10 of 35 nights (with gaps up to 9 days), spending most sleep time standing.",
+        "option_notes": [
+          "The elephants changed sleeping locations every night without reusing sites.",
+          "Almost all sleep (94.6% of episodes) happened at night between 01:00 and 06:00.",
+          null,
+          "Wild adult elephants regularly lie on either side, just not every night."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-10-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What happened after nights when the wild matriarchs went ~46 hours without any sleep?",
+        "options": [
+          "They slept 10 hours per day over the next three days to catch up",
+          "No consistent rebound in total sleep time or lying sleep followed",
+          "Both females collapsed at dawn and slept 6 hours during the day",
+          "The herd stopped walking completely for an entire week afterward"
+        ],
+        "explanation": "After 5 sleepless ~46-hour periods (including bursts up to 41.7 km in ~10.5 h), subsequent days showed no clear rebound in total sleep duration or recumbent sleep.",
+        "option_notes": [
+          "Mean sleep over the following 4 days stayed within normal 1.0–2.8 h ranges.",
+          null,
+          "Only one of the five follow-up periods included a 25-minute recumbent bout.",
+          "Authors note any compensation would have to be deeper sleep intensity, not longer time."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-10-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What puzzle about elephant REM sleep did rare lying nights highlight in Gravett et al. (2017)?",
+        "options": [
+          "Elephants completely lack the brainstem nuclei responsible for sleep",
+          "Wild REM sleep lasts 18 hours a day, but only in young calves",
+          "REM requires atonia: either it occurs every 3–4 days lying, or standing",
+          "Elephants dream exclusively while swimming across deep rivers"
+        ],
+        "explanation": "Without EEG, REM timing remains open: if restricted to recumbency, it occurs only every 3–4 days (gaps up to 9 days); alternatively, brief standing REM may occur.",
+        "option_notes": [
+          "Elephants actually possess a unique medial subdivision of the locus coeruleus.",
+          "Total sleep time in these wild adults was around 2 hours, not 18.",
+          null,
+          "No study links elephant REM sleep to swimming."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-3-10-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What best predicted when the wild Chobe matriarchs fell asleep and woke up?",
+        "options": [
+          "Exact sunset and sunrise times with a fixed 30-minute delay",
+          "Total distance walked by the herd during the preceding day",
+          "Solely the full moon phase regardless of local weather",
+          "Wet-Bulb Globe Temperature (WBGT) combining heat and humidity"
+        ],
+        "explanation": "Sunset and sunrise did not predict sleep timing (onset averaged 7.5 h after sunset), whereas WBGT explained 67–80% of onset variance and ~94.5% of awakening variance.",
+        "option_notes": [
+          "Sleep onset averaged 01:20–01:45, long after astronomical twilight.",
+          "Prior distance walked (16–17 km) showed no significant link to sleep duration.",
+          "More recumbent sleep around new moon was only a non-significant trend.",
+          null
+        ]
+      }
+    }
+  ]
+}

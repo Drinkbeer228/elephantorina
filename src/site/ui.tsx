@@ -65,6 +65,73 @@ export const sourceShort = (s: SiteSource | undefined, fallback = ''): string =>
   return `${first}${s.year ? ` ${s.year}` : ''}`;
 };
 
+const normSourceToken = (raw: string | undefined): string =>
+  (raw ?? '')
+    .replace(/\.pdf$/i, '')
+    .toLowerCase()
+    .replace(/[^a-zа-яё0-9]+/gi, ' ')
+    .trim();
+
+const normDoi = (raw: string | undefined): string =>
+  (raw ?? '')
+    .toLowerCase()
+    .trim()
+    .replace(/^https?:\/\/(?:dx\.)?doi\.org\//, '')
+    .replace(/\/+$/, '');
+
+/** Убирает повторные ссылки на один и тот же источник без потери разных работ одного автора. */
+export function dedupeSources(
+  sourceIds: readonly string[],
+  sources: Map<string, SiteSource>,
+): { id: string; source?: SiteSource }[] {
+  const seenIds = new Set<string>();
+  const seenDois = new Set<string>();
+  const seenWorks = new Set<string>();
+  const out: { id: string; source?: SiteSource }[] = [];
+
+  for (const id of sourceIds) {
+    if (!id || seenIds.has(id)) continue;
+    seenIds.add(id);
+
+    const source = sources.get(id);
+    if (!source) {
+      out.push({ id });
+      continue;
+    }
+
+    const doiKey = normDoi(source.doi);
+    if (doiKey) {
+      if (seenDois.has(doiKey)) continue;
+      seenDois.add(doiKey);
+    }
+
+    const titleKey = normSourceToken(source.title);
+    const authorKey = normSourceToken(source.authors?.[0]);
+    const workKey = titleKey ? `${titleKey}|${source.year ?? ''}|${authorKey}` : '';
+    if (!doiKey && workKey) {
+      if (seenWorks.has(workKey)) continue;
+      seenWorks.add(workKey);
+    } else if (workKey) {
+      seenWorks.add(workKey);
+    }
+
+    out.push({ id, source });
+  }
+
+  return out;
+}
+
+/** Читаемая подпись источника для раскрывающегося списка: различает разные работы одного автора и года. */
+export function sourceBibLabel(source: SiteSource | undefined, fallbackId: string): string {
+  if (!source) return fallbackId.replace(/^src:/, '');
+  const cleanTitle = source.title.replace(/\.pdf$/i, '').replace(/\s+/g, ' ').trim();
+  if (source.library_book_id) return cleanTitle;
+  const authorYear = [source.authors?.[0]?.trim(), source.year ? String(source.year) : ''].filter(Boolean).join(', ');
+  if (!authorYear) return cleanTitle;
+  if (!cleanTitle) return authorYear;
+  return `${authorYear} — ${cleanTitle}`;
+}
+
 /** Окно поверх страницы: страница под ним остаётся как была (урок не теряется). */
 export function Sheet({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   const { t } = useT();
@@ -104,14 +171,15 @@ function SourceInfo({ source }: { source: SiteSource }) {
 }
 
 /** Название источника в тексте: нажатие открывает сведения о нём поверх страницы. */
-export function SourceLink({ source, id }: { source?: SiteSource; id: string }) {
+export function SourceLink({ source, id, label: customLabel, className }: { source?: SiteSource; id: string; label?: string; className?: string }) {
   const { t } = useT();
   const [shown, setShown] = useState(false);
-  const label = sourceShort(source, id.replace(/^src:/, ''));
+  const label = customLabel ?? sourceShort(source, id.replace(/^src:/, ''));
   if (!source) return <span>{label}</span>;
+  const cls = className ? `srclink ${className}` : 'srclink';
   return (
     <>
-      <button type="button" className="srclink" onClick={() => setShown(true)}>{label}</button>
+      <button type="button" className={cls} onClick={() => setShown(true)}>{label}</button>
       {shown && <Sheet title={t('sheet.title')} onClose={() => setShown(false)}><SourceInfo source={source} /></Sheet>}
     </>
   );

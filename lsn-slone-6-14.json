@@ -1,0 +1,502 @@
+{
+  "lesson": {
+    "id": "lsn:slon-6-14",
+    "interleave": true,
+    "title": "Понимают ли слоны жесты, взгляд и репутацию человека?",
+    "review": {
+      "status": "draft",
+      "notes": "Вторая волна (Этап 6, общение с человеком и социальная оценка). Собран строго из src:cognition/smet-byrne-2013-pointing (11 сафари-слонов L. africana в неволе), src:cognition/plotnik-2013-visual-cues (7 E. maximus в неволе) и src:cognition/jim-2021-reputation (14 E. maximus в неволе). Без вывода о видовых различиях по двум разным протоколам и без превращения отрицательных результатов в доказательство отсутствия способности."
+    },
+    "intro_cards": [
+      {
+        "heading": "Саванные слоны и указательный жест без обучения",
+        "body": "Понимают ли неодомашненные слоны указательные жесты человека? Анна Смет и Ричард Бирн (2013) проверили 11 саванных слонов в неволе (Зимбабве), обученных лишь голосовым командам. Когда экспериментатор стоял между двумя вёдрами, указывал всей рукой и чередовал взгляд между слоном и ведром, слоны находили корм в 67,5% попыток (в контроле без жеста — 46,7%), причём без обучения от первой половины проб ко второй. Они следовали даже за указанием скрещённой рукой от пустого ведра (59,8%)."
+      },
+      {
+        "heading": "Почему жест рукой работает, а один взгляд — нет",
+        "body": "Смет и Бирн (2013) выяснили, на что именно опираются слоны. Направление только головы и взгляда человека без жеста рукой дало случайный результат (45,0%), как и согнутый локоть, торчащий в противоположную сторону (52,4%). Значит, ориентиром служила сама линия предплечья и кисти, а не просто «торчащая сбоку часть тела», как у собак в этом тесте. В то же время в опыте Джошуа Плотника (2013) на 7 азиатских слонах в Таиланде группа не смогла использовать 5-секундные визуальные подсказки до подачи стола."
+      },
+      {
+        "heading": "Разница протоколов и сила голосовых команд",
+        "body": "Нельзя делать вывод о видовом различии только по контрасту этих двух работ, ведь протоколы отличались: у Смета и Бирна человек постоянно чередовал взгляд до самого выбора слона, а у Плотника подсказка длилась 5 секунд за ширмой до выдвижения стола и без чередования взгляда. При этом те же 7 азиатских слонов безошибочно находили нужное ведро по знакомым голосовым командам («лево», «право», медиана 21/24 у экспериментатора), подтверждая ведущую роль слуха и обоняния."
+      },
+      {
+        "heading": "Тест на репутацию людей: границы отрицательного вывода",
+        "body": "Хой-Лам Джим и коллеги (2021) проверили в Таиланде на 14 азиатских слонах в неволе, оценивают ли они репутацию незнакомцев по «подслушиванию» и прямому опыту (в задаче с верёвкой на 8 слонах и выпрашивании у «щедрого» и «скупого» на 10 слонах). Статистически подтверждённого предпочтения не выявлено. Авторы подчёркивают: отрицательный результат не доказывает отсутствие способности — в дикой природе слоны различают опасных людей, а здесь выборку (16 и 40 точек) и зрительный тест ослабила низкая цена ошибки в виде кусочка фрукта."
+      }
+    ],
+    "source_ids": [
+      "src:cognition/smet-byrne-2013-pointing",
+      "src:cognition/plotnik-2013-visual-cues",
+      "src:cognition/jim-2021-reputation"
+    ],
+    "exercise_ids": [
+      "ex:slon-6-14-01",
+      "ex:slon-6-14-02",
+      "ex:slon-6-14-03",
+      "ex:slon-6-14-04",
+      "ex:slon-6-14-05",
+      "ex:slon-6-14-06"
+    ],
+    "exercise_support": {
+      "ex:slon-6-14-01": [
+        {
+          "card": 0,
+          "quote": "слоны находили корм в 67,5% попыток (в контроле без жеста — 46,7%), причём без обучения от первой половины проб ко второй."
+        }
+      ],
+      "ex:slon-6-14-02": [
+        {
+          "card": 1,
+          "quote": "Направление только головы и взгляда человека без жеста рукой дало случайный результат (45,0%), как и согнутый локоть, торчащий в противоположную сторону (52,4%)."
+        }
+      ],
+      "ex:slon-6-14-03": [
+        {
+          "card": 2,
+          "quote": "те же 7 азиатских слонов безошибочно находили нужное ведро по знакомым голосовым командам («лево», «право», медиана 21/24 у экспериментатора), подтверждая ведущую роль слуха и обоняния."
+        }
+      ],
+      "ex:slon-6-14-04": [
+        {
+          "card": 2,
+          "quote": "Нельзя делать вывод о видовом различии только по контрасту этих двух работ, ведь протоколы отличались: у Смета и Бирна человек постоянно чередовал взгляд до самого выбора слона, а у Плотника подсказка длилась 5 секунд за ширмой до выдвижения стола"
+        }
+      ],
+      "ex:slon-6-14-05": [
+        {
+          "card": 3,
+          "quote": "Хой-Лам Джим и коллеги (2021) проверили в Таиланде на 14 азиатских слонах в неволе, оценивают ли они репутацию незнакомцев по «подслушиванию» и прямому опыту"
+        },
+        {
+          "card": 3,
+          "quote": "Статистически подтверждённого предпочтения не выявлено."
+        }
+      ],
+      "ex:slon-6-14-06": [
+        {
+          "card": 3,
+          "quote": "отрицательный результат не доказывает отсутствие способности — в дикой природе слоны различают опасных людей, а здесь выборку (16 и 40 точек) и зрительный тест ослабила низкая цена ошибки в виде кусочка фрукта."
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-6-14-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/smet-byrne-2013-pointing",
+          "basis": "full_text",
+          "evidence_note": "Results: body-centered whole-arm pointing mean 67.5% vs 46.7% control; no improvement between first and second half of trials",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Что показал опыт Smet & Byrne (2013) на 11 саванных слонах при указании рукой на одно из двух вёдер?",
+      "options": [
+        "Слоны выбирали верное ведро в 67,5% проб без предварительного обучения",
+        "Слоны научились понимать жест только после 200 тренировочных попыток",
+        "Без голосовой команды слоны вообще не подходили ни к одному ведру",
+        "Все слоны ориентировались исключительно по запаху яблока внутри ведра"
+      ],
+      "correct_index": 0,
+      "explanation": "Саванные слоны спонтанно следовали указанию рукой (67,5% против 46,7% в контроле) и не улучшали результат по ходу опыта, что исключает постепенную выучку.",
+      "option_notes": [
+        null,
+        "Сравнение первой и второй половины проб не выявило обучения; жест работал с первой пробы.",
+        "Погонщики в сафари не использовали указание рукой, но слоны поняли его без голоса.",
+        "Контрольные пробы без жеста дали 46,7%, подтвердив отсутствие опоры на запах корма."
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/smet-byrne-2013-pointing",
+          "basis": "full_text",
+          "evidence_note": "Experiment 2: gaze alone 45.0% (chance); elbow cross-body point 52.4% (chance), unlike dogs/chimps",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Как саванные слоны в исследовании Smet & Byrne (2013) реагировали на условие «только взгляд» и на локтевой жест?",
+      "options": [
+        "Безошибочно следовали за взглядом (90%), но игнорировали вытянутую руку",
+        "Выбирали ведро со стороны торчащего локтя ниже уровня случайности",
+        "На один взгляд (45,0%) и на локтевой жест (52,4%) отвечали случайно",
+        "Пугались поворота головы человека и убегали к своим погонщикам"
+      ],
+      "correct_index": 2,
+      "explanation": "Направление только головы и глаз (45,0%) и локоть, выступающий в другую сторону (52,4%), не сработали как сигналы — слоны опирались на саму ось предплечья и кисти.",
+      "option_notes": [
+        "Напротив, сработала вытянутая рука (67,5–72,4%), а один взгляд без руки — нет.",
+        "Такую ошибку «торчащего контура» делали собаки и шимпанзе, а слоны отвечали случайно.",
+        null,
+        "Слоны спокойно выбирали одно из вёдер, но в этих двух условиях — на уровне 50/50."
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/plotnik-2013-visual-cues",
+          "basis": "full_text",
+          "evidence_note": "Results: failed visual cues as a group (only 1/7 in one condition), but succeeded on vocal commands (Median 21.0/24 J.M.P., 18.0/24 mahout)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Что удалось доказать в эксперименте Plotnik et al. (2013), когда 7 азиатских слонов не справились со зрительными подсказками?",
+      "options": [
+        "Слоны не способны понимать никакие сигналы человека, даже речевые",
+        "Те же слоны успешно находили ведро по знакомым голосовым командам",
+        "Животные различали только красный цвет ведра, но не форму руки",
+        "Азиатские слоны полностью слепы на расстоянии ближе пяти метров"
+      ],
+      "correct_index": 1,
+      "explanation": "В контрольной серии все 7 слонов успешно следовали голосовым командам экспериментатора (медиана 21/24), что указывает на ведущую роль слуха и обоняния.",
+      "option_notes": [
+        "Голосовая серия доказала, что слоны отлично используют достаточно заметные звуковые сигналы.",
+        null,
+        "Оба ведра были одинаковыми; проверялись указание пальцем, поворот корпуса и голос.",
+        "У слонов дихроматическое зрение и невысокая острота, но они не слепы вблизи."
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/smet-byrne-2013-pointing",
+          "basis": "full_text",
+          "evidence_note": "Methods: every pointing cue included continuous gaze alternation until choice",
+          "verified": false
+        },
+        {
+          "source_id": "src:cognition/plotnik-2013-visual-cues",
+          "basis": "full_text",
+          "evidence_note": "Methods: 5-second visual cue prior to table presentation without gaze alternation",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Почему нельзя объяснять разницу результатов Smet & Byrne (2013) и Plotnik et al. (2013) только видовыми различиями слонов?",
+      "options": [
+        "Обе статьи проверяли один и тот же вид африканского лесного слона",
+        "В Зимбабве слонам давали мясо, а в Таиланде — только пустые вёдра",
+        "Эксперименты различались протоколом: чередованием взгляда и временем показа",
+        "В Таиланде тестировали новорождённых телят, а в Зимбабве — старых самцов"
+      ],
+      "correct_index": 2,
+      "explanation": "У Смета и Бирна человек постоянно чередовал взгляд до выбора слона, тогда как у Плотника 5-секундная подсказка убиралась до подачи стола — разница методик могла повлиять на итог.",
+      "option_notes": [
+        "Смет и Бирн тестировали L. africana, а Плотник и коллеги — E. maximus.",
+        "В обоих опытах наградой служили фрукты или лакомства в одном из вёдер.",
+        null,
+        "В исследовании Плотника возраст слонов составлял от 3 до 42 лет."
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/jim-2021-reputation",
+          "basis": "full_text",
+          "evidence_note": "Results & Discussion: neither Exp 1 (string-pulling, n=8) nor Exp 2 (begging, n=10) supported indirect or direct reputation formation of humans",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Какой результат получили Jim et al. (2021), проверяя формирование репутации людей у азиатских слонов?",
+      "options": [
+        "Все 14 слонов сразу выбирали щедрого человека после одного наблюдения",
+        "После прямого опыта слоны выбирали щедрого, но не «подслушивали» со стороны",
+        "Слоны всегда предпочитали скупого человека, игнорируя кооперативного",
+        "Статистически подтверждённого предпочтения ни по опыту, ни по наблюдению не нашли"
+      ],
+      "correct_index": 3,
+      "explanation": "Ни в задаче с верёвкой (n = 8), ни в выпрашивании (n = 10) азиатские слоны не показали достоверного предпочтения кооперативного или щедрого человека.",
+      "option_notes": [
+        "Кажущийся эффект в одном тесте оказался ложноположительным из-за смещения в базовой фазе.",
+        "Ни непрямой опыт («подслушивание»), ни прямой опыт по отдельности не дали устойчивого выбора.",
+        "В базовой фазе 8 из 10 слонов случайно подошли к одному партнёру, а затем выбор был около 50/50.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-6-14-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:cognition/jim-2021-reputation",
+          "basis": "full_text",
+          "evidence_note": "Discussion: small sample (16 and 40 data points), visual modality, and low ecological validity (tiny food reward vs costly wild encounters)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/cognition/elephant-human-cues-and-reputation"
+      },
+      "type": "single_choice",
+      "prompt": "Как авторы Jim et al. (2021) объясняют свой отрицательный результат, не отрицая саму способность слонов оценивать людей?",
+      "options": [
+        "Малой выборкой, зрительным уклоном и низкой ценой ошибки (кусочек фрукта)",
+        "Тем, что у слонов полностью отсутствует долговременная память на людей",
+        "Высокой агрессивностью диких слонов в Таиланде во время эксперимента",
+        "Полным отсутствием у азиатских слонов обоняния и слухового восприятия"
+      ],
+      "correct_index": 0,
+      "explanation": "При рационе ~250 кг/сут потеря одного кусочка яблока малозначима (низкая экологическая валидность), к тому же тест опирался на зрение и малую выборку (16 и 40 точек).",
+      "option_notes": [
+        null,
+        "Напротив, содержащиеся слоны годами узнают своих махаутов и ветеринаров.",
+        "Все 14 слонов жили в неволе в туристическом центре и не проявляли агрессии.",
+        "Именно опора на слух и обоняние, по мнению авторов, мешала слонам в зрительном тесте."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-6-14",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Do Elephants Understand Human Gestures, Gaze, and Reputation?",
+        "cards": [
+          {
+            "heading": "Savanna Elephants and Spontaneous Human Pointing",
+            "body": "Can a non-domesticated species read human pointing cues? Anna Smet and Richard Byrne (2013) tested 11 captive African savanna elephants in Zimbabwe trained only on vocal commands. When an experimenter stood midway between two buckets, pointed with the whole arm, and alternated gaze between elephant and target, elephants chose the baited bucket in 67.5% of trials (46.7% in no-point controls), without improving from the first to second half. They even followed cross-body points from beside the empty bucket (59.8%)."
+          },
+          {
+            "heading": "Why the Arm Gesture Works While Gaze Alone Fails",
+            "body": "Smet and Byrne (2013) isolated which visual feature elephants used. Head-and-eye gaze alone yielded chance performance (45.0%), as did an elbow cross-body point protruding on the wrong side (52.4%). Thus, elephants tracked the forearm-and-hand direction itself rather than a simple body-protrusion rule seen in dogs. By contrast, in Joshua Plotnik et al.'s (2013) test of 7 captive Asian elephants in Thailand, the group failed to follow 5-second visual cues shown prior to table presentation."
+          },
+          {
+            "heading": "Protocol Differences and the Power of Vocal Cues",
+            "body": "One cannot infer species differences solely from these two studies because their protocols differed: Smet and Byrne's experimenter alternated gaze continuously until the elephant chose, whereas Plotnik et al. showed a 5-second cue behind a screen before sliding the table, without gaze alternation. Yet those same 7 Asian elephants reliably followed familiar vocal commands ('left', 'right'; median 21/24 with the experimenter), highlighting how strongly elephants rely on hearing and smell."
+          },
+          {
+            "heading": "Human Reputation Tests: Limits of a Null Result",
+            "body": "Hoi-Lam Jim and colleagues (2021) tested 14 captive Asian elephants in Thailand on whether they form human reputations via eavesdropping and direct experience (string-pulling with n = 8; begging from 'generous' vs 'selfish' humans with n = 10). No statistically supported preference emerged. Crucially, null results do not prove inability: wild elephants distinguish dangerous human groups, whereas tiny datasets (16 and 40 data points), visual tasks, and low stakes (a slice of fruit) limited ecological validity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-14-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Smet & Byrne (2013) find when testing 11 captive African elephants with whole-arm pointing?",
+        "options": [
+          "Elephants chose the indicated bucket in 67.5% of trials without prior training",
+          "Elephants learned to follow pointing only after 200 training trials",
+          "Without vocal commands, elephants refused to approach either bucket",
+          "All elephants relied strictly on smelling the hidden apple inside"
+        ],
+        "explanation": "Savanna elephants spontaneously followed whole-arm pointing (67.5% vs 46.7% in controls) and showed no learning trend from the first half to the second half of trials.",
+        "option_notes": [
+          null,
+          "Performance did not improve between the first and second halves of testing.",
+          "Safari handlers used only vocal commands, yet elephants understood silent pointing.",
+          "Control trials without pointing gave 46.7%, ruling out direct odor cues."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-14-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How did African elephants in Smet & Byrne (2013) respond to gaze-alone and elbow cross-body cues?",
+        "options": [
+          "They followed gaze at 90% accuracy but ignored extended arms completely",
+          "They chose the bucket on the protruding elbow side below chance",
+          "They performed at chance on both gaze alone (45.0%) and elbow points (52.4%)",
+          "They were frightened by head turns and ran back to their handlers"
+        ],
+        "explanation": "Neither head-and-eye gaze alone (45.0%) nor a protruding elbow pointing the wrong way (52.4%) guided choice—elephants tracked the forearm and hand orientation itself.",
+        "option_notes": [
+          "On the contrary, whole-arm pointing succeeded (67.5–72.4%) while gaze alone failed.",
+          "Dogs and chimpanzees show that below-chance limb-protrusion error, not elephants.",
+          null,
+          "Elephants calmly approached the buckets, choosing randomly in those two conditions."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-14-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What positive result did Plotnik et al. (2013) demonstrate even though 7 Asian elephants failed visual cues?",
+        "options": [
+          "Elephants cannot learn any human communicative signals, even speech",
+          "The same elephants reliably found hidden food using familiar vocal commands",
+          "Elephants distinguished only red bucket colors rather than hand shapes",
+          "Asian elephants are completely blind at distances closer than five meters"
+        ],
+        "explanation": "In a vocal control condition, all 7 Asian elephants succeeded using familiar spoken commands (median 21/24), supporting the importance of auditory cues.",
+        "option_notes": [
+          "The vocal condition proved elephants follow salient human auditory cues in novel tasks.",
+          null,
+          "Both buckets were identical; pointing, body orientation, and voice were tested.",
+          "Elephants have dichromatic vision and low acuity, not near-field blindness."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-14-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why should species differences not be inferred solely from contrasting Smet & Byrne (2013) and Plotnik et al. (2013)?",
+        "options": [
+          "Both studies tested the exact same African forest elephant subspecies",
+          "Zimbabwean elephants received meat while Thai elephants got empty buckets",
+          "The protocols differed in gaze alternation and cue timing before choice",
+          "Thailand tested newborn calves while Zimbabwe tested only old bulls"
+        ],
+        "explanation": "Smet & Byrne used continuous gaze alternation until choice, whereas Plotnik et al. gave a 5-second cue before sliding the table without gaze alternation; protocol differences could explain the gap.",
+        "option_notes": [
+          "Smet & Byrne tested L. africana while Plotnik et al. tested E. maximus.",
+          "Both studies baited buckets with fruit or food treats.",
+          null,
+          "Plotnik et al.'s subjects ranged from 3 to 42 years old."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-14-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What did Jim et al. (2021) find when testing human reputation formation in Asian elephants?",
+        "options": [
+          "All 14 elephants immediately preferred the generous human after one trial",
+          "Elephants preferred generous humans after direct experience but not eavesdropping",
+          "Elephants consistently chose the selfish human over the cooperative one",
+          "No statistically supported preference emerged from direct or indirect experience"
+        ],
+        "explanation": "Neither the cooperative string-pulling test (n = 8) nor the begging task (n = 10) yielded statistically supported preferences for cooperative or generous humans.",
+        "option_notes": [
+          "An apparent effect in one session was a false positive driven by baseline bias.",
+          "Neither indirect eavesdropping nor direct experience produced a reliable preference.",
+          "In the baseline, 8 of 10 chose one person by chance, and test choices stayed near 50/50.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-6-14-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do Jim et al. (2021) explain their null result without claiming elephants lack the ability?",
+        "options": [
+          "Small sample sizes, visual tasks, and low stakes (a tiny piece of fruit)",
+          "Elephants completely lack long-term memory for individual humans",
+          "High aggression among wild Thai elephants disrupted the testing area",
+          "Asian elephants have no sense of smell or hearing during experiments"
+        ],
+        "explanation": "On a ~250 kg daily diet, missing one piece of apple is trivial (low ecological validity), and visual tasks with small datasets (16 and 40 points) may miss real social evaluation.",
+        "option_notes": [
+          null,
+          "Captive elephants clearly recognize individual mahouts and veterinarians over years.",
+          "All 14 subjects were captive elephants habituated to human caretakers.",
+          "Authors specifically note that reliance on smell and hearing may hinder visual tests."
+        ]
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { en } from './messages.en';
 import { ru } from './messages.ru';
 import { detectLang, translate, translatePlural } from './i18n';
-import { locExercise, locLesson, stripStagePrefix } from './localize';
+import { formatStageLabel, locExercise, locLesson, stripStagePrefix } from './localize';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -84,4 +84,11 @@ test('stripStagePrefix убирает префикс «Этап N.» / «Stage N
   assert.equal(stripStagePrefix('  Stage 10. Elephants & people'), 'Elephants & people');
   assert.equal(stripStagePrefix('Клиническая подология'), 'Клиническая подология');
   assert.equal(stripStagePrefix('Этап 3.'), 'Этап 3.');
+});
+
+test('formatStageLabel форматирует «Этап N.» / «Stage N.» через среднюю точку', () => {
+  assert.equal(formatStageLabel('Этап 1. Знакомство'), 'Этап 1 · Знакомство');
+  assert.equal(formatStageLabel('Stage 1. Getting acquainted'), 'Stage 1 · Getting acquainted');
+  assert.equal(formatStageLabel('Stage 4. Family, society and communication'), 'Stage 4 · Family, society and communication');
+  assert.equal(formatStageLabel('Клиническая анестезиология и полевая'), 'Клиническая анестезиология и полевая');
 });

@@ -1,0 +1,491 @@
+{
+  "lesson": {
+    "id": "lsn:slon-8-8",
+    "interleave": true,
+    "title": "Мегасадовники Азии: как слоны разносят семена",
+    "review": {
+      "status": "draft",
+      "notes": "Новая волна (Этап 8, распространение семян азиатским слоном). Собран из src:ecology/campos-arceiz-2011-dispersal и src:ecology/mcconkey-2018-platymitra. Чёткое разделение данных по Loxodonta cyclotis (Ндоки) и Elephas maximus (Шри-Ланка, Мьянма, Таиланд)."
+    },
+    "intro_cards": [
+      {
+        "heading": "Африка против Азии: разница в переносе семян",
+        "body": "Широкий зев позволяет слонам глотать крупные плоды целиком, но три формы слонов не одинаковы как распространители. По сравнительному обзору Кампоса-Арсейса и Блейка (2011), наиболее плодояден африканский лесной слон (≥500 видов растений в рационе в Конго; 88% семян уносятся далее 1 км, 14% — далее 10 км, максимум 57 км). Азиатский слон (Elephas maximus) ест около 100 видов растений: в опытах с тамариндом (Tamarindus indica) 75,1% семян выживали при среднем прохождении через кишечник 39,5 часа (максимум 113,8 ч). По данным по 6 особям в Шри-Ланке и Мьянме, средний перенос составил 1–2 км (максимум 6 км)."
+      },
+      {
+        "heading": "Таиландский тест: гигантский плод и 7 потребителей",
+        "body": "В вечнозелёном лесу Таиланда Ким МакКонки и коллеги (2018) проверили, кто эффективнее распространяет семена дерева Platymitra macrocarpa — классического «мегафаунного» плода размером 80×60×58 мм с 5–10 крупными семенами. Деревья плодоносят подолгу (около 6 месяцев), что важно для редко приходящих слонов, и 67% урожая опадает на землю нетронутым древесными животными. Учёные оценили эффективность (SDE = доля съеденного урожая × выживаемость до 2-месячного всхода) для семи потребителей: слонов, замбаров, медведей, гиббонов, макак, белок и мунтжаков."
+      },
+      {
+        "heading": "Защита от жуков и задержка до сезона дождей",
+        "body": "Самыми эффективными распространителями P. macrocarpa оказались азиатские слоны (37% всех всходов; SDE = 0,0051), опередив медведей (24%), гиббонов (21%) и замбаров (17%), хотя замбары и гиббоны ели плоды чаще. Секрет слонов — высочайшее качество переноса. Семена, оставшиеся на земле, за 6–22 дня заражались жуками и прорастали уже через 4 месяца — в сухой прохладный период, где все всходы гибли. Семена же в слоновьем навозе защищены от жуков и прорастают лишь через 10 месяцев — прямо к тёплому сезону дождей, давая 16% выживаемости через 2 месяца против 1% вне навоза."
+      },
+      {
+        "heading": "Ограничения и угроза «анахронических плодов»",
+        "body": "Исследователи честно отмечают границы выводов. По обзору 2011 года, в Азии пока не доказано существование растений, полностью зависящих только от слонов — но это может отражать слабую изученность диеты. В работе МакКонки (2018) семена P. macrocarpa нашли лишь в 3 из 91 кучи навоза, а до всходов удалось отследить одну кучу (75 семян), используя её как модель и для расчётов по медведям и гиббонам. Однако свыше 40% плодов P. macrocarpa и Garcinia benthamii остаются неразнесёнными — признак нехватки мегафауны и перерезанных маршрутов."
+      }
+    ],
+    "source_ids": [
+      "src:ecology/campos-arceiz-2011-dispersal",
+      "src:ecology/mcconkey-2018-platymitra"
+    ],
+    "exercise_ids": [
+      "ex:slon-8-8-01",
+      "ex:slon-8-8-02",
+      "ex:slon-8-8-03",
+      "ex:slon-8-8-04",
+      "ex:slon-8-8-05",
+      "ex:slon-8-8-06"
+    ],
+    "exercise_support": {
+      "ex:slon-8-8-01": [
+        {
+          "card": 0,
+          "quote": "наиболее плодояден африканский лесной слон (≥500 видов растений в рационе в Конго; 88% семян уносятся далее 1 км, 14% — далее 10 км, максимум 57 км). Азиатский слон (Elephas maximus) ест около 100 видов растений"
+        }
+      ],
+      "ex:slon-8-8-02": [
+        {
+          "card": 0,
+          "quote": "По данным по 6 особям в Шри-Ланке и Мьянме, средний перенос составил 1–2 км (максимум 6 км)."
+        }
+      ],
+      "ex:slon-8-8-03": [
+        {
+          "card": 2,
+          "quote": "Самыми эффективными распространителями P. macrocarpa оказались азиатские слоны (37% всех всходов; SDE = 0,0051), опередив медведей (24%), гиббонов (21%) и замбаров (17%), хотя замбары и гиббоны ели плоды чаще."
+        }
+      ],
+      "ex:slon-8-8-04": [
+        {
+          "card": 2,
+          "quote": "Семена же в слоновьем навозе защищены от жуков и прорастают лишь через 10 месяцев — прямо к тёплому сезону дождей, давая 16% выживаемости через 2 месяца против 1% вне навоза."
+        }
+      ],
+      "ex:slon-8-8-05": [
+        {
+          "card": 1,
+          "quote": "Деревья плодоносят подолгу (около 6 месяцев), что важно для редко приходящих слонов"
+        }
+      ],
+      "ex:slon-8-8-06": [
+        {
+          "card": 3,
+          "quote": "семена P. macrocarpa нашли лишь в 3 из 91 кучи навоза, а до всходов удалось отследить одну кучу (75 семян), используя её как модель и для расчётов по медведям и гиббонам. Однако свыше 40% плодов P. macrocarpa и Garcinia benthamii остаются неразнесёнными"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-8-8-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/campos-arceiz-2011-dispersal",
+          "basis": "full_text",
+          "evidence_note": "Abstract & 1.2: African forest elephants are most frugivorous (>=500 plant species in Ndoki, Congo; 88% >1 km, max 57 km), followed by Asian (~100 species) and savanna elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "Как соотносятся африканский лесной и азиатский слоны по степени плодоядности в обзоре Campos-Arceiz & Blake (2011)?",
+      "options": [
+        "Азиатский слон ест вдвое больше видов плодов, чем лесной африканский",
+        "Наиболее плодояден африканский лесной слон, а азиатский занимает второе место",
+        "Азиатские слоны вообще не проглатывают крупные плоды из-за узкой глотки",
+        "Оба вида переносят семена строго на одинаковое расстояние до 57 км"
+      ],
+      "correct_index": 1,
+      "explanation": "Обзор показывает, что наиболее плодоядны африканские лесные слоны (в Конго зафиксирован перенос до 57 км), а азиатские слоны менее плодоядны, но всё равно служат ключевыми распространителями.",
+      "option_notes": [
+        "В Ндоки (Конго) лесные слоны едят не менее 500 видов растений, тогда как азиатские — около 100.",
+        null,
+        "Широкий зев азиатских слонов позволяет глотать крупные плоды вроде Platymitra macrocarpa.",
+        "В Шри-Ланке и Мьянме у азиатских слонов зафиксирован максимум 6 км (57 км — данные из Конго)."
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/campos-arceiz-2011-dispersal",
+          "basis": "full_text",
+          "evidence_note": "4.3 & Table 4: Campos-Arceiz et al. (2008b) 6 elephants in Sri Lanka and Myanmar: mean 1–2 km, max 6 km; Tamarindus indica 75.1% survival, mean GPT 39.5 h (max 113.8 h)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "На какое расстояние азиатские слоны переносили семена по замерам у 6 особей в Шри-Ланке и Мьянме?",
+      "options": [
+        "В среднем на 1–2 км, а максимально до 6 км при времени транзита ~39,5 ч",
+        "Строго на 50 метров вокруг материнского дерева из-за быстрого пищеварения",
+        "В среднем на 25–30 км и максимально свыше 150 км через морские проливы",
+        "Не более 100 метров, поскольку все семена разрушаются за 5 часов в желудке"
+      ],
+      "correct_index": 0,
+      "explanation": "При среднем прохождении семян тамаринда 39,5 ч (до 113,8 ч) слоны в Шри-Ланке и Мьянме уносили семена в среднем на 1–2 км и до 6 км.",
+      "option_notes": [
+        null,
+        "Перенос на 1–2 км значительно превышает дальность других животных в тех же лесах.",
+        "Средний перенос составил 1–2 км (максимум 6 км), а 57 км — рекорд лесного слона в Конго.",
+        "Напротив, в опытах с тамариндом 75,1% семян оставались жизнеспособными."
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/mcconkey-2018-platymitra",
+          "basis": "full_text",
+          "evidence_note": "Abstract & Results: Elephants most effective (37% of seedlings; SDE = 0.0051) via high quality/low quantity vs sambar (17%, high quantity/low quality) and gibbons (21%)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "За счёт какой стратегии слоны дали 37% всходов Platymitra macrocarpa, обойдя более частых едоков — гиббонов и замбаров?",
+      "options": [
+        "За счёт массового поедания всех плодов на ветках до их опадания на землю",
+        "За счёт высокого качества переноса при редких визитах к плодоносящим деревьям",
+        "За счёт закапывания каждого отдельного плода в глиняные норки под корнями",
+        "За счёт полного переваривания кожуры и моментального роста за одну ночь"
+      ],
+      "correct_index": 1,
+      "explanation": "Гиббоны и замбары потребляли плоды гораздо чаще (высокое количество), но большинство их семян погибало; слоны приходили редко, но обеспечивали максимальную выживаемость всходов.",
+      "option_notes": [
+        "Слоны подбирали опавшие плоды, посещая деревья нерегулярно (низкое количество).",
+        null,
+        "Слоны заглатывают плоды и оставляют семена в кучах навоза, а не закапывают в норы.",
+        "Напротив, прорастание в навозе задерживалось до 10 месяцев."
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/mcconkey-2018-platymitra",
+          "basis": "full_text",
+          "evidence_note": "Discussion: beetles infested exposed seeds in 6–22 d and triggered early germination at 4 mo (cool dry winter); seeds in dung germinated at 10 mo (wet season, 16% vs 1% survival)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "Почему задержка прорастания семян P. macrocarpa в слоновьем навозе до 10 месяцев повышает выживаемость всходов?",
+      "options": [
+        "За 10 месяцев семена успевают вырасти до метра ещё внутри навозной кучи",
+        "Задержка убивает зародыши жуков и позволяет прорасти только зимой в мороз",
+        "Навоз защищает от жуков, а всходы появляются в тёплый сезон дождей, а не в сухую зиму",
+        "Через 10 месяцев материнские деревья полностью сбрасывают листья и корни"
+      ],
+      "correct_index": 2,
+      "explanation": "Открытые семена за 6–22 дня повреждаются жуками и преждевременно прорастают на 4-й месяц в сухой сезон (гибель 100%); навоз защищает их до влажного сезона на 10-й месяц.",
+      "option_notes": [
+        "Через 10 месяцев появляются только первые всходы (16% выживаемости через 2 месяца), а не метровые деревья.",
+        "Зимнее (4-месячное) прорастание как раз приводило к гибели всех всходов от засухи.",
+        null,
+        "Выживаемость связана с совпадением с сезоном дождей и защитой от жуков, а не со сбросом листьев."
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/mcconkey-2018-platymitra",
+          "basis": "full_text",
+          "evidence_note": "Discussion: long fruiting period (~6 months, up to 20 mo) and steady fruit fall ensure availability to irregular passing elephants",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "Какая черта плодоношения P. macrocarpa помогает дереву «дождаться» редко проходящих слонов?",
+      "options": [
+        "Все плоды созревают и сгнивают одновременно за три дня в январе",
+        "Ярко-красный цвет плодов привлекает слонов с высоты крон на расстоянии 20 км",
+        "Плоды остаются на верхних ветвях на высоте 40 м, не падая на лесную подстилку",
+        "Растянутое примерно на 6 месяцев плодоношение с постепенным опадением плодов"
+      ],
+      "correct_index": 3,
+      "explanation": "Долгий период плодоношения (~6 месяцев) и равномерное опадение плодов повышают шанс, что кочующие по большим участкам слоны наткнутся на корм.",
+      "option_notes": [
+        "Напротив, дерево плодоносит около полугода (до 20 месяцев у одного дерева).",
+        "Плоды P. macrocarpa тускло-коричневые, что типично для «мегафаунных» плодов.",
+        "Около 67% урожая опадает на землю, где становится доступным наземным животным.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-8-8-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:ecology/mcconkey-2018-platymitra",
+          "basis": "full_text",
+          "evidence_note": "Methods & Results: 3 of 91 dung piles had seeds; 1 pile (n=75) monitored to emergence (proxy for bear/gibbon); >40% fruit undispersed (anachronistic fruit)",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/ecology/asian-elephant-seed-dispersal"
+      },
+      "type": "single_choice",
+      "prompt": "Какое методическое ограничение и какой тревожный сигнал выявила работа McConkey et al. (2018) в Таиланде?",
+      "options": [
+        "Всходы отследили лишь в 1 из 91 кучи навоза, а >40% плодов остаются неразнесёнными",
+        "Слоны съели 100% урожая за неделю, полностью лишив пищи гиббонов и медведей",
+        "Учёные не нашли ни одного всхода за три года ни под кронами, ни в навозе",
+        "Все 91 куча навоза содержали по 75 семян, но проросли только на асфальте дороги"
+      ],
+      "correct_index": 0,
+      "explanation": "Семена нашли лишь в 3 из 91 кучи (до всходов проследили одну с 75 семенами), но при этом свыше 40% плодов P. macrocarpa остаются неразнесёнными — признак дефицита мегафауны.",
+      "option_notes": [
+        null,
+        "Напротив, 67% плодов падало нетронутым, и >40% оставалось без переносчика.",
+        "Из 75 семян в отслеженной куче навоза через 10 месяцев взошли 12 проростков (16%).",
+        "Две кучи на дороге не удалось досмотреть, а всходы получили из одной лесной кучи."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-8-8",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Asia's Megagardeners: How Elephants Disperse Seeds",
+        "cards": [
+          {
+            "heading": "Africa vs. Asia: Contrasting Seed Dispersal Roles",
+            "body": "A wide gape lets elephants swallow large fruits whole, yet the three elephant forms differ as dispersers. Campos-Arceiz and Blake (2011) show African forest elephants are most frugivorous (>=500 plant species in Congo; 88% of seeds moved >1 km, 14% >10 km, max 57 km). Asian elephants (Elephas maximus) eat ~100 plant species: in tamarind (Tamarindus indica) trials, 75.1% of seeds survived a mean gut passage of 39.5 h (max 113.8 h). Across six elephants in Sri Lanka and Myanmar, mean dispersal reached 1–2 km (max 6 km)."
+          },
+          {
+            "heading": "A Thai Field Test: One Giant Fruit and Seven Consumers",
+            "body": "In a Thai evergreen rainforest, Kim McConkey and colleagues (2018) compared seed dispersal effectiveness (SDE = quantity × quality to 2-month seedlings) for Platymitra macrocarpa, a classic brown megafaunal fruit (80×60×58 mm, 5–10 seeds). Trees fruit over ~6 months—helping irregular elephant visits find crops—while 67% of fruits fall uneaten by canopy frugivores. Seven consumers were evaluated: elephants, sambar deer, bears, gibbons, macaques, squirrels, and barking deer."
+          },
+          {
+            "heading": "Beetle Protection and Delay Until the Wet Season",
+            "body": "Asian elephants proved the top dispersers of P. macrocarpa (37% of seedlings; SDE = 0.0051), ahead of bears (24%), gibbons (21%), and sambar (17%), even though sambar and gibbons ate more fruit. Their advantage lay in quality. Exposed seeds on the ground were beetle-infested within 6–22 days and germinated at 4 months during the cool dry season, where all seedlings died. Seeds in elephant dung escaped beetles and germinated at 10 months in the wet season (16% survival at 2 months vs. 1% outside dung)."
+          },
+          {
+            "heading": "Evidence Limits and the 'Anachronistic Fruit' Warning",
+            "body": "Both studies note clear limits. Campos-Arceiz and Blake (2011) found no confirmed strictly elephant-obligate Asian plants yet, likely due to sparse diet data. McConkey et al. (2018) found P. macrocarpa seeds in only 3 of 91 elephant dung piles and tracked emergence from one pile (75 seeds), also using dung survival as a proxy for bears and gibbons. Still, >40% of P. macrocarpa and Garcinia benthamii fruits go undispersed—signaling depleted megafauna."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-8-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do African forest and Asian elephants compare in frugivory according to Campos-Arceiz & Blake (2011)?",
+        "options": [
+          "Asian elephants eat twice as many fruit species as African forest elephants",
+          "African forest elephants are most frugivorous, with Asian elephants ranking second",
+          "Asian elephants cannot swallow large fruits because of a narrower throat",
+          "Both forms disperse seeds identically up to a maximum distance of 57 km"
+        ],
+        "explanation": "The review ranks African forest elephants as the most frugivorous (moving seeds up to 57 km in Congo), followed by Asian elephants, which still remain vital dispersers.",
+        "option_notes": [
+          "In Ndoki (Congo), forest elephants eat >=500 plant species versus ~100 in Asian elephants.",
+          null,
+          "Asian elephants readily swallow large megafaunal fruits such as Platymitra macrocarpa.",
+          "Dispersal measured 1–2 km (max 6 km) in Sri Lanka and Myanmar, versus 57 km in Congo."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-8-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How far did Asian elephants disperse seeds in tracking data from six individuals in Sri Lanka and Myanmar?",
+        "options": [
+          "A mean of 1–2 km and up to 6 km, with ~39.5 h mean gut retention",
+          "Strictly within 50 meters of parent trees due to rapid gut transit",
+          "An average of 25–30 km and over 150 km across marine straits",
+          "No more than 100 meters because stomach acids destroy seeds in 5 hours"
+        ],
+        "explanation": "With tamarind seed retention averaging 39.5 h (up to 113.8 h), elephants in Sri Lanka and Myanmar dispersed seeds a mean of 1–2 km and up to 6 km.",
+        "option_notes": [
+          null,
+          "Even 1–2 km far exceeds the dispersal distances of sympatric animals in those habitats.",
+          "Mean dispersal was 1–2 km (max 6 km); 57 km was recorded for forest elephants in Congo.",
+          "In feeding trials, 75.1% of tamarind seeds survived passage through Asian elephants."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-8-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What dispersal strategy gave elephants 37% of Platymitra macrocarpa seedlings despite fewer visits than gibbons or sambar?",
+        "options": [
+          "Consuming every fruit directly from high branches before any fell",
+          "High-quality dispersal via dung despite low-quantity irregular visits",
+          "Burying individual seeds inside clay burrows under tree roots",
+          "Digesting seed coats completely to trigger overnight germination"
+        ],
+        "explanation": "Gibbons and sambar handled far more fruit (high quantity) with low seedling survival, whereas rare elephant visits produced high-quality dispersal.",
+        "option_notes": [
+          "Elephants visited trees irregularly and fed on fallen fruit (low quantity).",
+          null,
+          "Elephants swallow fruits and deposit seeds in dung rather than burying them in burrows.",
+          "Seed germination in elephant dung was actually delayed to 10 months."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-8-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Why does delaying P. macrocarpa germination in elephant dung to 10 months boost seedling survival?",
+        "options": [
+          "Seedlings grow a meter tall inside the dung pile before reaching soil",
+          "The delay kills beetle larvae and times sprouting for cool dry winters",
+          "Dung shields seeds from beetles so sprouting aligns with warm wet rains",
+          "After 10 months parent trees drop all leaves and die back completely"
+        ],
+        "explanation": "Exposed seeds suffer beetle attack in 6–22 days and sprout at 4 months during the dry winter (100% mortality); dung delays emergence until the 10-month wet season.",
+        "option_notes": [
+          "At 10 months, seedlings merely emerge (16% 2-month survival), rather than growing a meter tall inside dung.",
+          "Early winter emergence at 4 months caused complete seedling mortality.",
+          null,
+          "Survival depends on wet-season timing and beetle protection, not parent leaf drop."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-8-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "Which fruiting trait helps P. macrocarpa wait for irregularly passing Asian elephants?",
+        "options": [
+          "All fruits ripen and rot simultaneously over three days in January",
+          "Bright red fruit skins attract elephants from 20 km across canopies",
+          "Fruits stay locked 40 m up in the canopy without dropping to the floor",
+          "A ~6-month fruiting period with steady daily fruit fall to the ground"
+        ],
+        "explanation": "Extended ~6-month fruiting and steady fruit fall keep ripe crops available long enough for wide-ranging elephants to encounter them.",
+        "option_notes": [
+          "Trees fruit over ~6 months (up to 20 months on one tree), not three days.",
+          "Megafaunal P. macrocarpa fruits are dull brown, not bright red.",
+          "About 67% of fruits fall uneaten to the forest floor.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-8-8-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What methodological limit and conservation warning emerged from McConkey et al. (2018)?",
+        "options": [
+          "Emergence was tracked in 1 of 91 dung piles, and >40% of fruit goes undispersed",
+          "Elephants ate 100% of the crop in a week, starving gibbons and bears",
+          "Researchers found zero seedlings over three years under trees or in dung",
+          "All 91 dung piles held 75 seeds, but seedlings sprouted only on asphalt roads"
+        ],
+        "explanation": "Only 3 of 91 dung piles held seeds (1 forest pile of 75 seeds was tracked to emergence), yet >40% of P. macrocarpa fruits remain undispersed—a sign of megafauna decline.",
+        "option_notes": [
+          null,
+          "Roughly 67% of fruits fell uneaten from the canopy and >40% went undispersed.",
+          "Twelve seedlings (16%) emerged at 10 months from the tracked forest dung pile.",
+          "Two road piles could not be monitored; seedlings emerged from the forest pile."
+        ]
+      }
+    }
+  ]
+}

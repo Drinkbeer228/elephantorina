@@ -22,12 +22,23 @@ import {
   computeSavannaLife,
   computeSavannaRiverVitalityStops,
 } from './savannaLife';
+import {
+  computeRealProgressSeasonAtY,
+  computeSavannaSeasonFlora,
+  computeSavannaSeasonVisual,
+  computeSavannaSectionBlend,
+  getSection1TransitionRange,
+  smoothstep01,
+} from './savannaSeason';
 
 export interface JungleSceneProps {
   courseSlug?: string;
   biome?: PathBiome;
   nextBiome?: PathBiome | null;
   transitionHeight?: number;
+  savannaSeason?: number;
+  savannaSeasonRealDone?: Readonly<Record<string, boolean>>;
+  savannaSeasonActiveId?: string | null;
   nextModuleKicker?: string;
   nextModuleTitle?: string;
   nodes: readonly JungleNodeSpot[];
@@ -48,14 +59,48 @@ function ambRand(seed: number): number {
   return s - Math.floor(s);
 }
 
-interface AmbienceCloud { x: number; y: number; s: number; drift: number; dur: number; delay: number }
+interface AmbienceCloud {
+  x: number;
+  y: number;
+  s: number;
+  drift: number;
+  dur: number;
+  delay: number;
+  layer: 'high' | 'mid';
+}
 interface AmbienceBird { x: number; y: number; s: number; dur: number; delay: number; glide: number }
+interface AmbienceVeil {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+  drift: number;
+  dur: number;
+  delay: number;
+  alt: boolean;
+}
+
+/** Deterministic staggered CSS motion variables from coordinates so nearby elements move organically. */
+function swayVars(x: number, y: number, baseDur = 5.6, span = 3.2): CSSProperties {
+  const r1 = ambRand(Math.round(x * 13 + y * 7));
+  const r2 = ambRand(Math.round(x * 29 + y * 19 + 11));
+  const dur = Math.round((baseDur + r1 * span) * 10) / 10;
+  const delay = Math.round(r2 * dur * 10) / 10;
+  return {
+    '--jf-sway-dur': `${dur}s`,
+    '--jf-sway-delay': `-${delay}s`,
+  } as CSSProperties;
+}
+
+function shouldSway(x: number, y: number, chance = 0.4): boolean {
+  return ambRand(Math.round(x * 41 + y * 83 + 5)) < chance;
+}
 
 /** Soft drifting cumulus puffs — pure decoration, never intercepts touches. */
 function AmbienceCloud({ c, opacity }: { c: AmbienceCloud; opacity?: number }) {
   return (
     <g
-      className="jf-cloud"
+      className={`jf-cloud${c.layer === 'high' ? ' jf-cloud--high' : ''}`}
       style={
         {
           animationDuration: `${c.dur}s`,
@@ -175,31 +220,33 @@ function RiverFeatureArt({ feature }: { feature: RiverFeature }) {
   if (feature.kind === 'lilypad') {
     return (
       <g transform={`translate(${feature.x}, ${feature.y}) scale(${feature.scale}) rotate(${feature.rotation})`}>
-        {feature.paired && (
-          <g transform="translate(13, -8) scale(0.66) rotate(40)">
-            <ellipse cx="1" cy="3" rx="12" ry="7.5" className="jf-water-shadow" />
-            <path d="M0 0 L9 -4 A11 7.5 0 1 1 7 5 Z" className="jf-lilypad" />
-            <path d="M-2 -1 L-8 -3 M-2 1 L-7 3" className="jf-lilypad-vein" />
-          </g>
-        )}
-        {/* Water shadow */}
-        <ellipse cx="1" cy="3" rx="13" ry="8" className="jf-water-shadow" />
-        {/* Notched lily pad */}
-        <path
-          d="M0 0 L10 -5 A12 8.5 0 1 1 8 6 Z"
-          className="jf-lilypad"
-        />
-        <path d="M-2 -1 L-9 -3 M-2 1 L-8 4 M0 2 L2 7" className="jf-lilypad-vein" />
-        {feature.hasFlower && (
-          <g transform="translate(-3, -2)">
-            <ellipse cx="-4" cy="0" rx="4" ry="2.5" transform="rotate(-25 -4 0)" className="jf-lotus-outer" />
-            <ellipse cx="4" cy="0" rx="4" ry="2.5" transform="rotate(25 4 0)" className="jf-lotus-outer" />
-            <ellipse cx="0" cy="-3" rx="3.2" ry="4" className="jf-lotus-inner" />
-            <ellipse cx="-2" cy="-1" rx="2.5" ry="3.2" transform="rotate(-15 -2 -1)" className="jf-lotus-hi" />
-            <ellipse cx="2" cy="-1" rx="2.5" ry="3.2" transform="rotate(15 2 -1)" className="jf-lotus-hi" />
-            <circle cx="0" cy="-1" r="1.6" className="jf-flower-core" />
-          </g>
-        )}
+        <g className="jf-lily-bob" style={swayVars(feature.x, feature.y, 7.2, 3.8)}>
+          {feature.paired && (
+            <g transform="translate(13, -8) scale(0.66) rotate(40)">
+              <ellipse cx="1" cy="3" rx="12" ry="7.5" className="jf-water-shadow" />
+              <path d="M0 0 L9 -4 A11 7.5 0 1 1 7 5 Z" className="jf-lilypad" />
+              <path d="M-2 -1 L-8 -3 M-2 1 L-7 3" className="jf-lilypad-vein" />
+            </g>
+          )}
+          {/* Water shadow */}
+          <ellipse cx="1" cy="3" rx="13" ry="8" className="jf-water-shadow" />
+          {/* Notched lily pad */}
+          <path
+            d="M0 0 L10 -5 A12 8.5 0 1 1 8 6 Z"
+            className="jf-lilypad"
+          />
+          <path d="M-2 -1 L-9 -3 M-2 1 L-8 4 M0 2 L2 7" className="jf-lilypad-vein" />
+          {feature.hasFlower && (
+            <g transform="translate(-3, -2)">
+              <ellipse cx="-4" cy="0" rx="4" ry="2.5" transform="rotate(-25 -4 0)" className="jf-lotus-outer" />
+              <ellipse cx="4" cy="0" rx="4" ry="2.5" transform="rotate(25 4 0)" className="jf-lotus-outer" />
+              <ellipse cx="0" cy="-3" rx="3.2" ry="4" className="jf-lotus-inner" />
+              <ellipse cx="-2" cy="-1" rx="2.5" ry="3.2" transform="rotate(-15 -2 -1)" className="jf-lotus-hi" />
+              <ellipse cx="2" cy="-1" rx="2.5" ry="3.2" transform="rotate(15 2 -1)" className="jf-lotus-hi" />
+              <circle cx="0" cy="-1" r="1.6" className="jf-flower-core" />
+            </g>
+          )}
+        </g>
       </g>
     );
   }
@@ -249,24 +296,29 @@ function FloraProp({ prop }: { prop: BankProp }) {
         <path d="M-5 3 C-9 1.5, -10 5, -5 5.5 Z" className="jf-shelf-mush" />
 
         {/* Multi-layered lush scalloped canopy with dark underside, mid crown, and sunlit leaf tufts */}
-        <g className="jf-sway" style={{ transformOrigin: '0px -14px' }}>
-          <path
-            d="M-30 -11 C-36 -20, -27 -32, -16 -28 C-11 -39, 11 -39, 16 -28 C27 -31, 35 -20, 29 -10 C22 -4, 10 -3, 0 -4 C-11 -3, -23 -5, -30 -11 Z"
-            className="jf-leaf-dark"
-          />
-          <path
-            d="M-25 -18 C-28 -27, -18 -35, -10 -31 C-5 -42, 11 -41, 15 -30 C23 -32, 28 -23, 22 -16 C15 -11, 5 -11, 0 -12 C-8 -11, -19 -12, -25 -18 Z"
-            className="jf-leaf-mid"
-          />
-          <path
-            d="M-15 -26 C-16 -34, -8 -39, -1 -37 C6 -41, 15 -34, 12 -26 C6 -22, -8 -22, -15 -26 Z"
-            className="jf-leaf-light"
-          />
-          <ellipse cx="-5" cy="-33" rx="5.5" ry="3.2" className="jf-leaf-hi" />
-          <ellipse cx="6" cy="-30" rx="4.2" ry="2.6" className="jf-leaf-hi" />
-          {/* Little scalloped foliage texture arcs */}
-          <path d="M-17 -21 Q-12 -25 -7 -21 M4 -27 Q9 -31 14 -27 M-5 -15 Q0 -18 5 -15" className="jf-leaf-vein" />
-        </g>
+        {(() => {
+          const sways = shouldSway(prop.x, prop.y, 0.56);
+          return (
+            <g className={sways ? 'jf-sway' : undefined} style={sways ? { transformOrigin: '0px -14px', ...swayVars(prop.x, prop.y, 5.8, 3.0) } : undefined}>
+              <path
+                d="M-30 -11 C-36 -20, -27 -32, -16 -28 C-11 -39, 11 -39, 16 -28 C27 -31, 35 -20, 29 -10 C22 -4, 10 -3, 0 -4 C-11 -3, -23 -5, -30 -11 Z"
+                className="jf-leaf-dark"
+              />
+              <path
+                d="M-25 -18 C-28 -27, -18 -35, -10 -31 C-5 -42, 11 -41, 15 -30 C23 -32, 28 -23, 22 -16 C15 -11, 5 -11, 0 -12 C-8 -11, -19 -12, -25 -18 Z"
+                className="jf-leaf-mid"
+              />
+              <path
+                d="M-15 -26 C-16 -34, -8 -39, -1 -37 C6 -41, 15 -34, 12 -26 C6 -22, -8 -22, -15 -26 Z"
+                className="jf-leaf-light"
+              />
+              <ellipse cx="-5" cy="-33" rx="5.5" ry="3.2" className="jf-leaf-hi" />
+              <ellipse cx="6" cy="-30" rx="4.2" ry="2.6" className="jf-leaf-hi" />
+              {/* Little scalloped foliage texture arcs */}
+              <path d="M-17 -21 Q-12 -25 -7 -21 M4 -27 Q9 -31 14 -27 M-5 -15 Q0 -18 5 -15" className="jf-leaf-vein" />
+            </g>
+          );
+        })()}
 
         {/* Optional perched storybook songbird */}
         {prop.hasBird && (
@@ -284,37 +336,41 @@ function FloraProp({ prop }: { prop: BankProp }) {
   }
 
   if (prop.kind === 'berryBush') {
+    const sways = shouldSway(prop.x, prop.y, 0.34);
     return (
       <g transform={tf} opacity={op} className="jf-prop jf-berry-bush">
         <ellipse cx="0" cy="11" rx="24" ry="5.5" className="jf-cast-shadow" />
-        <path
-          d="M-21 5 C-25 -4, -17 -12, -9 -9 C-5 -18, 8 -18, 11 -9 C19 -11, 25 -3, 21 5 C14 9, -14 9, -21 5 Z"
-          className="jf-leaf-dark"
-        />
-        <path
-          d="M-16 1 C-18 -7, -10 -13, -4 -10 C0 -17, 9 -16, 11 -8 C16 -9, 19 -2, 15 3 C8 6, -9 6, -16 1 Z"
-          className="jf-leaf-mid"
-        />
-        <ellipse cx="-3" cy="-9" rx="7.5" ry="4.5" className="jf-leaf-light" />
-        <ellipse cx="7" cy="-6" rx="5" ry="3.4" className="jf-leaf-light" />
-        {/* Red & indigo berries with specular highlights */}
-        <circle cx="-10" cy="0" r="2.6" className="jf-berry-red" />
-        <circle cx="6" cy="2" r="2.6" className="jf-berry-red" />
-        <circle cx="1" cy="-8" r="2.4" className="jf-berry-red" />
-        <circle cx="-2" cy="3" r="2.6" className="jf-berry-blue" />
-        <circle cx="11" cy="-2" r="2.4" className="jf-berry-blue" />
-        <circle cx="-11" cy="-1" r="0.7" fill="#fff" opacity="0.75" />
-        <circle cx="5" cy="1" r="0.7" fill="#fff" opacity="0.75" />
-        <circle cx="-3" cy="2" r="0.7" fill="#fff" opacity="0.7" />
+        <g className={sways ? 'jf-sway jf-sway-soft' : undefined} style={sways ? { transformOrigin: '0px 6px', ...swayVars(prop.x, prop.y, 6.1, 3.3) } : undefined}>
+          <path
+            d="M-21 5 C-25 -4, -17 -12, -9 -9 C-5 -18, 8 -18, 11 -9 C19 -11, 25 -3, 21 5 C14 9, -14 9, -21 5 Z"
+            className="jf-leaf-dark"
+          />
+          <path
+            d="M-16 1 C-18 -7, -10 -13, -4 -10 C0 -17, 9 -16, 11 -8 C16 -9, 19 -2, 15 3 C8 6, -9 6, -16 1 Z"
+            className="jf-leaf-mid"
+          />
+          <ellipse cx="-3" cy="-9" rx="7.5" ry="4.5" className="jf-leaf-light" />
+          <ellipse cx="7" cy="-6" rx="5" ry="3.4" className="jf-leaf-light" />
+          {/* Red & indigo berries with specular highlights */}
+          <circle cx="-10" cy="0" r="2.6" className="jf-berry-red" />
+          <circle cx="6" cy="2" r="2.6" className="jf-berry-red" />
+          <circle cx="1" cy="-8" r="2.4" className="jf-berry-red" />
+          <circle cx="-2" cy="3" r="2.6" className="jf-berry-blue" />
+          <circle cx="11" cy="-2" r="2.4" className="jf-berry-blue" />
+          <circle cx="-11" cy="-1" r="0.7" fill="#fff" opacity="0.75" />
+          <circle cx="5" cy="1" r="0.7" fill="#fff" opacity="0.75" />
+          <circle cx="-3" cy="2" r="0.7" fill="#fff" opacity="0.7" />
+        </g>
       </g>
     );
   }
 
   if (prop.kind === 'fern') {
+    const sways = shouldSway(prop.x, prop.y, 0.58);
     return (
       <g transform={tf} opacity={op} className="jf-prop jf-fern">
         <ellipse cx="0" cy="8" rx="19" ry="5" className="jf-cast-shadow" />
-        <g className="jf-sway" style={{ transformOrigin: '0px 7px' }}>
+        <g className={sways ? 'jf-sway' : undefined} style={sways ? { transformOrigin: '0px 7px', ...swayVars(prop.x, prop.y, 4.9, 2.8) } : undefined}>
           {/* Left arching serrated frond */}
           <path d="M0 7 C-7 -1, -18 -5, -24 2 C-17 0, -13 2, -16 5 C-10 3, -6 4, 0 7 Z" className="jf-leaf-dark" />
           {/* Right arching serrated frond */}
@@ -332,29 +388,32 @@ function FloraProp({ prop }: { prop: BankProp }) {
   }
 
   if (prop.kind === 'bush') {
+    const sways = shouldSway(prop.x, prop.y, 0.34);
     return (
       <g transform={tf} opacity={op} className="jf-prop jf-bush">
         <ellipse cx="0" cy="10" rx="22" ry="5" className="jf-cast-shadow" />
-        <path
-          d="M-19 5 C-22 -3, -15 -11, -8 -8 C-4 -16, 7 -16, 10 -8 C17 -10, 22 -3, 18 5 C11 8, -11 8, -19 5 Z"
-          className="jf-leaf-dark"
-        />
-        <path
-          d="M-14 1 C-16 -6, -9 -11, -3 -9 C1 -15, 9 -14, 11 -7 C15 -8, 17 -2, 13 3 C7 6, -8 6, -14 1 Z"
-          className="jf-leaf-mid"
-        />
-        <ellipse cx="-2" cy="-7" rx="6.5" ry="4" className="jf-leaf-light" />
-        <g transform="translate(8, -1)">
-          <circle cx="0" cy="0" r="2.7" className={v === 0 ? 'jf-flower-pink' : 'jf-flower-lav'} />
-          <circle cx="0" cy="0" r="1" className="jf-flower-core" />
-        </g>
-        <g transform="translate(-8, 1)">
-          <circle cx="0" cy="0" r="2.5" className={v === 0 ? 'jf-flower-lav' : 'jf-flower-pink'} />
-          <circle cx="0" cy="0" r="0.9" className="jf-flower-core" />
-        </g>
-        <g transform="translate(0, -6)">
-          <circle cx="0" cy="0" r="2.2" className="jf-flower-white" />
-          <circle cx="0" cy="0" r="0.8" className="jf-flower-core" />
+        <g className={sways ? 'jf-sway jf-sway-soft' : undefined} style={sways ? { transformOrigin: '0px 6px', ...swayVars(prop.x, prop.y, 6.4, 3.2) } : undefined}>
+          <path
+            d="M-19 5 C-22 -3, -15 -11, -8 -8 C-4 -16, 7 -16, 10 -8 C17 -10, 22 -3, 18 5 C11 8, -11 8, -19 5 Z"
+            className="jf-leaf-dark"
+          />
+          <path
+            d="M-14 1 C-16 -6, -9 -11, -3 -9 C1 -15, 9 -14, 11 -7 C15 -8, 17 -2, 13 3 C7 6, -8 6, -14 1 Z"
+            className="jf-leaf-mid"
+          />
+          <ellipse cx="-2" cy="-7" rx="6.5" ry="4" className="jf-leaf-light" />
+          <g transform="translate(8, -1)">
+            <circle cx="0" cy="0" r="2.7" className={v === 0 ? 'jf-flower-pink' : 'jf-flower-lav'} />
+            <circle cx="0" cy="0" r="1" className="jf-flower-core" />
+          </g>
+          <g transform="translate(-8, 1)">
+            <circle cx="0" cy="0" r="2.5" className={v === 0 ? 'jf-flower-lav' : 'jf-flower-pink'} />
+            <circle cx="0" cy="0" r="0.9" className="jf-flower-core" />
+          </g>
+          <g transform="translate(0, -6)">
+            <circle cx="0" cy="0" r="2.2" className="jf-flower-white" />
+            <circle cx="0" cy="0" r="0.8" className="jf-flower-core" />
+          </g>
         </g>
       </g>
     );
@@ -381,33 +440,36 @@ function FloraProp({ prop }: { prop: BankProp }) {
   if (prop.kind === 'wildflowers') {
     const petalClass = v === 0 ? 'jf-flower-lav' : v === 1 ? 'jf-flower-pink' : 'jf-flower-white';
     const altClass = v === 0 ? 'jf-flower-white' : v === 1 ? 'jf-flower-lav' : 'jf-flower-pink';
+    const sways = shouldSway(prop.x, prop.y, 0.32);
     return (
       <g transform={tf} opacity={op} className="jf-wildflowers">
-        {/* Tiny grass blades */}
-        <path d="M-7 4 Q-9 -1 -11 -3 M-6 4 Q-5 -2 -4 -4 M7 3 Q9 -1 11 -2" className="jf-grass-tuft" />
-        {/* Blossom 1 */}
-        <g transform="translate(-5, 0)">
-          <circle cx="-2.1" cy="0" r="1.8" className={petalClass} />
-          <circle cx="2.1" cy="0" r="1.8" className={petalClass} />
-          <circle cx="0" cy="-2" r="1.8" className={petalClass} />
-          <circle cx="0" cy="2" r="1.8" className={petalClass} />
-          <circle cx="0" cy="0" r="1.2" className="jf-flower-core" />
-        </g>
-        {/* Blossom 2 */}
-        <g transform="translate(6, 2) scale(0.85)">
-          <circle cx="-2" cy="0" r="1.7" className={altClass} />
-          <circle cx="2" cy="0" r="1.7" className={altClass} />
-          <circle cx="0" cy="-2" r="1.7" className={altClass} />
-          <circle cx="0" cy="2" r="1.7" className={altClass} />
-          <circle cx="0" cy="0" r="1.1" className="jf-flower-core" />
-        </g>
-        {/* Blossom 3 */}
-        <g transform="translate(1, -4) scale(0.72)">
-          <circle cx="-2" cy="0" r="1.7" className={petalClass} />
-          <circle cx="2" cy="0" r="1.7" className={petalClass} />
-          <circle cx="0" cy="-2" r="1.7" className={petalClass} />
-          <circle cx="0" cy="2" r="1.7" className={petalClass} />
-          <circle cx="0" cy="0" r="1.1" className="jf-flower-core" />
+        <g className={sways ? 'jf-sway jf-sway-soft' : undefined} style={sways ? { transformOrigin: '0px 4px', ...swayVars(prop.x, prop.y, 4.7, 2.8) } : undefined}>
+          {/* Tiny grass blades */}
+          <path d="M-7 4 Q-9 -1 -11 -3 M-6 4 Q-5 -2 -4 -4 M7 3 Q9 -1 11 -2" className="jf-grass-tuft" />
+          {/* Blossom 1 */}
+          <g transform="translate(-5, 0)">
+            <circle cx="-2.1" cy="0" r="1.8" className={petalClass} />
+            <circle cx="2.1" cy="0" r="1.8" className={petalClass} />
+            <circle cx="0" cy="-2" r="1.8" className={petalClass} />
+            <circle cx="0" cy="2" r="1.8" className={petalClass} />
+            <circle cx="0" cy="0" r="1.2" className="jf-flower-core" />
+          </g>
+          {/* Blossom 2 */}
+          <g transform="translate(6, 2) scale(0.85)">
+            <circle cx="-2" cy="0" r="1.7" className={altClass} />
+            <circle cx="2" cy="0" r="1.7" className={altClass} />
+            <circle cx="0" cy="-2" r="1.7" className={altClass} />
+            <circle cx="0" cy="2" r="1.7" className={altClass} />
+            <circle cx="0" cy="0" r="1.1" className="jf-flower-core" />
+          </g>
+          {/* Blossom 3 */}
+          <g transform="translate(1, -4) scale(0.72)">
+            <circle cx="-2" cy="0" r="1.7" className={petalClass} />
+            <circle cx="2" cy="0" r="1.7" className={petalClass} />
+            <circle cx="0" cy="-2" r="1.7" className={petalClass} />
+            <circle cx="0" cy="2" r="1.7" className={petalClass} />
+            <circle cx="0" cy="0" r="1.1" className="jf-flower-core" />
+          </g>
         </g>
       </g>
     );
@@ -432,7 +494,7 @@ function FloraProp({ prop }: { prop: BankProp }) {
     return (
       <g transform={tf} opacity={op} className="jf-prop jf-reeds">
         <ellipse cx="0" cy="7" rx="13" ry="3.8" className="jf-water-foam" />
-        <g className="jf-sway" style={{ transformOrigin: '0px 6px' }}>
+        <g className="jf-sway" style={{ transformOrigin: '0px 6px', ...swayVars(prop.x, prop.y, 4.6, 2.7) }}>
           <path d="M-6 6 Q-10 -8 -13 -16" className="jf-reed-stem" />
           <path d="M-1 6 Q-2 -11 0 -20" className="jf-reed-stem" />
           <path d="M4 6 Q8 -7 11 -14" className="jf-reed-stem" />
@@ -494,6 +556,9 @@ export function JungleScene({
   biome = 'jungle',
   nextBiome = null,
   transitionHeight = 0,
+  savannaSeason,
+  savannaSeasonRealDone,
+  savannaSeasonActiveId,
   nodes,
   seps,
   units,
@@ -629,43 +694,124 @@ export function JungleScene({
     [isSavanna, savannaLife, height],
   );
 
-  // Deterministic ambient sky life: drifting clouds, gliding birds, mist density at the transition seam.
+  const hasSeasonScope = isSavanna && savannaSeason !== undefined && Boolean(units && units.length > 0);
+  const seasonVisual = useMemo(
+    () => (hasSeasonScope ? computeSavannaSeasonVisual(savannaSeason!) : null),
+    [hasSeasonScope, savannaSeason],
+  );
+  const section1EndY = units && units.length > 0 ? units[0]!.yEnd : 0;
+  const hasMoreUnits = Boolean(units && units.length > 1);
+  const nextUnitHeight = units && units.length > 1 ? Math.max(240, units[1]!.yEnd - units[1]!.yStart) : 0;
+  const [s1TransStart, s1TransEnd] = useMemo(
+    () =>
+      hasSeasonScope && hasMoreUnits && section1EndY > 0
+        ? getSection1TransitionRange(section1EndY, nextUnitHeight, height)
+        : [section1EndY, section1EndY],
+    [hasSeasonScope, hasMoreUnits, section1EndY, nextUnitHeight, height],
+  );
+
+  const s1RealNodes = useMemo(
+    () =>
+      hasSeasonScope && savannaSeasonRealDone
+        ? nodes
+            .filter((n) => n.unitIndex === 0)
+            .map((n) => ({ id: n.id, y: n.y, done: Boolean(savannaSeasonRealDone[n.id]) }))
+            .sort((a, b) => a.y - b.y)
+        : [],
+    [hasSeasonScope, savannaSeasonRealDone, nodes],
+  );
+  const s1ActiveIdx = useMemo(() => {
+    if (s1RealNodes.length === 0 || !savannaSeasonActiveId) return undefined;
+    const idx = s1RealNodes.findIndex((n) => n.id === savannaSeasonActiveId);
+    return idx >= 0 ? idx : undefined;
+  }, [s1RealNodes, savannaSeasonActiveId]);
+
+  const seasonFlora = useMemo(() => {
+    if (!hasSeasonScope || !scene || section1EndY <= 0) {
+      return { tufts: [], bankTufts: [], sprouts: [], wildflowers: [] };
+    }
+    return computeSavannaSeasonFlora({
+      width,
+      maxY: section1EndY,
+      compact,
+      riverHalfWidth,
+      riverPts: scene.riverPts,
+      nodes,
+      crossings: scene.crossings,
+    });
+  }, [hasSeasonScope, scene, section1EndY, width, compact, riverHalfWidth, nodes]);
+
+  // Deterministic ambient sky life: multi-speed parallax clouds, translucent mist/haze veils, and distant gliding birds.
   const ambience = useMemo(() => {
     const seedBase = slug.length * 31 + Math.round(width) + height;
     const skySpan = Math.min(200, Math.max(96, Math.round(height * 0.14)));
     const clouds: AmbienceCloud[] = [];
-    const cloudCount = isSavanna ? 4 : 3;
+    const midBands = Math.min(9, Math.floor(Math.max(0, height - 420) / 1450));
+    const topClouds = isSavanna ? 3 : 2;
+    const cloudCount = topClouds + midBands;
     for (let i = 0; i < cloudCount; i++) {
       const r1 = ambRand(seedBase + i * 7);
       const r2 = ambRand(seedBase + i * 7 + 1);
       const r3 = ambRand(seedBase + i * 7 + 2);
-      const slotX = (i + 0.2 + 0.6 * r1) / cloudCount;
+      const isHigh = i % 2 === 0;
+      const inUpperSky = i < topClouds;
+      const slotX = inUpperSky ? (i + 0.18 + 0.64 * r1) / topClouds : 0.16 + 0.68 * r1;
+      const baseY = inUpperSky
+        ? Math.round(62 + skySpan * r2)
+        : Math.round(480 + ((i - topClouds + 0.35 + 0.35 * r2) / Math.max(1, midBands)) * Math.max(300, height - 760));
+      const baseDur = isHigh ? 56 + 22 * r2 : 41 + 15 * r2;
       clouds.push({
-        x: Math.round(width * (0.1 + 0.8 * slotX)),
-        y: Math.round(64 + skySpan * r2),
-        s: isSavanna ? 0.72 + 0.62 * r3 : 0.64 + 0.5 * r3,
-        drift: Math.round((18 + 24 * r1) * (compact ? 0.8 : 1)),
-        dur: Math.round((36 + 26 * r2) * 10) / 10,
-        delay: Math.round(r3 * 40 * 10) / 10,
+        x: Math.round(width * (0.08 + 0.84 * slotX)),
+        y: baseY,
+        s: (isSavanna ? 0.76 + 0.62 * r3 : 0.68 + 0.52 * r3) * (isHigh ? 1.08 : 0.92),
+        drift: Math.round((isHigh ? 44 + 28 * r1 : 28 + 20 * r1) * (compact ? 0.85 : 1) * (i % 3 === 0 ? -1 : 1)),
+        dur: Math.round(baseDur * 10) / 10,
+        delay: Math.round(r3 * baseDur * 10) / 10,
+        layer: isHigh ? 'high' : 'mid',
       });
     }
+
+    const veilCount = Math.min(12, Math.max(2, Math.round(height / 1200)));
+    const airVeils: AmbienceVeil[] = [];
+    for (let i = 0; i < veilCount; i++) {
+      const r1 = ambRand(seedBase + 109 + i * 9);
+      const r2 = ambRand(seedBase + 109 + i * 9 + 1);
+      const r3 = ambRand(seedBase + 109 + i * 9 + 2);
+      const dur = Math.round((46 + 28 * r2) * 10) / 10;
+      const y = Math.round(220 + ((i + 0.25 + 0.5 * r1) / veilCount) * Math.max(240, height - 480));
+      airVeils.push({
+        x: Math.round(width * (0.24 + 0.52 * r2)),
+        y,
+        rx: Math.round(width * (0.44 + 0.2 * r3)),
+        ry: Math.round(isSavanna ? 58 + 22 * r1 : 48 + 20 * r1),
+        drift: Math.round((22 + 24 * r1) * (i % 2 === 0 ? 1 : -1)),
+        dur,
+        delay: Math.round(r3 * dur * 10) / 10,
+        alt: i % 2 === 1,
+      });
+    }
+
     const birds: AmbienceBird[] = [];
-    const birdCount = isSavanna ? 3 : 2;
+    const birdCount = Math.min(5, isSavanna ? Math.max(3, Math.round(height / 3600)) : Math.max(2, Math.round(height / 3600)));
     for (let i = 0; i < birdCount; i++) {
       const r1 = ambRand(seedBase + 53 + i * 5);
       const r2 = ambRand(seedBase + 53 + i * 5 + 1);
       const r3 = ambRand(seedBase + 53 + i * 5 + 2);
-      const slotX = (i + 0.25 + 0.5 * r1) / birdCount;
+      const slotX = (i + 0.22 + 0.56 * r1) / birdCount;
+      const yBand = i >= 2 && height > 1400
+        ? Math.round(420 + ((i - 1.5) / Math.max(1, birdCount - 2)) * Math.max(400, height - 900) + (r2 - 0.5) * 180)
+        : Math.round(84 + skySpan * r2);
+      const dur = Math.round((44 + 24 * r2) * 10) / 10;
       birds.push({
-        x: Math.round(width * (0.12 + 0.76 * slotX)),
-        y: Math.round(86 + skySpan * r2),
-        s: 0.85 + 0.45 * r3,
-        dur: Math.round((30 + 20 * r2) * 10) / 10,
-        delay: Math.round(r3 * 36 * 10) / 10,
-        glide: Math.round(12 + 14 * r1),
+        x: Math.round(width * (0.14 + 0.72 * slotX)),
+        y: yBand,
+        s: 0.85 + 0.42 * r3,
+        dur,
+        delay: Math.round(r3 * dur * 10) / 10,
+        glide: Math.round((34 + 24 * r1) * (i % 2 === 0 ? 1 : -1)),
       });
     }
-    return { clouds, birds };
+    return { clouds, airVeils, birds };
   }, [slug, width, height, isSavanna, compact]);
 
   if (!scene) return null;
@@ -790,6 +936,33 @@ export function JungleScene({
           </>
         )}
 
+        {/* Soft emerald vegetation reflections hugging the jungle riverbanks */}
+        {!savannaLayer && (
+          <g className="jf-river-reflect" pointerEvents="none">
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke="var(--jf-canopy-sil)"
+              strokeWidth={riverHalfWidth * 2 + 6}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="34 46"
+              opacity="0.14"
+            />
+            <path
+              d={scene.riverPath}
+              fill="none"
+              stroke="var(--jf-leaf-dark)"
+              strokeWidth={riverHalfWidth * 1.65}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="20 52"
+              strokeDashoffset="-18"
+              opacity="0.15"
+            />
+          </g>
+        )}
+
         {/* Calm outer-bend cove / backwater ripples tucked gently inside wide meanders */}
         {scene.backwaters && scene.backwaters.length > 0 && (
           <g className="jf-backwaters">
@@ -799,8 +972,17 @@ export function JungleScene({
                   rx={bw.rx}
                   ry={bw.ry}
                   fill={`var(${pre}-river-stream)`}
-                  opacity={savannaLayer ? '0.26' : '0.22'}
+                  opacity={savannaLayer ? '0.26' : '0.24'}
                 />
+                {!savannaLayer && (
+                  <ellipse
+                    rx={Math.max(4, bw.rx * 0.44)}
+                    ry={Math.max(6, bw.ry * 0.52)}
+                    fill={`var(${pre}-river-glint)`}
+                    className="jf-river-caustic"
+                    style={swayVars(bw.x, bw.y, 7.4, 4.2)}
+                  />
+                )}
                 <ellipse
                   rx={Math.max(4, bw.rx * 0.62)}
                   ry={Math.max(8, bw.ry * 0.62)}
@@ -810,6 +992,24 @@ export function JungleScene({
                   opacity="0.46"
                 />
               </g>
+            ))}
+          </g>
+        )}
+
+        {/* Soft drifting light glints along shaded jungle water bends */}
+        {!savannaLayer && scene.riverPts.length > 4 && (
+          <g className="jf-river-caustics" pointerEvents="none">
+            {scene.riverPts.filter((_, i) => i % 4 === 2 && i < scene.riverPts.length - 1).map((pt, idx) => (
+              <ellipse
+                key={`rc-${idx}`}
+                cx={pt.x + (idx % 2 === 0 ? -4 : 4)}
+                cy={pt.y}
+                rx={compact ? 5.5 : 7}
+                ry={compact ? 11 : 14}
+                fill={`var(${pre}-river-glint)`}
+                className="jf-river-caustic"
+                style={swayVars(pt.x, pt.y, 8.2, 4.5)}
+              />
             ))}
           </g>
         )}
@@ -883,19 +1083,128 @@ export function JungleScene({
   };
 
   const backdropStyle: CSSProperties | undefined =
-    isSavanna && savannaLife
+    isSavanna && (savannaLife || seasonVisual)
       ? ({
-          '--sf-life': savannaLife.overallRatio,
-          '--sf-river-vitality': savannaLife.riverLife.vitality,
-          '--sf-river-flow-dur': `${savannaLife.riverLife.flowDurationSec}s`,
-          '--sf-ripple-dur': `${savannaLife.riverLife.rippleDurationSec}s`,
-          '--sf-ripple-slow-dur': `${savannaLife.riverLife.rippleSlowDurationSec}s`,
-          '--sf-stream-op': savannaLife.riverLife.streamOpacity,
-          '--sf-flow-op': savannaLife.riverLife.flowOpacity,
-          '--sf-glint-op': savannaLife.riverLife.glintOpacity,
-          '--sf-foam-op': savannaLife.riverLife.foamOpacity,
+          ...(savannaLife
+            ? {
+                '--sf-life': savannaLife.overallRatio,
+                '--sf-river-vitality': savannaLife.riverLife.vitality,
+                '--sf-river-flow-dur': `${savannaLife.riverLife.flowDurationSec}s`,
+                '--sf-ripple-dur': `${savannaLife.riverLife.rippleDurationSec}s`,
+                '--sf-ripple-slow-dur': `${savannaLife.riverLife.rippleSlowDurationSec}s`,
+                '--sf-stream-op': savannaLife.riverLife.streamOpacity,
+                '--sf-flow-op': savannaLife.riverLife.flowOpacity,
+                '--sf-glint-op': savannaLife.riverLife.glintOpacity,
+                '--sf-foam-op': savannaLife.riverLife.foamOpacity,
+              }
+            : {}),
+          ...(seasonVisual ? seasonVisual.cssVars : {}),
         } as CSSProperties)
       : undefined;
+
+  const s1BlendAtY = (y: number): number => {
+    if (!hasSeasonScope || section1EndY <= 0) return 0;
+    return computeSavannaSectionBlend(y, section1EndY, hasMoreUnits, nextUnitHeight, height);
+  };
+
+  const localSeasonAtY = (y: number): number => {
+    if (!hasSeasonScope || !seasonVisual) return 0;
+    if (s1RealNodes.length > 0) return computeRealProgressSeasonAtY(y, s1RealNodes, s1ActiveIdx);
+    return seasonVisual.season;
+  };
+
+  const seasonVisualAtY = (y: number) => {
+    if (!seasonVisual) return null;
+    if (s1RealNodes.length === 0) return seasonVisual;
+    const localS = localSeasonAtY(y);
+    if (Math.abs(localS - seasonVisual.season) < 0.005) return seasonVisual;
+    return computeSavannaSeasonVisual(localS);
+  };
+
+  const u0Forest = savannaLife?.unitStates[0]?.forestMaturity ?? 0;
+  const u1Forest = savannaLife?.unitStates[1]?.forestMaturity ?? 0;
+  const u0Rec = savannaLife?.unitStates[0]?.restoration ?? 0;
+  const u1Rec = savannaLife?.unitStates[1]?.restoration ?? 0;
+
+  const effForestAtY = (y: number): number => {
+    const base = savannaLife ? savannaLife.forestAtY(y) : 0;
+    if (!hasSeasonScope || !seasonVisual) return base;
+    if (!hasMoreUnits || y <= s1TransStart) {
+      const sv = seasonVisualAtY(y) ?? seasonVisual;
+      return Math.round(u0Forest * sv.forestPresence * 1000) / 1000;
+    }
+    if (y >= s1TransEnd) return base;
+    const sv = seasonVisualAtY(s1TransStart) ?? seasonVisual;
+    const s1Target = u0Forest * sv.forestPresence;
+    const blend = s1BlendAtY(y);
+    return Math.round((u1Forest + (s1Target - u1Forest) * blend) * 1000) / 1000;
+  };
+
+  const effRecAtY = (y: number): number => {
+    const base = savannaLife ? savannaLife.restorationAtY(y) : 0;
+    if (!hasSeasonScope || !seasonVisual) return base;
+    if (!hasMoreUnits || y <= s1TransStart) {
+      const sv = seasonVisualAtY(y) ?? seasonVisual;
+      return Math.round(u0Rec * sv.restorationReveal * 1000) / 1000;
+    }
+    if (y >= s1TransEnd) return base;
+    const sv = seasonVisualAtY(s1TransStart) ?? seasonVisual;
+    const s1Target = u0Rec * sv.restorationReveal;
+    const blend = s1BlendAtY(y);
+    return Math.round((u1Rec + (s1Target - u1Rec) * blend) * 1000) / 1000;
+  };
+
+  const effRecStops = (() => {
+    if (!hasSeasonScope || !savannaLife || !seasonVisual || height <= 0) return recStops;
+    const capY = hasMoreUnits ? Math.min(height, s1TransEnd) : height;
+    const step = 80;
+    const merged: { y: number; v: number }[] = [];
+    for (let y = 0; y < capY; y += step) {
+      merged.push({ y, v: effRecAtY(y) });
+    }
+    merged.push({ y: capY, v: hasMoreUnits ? u1Rec : effRecAtY(capY) });
+    for (const s of recStops) {
+      if (s.y > capY + 2) merged.push(s);
+    }
+    return merged;
+  })();
+
+  const effForestStops = (() => {
+    if (!hasSeasonScope || !savannaLife || !seasonVisual || height <= 0) return forestStops;
+    const capY = hasMoreUnits ? Math.min(height, s1TransEnd) : height;
+    const step = 80;
+    const merged: { y: number; v: number }[] = [];
+    for (let y = 0; y < capY; y += step) {
+      merged.push({ y, v: effForestAtY(y) });
+    }
+    merged.push({ y: capY, v: hasMoreUnits ? u1Forest : effForestAtY(capY) });
+    for (const s of forestStops) {
+      if (s.y > capY + 2) merged.push(s);
+    }
+    return merged;
+  })();
+
+  const s1MaskStops = (() => {
+    if (!hasSeasonScope || height <= 0) return [];
+    if (!hasMoreUnits) {
+      return [
+        { offset: 0, op: 1 },
+        { offset: 100, op: 1 },
+      ];
+    }
+    const stops: { offset: number; op: number }[] = [{ offset: 0, op: 1 }];
+    const steps = 8;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const y = s1TransStart + (s1TransEnd - s1TransStart) * t;
+      const pct = Math.max(0, Math.min(100, Math.round((y / height) * 1000) / 10));
+      stops.push({ offset: pct, op: Math.round((1 - smoothstep01(t)) * 1000) / 1000 });
+    }
+    if (stops[stops.length - 1]!.offset < 100) {
+      stops.push({ offset: 100, op: 0 });
+    }
+    return stops;
+  })();
 
   const lifeBand =
     isSavanna && savannaLife
@@ -910,9 +1219,11 @@ export function JungleScene({
 
   return (
     <div
-      className="jungle-backdrop"
+      className={`jungle-backdrop${hasSeasonScope ? ' has-s1-season' : ''}`}
       style={backdropStyle}
       data-savanna-life={lifeBand}
+      data-savanna-season={seasonVisual?.stage}
+      data-savanna-season-val={seasonVisual?.season}
       data-backwater-count={scene.backwaters?.length ?? 0}
       aria-hidden="true"
     >
@@ -1080,6 +1391,11 @@ export function JungleScene({
             <stop offset="68%" stopColor="var(--jf-mist-color)" stopOpacity="0.34" />
             <stop offset="100%" stopColor="var(--jf-mist-color)" stopOpacity="0" />
           </linearGradient>
+          <radialGradient id={`${uid}-solar-haze`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="var(--jf-sky-glow)" stopOpacity="0.22" />
+            <stop offset="48%" stopColor="var(--jf-sky-haze)" stopOpacity="0.46" />
+            <stop offset="100%" stopColor="var(--jf-sky-haze)" stopOpacity="0" />
+          </radialGradient>
           <linearGradient id={`${uid}-vignette`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="var(--jf-canopy-sil)" stopOpacity={isSavanna ? '0.2' : '0.34'} />
             <stop offset="9%" stopColor="var(--jf-canopy-sil)" stopOpacity="0" />
@@ -1138,7 +1454,7 @@ export function JungleScene({
                 <stop offset="100%" stopColor="var(--sf-rec-bank-deep)" />
               </linearGradient>
               <linearGradient id={`${uid}-rec-grad`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={Math.max(1, height)}>
-                {recStops.map((s, idx) => (
+                {effRecStops.map((s, idx) => (
                   <stop key={`rs-${idx}`} offset={`${Math.round((s.y / Math.max(1, height)) * 1000) / 10}%`} stopColor="#ffffff" stopOpacity={s.v} />
                 ))}
               </linearGradient>
@@ -1149,29 +1465,43 @@ export function JungleScene({
               </radialGradient>
               <mask id={`${uid}-rec-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
                 <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-rec-grad)`} />
-                {savannaLife.nodeOases.map((o) => (
-                  <ellipse
-                    key={`rm-${o.id}`}
-                    cx={o.x}
-                    cy={o.y + 6}
-                    rx={o.groundRx * 1.18}
-                    ry={o.groundRy * 1.18}
-                    fill={`url(#${uid}-rec-oasis-alpha)`}
-                    opacity={o.groundOpacity}
-                  />
-                ))}
-                {savannaLife.trailPatches.map((tp) => (
-                  <ellipse
-                    key={`rmt-${tp.key}`}
-                    cx={tp.x}
-                    cy={tp.y}
-                    rx={tp.rx * 1.15}
-                    ry={tp.ry * 1.15}
-                    transform={`rotate(${tp.angleDeg} ${tp.x} ${tp.y})`}
-                    fill={`url(#${uid}-rec-oasis-alpha)`}
-                    opacity={tp.strength * 0.78}
-                  />
-                ))}
+                {savannaLife.nodeOases.map((o) => {
+                  const s1F = s1BlendAtY(o.y);
+                  const sv = s1F > 0.02 ? seasonVisualAtY(o.y) : null;
+                  const mul = sv ? 1 + (sv.restorationReveal - 1) * s1F : 1;
+                  const op = o.groundOpacity * mul;
+                  if (op < 0.02) return null;
+                  return (
+                    <ellipse
+                      key={`rm-${o.id}`}
+                      cx={o.x}
+                      cy={o.y + 6}
+                      rx={o.groundRx * 1.18}
+                      ry={o.groundRy * 1.18}
+                      fill={`url(#${uid}-rec-oasis-alpha)`}
+                      opacity={Math.round(op * 1000) / 1000}
+                    />
+                  );
+                })}
+                {savannaLife.trailPatches.map((tp) => {
+                  const s1F = s1BlendAtY(tp.y);
+                  const sv = s1F > 0.02 ? seasonVisualAtY(tp.y) : null;
+                  const mul = sv ? 1 + (sv.restorationReveal - 1) * s1F : 1;
+                  const op = tp.strength * 0.78 * mul;
+                  if (op < 0.02) return null;
+                  return (
+                    <ellipse
+                      key={`rmt-${tp.key}`}
+                      cx={tp.x}
+                      cy={tp.y}
+                      rx={tp.rx * 1.15}
+                      ry={tp.ry * 1.15}
+                      transform={`rotate(${tp.angleDeg} ${tp.x} ${tp.y})`}
+                      fill={`url(#${uid}-rec-oasis-alpha)`}
+                      opacity={Math.round(op * 1000) / 1000}
+                    />
+                  );
+                })}
               </mask>
             </>
           )}
@@ -1191,13 +1521,14 @@ export function JungleScene({
                 <stop offset="100%" stopColor="var(--jf-forest-river-bot)" />
               </linearGradient>
               <linearGradient id={`${uid}-forest-grad`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={Math.max(1, height)}>
-                {forestStops.map((s, idx) => (
+                {effForestStops.map((s, idx) => (
                   <stop key={`fs-${idx}`} offset={`${Math.round((s.y / Math.max(1, height)) * 1000) / 10}%`} stopColor="#ffffff" stopOpacity={s.v} />
                 ))}
               </linearGradient>
               <mask id={`${uid}-forest-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
                 <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-forest-grad)`} />
                 {savannaLife.unitStates.map((u, idx) => {
+                  if (hasSeasonScope && idx === 0) return null;
                   const next = idx < savannaLife.unitStates.length - 1 ? savannaLife.unitStates[idx + 1]! : null;
                   if (!next || Math.abs(u.forestMaturity - next.forestMaturity) < 0.25) return null;
                   const by = Math.round(u.yEnd + 32);
@@ -1214,6 +1545,41 @@ export function JungleScene({
                   );
                 })}
               </mask>
+            </>
+          )}
+          {hasSeasonScope && (
+            <>
+              <linearGradient id={`${uid}-s1-feather-grad`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={Math.max(1, height)}>
+                {s1MaskStops.map((st, idx) => (
+                  <stop key={`s1f-${idx}`} offset={`${st.offset}%`} stopColor="#ffffff" stopOpacity={st.op} />
+                ))}
+              </linearGradient>
+              <mask id={`${uid}-s1-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
+                <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}-s1-feather-grad)`} />
+              </mask>
+              <linearGradient id={`${uid}-s1-bank`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
+                <stop offset="0%" stopColor="var(--sf-s1-bank-deep)" />
+                <stop offset="30%" stopColor="var(--sf-s1-bank)" />
+                <stop offset="47%" stopColor="var(--sf-s1-bank-hi)" />
+                <stop offset="53%" stopColor="var(--sf-s1-bank-hi)" />
+                <stop offset="70%" stopColor="var(--sf-s1-bank)" />
+                <stop offset="100%" stopColor="var(--sf-s1-bank-deep)" />
+              </linearGradient>
+              <linearGradient id={`${uid}-s1-river`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="var(--sf-s1-river-top)" />
+                <stop offset="50%" stopColor="var(--sf-s1-river-mid)" />
+                <stop offset="100%" stopColor="var(--sf-s1-river-bot)" />
+              </linearGradient>
+              <linearGradient id={`${uid}-s1-sky-open`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--sf-s1-sky-haze)" stopOpacity="0.46" />
+                <stop offset="58%" stopColor="var(--sf-s1-sky-haze)" stopOpacity="0.16" />
+                <stop offset="100%" stopColor="var(--sf-s1-sky-haze)" stopOpacity="0" />
+              </linearGradient>
+              <radialGradient id={`${uid}-s1-sky-glow`} cx="50%" cy="18%" r="58%">
+                <stop offset="0%" stopColor="var(--sf-s1-sky-glow)" stopOpacity="0.22" />
+                <stop offset="60%" stopColor="var(--sf-s1-sky-glow)" stopOpacity="0.08" />
+                <stop offset="100%" stopColor="var(--sf-s1-sky-glow)" stopOpacity="0" />
+              </radialGradient>
             </>
           )}
         </defs>
@@ -1336,6 +1702,17 @@ export function JungleScene({
             <path
               d={scene.riverPath}
               fill="none"
+              stroke="var(--jf-forest-sil)"
+              strokeWidth={riverHalfWidth * 2.1}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="28 46"
+              className="jf-river-reflect"
+              opacity="0.14"
+            />
+            <path
+              d={scene.riverPath}
+              fill="none"
               stroke="var(--jf-forest-shore)"
               strokeWidth={riverHalfWidth * 2.4 + 14}
               strokeLinecap="round"
@@ -1383,6 +1760,41 @@ export function JungleScene({
               <path d={scene.canopyNearL} fill="var(--jf-forest-sil)" opacity="0.68" />
               <path d={scene.canopyNearR} fill="var(--jf-forest-sil)" opacity="0.68" />
             </g>
+          </g>
+        )}
+
+        {/* Section-1-only seasonal ground & river palette (dry ochre savanna -> lush green oasis, zero grey fog) */}
+        {hasSeasonScope && seasonVisual && (
+          <g className="sf-season-ground" mask={`url(#${uid}-s1-mask)`} pointerEvents="none">
+            {seasonVisual.riverTintOpacity > 0.01 && (
+              <g opacity={seasonVisual.riverTintOpacity}>
+                {scene.banks.riverBedPath && (
+                  <path d={scene.banks.riverBedPath} fill={`url(#${uid}-s1-river)`} />
+                )}
+                <path
+                  d={scene.riverPath}
+                  fill="none"
+                  stroke={`url(#${uid}-s1-river)`}
+                  strokeWidth={riverHalfWidth * 2 + 6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d={scene.riverPath}
+                  fill="none"
+                  stroke="var(--sf-s1-river-stream)"
+                  strokeWidth={compact ? 10 : 14}
+                  strokeLinecap="round"
+                  opacity="0.52"
+                />
+              </g>
+            )}
+            {seasonVisual.bankTintOpacity > 0.01 && (
+              <g opacity={seasonVisual.bankTintOpacity}>
+                <path d={scene.banks.leftBankPath} fill={`url(#${uid}-s1-bank)`} />
+                <path d={scene.banks.rightBankPath} fill={`url(#${uid}-s1-bank)`} />
+              </g>
+            )}
           </g>
         )}
 
@@ -1465,6 +1877,7 @@ export function JungleScene({
                 rx={Math.round(width * 0.52)}
                 ry="280"
                 fill={`url(#${uid}-sun-wash)`}
+                className="jf-savanna-haze"
               />
               <ellipse
                 cx={Math.round(width * 0.72)}
@@ -1472,6 +1885,7 @@ export function JungleScene({
                 rx={Math.round(width * 0.44)}
                 ry="290"
                 fill={`url(#${uid}-sun-wash)`}
+                className="jf-savanna-haze jf-savanna-haze-alt"
               />
             </>
           ) : (
@@ -1494,6 +1908,26 @@ export function JungleScene({
             </>
           )}
         </g>
+        {hasSeasonScope && seasonVisual && (
+          <g className="sf-season-air" mask={`url(#${uid}-s1-mask)`} pointerEvents="none">
+            <rect
+              x="0"
+              y="0"
+              width={width}
+              height={Math.min(240, Math.max(150, section1EndY * 0.22))}
+              fill={`url(#${uid}-s1-sky-open)`}
+              opacity={Math.round(seasonVisual.warmHazeMultiplier * 55) / 100}
+            />
+            <ellipse
+              cx={Math.round(width * 0.5)}
+              cy={Math.min(160, Math.round(height * 0.1))}
+              rx={Math.round(width * 0.56)}
+              ry="190"
+              fill={`url(#${uid}-s1-sky-glow)`}
+              opacity={Math.round(seasonVisual.warmHazeMultiplier * 58) / 100}
+            />
+          </g>
+        )}
         {hasTransition ? (
           <>
             <rect x="0" y="0" width={width} height={yGround0 + 1} fill={`url(#${uid}-vignette)`} />
@@ -1521,8 +1955,32 @@ export function JungleScene({
           </g>
         )}
 
-        {/* Ambient sky layer: drifting clouds & gliding birds strictly behind flora, props, and interactive nodes */}
+        {/* Ambient sky & air layer: parallax drifting clouds, translucent atmospheric haze veils & distant gliding birds */}
         <g className="jf-ambience" pointerEvents="none">
+          {ambience.airVeils.map((v, idx) => {
+            const localF = isSavanna && savannaLife ? savannaLife.forestAtY(v.y) : isSavanna ? 0 : 1;
+            const veilFill = isSavanna && localF < 0.55 ? `url(#${uid}-solar-haze)` : `url(#${uid}-mist-puff)`;
+            const veilOp = isSavanna ? (localF < 0.55 ? 0.58 : 0.42) : 0.34;
+            return (
+              <ellipse
+                key={`av-${idx}`}
+                cx={v.x}
+                cy={v.y}
+                rx={v.rx}
+                ry={v.ry}
+                fill={veilFill}
+                className={`jf-air-veil${v.alt ? ' jf-air-veil-alt' : ''}`}
+                style={
+                  {
+                    animationDuration: `${v.dur}s`,
+                    animationDelay: `-${v.delay}s`,
+                    '--veil-drift': `${v.drift}px`,
+                    '--veil-op': veilOp,
+                  } as CSSProperties
+                }
+              />
+            );
+          })}
           {ambience.clouds.map((c, idx) => {
             const localF = isSavanna && savannaLife ? savannaLife.forestAtY(c.y) : isSavanna ? 0 : 1;
             const cloudOp = isSavanna ? clamp01(1 - localF * 0.4) : 0.72;
@@ -1570,6 +2028,7 @@ export function JungleScene({
             );
           })()}
           {isSavanna && savannaLife && savannaLife.unitStates.map((u, idx) => {
+            if (hasSeasonScope && idx === 0) return null;
             const next = idx < savannaLife.unitStates.length - 1 ? savannaLife.unitStates[idx + 1]! : null;
             if (!next || Math.abs(u.forestMaturity - next.forestMaturity) < 0.25) return null;
             const by = Math.round(u.yEnd + 32);
@@ -1611,7 +2070,7 @@ export function JungleScene({
         {/* Watershed springhead source boulders, ripples & reeds below header banner */}
         {scene.headwater && (() => {
           const hw = scene.headwater;
-          const localF = isSavanna && savannaLife ? savannaLife.forestAtY(hw.y) : isSavanna ? 0 : 1;
+          const localF = isSavanna && savannaLife ? effForestAtY(hw.y) : isSavanna ? 0 : 1;
           const stoneClass = localF >= 0.55 ? 'jf-stone' : 'sf-ford-stone';
           const altStoneClass = localF >= 0.55 ? 'jf-stone' : 'sf-ford-stone-alt';
           return (
@@ -1651,35 +2110,64 @@ export function JungleScene({
 
         {/* Ground texture patches (dry cracks & sand hollows dissolve naturally as forest matures) */}
         {savannaGroundProps.map((prop, idx) => {
-          const localF = isSavanna && savannaLife ? savannaLife.forestAtY(prop.y) : 0;
+          const localF = isSavanna && savannaLife ? effForestAtY(prop.y) : 0;
           const fade = clamp01(1 - localF * 1.25);
           if (fade < 0.04) return null;
-          return (
+          const s1F = s1BlendAtY(prop.y);
+          const sv = s1F > 0.05 ? seasonVisualAtY(prop.y) : null;
+          const baseLife = isSavanna && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined;
+          const effLife = baseLife !== undefined && sv ? baseLife * (1 + (sv.restorationReveal - 1) * s1F) : baseLife;
+          const propNode = (
             <SavannaPropArt
               key={`sground-${idx}`}
               prop={fade < 0.99 ? { ...prop, opacity: (prop.opacity ?? 1) * fade } : prop}
-              life={isSavanna && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined}
+              life={effLife}
+              season={
+                s1F > 0.05 && sv
+                  ? {
+                      canopyFullness: 1 + (sv.canopyFullness - 1) * s1F,
+                      canopyScale: 1 + (sv.canopyScale - 1) * s1F,
+                      bloomStrength: sv.bloomStrength * s1F,
+                      dryBranchOpacity: 1 + (sv.dryBranchOpacity - 1) * s1F,
+                    }
+                  : undefined
+              }
             />
+          );
+          return s1F > 0.05 ? (
+            <g key={`sground-w-${idx}`} className="sf-season-prop">
+              {propNode}
+            </g>
+          ) : (
+            propNode
           );
         })}
 
         {/* Terraced terracotta canyon bluffs fade softly away when forest canopy reclaims a section */}
         {savannaCliffProps.map((prop, idx) => {
-          const localF = isSavanna && savannaLife ? savannaLife.forestAtY(prop.y) : 0;
+          const localF = isSavanna && savannaLife ? effForestAtY(prop.y) : 0;
           const fade = clamp01(1 - (localF - 0.18) / 0.55);
           if (fade < 0.04) return null;
-          return (
+          const s1F = s1BlendAtY(prop.y);
+          const propNode = (
             <SavannaPropArt
               key={`scliff-${idx}`}
               prop={fade < 0.99 ? { ...prop, opacity: (prop.opacity ?? 1) * fade } : prop}
             />
+          );
+          return s1F > 0.05 ? (
+            <g key={`scliff-w-${idx}`} className="sf-season-prop">
+              {propNode}
+            </g>
+          ) : (
+            propNode
           );
         })}
 
         {/* Water features (desert pebbles & glints fade smoothly as forest lotus lily pads take over) */}
         {scene.riverFeatures.map((rf, idx) => {
           if ((rf.biome ?? biome) === 'savanna') {
-            const localF = isSavanna && savannaLife ? savannaLife.forestAtY(rf.y) : 0;
+            const localF = isSavanna && savannaLife ? effForestAtY(rf.y) : 0;
             const op = clamp01(1 - (localF - 0.45) / 0.5);
             if (op < 0.04) return null;
             return (
@@ -1695,20 +2183,27 @@ export function JungleScene({
         })}
 
         {/* Forest-stage floating lotus lilypads & mossy pebbles emerging inside mature reaches */}
-        {isSavanna && savannaLife && savannaLife.forestRiverFeatures.map((rf, idx) => (
-          <g key={`frf-${idx}`} opacity={rf.opacity}>
-            <RiverFeatureArt feature={rf.feature} />
-          </g>
-        ))}
+        {isSavanna && savannaLife && savannaLife.forestRiverFeatures.map((rf, idx) => {
+          const localF = effForestAtY(rf.feature.y);
+          const op = Math.round(clamp01((localF - 0.42) / 0.46) * rf.opacity * 100) / 100;
+          if (op < 0.05) return null;
+          return (
+            <g key={`frf-${idx}`} opacity={op}>
+              <RiverFeatureArt feature={rf.feature} />
+            </g>
+          );
+        })}
 
         {/* Soft sunlit clearings under nodes and companion elephants, blended across dry -> steppe -> forest */}
         {nodes.map((n) => {
           const padRx = compact ? 52 : 58;
           const padRy = compact ? 27 : 30;
           const castOffset = n.castSide === 'left' ? (compact ? -124 : -144) : (compact ? 124 : 144);
-          const localRec = isSavanna && savannaLife ? savannaLife.restorationAtY(n.y) : 0;
-          const localFor = isSavanna && savannaLife ? savannaLife.forestAtY(n.y) : 0;
+          const localRec = isSavanna && savannaLife ? effRecAtY(n.y) : 0;
+          const localFor = isSavanna && savannaLife ? effForestAtY(n.y) : 0;
           const baseOp = isSavanna ? clamp01(1 - localFor * 0.85) : 1;
+          const inSection1Season = hasSeasonScope && seasonVisual && n.unitIndex === 0;
+          const sv = inSection1Season ? seasonVisualAtY(n.y) : null;
           return (
             <g key={`clr-${n.id}`}>
               {baseOp > 0.03 && (
@@ -1744,6 +2239,11 @@ export function JungleScene({
                   )}
                 </g>
               )}
+              {sv && (
+                <g opacity={Math.round(Math.max(0.32, sv.bankTintOpacity) * 78) / 100}>
+                  <ellipse cx={n.x} cy={n.y + 10} rx={padRx * 1.02} ry={padRy * 1.02} fill="var(--sf-s1-clearing)" />
+                </g>
+              )}
             </g>
           );
         })}
@@ -1752,19 +2252,33 @@ export function JungleScene({
         {isSavanna && savannaLife && savannaLife.doneCount > 0 && (
           <g className="sf-life-flora-layer">
             {savannaLife.trailPatches.flatMap((tp) => {
-              const op = clamp01(1 - (savannaLife.forestAtY(tp.y) - 0.55) / 0.45);
+              const s1F = s1BlendAtY(tp.y);
+              const sv = s1F > 0.02 ? seasonVisualAtY(tp.y) : null;
+              const seasonMul = sv ? 1 + (sv.restorationReveal - 1) * s1F : 1;
+              const op = clamp01(1 - (effForestAtY(tp.y) - 0.55) / 0.45) * seasonMul;
               if (op < 0.06) return [];
               return tp.tufts.map((tuft, idx) => (
-                <g key={`sft-${tp.key}-${idx}`} opacity={op < 0.99 ? op : undefined}>
+                <g
+                  key={`sft-${tp.key}-${idx}`}
+                  className={s1F > 0.4 ? 'sf-season-flora-item' : undefined}
+                  opacity={op < 0.99 ? Math.round(op * 100) / 100 : undefined}
+                >
                   <SavannaLifeTuft tuft={tuft} />
                 </g>
               ));
             })}
             {savannaLife.nodeOases.map((o) => {
-              const op = clamp01(1 - (savannaLife.forestAtY(o.y) - 0.62) / 0.38);
+              const s1F = s1BlendAtY(o.y);
+              const sv = s1F > 0.02 ? seasonVisualAtY(o.y) : null;
+              const seasonMul = sv ? 1 + (sv.restorationReveal - 1) * s1F : 1;
+              const op = clamp01(1 - (effForestAtY(o.y) - 0.62) / 0.38) * seasonMul;
               if (op < 0.06) return null;
               return (
-                <g key={`sfo-${o.id}`} className="sf-life-oasis" opacity={op < 0.99 ? op : undefined}>
+                <g
+                  key={`sfo-${o.id}`}
+                  className={`sf-life-oasis${s1F > 0.4 ? ' sf-season-flora-item' : ''}`}
+                  opacity={op < 0.99 ? Math.round(op * 100) / 100 : undefined}
+                >
                   {o.tufts.map((tuft, idx) => (
                     <SavannaLifeTuft key={`sfot-${o.id}-${idx}`} tuft={tuft} />
                   ))}
@@ -1777,10 +2291,44 @@ export function JungleScene({
           </g>
         )}
 
+        {/* Section-1 progressive restoration flora: early sprouts (25%) -> green riverbanks -> shrubs (50%) -> wildflowers */}
+        {hasSeasonScope && seasonVisual && (
+          <g className="sf-season-flora-layer sf-season-flora-item" mask={`url(#${uid}-s1-mask)`} pointerEvents="none">
+            {seasonVisual.sproutStrength > 0.04 && (
+              <g opacity={seasonVisual.sproutStrength}>
+                {seasonFlora.tufts.map((tuft, idx) => (
+                  <SavannaLifeTuft key={`sft-s1-${idx}`} tuft={tuft} />
+                ))}
+              </g>
+            )}
+            {seasonVisual.sproutStrength > 0.08 && (
+              <g opacity={Math.round(smoothstep01((seasonVisual.season - 0.12) / 0.55) * 1000) / 1000}>
+                {seasonFlora.bankTufts.map((tuft, idx) => (
+                  <SavannaLifeTuft key={`sfbt-s1-${idx}`} tuft={tuft} />
+                ))}
+              </g>
+            )}
+            {seasonVisual.shrubStrength > 0.04 && (
+              <g opacity={seasonVisual.shrubStrength}>
+                {seasonFlora.sprouts.map((sp, idx) => (
+                  <SavannaLifeSprout key={`sfsp-s1-${idx}`} sprout={sp} />
+                ))}
+              </g>
+            )}
+            {seasonVisual.bloomStrength > 0.04 && (
+              <g opacity={seasonVisual.bloomStrength}>
+                {seasonFlora.wildflowers.map((wf, idx) => (
+                  <FloraProp key={`sfwf-s1-${idx}`} prop={wf} />
+                ))}
+              </g>
+            )}
+          </g>
+        )}
+
         {/* Bolus starting rock outcrop */}
         <g transform={`translate(${bolusRockX}, ${bolusRockY})`}>
           {(() => {
-            const rockForest = isSavanna && savannaLife ? savannaLife.forestAtY(bolusRockY) : isSavanna ? 0 : 1;
+            const rockForest = isSavanna && savannaLife ? effForestAtY(bolusRockY) : isSavanna ? 0 : 1;
             const useForestRock = rockForest >= 0.55;
             return (
               <>
@@ -1815,7 +2363,7 @@ export function JungleScene({
           if (!isSavanna) {
             return <CrossingBridge key={`cross-${idx}`} crossing={c} compact={compact} />;
           }
-          const localF = savannaLife ? savannaLife.forestAtY(c.y) : 0;
+          const localF = savannaLife ? effForestAtY(c.y) : 0;
           const bridgeOp = clamp01((localF - 0.35) / 0.38);
           const fordOp = clamp01(1 - bridgeOp);
           return (
@@ -1841,18 +2389,39 @@ export function JungleScene({
         {/* Foreground biome flora & wildlife (desert species fade gracefully as forest succession claims each reach) */}
         {floraProps.map((prop, idx) => {
           if ((prop.biome ?? biome) === 'savanna') {
-            const localF = isSavanna && savannaLife ? savannaLife.forestAtY(prop.y) : 0;
+            const localF = isSavanna && savannaLife ? effForestAtY(prop.y) : 0;
             const isXeric = prop.kind === 'cactus' || prop.kind === 'termiteMound' || prop.kind === 'lizardRock';
             const fade = isXeric
               ? clamp01(1 - (localF - 0.25) / 0.52)
               : clamp01(1 - (localF - 0.38) / 0.56);
             if (fade < 0.04) return null;
-            return (
+            const s1F = s1BlendAtY(prop.y);
+            const sv = s1F > 0.05 ? seasonVisualAtY(prop.y) : null;
+            const baseLife = isSavanna && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined;
+            const effLife = baseLife !== undefined && sv ? baseLife * (1 + (sv.restorationReveal - 1) * s1F) : baseLife;
+            const propNode = (
               <SavannaPropArt
                 key={`sprop-${idx}`}
                 prop={fade < 0.99 ? { ...prop, opacity: (prop.opacity ?? 1) * fade } : prop}
-                life={isSavanna && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined}
+                life={effLife}
+                season={
+                  s1F > 0.05 && sv
+                    ? {
+                        canopyFullness: 1 + (sv.canopyFullness - 1) * s1F,
+                        canopyScale: 1 + (sv.canopyScale - 1) * s1F,
+                        bloomStrength: sv.bloomStrength * s1F,
+                        dryBranchOpacity: 1 + (sv.dryBranchOpacity - 1) * s1F,
+                      }
+                    : undefined
+                }
               />
+            );
+            return s1F > 0.05 ? (
+              <g key={`sprop-w-${idx}`} className="sf-season-prop">
+                {propNode}
+              </g>
+            ) : (
+              propNode
             );
           }
           return <FloraProp key={`prop-${idx}`} prop={prop} />;
@@ -1861,32 +2430,44 @@ export function JungleScene({
         {/* Ecological succession layer: existing forest trees, ferns, berry bushes & wildlife emerging in maturing/completed savanna units */}
         {isSavanna && savannaLife && savannaLife.forestProps.length > 0 && (
           <g className="sf-forest-flora-layer" data-sf-forest-count={savannaLife.forestProps.length}>
-            {savannaLife.forestProps.map((fp, idx) => (
-              <g
-                key={`sff-${fp.unitId}-${idx}`}
-                className="sf-forest-accent"
-                opacity={fp.opacity}
-                data-forest-unit={fp.unitId}
-              >
-                <FloraProp prop={fp.prop} />
-              </g>
-            ))}
+            {savannaLife.forestProps.map((fp, idx) => {
+              const s1F = s1BlendAtY(fp.prop.y);
+              const sv = s1F > 0.02 ? seasonVisualAtY(fp.prop.y) : null;
+              const seasonMul = sv ? 1 + (sv.forestPresence - 1) * s1F : 1;
+              const effOp = Math.round(fp.opacity * seasonMul * 100) / 100;
+              if (effOp < 0.04) return null;
+              return (
+                <g
+                  key={`sff-${fp.unitId}-${idx}`}
+                  className={`sf-forest-accent${s1F > 0.4 ? ' sf-season-flora-item' : ''}`}
+                  opacity={effOp}
+                  data-forest-unit={fp.unitId}
+                >
+                  <FloraProp prop={fp.prop} />
+                </g>
+              );
+            })}
           </g>
         )}
 
         {/* Daytime drifting sunlit motes */}
         <g className="jf-sunbeams">
-          {scene.fireflies.filter((_, i) => i % 2 === 0).map((f, idx) => (
-            <circle
-              key={`sm-${idx}`}
-              cx={f.x}
-              cy={f.y}
-              r={f.r * 2.6}
-              fill={`url(#${uid}-sunmote)`}
-              className="jf-sunmote"
-              style={{ animationDelay: `${f.delay}s`, animationDuration: `${f.duration + 1.4}s` }}
-            />
-          ))}
+          {scene.fireflies.filter((_, i) => i % 2 === 0).map((f, idx) => {
+            const s1F = s1BlendAtY(f.y);
+            const warmOp = s1F > 0.02 && seasonVisual ? 1 + (seasonVisual.warmHazeMultiplier - 1) * s1F : 1;
+            return (
+              <circle
+                key={`sm-${idx}`}
+                cx={f.x}
+                cy={f.y}
+                r={f.r * 2.6}
+                fill={`url(#${uid}-sunmote)`}
+                className="jf-sunmote"
+                opacity={warmOp < 0.99 ? Math.round(warmOp * 100) / 100 : undefined}
+                style={{ animationDelay: `${f.delay}s`, animationDuration: `${f.duration + 1.4}s` }}
+              />
+            );
+          })}
         </g>
 
         {/* Nighttime soft ambient moonlight pools & glowing fireflies */}

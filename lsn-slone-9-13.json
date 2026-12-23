@@ -1,0 +1,509 @@
+{
+  "lesson": {
+    "id": "lsn:slon-9-13",
+    "interleave": true,
+    "title": "Приюты для слонов: стандарты GFAS против коммерческих шоу",
+    "review": {
+      "status": "draft",
+      "notes": "Этап 9 «Слоны и человек» (Волна В). Собран строго из src:guide/gfas-2019-sanctuaries (Standards for Elephant Sanctuaries, Version: December 2019: H-1, H-2, H-3, H-6, N-2, N-3, V-7, W-1..W-6, R-1..R-9), src:guide/ehrg-2004 (Elephant Husbandry Resource Guide, AZA 2001/1997 и Elephant Ride Guidelines), src:guide/eaza-2020-bpg (разд. 2.1.5 и Public demonstrations) и src:vet/fowler-mikota-2006-bms (гл. 5, Прилож. 10). Отстроен от lsn:vet-welfare-10 (стереотипии, обогащение, базовый защищённый контакт). Ограничение: разделы G-1 и P-1..P-5 упомянуты в списке обновлений 2015 г. в начале PDF GFAS, но их полный текст не извлечён из файла и в уроке не использовался."
+    },
+    "intro_cards": [
+      {
+        "heading": "Пространство движения: 10 км в день против тесных вольеров",
+        "body": "Слово sanctuary («приют») не защищено законом, поэтому настоящие приюты проверяют по стандартам Глобальной федерации приютов для животных (GFAS, редакция 2019 г.). По правилу H-1.16 уличные вольеры должны позволять здоровым слонам проходить минимум 10 км (7 миль) в день при естественном поиске корма и общении. Помещения строят без тупиков, с потолками от 7,3 м и площадью не менее 240 м² на 4 самок (110 м² на самца). Для сравнения: старые нормы AZA (2001) допускали минимум 37,2 м² внутри и 167,2 м² снаружи на одного слона."
+      },
+      {
+        "heading": "Грунт, климат и запрет коммерческого разведения",
+        "body": "GFAS прямо не рекомендует открывать приюты в суровом климате, где слоны месяцами не могут выходить на улицу (в норме доступ наружу открыт круглосуточно). По стандарту H-3 голый бетон — особенно влажный — непригоден даже в тепле; в уличных переходных дворах минимум 50% поверхности оставляют под естественным грунтом, а ночью в помещении выдерживают цикл света 12/12 часов. Принципиально отличается и политика размножения (V-7): в отличие от зоопарков AZA и EAZA, в приютах запрещено преднамеренное разведение (даже через ИО), если нет готового участка и плана выпуска в природу."
+      },
+      {
+        "heading": "Запрет цепей ради удобства, наказаний и катаний",
+        "body": "Раздел W-6 стандартов GFAS требует защищённого контакта: люди не заходят в вольер к слонам (исключение — выкармливание сирот для выпуска в природу). Строго запрещены палки, биты, электрошокеры и лишение пищи, а цепи никогда не используют ради удобства — лишь кратковременно ради безопасности, например при перевозке. Для контраста: руководство EHRG (2004) и нормы AZA (2001) допускали временное привязывание цепью до 16 часов и содержали 17 правил катания посетителей. Современное руководство EAZA (2020) также запретило катания и цирковые трюки, но сохранило образовательные демонстрации."
+      },
+      {
+        "heading": "Реабилитация и строгие правила возвращения в природу",
+        "body": "Часть приютов работает как центры реабилитации, и раздел R стандартов GFAS жёстко отделяет их от туристических аттракционов. Приоритет на выпуск получают слоны, проведшие меньше времени в неволе и не привыкшие к людям (R-3). Карантинные и предвыпускные вольеры размещают минимум в 20 м (66 футах) от резидентов с учётом ветра, новые сотрудники две недели не контактируют с выпускными слонами и проходят проверки на болезни (туберкулёз и др.), а перед выпуском проверяют навыки выживания, генетику и ёмкость будущего местообитания."
+      }
+    ],
+    "source_ids": [
+      "src:guide/gfas-2019-sanctuaries",
+      "src:guide/ehrg-2004",
+      "src:guide/eaza-2020-bpg",
+      "src:vet/fowler-mikota-2006-bms"
+    ],
+    "exercise_ids": [
+      "ex:slon-9-13-01",
+      "ex:slon-9-13-02",
+      "ex:slon-9-13-03",
+      "ex:slon-9-13-04",
+      "ex:slon-9-13-05",
+      "ex:slon-9-13-06"
+    ],
+    "exercise_support": {
+      "ex:slon-9-13-01": [
+        {
+          "card": 0,
+          "quote": "По правилу H-1.16 уличные вольеры должны позволять здоровым слонам проходить минимум 10 км (7 миль) в день при естественном поиске корма и общении."
+        },
+        {
+          "card": 0,
+          "quote": "старые нормы AZA (2001) допускали минимум 37,2 м² внутри и 167,2 м² снаружи на одного слона."
+        }
+      ],
+      "ex:slon-9-13-02": [
+        {
+          "card": 1,
+          "quote": "По стандарту H-3 голый бетон — особенно влажный — непригоден даже в тепле; в уличных переходных дворах минимум 50% поверхности оставляют под естественным грунтом"
+        }
+      ],
+      "ex:slon-9-13-03": [
+        {
+          "card": 1,
+          "quote": "в приютах запрещено преднамеренное разведение (даже через ИО), если нет готового участка и плана выпуска в природу."
+        }
+      ],
+      "ex:slon-9-13-04": [
+        {
+          "card": 2,
+          "quote": "люди не заходят в вольер к слонам (исключение — выкармливание сирот для выпуска в природу). Строго запрещены палки, биты, электрошокеры и лишение пищи, а цепи никогда не используют ради удобства"
+        }
+      ],
+      "ex:slon-9-13-05": [
+        {
+          "card": 2,
+          "quote": "руководство EHRG (2004) и нормы AZA (2001) допускали временное привязывание цепью до 16 часов и содержали 17 правил катания посетителей. Современное руководство EAZA (2020) также запретило катания и цирковые трюки"
+        }
+      ],
+      "ex:slon-9-13-06": [
+        {
+          "card": 3,
+          "quote": "Карантинные и предвыпускные вольеры размещают минимум в 20 м (66 футах) от резидентов с учётом ветра, новые сотрудники две недели не контактируют с выпускными слонами"
+        }
+      ]
+    }
+  },
+  "exercises": [
+    {
+      "id": "ex:slon-9-13-01",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/gfas-2019-sanctuaries",
+          "basis": "full_text",
+          "evidence_note": "H-1.16 & H-1.17: travel a minimum of 10km (7 miles) on a daily basis; indoor 2600 sq. ft. (240 sq. m) per 4 adult females; bull stalls 1200 sq. ft. (110 sq. m)",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/ehrg-2004",
+          "basis": "full_text",
+          "evidence_note": "AZA Standards (2001/1997): minimum of 400 sq. ft (37.2 sq. m) indoor and 1,800 sq. ft. (167.2 sq. m) outdoor for a single adult individual",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Какое требование к дневному маршруту на улице задают стандарты GFAS (2019) по сравнению со старыми минимумами AZA (2001)?",
+      "options": [
+        "Достаточно прогулок по 1 км в день, но только на поводке",
+        "Пространство для прохождения минимум 10 км в день против 167,2 м² двора",
+        "Запрет любых уличных прогулок в пользу крытых залов по 37,2 м²",
+        "Одинаковый для всех приютов минимум — ровно 500 м² на одно стадо"
+      ],
+      "correct_index": 1,
+      "explanation": "Стандарт GFAS H-1.16 требует, чтобы уличный вольер позволял здоровым слонам проходить минимум 10 км (7 миль) в день при естественном поведении, тогда как прежние нормы AZA (2001) задавали лишь 167,2 м² снаружи на первого слона.",
+      "option_notes": [
+        "GFAS требует свободного передвижения в естественных условиях без поводков.",
+        null,
+        "GFAS требует круглосуточного доступа на улицу при отсутствии угроз погоды или здоровья.",
+        "Порог 500 м² относится лишь к кратковременному отсаживанию самца в EAZA, а не к GFAS."
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-02",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/gfas-2019-sanctuaries",
+          "basis": "full_text",
+          "evidence_note": "H-3.13 & H-3.3: All outdoor shift yards have a minimum of 50% of the surface area in natural substrate; bare concrete floors, especially damp floors, are not considered suitable substrate",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Как стандарты GFAS (2019) оценивают голые бетонные полы и грунты в уличных переходных дворах?",
+      "options": [
+        "Голый бетон признан идеальным в жарком климате, а грунт запрещён",
+        "Разрешён только асфальт, так как он быстрее сохнет после уборки",
+        "Переходные дворы полностью заливают бетоном, оставляя 10% песка",
+        "Голый бетон непригоден; в переходных дворах ≥50% естественного грунта"
+      ],
+      "correct_index": 3,
+      "explanation": "Согласно H-3, голый бетон (особенно влажный) слишком холоден и не подходит как субстрат даже при тёплом воздухе, а в уличных shift yards минимум половину площади должен занимать естественный грунт.",
+      "option_notes": [
+        "Стандарт прямо запрещает считать голый бетон пригодным даже при тёплой температуре воздуха.",
+        "Требуются естественные субстраты (земля, песок, трава) с хорошим дренажем и глубокой подстилкой.",
+        "Бетон может составлять не более 50% площади переходного двора ради дренажа и санитарии.",
+        null
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-03",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/gfas-2019-sanctuaries",
+          "basis": "full_text",
+          "evidence_note": "V-7.1: No intentional propagation of elephants occurs... a facility may not breed any animals in captivity, even highly endangered animals in order to create a sustainable population, without a definite release plan in place",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Какое условие по стандарту GFAS V-7 (2019) действует в отношении размножения слонов в приюте?",
+      "options": [
+        "Преднамеренное разведение запрещено, если нет готового участка и плана выпуска",
+        "Искусственное осеменение обязательно для сохранения численности стада",
+        "Разведение разрешено всем приютам при наличии трёх отдельных вольеров",
+        "Новорождённых слонят сразу переводят на искусственное вскармливание"
+      ],
+      "correct_index": 0,
+      "explanation": "GFAS запрещает преднамеренное разведение даже ради поддержания популяции вида: исключение возможно только для программ сохранения с определённым участком и планом возврата в природу и без искусственного осеменения.",
+      "option_notes": [
+        null,
+        "Пункт V-7.1 прямо запрещает искусственное осеменение в рамках программ разведения.",
+        "Требование трёх вольеров для размножения относится к зоопаркам EAZA, а не к приютам GFAS.",
+        "По V-7.4 случайно рождённые слонята остаются с матерью, кроме случаев угрозы их жизни."
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-04",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/gfas-2019-sanctuaries",
+          "basis": "full_text",
+          "evidence_note": "W-6.1 & W-6.5: humans do not enter enclosures with elephants... Protected contact... Free contact may be appropriate for elephants being hand-reared for release; chains never used simply for convenience; sticks/bats/electric prods prohibited",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Какой режим контакта и ограничения на цепи и инструменты устанавливает стандарт GFAS W-6 (2019)?",
+      "options": [
+        "Свободный контакт в вольере с палками для контроля самцов в мусте",
+        "Защищённый контакт и запрет палок, электрошокеров и цепей для удобства",
+        "Обязательное цепное удержание на ночь, чтобы слоны не дрались",
+        "Свободный вход посетителей к взрослым слонам под присмотром волонтёров"
+      ],
+      "correct_index": 1,
+      "explanation": "По W-6.1 и W-6.5 люди не заходят в вольер (кроме выкармливания сирот к выпуску), палки, биты, электрошокеры и наказания запрещены, а цепи не применяют ради удобства.",
+      "option_notes": [
+        "Взрослые слоны обслуживаются в защищённом контакте; палки и удары запрещены.",
+        null,
+        "GFAS разрешает цепи лишь на минимальное время для безопасности (например, при транспортировке).",
+        "Посторонним и посетителям вход в вольеры запрещён (H-1.7, W-6.1)."
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-05",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/ehrg-2004",
+          "basis": "full_text",
+          "evidence_note": "EHRG (2004): tethering not continuously for >16 hours without exercise; Elephant Ride Guidelines (17 points)",
+          "verified": false
+        },
+        {
+          "source_id": "src:guide/eaza-2020-bpg",
+          "basis": "full_text",
+          "evidence_note": "EAZA (2020) Public demonstrations: staff, mahouts or guest must not ride on elephants; circus-style behaviours should not be trained; public demonstrations of natural abilities permitted",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Чем подход руководства EHRG (2004) и норм AZA (2001) к цепям и катаниям отличается от современных правил EAZA (2020)?",
+      "options": [
+        "EHRG и AZA 2001 разрешали цепи до 16 часов и катания, а EAZA 2020 их запретила",
+        "EHRG полностью запрещало цепи, тогда как EAZA 2020 разрешила катание гостей",
+        "Оба документа рекомендуют 17 правил катания и цирковые стойки на ногах",
+        "EAZA 2020 разрешает свободный контакт для любых туристических шоу"
+      ],
+      "correct_index": 0,
+      "explanation": "В EHRG (2004) описывались нормы временного привязывания до 16 часов и 17 правил катания посетителей; в EAZA (2020) катания, цирковые трюки и свободный контакт на демонстрациях запрещены.",
+      "option_notes": [
+        null,
+        "Напротив, именно EHRG допускало временное привязывание и содержало правила катания.",
+        "EAZA (2020) прямо запрещает как катания, так и неестественные цирковые трюки.",
+        "EAZA (2020) исключает свободный контакт на публичных демонстрациях из соображений безопасности."
+      ]
+    },
+    {
+      "id": "ex:slon-9-13-06",
+      "legacy_ids": [],
+      "source_refs": [
+        {
+          "source_id": "src:guide/gfas-2019-sanctuaries",
+          "basis": "full_text",
+          "evidence_note": "R-3, R-4.2, R-7.2, R-8.4: priority for animals with little human contact; quarantine minimum 66 ft (20m) from residents; new caregivers no contact for first 2 weeks; genetic and survival assessment",
+          "verified": false
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "level": "editorial",
+        "reviewer": "NotebookLM (не экспертная ревизия)",
+        "reviewed_at": "2026-12-23",
+        "notes": ""
+      },
+      "origin": {
+        "kind": "bank-topic",
+        "ref": "content/bank/welfare/sanctuary-standards-gfas"
+      },
+      "type": "single_choice",
+      "prompt": "Какие меры биобезопасности при подготовке слонов к возвращению в природу задаёт раздел R стандартов GFAS (2019)?",
+      "options": [
+        "Выпуск в любой национальный парк без проверки генетики и контакта с резидентами",
+        "Приоритет слонам с долгим опытом шоу и совместный выгул с резидентами",
+        "Изоляция минимум в 20 м от резидентов и 2-недельный запрет контакта для новичков",
+        "Ежедневное фотографирование выпускных телят с туристами для социализации"
+      ],
+      "correct_index": 2,
+      "explanation": "Раздел R требует отделять выпускных слонов от резидентов минимум на 20 м (с учётом ветра), проверять персонал на антропонозы с двухнедельным карантином новичков и оценивать генетику с навыками выживания.",
+      "option_notes": [
+        "По R-8.4 и R-9 обязательно проверяют соответствие подвиду/популяции и ёмкость среды участка.",
+        "Приоритет на выпуск получают животные, имевшие минимум контактов с людьми (R-3.1).",
+        null,
+        "Напротив, от контактов с людьми и привыкания выпускных слонов максимально оберегают."
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "lsn:slon-9-13",
+      "src_hash": null,
+      "review": {
+        "status": "draft",
+        "notes": "EN (NotebookLM)"
+      },
+      "text": {
+        "kind": "lesson",
+        "title": "Elephant Sanctuaries: GFAS Standards vs. Commercial Shows",
+        "cards": [
+          {
+            "heading": "Room to Walk: 10 km Daily vs. Tight Zoo Minimums",
+            "body": "Because the word 'sanctuary' is not legally protected, accredited sanctuaries are audited against Global Federation of Animal Sanctuaries (GFAS, 2019) standards. Under rule H-1.16, outdoor enclosures must allow healthy elephants to travel at least 10 km (7 miles) daily while foraging and socializing. Indoor rooms have no dead ends, ceilings at least 7.3 m high, and 240 sq m per 4 females (110 sq m per bull). By contrast, older AZA (2001) rules allowed 37.2 sq m indoors and 167.2 sq m outdoors for a single adult."
+          },
+          {
+            "heading": "Substrates, Climate, and the Ban on Intentional Breeding",
+            "body": "GFAS strongly advises against opening sanctuaries in harsh climates where elephants stay confined indoors for long periods (outdoor access should be 24/7 whenever safe). Under H-3, bare concrete—especially when damp—is unsuitable even in warm weather; outdoor shift yards must retain at least 50% natural substrate, and indoor lighting follows a 12/12-hour cycle. Breeding policy (V-7) also sets sanctuaries apart from AZA and EAZA zoos: intentional propagation, including artificial insemination, is prohibited unless a specific release site and plan exist."
+          },
+          {
+            "heading": "No Convenience Chains, Punishment, or Public Rides",
+            "body": "GFAS standard W-6 mandates protected contact: staff do not enter enclosures with elephants, except when hand-rearing orphans for wild release. Sticks, bats, electric prods, and food or water deprivation are strictly prohibited, and chains are never used for convenience—only briefly for safety such as transport. By contrast, the EHRG (2004) and AZA (2001) allowed temporary tethering up to 16 hours and listed 17 elephant ride guidelines. Modern EAZA (2020) guidelines also banned rides and circus tricks while allowing educational demos."
+          },
+          {
+            "heading": "Rehabilitation and Strict Rules for Return to the Wild",
+            "body": "Some sanctuaries operate as rehabilitation centers, and GFAS Section R separates them sharply from tourist attractions. Priority for release goes to elephants with minimal time in captivity and low human habituation (R-3). Quarantine and prerelease enclosures must sit at least 20 m (66 ft) from resident herds considering wind direction; new staff have no contact with releasable elephants for two weeks and undergo anthroponosis screening; and release requires survival-skill, genetic, and habitat-capacity checks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-13-01",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What outdoor movement requirement do GFAS (2019) standards set compared with older AZA (2001) minimums?",
+        "options": [
+          "1 km walks per day are enough if done on a lead",
+          "Space to travel at least 10 km daily vs. 167.2 sq m yards",
+          "No outdoor walks allowed, favoring 37.2 sq m indoor halls",
+          "A flat minimum of 500 sq m per herd across all sanctuaries"
+        ],
+        "explanation": "GFAS H-1.16 requires outdoor enclosures sufficient for healthy elephants to travel at least 10 km (7 miles) daily, whereas older AZA (2001) rules required only 167.2 sq m outdoors for the first adult.",
+        "option_notes": [
+          "GFAS requires free movement during natural behaviors without leads.",
+          null,
+          "GFAS requires 24-hour outdoor access unless weather or safety prevents it.",
+          "500 sq m refers only to brief bull separation in EAZA, not GFAS sanctuaries."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-13-02",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do GFAS (2019) standards treat bare concrete floors and substrates in outdoor shift yards?",
+        "options": [
+          "Bare concrete is ideal in hot climates and soil is banned",
+          "Only smooth asphalt flooring is permitted because it dries fastest",
+          "Outdoor shift yards are paved completely with concrete and 10% sand",
+          "Bare concrete is unsuitable; shift yards need >=50% natural substrate"
+        ],
+        "explanation": "Under H-3, bare concrete—especially damp concrete—is unsuitable even in warm weather, and outdoor shift yards must have at least 50% natural substrate.",
+        "option_notes": [
+          "The standard explicitly states bare concrete is unsuitable even when ambient air is warm.",
+          "Natural substrates such as soil, sand, or grass with good drainage and bedding are required.",
+          "Concrete may cover at most 50% of a shift yard for drainage and sanitation.",
+          null
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-13-03",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What rule does GFAS V-7 (2019) set regarding elephant breeding in sanctuaries?",
+        "options": [
+          "Intentional breeding is banned unless a release site and plan exist",
+          "Artificial insemination is mandatory to maintain herd numbers",
+          "All sanctuaries may breed elephants if they have three separate yards",
+          "Newborn calves are immediately removed for bottle-rearing"
+        ],
+        "explanation": "GFAS prohibits intentional propagation—even to sustain endangered populations—unless a definite wild release site and plan exist, and bans artificial insemination.",
+        "option_notes": [
+          null,
+          "V-7.1 explicitly forbids artificial insemination in conservation breeding.",
+          "Three separate yards for a breeding group is an EAZA zoo rule, not GFAS.",
+          "Under V-7.4, calves born at a sanctuary stay with their mothers unless life is at risk."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-13-04",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What handling mode and tool/chain limits does GFAS W-6 (2019) require?",
+        "options": [
+          "Free contact inside enclosures using sticks for musth bulls",
+          "Protected contact and a ban on sticks, prods, and convenience chains",
+          "Mandatory overnight chaining so herd mates do not fight",
+          "Free visitor entry with adult elephants supervised by volunteers"
+        ],
+        "explanation": "Under W-6.1 and W-6.5, staff do not enter enclosures (except when hand-rearing orphans for release), sticks, bats, electric prods, and punishment are banned, and chains are never used for convenience.",
+        "option_notes": [
+          "Adult elephants are managed in protected contact; sticks and strikes are prohibited.",
+          null,
+          "GFAS permits chains only briefly when essential for safety, such as during transport.",
+          "Unauthorized public access to enclosures is prohibited (H-1.7, W-6.1)."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-13-05",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "How do EHRG (2004) and AZA (2001) rules on chaining and rides differ from modern EAZA (2020) guidelines?",
+        "options": [
+          "EHRG and AZA 2001 allowed 16-hour tethering and rides; EAZA 2020 banned them",
+          "EHRG banned all chains, whereas EAZA 2020 permitted guest rides",
+          "Both manuals endorse 17 ride rules and front-leg circus stands",
+          "EAZA 2020 permits free contact for any commercial tourist show"
+        ],
+        "explanation": "EHRG (2004) detailed temporary tethering up to 16 hours and 17 elephant ride guidelines, whereas EAZA (2020) banned rides, circus-style tricks, and free contact in demonstrations.",
+        "option_notes": [
+          null,
+          "On the contrary, EHRG accepted temporary tethering and provided ride guidelines.",
+          "EAZA (2020) explicitly bans rides and unnatural circus-style behaviors.",
+          "EAZA (2020) excludes free contact from public demonstrations for safety."
+        ]
+      }
+    },
+    {
+      "id": "ex:slon-9-13-06",
+      "src_hash": null,
+      "review": {
+        "status": "draft"
+      },
+      "text": {
+        "kind": "choice",
+        "prompt": "What biosecurity rules does GFAS Section R (2019) set for elephants being prepared for wild release?",
+        "options": [
+          "Release into any park without genetic checks or resident separation",
+          "Priority for veteran show elephants and shared grazing with residents",
+          "At least 20 m isolation from residents and a 2-week new-staff contact ban",
+          "Daily photo sessions with tourists to socialize orphaned calves"
+        ],
+        "explanation": "Section R requires keeping prerelease elephants at least 20 m (66 ft) from residents, barring new staff from contact for two weeks alongside disease screening, and verifying genetics and survival skills.",
+        "option_notes": [
+          "R-8.4 and R-9 require subspecies/population genetic checks and habitat capacity assessment.",
+          "Priority goes to individuals with minimal captivity time and human contact (R-3.1).",
+          null,
+          "Releasable elephants are strictly shielded from human habituation and human pathogens."
+        ]
+      }
+    }
+  ]
+}

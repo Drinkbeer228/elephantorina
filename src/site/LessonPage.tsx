@@ -1,18 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import type { CaseDecision, Exercise, IntroCard, SingleChoice, SortExercise, Term } from '../content-model/types';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { CaseDecision, Exercise, IntroCard, LessonOrigin, SingleChoice, SortExercise, Term } from '../content-model/types';
 import { buildSortDemoRuntime } from '../content-model/sortDemoFixture';
 import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
 import { hash, href, interleave, optionOrder, reviewPool, termPairRounds, termQuestions, unlockedLessons, type TermPair } from './logic';
-import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle, type Loc, type LocExercise } from './localize';
+import { displayLessonTitle, formatStageLabel, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle, type Loc, type LocExercise } from './localize';
 import { SortExerciseView } from './SortExerciseView';
 import { Markup } from './md';
 import { playBad, playFinish, playFlip, playOk, playTap } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
 import { completeLesson, completeReviewSession, dayKey, dueForReview, recordAnswer, visitLesson } from './store';
-import { ErrorBox, Loading, Page, Ru, SourceLink, StatusBadge, TransBadge } from './ui';
+import { dedupeSources, ErrorBox, Loading, Page, Ru, sourceBibLabel, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Confetti, StarBurst } from './fx';
 import { IconCheck, IconCross, IconNotes, Mascot, Stars5 } from './icons';
 import { REVIEW_PREFIX } from './Path';
@@ -98,6 +98,11 @@ function reviewLesson(unit: SiteCourse['units'][number], day: string): SiteLesso
   const picked = donePicked.length > 0 ? donePicked : reviewPool(unit, () => true, day, REVIEW_SIZE);
   const status = picked.length && picked.every((e) => shownStatus(e.review) !== 'draft') ? 'editorial' : 'draft';
   return { id: `${REVIEW_PREFIX}${unit.id}`, title: '', status, review: { status: 'draft' }, cards: [], source_ids: [], legacy_lesson_ids: [], exercises: picked, terms: [] };
+}
+
+/** Служебная заглушка: название инструмента подготовки материала пользователю не показывается. */
+export function LessonOriginNotice(_props: { origin?: LessonOrigin }) {
+  return null;
 }
 
 export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lessonId: string }) {
@@ -198,6 +203,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const back = demo ? { to: href.home, label: t('end.toMap') } : { to: href.course(course.slug, unitId), label: cm.text.title };
   const sources = new Map(manifest.sources.map((s) => [s.id, s]));
   const ruShown = lang !== 'ru';
+  const originNote = null;
 
   const finish = (rs: StepResult[]) => {
     const earned = rs.reduce((a, r) => a + (r.earned ?? (r.ok ? 1 : 0)), 0);
@@ -328,6 +334,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
           {!review && <StatusBadge status={lesson.status} />}
           {!review && <p className="mut small">{t(`status.hint.${lesson.status}` as const)}</p>}
         </div>
+        {originNote}
         <div className="checkbar ok"><div className="in">
           {wrong > 0 && !demo && (
             <div className="row" style={{ justifyContent: 'center' }}>
@@ -364,17 +371,24 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const canPeek = !inRetryIntro && step.t !== 'card' && loc.text.cards.length > 0;
   const answeredOk = !inRetryIntro && step.t === 'q' && checked && pick !== null && step.item.opts[pick].correct;
   const heat = run >= 6 ? 'hot' : run >= 3 ? 'warm' : '';
+  const stageLabel = review ? t('review.titleSession') : formatStageLabel(unitTitle.text);
+  const stepCounter = `${Math.min(idx + 1, all.length)}/${all.length}`;
   const bar = (
-    <div className="lbar">
-      <button className="x" type="button" onClick={() => setLeaveTo(exitTo)} aria-label={t('lesson.close')}>✕</button>
-      <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
-      {canPeek && (
-        <button className={`peekbtn${showTheory ? ' on' : ''}`} type="button" aria-expanded={showTheory} onClick={() => { playTap(); setShowTheory((v) => !v); }} title={t('lesson.peekTitle')}>
-          <IconNotes size={16} /><span>{t('lesson.peekMaterial')}</span>
-        </button>
-      )}
-      <span className="mut small tabnum">{Math.min(idx + 1, all.length)}/{all.length}</span>
-    </div>
+    <header className="lhead">
+      <div className="lbar">
+        <button className="x" type="button" onClick={() => setLeaveTo(exitTo)} aria-label={t('lesson.close')}>✕</button>
+        <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
+        {canPeek && (
+          <button className={`peekbtn${showTheory ? ' on' : ''}`} type="button" aria-expanded={showTheory} onClick={() => { playTap(); setShowTheory((v) => !v); }} title={t('lesson.peekTitle')}>
+            <IconNotes size={16} /><span>{t('lesson.peekMaterial')}</span>
+          </button>
+        )}
+      </div>
+      <div className="lbar-meta">
+        <span className="lbar-stage" {...(!review && ruShown && !unitTitle.translated ? { lang: 'ru' } : {})}>{stageLabel}</span>
+        <span className="lbar-count tabnum">{stepCounter}</span>
+      </div>
+    </header>
   );
   const leaveBox = leaveTo && (
     <div className="leavebox" role="dialog" aria-modal="true" aria-labelledby="leave-t">
@@ -406,7 +420,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       </aside>
     </>
   );
-  const head = <div className="mut small crumbs">{cm.text.title} · {unitTitle.text} · {loc.text.title}</div>;
+  const head = null;
   const fallbackNote = (translated: boolean) => (ruShown && !translated ? <p className="mut small fallback">{t('fallback.note')}</p> : null);
   const nextBar = (label: string, onClick: () => void) => <div className="checkbar"><div className="in nextbar"><button className="go" onClick={() => { playTap(); onClick(); }}>{label}</button></div></div>;
 
@@ -429,21 +443,43 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
 
   if (step.t === 'card') {
     const cardTranslated = loc.cardsTranslated;
+    const uniqueSources = dedupeSources(lesson.source_ids, sources);
     return (
       <main className="lessonpad">{bar}{leaveBox}
         <div className="lesson step-anim" key={`card-${idx}`}>{head}
-          <div className="ex-head"><span className="ex-kind">{t('lesson.material')}</span></div>
           {fallbackNote(cardTranslated)}
           <article className="card-stage" {...(ruShown && !cardTranslated ? { lang: 'ru' } : {})}>
             <h2>{step.card.heading}</h2>
             <Markup text={step.card.body} />
-            {step.card.images && <>
-              <div className="cardpics">{step.card.images.map((p) => <figure key={p.file}><img src={`${import.meta.env.BASE_URL}${p.file}`} alt={p.caption} loading="lazy" decoding="async" /><figcaption>{p.caption}</figcaption></figure>)}</div>
-              <p className="mut small">{t('lesson.aiDrawings')}</p>
-            </>}
+            {step.card.images && step.card.images.length > 0 && (
+              <div className="cardpics-wrap">
+                <div className="cardpics">{step.card.images.map((p) => <figure key={p.file}><img src={`${import.meta.env.BASE_URL}${p.file}`} alt={p.caption} loading="lazy" decoding="async" /><figcaption>{p.caption}</figcaption></figure>)}</div>
+                <p className="cardpics-note">{t('lesson.aiDrawings')}</p>
+              </div>
+            )}
           </article>
-          <div className="cardfoot"><div className="row tight"><StatusBadge status={lesson.status} small />{cardTranslated && loc.tstatus && <TransBadge status={loc.tstatus} small />} <span className="mut small">{lesson.status === 'draft' ? t('lesson.cardDraft') : t('lesson.cardChecked')}</span></div>
-            {lesson.source_ids.length > 0 && <div className="small">{t('lesson.sources')} {lesson.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div>}</div>
+          <details className="evid card-meta-details" data-testid="lesson-sources-details">
+            <summary>
+              <span>{t('lesson.sourcesAndReview')}</span>
+              {uniqueSources.length > 0 && <span className="card-meta-count tabnum">{uniqueSources.length}</span>}
+            </summary>
+            <div className="evid-body card-meta-body">
+              <div className="row tight card-meta-status">
+                <StatusBadge status={lesson.status} small />
+                {cardTranslated && loc.tstatus && <TransBadge status={loc.tstatus} small />}
+                <span className="mut small">{lesson.status === 'draft' ? t('lesson.cardDraft') : t('lesson.cardChecked')}</span>
+              </div>
+              {uniqueSources.length > 0 && (
+                <ul className="card-src-list small">
+                  {uniqueSources.map(({ id, source }) => (
+                    <li key={id}>
+                      <SourceLink id={id} source={source} label={sourceBibLabel(source, id)} className="bib" />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </details>
         </div>
         {nextBar(t('lesson.next'), next)}
       </main>
@@ -488,6 +524,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
               </span>
             </button>
             <p className="mut small center flash-hint">{flip ? t('lesson.flashFlippedHint') : t('lesson.flashHint')}</p>
+            {originNote}
           </div>
           {theoryPane}
         </div>
@@ -510,6 +547,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
         bar={bar}
         leaveBox={leaveBox}
         theoryBox={theoryPane}
+        footerNote={originNote}
         withNotes={showTheory}
         ruShown={ruShown}
         onFinish={(hadMistake) => {
@@ -551,6 +589,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
         withNotes={showTheory}
         ruShown={ruShown}
         head={head}
+        footerNote={originNote}
         sources={sources}
         buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
         onCheck={(grade) => {
@@ -604,6 +643,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       attempts={attempts}
       ruShown={ruShown}
       sources={sources}
+      footerNote={originNote}
       mascotMsg={mascotMsg}
       buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
       onPick={(i) => { playTap(); setPick(i); }}
@@ -620,6 +660,7 @@ function PairsStep({
   bar,
   leaveBox,
   theoryBox,
+  footerNote,
   withNotes,
   ruShown,
   onFinish,
@@ -630,6 +671,7 @@ function PairsStep({
   bar: React.ReactNode;
   leaveBox: React.ReactNode;
   theoryBox: React.ReactNode;
+  footerNote?: ReactNode;
   withNotes: boolean;
   ruShown: boolean;
   onFinish: (hadMistake: boolean) => void;
@@ -736,6 +778,7 @@ function PairsStep({
             </div>
           </div>
           {badPair && <p className="pairs-err small" role="status">{t('lesson.pairsMistake')}</p>}
+          {footerNote}
         </div>
         {theoryBox}
       </div>
@@ -968,18 +1011,22 @@ function ReviewRunner({
   const answeredOk = !inRetryIntro && checked && pick !== null && entry.item.opts[pick].correct;
   const heat = run >= 6 ? 'hot' : run >= 3 ? 'warm' : '';
   const bar = (
-    <div className="lbar">
-      <a className="x" href={href.review} aria-label={t('lesson.close')}>✕</a>
-      <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
-      <span className="mut small">{Math.min(idx + 1, all.length)}/{all.length}</span>
-    </div>
+    <header className="lhead">
+      <div className="lbar">
+        <a className="x" href={href.review} aria-label={t('lesson.close')}>✕</a>
+        <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
+      </div>
+      <div className="lbar-meta">
+        <span className="lbar-stage">{t('review.titleSession')}</span>
+        <span className="lbar-count tabnum">{Math.min(idx + 1, all.length)}/{all.length}</span>
+      </div>
+    </header>
   );
 
   if (inRetryIntro) {
     return (
       <main className="lessonpad">{bar}
         <div className="lesson retry-intro step-anim">
-          <div className="mut small crumbs">{t('review.titleSession')}</div>
           <div className="end">
             <Mascot pose="thinking" size={112} anim="enter" />
             <h2>{t('lesson.retryBannerTitle')}</h2>
@@ -1000,7 +1047,7 @@ function ReviewRunner({
   return (
     <QuestionStepLayout
       stepKey={`rv-${idx}-${it.key}`}
-      head={<div className="mut small crumbs">{t('review.titleSession')}</div>}
+      head={null}
       bar={bar}
       leaveBox={null}
       theoryPane={null}
@@ -1029,6 +1076,7 @@ function QuestionStepLayout({
   bar,
   leaveBox,
   theoryPane,
+  footerNote,
   withNotes,
   item,
   retry,
@@ -1050,6 +1098,7 @@ function QuestionStepLayout({
   bar: React.ReactNode;
   leaveBox: React.ReactNode;
   theoryPane: React.ReactNode;
+  footerNote?: ReactNode;
   withNotes: boolean;
   item: Item;
   retry?: boolean;
@@ -1152,6 +1201,7 @@ function QuestionStepLayout({
 
           {!checked && <p className="mut small kb-hint">{t('lesson.kbHint')}</p>}
           {attempts > 1 && !checked && <p className="mut small opt-seen">{t('lesson.seen', { n: attempts, times: tp('times', attempts) })}</p>}
+          {footerNote}
         </div>
         {theoryPane}
       </div>

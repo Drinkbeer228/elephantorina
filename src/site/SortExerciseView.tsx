@@ -63,6 +63,7 @@ export interface SortExerciseViewProps {
   withNotes: boolean;
   ruShown: boolean;
   head: ReactNode;
+  footerNote?: ReactNode;
   sources: Map<string, Manifest['sources'][number]>;
   buttonLabel: string;
   onCheck: (grade: SortGradeResult) => void;
@@ -82,6 +83,7 @@ export function SortExerciseView({
   withNotes,
   ruShown,
   head,
+  footerNote,
   buttonLabel,
   onCheck,
   onContinue,
@@ -480,6 +482,7 @@ export function SortExerciseView({
               </section>
             )
           )}
+          {footerNote}
         </div>
         {theoryBox}
       </div>

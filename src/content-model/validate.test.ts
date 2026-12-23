@@ -125,7 +125,7 @@ test('набор проверенных заданий: правильный о�
 
 test('вводные карточки требуют источников; источник урока должен быть в курсе', () => {
   const ex = choice();
-  const mk = (lesson: object, sources = [{ source_id: 'src:t/a', role: 'required' as const }]) => ({ id: 'crs:a', title: 'A', level: 'beginner' as const, sources, units: [{ id: 'unit:1', title: 'U', lessons: [{ id: 'lsn:1', title: 'L', exercise_ids: [ex.id], ...lesson }] }], review: { status: 'draft' as const } });
+  const mk = (lesson: object, sources = [{ source_id: 'src:t/a', role: 'required' as const }]) => ({ id: 'crs:a', title: 'A', level: 'beginner' as const, sources, units: [{ id: 'unit:1', title: 'U', lessons: [{ id: 'lsn:1', title: 'L', origin: 'notebooklm' as const, exercise_ids: [ex.id], ...lesson }] }], review: { status: 'draft' as const } });
   assert.ok(codes(set([ex], { courses: [mk({ intro_cards: [{ heading: 'h', body: 'b' }] })] }), 'warning').includes('lesson_cards_no_source'));
   const vcourse = { ...mk({ intro_cards: [{ heading: 'h', body: 'b' }] }), review: { status: 'verified' as const, level: 'editorial' as const, reviewer: 'я', reviewed_at: '2026-12-02' } };
   assert.ok(codes(set([ex], { courses: [vcourse] }), 'error').includes('lesson_cards_no_source'));
@@ -193,6 +193,7 @@ test('раздел может ссылаться на источники (unit.s
           {
             id: 'lsn:1',
             title: 'L',
+            origin: 'notebooklm' as const,
             intro_cards: [{ heading: 'H', body: 'B' }],
             source_ids: ['src:t/a'],
             exercise_ids: [ex.id],
@@ -216,4 +217,52 @@ test('раздел может ссылаться на источники (unit.s
   const site = buildSiteData(set([ex], { courses: [mkCourse(['src:t/a'])] }), 'v');
   assert.deepEqual(site.courses.a!.units[0]!.source_ids, ['src:t/a']);
   assert.deepEqual(site.courses.a!.units[0]!.lessons.map((l) => l.id), ['lsn:1']);
+  assert.equal(site.courses.a!.units[0]!.lessons[0]!.origin, 'notebooklm');
+});
+
+test('origin урока: обязателен для опубликованных, "notebooklm" и "legacy" валидны, черновики не затрагиваются', () => {
+  const ex = choice();
+  const baseCourse = (lessonOver: Record<string, unknown>, courseStatus: 'verified' | 'draft' = 'verified') => ({
+    id: 'crs:orig',
+    title: 'Origin Test',
+    level: 'beginner' as const,
+    sources: [{ source_id: 'src:t/a', role: 'required' as const }],
+    units: [
+      {
+        id: 'unit:orig-1',
+        title: 'U',
+        lessons: [
+          {
+            id: 'lsn:orig-1',
+            title: 'L',
+            intro_cards: [{ heading: 'H', body: 'B' }],
+            source_ids: ['src:t/a'],
+            exercise_ids: [ex.id],
+            ...lessonOver,
+          },
+        ],
+      },
+    ],
+    review: courseStatus === 'verified'
+      ? { status: 'verified' as const, level: 'editorial' as const, reviewer: 'я', reviewed_at: '2026-12-02' }
+      : { status: 'draft' as const },
+  });
+
+  // Опубликованный урок без origin -> ошибка
+  assert.ok(codes(set([ex], { courses: [baseCourse({})] }), 'error').includes('lesson_origin_missing'));
+  // Некорректное значение -> ошибка
+  assert.ok(codes(set([ex], { courses: [baseCourse({ origin: 'manual' })] }), 'error').includes('lesson_origin_invalid'));
+  // Оба допустимых значения проходят и попадают в SiteLesson
+  for (const orig of ['notebooklm', 'legacy'] as const) {
+    const s = set([ex], { courses: [baseCourse({ origin: orig })] });
+    assert.deepEqual(codes(s, 'error'), []);
+    const site = buildSiteData(s, 'v');
+    assert.equal(site.courses.orig!.units[0]!.lessons[0]!.origin, orig);
+  }
+  // Черновики без origin и скрытые курсы со старым object-origin допустимы
+  assert.deepEqual(codes(set([ex], { courses: [baseCourse({}, 'draft')] }), 'error'), []);
+  assert.deepEqual(
+    codes(set([ex], { courses: [baseCourse({ origin: { kind: 'legacy-course', ref: 'x' } }, 'draft')] }), 'error'),
+    [],
+  );
 });
