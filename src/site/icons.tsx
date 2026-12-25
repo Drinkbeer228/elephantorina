@@ -8,11 +8,45 @@ const S = ({ children, size = 24 }: { children: ReactNode; size?: number }) => (
 /** Значки меню — рисунки проекта (сделаны нейросетью), лежат в public/img/nav. */
 const navImg = (name: string, size: number) => <img className="nav-ico" src={`${import.meta.env.BASE_URL}img/nav/${name}.png`} width={size} height={size} alt="" />;
 
-export const IconPath = ({ size = 28 }: { size?: number }) => navImg('path', size);
+export const IconPath = ({ size = 24 }: { size?: number }) => (
+  <svg
+    className="nav-ico"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9 19l-5 2V6l5-2 6 2 5-2v15l-5 2-6-2z" />
+    <path d="M9 4v15M15 6v15" />
+    <path d="M12 10.5c1.1 0 1.8.6 1.8 1.4 0 1.1-1.8 1.5-1.8 2.6" strokeWidth="1.9" />
+  </svg>
+);
 
 export const IconReview = ({ size = 28 }: { size?: number }) => navImg('review', size);
 
-export const IconLibrary = ({ size = 28 }: { size?: number }) => navImg('library', size);
+export const IconLibrary = ({ size = 24 }: { size?: number }) => (
+  <svg
+    className="nav-ico"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 5.5C5.2 4.3 8.1 4.3 12 6c3.9-1.7 6.8-1.7 9-.5V19c-2.2-1.2-5.1-1.2-9 .5-3.9-1.7-6.8-1.7-9-.5V5.5z" />
+    <path d="M12 6v13.5" />
+    <path d="M6.2 9.2c1.1-.3 2.3-.2 3.3.2M6.2 12.6c1.1-.3 2.3-.2 3.3.2M14.5 9.4c1-.4 2.2-.5 3.3-.2M14.5 12.8c1-.4 2.2-.5 3.3-.2" strokeWidth="1.6" />
+  </svg>
+);
 
 export const IconCourses = ({ size = 28 }: { size?: number }) => navImg('courses', size);
 

@@ -62,6 +62,8 @@
 }
 .shell.is-path.is-world-map .tabbar{
   max-width:min(480px,calc(100% - 24px));
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
 }
 
 /* ── Переменные палитры Карты мира (светлая / тёмная темы) ── */
@@ -71,6 +73,9 @@
   --wm-savanna-1:#ebd59e;
   --wm-savanna-2:#dcbf80;
   --wm-savanna-3:#cfb06f;
+  --wm-seam-moss:#b8bd76;
+  --wm-dry-canopy:#a89958;
+  --wm-dry-canopy-d:#8a7f46;
   --wm-jungle-1:#79b26b;
   --wm-jungle-2:#5e9959;
   --wm-meadow:#98ca6f;
@@ -131,6 +136,9 @@
   --wm-savanna-1:#2e3834;
   --wm-savanna-2:#252f2f;
   --wm-savanna-3:#1e2729;
+  --wm-seam-moss:#293c33;
+  --wm-dry-canopy:#4f533a;
+  --wm-dry-canopy-d:#3e432f;
   --wm-jungle-1:#223e34;
   --wm-jungle-2:#19312b;
   --wm-meadow:#2c5640;
@@ -181,6 +189,9 @@
     --wm-savanna-1:#2e3834;
     --wm-savanna-2:#252f2f;
     --wm-savanna-3:#1e2729;
+    --wm-seam-moss:#293c33;
+    --wm-dry-canopy:#4f533a;
+    --wm-dry-canopy-d:#3e432f;
     --wm-jungle-1:#223e34;
     --wm-jungle-2:#19312b;
     --wm-meadow:#2c5640;
@@ -249,10 +260,8 @@
   min-height:56px;
   padding:8px 12px 8px 14px;
   border-radius:18px;
-  background:color-mix(in srgb,var(--wm-course-bg) 90%,transparent);
-  backdrop-filter:blur(12px) saturate(1.15);
-  -webkit-backdrop-filter:blur(12px) saturate(1.15);
-  border:1.5px solid rgba(255,255,255,.2);
+  background:color-mix(in srgb,var(--wm-course-bg) 96%,transparent);
+  border:1.5px solid rgba(255,255,255,.22);
   box-shadow:0 10px 28px rgba(0,0,0,.22);
   color:#fff;
 }
@@ -494,6 +503,13 @@
   font-variant-numeric:tabular-nums;
   flex:none;
 }
+.wm-branch-sign.has-progress{
+  border-color:color-mix(in srgb,var(--branch-accent,var(--green)) 52%,var(--wm-sign-border));
+}
+.wm-branch-sign.is-complete{
+  border-color:#2bb673;
+  box-shadow:0 4px 14px rgba(43,182,115,.28);
+}
 .wm-branch-sign.is-complete .wm-branch-count{
   color:var(--green2);
 }
@@ -649,9 +665,7 @@
   flex-direction:column;
   border-radius:16px;
   overflow:hidden;
-  background:var(--wm-hud-bg);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
+  background:color-mix(in srgb,var(--wm-hud-bg) 96%,transparent);
   border:1.5px solid var(--wm-hud-line);
   box-shadow:0 8px 24px rgba(0,0,0,.18);
 }
@@ -703,12 +717,11 @@
   display:none;
   padding:6px 12px;
   border-radius:999px;
-  background:var(--wm-hud-bg);
+  background:color-mix(in srgb,var(--wm-hud-bg) 96%,transparent);
   color:var(--mut);
   border:1px solid var(--wm-hud-line);
   font-size:12px;
   font-weight:600;
-  backdrop-filter:blur(10px);
   pointer-events:none;
   transition:opacity .15s ease;
 }

@@ -48,7 +48,8 @@ export type WorldSpriteKind =
   | 'jeep'
   | 'forage-garden'
   | 'canopy'
-  | 'sluice-gate';
+  | 'sluice-gate'
+  | 'grass-tuft';
 
 export interface WorldPoint {
   x: number;
@@ -106,6 +107,8 @@ export interface WorldWaterBody {
   meadowPathD: string;
   /** Локальная жизненность водоёма (0..1), растущая от прогресса обучения. */
   vitality: number;
+  /** Детерминированный seed контура для точной стыковки каналов с береговой линией. */
+  seed: number;
 }
 
 export interface WorldCourseRegion {
@@ -183,6 +186,17 @@ function seededRand(seed: number): () => number {
   };
 }
 
+/** Множитель радиуса органичного контура водоёма на заданном угле. */
+export function blobModAtAngle(angle: number, seed: number, wobble = 0.11): number {
+  const p1 = (seed % 360) * (Math.PI / 180);
+  const p2 = ((seed >> 4) % 360) * (Math.PI / 180);
+  return (
+    1 +
+    Math.sin(angle * 3 + p1) * wobble * 0.65 +
+    Math.cos(angle * 5 + p2) * wobble * 0.4
+  );
+}
+
 /** Плавный органичный замкнутый контур озера/лужи по эллипсу с мягкими волнами. */
 export function organicBlobPath(
   cx: number,
@@ -194,20 +208,43 @@ export function organicBlobPath(
   samples = 20,
 ): string {
   const pts: WorldPoint[] = [];
-  const p1 = (seed % 360) * (Math.PI / 180);
-  const p2 = ((seed >> 4) % 360) * (Math.PI / 180);
   for (let i = 0; i < samples; i++) {
     const a = (i / samples) * Math.PI * 2;
-    const mod =
-      1 +
-      Math.sin(a * 3 + p1) * wobble * 0.65 +
-      Math.cos(a * 5 + p2) * wobble * 0.4;
+    const mod = blobModAtAngle(a, seed, wobble);
     pts.push({
       x: Math.round((cx + Math.cos(a) * rx * mod) * 10) / 10,
       y: Math.round((cy + Math.sin(a) * ry * mod) * 10) / 10,
     });
   }
   return closedCatmullRom(pts);
+}
+
+/** Точка на береговой линии (или слегка внутри воды при отрицательном `inset`). */
+function waterShorePoint(
+  wb: Pick<WorldWaterBody, 'cx' | 'cy' | 'rx' | 'ry' | 'seed'>,
+  angle: number,
+  wobble = 0.12,
+  inset = 0,
+): WorldPoint {
+  const mod = blobModAtAngle(angle, wb.seed, wobble);
+  return {
+    x: Math.round((wb.cx + Math.cos(angle) * (wb.rx * mod + inset)) * 10) / 10,
+    y: Math.round((wb.cy + Math.sin(angle) * (wb.ry * mod + inset)) * 10) / 10,
+  };
+}
+
+/** Точка пересечения горизонтали `y` с левым или правым берегом водоёма. */
+function waterSidePointAtY(
+  wb: Pick<WorldWaterBody, 'cx' | 'cy' | 'rx' | 'ry' | 'seed'>,
+  y: number,
+  side: 'left' | 'right',
+  wobble = 0.12,
+  inset = 0,
+): WorldPoint {
+  const ny = Math.max(-0.82, Math.min(0.82, (y - wb.cy) / wb.ry));
+  const baseAngle = side === 'right' ? Math.asin(ny) : Math.PI - Math.asin(ny);
+  const pt = waterShorePoint(wb, baseAngle, wobble, inset);
+  return { x: pt.x, y: Math.round(y * 10) / 10 };
 }
 
 function closedCatmullRom(pts: WorldPoint[]): string {
@@ -358,8 +395,8 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
   const totalCount = model.nodes.length;
   const completedCount = model.nodes.filter((n) => n.done).length;
   const overallProgress = totalCount > 0 ? completedCount / totalCount : 0;
-  // Оазис мягко оживает от 0.12 (приветливый родник) до 1.0 (цветущий мир).
-  const oasisVitality = Math.round((0.12 + overallProgress * 0.88) * 1000) / 1000;
+  // Оазис честно реагирует на реальный прогресс: спокойный родник в начале -> цветущий мир на 100%.
+  const oasisVitality = Math.round((0.06 + overallProgress * 0.94) * 1000) / 1000;
 
   if (entries.length === 0) {
     return {
@@ -405,9 +442,10 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
   const connectors: WorldMapLayout['connectors'] = [];
   const regions: WorldCourseRegion[] = [];
 
-  const ROW_STEP = 210;
-  const COURSE_HEADER_GAP = 198;
-  let cursorY = 175;
+  const ROW_STEP = 250;
+  const COURSE_HEADER_GAP = 228;
+  const REGION_SEAM_EXTRA_GAP = 92;
+  let cursorY = 180;
   let globalBranchIdx = 0;
 
   // Отслеживаем главный центральный оазис и дополнительные лагуны по регионам.
@@ -419,6 +457,9 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
     const cg = courseGroups[gi]!;
     const biome: 'savanna' | 'jungle' | 'neutral' =
       cg.entries[0]?.biome ?? 'neutral';
+    if (gi > 0) {
+      cursorY += REGION_SEAM_EXTRA_GAP;
+    }
     const regionStartY = cursorY;
     cursorY += COURSE_HEADER_GAP;
 
@@ -431,10 +472,10 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
 
     let lakeCenterY = 0;
     if (wantsMainLake && rows.length >= 4) {
-      lakeCenterY = cursorY + lakeRowStart * ROW_STEP + ((lakeRowCount - 1) * ROW_STEP) / 2 + 12;
-      const lakeCx = 665;
-      const lakeRx = 315;
-      const lakeRy = Math.max(205, lakeRowCount * 86);
+      lakeCenterY = cursorY + lakeRowStart * ROW_STEP + ((lakeRowCount - 1) * ROW_STEP) / 2 + 16;
+      const lakeCx = 695;
+      const lakeRx = 348;
+      const lakeRy = Math.max(248, lakeRowCount * 98);
       const lakeSeed = hashSeed(`main-lake:${cg.course.slug}`);
       mainLake = {
         id: `lake:${cg.course.slug}`,
@@ -443,42 +484,45 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
         cy: lakeCenterY,
         rx: lakeRx,
         ry: lakeRy,
-        pathD: organicBlobPath(lakeCx, lakeCenterY, lakeRx, lakeRy, lakeSeed, 0.12, 24),
-        shorePathD: organicBlobPath(lakeCx, lakeCenterY, lakeRx + 38, lakeRy + 32, lakeSeed + 17, 0.11, 24),
-        meadowPathD: organicBlobPath(lakeCx, lakeCenterY, lakeRx + 175, lakeRy + 125, lakeSeed + 41, 0.1, 24),
+        pathD: organicBlobPath(lakeCx, lakeCenterY, lakeRx, lakeRy, lakeSeed, 0.12, 28),
+        shorePathD: organicBlobPath(lakeCx, lakeCenterY, lakeRx + 44, lakeRy + 36, lakeSeed + 17, 0.11, 28),
+        meadowPathD: organicBlobPath(lakeCx, lakeCenterY, lakeRx + 210, lakeRy + 148, lakeSeed + 41, 0.1, 28),
         vitality: oasisVitality,
+        seed: lakeSeed,
       };
       waterBodies.push(mainLake);
 
-      // Водопад, питающий северный берег Центрального озера.
+      // Водопад, питающий северный берег Центрального озера точно по контуру берега.
+      const northRim = waterShorePoint(mainLake, -Math.PI * 0.56, 0.12, -16);
       waterfalls.push({
         id: 'waterfall:north-inlet',
-        x: lakeCx - 55,
-        y: lakeCenterY - lakeRy - 26,
-        width: 112,
-        height: 62,
+        x: Math.round(northRim.x - 62),
+        y: Math.round(northRim.y - 46),
+        width: 124,
+        height: 68,
       });
 
       // Тёплая грязевая ванна на юго-восточной окраине саванны.
-      const mudCx = Math.min(worldWidth - 340, lakeCx + 1290);
-      const mudCy = lakeCenterY + lakeRy + 120;
+      const mudCx = Math.min(worldWidth - 360, lakeCx + 1310);
+      const mudCy = lakeCenterY + lakeRy + 115;
       const mudSeed = hashSeed(`mud:${cg.course.slug}`);
       mudWallow = {
         id: `mud:${cg.course.slug}`,
         kind: 'mud-wallow',
         cx: mudCx,
         cy: mudCy,
-        rx: 175,
-        ry: 95,
-        pathD: organicBlobPath(mudCx, mudCy, 175, 95, mudSeed, 0.15, 18),
-        shorePathD: organicBlobPath(mudCx, mudCy, 206, 118, mudSeed + 9, 0.14, 18),
-        meadowPathD: organicBlobPath(mudCx, mudCy, 260, 150, mudSeed + 23, 0.12, 18),
+        rx: 208,
+        ry: 112,
+        pathD: organicBlobPath(mudCx, mudCy, 208, 112, mudSeed, 0.15, 22),
+        shorePathD: organicBlobPath(mudCx, mudCy, 246, 138, mudSeed + 9, 0.14, 22),
+        meadowPathD: organicBlobPath(mudCx, mudCy, 305, 174, mudSeed + 23, 0.12, 22),
         vitality: oasisVitality,
+        seed: mudSeed,
       };
       waterBodies.push(mudWallow);
     } else if (wantsMainLake) {
       // Компактный курс из 1–3 разделов: размещаем озеро рядом справа, чтобы карта всегда была живой.
-      lakeCenterY = cursorY + 120;
+      lakeCenterY = cursorY + 130;
       const lakeCx = 1480;
       const lakeSeed = hashSeed(`main-lake:${cg.course.slug}`);
       mainLake = {
@@ -486,20 +530,22 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
         kind: 'lake',
         cx: lakeCx,
         cy: lakeCenterY,
-        rx: 250,
-        ry: 165,
-        pathD: organicBlobPath(lakeCx, lakeCenterY, 250, 165, lakeSeed, 0.12, 22),
-        shorePathD: organicBlobPath(lakeCx, lakeCenterY, 285, 194, lakeSeed + 13, 0.11, 22),
-        meadowPathD: organicBlobPath(lakeCx, lakeCenterY, 390, 260, lakeSeed + 31, 0.1, 22),
+        rx: 270,
+        ry: 180,
+        pathD: organicBlobPath(lakeCx, lakeCenterY, 270, 180, lakeSeed, 0.12, 24),
+        shorePathD: organicBlobPath(lakeCx, lakeCenterY, 308, 210, lakeSeed + 13, 0.11, 24),
+        meadowPathD: organicBlobPath(lakeCx, lakeCenterY, 420, 282, lakeSeed + 31, 0.1, 24),
         vitality: oasisVitality,
+        seed: lakeSeed,
       };
       waterBodies.push(mainLake);
+      const northRim = waterShorePoint(mainLake, -Math.PI * 0.56, 0.12, -14);
       waterfalls.push({
         id: 'waterfall:north-inlet',
-        x: lakeCx - 48,
-        y: lakeCenterY - 190,
-        width: 96,
-        height: 54,
+        x: Math.round(northRim.x - 52),
+        y: Math.round(northRim.y - 42),
+        width: 104,
+        height: 58,
       });
     }
 
@@ -507,27 +553,28 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
     // в собственной просторной полосе над/между ветвями, чтобы ни один узел не вытеснялся на соседний ряд.
     const wantsSecondaryLagoon = gi === 1 && rows.length >= 2;
     if (wantsSecondaryLagoon) {
-      const lagY = cursorY + 118;
-      const lagCx = Math.round(worldWidth * 0.44);
+      const lagY = cursorY + 135;
+      const lagCx = Math.round(worldWidth * 0.43);
       const lagSeed = hashSeed(`lagoon:${cg.course.slug}`);
       const regionDone = cg.entries.reduce((s, e) => s + e.nodes.filter((n) => n.done).length, 0);
       const regionTotal = Math.max(1, cg.entries.reduce((s, e) => s + e.nodes.length, 0));
-      const lagVit = Math.round((0.18 + (regionDone / regionTotal) * 0.82) * 1000) / 1000;
+      const lagVit = Math.round((regionDone / regionTotal) * 1000) / 1000;
       secondaryLagoon = {
         id: `lagoon:${cg.course.slug}`,
         kind: 'lagoon',
         cx: lagCx,
         cy: lagY,
-        rx: 210,
-        ry: 112,
-        pathD: organicBlobPath(lagCx, lagY, 210, 112, lagSeed, 0.14, 20),
-        shorePathD: organicBlobPath(lagCx, lagY, 240, 134, lagSeed + 7, 0.13, 20),
-        meadowPathD: organicBlobPath(lagCx, lagY, 340, 198, lagSeed + 19, 0.1, 20),
+        rx: 242,
+        ry: 128,
+        pathD: organicBlobPath(lagCx, lagY, 242, 128, lagSeed, 0.14, 24),
+        shorePathD: organicBlobPath(lagCx, lagY, 278, 154, lagSeed + 7, 0.13, 24),
+        meadowPathD: organicBlobPath(lagCx, lagY, 392, 224, lagSeed + 19, 0.1, 24),
         vitality: lagVit,
+        seed: lagSeed,
       };
       waterBodies.push(secondaryLagoon);
       // Отступаем вниз под берег заповедной лагуны, оставляя комфортный зазор для заголовков ветвей.
-      cursorY += 320;
+      cursorY += 352;
     }
 
     const regionBranchIndices: number[] = [];
@@ -549,29 +596,43 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
         const n = entry.nodes.length;
 
         const riverX = mainRiverX(rowY);
-        const startX = besideMainLake && mainLake ? mainLake.cx + mainLake.rx + 104 : riverX + 128 + Math.round(rand() * 34);
+        const startJitter = Math.round(rand() * 88);
+        const lakeRightEdge = besideMainLake && mainLake
+          ? waterSidePointAtY(mainLake, rowY, 'right', 0.12, -26)
+          : null;
+        const startX = lakeRightEdge
+          ? Math.max(lakeRightEdge.x + 118, mainLake!.cx + mainLake!.rx + 92) + Math.round(rand() * 44)
+          : riverX + 124 + startJitter;
         const availW = worldWidth - startX - 150;
-        const stepX = n > 1 ? Math.max(104, Math.min(136, availW / (n - 1))) : 120;
+        const stepX = n > 1 ? Math.max(102, Math.min(138, availW / (n - 1))) : 120;
 
-        // Волнистая кривая ветви — без резкой линейки.
-        const waveAmp = 24 + rand() * 18;
+        // Плавная S-образная кривая с лёгким чередованием наклона — убираем «дорожки в бассейне».
+        const waveAmp = 34 + rand() * 20;
         const waveSign = globalBranchIdx % 2 === 0 ? 1 : -1;
-        const wavePhase = rand() * Math.PI * 1.4;
+        const wavePhase = (globalBranchIdx * 0.95 + rand() * 0.9) % (Math.PI * 2);
+        const rowTilt = ((globalBranchIdx % 3) - 1) * 26 + (rand() - 0.5) * 18;
+        const maxOffset = 68;
 
-        const anchor: WorldPoint = besideMainLake && mainLake
-          ? { x: mainLake.cx + mainLake.rx + 18, y: Math.round(rowY) }
-          : { x: riverX + 26, y: Math.round(rowY) };
+        const anchor: WorldPoint = lakeRightEdge
+          ? lakeRightEdge
+          : { x: Math.round(riverX - 2), y: Math.round(rowY - rowTilt * 0.35) };
 
         const wNodes: WorldNode[] = entry.nodes.map((info, idx) => {
           const t = n > 1 ? idx / (n - 1) : 0;
           const x = Math.round((startX + idx * stepX) * 10) / 10;
-          let y = rowY + Math.sin(t * Math.PI * 2 + wavePhase) * waveAmp * waveSign;
-          // Защита от попадания в озеро справа или грязевую ванну.
-          if (mainLake && mainLake.cx >= 900 && pointInEllipse({ x, y }, mainLake.cx, mainLake.cy, mainLake.rx + 72, mainLake.ry + 62)) {
-            y = mainLake.cy - mainLake.ry - 72;
+          const sCurve =
+            Math.sin(t * Math.PI * 2 + wavePhase) * waveAmp * waveSign +
+            Math.cos(t * Math.PI * 3 + wavePhase * 0.6) * (waveAmp * 0.28);
+          const tiltOffset = (t - 0.5) * rowTilt;
+          let y = rowY + Math.max(-maxOffset, Math.min(maxOffset, sCurve + tiltOffset));
+          // Защита от попадания в озеро справа или грязевую ванну (отклоняем на сторону своей ветви).
+          if (mainLake && mainLake.cx >= 900 && pointInEllipse({ x, y }, mainLake.cx, mainLake.cy, mainLake.rx + 74, mainLake.ry + 64)) {
+            const side = rowY < mainLake.cy ? -1 : 1;
+            y = mainLake.cy + side * (mainLake.ry + 74);
           }
-          if (mudWallow && pointInEllipse({ x, y }, mudWallow.cx, mudWallow.cy, mudWallow.rx + 56, mudWallow.ry + 52)) {
-            y = mudWallow.cy + mudWallow.ry + 58;
+          if (mudWallow && pointInEllipse({ x, y }, mudWallow.cx, mudWallow.cy, mudWallow.rx + 56, mudWallow.ry + 48)) {
+            const side = rowY < mudWallow.cy ? -1 : 1;
+            y = mudWallow.cy + side * (mudWallow.ry + 54);
           }
           const prevDone = idx > 0 ? entry.nodes[idx - 1]!.done : info.done;
           return {
@@ -581,31 +642,34 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
             y: Math.round(y * 10) / 10,
             indexInBranch: idx,
             branchTotal: n,
-            localLife: info.done ? 1 : prevDone ? 0.45 : 0.08,
+            localLife: info.done ? 1 : prevDone ? 0.45 : 0,
           };
         });
 
         const pathPts = [anchor, ...wNodes.map((wn) => ({ x: wn.x, y: wn.y }))];
         const pathD = openCatmullRom(pathPts);
 
-        // Если ветвь начинается у правого берега озера, рисуем аккуратный шлюзовой канал от главной реки в озеро!
+        const doneN = entry.nodes.filter((nd) => nd.done).length;
+        const progress = n > 0 ? doneN / n : 0;
+
+        // Если ветвь начинается у правого берега озера, рисуем шлюзовой канал от русла реки ровно под береговую линию озера!
         if (besideMainLake && mainLake) {
-          const sluiceY = Math.round(rowY);
+          const sluiceY = Math.round(rowY + (globalBranchIdx % 2 === 0 ? -10 : 12));
           const srX = mainRiverX(sluiceY);
+          const lakeLeftEdge = waterSidePointAtY(mainLake, sluiceY, 'left', 0.12, -32);
           connectors.push({
             id: `inlet:${entry.unit.id}`,
             d: openCatmullRom([
-              { x: srX + 18, y: sluiceY },
-              { x: (srX + mainLake.cx - mainLake.rx) / 2, y: sluiceY + (globalBranchIdx % 2 === 0 ? -12 : 12) },
-              { x: mainLake.cx - mainLake.rx + 18, y: sluiceY },
+              { x: Math.round(srX - 4), y: sluiceY },
+              { x: Math.round(srX + (lakeLeftEdge.x - srX) * 0.42), y: sluiceY + (globalBranchIdx % 2 === 0 ? -24 : 26) },
+              { x: Math.round(srX + (lakeLeftEdge.x - srX) * 0.74), y: sluiceY + (globalBranchIdx % 2 === 0 ? 14 : -14) },
+              lakeLeftEdge,
             ]),
             style: 'canal',
-            progress: Math.min(1, oasisVitality + 0.1),
+            progress,
           });
         }
 
-        const doneN = entry.nodes.filter((nd) => nd.done).length;
-        const progress = n > 0 ? doneN / n : 0;
         const firstNode = wNodes[0]!;
         const minX = Math.min(anchor.x, ...wNodes.map((wn) => wn.x));
         const maxX = Math.max(...wNodes.map((wn) => wn.x));
@@ -670,25 +734,28 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
           const stepX = n > 1 ? Math.max(114, Math.min(148, (slotWidth - 160) / (n - 1))) : 120;
           const span = (n - 1) * stepX;
           const startX = slotCenterX - span / 2;
-          const archOffset = ci % 2 === 0 ? -18 : 22;
+          const archOffset = (ci % 2 === 0 ? -36 : 36) + (globalBranchIdx % 3 - 1) * 10;
+          const arcSign = (globalBranchIdx + ci) % 2 === 0 ? 1 : -1;
 
           let anchor: WorldPoint;
           if (ci === 0) {
-            anchor = { x: riverX + 26, y: Math.round(rowY + archOffset) };
+            anchor = { x: Math.round(riverX - 2), y: Math.round(rowY + archOffset * 0.6) };
           } else {
             const prevBranch = branches[branches.length - 1];
             const prevEnd = prevBranch?.nodes[prevBranch.nodes.length - 1];
             anchor = prevEnd
-              ? { x: Math.round(prevEnd.x + 24), y: Math.round(prevEnd.y) }
+              ? { x: Math.round(prevEnd.x + 22), y: Math.round(prevEnd.y) }
               : { x: Math.round(startX - 70), y: Math.round(rowY) };
           }
 
           const wNodes: WorldNode[] = entry.nodes.map((info, idx) => {
+            const t = n > 1 ? idx / (n - 1) : 0.5;
             const x = Math.round((startX + idx * stepX) * 10) / 10;
-            let y = rowY + archOffset + Math.sin(idx * 1.15) * 18;
+            const curve = Math.sin(t * Math.PI) * 28 * arcSign + Math.cos(t * Math.PI * 2) * 10;
+            let y = rowY + Math.max(-68, Math.min(68, archOffset + curve));
             // Обходим лагуну заповедника, если она рядом.
-            if (secondaryLagoon && pointInEllipse({ x, y }, secondaryLagoon.cx, secondaryLagoon.cy, secondaryLagoon.rx + 55, secondaryLagoon.ry + 48)) {
-              y = secondaryLagoon.cy + secondaryLagoon.ry + 54;
+            if (secondaryLagoon && pointInEllipse({ x, y }, secondaryLagoon.cx, secondaryLagoon.cy, secondaryLagoon.rx + 58, secondaryLagoon.ry + 50)) {
+              y = secondaryLagoon.cy + secondaryLagoon.ry + 58;
             }
             const prevDone = idx > 0 ? entry.nodes[idx - 1]!.done : info.done;
             return {
@@ -698,7 +765,7 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
               y: Math.round(y * 10) / 10,
               indexInBranch: idx,
               branchTotal: n,
-              localLife: info.done ? 1 : prevDone ? 0.45 : 0.08,
+              localLife: info.done ? 1 : prevDone ? 0.45 : 0,
             };
           });
 
@@ -775,29 +842,35 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
   const riverSpineD = openCatmullRom(riverPoints);
   const riverBankD = riverSpineD;
 
-  // Извилистый приток от главной реки к северному водопаду Центрального озера и заповедной лагуне.
+  // Извилистый приток от главной реки прямо к северному водопаду и внутрь Центрального озера.
   let tributaryD: string | null = null;
   if (mainLake) {
-    const startY = Math.max(60, mainLake.cy - mainLake.ry - 170);
+    const startY = Math.max(54, mainLake.cy - mainLake.ry - 175);
     const sx = mainRiverX(startY);
-    const wfX = mainLake.cx - 55;
-    const wfY = mainLake.cy - mainLake.ry - 12;
+    const wf = waterfalls[0];
+    const wfCenterX = wf ? wf.x + wf.width / 2 : mainLake.cx - 55;
+    const wfTopY = wf ? wf.y + 8 : mainLake.cy - mainLake.ry - 24;
+    const lakeInlet = waterShorePoint(mainLake, -Math.PI * 0.56, 0.12, -30);
     const pts: WorldPoint[] = [
-      { x: sx + 10, y: startY },
-      { x: sx + (wfX - sx) * 0.45, y: startY + 26 },
-      { x: wfX - 24, y: wfY - 58 },
-      { x: wfX, y: wfY + 10 },
+      { x: Math.round(sx - 4), y: startY },
+      { x: Math.round(sx + (wfCenterX - sx) * 0.36), y: startY + 28 },
+      { x: Math.round(sx + (wfCenterX - sx) * 0.72), y: Math.round(wfTopY - 46) },
+      { x: Math.round(wfCenterX), y: Math.round(wfTopY) },
+      lakeInlet,
     ];
     tributaryD = openCatmullRom(pts);
   }
   if (secondaryLagoon) {
     const startY = secondaryLagoon.cy - 28;
+    const srX = mainRiverX(startY);
+    const lagLeft = waterSidePointAtY(secondaryLagoon, secondaryLagoon.cy, 'left', 0.14, -34);
     connectors.push({
       id: `trib:${secondaryLagoon.id}`,
       d: openCatmullRom([
-        { x: mainRiverX(startY) + 18, y: startY },
-        { x: (mainRiverX(startY) + secondaryLagoon.cx - secondaryLagoon.rx) * 0.52, y: startY + 34 },
-        { x: secondaryLagoon.cx - secondaryLagoon.rx + 18, y: secondaryLagoon.cy },
+        { x: Math.round(srX - 4), y: startY },
+        { x: Math.round(srX + (lagLeft.x - srX) * 0.35), y: startY + 38 },
+        { x: Math.round(srX + (lagLeft.x - srX) * 0.7), y: secondaryLagoon.cy - 26 },
+        lagLeft,
       ]),
       style: 'canal',
       progress: secondaryLagoon.vitality,
@@ -825,15 +898,20 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
     return true;
   };
 
-  const pushProp = (p: Omit<WorldProp, 'life' | 'seed'>, force = false): boolean => {
-    if (!force && (!isClearOfNodes(p.x, p.y, 76) || !isClearOfSignposts(p.x, p.y) || !isClearOfProps(p.x, p.y, 58))) {
+  const pushProp = (p: Omit<WorldProp, 'life' | 'seed'>, force = false, customMinGap?: number): boolean => {
+    const nodePad = p.kind === 'grass-tuft' ? 54 : 74;
+    const gap = customMinGap ?? (p.kind === 'grass-tuft' ? 30 : 54);
+    if (!force && (!isClearOfNodes(p.x, p.y, nodePad) || !isClearOfSignposts(p.x, p.y) || !isClearOfProps(p.x, p.y, gap))) {
       return false;
     }
     const scopeProg =
       p.scope === 'world'
         ? overallProgress
-        : branches.find((b) => b.id === p.scope)?.progress ?? overallProgress;
-    const life = Math.max(0, Math.min(1, (scopeProg - p.unlockAt * 0.55) / Math.max(0.18, 1 - p.unlockAt * 0.55)));
+        : branches.find((b) => b.id === p.scope)?.progress ?? 0;
+    const life =
+      scopeProg <= 0
+        ? 0
+        : Math.max(0, Math.min(1, (scopeProg - p.unlockAt * 0.5) / Math.max(0.2, 1 - p.unlockAt * 0.5)));
     props.push({
       ...p,
       life: Math.round(life * 100) / 100,
@@ -842,58 +920,112 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
     return true;
   };
 
-  // --- Сцены на Центральном озере и берегах ---
+  // --- Сцены на Центральном озере и берегах (укрупнённый 2.5D масштаб) ---
   if (mainLake) {
     const { cx, cy, rx, ry } = mainLake;
     // Купающиеся и играющие слоны прямо в воде озера.
-    pushProp({ id: 'hero:bathe-1', kind: 'elephant-bathe', x: cx - rx * 0.36, y: cy - ry * 0.14, scale: 1.05, unlockAt: 0, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'hero:bathe-2', kind: 'elephant-calf', x: cx - rx * 0.16, y: cy + ry * 0.12, scale: 0.95, flip: true, unlockAt: 0.12, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'hero:bathe-3', kind: 'elephant-bathe', x: cx + rx * 0.28, y: cy + ry * 0.24, scale: 0.98, flip: true, unlockAt: 0.35, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:bathe-1', kind: 'elephant-bathe', x: cx - rx * 0.34, y: cy - ry * 0.14, scale: 1.24, unlockAt: 0, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:bathe-2', kind: 'elephant-calf', x: cx - rx * 0.12, y: cy + ry * 0.14, scale: 1.12, flip: true, unlockAt: 0.12, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:bathe-3', kind: 'elephant-bathe', x: cx + rx * 0.3, y: cy + ry * 0.24, scale: 1.16, flip: true, unlockAt: 0.32, scope: 'world', layer: 'mid' }, true);
     // Пьющие слоны на берегу.
-    pushProp({ id: 'hero:drink-1', kind: 'elephant-drink', x: cx + rx * 0.08, y: cy - ry * 0.72, scale: 0.96, unlockAt: 0, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'hero:drink-2', kind: 'elephant-drink', x: cx + rx * 0.56, y: cy + ry * 0.42, scale: 0.92, flip: true, unlockAt: 0.22, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:drink-1', kind: 'elephant-drink', x: cx + rx * 0.14, y: cy - ry * 0.72, scale: 1.14, unlockAt: 0, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:drink-2', kind: 'elephant-drink', x: cx + rx * 0.58, y: cy + ry * 0.44, scale: 1.08, flip: true, unlockAt: 0.2, scope: 'world', layer: 'mid' }, true);
     // Островки, кувшинки, камыши и цапли.
-    pushProp({ id: 'hero:islet-1', kind: 'islet', x: cx - rx * 0.48, y: cy + ry * 0.36, scale: 1.0, unlockAt: 0, scope: 'world', layer: 'ground' }, true);
-    pushProp({ id: 'hero:reeds-1', kind: 'reeds-lilies', x: cx - rx * 0.62, y: cy - ry * 0.35, scale: 1.05, unlockAt: 0, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'hero:reeds-2', kind: 'reeds-lilies', x: cx + rx * 0.58, y: cy - ry * 0.18, scale: 1.0, flip: true, unlockAt: 0.1, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'hero:reeds-3', kind: 'reeds-lilies', x: cx - rx * 0.08, y: cy + ry * 0.72, scale: 0.92, unlockAt: 0.18, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'hero:heron-1', kind: 'heron', x: cx + rx * 0.76, y: cy - ry * 0.05, scale: 0.95, flip: true, unlockAt: 0.15, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'hero:heron-2', kind: 'heron', x: cx - rx * 0.66, y: cy + ry * 0.48, scale: 0.9, unlockAt: 0.3, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:islet-1', kind: 'islet', x: cx - rx * 0.44, y: cy + ry * 0.34, scale: 1.28, unlockAt: 0, scope: 'world', layer: 'ground' }, true);
+    pushProp({ id: 'hero:islet-2', kind: 'islet', x: cx + rx * 0.44, y: cy - ry * 0.34, scale: 0.92, flip: true, unlockAt: 0.08, scope: 'world', layer: 'ground' }, true);
+    pushProp({ id: 'hero:reeds-1', kind: 'reeds-lilies', x: cx - rx * 0.62, y: cy - ry * 0.32, scale: 1.22, unlockAt: 0, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:reeds-2', kind: 'reeds-lilies', x: cx + rx * 0.58, y: cy - ry * 0.16, scale: 1.18, flip: true, unlockAt: 0.1, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:reeds-3', kind: 'reeds-lilies', x: cx - rx * 0.06, y: cy + ry * 0.72, scale: 1.14, unlockAt: 0.16, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:reeds-4', kind: 'reeds-lilies', x: cx - rx * 0.72, y: cy + ry * 0.2, scale: 1.06, unlockAt: 0.22, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:heron-1', kind: 'heron', x: cx + rx * 0.76, y: cy - ry * 0.04, scale: 1.1, flip: true, unlockAt: 0.15, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'hero:heron-2', kind: 'heron', x: cx - rx * 0.64, y: cy + ry * 0.5, scale: 1.05, unlockAt: 0.28, scope: 'world', layer: 'mid' }, true);
+    // Прибрежные валуны и камыш вокруг озера.
+    const shoreAngles = [-2.55, -2.0, -1.1, -0.55, 0.72, 1.32, 2.08, 2.7];
+    shoreAngles.forEach((ang, si) => {
+      const pt = waterShorePoint(mainLake!, ang, 0.12, 34);
+      pushProp({
+        id: `lake-shore:${si}`,
+        kind: si % 3 === 0 ? 'boulder' : si % 3 === 1 ? 'bush-dry' : 'grass-tuft',
+        x: pt.x,
+        y: pt.y,
+        scale: si % 3 === 2 ? 1.12 : 0.96 + (si % 2) * 0.16,
+        flip: si % 2 === 1,
+        unlockAt: (si % 4) * 0.12,
+        scope: 'world',
+        layer: 'mid',
+      }, false, 36);
+    });
     // Птицы и бабочки над оазисом.
-    pushProp({ id: 'hero:bird-1', kind: 'bird', x: cx - rx * 0.15, y: cy - ry * 0.3, scale: 1.0, unlockAt: 0, scope: 'world', layer: 'fg' }, true);
-    pushProp({ id: 'hero:bird-2', kind: 'bird', x: cx + rx * 0.4, y: cy - ry * 0.5, scale: 0.85, flip: true, unlockAt: 0.25, scope: 'world', layer: 'fg' }, true);
-    pushProp({ id: 'hero:bfly-1', kind: 'butterfly', x: cx - rx * 0.78, y: cy - ry * 0.6, scale: 1.0, unlockAt: 0.1, scope: 'world', layer: 'fg' }, true);
-    pushProp({ id: 'hero:bfly-2', kind: 'butterfly', x: cx + rx * 0.82, y: cy + ry * 0.12, scale: 0.9, flip: true, unlockAt: 0.35, scope: 'world', layer: 'fg' }, true);
+    pushProp({ id: 'hero:bird-1', kind: 'bird', x: cx - rx * 0.15, y: cy - ry * 0.3, scale: 1.08, unlockAt: 0, scope: 'world', layer: 'fg' }, true);
+    pushProp({ id: 'hero:bird-2', kind: 'bird', x: cx + rx * 0.4, y: cy - ry * 0.5, scale: 0.94, flip: true, unlockAt: 0.25, scope: 'world', layer: 'fg' }, true);
+    pushProp({ id: 'hero:bfly-1', kind: 'butterfly', x: cx - rx * 0.78, y: cy - ry * 0.6, scale: 1.06, unlockAt: 0.1, scope: 'world', layer: 'fg' }, true);
+    pushProp({ id: 'hero:bfly-2', kind: 'butterfly', x: cx + rx * 0.82, y: cy + ry * 0.12, scale: 0.98, flip: true, unlockAt: 0.35, scope: 'world', layer: 'fg' }, true);
 
     // --- Исследовательский лагерь на возвышенности справа-вверху от озера ---
-    const campBaseX = Math.min(worldWidth - 520, cx + 1230);
-    const campBaseY = Math.max(185, cy - ry - 125);
-    pushProp({ id: 'camp:tent-1', kind: 'camp-tent', x: campBaseX, y: campBaseY, scale: 1.0, unlockAt: 0, scope: 'world', layer: 'mid' }, false);
-    pushProp({ id: 'camp:tower', kind: 'watchtower', x: campBaseX + 165, y: campBaseY - 12, scale: 1.02, unlockAt: 0.18, scope: 'world', layer: 'mid' }, false);
-    pushProp({ id: 'camp:solar', kind: 'solar-panels', x: campBaseX + 260, y: campBaseY + 26, scale: 0.95, unlockAt: 0.28, scope: 'world', layer: 'mid' }, false);
-    pushProp({ id: 'camp:jeep', kind: 'jeep', x: campBaseX + 86, y: campBaseY + 54, scale: 0.92, unlockAt: 0.1, scope: 'world', layer: 'mid' }, false);
-    pushProp({ id: 'camp:garden', kind: 'forage-garden', x: campBaseX + 355, y: campBaseY - 8, scale: 0.96, unlockAt: 0.4, scope: 'world', layer: 'mid' }, false);
-    pushProp({ id: 'camp:canopy', kind: 'canopy', x: campBaseX - 96, y: campBaseY + 34, scale: 0.94, unlockAt: 0.3, scope: 'world', layer: 'mid' }, false);
+    const campBaseX = Math.min(worldWidth - 520, cx + 1210);
+    const campBaseY = Math.max(195, cy - ry - 135);
+    pushProp({ id: 'camp:tent-1', kind: 'camp-tent', x: campBaseX, y: campBaseY, scale: 1.24, unlockAt: 0, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'camp:tower', kind: 'watchtower', x: campBaseX + 168, y: campBaseY - 14, scale: 1.24, unlockAt: 0.18, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'camp:solar', kind: 'solar-panels', x: campBaseX + 266, y: campBaseY + 26, scale: 1.15, unlockAt: 0.28, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'camp:jeep', kind: 'jeep', x: campBaseX + 86, y: campBaseY + 56, scale: 1.15, unlockAt: 0.1, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'camp:garden', kind: 'forage-garden', x: campBaseX + 362, y: campBaseY - 6, scale: 1.18, unlockAt: 0.4, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'camp:canopy', kind: 'canopy', x: campBaseX - 104, y: campBaseY + 34, scale: 1.16, unlockAt: 0.3, scope: 'world', layer: 'mid' }, false);
   }
 
   // --- Сцены на грязевой ванне ---
   if (mudWallow) {
-    pushProp({ id: 'mud:elephants', kind: 'elephant-mud', x: mudWallow.cx, y: mudWallow.cy + 4, scale: 1.08, unlockAt: 0.15, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'mud:giraffe', kind: 'giraffe', x: mudWallow.cx + mudWallow.rx + 78, y: mudWallow.cy - 22, scale: 0.95, unlockAt: 0.2, scope: 'world', layer: 'mid' }, false);
-    pushProp({ id: 'mud:zebra', kind: 'zebra', x: mudWallow.cx + mudWallow.rx + 126, y: mudWallow.cy + 14, scale: 0.92, flip: true, unlockAt: 0.3, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'mud:elephants', kind: 'elephant-mud', x: mudWallow.cx, y: mudWallow.cy + 4, scale: 1.28, unlockAt: 0.12, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'mud:giraffe', kind: 'giraffe', x: mudWallow.cx + mudWallow.rx + 82, y: mudWallow.cy - 24, scale: 1.14, unlockAt: 0.2, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'mud:zebra', kind: 'zebra', x: mudWallow.cx + mudWallow.rx + 132, y: mudWallow.cy + 16, scale: 1.1, flip: true, unlockAt: 0.28, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'mud:reeds', kind: 'reeds-lilies', x: mudWallow.cx - mudWallow.rx * 0.7, y: mudWallow.cy + mudWallow.ry * 0.42, scale: 1.05, unlockAt: 0.18, scope: 'world', layer: 'mid' }, true);
   }
 
   // --- Сцены на заповедной лагуне (для второго региона / ветеринарии) ---
   if (secondaryLagoon) {
-    pushProp({ id: 'lag:bathe', kind: 'elephant-calf', x: secondaryLagoon.cx - 56, y: secondaryLagoon.cy + 12, scale: 0.94, unlockAt: 0, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'lag:reeds', kind: 'reeds-lilies', x: secondaryLagoon.cx + 88, y: secondaryLagoon.cy - 28, scale: 0.96, unlockAt: 0, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'lag:heron', kind: 'heron', x: secondaryLagoon.cx + 142, y: secondaryLagoon.cy + 26, scale: 0.88, flip: true, unlockAt: 0.2, scope: 'world', layer: 'mid' }, true);
-    pushProp({ id: 'lag:tent', kind: 'camp-tent', x: secondaryLagoon.cx + secondaryLagoon.rx + 125, y: secondaryLagoon.cy - 48, scale: 0.94, unlockAt: 0.15, scope: 'world', layer: 'mid' }, false);
-    pushProp({ id: 'lag:canopy', kind: 'canopy', x: secondaryLagoon.cx + secondaryLagoon.rx + 235, y: secondaryLagoon.cy - 28, scale: 0.9, unlockAt: 0.25, scope: 'world', layer: 'mid' }, false);
-    pushProp({ id: 'lag:monkeys', kind: 'monkeys', x: secondaryLagoon.cx - secondaryLagoon.rx - 78, y: secondaryLagoon.cy - 54, scale: 0.95, unlockAt: 0.1, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'lag:bathe', kind: 'elephant-calf', x: secondaryLagoon.cx - 64, y: secondaryLagoon.cy + 14, scale: 1.12, unlockAt: 0, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'lag:reeds', kind: 'reeds-lilies', x: secondaryLagoon.cx + 96, y: secondaryLagoon.cy - 30, scale: 1.12, unlockAt: 0, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'lag:islet', kind: 'islet', x: secondaryLagoon.cx + 22, y: secondaryLagoon.cy + 28, scale: 1.04, unlockAt: 0, scope: 'world', layer: 'ground' }, true);
+    pushProp({ id: 'lag:heron', kind: 'heron', x: secondaryLagoon.cx + 158, y: secondaryLagoon.cy + 28, scale: 1.04, flip: true, unlockAt: 0.2, scope: 'world', layer: 'mid' }, true);
+    pushProp({ id: 'lag:tent', kind: 'camp-tent', x: secondaryLagoon.cx + secondaryLagoon.rx + 132, y: secondaryLagoon.cy - 52, scale: 1.16, unlockAt: 0.15, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'lag:canopy', kind: 'canopy', x: secondaryLagoon.cx + secondaryLagoon.rx + 252, y: secondaryLagoon.cy - 28, scale: 1.1, unlockAt: 0.25, scope: 'world', layer: 'mid' }, false);
+    pushProp({ id: 'lag:monkeys', kind: 'monkeys', x: secondaryLagoon.cx - secondaryLagoon.rx - 86, y: secondaryLagoon.cy - 56, scale: 1.12, unlockAt: 0.1, scope: 'world', layer: 'mid' }, false);
   }
 
-  // --- Стада и тематические акценты между ветвями (детерминированно) ---
+  // --- Живая полоса деревьев, кустов и камней на волнистом стыке саванны и зелёного заповедника ---
+  for (let ri = 1; ri < regions.length; ri++) {
+    const reg = regions[ri]!;
+    const seamY = reg.minY - 62;
+    const step = 165;
+    for (let sx = 280; sx < worldWidth - 120; sx += step) {
+      const t = sx / worldWidth;
+      const waveY =
+        seamY +
+        Math.sin(t * Math.PI * 3.2 + 0.4) * 58 +
+        Math.cos(t * Math.PI * 6.5 - 0.8) * 28;
+      const sHash = hashSeed(`seam:${ri}:${sx}`);
+      const r = (sHash % 100) / 100;
+      const kind: WorldSpriteKind =
+        r < 0.26 ? 'acacia'
+          : r < 0.44 ? 'baobab'
+            : r < 0.62 ? 'boulder'
+              : r < 0.8 ? 'bush-dry'
+                : 'grass-tuft';
+      const scopeId = branches.find((b) => b.course.slug === reg.course.slug)?.id ?? 'world';
+      pushProp({
+        id: `seam:${ri}:${sx}`,
+        kind,
+        x: sx + ((sHash >> 3) % 52) - 26,
+        y: Math.round(waveY + ((sHash >> 6) % 44) - 22),
+        scale: kind === 'grass-tuft' ? 1.15 : 0.98 + r * 0.28,
+        flip: r > 0.5,
+        unlockAt: r * 0.3,
+        scope: scopeId,
+        layer: 'mid',
+      }, false, kind === 'grass-tuft' ? 28 : 48);
+    }
+  }
+
+  // --- Стада и тематические акценты между ветвями (детерминированно, плотнее и крупнее) ---
   const heroPalette: WorldSpriteKind[] = [
     'elephant-herd',
     'elephant-graze',
@@ -907,28 +1039,28 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
 
   branches.forEach((br, bi) => {
     const rand = seededRand(hashSeed(`decor:${br.id}`));
-    // Вдоль каждой ветви ставим пару выразительных природных объектов сверху/снизу на безопасном расстоянии.
-    const slots = Math.min(5, Math.max(2, Math.round((br.bounds.maxX - br.bounds.minX) / 360)));
+    const widthSpan = Math.max(120, br.bounds.maxX - br.bounds.minX);
+    const slots = Math.min(7, Math.max(3, Math.round(widthSpan / 270)));
     for (let s = 0; s < slots; s++) {
       const frac = slots === 1 ? 0.5 : s / (slots - 1);
-      const px = Math.round(br.bounds.minX + 110 + frac * Math.max(60, br.bounds.maxX - br.bounds.minX - 160));
+      const px = Math.round(br.bounds.minX + 95 + frac * Math.max(60, widthSpan - 140));
       const side = (s + bi) % 2 === 0 ? -1 : 1;
       const py = Math.round(
-        (side < 0 ? br.bounds.minY - 82 : br.bounds.maxY + 86) + (rand() - 0.5) * 26,
+        (side < 0 ? br.bounds.minY - 84 : br.bounds.maxY + 88) + (rand() - 0.5) * 38,
       );
       if (px < mainRiverX(py) + 75 || px > worldWidth - 95) continue;
       if (mainLake && pointInEllipse({ x: px, y: py }, mainLake.cx, mainLake.cy, mainLake.rx + 42, mainLake.ry + 36)) continue;
-      if (secondaryLagoon && pointInEllipse({ x: px, y: py }, secondaryLagoon.cx, secondaryLagoon.cy, secondaryLagoon.rx + 36, secondaryLagoon.ry + 32)) continue;
-      if (mudWallow && pointInEllipse({ x: px, y: py }, mudWallow.cx, mudWallow.cy, mudWallow.rx + 36, mudWallow.ry + 32)) continue;
+      if (secondaryLagoon && pointInEllipse({ x: px, y: py }, secondaryLagoon.cx, secondaryLagoon.cy, secondaryLagoon.rx + 38, secondaryLagoon.ry + 34)) continue;
+      if (mudWallow && pointInEllipse({ x: px, y: py }, mudWallow.cx, mudWallow.cy, mudWallow.rx + 38, mudWallow.ry + 34)) continue;
 
       const r = rand();
       let kind: WorldSpriteKind;
-      if (s === 2 && bi % 3 === 0) {
+      if (s === 2 && bi % 2 === 0) {
         kind = heroPalette[(bi + s) % heroPalette.length]!;
       } else if (br.biome === 'jungle') {
-        kind = r < 0.34 ? 'acacia' : r < 0.52 ? 'baobab' : r < 0.72 ? 'bush-bloom' : r < 0.85 ? 'boulder' : 'monkeys';
+        kind = r < 0.3 ? 'acacia' : r < 0.46 ? 'baobab' : r < 0.62 ? 'bush-bloom' : r < 0.76 ? 'boulder' : r < 0.88 ? 'monkeys' : 'grass-tuft';
       } else {
-        kind = r < 0.25 ? 'acacia' : r < 0.38 ? 'baobab' : r < 0.54 ? 'bush-bloom' : r < 0.68 ? 'bush-dry' : r < 0.8 ? 'boulder' : r < 0.9 ? 'termite-mound' : 'driftwood';
+        kind = r < 0.24 ? 'acacia' : r < 0.38 ? 'baobab' : r < 0.52 ? 'bush-bloom' : r < 0.68 ? 'bush-dry' : r < 0.8 ? 'boulder' : r < 0.9 ? 'termite-mound' : 'driftwood';
       }
 
       pushProp({
@@ -936,7 +1068,7 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
         kind,
         x: px,
         y: py,
-        scale: 0.78 + rand() * 0.36,
+        scale: 0.96 + rand() * 0.38,
         flip: rand() > 0.5,
         unlockAt: Math.round(rand() * 0.45 * 100) / 100,
         scope: br.id,
@@ -944,15 +1076,37 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
       });
     }
 
-    // Длинные саванные ветви получают уютный западный баобаб/сухое дерево у левого берега реки.
-    const westX = Math.round(mainRiverX(br.anchor.y) - 92 - (bi % 2) * 18);
+    // Пучки травы и мелкие кусты в карманах вдоль ветви (честно отражают прогресс ветви).
+    const tuftCount = Math.min(5, Math.max(2, Math.round(widthSpan / 360)));
+    for (let ti = 0; ti < tuftCount; ti++) {
+      const tx = Math.round(br.bounds.minX + 60 + rand() * widthSpan);
+      const ty = Math.round(br.bounds.minY + (ti % 2 === 0 ? -52 : 74) + (rand() - 0.5) * 44);
+      if (tx < mainRiverX(ty) + 60 || tx > worldWidth - 70) continue;
+      if (mainLake && pointInEllipse({ x: tx, y: ty }, mainLake.cx, mainLake.cy, mainLake.rx + 28, mainLake.ry + 24)) continue;
+      if (secondaryLagoon && pointInEllipse({ x: tx, y: ty }, secondaryLagoon.cx, secondaryLagoon.cy, secondaryLagoon.rx + 28, secondaryLagoon.ry + 24)) continue;
+      if (mudWallow && pointInEllipse({ x: tx, y: ty }, mudWallow.cx, mudWallow.cy, mudWallow.rx + 24, mudWallow.ry + 20)) continue;
+      pushProp({
+        id: `tuft:${br.id}:${ti}`,
+        kind: 'grass-tuft',
+        x: tx,
+        y: ty,
+        scale: 0.9 + rand() * 0.45,
+        flip: rand() > 0.5,
+        unlockAt: Math.round(rand() * 0.35 * 100) / 100,
+        scope: br.id,
+        layer: 'mid',
+      });
+    }
+
+    // Западный берег реки: выразительный баобаб/акация/сухое дерево напротив каждой ветви.
+    const westX = Math.round(mainRiverX(br.anchor.y) - 96 - (bi % 2) * 20);
     if (westX > 42) {
       pushProp({
         id: `west:${br.id}`,
         kind: bi % 3 === 0 ? 'baobab' : bi % 3 === 1 ? 'acacia' : 'dry-tree',
         x: westX,
-        y: Math.round(br.anchor.y + (bi % 2 === 0 ? -36 : 36)),
-        scale: 0.82 + (bi % 3) * 0.08,
+        y: Math.round(br.anchor.y + (bi % 2 === 0 ? -40 : 40)),
+        scale: 0.98 + (bi % 3) * 0.1,
         flip: bi % 2 === 1,
         unlockAt: bi % 3 === 2 ? 0.2 : 0,
         scope: br.id,
@@ -962,22 +1116,49 @@ export function buildWorldMapLayout(model: UnifiedPathModel): WorldMapLayout {
   });
 
   // --- Свободные восточные просторы саванны (живые акценты на правом крае с отступом от границы) ---
-  for (let y = 300; y < worldHeight - 240; y += 260) {
-    const rx = worldWidth - 150 - (hashSeed(`edge:${y}`) % 120);
+  for (let y = 230; y < worldHeight - 170; y += 175) {
+    const rx = worldWidth - 135 - (hashSeed(`edge:${y}`) % 180);
     const r = (hashSeed(`edgek:${y}`) % 100) / 100;
     const kind: WorldSpriteKind =
-      r < 0.32 ? 'acacia' : r < 0.5 ? 'baobab' : r < 0.65 ? 'boulder' : r < 0.8 ? 'elephant-herd' : 'butterfly';
+      r < 0.28 ? 'acacia' : r < 0.44 ? 'baobab' : r < 0.58 ? 'boulder' : r < 0.72 ? 'elephant-herd' : r < 0.88 ? 'grass-tuft' : 'butterfly';
     pushProp({
       id: `edge:${y}`,
       kind,
       x: rx,
       y: y + (hashSeed(`edgey:${y}`) % 70) - 35,
-      scale: 0.84 + r * 0.28,
+      scale: kind === 'grass-tuft' ? 1.15 : 1.0 + r * 0.34,
       flip: r > 0.5,
       unlockAt: r * 0.35,
       scope: 'world',
       layer: kind === 'butterfly' ? 'fg' : 'mid',
     });
+  }
+
+  // --- Мягкие россыпи сухой/зеленеющей травы и камней в свободных карманах саванны ---
+  for (let gy = 260; gy < worldHeight - 200; gy += 210) {
+    for (let gx = 420; gx < worldWidth - 220; gx += 340) {
+      const h = hashSeed(`pocket:${gx}:${gy}`);
+      const px = gx + ((h % 140) - 70);
+      const py = gy + (((h >> 5) % 100) - 50);
+      if (px < mainRiverX(py) + 80) continue;
+      if (mainLake && pointInEllipse({ x: px, y: py }, mainLake.cx, mainLake.cy, mainLake.rx + 48, mainLake.ry + 40)) continue;
+      if (secondaryLagoon && pointInEllipse({ x: px, y: py }, secondaryLagoon.cx, secondaryLagoon.cy, secondaryLagoon.rx + 44, secondaryLagoon.ry + 38)) continue;
+      if (mudWallow && pointInEllipse({ x: px, y: py }, mudWallow.cx, mudWallow.cy, mudWallow.rx + 44, mudWallow.ry + 38)) continue;
+      const r = ((h >> 9) % 100) / 100;
+      const kind: WorldSpriteKind =
+        r < 0.55 ? 'grass-tuft' : r < 0.78 ? 'bush-dry' : r < 0.9 ? 'boulder' : 'termite-mound';
+      pushProp({
+        id: `pocket:${gx}:${gy}`,
+        kind,
+        x: px,
+        y: py,
+        scale: kind === 'grass-tuft' ? 0.95 + r * 0.35 : 0.88 + r * 0.25,
+        flip: (h & 1) === 1,
+        unlockAt: r * 0.4,
+        scope: 'world',
+        layer: 'mid',
+      }, false, kind === 'grass-tuft' ? 36 : 56);
+    }
   }
 
   // Сортируем спрайты по глубине (слой -> координата Y) для естественной 2.5D перспективы.

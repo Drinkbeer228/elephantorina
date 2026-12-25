@@ -155,7 +155,7 @@ export interface WorldMapViewProps {
 }
 
 export function WorldMapView({
-  model,
+  realModel,
   progress,
   overlays,
   langManifest,
@@ -166,6 +166,7 @@ export function WorldMapView({
   focusCourseSlug,
 }: WorldMapViewProps) {
   const { t, tp, lang } = useT();
+  const model = realModel;
   const layout = useMemo(() => buildWorldMapLayout(model), [model]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [bloomIds, setBloomIds] = useState<Set<string>>(() => new Set());
@@ -358,13 +359,23 @@ export function WorldMapView({
                 <stop offset="0%" stopColor="var(--wm-jungle-1)" />
                 <stop offset="100%" stopColor="var(--wm-jungle-2)" />
               </linearGradient>
+              <linearGradient id="wm-seam-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="var(--wm-savanna-2)" stopOpacity="0" />
+                <stop offset="38%" stopColor="var(--wm-seam-moss, #b9bc76)" stopOpacity="0.62" />
+                <stop offset="72%" stopColor="var(--wm-jungle-1)" stopOpacity="0.92" />
+                <stop offset="100%" stopColor="var(--wm-jungle-1)" stopOpacity="1" />
+              </linearGradient>
               <radialGradient id="wm-lake-grad" cx="42%" cy="38%" r="65%">
                 <stop offset="0%" stopColor="var(--wm-water-shallow)" />
-                <stop offset="58%" stopColor="var(--wm-water-mid)" />
+                <stop offset="52%" stopColor="var(--wm-water-mid)" />
                 <stop offset="100%" stopColor="var(--wm-water-deep)" />
               </radialGradient>
+              <radialGradient id="wm-lake-deep-core" cx="48%" cy="46%" r="55%">
+                <stop offset="0%" stopColor="var(--wm-water-deep)" stopOpacity="0.52" />
+                <stop offset="100%" stopColor="var(--wm-water-deep)" stopOpacity="0" />
+              </radialGradient>
               <radialGradient id="wm-meadow-halo" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="var(--wm-meadow)" stopOpacity="0.86" />
+                <stop offset="0%" stopColor="var(--wm-meadow)" stopOpacity="0.9" />
                 <stop offset="68%" stopColor="var(--wm-meadow-soft)" />
                 <stop offset="100%" stopColor="var(--wm-meadow-soft)" stopOpacity="0" />
               </radialGradient>
@@ -374,29 +385,89 @@ export function WorldMapView({
               </linearGradient>
             </defs>
 
-            {/* 1. Базовый ландшафт по регионам курсов */}
+            {/* 1. Базовый ландшафт с многослойным волнистым переходом между саванной и зелёной зоной */}
             <rect x="0" y="0" width={layout.width} height={layout.height} fill="url(#wm-bg-savanna)" />
             {layout.regions.map((reg) => {
               if (reg.biome !== 'jungle') return null;
+              const w = layout.width;
+              const y0 = reg.minY - 62;
+              const ridge = (offsetY: number, ampA: number, ampB: number, phase: number) => {
+                const segs = 12;
+                let d = `M 0 ${Math.round(y0 + offsetY + Math.sin(phase) * ampA)}`;
+                for (let i = 1; i <= segs; i++) {
+                  const px = (w * i) / segs;
+                  const tPrev = (i - 0.5) / segs;
+                  const t = i / segs;
+                  const cx = Math.round(w * tPrev);
+                  const cy = Math.round(y0 + offsetY + Math.sin(tPrev * Math.PI * 3.2 + phase) * ampA + Math.cos(tPrev * Math.PI * 6.5 - phase * 0.7) * ampB);
+                  const py = Math.round(y0 + offsetY + Math.sin(t * Math.PI * 3.2 + phase) * ampA + Math.cos(t * Math.PI * 6.5 - phase * 0.7) * ampB);
+                  d += ` Q ${cx} ${cy}, ${Math.round(px)} ${py}`;
+                }
+                return `${d} L ${w} ${reg.maxY + 140} L 0 ${reg.maxY + 140} Z`;
+              };
+              const fadeTop = y0 - 150;
               return (
-                <g key={`reg-bg:${reg.course.slug}`}>
+                <g key={`reg-bg:${reg.course.slug}`} className="wm-region-transition">
+                  {/* Широкая мягкая градиентная зона перехода (саванна -> мох -> зелёный заповедник) */}
                   <rect
                     x="0"
-                    y={reg.minY - 40}
-                    width={layout.width}
-                    height={reg.maxY - reg.minY + 120}
-                    fill="url(#wm-bg-jungle)"
-                    opacity={0.78 + reg.progress * 0.22}
+                    y={fadeTop}
+                    width={w}
+                    height={310}
+                    fill="url(#wm-seam-fade)"
                   />
-                  {/* Плавный волнистый переход между саванной и зелёным заповедником */}
+                  {/* Слой 1: далёкая волнистая оливковая кромка рельефа */}
                   <path
-                    d={`M 0 ${reg.minY - 40} Q ${layout.width * 0.25} ${reg.minY - 108}, ${layout.width * 0.5} ${reg.minY - 42} T ${layout.width} ${reg.minY - 56} L ${layout.width} ${reg.minY + 30} L 0 ${reg.minY + 30} Z`}
+                    d={ridge(-68, 62, 26, 0.2)}
+                    fill="var(--wm-seam-moss, #b9bc76)"
+                    opacity={0.48 + reg.progress * 0.24}
+                  />
+                  {/* Слой 2: мягкий луговой уступ */}
+                  <path
+                    d={ridge(-22, 54, 30, 0.85)}
+                    fill="var(--wm-meadow)"
+                    opacity={0.34 + reg.progress * 0.28}
+                  />
+                  {/* Слой 3: основной бесшовный массив зелёного заповедника */}
+                  <path
+                    d={ridge(28, 48, 22, 0.45)}
                     fill="url(#wm-bg-jungle)"
-                    opacity="0.92"
+                    opacity={0.72 + reg.progress * 0.28}
                   />
                 </g>
               );
             })}
+
+            {/* 1b. Мягкие 2.5D контуры холмов и песчаных плато для живописной глубины ландшафта */}
+            <g className="wm-terrain-contours" aria-hidden="true">
+              {Array.from({ length: Math.max(8, Math.round(layout.height / 360)) }).map((_, hi) => {
+                const hy = 220 + hi * 355 + ((hi * 97) % 110);
+                const hx = hi % 2 === 0 ? layout.width * 0.68 + ((hi * 173) % 340) : layout.width * 0.34 + ((hi * 131) % 320);
+                const rx = 240 + ((hi * 89) % 210);
+                const ry = 85 + ((hi * 43) % 65);
+                const inJungle = layout.regions.some((r) => r.biome === 'jungle' && hy >= r.minY - 40);
+                return (
+                  <g key={`hill:${hi}`}>
+                    <ellipse
+                      cx={hx}
+                      cy={hy}
+                      rx={rx}
+                      ry={ry}
+                      fill={inJungle ? 'var(--wm-jungle-2)' : 'var(--wm-savanna-3)'}
+                      opacity={inJungle ? '0.18' : '0.26'}
+                    />
+                    <ellipse
+                      cx={hx - rx * 0.1}
+                      cy={hy - ry * 0.16}
+                      rx={rx * 0.72}
+                      ry={ry * 0.62}
+                      fill={inJungle ? 'var(--wm-jungle-1)' : 'var(--wm-savanna-1)'}
+                      opacity={inJungle ? '0.14' : '0.22'}
+                    />
+                  </g>
+                );
+              })}
+            </g>
 
             {/* 2. Зеленеющие оазисные ореолы вокруг пройденных ветвей */}
             {layout.branches.map((br) => {
@@ -418,80 +489,117 @@ export function WorldMapView({
               );
             })}
 
-            {/* 3. Водоёмы: мягкий луг -> песчаный берег -> глубокая вода -> блики */}
-            {layout.waterBodies.map((wb) => (
-              <g key={wb.id} className={`wm-waterbody kind-${wb.kind}`}>
-                {wb.kind !== 'mud-wallow' ? (
-                  <>
-                    <path d={wb.meadowPathD} fill="url(#wm-meadow-halo)" opacity={0.45 + wb.vitality * 0.55} />
-                    <path d={wb.shorePathD} fill="var(--wm-shore-d)" />
-                    <path d={wb.shorePathD} fill="var(--wm-shore)" transform="translate(0, -4)" />
-                    <path d={wb.pathD} fill="url(#wm-lake-grad)" stroke="var(--wm-outline)" strokeWidth="2.4" />
-                    <ellipse
-                      cx={wb.cx - wb.rx * 0.14}
-                      cy={wb.cy - wb.ry * 0.16}
-                      rx={wb.rx * 0.42}
-                      ry={wb.ry * 0.28}
-                      fill="rgba(255,255,255,0.16)"
-                    />
-                    <ellipse
-                      cx={wb.cx + wb.rx * 0.18}
-                      cy={wb.cy + wb.ry * 0.14}
-                      rx={wb.rx * 0.22}
-                      ry={wb.ry * 0.12}
-                      fill="none"
-                      stroke="var(--wm-water-foam)"
-                      strokeWidth="2.2"
-                      className="wm-ripple"
-                    />
-                  </>
-                ) : (
-                  <>
-                    <path d={wb.shorePathD} fill="var(--wm-mud-rim)" opacity="0.65" />
-                    <path d={wb.pathD} fill="var(--wm-mud)" stroke="var(--wm-outline)" strokeWidth="2.2" />
-                    <ellipse cx={wb.cx - 32} cy={wb.cy - 12} rx={wb.rx * 0.36} ry={wb.ry * 0.26} fill="rgba(255,232,205,0.14)" />
-                  </>
-                )}
-              </g>
-            ))}
-
-            {/* 4. Нижний слой спрайтов (островки на воде) */}
-            {groundProps.map((pr) => <WorldPropSprite key={pr.id} prop={pr} />)}
-
-            {/* 5. Приток к северному водопаду и соединительные каналы */}
+            {/* 3. Соединительные каналы, приток и линии ветвей (ПОД берегами реки и озёр — никаких обрывов и пунктира поверх воды) */}
             {layout.tributaryD && (
               <g className="wm-tributary">
-                <path d={layout.tributaryD} fill="none" stroke="var(--wm-shore)" strokeWidth="52" strokeLinecap="round" strokeLinejoin="round" />
+                <path d={layout.tributaryD} fill="none" stroke="var(--wm-shore-d)" strokeWidth="58" strokeLinecap="round" strokeLinejoin="round" />
+                <path d={layout.tributaryD} fill="none" stroke="var(--wm-shore)" strokeWidth="48" strokeLinecap="round" strokeLinejoin="round" />
                 <path d={layout.tributaryD} fill="none" stroke="var(--wm-water-deep)" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
                 <path d={layout.tributaryD} fill="none" stroke="var(--wm-water-mid)" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" />
                 <path d={layout.tributaryD} fill="none" stroke="var(--wm-water-foam)" strokeWidth="5" strokeLinecap="round" className="wm-canal-flow" />
               </g>
             )}
-            {layout.connectors.map((cn) => (
-              <g key={cn.id} className="wm-connector">
-                <path d={cn.d} fill="none" stroke="var(--wm-shore-d)" strokeWidth="42" strokeLinecap="round" />
-                <path d={cn.d} fill="none" stroke="var(--wm-shore)" strokeWidth="34" strokeLinecap="round" />
-                <path d={cn.d} fill="none" stroke="var(--wm-water-deep)" strokeWidth="24" strokeLinecap="round" />
-                <path d={cn.d} fill="none" stroke="var(--wm-water-mid)" strokeWidth="18" strokeLinecap="round" />
-                <path d={cn.d} fill="none" stroke="var(--wm-water-foam)" strokeWidth="4" strokeLinecap="round" className="wm-canal-flow" />
+            {layout.connectors.map((cn) => {
+              const isLagoonFeeder = cn.id.startsWith('trib:');
+              const active = cn.progress > 0;
+              const hasWater = active || isLagoonFeeder;
+              return (
+                <g key={cn.id} className="wm-connector" data-active={active ? '1' : '0'}>
+                  <path d={cn.d} fill="none" stroke="var(--wm-shore-d)" strokeWidth="44" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={cn.d} fill="none" stroke="var(--wm-shore)" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={cn.d} fill="none" stroke={hasWater ? 'var(--wm-water-deep)' : 'var(--wm-drybed-cracked)'} strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" opacity={active ? 1 : isLagoonFeeder ? 0.68 : 1} />
+                  <path d={cn.d} fill="none" stroke={hasWater ? 'var(--wm-water-mid)' : 'var(--wm-trail)'} strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" opacity={active ? 1 : isLagoonFeeder ? 0.72 : 1} />
+                  {hasWater && (
+                    <path d={cn.d} fill="none" stroke="var(--wm-water-foam)" strokeWidth={active ? '4' : '2.8'} strokeLinecap="round" className="wm-canal-flow" opacity={active ? 1 : 0.65} />
+                  )}
+                </g>
+              );
+            })}
+            {layout.branches.map((br) => (
+              <g key={`pathline:${br.id}`} data-progress={br.progress > 0 ? 'active' : '0'}>
+                <BranchPathSvg branch={br} />
               </g>
             ))}
 
-            {/* 6. Единое главное русло реки на западе */}
+            {/* 4. Водоёмы: влажный луг -> двойная песчаная кромка -> отмель -> глубокая вода -> блики */}
+            {layout.waterBodies.map((wb) => (
+              <g key={wb.id} className={`wm-waterbody kind-${wb.kind}`}>
+                {wb.kind !== 'mud-wallow' ? (
+                  <>
+                    <path d={wb.meadowPathD} fill="url(#wm-meadow-halo)" opacity={0.18 + wb.vitality * 0.82} />
+                    <path d={wb.shorePathD} fill="var(--wm-shore-d)" />
+                    <path d={wb.shorePathD} fill="var(--wm-shore)" transform="translate(0, -5)" />
+                    <path d={wb.pathD} fill="var(--wm-water-shallow)" stroke="var(--wm-outline)" strokeWidth="2.6" />
+                    <g transform={`translate(${wb.cx}, ${wb.cy}) scale(0.92) translate(${-wb.cx}, ${-wb.cy})`}>
+                      <path d={wb.pathD} fill="url(#wm-lake-grad)" opacity="0.96" />
+                    </g>
+                    <ellipse
+                      cx={wb.cx + wb.rx * 0.04}
+                      cy={wb.cy + wb.ry * 0.06}
+                      rx={wb.rx * 0.56}
+                      ry={wb.ry * 0.44}
+                      fill="url(#wm-lake-deep-core)"
+                    />
+                    {/* Подводные мягкие блики */}
+                    <ellipse
+                      cx={wb.cx - wb.rx * 0.16}
+                      cy={wb.cy - wb.ry * 0.18}
+                      rx={wb.rx * 0.42}
+                      ry={wb.ry * 0.25}
+                      fill="rgba(255,255,255,0.18)"
+                    />
+                    <ellipse
+                      cx={wb.cx + wb.rx * 0.2}
+                      cy={wb.cy + wb.ry * 0.16}
+                      rx={wb.rx * 0.24}
+                      ry={wb.ry * 0.13}
+                      fill="none"
+                      stroke="var(--wm-water-foam)"
+                      strokeWidth="2.2"
+                      className="wm-ripple"
+                    />
+                    <ellipse
+                      cx={wb.cx - wb.rx * 0.28}
+                      cy={wb.cy + wb.ry * 0.18}
+                      rx={wb.rx * 0.14}
+                      ry={wb.ry * 0.07}
+                      fill="none"
+                      stroke="var(--wm-water-foam)"
+                      strokeWidth="1.8"
+                      className="wm-ripple"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <path d={wb.shorePathD} fill="var(--wm-mud-rim)" opacity="0.72" />
+                    <path d={wb.pathD} fill="var(--wm-mud)" stroke="var(--wm-outline)" strokeWidth="2.4" />
+                    <ellipse cx={wb.cx - 32} cy={wb.cy - 12} rx={wb.rx * 0.4} ry={wb.ry * 0.28} fill="rgba(255,232,205,0.16)" />
+                    <ellipse cx={wb.cx + 28} cy={wb.cy + 14} rx={wb.rx * 0.22} ry={wb.ry * 0.14} fill="rgba(68,42,24,0.28)" />
+                  </>
+                )}
+              </g>
+            ))}
+
+            {/* 5. Нижний слой спрайтов (островки на воде) */}
+            {groundProps.map((pr) => <WorldPropSprite key={pr.id} prop={pr} />)}
+
+            {/* 6. Единое главное русло реки на западе (перекрывает истоки каналов без зазоров) */}
             <g className="wm-main-river">
-              <path d={layout.riverSpineD} fill="none" stroke="var(--wm-shore-d)" strokeWidth="104" strokeLinecap="round" strokeLinejoin="round" />
-              <path d={layout.riverSpineD} fill="none" stroke="var(--wm-shore)" strokeWidth="88" strokeLinecap="round" strokeLinejoin="round" />
-              <path d={layout.riverSpineD} fill="none" stroke="var(--wm-water-deep)" strokeWidth="66" strokeLinecap="round" strokeLinejoin="round" />
-              <path d={layout.riverSpineD} fill="none" stroke="var(--wm-water-mid)" strokeWidth="52" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={layout.riverSpineD} fill="none" stroke="var(--wm-shore-d)" strokeWidth="106" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={layout.riverSpineD} fill="none" stroke="var(--wm-shore)" strokeWidth="90" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={layout.riverSpineD} fill="none" stroke="var(--wm-water-deep)" strokeWidth="68" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={layout.riverSpineD} fill="none" stroke="var(--wm-water-mid)" strokeWidth="54" strokeLinecap="round" strokeLinejoin="round" />
               <path d={layout.riverSpineD} fill="none" stroke="var(--wm-water-shallow)" strokeWidth="28" strokeLinecap="round" strokeLinejoin="round" opacity="0.58" />
               <path d={layout.riverSpineD} fill="none" stroke="var(--wm-water-foam)" strokeWidth="5.5" strokeLinecap="round" className="wm-river-flow" />
             </g>
 
-            {/* 7. Водопады */}
+            {/* 7. Водопады с каменными уступами по бокам */}
             {layout.waterfalls.map((wf) => (
               <g key={wf.id} transform={`translate(${wf.x}, ${wf.y})`} className="wm-waterfall">
-                <rect x="0" y="0" width={wf.width} height={wf.height} rx="12" fill="url(#wm-wf-grad)" stroke="var(--wm-outline)" strokeWidth="2" />
-                {[0.2, 0.4, 0.6, 0.8].map((f) => (
+                <ellipse cx="-8" cy={wf.height * 0.45} rx="20" ry="26" fill="var(--wm-stone-d)" stroke="var(--wm-outline)" strokeWidth="2" />
+                <ellipse cx={wf.width + 8} cy={wf.height * 0.45} rx="22" ry="28" fill="var(--wm-stone)" stroke="var(--wm-outline)" strokeWidth="2" />
+                <rect x="0" y="0" width={wf.width} height={wf.height} rx="14" fill="url(#wm-wf-grad)" stroke="var(--wm-outline)" strokeWidth="2.2" />
+                {[0.18, 0.38, 0.58, 0.78].map((f) => (
                   <line
                     key={f}
                     x1={wf.width * f}
@@ -499,19 +607,18 @@ export function WorldMapView({
                     x2={wf.width * f}
                     y2={wf.height - 6}
                     stroke="#eefbff"
-                    strokeWidth="4.5"
+                    strokeWidth="5"
                     strokeLinecap="round"
                     className="wm-waterfall-foam"
                   />
                 ))}
-                <ellipse cx={wf.width / 2} cy={wf.height + 2} rx={wf.width * 0.62} ry="12" fill="var(--wm-water-foam)" className="wm-ripple" />
+                <ellipse cx={wf.width / 2} cy={wf.height + 2} rx={wf.width * 0.68} ry="14" fill="var(--wm-water-foam)" className="wm-ripple" />
               </g>
             ))}
 
-            {/* 8. Маршруты всех тематических ветвей (SiteUnit) */}
+            {/* 8. Шлюзы на берегах и декоративные акценты маршрутов (мостики, броды, следы) */}
             {layout.branches.map((br) => (
-              <g key={`path:${br.id}`}>
-                <BranchPathSvg branch={br} />
+              <g key={`pathprops:${br.id}`} data-progress={br.progress > 0 ? 'active' : '0'}>
                 {br.hasSluiceGate && (
                   <WorldPropSprite
                     prop={{
@@ -519,11 +626,11 @@ export function WorldMapView({
                       kind: 'sluice-gate',
                       x: br.anchor.x + 14,
                       y: br.anchor.y,
-                      scale: 0.92,
+                      scale: 0.96,
                       unlockAt: 0,
                       scope: br.id,
                       layer: 'mid',
-                      life: Math.max(0.4, br.progress),
+                      life: br.progress,
                       seed: 11,
                     }}
                   />
@@ -576,7 +683,7 @@ export function WorldMapView({
               <button
                 key={`sign:${br.id}`}
                 type="button"
-                className={`wm-branch-sign${br.signpost.align === 'center' ? ' align-center' : ''}${br.complete ? ' is-complete' : ''}`}
+                className={`wm-branch-sign${br.signpost.align === 'center' ? ' align-center' : ''}${br.complete ? ' is-complete' : br.progress > 0 ? ' has-progress' : ''}`}
                 data-world-branch={br.id}
                 style={{
                   left: br.signpost.x,

@@ -1,6 +1,9 @@
 import { useId, useMemo, type CSSProperties } from 'react';
 import {
   buildRiverScene,
+  findUnitBand,
+  SAVANNA_ZONE2_ID,
+  SAVANNA_ZONE3_ID,
   type BankProp,
   type JungleNodeSpot,
   type JungleSepSpot,
@@ -30,6 +33,18 @@ import {
   getSection1TransitionRange,
   smoothstep01,
 } from './savannaSeason';
+const SAVANNA_IMG_BASE = `${(import.meta.env?.BASE_URL ?? '/').replace(/\/?$/, '/')}img/savanna/`;
+const savannaGroundTile = `${SAVANNA_IMG_BASE}savanna_ground_tile_1798113000521.jpg`;
+const savannaTerrainRichTile = `${SAVANNA_IMG_BASE}savanna_terrain_rich_tile_1798115415171.jpg`;
+const savannaOasisTile = `${SAVANNA_IMG_BASE}savanna_oasis_tile_1798113003206.jpg`;
+const savannaHorizonDay = `${SAVANNA_IMG_BASE}savanna_horizon_vivid_day_1798115416352.jpg`;
+const savannaHorizonDusk = `${SAVANNA_IMG_BASE}savanna_horizon_vivid_dusk_1798115416189.jpg`;
+const savannaWorldFlanksDay = `${SAVANNA_IMG_BASE}savanna_world_flanks_day_1798115415299.jpg`;
+const savannaWorldFlanksDusk = `${SAVANNA_IMG_BASE}savanna_world_flanks_dusk_1798115416471.jpg`;
+const savannaPlainLowerDay = `${SAVANNA_IMG_BASE}savanna_plain_lower_day_1798117129287.jpg`;
+const savannaPlainLowerDusk = `${SAVANNA_IMG_BASE}savanna_plain_lower_dusk_1798117129905.jpg`;
+const savannaCorridorDay = `${SAVANNA_IMG_BASE}savanna_corridor_day_1798117127414.jpg`;
+const savannaCorridorDusk = `${SAVANNA_IMG_BASE}savanna_corridor_dusk_1798117128843.jpg`;
 
 export interface JungleSceneProps {
   courseSlug?: string;
@@ -600,6 +615,7 @@ export function JungleScene({
       naturalHeadwater,
       terminusY,
       vitalityStops,
+      units,
       nodes,
       seps,
       width,
@@ -633,6 +649,7 @@ export function JungleScene({
     naturalHeadwater,
     terminusY,
     vitalityStops,
+    units,
     nodes,
     seps,
     width,
@@ -814,6 +831,97 @@ export function JungleScene({
     return { clouds, airVeils, birds };
   }, [slug, width, height, isSavanna, compact]);
 
+  // Deterministic rolling savanna contours, dry drainage swales, olive grass meadows & quiet watering pools
+  const savannaRelief = useMemo(() => {
+    if (!isSavanna || !scene || width <= 0 || height <= 0) return null;
+    interface ContourPatch {
+      x: number;
+      y: number;
+      rx: number;
+      ry: number;
+      rot: number;
+      tone: 'dark' | 'hi' | 'olive';
+      op: number;
+    }
+    interface PoolPatch {
+      x: number;
+      y: number;
+      rx: number;
+      ry: number;
+      rot: number;
+    }
+
+    const contours: ContourPatch[] = [];
+    const bandStep = compact ? 190 : 210;
+    const count = Math.min(80, Math.max(6, Math.ceil(height / bandStep) * 2));
+    for (let i = 0; i < count; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const row = Math.floor(i / 2);
+      const r1 = ambRand(513 + i * 29);
+      const r2 = ambRand(513 + i * 29 + 7);
+      const r3 = ambRand(513 + i * 29 + 13);
+      const y = Math.round(280 + row * bandStep + (r1 - 0.5) * 90);
+      if (y > height - 40) continue;
+      const cx =
+        side < 0
+          ? Math.round(width * (0.04 + r2 * 0.24))
+          : Math.round(width * (0.72 + r2 * 0.24));
+      const rx = Math.round((compact ? 115 : 170) + r3 * (compact ? 65 : 100));
+      const ry = Math.round((compact ? 54 : 72) + r1 * 38);
+      const tone: ContourPatch['tone'] =
+        i % 3 === 0 ? 'hi' : i % 3 === 1 ? 'dark' : 'olive';
+      contours.push({
+        x: cx,
+        y,
+        rx,
+        ry,
+        rot: Math.round((r2 - 0.5) * 18),
+        tone,
+        op: tone === 'olive' ? 0.24 : tone === 'hi' ? 0.22 : 0.22,
+      });
+    }
+
+    // Subtle sunlit upper-left ridge bands meandering across outer margins for elevation depth
+    const pools: PoolPatch[] = [];
+    const poolStep = compact ? 920 : 880;
+    for (let row = 0, py = 540; py < height - 240; row++, py += poolStep) {
+      const r1 = ambRand(1907 + row * 37);
+      const r2 = ambRand(1907 + row * 37 + 11);
+      const onLeft = row % 2 === 0;
+      const candidates = [
+        onLeft ? (compact ? 58 : 112) : width - (compact ? 58 : 112),
+        !onLeft ? (compact ? 58 : 112) : width - (compact ? 58 : 112),
+      ];
+      for (const pxBase of candidates) {
+        const px = Math.round(pxBase + (r1 - 0.5) * (compact ? 18 : 34));
+        const y = Math.round(py + (r2 - 0.5) * 140);
+        const nearNode = nodes.some(
+          (n) => Math.hypot(px - n.x, y - n.y) < (compact ? 74 : 88),
+        );
+        const nearTag = nodes.some(
+          (n) => Math.abs(px - n.x) < (compact ? 66 : 76) && y >= n.y + 12 && y <= n.y + 92,
+        );
+        const nearCross = scene.crossings.some((c) => Math.hypot(px - c.x, y - c.y) < 72);
+        const nearRiver = scene.riverPts.some(
+          (pt) => Math.abs(pt.y - y) < 42 && Math.hypot(px - pt.x, y - pt.y) < riverHalfWidth + 46,
+        );
+        const nearEdge = px < (compact ? 38 : 56) || px > width - (compact ? 38 : 56);
+        if (!nearNode && !nearTag && !nearCross && !nearRiver && !nearEdge) {
+          pools.push({
+            x: px,
+            y,
+            rx: compact ? 22 : 30,
+            ry: compact ? 10 : 13,
+            rot: Math.round((r1 - 0.5) * 18),
+          });
+          break;
+        }
+      }
+    }
+
+    return { contours, pools };
+  }, [isSavanna, scene, width, height, compact, nodes, riverHalfWidth]);
+
   if (!scene) return null;
 
   const first = nodes[0]!;
@@ -832,13 +940,18 @@ export function JungleScene({
   const waveY = tStart + 34;
   const wavePath = `M 0 ${Math.max(0, waveY - 38)} L ${width} ${Math.max(0, waveY - 38)} L ${width} ${waveY} C ${Math.round(width * 0.78)} ${waveY - 22}, ${Math.round(width * 0.62)} ${waveY + 24}, ${Math.round(width * 0.5)} ${waveY + 6} C ${Math.round(width * 0.34)} ${waveY - 18}, ${Math.round(width * 0.16)} ${waveY + 20}, 0 ${waveY - 6} Z`;
 
+  const zone2Band = isSavanna ? findUnitBand(units, SAVANNA_ZONE2_ID) : null;
+  const isZone2GroundKind = (k: BankProp['kind']) =>
+    k === 'crackedEarth' || k === 'sandHollow';
+
   const savannaGroundProps = scene.props.filter(
     (p) =>
       (p.biome ?? biome) === 'savanna' &&
+      !p.zoneId &&
       (p.kind === 'crackedEarth' || p.kind === 'sandHollow' || p.kind === 'sandStone'),
   );
   const savannaCliffProps = scene.props.filter(
-    (p) => (p.biome ?? biome) === 'savanna' && p.kind === 'cliff',
+    (p) => (p.biome ?? biome) === 'savanna' && !p.zoneId && p.kind === 'cliff',
   );
   const jungleGrassProps = scene.props.filter(
     (p) => (p.biome ?? biome) === 'jungle' && p.kind === 'grassPatch',
@@ -846,6 +959,7 @@ export function JungleScene({
   const floraProps = scene.props.filter((p) => {
     const b = p.biome ?? biome;
     if (b === 'savanna') {
+      if (p.zoneId) return false;
       return (
         p.kind !== 'crackedEarth' &&
         p.kind !== 'sandHollow' &&
@@ -855,6 +969,51 @@ export function JungleScene({
     }
     return p.kind !== 'grassPatch';
   });
+
+  const zone2GroundProps = isSavanna
+    ? scene.props.filter((p) => p.zoneId === SAVANNA_ZONE2_ID && isZone2GroundKind(p.kind))
+    : [];
+  const zone2LandmarkProps = isSavanna
+    ? scene.props
+        .filter((p) => p.zoneId === SAVANNA_ZONE2_ID && !isZone2GroundKind(p.kind))
+        .sort((a, b) => {
+          const dy = a.y - b.y;
+          if (Math.abs(dy) > 14) return dy;
+          const rank = (k: BankProp['kind']) =>
+            k === 'cliff' ? 0 : k === 'lizardRock' ? 1 : k === 'termiteMound' ? 2 : k === 'acacia' ? 3 : 4;
+          return rank(a.kind) - rank(b.kind);
+        })
+    : [];
+  const zone2UnderlayPockets = zone2LandmarkProps.filter(
+    (p) => p.kind === 'cliff' || p.kind === 'acacia' || p.kind === 'lizardRock',
+  );
+
+  const zone3Band = isSavanna ? findUnitBand(units, SAVANNA_ZONE3_ID) : null;
+  const isZone3GroundKind = (k: BankProp['kind']) =>
+    k === 'softEarth' || k === 'saltLick';
+  const zone3GroundProps = isSavanna
+    ? scene.props
+        .filter((p) => p.zoneId === SAVANNA_ZONE3_ID && isZone3GroundKind(p.kind))
+        .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : 1))
+    : [];
+  const zone3LandmarkProps = isSavanna
+    ? scene.props
+        .filter((p) => p.zoneId === SAVANNA_ZONE3_ID && !isZone3GroundKind(p.kind))
+        .sort((a, b) => {
+          const dy = a.y - b.y;
+          if (Math.abs(dy) > 14) return dy;
+          const rank = (k: BankProp['kind']) =>
+            k === 'termiteMound' ? 0 : k === 'scrubBush' || k === 'thornBush' ? 1 : k === 'sedgeClump' ? 2 : 3;
+          return rank(a.kind) - rank(b.kind);
+        })
+    : [];
+  const zone3UnderlayPockets = isSavanna
+    ? scene.props.filter(
+        (p) =>
+          p.zoneId === SAVANNA_ZONE3_ID &&
+          (p.kind === 'saltLick' || p.kind === 'sedgeClump' || p.kind === 'softEarth'),
+      )
+    : [];
 
   // Top & bottom subtle edge fade stops calibrated in fixed px ratio so content isn't washed out
   const vStopTop = Math.min(4, Math.round((34 / Math.max(height, 1)) * 1000) / 10);
@@ -882,19 +1041,21 @@ export function JungleScene({
         )}
         {savannaLayer ? (
           <>
+            {/* Soft damp outer clay slope & shaded bank recess */}
             <path
               d={scene.riverPath}
               fill="none"
               stroke={`var(${pre}-shore)`}
-              strokeWidth={riverHalfWidth * 2 + 12}
+              strokeWidth={riverHalfWidth * 2 + 18}
               strokeLinecap="round"
               strokeLinejoin="round"
+              opacity="0.72"
             />
             <path
               d={scene.riverPath}
               fill="none"
               stroke={`var(${pre}-shore-earth)`}
-              strokeWidth={riverHalfWidth * 2 - 4}
+              strokeWidth={riverHalfWidth * 2 + 2}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -902,7 +1063,7 @@ export function JungleScene({
               d={scene.riverPath}
               fill="none"
               stroke={`var(${pre}-water-foam)`}
-              strokeWidth={riverHalfWidth * 2 - 9}
+              strokeWidth={riverHalfWidth * 2 - 7}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -910,7 +1071,7 @@ export function JungleScene({
               d={scene.riverPath}
               fill="none"
               stroke={gradUrl}
-              strokeWidth={riverHalfWidth * 2 - 14}
+              strokeWidth={riverHalfWidth * 2 - 12}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -1218,15 +1379,63 @@ export function JungleScene({
       : undefined;
 
   return (
-    <div
-      className={`jungle-backdrop${hasSeasonScope ? ' has-s1-season' : ''}`}
-      style={backdropStyle}
-      data-savanna-life={lifeBand}
-      data-savanna-season={seasonVisual?.stage}
-      data-savanna-season-val={seasonVisual?.season}
-      data-backwater-count={scene.backwaters?.length ?? 0}
-      aria-hidden="true"
-    >
+    <>
+      {isSavanna && !topFade && (
+        <>
+          <div className="savanna-world-backdrop" aria-hidden="true">
+            <img
+              src={savannaPlainLowerDay}
+              alt=""
+              className="savanna-world-flanks is-day"
+              decoding="async"
+            />
+            <img
+              src={savannaPlainLowerDusk}
+              alt=""
+              className="savanna-world-flanks is-dusk"
+              decoding="async"
+            />
+            <div className="savanna-world-atmosphere" />
+          </div>
+          <div className="savanna-world-upper-flanks" aria-hidden="true">
+            <img
+              src={savannaWorldFlanksDay}
+              alt=""
+              className="savanna-world-upper-img is-day"
+              decoding="async"
+            />
+            <img
+              src={savannaWorldFlanksDusk}
+              alt=""
+              className="savanna-world-upper-img is-dusk"
+              decoding="async"
+            />
+          </div>
+          <div className="savanna-world-top-vista" aria-hidden="true">
+            <img
+              src={savannaHorizonDay}
+              alt=""
+              className="savanna-world-horizon is-day"
+              decoding="async"
+            />
+            <img
+              src={savannaHorizonDusk}
+              alt=""
+              className="savanna-world-horizon is-dusk"
+              decoding="async"
+            />
+          </div>
+        </>
+      )}
+      <div
+        className={`jungle-backdrop${hasSeasonScope ? ' has-s1-season' : ''}`}
+        style={backdropStyle}
+        data-savanna-life={lifeBand}
+        data-savanna-season={seasonVisual?.stage}
+        data-savanna-season-val={seasonVisual?.season}
+        data-backwater-count={scene.backwaters?.length ?? 0}
+        aria-hidden="true"
+      >
       <svg
         className="jungle-svg"
         viewBox={`0 0 ${width} ${height}`}
@@ -1256,6 +1465,125 @@ export function JungleScene({
             <stop offset="70%" stopColor="var(--jf-bank)" />
             <stop offset="100%" stopColor="var(--jf-bank-deep)" />
           </linearGradient>
+          {isSavanna && (
+            <>
+              <pattern
+                id={`${uid}-sv-ground-pat`}
+                patternUnits="userSpaceOnUse"
+                width={compact ? 300 : 380}
+                height={compact ? 300 : 380}
+              >
+                <image
+                  href={savannaGroundTile}
+                  x="0"
+                  y="0"
+                  width={compact ? 300 : 380}
+                  height={compact ? 300 : 380}
+                  preserveAspectRatio="xMidYMid slice"
+                />
+              </pattern>
+              <pattern
+                id={`${uid}-sv-terrain-rich-pat`}
+                patternUnits="userSpaceOnUse"
+                width={compact ? 250 : 310}
+                height={compact ? 250 : 310}
+                patternTransform="rotate(7)"
+              >
+                <image
+                  href={savannaTerrainRichTile}
+                  x="0"
+                  y="0"
+                  width={compact ? 250 : 310}
+                  height={compact ? 250 : 310}
+                  preserveAspectRatio="xMidYMid slice"
+                />
+              </pattern>
+              <pattern
+                id={`${uid}-sv-oasis-pat`}
+                patternUnits="userSpaceOnUse"
+                width={compact ? 250 : 320}
+                height={compact ? 250 : 320}
+              >
+                <image
+                  href={savannaOasisTile}
+                  x="0"
+                  y="0"
+                  width={compact ? 250 : 320}
+                  height={compact ? 250 : 320}
+                  preserveAspectRatio="xMidYMid slice"
+                />
+              </pattern>
+              <clipPath id={`${uid}-sv-banks-clip`}>
+                <path d={scene.banks.leftBankPath} />
+                <path d={scene.banks.rightBankPath} />
+              </clipPath>
+              <linearGradient
+                id={`${uid}-sv-horizon-fade`}
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2={compact ? 275 : 310}
+              >
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+                <stop offset="68%" stopColor="#ffffff" stopOpacity="0.96" />
+                <stop offset="86%" stopColor="#ffffff" stopOpacity="0.46" />
+                <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+              </linearGradient>
+              <mask
+                id={`${uid}-sv-horizon-mask`}
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width={width}
+                height={compact ? 290 : 320}
+              >
+                <rect x="0" y="0" width={width} height={compact ? 290 : 320} fill={`url(#${uid}-sv-horizon-fade)`} />
+              </mask>
+              <linearGradient
+                id={`${uid}-sv-corridor-fade`}
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="680"
+              >
+                <stop offset="0%" stopColor="#000000" stopOpacity="0" />
+                <stop offset="22%" stopColor="#ffffff" stopOpacity="1" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+              </linearGradient>
+              <mask
+                id={`${uid}-sv-corridor-mask`}
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width={width}
+                height="680"
+              >
+                <rect x="0" y="0" width={width} height="680" fill={`url(#${uid}-sv-corridor-fade)`} />
+              </mask>
+              <radialGradient id={`${uid}-sv-ct-hi`} cx="50%" cy="50%" r="50%">
+                <stop offset="0%" className="savanna-stop-hi" stopOpacity="1" />
+                <stop offset="55%" className="savanna-stop-hi" stopOpacity="0.46" />
+                <stop offset="100%" className="savanna-stop-hi" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id={`${uid}-sv-ct-dark`} cx="50%" cy="50%" r="50%">
+                <stop offset="0%" className="savanna-stop-dark" stopOpacity="1" />
+                <stop offset="55%" className="savanna-stop-dark" stopOpacity="0.46" />
+                <stop offset="100%" className="savanna-stop-dark" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id={`${uid}-sv-ct-olive`} cx="50%" cy="50%" r="50%">
+                <stop offset="0%" className="savanna-stop-olive" stopOpacity="1" />
+                <stop offset="55%" className="savanna-stop-olive" stopOpacity="0.48" />
+                <stop offset="100%" className="savanna-stop-olive" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id={`${uid}-sv-sun-left`} cx="14%" cy="6%" r="58%">
+                <stop offset="0%" stopColor="var(--jf-sky-glow)" stopOpacity="0.28" />
+                <stop offset="55%" stopColor="var(--jf-sky-glow)" stopOpacity="0.09" />
+                <stop offset="100%" stopColor="var(--jf-sky-glow)" stopOpacity="0" />
+              </radialGradient>
+            </>
+          )}
           {hasTransition && (
             <>
               <linearGradient id={`${uid}-base-bg`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={height}>
@@ -1582,6 +1910,80 @@ export function JungleScene({
               </radialGradient>
             </>
           )}
+          {isSavanna && zone2Band && zone2Band.yEnd > zone2Band.yStart && (() => {
+            const zTop = Math.max(0, zone2Band.yStart - 24);
+            const zBot = Math.min(height, zone2Band.yEnd + 120);
+            const zSpan = Math.max(1, zBot - zTop);
+            const inStop = Math.min(28, Math.round((110 / zSpan) * 1000) / 10);
+            const outStop = Math.max(72, Math.round((1 - 120 / zSpan) * 1000) / 10);
+            return (
+              <>
+                <linearGradient id={`${uid}-z2-feather`} gradientUnits="userSpaceOnUse" x1="0" y1={zTop} x2="0" y2={zBot}>
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+                  <stop offset={`${inStop}%`} stopColor="#ffffff" stopOpacity="1" />
+                  <stop offset={`${outStop}%`} stopColor="#ffffff" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                </linearGradient>
+                <mask id={`${uid}-z2-mask`} maskUnits="userSpaceOnUse" x="0" y={zTop} width={width} height={zSpan}>
+                  <rect x="0" y={zTop} width={width} height={zSpan} fill={`url(#${uid}-z2-feather)`} />
+                </mask>
+                <linearGradient id={`${uid}-z2-mineral`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
+                  <stop offset="0%" stopColor="var(--sf-z2-edge)" />
+                  <stop offset="28%" stopColor="var(--sf-z2-mid)" />
+                  <stop offset="50%" stopColor="var(--sf-z2-core)" />
+                  <stop offset="72%" stopColor="var(--sf-z2-mid)" />
+                  <stop offset="100%" stopColor="var(--sf-z2-edge)" />
+                </linearGradient>
+                <radialGradient id={`${uid}-z2-apron`} cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="var(--sf-z2-apron)" stopOpacity="0.62" />
+                  <stop offset="62%" stopColor="var(--sf-z2-apron)" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="var(--sf-z2-apron)" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id={`${uid}-z2-shade`} cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="var(--sf-z2-shade)" stopOpacity="0.52" />
+                  <stop offset="65%" stopColor="var(--sf-z2-shade)" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="var(--sf-z2-shade)" stopOpacity="0" />
+                </radialGradient>
+              </>
+            );
+          })()}
+          {isSavanna && zone3Band && zone3Band.yEnd > zone3Band.yStart && (() => {
+            const zTop = Math.max(0, zone3Band.yStart - 24);
+            const zBot = Math.min(height, zone3Band.yEnd + 120);
+            const zSpan = Math.max(1, zBot - zTop);
+            const inStop = Math.min(28, Math.round((120 / zSpan) * 1000) / 10);
+            const outStop = Math.max(72, Math.round((1 - 120 / zSpan) * 1000) / 10);
+            return (
+              <>
+                <linearGradient id={`${uid}-z3-feather`} gradientUnits="userSpaceOnUse" x1="0" y1={zTop} x2="0" y2={zBot}>
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+                  <stop offset={`${inStop}%`} stopColor="#ffffff" stopOpacity="1" />
+                  <stop offset={`${outStop}%`} stopColor="#ffffff" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                </linearGradient>
+                <mask id={`${uid}-z3-mask`} maskUnits="userSpaceOnUse" x="0" y={zTop} width={width} height={zSpan}>
+                  <rect x="0" y={zTop} width={width} height={zSpan} fill={`url(#${uid}-z3-feather)`} />
+                </mask>
+                <linearGradient id={`${uid}-z3-lowland`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={width} y2="0">
+                  <stop offset="0%" stopColor="var(--sf-z3-edge)" />
+                  <stop offset="28%" stopColor="var(--sf-z3-mid)" />
+                  <stop offset="50%" stopColor="var(--sf-z3-core)" />
+                  <stop offset="72%" stopColor="var(--sf-z3-mid)" />
+                  <stop offset="100%" stopColor="var(--sf-z3-edge)" />
+                </linearGradient>
+                <radialGradient id={`${uid}-z3-salt`} cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="var(--sf-z3-salt-glow)" stopOpacity="0.65" />
+                  <stop offset="60%" stopColor="var(--sf-z3-salt-glow)" stopOpacity="0.24" />
+                  <stop offset="100%" stopColor="var(--sf-z3-salt-glow)" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id={`${uid}-z3-damp`} cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="var(--sf-z3-damp)" stopOpacity="0.48" />
+                  <stop offset="64%" stopColor="var(--sf-z3-damp)" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="var(--sf-z3-damp)" stopOpacity="0" />
+                </radialGradient>
+              </>
+            );
+          })()}
         </defs>
 
         {/* Base biome floor */}
@@ -1682,6 +2084,16 @@ export function JungleScene({
             />
             <path d={scene.banks.leftBankPath} fill={`url(#${uid}-rec-bank)`} />
             <path d={scene.banks.rightBankPath} fill={`url(#${uid}-rec-bank)`} />
+            <g clipPath={`url(#${uid}-sv-banks-clip)`}>
+              <rect
+                x="0"
+                y="0"
+                width={width}
+                height={height}
+                fill={`url(#${uid}-sv-oasis-pat)`}
+                className="savanna-oasis-tex"
+              />
+            </g>
             {shoreStrokePath ? (
               <path d={shoreStrokePath} fill="none" stroke="var(--sf-rec-shore)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.68" />
             ) : (
@@ -1795,6 +2207,211 @@ export function JungleScene({
                 <path d={scene.banks.rightBankPath} fill={`url(#${uid}-s1-bank)`} />
               </g>
             )}
+          </g>
+        )}
+
+        {/* Painterly savanna ground texture, rolling topographic hills, horizon vista & quiet watering pools */}
+        {isSavanna && (
+          <g className="savanna-terrain-detail" pointerEvents="none">
+            <g clipPath={`url(#${uid}-sv-banks-clip)`}>
+              {/* Seamless gouache soil texture + richer pebble/dry-grass layer on both banks */}
+              <rect
+                x="0"
+                y="0"
+                width={width}
+                height={height}
+                fill={`url(#${uid}-sv-ground-pat)`}
+                className="savanna-ground-tex"
+              />
+              <rect
+                x="0"
+                y="0"
+                width={width}
+                height={height}
+                fill={`url(#${uid}-sv-terrain-rich-pat)`}
+                className="savanna-ground-tex-rich"
+              />
+              {/* Mobile/compact cohesive hand-painted ink-and-gouache valley corridor (stacked cross-faded bands, zero hard tile seams) */}
+              <g className="savanna-corridor-bands">
+                {Array.from({ length: Math.max(1, Math.ceil(height / 540)) }).map((_, bi) => {
+                  const bandH = 680;
+                  const bandY = bi * 540;
+                  const flip = bi % 2 === 1;
+                  return (
+                    <g
+                      key={`scb-${bi}`}
+                      transform={flip ? `translate(${width}, ${bandY}) scale(-1, 1)` : `translate(0, ${bandY})`}
+                    >
+                      <g mask={bi > 0 ? `url(#${uid}-sv-corridor-mask)` : undefined}>
+                        <image
+                          href={savannaCorridorDay}
+                          x="0"
+                          y="0"
+                          width={width}
+                          height={bandH}
+                          preserveAspectRatio="xMidYMid slice"
+                          className="savanna-corridor-img is-day"
+                        />
+                        <image
+                          href={savannaCorridorDusk}
+                          x="0"
+                          y="0"
+                          width={width}
+                          height={bandH}
+                          preserveAspectRatio="xMidYMid slice"
+                          className="savanna-corridor-img is-dusk"
+                        />
+                      </g>
+                    </g>
+                  );
+                })}
+              </g>
+              {/* Soft radial rolling hill contours, sunlit crests & muted olive-grass depressions */}
+              {savannaRelief?.contours.map((c, idx) => (
+                <ellipse
+                  key={`svc-${idx}`}
+                  cx={c.x}
+                  cy={c.y}
+                  rx={c.rx}
+                  ry={c.ry}
+                  transform={`rotate(${c.rot} ${c.x} ${c.y})`}
+                  opacity={c.op * 0.45}
+                  fill={`url(#${uid}-sv-ct-${c.tone})`}
+                />
+              ))}
+              {/* Zone 2 («Тело и чувства») sun-warmed granite mineral earth & shady kopje aprons */}
+              {zone2Band && zone2Band.yEnd > zone2Band.yStart && (
+                <g
+                  className="savanna-zone2-underlay"
+                  data-zone="unit:slon-2"
+                  mask={`url(#${uid}-z2-mask)`}
+                >
+                  <rect
+                    x="0"
+                    y={Math.max(0, zone2Band.yStart - 24)}
+                    width={width}
+                    height={Math.min(height, zone2Band.yEnd + 120) - Math.max(0, zone2Band.yStart - 24)}
+                    fill={`url(#${uid}-z2-mineral)`}
+                    className="savanna-z2-soil-wash"
+                  />
+                  {zone2UnderlayPockets.map((p, idx) => {
+                    const isCliff = p.kind === 'cliff';
+                    const isAcacia = p.kind === 'acacia';
+                    const ax = isCliff ? (p.flip ? width - 32 * p.scale : 32 * p.scale) : p.x;
+                    const ay = p.y + (isCliff ? 18 : isAcacia ? 18 : 6);
+                    return (
+                      <g key={`z2u-${idx}`}>
+                        <ellipse
+                          cx={ax}
+                          cy={ay}
+                          rx={isCliff ? 58 * p.scale : isAcacia ? 44 * p.scale : 34 * p.scale}
+                          ry={isCliff ? 24 * p.scale : isAcacia ? 18 * p.scale : 14 * p.scale}
+                          fill={`url(#${uid}-z2-${isAcacia ? 'shade' : 'apron'})`}
+                          opacity={p.opacity ?? 1}
+                        />
+                        {isCliff && (
+                          <ellipse
+                            cx={ax + (p.flip ? -22 : 22)}
+                            cy={ay + 12}
+                            rx={36 * p.scale}
+                            ry={15 * p.scale}
+                            fill={`url(#${uid}-z2-shade)`}
+                            opacity={0.75}
+                          />
+                        )}
+                      </g>
+                    );
+                  })}
+                </g>
+              )}
+              {/* Zone 3 («Питание и работа организма») humid lowland silt, soft bank loam & subtle mineral salt-pan bloom */}
+              {zone3Band && zone3Band.yEnd > zone3Band.yStart && (
+                <g
+                  className="savanna-zone3-underlay"
+                  data-zone="unit:slon-3"
+                  mask={`url(#${uid}-z3-mask)`}
+                >
+                  <rect
+                    x="0"
+                    y={Math.max(0, zone3Band.yStart - 24)}
+                    width={width}
+                    height={Math.min(height, zone3Band.yEnd + 120) - Math.max(0, zone3Band.yStart - 24)}
+                    fill={`url(#${uid}-z3-lowland)`}
+                    className="savanna-z3-lowland-wash"
+                  />
+                  {zone3UnderlayPockets.map((p, idx) => {
+                    const isSalt = p.kind === 'saltLick';
+                    const isSedge = p.kind === 'sedgeClump';
+                    return (
+                      <ellipse
+                        key={`z3u-${idx}`}
+                        cx={p.x}
+                        cy={p.y + (isSalt ? 1 : isSedge ? 4 : 1)}
+                        rx={(isSalt ? 34 : isSedge ? 24 : 28) * p.scale}
+                        ry={(isSalt ? 15 : isSedge ? 10 : 12) * p.scale}
+                        fill={`url(#${uid}-z3-${isSalt ? 'salt' : 'damp'})`}
+                        opacity={p.opacity ?? 1}
+                      />
+                    );
+                  })}
+                </g>
+              )}
+              {/* Gentle upper-left directional golden-hour sunwash across the rolling plains */}
+              <rect x="0" y="0" width={width} height={Math.min(height, 680)} fill={`url(#${uid}-sv-sun-left)`} />
+            </g>
+            {/* Panoramic East African horizon vista at top fading smoothly into the sandy plains */}
+            {!topFade && (
+              <g mask={`url(#${uid}-sv-horizon-mask)`} className="savanna-horizon-group">
+                <image
+                  href={savannaHorizonDay}
+                  x={compact ? -Math.round(width * 0.14) : 0}
+                  y="0"
+                  width={compact ? Math.round(width * 1.28) : width}
+                  height={compact ? 275 : 310}
+                  preserveAspectRatio="xMidYMid slice"
+                  className="savanna-horizon-img is-day"
+                />
+                <image
+                  href={savannaHorizonDusk}
+                  x={compact ? -Math.round(width * 0.14) : 0}
+                  y="0"
+                  width={compact ? Math.round(width * 1.28) : width}
+                  height={compact ? 275 : 310}
+                  preserveAspectRatio="xMidYMid slice"
+                  className="savanna-horizon-img is-dusk"
+                />
+              </g>
+            )}
+            {/* Organic reed-fringed savanna watering holes (kept in DOM; softly suppressed over painted corridor/flanks via CSS) */}
+            <g className="savanna-svg-pools">
+              {savannaRelief?.pools.map((p, idx) => {
+                const w = p.rx;
+                const h = p.ry;
+                const outerPath = `M${-w * 1.18} ${h * 0.1} C${-w * 1.24} ${-h * 0.85}, ${-w * 0.35} ${-h * 1.28}, ${w * 0.32} ${-h * 1.02} C${w * 0.98} ${-h * 0.86}, ${w * 1.32} ${-h * 0.18}, ${w * 1.12} ${h * 0.56} C${w * 0.92} ${h * 1.18}, ${-w * 0.08} ${h * 1.26}, ${-w * 0.72} ${h * 0.98} C${-w * 1.08} ${h * 0.82}, ${-w * 1.14} ${h * 0.48}, ${-w * 1.18} ${h * 0.1} Z`;
+                const mudPath = `M${-w * 1.02} ${h * 0.08} C${-w * 1.06} ${-h * 0.68}, ${-w * 0.28} ${-h * 1.02}, ${w * 0.28} ${-h * 0.86} C${w * 0.86} ${-h * 0.66}, ${w * 1.12} ${-h * 0.08}, ${w * 0.96} ${h * 0.48} C${w * 0.76} ${h * 0.98}, ${-w * 0.06} ${h * 1.02}, ${-w * 0.62} ${h * 0.82} C${-w * 0.92} ${h * 0.66}, ${-w * 0.98} ${h * 0.36}, ${-w * 1.02} ${h * 0.08} Z`;
+                const waterPath = `M${-w * 0.84} ${h * 0.06} C${-w * 0.88} ${-h * 0.54}, ${-w * 0.22} ${-h * 0.82}, ${w * 0.24} ${-h * 0.68} C${w * 0.68} ${-h * 0.5}, ${w * 0.9} ${-h * 0.04}, ${w * 0.78} ${h * 0.38} C${w * 0.6} ${h * 0.78}, ${-w * 0.04} ${h * 0.84}, ${-w * 0.48} ${h * 0.64} C${-w * 0.76} ${h * 0.52}, ${-w * 0.8} ${h * 0.28}, ${-w * 0.84} ${h * 0.06} Z`;
+                const deepPath = `M${-w * 0.54} ${h * 0.04} C${-w * 0.58} ${-h * 0.32}, ${-w * 0.14} ${-h * 0.5}, ${w * 0.18} ${-h * 0.42} C${w * 0.46} ${-h * 0.28}, ${w * 0.58} ${0}, ${w * 0.48} ${h * 0.28} C${w * 0.36} ${h * 0.5}, ${-w * 0.04} ${h * 0.54}, ${-w * 0.34} ${h * 0.4} C${-w * 0.48} ${h * 0.32}, ${-w * 0.52} ${h * 0.2}, ${-w * 0.54} ${h * 0.04} Z`;
+                return (
+                  <g key={`svp-${idx}`} transform={`translate(${p.x}, ${p.y}) rotate(${p.rot})`}>
+                    <path d={outerPath} className="savanna-pool-bank" />
+                    <path d={mudPath} className="savanna-pool-mud" />
+                    <path d={waterPath} className="savanna-pool-shallow" />
+                    <path d={deepPath} className="savanna-pool-deep" />
+                    <path d={`M${-w * 0.46} ${-h * 0.18} Q${-w * 0.06} ${-h * 0.42} ${w * 0.32} ${-h * 0.16}`} className="savanna-pool-rim" />
+                    <path d={`M${-w * 0.28} ${h * 0.28} Q${w * 0.08} ${h * 0.42} ${w * 0.38} ${h * 0.2}`} className="savanna-pool-rim" />
+                    {/* Shoreline flat stones */}
+                    <ellipse cx={w * 0.68} cy={h * 0.5} rx="5.2" ry="2.8" className="sf-ford-stone" />
+                    <ellipse cx={w * 0.86} cy={h * 0.26} rx="3.4" ry="2" className="sf-ford-stone-alt" />
+                    <ellipse cx={-w * 0.78} cy={h * 0.38} rx="4.2" ry="2.3" className="sf-ford-stone-alt" />
+                    {/* Clusters of reeds, cattails & shoreline golden grass */}
+                    <path d={`M${-w * 0.92} ${-h * 0.12} Q${-w * 1.04} ${-h * 0.68} ${-w * 1.08} ${-h * 0.96} M${-w * 0.84} ${-h * 0.18} Q${-w * 0.88} ${-h * 0.78} ${-w * 0.86} ${-h * 1.12} M${-w * 0.74} ${-h * 0.24} Q${-w * 0.7} ${-h * 0.66} ${-w * 0.62} ${-h * 0.9}`} className="savanna-pool-reed" />
+                    <ellipse cx={-w * 0.86} cy={-h * 1.02} rx="1.6" ry="3.4" className="savanna-pool-cattail" />
+                    <path d={`M${w * 0.84} ${-h * 0.18} Q${w * 0.96} ${-h * 0.64} ${w * 1.04} ${-h * 0.9} M${w * 0.74} ${-h * 0.24} Q${w * 0.8} ${-h * 0.68} ${w * 0.82} ${-h * 0.96}`} className="savanna-pool-reed" />
+                    <path d={`M${-w * 0.62} ${h * 0.82} Q${-w * 0.72} ${h * 0.56} ${-w * 0.78} ${h * 0.42} M${-w * 0.46} ${h * 0.88} Q${-w * 0.5} ${h * 0.6} ${-w * 0.52} ${h * 0.46} M${w * 0.4} ${h * 0.8} Q${w * 0.5} ${h * 0.52} ${w * 0.56} ${h * 0.38}`} className="sf-grass-blade-light" />
+                  </g>
+                );
+              })}
+            </g>
           </g>
         )}
 
@@ -1960,7 +2577,7 @@ export function JungleScene({
           {ambience.airVeils.map((v, idx) => {
             const localF = isSavanna && savannaLife ? savannaLife.forestAtY(v.y) : isSavanna ? 0 : 1;
             const veilFill = isSavanna && localF < 0.55 ? `url(#${uid}-solar-haze)` : `url(#${uid}-mist-puff)`;
-            const veilOp = isSavanna ? (localF < 0.55 ? 0.58 : 0.42) : 0.34;
+            const veilOp = isSavanna ? (localF < 0.55 ? 0.16 : 0.14) : 0.34;
             return (
               <ellipse
                 key={`av-${idx}`}
@@ -1983,7 +2600,7 @@ export function JungleScene({
           })}
           {ambience.clouds.map((c, idx) => {
             const localF = isSavanna && savannaLife ? savannaLife.forestAtY(c.y) : isSavanna ? 0 : 1;
-            const cloudOp = isSavanna ? clamp01(1 - localF * 0.4) : 0.72;
+            const cloudOp = isSavanna ? clamp01(0.24 - localF * 0.1) : 0.72;
             return <AmbienceCloud key={`cl-${idx}`} c={c} opacity={cloudOp < 0.99 ? Math.round(cloudOp * 100) / 100 : undefined} />;
           })}
           {ambience.birds.map((b, idx) => {
@@ -2067,10 +2684,18 @@ export function JungleScene({
           )}
         </g>
 
-        {/* Watershed springhead source boulders, ripples & reeds below header banner */}
+        {/* Watershed springhead source: soft misty spring on savanna, boulders on jungle */}
         {scene.headwater && (() => {
           const hw = scene.headwater;
           const localF = isSavanna && savannaLife ? effForestAtY(hw.y) : isSavanna ? 0 : 1;
+          if (isSavanna && localF < 0.45) {
+            return (
+              <g className="jf-watershed-head is-savanna-spring" transform={`translate(${hw.x}, ${hw.y})`}>
+                <ellipse cx="0" cy="-6" rx={hw.rx * 1.65} ry={hw.ry * 1.1} fill={`url(#${uid}-sv-ct-hi)`} opacity="0.34" />
+                <ellipse cx="0" cy="4" rx={hw.rx * 0.75} ry={hw.ry * 0.48} fill="none" stroke="var(--jf-water-foam)" strokeWidth="1" opacity="0.36" />
+              </g>
+            );
+          }
           const stoneClass = localF >= 0.55 ? 'jf-stone' : 'sf-ford-stone';
           const altStoneClass = localF >= 0.55 ? 'jf-stone' : 'sf-ford-stone-alt';
           return (
@@ -2108,61 +2733,83 @@ export function JungleScene({
           );
         })()}
 
-        {/* Ground texture patches (dry cracks & sand hollows dissolve naturally as forest matures) */}
-        {savannaGroundProps.map((prop, idx) => {
-          const localF = isSavanna && savannaLife ? effForestAtY(prop.y) : 0;
-          const fade = clamp01(1 - localF * 1.25);
-          if (fade < 0.04) return null;
-          const s1F = s1BlendAtY(prop.y);
-          const sv = s1F > 0.05 ? seasonVisualAtY(prop.y) : null;
-          const baseLife = isSavanna && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined;
-          const effLife = baseLife !== undefined && sv ? baseLife * (1 + (sv.restorationReveal - 1) * s1F) : baseLife;
-          const propNode = (
-            <SavannaPropArt
-              key={`sground-${idx}`}
-              prop={fade < 0.99 ? { ...prop, opacity: (prop.opacity ?? 1) * fade } : prop}
-              life={effLife}
-              season={
-                s1F > 0.05 && sv
-                  ? {
-                      canopyFullness: 1 + (sv.canopyFullness - 1) * s1F,
-                      canopyScale: 1 + (sv.canopyScale - 1) * s1F,
-                      bloomStrength: sv.bloomStrength * s1F,
-                      dryBranchOpacity: 1 + (sv.dryBranchOpacity - 1) * s1F,
-                    }
-                  : undefined
-              }
-            />
-          );
-          return s1F > 0.05 ? (
-            <g key={`sground-w-${idx}`} className="sf-season-prop">
-              {propNode}
-            </g>
-          ) : (
-            propNode
-          );
-        })}
+        {/* Ground texture patches (kept in DOM; softly blended behind painted savanna artwork) */}
+        <g className="savanna-svg-ground-props">
+          {savannaGroundProps.map((prop, idx) => {
+            const localF = isSavanna && savannaLife ? effForestAtY(prop.y) : 0;
+            const fade = clamp01(1 - localF * 1.25);
+            if (fade < 0.04) return null;
+            const s1F = s1BlendAtY(prop.y);
+            const sv = s1F > 0.05 ? seasonVisualAtY(prop.y) : null;
+            const baseLife = isSavanna && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined;
+            const effLife = baseLife !== undefined && sv ? baseLife * (1 + (sv.restorationReveal - 1) * s1F) : baseLife;
+            const propNode = (
+              <SavannaPropArt
+                key={`sground-${idx}`}
+                prop={fade < 0.99 ? { ...prop, opacity: (prop.opacity ?? 1) * fade } : prop}
+                life={effLife}
+                season={
+                  s1F > 0.05 && sv
+                    ? {
+                        canopyFullness: 1 + (sv.canopyFullness - 1) * s1F,
+                        canopyScale: 1 + (sv.canopyScale - 1) * s1F,
+                        bloomStrength: sv.bloomStrength * s1F,
+                        dryBranchOpacity: 1 + (sv.dryBranchOpacity - 1) * s1F,
+                      }
+                    : undefined
+                }
+              />
+            );
+            return s1F > 0.05 ? (
+              <g key={`sground-w-${idx}`} className="sf-season-prop">
+                {propNode}
+              </g>
+            ) : (
+              propNode
+            );
+          })}
+        </g>
 
-        {/* Terraced terracotta canyon bluffs fade softly away when forest canopy reclaims a section */}
-        {savannaCliffProps.map((prop, idx) => {
-          const localF = isSavanna && savannaLife ? effForestAtY(prop.y) : 0;
-          const fade = clamp01(1 - (localF - 0.18) / 0.55);
-          if (fade < 0.04) return null;
-          const s1F = s1BlendAtY(prop.y);
-          const propNode = (
-            <SavannaPropArt
-              key={`scliff-${idx}`}
-              prop={fade < 0.99 ? { ...prop, opacity: (prop.opacity ?? 1) * fade } : prop}
-            />
-          );
-          return s1F > 0.05 ? (
-            <g key={`scliff-w-${idx}`} className="sf-season-prop">
-              {propNode}
-            </g>
-          ) : (
-            propNode
-          );
-        })}
+        {/* Zone 2 («Тело и чувства») sun-baked cracked earth & shallow mineral hollows */}
+        {isSavanna && zone2GroundProps.length > 0 && (
+          <g className="savanna-zone2-ground" data-zone="unit:slon-2" pointerEvents="none">
+            {zone2GroundProps.map((prop, idx) => (
+              <SavannaPropArt key={`z2g-${idx}`} prop={prop} />
+            ))}
+          </g>
+        )}
+
+        {/* Zone 3 («Питание и работа организма») soft lowland earth patches & riverside mineral salt lick */}
+        {isSavanna && zone3GroundProps.length > 0 && (
+          <g className="savanna-zone3-ground" data-zone="unit:slon-3" pointerEvents="none">
+            {zone3GroundProps.map((prop, idx) => (
+              <SavannaPropArt key={`z3g-${idx}`} prop={prop} />
+            ))}
+          </g>
+        )}
+
+        {/* Terraced terracotta canyon bluffs (softly suppressed over hand-painted kopjes on savanna) */}
+        <g className="savanna-svg-side-cliffs">
+          {savannaCliffProps.map((prop, idx) => {
+            const localF = isSavanna && savannaLife ? effForestAtY(prop.y) : 0;
+            const fade = clamp01(1 - (localF - 0.18) / 0.55);
+            if (fade < 0.04) return null;
+            const s1F = s1BlendAtY(prop.y);
+            const propNode = (
+              <SavannaPropArt
+                key={`scliff-${idx}`}
+                prop={fade < 0.99 ? { ...prop, opacity: (prop.opacity ?? 1) * fade } : prop}
+              />
+            );
+            return s1F > 0.05 ? (
+              <g key={`scliff-w-${idx}`} className="sf-season-prop">
+                {propNode}
+              </g>
+            ) : (
+              propNode
+            );
+          })}
+        </g>
 
         {/* Water features (desert pebbles & glints fade smoothly as forest lotus lily pads take over) */}
         {scene.riverFeatures.map((rf, idx) => {
@@ -2207,7 +2854,7 @@ export function JungleScene({
           return (
             <g key={`clr-${n.id}`}>
               {baseOp > 0.03 && (
-                <g opacity={baseOp < 0.99 ? baseOp : undefined}>
+                <g opacity={isSavanna ? baseOp * 0.24 : baseOp < 0.99 ? baseOp : undefined}>
                   <ellipse cx={n.x} cy={n.y + 10} rx={padRx} ry={padRy} fill={`url(#${uid}-clearing)`} />
                   {n.hasCast && n.castSide && (
                     <ellipse
@@ -2240,8 +2887,8 @@ export function JungleScene({
                 </g>
               )}
               {sv && (
-                <g opacity={Math.round(Math.max(0.32, sv.bankTintOpacity) * 78) / 100}>
-                  <ellipse cx={n.x} cy={n.y + 10} rx={padRx * 1.02} ry={padRy * 1.02} fill="var(--sf-s1-clearing)" />
+                <g opacity={Math.round(Math.max(0.14, sv.bankTintOpacity * 0.42) * 100) / 100}>
+                  <ellipse cx={n.x} cy={n.y + 10} rx={padRx * 1.02} ry={padRy * 1.02} fill={`url(#${uid}-clearing)`} />
                 </g>
               )}
             </g>
@@ -2416,16 +3063,60 @@ export function JungleScene({
                 }
               />
             );
-            return s1F > 0.05 ? (
-              <g key={`sprop-w-${idx}`} className="sf-season-prop">
+            const wrapped = s1F > 0.05 ? (
+              <g key={`sprop-w-${idx}`} className="sf-season-prop savanna-svg-side-flora">
                 {propNode}
               </g>
             ) : (
-              propNode
+              <g key={`sprop-g-${idx}`} className="savanna-svg-side-flora">
+                {propNode}
+              </g>
             );
+            return wrapped;
           }
           return <FloraProp key={`prop-${idx}`} prop={prop} />;
         })}
+
+        {/* Zone 2 («Тело и чувства») granite kopje landmarks, rock slabs, termite mounds & shady vegetation */}
+        {isSavanna && zone2LandmarkProps.length > 0 && (
+          <g className="savanna-zone2-landmarks" data-zone="unit:slon-2" pointerEvents="none">
+            {zone2LandmarkProps.map((prop, idx) => {
+              const isFlora = prop.kind === 'scrubBush' || prop.kind === 'thornBush' || prop.kind === 'acacia' || prop.kind === 'dryGrass';
+              const baseLife = isFlora && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined;
+              const gentleLife = baseLife !== undefined ? baseLife * 0.52 : undefined;
+              return (
+                <SavannaPropArt
+                  key={`z2l-${idx}`}
+                  prop={prop}
+                  life={gentleLife}
+                />
+              );
+            })}
+          </g>
+        )}
+
+        {/* Zone 3 («Питание и работа организма») 1–2 small termite mounds, sedge clumps, moist grass & sparse riverside shrubs */}
+        {isSavanna && zone3LandmarkProps.length > 0 && (
+          <g className="savanna-zone3-landmarks" data-zone="unit:slon-3" pointerEvents="none">
+            {zone3LandmarkProps.map((prop, idx) => {
+              const isFlora =
+                prop.kind === 'sedgeClump' ||
+                prop.kind === 'moistGrass' ||
+                prop.kind === 'scrubBush' ||
+                prop.kind === 'thornBush' ||
+                prop.kind === 'dryGrass';
+              const baseLife = isFlora && savannaLife ? savannaLife.propLifeAt(prop.x, prop.y) : undefined;
+              const gentleLife = baseLife !== undefined ? baseLife * 0.52 : undefined;
+              return (
+                <SavannaPropArt
+                  key={`z3l-${idx}`}
+                  prop={prop}
+                  life={gentleLife}
+                />
+              );
+            })}
+          </g>
+        )}
 
         {/* Ecological succession layer: existing forest trees, ferns, berry bushes & wildlife emerging in maturing/completed savanna units */}
         {isSavanna && savannaLife && savannaLife.forestProps.length > 0 && (
@@ -2434,7 +3125,8 @@ export function JungleScene({
               const s1F = s1BlendAtY(fp.prop.y);
               const sv = s1F > 0.02 ? seasonVisualAtY(fp.prop.y) : null;
               const seasonMul = sv ? 1 + (sv.forestPresence - 1) * s1F : 1;
-              const effOp = Math.round(fp.opacity * seasonMul * 100) / 100;
+              const horizonFade = isSavanna && !topFade ? clamp01((fp.prop.y - (compact ? 168 : 205)) / 56) : 1;
+              const effOp = Math.round(fp.opacity * seasonMul * horizonFade * 100) / 100;
               if (effOp < 0.04) return null;
               return (
                 <g
@@ -2485,12 +3177,13 @@ export function JungleScene({
                 animationDuration: `${f.duration}s`,
               }}
             >
-              <circle cx={f.x} cy={f.y} r={f.warm ? f.r * 5.8 : f.r * 3.8} fill={`url(#${uid}-firefly)`} />
-              <circle cx={f.x} cy={f.y} r={f.r * 0.9} fill="#fefce8" />
+              <circle cx={f.x} cy={f.y} r={isSavanna ? f.r * (f.warm ? 2.6 : 1.9) : f.warm ? f.r * 5.8 : f.r * 3.8} fill={`url(#${uid}-firefly)`} opacity={isSavanna ? 0.56 : undefined} />
+              <circle cx={f.x} cy={f.y} r={isSavanna ? f.r * 0.62 : f.r * 0.9} fill={isSavanna ? '#ffedc2' : '#fefce8'} opacity={isSavanna ? 0.78 : undefined} />
             </g>
           ))}
         </g>
       </svg>
-    </div>
+      </div>
+    </>
   );
 }

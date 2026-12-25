@@ -35,6 +35,7 @@ import {
   type NodeSproutPlan,
 } from './nodeUnlock';
 import { PathCharacter } from './PathCharacters';
+import { SavannaNodeArt, resolveSavannaNodeState, resolveSavannaNodeVariant } from './SavannaNodeArt';
 import { planPathCast, tagOnRightForNode } from './pathCast';
 import { clearedSeen, PATH_OBSTACLES, type ObstacleKind } from './pathObstacles';
 import { unitColor } from './header';
@@ -199,6 +200,7 @@ function renderPathNode({
   off,
   hasBiome,
   biomeName,
+  bandBiome,
   nodeCast,
   isFirstGlobalNode,
   p,
@@ -222,6 +224,7 @@ function renderPathNode({
   off: number;
   hasBiome: boolean;
   biomeName?: 'savanna' | 'jungle';
+  bandBiome?: 'savanna' | 'jungle';
   nodeCast?: ReturnType<typeof planPathCast>[number]['nodes'][number];
   isFirstGlobalNode: boolean;
   p: P;
@@ -245,7 +248,11 @@ function renderPathNode({
   const go = href.lesson(entry.course.slug, n.id);
   const rec = p.lessons[n.id];
   const tagOnRight = hasBiome ? module1TagOnRight(off, nodeCast) : tagOnRightForNode(off, nodeCast);
-  const nodeKindClass = n.kind === 'review' ? 'review' : n.done ? 'done' : isCur ? 'cur' : 'todo';
+  const isSavanna = (bandBiome ?? biomeName) === 'savanna';
+  const nodeKindClass = n.kind === 'review' ? 'review' : n.locked ? 'locked' : n.done ? 'done' : isCur ? 'cur' : 'todo';
+  const nodeStateAttr = n.locked ? 'locked' : n.done ? 'done' : isCur ? 'current' : 'open';
+  const savannaVariant = isSavanna ? resolveSavannaNodeVariant(entry.nodeStartIndex + i, n.kind) : undefined;
+  const savannaState = isSavanna ? resolveSavannaNodeState({ done: n.done, isCur, locked: n.locked }) : undefined;
   const isBolusStartHere = bolusPlacement.anchorId === BOLUS_START_ID;
   const isBolusNodeHere = bolusPlacement.onNode && bolusPlacement.anchorId === n.id;
   const isBolusJumpingHere = Boolean(jumpState && isBolusNodeHere);
@@ -261,11 +268,12 @@ function renderPathNode({
       <div
         data-jungle-node={hasBiome ? n.id : undefined}
         data-bank={hasBiome ? (off >= 0 ? 'right' : 'left') : undefined}
-        data-node-state={n.done ? 'done' : isCur ? 'current' : 'open'}
+        data-node-state={nodeStateAttr}
         data-node-kind={nodeKindClass}
+        data-node-variant={savannaVariant}
         data-has-stars={showStars ? '1' : undefined}
         data-sprouting={sproutPlan ? '1' : undefined}
-        className={`nodebox${isCur ? ' cur' : ''}${n.done ? ' is-done' : ''}${n.kind === 'review' ? ' is-review' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}${sproutPlan ? ' sprouting' : ''}`}
+        className={`nodebox${isCur ? ' cur' : ''}${n.done ? ' is-done' : ''}${n.locked ? ' is-locked' : ''}${n.kind === 'review' ? ' is-review' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}${sproutPlan ? ' sprouting' : ''}`}
         style={nodeBoxStyle}
       >
         {nodeCast && (
@@ -275,7 +283,7 @@ function renderPathNode({
         )}
         <button
           type="button"
-          className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}`}
+          className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}${n.locked ? ' locked' : ''}`}
           onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
           tabIndex={-1}
           aria-hidden="true"
@@ -288,7 +296,7 @@ function renderPathNode({
           )}
         </button>
         {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
-        {isCur && <span className="ring"><i /></span>}
+        {isCur && !isSavanna && <span className="ring"><i /></span>}
         {sproutPlan && (
           <span className="node-dust" aria-hidden="true">
             {SPROUT_DUST_PARTICLES.map((pt) => (
@@ -304,8 +312,18 @@ function renderPathNode({
             ))}
           </span>
         )}
-        <button className={`node ${nodeKindClass}`} aria-label={isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
-          {n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : lessonIcon(n.lesson!)}
+        <button className={`node ${nodeKindClass}${n.locked && n.kind === 'review' ? ' locked' : ''}${isSavanna ? ' is-savanna' : ''}`} aria-label={isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
+          {isSavanna ? (
+            <SavannaNodeArt
+              variant={savannaVariant!}
+              state={savannaState!}
+              kind={n.kind}
+              lesson={n.lesson}
+              indexInUnit={n.indexInUnit}
+            />
+          ) : (
+            n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : lessonIcon(n.lesson!)
+          )}
         </button>
         {showStars && <Stars best={rec.best} />}
         {isFirstGlobalNode && (
@@ -629,14 +647,22 @@ function BiomeBandView({
           )}
           {crossTrailSegments.map((seg, idx) => {
             const plan = seg.isBridge ? undefined : sprouting.get(seg.toId);
+            const maskUrl = plan ? `url(#trail-reveal-${band.key}-${idx})` : undefined;
             return (
-              <path
-                key={seg.key}
-                d={seg.d}
-                className={seg.done ? 'trail-seg done' : seg.isBridge ? 'trail-seg bridge' : 'trail-seg'}
-                mask={plan ? `url(#trail-reveal-${band.key}-${idx})` : undefined}
-                data-trail-revealing={plan ? '1' : undefined}
-              />
+              <Fragment key={seg.key}>
+                <path
+                  d={seg.d}
+                  className={seg.done ? 'trail-seg-bed done' : seg.isBridge ? 'trail-seg-bed bridge' : 'trail-seg-bed'}
+                  mask={maskUrl}
+                  aria-hidden="true"
+                />
+                <path
+                  d={seg.d}
+                  className={seg.done ? 'trail-seg done' : seg.isBridge ? 'trail-seg bridge' : 'trail-seg'}
+                  mask={maskUrl}
+                  data-trail-revealing={plan ? '1' : undefined}
+                />
+              </Fragment>
             );
           })}
         </svg>
@@ -706,6 +732,7 @@ function BiomeBandView({
                     off,
                     hasBiome: true,
                     biomeName: entryDone ? 'jungle' : biome,
+                    bandBiome: biome,
                     nodeCast: plan.nodes[i],
                     isFirstGlobalNode: entry.nodeStartIndex + i === 0,
                     p,

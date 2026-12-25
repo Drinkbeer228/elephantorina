@@ -187,11 +187,12 @@ export function WorldPropSprite({ prop }: { prop: WorldProp }) {
       );
 
     case 'baobab': {
-      const foliageOp = 0.28 + 0.72 * life;
-      const foliageScale = 0.78 + 0.26 * life;
+      const hasLeaves = life > 0.05;
+      const foliageOp = hasLeaves ? 0.42 + 0.58 * life : 0;
+      const foliageScale = 0.72 + 0.34 * life;
       return (
         <g transform={tf} className="wm-sprite">
-          <ellipse cx="0" cy="24" rx="28" ry="8" fill="var(--wm-shadow, rgba(22,38,28,0.2))" />
+          <ellipse cx="0" cy="24" rx="29" ry="8.5" fill="var(--wm-shadow, rgba(22,38,28,0.22))" />
           {/* Мощный бутылкообразный ствол */}
           <path
             d="M -16 24 C -13 10, -10 -4, -9 -18 L -20 -28 L -14 -31 L -6 -23 L -1 -33 L 5 -32 L 3 -22 L 15 -31 L 20 -26 L 9 -17 C 11 -3, 14 10, 18 24 C 10 26, -8 26, -16 24 Z"
@@ -200,27 +201,43 @@ export function WorldPropSprite({ prop }: { prop: WorldProp }) {
             strokeWidth="1.9"
             strokeLinejoin="round"
           />
-          <path d="M -8 20 C -6 8, -5 -6, -4 -16" fill="none" stroke="rgba(255,235,205,0.28)" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M 6 20 C 5 10, 4 -2, 3 -12" fill="none" stroke="rgba(72,48,30,0.25)" strokeWidth="2.2" strokeLinecap="round" />
-          {/* Крона (оживает с прогрессом) */}
-          <g className="wm-sway" style={{ ...sway, transformOrigin: '0px -26px' }}>
-            <g opacity={foliageOp} transform={`translate(0, -28) scale(${foliageScale}) translate(0, 28)`}>
-              <ellipse cx="-16" cy="-28" rx="14" ry="8.5" fill="var(--wm-foliage-d, #488a42)" stroke={OUTLINE} strokeWidth="1.6" />
-              <ellipse cx="16" cy="-28" rx="14" ry="8.5" fill="var(--wm-foliage-d, #488a42)" stroke={OUTLINE} strokeWidth="1.6" />
-              <ellipse cx="0" cy="-35" rx="20" ry="11" fill="var(--wm-foliage, #62ab4e)" stroke={OUTLINE} strokeWidth="1.7" />
-              <ellipse cx="-5" cy="-38" rx="11" ry="5.5" fill="var(--wm-foliage-hi, #87cb5f)" opacity="0.72" />
+          <path d="M -8 20 C -6 8, -5 -6, -4 -16" fill="none" stroke="rgba(255,235,205,0.32)" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M 6 20 C 5 10, 4 -2, 3 -12" fill="none" stroke="rgba(72,48,30,0.28)" strokeWidth="2.2" strokeLinecap="round" />
+          {/* На нулевом прогрессе — выразительные сухие ветви баобаба; с прогрессом пышная зелёная крона */}
+          {!hasLeaves ? (
+            <g fill="none" stroke="var(--wm-baobab-bark, #a98160)" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M -17 -29 L -26 -36 M -19 -28 L -28 -27 M -1 -32 L -4 -41 M 3 -32 L 9 -40 M 17 -28 L 26 -34 M 18 -27 L 26 -24" strokeWidth="3.2" />
+              <path d="M -17 -29 L -26 -36 M -19 -28 L -28 -27 M -1 -32 L -4 -41 M 3 -32 L 9 -40 M 17 -28 L 26 -34 M 18 -27 L 26 -24" stroke={OUTLINE} strokeWidth="1.2" />
             </g>
-          </g>
+          ) : (
+            <g className="wm-sway" style={{ ...sway, transformOrigin: '0px -26px' }}>
+              <g opacity={foliageOp} transform={`translate(0, -28) scale(${foliageScale}) translate(0, 28)`}>
+                <ellipse cx="-16" cy="-28" rx="14.5" ry="9" fill="var(--wm-foliage-d, #488a42)" stroke={OUTLINE} strokeWidth="1.6" />
+                <ellipse cx="16" cy="-28" rx="14.5" ry="9" fill="var(--wm-foliage-d, #488a42)" stroke={OUTLINE} strokeWidth="1.6" />
+                <ellipse cx="0" cy="-35" rx="21" ry="11.5" fill="var(--wm-foliage, #62ab4e)" stroke={OUTLINE} strokeWidth="1.7" />
+                <ellipse cx="-5" cy="-38" rx="11.5" ry="5.8" fill="var(--wm-foliage-hi, #87cb5f)" opacity="0.78" />
+                {life > 0.72 && (
+                  <>
+                    <circle cx="-11" cy="-33" r="2.1" fill="#fde68a" />
+                    <circle cx="9" cy="-34" r="2" fill="#fbcfe8" />
+                  </>
+                )}
+              </g>
+            </g>
+          )}
         </g>
       );
     }
 
     case 'acacia': {
-      const fOp = 0.35 + 0.65 * life;
-      const fSc = 0.84 + 0.18 * life;
+      const fOp = life <= 0.04 ? 0.72 : 0.78 + 0.22 * life;
+      const fSc = life <= 0.04 ? 0.92 : 0.92 + 0.14 * life;
+      const canopyDark = life <= 0.04 ? 'var(--wm-dry-canopy-d, #8a7f46)' : 'var(--wm-foliage-d, #488a42)';
+      const canopyMid = life <= 0.04 ? 'var(--wm-dry-canopy, #a89958)' : 'var(--wm-foliage, #64af4d)';
+      const canopyHi = life <= 0.04 ? 'var(--wm-dry-bush, #c4ad66)' : 'var(--wm-foliage-hi, #8cd062)';
       return (
         <g transform={tf} className="wm-sprite">
-          <ellipse cx="0" cy="20" rx="32" ry="8.5" fill="var(--wm-shadow, rgba(22,38,28,0.18))" />
+          <ellipse cx="0" cy="20" rx="33" ry="9" fill="var(--wm-shadow, rgba(22,38,28,0.2))" />
           {/* Изящный разветвлённый ствол */}
           <path
             d="M -4 20 C -3 8, -2 -2, -1 -12 L -19 -24 L -15 -27 L 0 -17 L 1 -28 L 5 -28 L 4 -16 L 19 -25 L 22 -21 L 4 -11 C 4 -1, 5 9, 6 20 Z"
@@ -233,16 +250,16 @@ export function WorldPropSprite({ prop }: { prop: WorldProp }) {
             <g opacity={fOp} transform={`translate(0, -25) scale(${fSc}) translate(0, 25)`}>
               <path
                 d="M -38 -20 C -40 -31, -24 -36, -12 -33 C -4 -41, 14 -41, 22 -33 C 34 -35, 42 -28, 38 -20 C 30 -15, -28 -15, -38 -20 Z"
-                fill="var(--wm-foliage-d, #488a42)"
+                fill={canopyDark}
                 stroke={OUTLINE}
                 strokeWidth="1.8"
                 strokeLinejoin="round"
               />
               <path
                 d="M -32 -23 C -30 -31, -16 -34, -8 -31 C 0 -37, 14 -37, 21 -30 C 30 -31, 34 -26, 30 -22 Z"
-                fill="var(--wm-foliage, #64af4d)"
+                fill={canopyMid}
               />
-              <ellipse cx="-2" cy="-31" rx="14" ry="4.5" fill="var(--wm-foliage-hi, #8cd062)" opacity="0.72" />
+              <ellipse cx="-2" cy="-31" rx="14" ry="4.5" fill={canopyHi} opacity="0.72" />
             </g>
           </g>
         </g>
@@ -270,24 +287,37 @@ export function WorldPropSprite({ prop }: { prop: WorldProp }) {
         </g>
       );
 
-    case 'bush-bloom':
+    case 'bush-bloom': {
+      const blooming = life > 0.1;
       return (
         <g transform={tf} className="wm-sprite">
           <ellipse cx="0" cy="9" rx="18" ry="5.5" fill="var(--wm-shadow, rgba(22,38,28,0.18))" />
           <path
             d="M -16 7 C -18 -2, -10 -10, -2 -8 C 3 -14, 14 -12, 16 -3 C 20 3, 14 10, 0 10 C -10 10, -15 9, -16 7 Z"
-            fill="var(--wm-foliage, #5fa84c)"
+            fill={blooming ? 'var(--wm-foliage, #5fa84c)' : 'var(--wm-dry-canopy, #a89958)'}
             stroke={OUTLINE}
             strokeWidth="1.6"
             strokeLinejoin="round"
           />
-          <ellipse cx="-2" cy="-3" rx="10" ry="5" fill="var(--wm-foliage-hi, #83c95e)" opacity="0.72" />
-          <circle cx="-7" cy="1" r="2.6" fill="#f78aa5" stroke={OUTLINE} strokeWidth="0.9" />
-          <circle cx="4" cy="-5" r="2.4" fill="#ffd15c" stroke={OUTLINE} strokeWidth="0.9" />
-          <circle cx="9" cy="3" r="2.2" fill="#f78aa5" stroke={OUTLINE} strokeWidth="0.9" />
-          <circle cx="-1" cy="4" r="1.9" fill="#fff5d1" />
+          <ellipse
+            cx="-2"
+            cy="-3"
+            rx="10"
+            ry="5"
+            fill={blooming ? 'var(--wm-foliage-hi, #83c95e)' : 'var(--wm-dry-bush, #c4ad66)'}
+            opacity="0.72"
+          />
+          {blooming && (
+            <g opacity={Math.min(1, 0.35 + life * 0.75)}>
+              <circle cx="-7" cy="1" r="2.7" fill="#f78aa5" stroke={OUTLINE} strokeWidth="0.9" />
+              <circle cx="4" cy="-5" r="2.5" fill="#ffd15c" stroke={OUTLINE} strokeWidth="0.9" />
+              <circle cx="9" cy="3" r="2.3" fill="#f78aa5" stroke={OUTLINE} strokeWidth="0.9" />
+              <circle cx="-1" cy="4" r="2" fill="#fff5d1" />
+            </g>
+          )}
         </g>
       );
+    }
 
     case 'bush-dry':
       return (
@@ -337,11 +367,13 @@ export function WorldPropSprite({ prop }: { prop: WorldProp }) {
     case 'islet':
       return (
         <g transform={tf} className="wm-sprite">
-          <ellipse cx="0" cy="4" rx="46" ry="20" fill="rgba(165,228,232,0.42)" />
-          <ellipse cx="0" cy="3" rx="34" ry="14" fill="var(--wm-shore, #e6cf99)" stroke={OUTLINE} strokeWidth="1.5" />
-          <ellipse cx="-3" cy="1" rx="25" ry="9.5" fill="var(--wm-meadow, #9cc46a)" />
-          <circle cx="14" cy="-3" r="4.5" fill="var(--wm-stone, #939ea8)" stroke={OUTLINE} strokeWidth="1.2" />
-          <path d="M -10 2 Q -13 -8 -16 -12 M -7 2 Q -6 -10 -4 -14 M -4 2 Q 0 -7 3 -10" fill="none" stroke="#3d8048" strokeWidth="2.4" strokeLinecap="round" />
+          <ellipse cx="0" cy="6" rx="48" ry="22" fill="rgba(165,228,232,0.44)" />
+          <ellipse cx="0" cy="5" rx="39" ry="16.5" fill="var(--wm-shore-d, #d8bd84)" />
+          <ellipse cx="0" cy="2.5" rx="35" ry="14" fill="var(--wm-shore, #e6cf99)" stroke={OUTLINE} strokeWidth="1.5" />
+          <ellipse cx="-3" cy="0.5" rx="25" ry="9.5" fill={life > 0.08 ? 'var(--wm-meadow, #9cc46a)' : 'var(--wm-dry-canopy, #a89958)'} />
+          <circle cx="15" cy="-3" r="5" fill="var(--wm-stone, #939ea8)" stroke={OUTLINE} strokeWidth="1.2" />
+          <circle cx="20" cy="1" r="3" fill="var(--wm-stone-d, #77828b)" stroke={OUTLINE} strokeWidth="1.1" />
+          <path d="M -11 2 Q -14 -9 -17 -14 M -7 2 Q -6 -11 -4 -16 M -3 2 Q 1 -8 4 -11" fill="none" stroke={life > 0.08 ? '#3d8048' : '#8d7f4b'} strokeWidth="2.5" strokeLinecap="round" />
         </g>
       );
 
@@ -352,7 +384,9 @@ export function WorldPropSprite({ prop }: { prop: WorldProp }) {
           <path d="M -21 12 C -22 -2, -10 -12, 2 -10 C 12 -9, 16 -2, 15 12 Z" fill="var(--wm-stone, #929ca3)" stroke={OUTLINE} strokeWidth="1.8" strokeLinejoin="round" />
           <path d="M -13 -4 C -7 -8, 2 -8, 8 -3" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="2.4" strokeLinecap="round" />
           <path d="M 4 14 C 5 4, 14 -2, 21 2 C 25 5, 25 11, 22 14 Z" fill="var(--wm-stone-d, #79848c)" stroke={OUTLINE} strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M -12 -6 C -6 -10, 1 -9, 6 -5" fill="none" stroke="var(--wm-foliage, #62ab4e)" strokeWidth="3.2" strokeLinecap="round" opacity={0.35 + life * 0.6} />
+          {life > 0.12 && (
+            <path d="M -12 -6 C -6 -10, 1 -9, 6 -5" fill="none" stroke="var(--wm-foliage, #62ab4e)" strokeWidth="3.4" strokeLinecap="round" opacity={Math.min(1, 0.35 + life * 0.65)} />
+          )}
         </g>
       );
 
@@ -379,7 +413,9 @@ export function WorldPropSprite({ prop }: { prop: WorldProp }) {
           <path d="M -21 4 C -10 -1, 8 0, 21 3 L 19 10 C 6 8, -10 8, -20 10 Z" fill="var(--wm-bark, #8e6443)" stroke={OUTLINE} strokeWidth="1.6" strokeLinejoin="round" />
           <ellipse cx="20" cy="6.5" rx="3" ry="3.8" fill="#cda173" stroke={OUTLINE} strokeWidth="1.3" />
           <path d="M -6 1 L -12 -6 L -7 -7 L -2 0 Z" fill="#825b3b" stroke={OUTLINE} strokeWidth="1.3" strokeLinejoin="round" />
-          <path d="M 4 3 Q 6 -4 9 -6 M 7 3 Q 11 -3 14 -4" fill="none" stroke="var(--wm-foliage, #62ab4e)" strokeWidth="2" strokeLinecap="round" />
+          {life > 0.15 && (
+            <path d="M 4 3 Q 6 -4 9 -6 M 7 3 Q 11 -3 14 -4" fill="none" stroke="var(--wm-foliage, #62ab4e)" strokeWidth="2.1" strokeLinecap="round" />
+          )}
         </g>
       );
 
@@ -556,9 +592,46 @@ export function WorldPropSprite({ prop }: { prop: WorldProp }) {
           <rect x="6" y="-22" width="10" height="44" rx="2.5" fill="var(--wm-stone, #96a0a8)" stroke={OUTLINE} strokeWidth="1.7" />
           <rect x="-14" y="-18" width="32" height="7" rx="2" fill="#8b623f" stroke={OUTLINE} strokeWidth="1.5" />
           <rect x="-14" y="11" width="32" height="7" rx="2" fill="#8b623f" stroke={OUTLINE} strokeWidth="1.5" />
-          <rect x="-3" y="-12" width="10" height="24" rx="1" fill="rgba(220,248,255,0.68)" className="wm-flow-pulse" />
+          <rect
+            x="-3"
+            y="-12"
+            width="10"
+            height="24"
+            rx="1"
+            fill={life > 0.05 ? 'rgba(220,248,255,0.72)' : 'rgba(130,104,72,0.55)'}
+            className={life > 0.05 ? 'wm-flow-pulse' : undefined}
+          />
         </g>
       );
+
+    case 'grass-tuft': {
+      const green = life > 0.12;
+      return (
+        <g transform={tf} className="wm-sprite">
+          <ellipse cx="0" cy="6" rx="11" ry="3" fill="var(--wm-shadow, rgba(22,38,28,0.14))" />
+          <path
+            d="M -7 5 Q -10 -3 -12 -7 M -3 5 Q -4 -5 -3 -10 M 2 5 Q 3 -5 5 -10 M 6 5 Q 9 -2 12 -6"
+            fill="none"
+            stroke={green ? 'var(--wm-foliage, #5fa84c)' : 'var(--wm-dry-bush, #b58c4d)'}
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M -5 5 Q -6 -1 -8 -5 M 0 5 Q 1 -3 2 -7"
+            fill="none"
+            stroke={green ? 'var(--wm-foliage-hi, #87cf61)' : 'var(--wm-dry-canopy, #c4ad66)'}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          {life > 0.45 && (
+            <>
+              <circle cx="-6" cy="-7" r="1.8" fill="#ffd15c" stroke={OUTLINE} strokeWidth="0.6" />
+              <circle cx="6" cy="-8" r="1.7" fill="#f78aa5" stroke={OUTLINE} strokeWidth="0.6" />
+            </>
+          )}
+        </g>
+      );
+    }
   }
 }
 

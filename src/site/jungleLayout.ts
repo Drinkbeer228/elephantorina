@@ -181,7 +181,11 @@ export type BankPropKind =
   | 'thornBush'
   | 'crackedEarth'
   | 'sandHollow'
-  | 'sandStone';
+  | 'sandStone'
+  | 'saltLick'
+  | 'sedgeClump'
+  | 'moistGrass'
+  | 'softEarth';
 
 export interface BankProp {
   kind: BankPropKind;
@@ -193,6 +197,8 @@ export interface BankProp {
   hasBird?: boolean;
   biome?: PathBiome;
   opacity?: number;
+  zoneId?: string;
+  zoneWeight?: number;
 }
 
 export interface RiverFeature {
@@ -250,6 +256,45 @@ export interface JungleUnitBand {
   yStart: number;
   yEnd: number;
   color: string;
+}
+
+export const SAVANNA_ZONE2_ID = 'unit:slon-2';
+export const SAVANNA_ZONE3_ID = 'unit:slon-3';
+
+export function findUnitBand(
+  units: readonly JungleUnitBand[] | undefined,
+  unitId: string,
+): JungleUnitBand | null {
+  if (!units || units.length === 0) return null;
+  return units.find((u) => u.id === unitId) ?? null;
+}
+
+/** Smooth 0..1 weight inside a unit band with gradual entry/exit feathering at unit transitions. */
+export function zoneWeightAtY(
+  y: number,
+  band: Pick<JungleUnitBand, 'yStart' | 'yEnd'>,
+  preFeatherPx = 110,
+  postFeatherPx = 120,
+): number {
+  if (band.yEnd <= band.yStart) return 0;
+  const entryStart = band.yStart - 24;
+  const entryEnd = band.yStart + preFeatherPx;
+  const exitStart = band.yEnd - Math.min(postFeatherPx * 0.65, (band.yEnd - band.yStart) * 0.25);
+  const exitEnd = band.yEnd + postFeatherPx;
+
+  if (y <= entryStart || y >= exitEnd) return 0;
+  const smooth = (t: number) => {
+    const c = clamp(t, 0, 1);
+    return Math.round(c * c * (3 - 2 * c) * 1000) / 1000;
+  };
+  let w = 1;
+  if (y < entryEnd) {
+    w = Math.min(w, smooth((y - entryStart) / Math.max(1, entryEnd - entryStart)));
+  }
+  if (y > exitStart) {
+    w = Math.min(w, smooth((exitEnd - y) / Math.max(1, exitEnd - exitStart)));
+  }
+  return w;
 }
 
 export const BIOME_TRANSITION_HEIGHT = 420;
@@ -897,6 +942,83 @@ function isPropClear(
   return true;
 }
 
+/**
+ * Strict mobile-aware clearance check for thematic savanna zone props:
+ * protects nodes, mobile below-node `.node-tag` boxes, companion cast slots,
+ * unit separator pills, river water, crossings, and trail/obstacle midpoints.
+ */
+export function isZonePropClear(
+  x: number,
+  y: number,
+  radius: number,
+  nodes: readonly JungleNodeSpot[],
+  seps: readonly JungleSepSpot[],
+  crossings: readonly RiverCrossing[],
+  riverDense: readonly Point2D[],
+  riverHalfWidth: number,
+  width: number,
+  allowEdgeBleed = false,
+): boolean {
+  if (!isPropClear(x, y, radius, nodes, seps, crossings, riverDense, riverHalfWidth, width, allowEdgeBleed)) {
+    return false;
+  }
+  const compact = width <= 520;
+  // Slightly wider river bank clearance on mobile so rocks/mounds stay grounded on dry earth
+  if (distanceToRiver(x, y, riverDense) < riverHalfWidth + radius * 0.72 + 7) {
+    return false;
+  }
+
+  for (let i = 0; i < nodes.length; i++) {
+    const n = nodes[i]!;
+    // Protect actual `.jungle-scene .cast-slot` hitbox (`right/left: calc(100% + 60px)`, ~84x86px)
+    if (n.hasCast && n.castSide) {
+      const castCenterX = n.castSide === 'left' ? n.x - (compact ? 140 : 148) : n.x + (compact ? 140 : 148);
+      if (
+        Math.abs(x - castCenterX) < (compact ? 50 : 54) + Math.max(20, radius * 0.95) &&
+        Math.abs(y - n.y) < 48 + Math.max(16, radius * 0.8)
+      ) {
+        return false;
+      }
+    }
+    // Mobile `.node-tag` hangs directly below each node with bank-dependent X bias
+    if (compact) {
+      const tagLeft = n.bank === 'right' ? n.x - 62 : n.x - 82;
+      const tagRight = n.bank === 'right' ? n.x + 84 : n.x + 62;
+      const padX = Math.max(25, radius * 1.15);
+      const padY = Math.max(14, radius * 0.65);
+      if (
+        x >= tagLeft - padX &&
+        x <= tagRight + padX &&
+        y >= n.y + 16 - padY &&
+        y <= n.y + 94 + padY
+      ) {
+        return false;
+      }
+    }
+    // Protect vertical trail & obstacle corridor between consecutive nodes in the same unit
+    if (i + 1 < nodes.length) {
+      const next = nodes[i + 1]!;
+      const dySpan = next.y - n.y;
+      if (dySpan > 90 && dySpan < 340 && (n.unitIndex === undefined || n.unitIndex === next.unitIndex)) {
+        const obsX = width / 2 + Math.round(((n.x - width / 2) + (next.x - width / 2)) / 2);
+        const obsY = (n.y + next.y) / 2;
+        if (Math.abs(x - obsX) < 58 + radius * 0.48 && Math.abs(y - obsY) < 30 + radius * 0.52) {
+          return false;
+        }
+      }
+    }
+  }
+
+  // Protect centered `h2.unit-sep-pill` banners
+  for (const sep of seps) {
+    if (Math.abs(x - width / 2) < 154 + radius * 0.45 && Math.abs(y - sep.y) < 38 + radius * 0.5) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
 /** Places non-overlapping storybook trees, berry bushes, ferns, toadstools, grass texture patches, wildflowers, and butterflies. */
 export function buildJungleProps(
   nodes: readonly JungleNodeSpot[],
@@ -1286,6 +1408,864 @@ export function buildFireflies(nodes: readonly JungleNodeSpot[], width: number):
 }
 
 /**
+ * Builds Zone 2 («Этап 2. Тело и чувства» / `unit:slon-2`) natural landmarks and terrain props:
+ * sun-warmed granite kopje outcrops (primary landmark) with shady vegetation pockets,
+ * flat basking granite slabs, small termite mounds, cracked clay soil, and granite scree.
+ */
+export function buildSavannaZone2Props(params: {
+  unit2: JungleUnitBand;
+  nodes: readonly JungleNodeSpot[];
+  seps: readonly JungleSepSpot[];
+  crossings: readonly RiverCrossing[];
+  riverDense: readonly Point2D[];
+  riverHalfWidth: number;
+  width: number;
+  compact: boolean;
+}): BankProp[] {
+  const { unit2, nodes, seps, crossings, riverDense, riverHalfWidth, width, compact } = params;
+  const span = unit2.yEnd - unit2.yStart;
+  if (span < 120 || width <= 0) return [];
+
+  const zoneProps: BankProp[] = [];
+  const placedZone: Array<{ x: number; y: number; r: number; isKopje?: boolean }> = [];
+
+  const isGroundClear = (x: number, y: number, radius: number): boolean => {
+    if (x < 24 || x > width - 24) return false;
+    if (distanceToRiver(x, y, riverDense) < riverHalfWidth + radius * 0.7 + 8) return false;
+    for (const n of nodes) {
+      if (Math.hypot(x - n.x, y - n.y) < 46 + radius * 0.5) return false;
+      if (n.hasCast && n.castSide) {
+        const castCenterX = n.castSide === 'left' ? n.x - (compact ? 140 : 148) : n.x + (compact ? 140 : 148);
+        if (Math.abs(x - castCenterX) < 46 + radius * 0.5 && Math.abs(y - n.y) < 44 + radius * 0.5) {
+          return false;
+        }
+      }
+      if (compact && Math.abs(x - n.x) < 82 + radius * 0.5 && y >= n.y + 16 && y <= n.y + 94) {
+        return false;
+      }
+    }
+    for (const sep of seps) {
+      if (Math.abs(x - width / 2) < 150 && Math.abs(y - sep.y) < 34) return false;
+    }
+    for (const c of crossings) {
+      if (Math.hypot(x - c.x, y - c.y) < 40 + radius * 0.5) return false;
+    }
+    return true;
+  };
+
+  const tryPlaceZoneProp = (
+    prop: BankProp,
+    radius: number,
+    allowEdgeBleed = false,
+    parentKopjeIdx = -1,
+  ): boolean => {
+    if (!isZonePropClear(prop.x, prop.y, radius, nodes, seps, crossings, riverDense, riverHalfWidth, width, allowEdgeBleed)) {
+      return false;
+    }
+    for (let i = 0; i < placedZone.length; i++) {
+      const p = placedZone[i]!;
+      const minDist = i === parentKopjeIdx ? Math.max(24, radius + 12) : p.r + radius;
+      if (Math.hypot(prop.x - p.x, prop.y - p.y) < minDist) return false;
+    }
+    placedZone.push({ x: prop.x, y: prop.y, r: radius });
+    zoneProps.push({ ...prop, biome: 'savanna', zoneId: SAVANNA_ZONE2_ID });
+    return true;
+  };
+
+  // 1. Primary Landmarks: 3 sculpted granite kopje outcrops + shady pocket flora + talus cobbles
+  const kopjeRatios = span > 950 ? [0.21, 0.51, 0.80] : [0.28, 0.72];
+  const kopjeVariants = [2, 0, 1];
+  const kopjeAnchors: Array<{ x: number; y: number; onRight: boolean; scale: number; placedIdx: number }> = [];
+
+  kopjeRatios.forEach((ratio, ki) => {
+    const baseY = unit2.yStart + span * ratio;
+    const preferredRight = ki % 2 === 1;
+    const kopjeScale = compact ? r(0.9 + (ki % 2) * 0.08) : r(1.12 + (ki % 2) * 0.08);
+    const edgeInwardCenter = Math.round(28 * kopjeScale);
+    const edgeInwardToe = Math.round(54 * kopjeScale);
+    const dyAttempts = [0, -42, 42, -84, 84];
+    const sideAttempts = [preferredRight, !preferredRight];
+
+    let placedKopje = false;
+    for (const onRight of sideAttempts) {
+      if (placedKopje) break;
+      for (const dy of dyAttempts) {
+        const cy = r(clamp(baseY + dy, unit2.yStart + 108, unit2.yEnd - 96));
+        const innerCenterX = onRight ? width - edgeInwardCenter : edgeInwardCenter;
+        const innerToeX = onRight ? width - edgeInwardToe : edgeInwardToe;
+        const clearCenter = isZonePropClear(innerCenterX, cy, 24, nodes, seps, crossings, riverDense, riverHalfWidth, width, true);
+        const clearToe = isZonePropClear(innerToeX, cy, 13, nodes, seps, crossings, riverDense, riverHalfWidth, width, false);
+        const farFromOtherKopjes = placedZone.every((p) => Math.hypot(innerCenterX - p.x, cy - p.y) >= p.r + 34);
+        if (clearCenter && clearToe && farFromOtherKopjes) {
+          const anchorX = onRight ? width : 0;
+          const kopjePlacedIdx = placedZone.length;
+          placedZone.push({ x: innerCenterX, y: cy, r: compact ? 30 : 42, isKopje: true });
+          zoneProps.push({
+            kind: 'cliff',
+            x: anchorX,
+            y: cy,
+            scale: kopjeScale,
+            flip: onRight,
+            variant: kopjeVariants[ki % kopjeVariants.length]!,
+            biome: 'savanna',
+            zoneId: SAVANNA_ZONE2_ID,
+            zoneWeight: 1,
+          });
+          kopjeAnchors.push({ x: innerCenterX, y: cy, onRight, scale: kopjeScale, placedIdx: kopjePlacedIdx });
+
+          // Shady vegetation pocket hugging the lee skirt of the kopje
+          const pocketDir = onRight ? -1 : 1;
+          const bushX = r(clamp(anchorX + pocketDir * (compact ? 38 : 74), 22, width - 22));
+          const acaciaX = r(clamp(anchorX + pocketDir * (compact ? 34 : 82), 22, width - 22));
+          const shadeAttempts: Array<{ prop: BankProp; rad: number }> = [
+            {
+              prop: {
+                kind: ki % 2 === 0 ? 'scrubBush' : 'acacia',
+                x: ki % 2 === 0 ? bushX : acaciaX,
+                y: r(cy + (ki % 2 === 0 ? 38 : -36)),
+                scale: ki % 2 === 0 ? (compact ? 0.84 : 1.02) : (compact ? 0.68 : 0.86),
+                flip: onRight,
+                variant: ki % 3,
+                zoneWeight: 1,
+              },
+              rad: ki % 2 === 0 ? 12 : 14,
+            },
+            {
+              prop: {
+                kind: 'scrubBush',
+                x: bushX,
+                y: r(cy - 38),
+                scale: compact ? 0.78 : 0.96,
+                flip: !onRight,
+                variant: (ki + 1) % 3,
+                zoneWeight: 1,
+              },
+              rad: 11,
+            },
+            {
+              prop: {
+                kind: 'thornBush',
+                x: r(clamp(anchorX + pocketDir * (compact ? 32 : 64), 20, width - 20)),
+                y: r(cy + 40),
+                scale: compact ? 0.78 : 0.95,
+                flip: onRight,
+                zoneWeight: 1,
+              },
+              rad: 10,
+            },
+            {
+              prop: {
+                kind: 'thornBush',
+                x: r(clamp(anchorX + pocketDir * (compact ? 30 : 60), 20, width - 20)),
+                y: r(cy - 40),
+                scale: compact ? 0.76 : 0.92,
+                flip: !onRight,
+                zoneWeight: 1,
+              },
+              rad: 10,
+            },
+          ];
+          for (const attempt of shadeAttempts) {
+            if (tryPlaceZoneProp(attempt.prop, attempt.rad, true, kopjePlacedIdx)) break;
+          }
+
+          // Granite talus cobbles & dry savanna grass at kopje foot
+          const screeX = r(clamp(anchorX + pocketDir * (compact ? 50 : 90), 20, width - 20));
+          tryPlaceZoneProp(
+            {
+              kind: 'sandStone',
+              x: screeX,
+              y: r(cy + 20),
+              scale: compact ? 0.84 : 1.0,
+              flip: onRight,
+              variant: 1,
+              zoneWeight: 1,
+            },
+            8,
+            false,
+            kopjePlacedIdx,
+          );
+          tryPlaceZoneProp(
+            {
+              kind: 'dryGrass',
+              x: r(clamp(anchorX + pocketDir * (compact ? 30 : 58), 18, width - 18)),
+              y: r(cy + 42),
+              scale: compact ? 0.8 : 0.98,
+              flip: !onRight,
+              variant: ki % 3,
+              zoneWeight: 1,
+            },
+            7,
+            true,
+            kopjePlacedIdx,
+          );
+
+          placedKopje = true;
+          break;
+        }
+      }
+    }
+  });
+
+  // 2. Warm sun-baked rock slabs & basking lizard stones along clear outer terraces
+  const slabStep = compact ? 185 : 195;
+  for (let row = 0, sy = unit2.yStart + 62; sy <= unit2.yEnd - 44; row++, sy += slabStep) {
+    const w = zoneWeightAtY(sy, unit2, 110, 120);
+    if (w < 0.28) continue;
+    const trySides = row % 2 === 0 ? [1, -1] : [-1, 1];
+    let placedSlab = false;
+    for (const side of trySides) {
+      if (placedSlab) break;
+      const baseX = side > 0
+        ? width - (compact ? 36 + hash01(row * 17 + 2) * 26 : 64 + hash01(row * 17 + 2) * 68)
+        : (compact ? 36 + hash01(row * 17 + 1) * 26 : 64 + hash01(row * 17 + 1) * 68);
+      for (const dy of [0, -28, 28, 52]) {
+        const y = r(sy + dy);
+        const effW = zoneWeightAtY(y, unit2, 110, 120);
+        if (effW < 0.28) continue;
+        const isLizard = row % 3 === 1 && effW > 0.72;
+        if (
+          tryPlaceZoneProp(
+            {
+              kind: 'lizardRock',
+              x: r(baseX),
+              y,
+              scale: compact ? r(0.76 + effW * 0.14) : r(0.92 + effW * 0.14),
+              flip: side < 0,
+              variant: isLizard ? 0 : 1,
+              opacity: effW < 0.96 ? r(0.42 + effW * 0.58) : undefined,
+              zoneWeight: effW,
+            },
+            compact ? 17 : 22,
+          )
+        ) {
+          placedSlab = true;
+          break;
+        }
+      }
+    }
+  }
+
+  // 3. Small sculptural termite mounds nestled on dry flanking benches
+  const moundOffsets = span > 950 ? [0.34, 0.65, 0.87] : [0.44, 0.76];
+  moundOffsets.forEach((ratio, mi) => {
+    const baseY = unit2.yStart + span * ratio;
+    const prefRight = mi % 2 === 0;
+    for (const onRight of [prefRight, !prefRight]) {
+      let placedMound = false;
+      const mx = r(
+        onRight
+          ? width - (compact ? 38 + hash01(mi * 29 + 3) * 18 : 74 + hash01(mi * 29 + 3) * 44)
+          : (compact ? 38 + hash01(mi * 29 + 5) * 18 : 74 + hash01(mi * 29 + 5) * 44),
+      );
+      for (const dy of [0, -34, 34, -64, 64]) {
+        const my = r(clamp(baseY + dy, unit2.yStart + 92, unit2.yEnd - 78));
+        const effW = zoneWeightAtY(my, unit2, 110, 120);
+        if (effW < 0.45) continue;
+        if (
+          tryPlaceZoneProp(
+            {
+              kind: 'termiteMound',
+              x: mx,
+              y: my,
+              scale: compact ? r(0.66 + (mi % 2) * 0.08) : r(0.84 + (mi % 2) * 0.1),
+              flip: onRight,
+              variant: mi % 2,
+              opacity: effW < 0.96 ? r(0.45 + effW * 0.55) : undefined,
+              zoneWeight: effW,
+            },
+            compact ? 16 : 22,
+          )
+        ) {
+          placedMound = true;
+          break;
+        }
+      }
+      if (placedMound) break;
+    }
+  });
+
+  // 4. Dry cracked clay earth & warm mineral hollows tapering across 1->2 and 2->3 boundaries
+  const groundStep = compact ? 102 : 96;
+  for (let row = 0, gy = unit2.yStart - 18; gy <= unit2.yEnd + 96; row++, gy += groundStep) {
+    const w = zoneWeightAtY(gy, unit2, 110, 120);
+    if (w < 0.12) continue;
+    const lx = r(compact ? 44 + hash01(row * 19 + 1) * 58 : 96 + hash01(row * 19 + 1) * 140);
+    const rx = r(width - (compact ? 44 + hash01(row * 19 + 2) * 58 : 96 + hash01(row * 19 + 2) * 140));
+    const effOp = r(clamp(0.32 + w * 0.68, 0.2, 1));
+
+    if (isGroundClear(lx, gy, 16)) {
+      zoneProps.push({
+        kind: row % 3 === 1 ? 'sandHollow' : 'crackedEarth',
+        x: lx,
+        y: r(gy),
+        scale: compact ? r(0.82 + hash01(row * 13) * 0.16) : 1.04,
+        flip: row % 2 === 1,
+        variant: row % 2,
+        biome: 'savanna',
+        opacity: effOp,
+        zoneId: SAVANNA_ZONE2_ID,
+        zoneWeight: w,
+      });
+    }
+    const ry = r(gy + 34);
+    const rw = zoneWeightAtY(ry, unit2, 110, 120);
+    if (rw >= 0.12 && isGroundClear(rx, ry, 16)) {
+      zoneProps.push({
+        kind: row % 3 === 0 ? 'sandHollow' : 'crackedEarth',
+        x: rx,
+        y: ry,
+        scale: compact ? r(0.82 + hash01(row * 17) * 0.16) : 1.04,
+        flip: row % 2 === 0,
+        variant: (row + 1) % 2,
+        biome: 'savanna',
+        opacity: r(clamp(0.32 + rw * 0.68, 0.2, 1)),
+        zoneId: SAVANNA_ZONE2_ID,
+        zoneWeight: rw,
+      });
+    }
+  }
+
+  // 5. Gentle transitional granite cobbles & dry grass tufts at 1->2 entry and 2->3 exit
+  const transAnchors = [
+    { y: unit2.yStart + 28, onRight: false, kind: 'sandStone' as const, v: 1 },
+    { y: unit2.yStart + 58, onRight: true, kind: 'dryGrass' as const, v: 0 },
+    { y: unit2.yEnd - 48, onRight: false, kind: 'sandStone' as const, v: 1 },
+    { y: unit2.yEnd + 24, onRight: true, kind: 'dryGrass' as const, v: 1 },
+    { y: unit2.yEnd + 62, onRight: false, kind: 'sandStone' as const, v: 0 },
+  ];
+  transAnchors.forEach((ta, idx) => {
+    const w = zoneWeightAtY(ta.y, unit2, 110, 120);
+    if (w < 0.15) return;
+    const tx = r(ta.onRight ? width - (compact ? 42 + idx * 4 : 84) : (compact ? 42 + idx * 4 : 84));
+    tryPlaceZoneProp(
+      {
+        kind: ta.kind,
+        x: tx,
+        y: r(ta.y),
+        scale: compact ? 0.8 : 0.96,
+        flip: ta.onRight,
+        variant: ta.v,
+        opacity: r(clamp(0.28 + w * 0.68, 0.2, 0.95)),
+        zoneWeight: w,
+      },
+      9,
+    );
+  });
+
+  // 6. Scatter subtle granite scree around kopjes & ensure shady vegetation pockets exist in clear bays
+  kopjeAnchors.forEach((ka, ki) => {
+    const dir = ka.onRight ? -1 : 1;
+    const gx = r(clamp(ka.x + dir * (compact ? 26 : 42), 20, width - 20));
+    tryPlaceZoneProp(
+      {
+        kind: 'sandStone',
+        x: gx,
+        y: r(ka.y - 30),
+        scale: compact ? 0.76 : 0.92,
+        flip: !ka.onRight,
+        variant: 1,
+        zoneWeight: 1,
+      },
+      8,
+      false,
+      ka.placedIdx,
+    );
+    if (ki % 2 === 0) {
+      tryPlaceZoneProp(
+        {
+          kind: 'dryGrass',
+          x: r(clamp(ka.x + dir * (compact ? 30 : 48), 20, width - 20)),
+          y: r(ka.y + 30),
+          scale: compact ? 0.8 : 0.95,
+          flip: ka.onRight,
+          variant: 2,
+          zoneWeight: 1,
+        },
+        7,
+        false,
+        ka.placedIdx,
+      );
+    }
+  });
+
+  const shadyCount = zoneProps.filter(
+    (p) => p.kind === 'scrubBush' || p.kind === 'acacia' || p.kind === 'thornBush',
+  ).length;
+  if (shadyCount < 2) {
+    const pocketRatios = [0.24, 0.56, 0.82];
+    for (let pi = 0; pi < pocketRatios.length; pi++) {
+      const baseY = unit2.yStart + span * pocketRatios[pi]!;
+      const prefRight = pi % 2 === 0;
+      let placed = false;
+      for (const onRight of [prefRight, !prefRight]) {
+        if (placed) break;
+        const px = r(onRight ? width - (compact ? 26 : 56) : (compact ? 26 : 56));
+        for (const dy of [0, -32, 32, -62, 62]) {
+          const py = r(clamp(baseY + dy, unit2.yStart + 92, unit2.yEnd - 72));
+          if (
+            tryPlaceZoneProp(
+              {
+                kind: pi % 2 === 0 ? 'scrubBush' : 'thornBush',
+                x: px,
+                y: py,
+                scale: compact ? 0.8 : 0.96,
+                flip: onRight,
+                variant: pi % 3,
+                zoneWeight: zoneWeightAtY(py, unit2, 110, 120),
+              },
+              10,
+              true,
+            )
+          ) {
+            placed = true;
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  return zoneProps;
+}
+
+/**
+ * Builds Zone 3 («Этап 3. Питание и работа организма» / `unit:slon-3`) natural lowland terrain props:
+ * a gradual transition from Zone 2's rocky kopje soil into a humid riverine lowland,
+ * 1–2 small natural salt licks with mineral depressions near the existing river (no separate water bodies),
+ * 1–2 characteristic small termite mounds near clear bank rises, sedge clumps, moist grass tufts,
+ * soft damp earth patches, and sparse riverside shrubs tapering smoothly into Unit 4.
+ */
+export function buildSavannaZone3Props(params: {
+  unit3: JungleUnitBand;
+  nodes: readonly JungleNodeSpot[];
+  seps: readonly JungleSepSpot[];
+  crossings: readonly RiverCrossing[];
+  riverDense: readonly Point2D[];
+  riverHalfWidth: number;
+  width: number;
+  compact: boolean;
+}): BankProp[] {
+  const { unit3, nodes, seps, crossings, riverDense, riverHalfWidth, width, compact } = params;
+  const span = unit3.yEnd - unit3.yStart;
+  if (span < 120 || width <= 0) return [];
+
+  const zoneProps: BankProp[] = [];
+  const placedZone: Array<{ x: number; y: number; r: number }> = [];
+
+  const isGroundClear = (x: number, y: number, radius: number): boolean => {
+    if (x < 20 || x > width - 20) return false;
+    if (distanceToRiver(x, y, riverDense) < riverHalfWidth + radius * 0.72 + 7) return false;
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i]!;
+      if (Math.hypot(x - n.x, y - n.y) < 46 + radius * 0.55) return false;
+      if (n.hasCast && n.castSide) {
+        const castCenterX = n.castSide === 'left' ? n.x - (compact ? 140 : 148) : n.x + (compact ? 140 : 148);
+        if (Math.abs(x - castCenterX) < (compact ? 50 : 54) + radius * 0.55 && Math.abs(y - n.y) < 48 + radius * 0.55) {
+          return false;
+        }
+      }
+      if (compact) {
+        const tagLeft = n.bank === 'right' ? n.x - 62 : n.x - 82;
+        const tagRight = n.bank === 'right' ? n.x + 84 : n.x + 62;
+        const padX = Math.max(20, radius * 1.1);
+        const padY = Math.max(14, radius * 0.65);
+        if (x >= tagLeft - padX && x <= tagRight + padX && y >= n.y + 16 - padY && y <= n.y + 94 + padY) {
+          return false;
+        }
+      }
+      if (i + 1 < nodes.length) {
+        const next = nodes[i + 1]!;
+        const dySpan = next.y - n.y;
+        if (dySpan > 90 && dySpan < 340 && (n.unitIndex === undefined || n.unitIndex === next.unitIndex)) {
+          const obsX = width / 2 + Math.round(((n.x - width / 2) + (next.x - width / 2)) / 2);
+          const obsY = (n.y + next.y) / 2;
+          if (Math.abs(x - obsX) < 56 + radius * 0.45 && Math.abs(y - obsY) < 28 + radius * 0.45) {
+            return false;
+          }
+        }
+      }
+    }
+    for (const sep of seps) {
+      if (Math.abs(x - width / 2) < 152 && Math.abs(y - sep.y) < 36) return false;
+    }
+    for (const c of crossings) {
+      if (Math.hypot(x - c.x, y - c.y) < 40 + radius * 0.5) return false;
+    }
+    return true;
+  };
+
+  const tryPlaceZoneProp = (
+    prop: BankProp,
+    radius: number,
+    allowEdgeBleed = false,
+    minRiverExtra = 7,
+  ): boolean => {
+    if (!isZonePropClear(prop.x, prop.y, radius, nodes, seps, crossings, riverDense, riverHalfWidth, width, allowEdgeBleed)) {
+      return false;
+    }
+    if (distanceToRiver(prop.x, prop.y, riverDense) < riverHalfWidth + radius * 0.72 + minRiverExtra) {
+      return false;
+    }
+    for (const p of placedZone) {
+      if (Math.hypot(prop.x - p.x, prop.y - p.y) < p.r + radius) return false;
+    }
+    placedZone.push({ x: prop.x, y: prop.y, r: radius });
+    zoneProps.push({ ...prop, biome: 'savanna', zoneId: SAVANNA_ZONE3_ID });
+    return true;
+  };
+
+  // 1. Small natural salt lick (солончак) with mineral depressions near the existing river (strictly terrestrial)
+  const saltAnchors: Array<{ x: number; y: number; side: -1 | 1 }> = [];
+  const saltSpecs: Array<{ ratios: number[]; variant: number; scale: number; prefSide: -1 | 1 }> = [
+    { ratios: [0.33, 0.25, 0.41, 0.52, 0.20], variant: 0, scale: compact ? 0.86 : 1.02, prefSide: -1 },
+    { ratios: [0.64, 0.57, 0.72, 0.47], variant: 1, scale: compact ? 0.78 : 0.92, prefSide: 1 },
+  ];
+
+  saltSpecs.forEach((spec, si) => {
+    let placedSalt = false;
+    for (const ratio of spec.ratios) {
+      if (placedSalt) break;
+      const baseY = clamp(unit3.yStart + span * ratio, unit3.yStart + 92, unit3.yEnd - 96);
+      for (const dy of [0, -24, 24, -46, 46]) {
+        if (placedSalt) break;
+        const sy = r(clamp(baseY + dy, unit3.yStart + 82, unit3.yEnd - 86));
+        const effW = zoneWeightAtY(sy, unit3, 120, 120);
+        if (effW < 0.45) continue;
+        const riverX = sampleRiverXAtY(riverDense, sy, width / 2);
+        const sideOrder: Array<-1 | 1> = [spec.prefSide, (spec.prefSide * -1) as -1 | 1];
+        for (const side of sideOrder) {
+          if (placedSalt) break;
+          const bankOffsets = compact ? [28, 34, 41, 48] : [36, 46, 58, 70];
+          for (const distFromEdge of bankOffsets) {
+            const sx = r(riverX + side * (riverHalfWidth + distFromEdge));
+            if (sx < (compact ? 28 : 42) || sx > width - (compact ? 28 : 42)) continue;
+            if (
+              tryPlaceZoneProp(
+                {
+                  kind: 'saltLick',
+                  x: sx,
+                  y: sy,
+                  scale: spec.scale,
+                  flip: side > 0,
+                  variant: spec.variant,
+                  opacity: effW < 0.96 ? r(0.45 + effW * 0.55) : undefined,
+                  zoneWeight: effW,
+                },
+                compact ? 16 : 20,
+                false,
+                compact ? 12 : 14,
+              )
+            ) {
+              saltAnchors.push({ x: sx, y: sy, side });
+              placedSalt = true;
+              break;
+            }
+          }
+        }
+      }
+    }
+    // Guarantee primary salt lick finds a clear riverside bay even on dense sections
+    if (si === 0 && !placedSalt) {
+      for (let t = 0.18; t <= 0.84 && !placedSalt; t += 0.04) {
+        const sy = r(unit3.yStart + span * t);
+        const riverX = sampleRiverXAtY(riverDense, sy, width / 2);
+        for (const side of [-1, 1] as const) {
+          for (const distFromEdge of compact ? [28, 38, 48, 58] : [38, 52, 68, 84]) {
+            const sx = r(riverX + side * (riverHalfWidth + distFromEdge));
+            if (sx < 26 || sx > width - 26) continue;
+            const effW = zoneWeightAtY(sy, unit3, 120, 120);
+            if (
+              effW >= 0.3 &&
+              tryPlaceZoneProp(
+                {
+                  kind: 'saltLick',
+                  x: sx,
+                  y: sy,
+                  scale: compact ? 0.84 : 1.0,
+                  flip: side > 0,
+                  variant: 0,
+                  zoneWeight: effW,
+                },
+                compact ? 15 : 19,
+                false,
+                10,
+              )
+            ) {
+              saltAnchors.push({ x: sx, y: sy, side });
+              placedSalt = true;
+              break;
+            }
+          }
+          if (placedSalt) break;
+        }
+      }
+    }
+  });
+
+  // 2. Characteristic termite mounds: strictly 1–2 small natural mounds near clear bank rises
+  const moundCandidates = [0.46, 0.74, 0.28, 0.60, 0.84];
+  let moundsPlaced = 0;
+  for (let mi = 0; mi < moundCandidates.length && moundsPlaced < 2; mi++) {
+    const ratio = moundCandidates[mi]!;
+    const baseY = unit3.yStart + span * ratio;
+    const prefRight = moundsPlaced % 2 === 0;
+    let placedMound = false;
+    for (const onRight of [prefRight, !prefRight]) {
+      if (placedMound) break;
+      for (const dy of [0, -32, 32, -62, 62]) {
+        if (placedMound) break;
+        const my = r(clamp(baseY + dy, unit3.yStart + 92, unit3.yEnd - 82));
+        const effW = zoneWeightAtY(my, unit3, 120, 120);
+        if (effW < 0.45) continue;
+        const riverX = sampleRiverXAtY(riverDense, my, width / 2);
+        const side = onRight ? 1 : -1;
+        const xCandidates = compact
+          ? [
+              r(clamp(riverX + side * (riverHalfWidth + 46 + hash01(mi * 31 + 3) * 18), 52, width - 52)),
+              r(onRight ? width - (52 + hash01(mi * 29 + 3) * 18) : 52 + hash01(mi * 29 + 5) * 18),
+            ]
+          : [
+              r(clamp(riverX + side * (riverHalfWidth + 72 + hash01(mi * 31 + 3) * 34), 76, width - 76)),
+              r(onRight ? width - (78 + hash01(mi * 29 + 3) * 40) : 78 + hash01(mi * 29 + 5) * 40),
+            ];
+        for (const mx of xCandidates) {
+          if (
+            tryPlaceZoneProp(
+              {
+                kind: 'termiteMound',
+                x: mx,
+                y: my,
+                scale: compact ? r(0.64 + moundsPlaced * 0.06) : r(0.78 + moundsPlaced * 0.08),
+                flip: onRight,
+                variant: moundsPlaced % 2,
+                opacity: effW < 0.96 ? r(0.45 + effW * 0.55) : undefined,
+                zoneWeight: effW,
+              },
+              compact ? 15 : 20,
+            )
+          ) {
+            moundsPlaced++;
+            placedMound = true;
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  // 3. Sedge clumps (осока) framing the riverbank & outer shoulder of the salt lick
+  saltAnchors.forEach((sa, si) => {
+    const outerDir = sa.side;
+    const offsets = [
+      { dx: outerDir * (compact ? 24 : 30), dy: -11, v: 0, sc: compact ? 0.82 : 0.96 },
+      { dx: outerDir * (compact ? 22 : 28), dy: 14, v: 1, sc: compact ? 0.76 : 0.9 },
+    ];
+    offsets.forEach((o, oi) => {
+      const sx = r(clamp(sa.x + o.dx, 18, width - 18));
+      const sy = r(sa.y + o.dy);
+      const effW = zoneWeightAtY(sy, unit3, 120, 120);
+      if (effW < 0.25) return;
+      if (
+        isZonePropClear(sx, sy, 8, nodes, seps, crossings, riverDense, riverHalfWidth, width, false) &&
+        distanceToRiver(sx, sy, riverDense) >= riverHalfWidth + 13
+      ) {
+        zoneProps.push({
+          kind: 'sedgeClump',
+          x: sx,
+          y: sy,
+          scale: o.sc,
+          flip: (si + oi) % 2 === 1,
+          variant: o.v,
+          biome: 'savanna',
+          opacity: effW < 0.96 ? r(0.4 + effW * 0.6) : undefined,
+          zoneId: SAVANNA_ZONE3_ID,
+          zoneWeight: effW,
+        });
+      }
+    });
+  });
+
+  const sedgeStep = compact ? 150 : 145;
+  for (let row = 0, sy = unit3.yStart + 58; sy <= unit3.yEnd - 30; row++, sy += sedgeStep) {
+    const w = zoneWeightAtY(sy, unit3, 120, 120);
+    if (w < 0.26) continue;
+    const prefSide = row % 2 === 0 ? -1 : 1;
+    let placedSedge = false;
+    for (const side of [prefSide, -prefSide]) {
+      if (placedSedge) break;
+      for (const dy of [0, -24, 24]) {
+        const cy = r(sy + dy);
+        const effW = zoneWeightAtY(cy, unit3, 120, 120);
+        if (effW < 0.26) continue;
+        const riverX = sampleRiverXAtY(riverDense, cy, width / 2);
+        const cx = r(riverX + side * (riverHalfWidth + (compact ? 18 + hash01(row * 17) * 10 : 24 + hash01(row * 17) * 14)));
+        if (
+          tryPlaceZoneProp(
+            {
+              kind: 'sedgeClump',
+              x: cx,
+              y: cy,
+              scale: compact ? r(0.78 + hash01(row * 11) * 0.14) : r(0.92 + hash01(row * 11) * 0.16),
+              flip: side > 0,
+              variant: row % 2,
+              opacity: effW < 0.96 ? r(0.38 + effW * 0.62) : undefined,
+              zoneWeight: effW,
+            },
+            9,
+            false,
+            5,
+          )
+        ) {
+          placedSedge = true;
+          break;
+        }
+      }
+    }
+  }
+
+  // 4. Moist lowland grass tufts & sparse riverside vegetation
+  const grassStep = compact ? 132 : 128;
+  for (let row = 0, gy = unit3.yStart + 24; gy <= unit3.yEnd + 74; row++, gy += grassStep) {
+    const w = zoneWeightAtY(gy, unit3, 120, 120);
+    if (w < 0.2) continue;
+    const onRight = row % 2 === 1;
+    for (const sideFlag of [onRight, !onRight]) {
+      const gx = r(
+        sideFlag
+          ? width - (compact ? 32 + hash01(row * 23 + 1) * 34 : 68 + hash01(row * 23 + 1) * 76)
+          : (compact ? 32 + hash01(row * 23 + 2) * 34 : 68 + hash01(row * 23 + 2) * 76),
+      );
+      if (
+        tryPlaceZoneProp(
+          {
+            kind: 'moistGrass',
+            x: gx,
+            y: r(gy),
+            scale: compact ? r(0.78 + w * 0.14) : r(0.94 + w * 0.14),
+            flip: sideFlag,
+            variant: row % 3,
+            opacity: w < 0.96 ? r(0.32 + w * 0.66) : undefined,
+            zoneWeight: w,
+          },
+          8,
+        )
+      ) {
+        break;
+      }
+    }
+  }
+
+  // Sparse low riverside bushes (subtle, airy spacing in outer clear bays)
+  const bushRatios = [0.24, 0.56, 0.80];
+  let bushesPlaced = 0;
+  for (let bi = 0; bi < bushRatios.length && bushesPlaced < 3; bi++) {
+    const baseY = unit3.yStart + span * bushRatios[bi]!;
+    const prefRight = bi % 2 === 1;
+    let placedBush = false;
+    for (const onRight of [prefRight, !prefRight]) {
+      if (placedBush) break;
+      const bx = r(onRight ? width - (compact ? 24 : 54) : (compact ? 24 : 54));
+      for (const dy of [0, -34, 34]) {
+        const by = r(clamp(baseY + dy, unit3.yStart + 76, unit3.yEnd - 54));
+        const effW = zoneWeightAtY(by, unit3, 120, 120);
+        if (effW < 0.45) continue;
+        if (
+          tryPlaceZoneProp(
+            {
+              kind: bi % 2 === 0 ? 'scrubBush' : 'thornBush',
+              x: bx,
+              y: by,
+              scale: compact ? 0.72 : 0.9,
+              flip: onRight,
+              variant: bi % 3,
+              opacity: effW < 0.96 ? r(0.42 + effW * 0.58) : undefined,
+              zoneWeight: effW,
+            },
+            10,
+            true,
+          )
+        ) {
+          bushesPlaced++;
+          placedBush = true;
+          break;
+        }
+      }
+    }
+  }
+
+  // 5. Soft damp alluvial earth patches & gentle 2->3 and 3->4 transitional scatter
+  const groundStep = compact ? 98 : 94;
+  for (let row = 0, gy = unit3.yStart - 16; gy <= unit3.yEnd + 96; row++, gy += groundStep) {
+    const w = zoneWeightAtY(gy, unit3, 120, 120);
+    if (w < 0.14) continue;
+    const lx = r(compact ? 42 + hash01(row * 19 + 7) * 56 : 94 + hash01(row * 19 + 7) * 136);
+    const rx = r(width - (compact ? 42 + hash01(row * 19 + 9) * 56 : 94 + hash01(row * 19 + 9) * 136));
+    const effOp = r(clamp(0.28 + w * 0.68, 0.2, 0.95));
+
+    if (isGroundClear(lx, gy, 15)) {
+      zoneProps.push({
+        kind: 'softEarth',
+        x: lx,
+        y: r(gy),
+        scale: compact ? r(0.84 + hash01(row * 13) * 0.16) : 1.04,
+        flip: row % 2 === 1,
+        variant: row % 2,
+        biome: 'savanna',
+        opacity: effOp,
+        zoneId: SAVANNA_ZONE3_ID,
+        zoneWeight: w,
+      });
+    }
+    const ry = r(gy + 32);
+    const rw = zoneWeightAtY(ry, unit3, 120, 120);
+    if (rw >= 0.14 && isGroundClear(rx, ry, 15)) {
+      zoneProps.push({
+        kind: 'softEarth',
+        x: rx,
+        y: ry,
+        scale: compact ? r(0.84 + hash01(row * 17) * 0.16) : 1.04,
+        flip: row % 2 === 0,
+        variant: (row + 1) % 2,
+        biome: 'savanna',
+        opacity: r(clamp(0.28 + rw * 0.68, 0.2, 0.95)),
+        zoneId: SAVANNA_ZONE3_ID,
+        zoneWeight: rw,
+      });
+    }
+  }
+
+  // Soft 2->3 and 3->4 boundary tufts/pebbles for seamless visual continuity
+  const transAnchors: Array<{ y: number; onRight: boolean; kind: BankPropKind; v: number }> = [
+    { y: unit3.yStart + 26, onRight: true, kind: 'sandStone', v: 0 },
+    { y: unit3.yStart + 58, onRight: false, kind: 'moistGrass', v: 1 },
+    { y: unit3.yEnd - 24, onRight: false, kind: 'moistGrass', v: 2 },
+    { y: unit3.yEnd + 28, onRight: true, kind: 'moistGrass', v: 0 },
+    { y: unit3.yEnd + 66, onRight: false, kind: 'dryGrass', v: 1 },
+  ];
+  transAnchors.forEach((ta, idx) => {
+    const w = zoneWeightAtY(ta.y, unit3, 120, 120);
+    if (w < 0.14) return;
+    const tx = r(ta.onRight ? width - (compact ? 42 + idx * 4 : 84) : (compact ? 42 + idx * 4 : 84));
+    tryPlaceZoneProp(
+      {
+        kind: ta.kind,
+        x: tx,
+        y: r(ta.y),
+        scale: compact ? 0.78 : 0.94,
+        flip: ta.onRight,
+        variant: ta.v,
+        opacity: r(clamp(0.26 + w * 0.66, 0.18, 0.9)),
+        zoneWeight: w,
+      },
+      8,
+    );
+  });
+
+  return zoneProps;
+}
+
+/**
  * Places sunlit Savanna & Sands biome props cleanly away from node circles, labels,
  * cast elephants, stone fords, and the winding creek: terracotta canyon bluffs along edges,
  * umbrella acacias, bulbous baobabs, basking lizard rocks, golden dry grass tufts,
@@ -1297,6 +2277,7 @@ export function buildSavannaProps(
   seps: readonly JungleSepSpot[],
   width: number,
   height = 0,
+  units?: readonly JungleUnitBand[],
 ): BankProp[] {
   if (!nodes.length || width <= 0) return [];
   const compact = width <= 520;
@@ -1362,7 +2343,7 @@ export function buildSavannaProps(
 
   // 2. Terracotta mesa cliffs anchoring outer left & right margins (placed first so trees never overlap cliffs)
   const cliffStep = compact ? 198 : 184;
-  for (let row = 0, y = 46; y < maxY - 40; row++, y += cliffStep) {
+  for (let row = 0, y = 132; y < maxY - 40; row++, y += cliffStep) {
     const onRight = row % 2 === 0;
     const cx = onRight ? width : 0;
     const cy = r(y + (hash01(row * 17 + 3) - 0.5) * 26);
@@ -1433,69 +2414,113 @@ export function buildSavannaProps(
     }
   });
 
-  // 3. Alternating Acacia & Baobab silhouette rhythm framing both savanna flats
+  // 3. Organic groves of varied Acacias & Baobabs framing both savanna flats (non-periodic rhythm)
   const treeStep = compact ? 156 : 142;
-  for (let row = 0, y = 52; y < maxY - 34; row++, y += treeStep) {
-    const jitterL = (hash01(row * 13 + 1) - 0.5) * 22;
-    const jitterR = (hash01(row * 13 + 2) - 0.5) * 22;
-    const leftX = compact ? 28 + hash01(row * 11 + 5) * 24 : 52 + hash01(row * 11 + 5) * 62;
-    const rightX = width - (compact ? 28 + hash01(row * 11 + 6) * 24 : 52 + hash01(row * 11 + 6) * 62);
-    const treeScale = compact ? 0.94 : 1.24;
+  let lastTreeKindL: 'acacia' | 'baobab' | '' = '';
+  let lastTreeKindR: 'acacia' | 'baobab' | '' = '';
+  let lastTreeVar = -1;
+  for (let row = 0, y = 138; y < maxY - 34; row++, y += treeStep) {
+    const hL = hash01(row * 31 + 11);
+    const hR = hash01(row * 37 + 19);
+    const hS1 = hash01(row * 41 + 3);
+    const hS2 = hash01(row * 43 + 7);
+    const jitterL = (hash01(row * 13 + 1) - 0.5) * 38;
+    const jitterR = (hash01(row * 13 + 2) - 0.5) * 38;
+    const leftX = compact ? 24 + hash01(row * 11 + 5) * 28 : 48 + hash01(row * 11 + 5) * 68;
+    const rightX = width - (compact ? 24 + hash01(row * 11 + 6) * 28 : 48 + hash01(row * 11 + 6) * 68);
+    const scaleL = r((compact ? 0.78 : 0.96) + hS1 * (compact ? 0.34 : 0.42));
+    const scaleR = r((compact ? 0.76 : 0.94) + hS2 * (compact ? 0.36 : 0.44));
+    const pickVar = (seed: number) => {
+      let vv = Math.floor(seed * 3) % 3;
+      if (vv === lastTreeVar) vv = (vv + 1) % 3;
+      lastTreeVar = vv;
+      return vv;
+    };
 
-    if (row % 2 === 0) {
-      tryPlace(
+    const kindL: 'acacia' | 'baobab' =
+      lastTreeKindL === 'baobab' ? 'acacia' : hL < 0.38 ? 'baobab' : 'acacia';
+    const kindR: 'acacia' | 'baobab' =
+      lastTreeKindR === 'baobab' ? 'acacia' : hR < 0.36 && kindL !== 'baobab' ? 'baobab' : 'acacia';
+
+    if (hL > 0.22) {
+      const ly = r(y + jitterL);
+      const placedL = tryPlace(
         {
-          kind: row % 4 === 0 ? 'acacia' : 'baobab',
+          kind: kindL,
           x: r(leftX),
-          y: r(y + jitterL),
-          scale: treeScale,
-          flip: false,
-          variant: row % 2,
+          y: ly,
+          scale: scaleL,
+          flip: hash01(row * 53 + 2) > 0.5,
+          variant: pickVar(hL),
         },
         compact ? 22 : 30,
         true,
         true,
       );
-      tryPlace(
-        {
-          kind: row % 4 === 0 ? 'baobab' : 'acacia',
-          x: r(rightX),
-          y: r(y + jitterR + 48),
-          scale: treeScale,
-          flip: true,
-          variant: (row + 1) % 2,
-        },
-        compact ? 22 : 30,
-        true,
-        true,
-      );
+      if (placedL) {
+        lastTreeKindL = kindL;
+        // Companion shrub/grass hugging the base for organic grove clustering
+        tryPlace(
+          {
+            kind: hS1 > 0.45 ? 'scrubBush' : 'dryGrass',
+            x: r(clamp(leftX + (hS2 > 0.5 ? 18 : -16), 14, width - 14)),
+            y: r(ly + 20),
+            scale: r((compact ? 0.68 : 0.85) + hS2 * 0.25),
+            flip: hS1 > 0.5,
+            variant: Math.floor(hS2 * 3) % 3,
+          },
+          compact ? 8 : 11,
+          true,
+          false,
+        );
+      }
     } else {
-      tryPlace(
-        {
-          kind: 'acacia',
-          x: r(rightX),
-          y: r(y + jitterR),
-          scale: treeScale,
-          flip: true,
-          variant: row % 2,
-        },
-        compact ? 22 : 30,
-        true,
-        true,
-      );
       tryPlace(
         {
           kind: 'scrubBush',
           x: r(leftX + (compact ? 6 : 22)),
-          y: r(y + jitterL + 28),
-          scale: compact ? 0.92 : 1.15,
-          flip: false,
-          variant: row % 2,
+          y: r(y + jitterL + 22),
+          scale: r((compact ? 0.82 : 1.02) + hS1 * 0.24),
+          flip: hS2 > 0.5,
+          variant: Math.floor(hL * 3) % 3,
         },
         compact ? 14 : 18,
         true,
         true,
       );
+    }
+
+    if (hR > 0.24) {
+      const ry = r(y + jitterR + (hR - 0.5) * 44);
+      const placedR = tryPlace(
+        {
+          kind: kindR,
+          x: r(rightX),
+          y: ry,
+          scale: scaleR,
+          flip: hash01(row * 59 + 4) > 0.45,
+          variant: pickVar(hR),
+        },
+        compact ? 22 : 30,
+        true,
+        true,
+      );
+      if (placedR) {
+        lastTreeKindR = kindR;
+        tryPlace(
+          {
+            kind: hS2 > 0.5 ? 'dryGrass' : 'scrubBush',
+            x: r(clamp(rightX + (hS1 > 0.5 ? -18 : 15), 14, width - 14)),
+            y: r(ry + 19),
+            scale: r((compact ? 0.66 : 0.82) + hS1 * 0.24),
+            flip: hS2 > 0.5,
+            variant: Math.floor(hS1 * 3) % 3,
+          },
+          compact ? 8 : 11,
+          true,
+          false,
+        );
+      }
     }
   }
 
@@ -1618,11 +2643,67 @@ export function buildSavannaProps(
     }
   });
 
+  // 5b. Scattered cathedral termite mounds & tall elephant grass tufts in open outer wings
+  const moundStep = compact ? 340 : 320;
+  for (let row = 0, y = 210; y < maxY - 120; row++, y += moundStep) {
+    const onLeft = row % 2 === 1;
+    const mx = onLeft
+      ? compact ? 34 + hash01(row * 23 + 3) * 18 : 74 + hash01(row * 23 + 3) * 48
+      : width - (compact ? 34 + hash01(row * 23 + 7) * 18 : 74 + hash01(row * 23 + 7) * 48);
+    tryPlace(
+      {
+        kind: 'termiteMound',
+        x: r(mx),
+        y: r(y + (hash01(row * 19 + 5) - 0.5) * 38),
+        scale: compact ? 0.86 : 1.05,
+        flip: !onLeft,
+        variant: row % 2,
+      },
+      compact ? 18 : 24,
+      true,
+      false,
+    );
+  }
+
   // 6. Anchor bottom-right corner with an African scrub bush / dry savanna grass (explicitly never cacti)
   const tailY = Math.max(80, maxY - 48);
   const brX = width - (compact ? 46 : 74);
   if (!tryPlace({ kind: 'scrubBush', x: r(brX), y: r(tailY), scale: compact ? 0.96 : 1.12, flip: true, variant: 0 }, 12)) {
     props.push({ kind: 'dryGrass', x: r(brX), y: r(tailY), scale: compact ? 0.95 : 1.1, variant: 0 });
+  }
+
+  // 7. Zone 2 («Тело и чувства» / `unit:slon-2`) cohesive kopje & rocky savanna landmarks
+  const unit2 = findUnitBand(units, SAVANNA_ZONE2_ID);
+  if (unit2) {
+    props.push(
+      ...buildSavannaZone2Props({
+        unit2,
+        nodes,
+        seps,
+        crossings,
+        riverDense,
+        riverHalfWidth,
+        width,
+        compact,
+      }),
+    );
+  }
+
+  // 8. Zone 3 («Питание и работа организма» / `unit:slon-3`) lowland salt lick, small termite mounds, sedge & soft earth
+  const unit3 = findUnitBand(units, SAVANNA_ZONE3_ID);
+  if (unit3) {
+    props.push(
+      ...buildSavannaZone3Props({
+        unit3,
+        nodes,
+        seps,
+        crossings,
+        riverDense,
+        riverHalfWidth,
+        width,
+        compact,
+      }),
+    );
   }
 
   return props;
@@ -1828,6 +2909,7 @@ export function buildRiverScene(params: {
   naturalHeadwater?: boolean;
   terminusY?: number;
   vitalityStops?: readonly { y: number; v: number }[];
+  units?: readonly JungleUnitBand[];
   nodes: readonly JungleNodeSpot[];
   seps: readonly JungleSepSpot[];
   width: number;
@@ -1844,6 +2926,7 @@ export function buildRiverScene(params: {
     naturalHeadwater = false,
     terminusY,
     vitalityStops,
+    units,
     nodes,
     seps,
     width,
@@ -1864,7 +2947,15 @@ export function buildRiverScene(params: {
       : undefined;
 
   const vitSig = vitalityStops?.map((s) => `${Math.round(s.y)}:${Math.round(s.v * 20)}`).join(',') ?? '';
-  const sig = `${biome}->${nextBiome ?? ''}:${effTransH}:${startAtCenter ? 1 : 0}${endAtCenter ? 1 : 0}:${useNaturalHead ? 1 : 0}:${effTermY ?? ''}:${vitSig}|${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.x ?? ''},${s.y},${s.crossingY ?? ''}`).join(';')}`;
+  const u2 = findUnitBand(units, SAVANNA_ZONE2_ID);
+  const u3 = findUnitBand(units, SAVANNA_ZONE3_ID);
+  const zoneSig = [
+    u2 ? `${SAVANNA_ZONE2_ID}:${Math.round(u2.yStart)}-${Math.round(u2.yEnd)}` : '',
+    u3 ? `${SAVANNA_ZONE3_ID}:${Math.round(u3.yStart)}-${Math.round(u3.yEnd)}` : '',
+  ]
+    .filter(Boolean)
+    .join('|');
+  const sig = `${biome}->${nextBiome ?? ''}:${effTransH}:${startAtCenter ? 1 : 0}${endAtCenter ? 1 : 0}:${useNaturalHead ? 1 : 0}:${effTermY ?? ''}:${vitSig}:${zoneSig}|${width}x${height}:${riverHalfWidth}|${nodes.map((n) => `${n.id}@${n.x},${n.y},${n.done ? 1 : 0}`).join(';')}|${seps.map((s) => `${s.id}@${s.x ?? ''},${s.y},${s.crossingY ?? ''}`).join(';')}`;
   const hit = riverSceneCache.get(courseSlug);
   if (hit && hit.key === sig) {
     return hit.scene;
@@ -1939,7 +3030,7 @@ export function buildRiverScene(params: {
     const fadeCutoff = transitionStartY + Math.round(effTransH * 0.42);
     const baseProps =
       biome === 'savanna'
-        ? buildSavannaProps(nodes, seps, width, fadeCutoff)
+        ? buildSavannaProps(nodes, seps, width, fadeCutoff, units)
         : buildJungleProps(nodes, seps, width, fadeCutoff);
     const fadedBase: BankProp[] = baseProps
       .filter((p) => p.y <= fadeCutoff)
@@ -1980,7 +3071,7 @@ export function buildRiverScene(params: {
   } else {
     props = (
       biome === 'savanna'
-        ? buildSavannaProps(nodes, seps, width, propHeightCap)
+        ? buildSavannaProps(nodes, seps, width, propHeightCap, units)
         : buildJungleProps(nodes, seps, width, propHeightCap)
     )
       .filter((p) => {
