@@ -903,7 +903,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .mpick-card[aria-disabled="true"]{opacity:.55;cursor:default}
 
 /* ── Персонажи-слоны на экране «Путь» ── */
-.unit{overflow-x:clip}
+.unit{overflow:visible}
 .cast-slot{position:absolute;top:44%;transform:translateY(-50%);pointer-events:none;z-index:1;transition:opacity .18s ease}
 .cast-slot.side-l{right:calc(100% + 20px)}
 .cast-slot.side-r{left:calc(100% + 20px)}

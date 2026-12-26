@@ -1,7 +1,26 @@
-/* Keep an open lesson popover above the following section separator.
-   Each unit is a stacking context; without this, a later unit can cover the
-   popover and intercept its buttons even though the popover has a high z-index. */
+/* Keep an open lesson or section-review popover unclipped and above the
+   following unit separator, section landmark, and band boundary.
+   In WebKit/iOS Safari, overflow-x: clip on .unit or its band wrapper also
+   clips vertical overflow of .pop right below the last node of a section. */
+.unit {
+  overflow: visible;
+}
+
+.pop {
+  max-width: calc(100vw - 28px);
+}
+
+.jungle-scene:has(.pop),
+.neutral-section-band:has(.pop) {
+  position: relative;
+  overflow: visible;
+  z-index: 10;
+}
+
 .jungle-scene .unit:has(.pop),
 .neutral-section-band .unit:has(.pop) {
-  z-index: 2;
+  position: relative;
+  overflow: visible;
+  z-index: 10;
 }
+

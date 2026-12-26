@@ -1,5 +1,7 @@
 /** Регресс для бага «Повторение раздела не открывается»: прохождение review
  *  пишет прогресс по ключу review:uX и не ломает порядок открытия уроков. */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { completeLesson, emptyProgress } from './store';
@@ -25,5 +27,14 @@ describe('review flow', () => {
     assert.equal(next, 'l1.1.2');
     assert.ok(open.has('l1.1.2'));
     assert.ok(open.has('l1.2.1'));
+  });
+
+  it('CSS правила не обрезают поповер «Повторение раздела» по границе .unit и поднимают его над разделителями', () => {
+    const siteCss = readFileSync(resolve(import.meta.dirname, 'site.css'), 'utf8');
+    const fixCss = readFileSync(resolve(import.meta.dirname, 'path-popover-fix.css'), 'utf8');
+    assert.equal(/\.unit\s*\{\s*overflow-x\s*:\s*clip/.test(siteCss), false);
+    assert.match(fixCss, /\.unit\s*\{[^}]*overflow:\s*visible/);
+    assert.match(fixCss, /\.jungle-scene:has\(\.pop\)[\s\S]*overflow:\s*visible/);
+    assert.match(fixCss, /\.jungle-scene \.unit:has\(\.pop\)[\s\S]*z-index:\s*10\b/);
   });
 });
