@@ -523,4 +523,11 @@ export const en: Record<Key, Msg> = {
   'world.openCourseLabel': 'Course: {title}',
   'world.allDone': 'The whole world is alive!',
   'world.lockedBadge': 'Locked',
+  'errorBoundary.sceneTitle': 'Map background failed to render',
+  'errorBoundary.pageTitle': 'Something went wrong while rendering this screen',
+  'errorBoundary.sceneSub': 'Lesson nodes remain interactive. You can retry the background or reload.',
+  'errorBoundary.pageSub': 'Try reloading the page. Diagnostic details are shown below.',
+  'errorBoundary.unknown': 'Unknown error',
+  'errorBoundary.retry': 'Retry',
+  'errorBoundary.reload': 'Reload',
 };

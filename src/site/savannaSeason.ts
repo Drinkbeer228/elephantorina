@@ -674,8 +674,10 @@ function isNearUiNode(
   for (let i = 0; i < nodes.length; i++) {
     const n = nodes[i]!;
     if (Math.hypot(x - n.x, y - n.y) < nodeR) return true;
-    // Keep away from `.node-tag` directly below the node disc
-    if (Math.abs(x - n.x) < (compact ? 64 : 74) && y >= n.y + 18 && y <= n.y + 92) return true;
+    // Keep away from `.node-tag` directly below the node disc (including 5-star row on mobile)
+    if (Math.abs(x - n.x) < (compact ? 84 : 74) && y >= n.y + 18 && y <= n.y + (compact ? 124 : 92)) return true;
+    // Keep away from the `"НАЧАТЬ"` bubble & Bolus sprout zone above mobile nodes
+    if (compact && Math.abs(x - n.x) < 68 && y >= n.y - 118 && y <= n.y - 24) return true;
   }
   for (let i = 0; i < crossings.length; i++) {
     const c = crossings[i]!;
@@ -718,7 +720,8 @@ export function computeSavannaSeasonFlora(input: {
   const centerX = width / 2;
   const clearance = riverHalfWidth + (compact ? 18 : 24);
   const edgePad = compact ? 14 : 22;
-  const spanY = Math.max(120, maxY - 92);
+  const minY = nodes.length > 0 ? Math.max(compact ? 164 : 108, Math.min(...nodes.map((n) => n.y)) - 34) : 76;
+  const spanY = Math.max(120, maxY - minY - 26);
   const count = compact ? 22 : 28;
 
   for (let i = 0; i < count * 2 && tufts.length < count; i++) {
@@ -732,7 +735,7 @@ export function computeSavannaSeasonFlora(input: {
         ? edgePad + r1 * Math.max(20, centerX - clearance - edgePad)
         : centerX + clearance + r1 * Math.max(20, width - edgePad - centerX - clearance),
     );
-    const y = round1(58 + ((i / (count * 2)) * 0.9 + 0.1 * r2) * spanY);
+    const y = round1(minY + ((i / (count * 2)) * 0.9 + 0.1 * r2) * spanY);
     if (y > maxY - 26) continue;
     if (isNearWater(x, y, riverPts, centerX, clearance)) continue;
     if (isNearUiNode(x, y, nodes, crossings, compact)) continue;
@@ -777,7 +780,7 @@ export function computeSavannaSeasonFlora(input: {
     const step = Math.max(1, Math.floor(riverPts.length / bankCount));
     for (let i = 0; i < riverPts.length && bankTufts.length < bankCount; i += step) {
       const pt = riverPts[i]!;
-      if (pt.y < 76 || pt.y > maxY - 24) continue;
+      if (pt.y < minY || pt.y > maxY - 24) continue;
       const side = i % 2 === 0 ? -1 : 1;
       const r1 = hash01(1401 + i * 19);
       const r2 = hash01(1401 + i * 19 + 5);

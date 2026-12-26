@@ -368,18 +368,23 @@ function isInBlockedUiZone(
     const other = allNodes[i]!;
     const minDist = other.id === node.id ? 37 + pad : 40 + pad;
     if (Math.hypot(x - other.x, y - other.y) < minDist) return true;
+    if (compact) {
+      // Keep tufts out of centered mobile `.node-tag` (including 5-star row below done nodes)
+      if (Math.abs(x - other.x) < 72 + pad && y > other.y + 34 - pad && y < other.y + 124 + pad) {
+        return true;
+      }
+      // Keep tufts out of the `"НАЧАТЬ"` bubble & Bolus sprout zone directly above each node
+      if (Math.abs(x - other.x) < 62 + pad && y > other.y - 118 - pad && y < other.y - 24 + pad) {
+        return true;
+      }
+    }
   }
 
   if (Math.abs(x - node.x) < (compact ? 32 : 36) + pad && y > node.y + 18 - pad && y < node.y + 52 + pad) {
     return true;
   }
 
-  if (compact) {
-    const labelCenterX = node.x + (node.bank === 'right' ? 24 : -24);
-    if (Math.abs(x - labelCenterX) < 76 + pad && y > node.y + 42 - pad && y < node.y + 92 + pad) {
-      return true;
-    }
-  } else {
+  if (!compact) {
     const tagOnRight = node.hasCast && node.castSide ? node.castSide === 'left' : node.bank === 'right';
     const dx = tagOnRight ? x - node.x : node.x - x;
     if (dx > 44 - pad && dx < 252 + pad && Math.abs(y - node.y) < 26 + pad) {

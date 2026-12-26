@@ -23,6 +23,12 @@ import {
   module1WaveOffset,
   SAVANNA_ZONE2_ID,
   SAVANNA_ZONE3_ID,
+  SAVANNA_ZONE4_ID,
+  SAVANNA_ZONE5_ID,
+  SAVANNA_ZONE6_ID,
+  SAVANNA_ZONE7_ID,
+  SAVANNA_ZONE8_ID,
+  SAVANNA_ZONE9_ID,
   savannaWaveOffset,
   splitCubicBezier,
   wrapUnitSignLines,
@@ -719,5 +725,795 @@ describe('jungleLayout', () => {
     });
     assert.ok(jungleScene);
     assert.equal(jungleScene.props.filter((p) => p.zoneId === SAVANNA_ZONE3_ID).length, 0);
+  });
+
+  it('places Zone 4 gathering groves (tree+bush clusters), shade anchors & riverside trail accents on 390px mobile without overlaps', () => {
+    clearRiverSceneCache();
+    const width = 390;
+    const midX = width / 2;
+    const mobOffset = (idx: number) => Math.round(savannaWaveOffset(idx) * 0.78);
+    // Simulate Unit 3 tail -> full 12-node Unit 4 (11 lessons + review) -> Unit 5 start at 390px mobile
+    const nodes: JungleNodeSpot[] = [];
+    for (let i = 0; i < 17; i++) {
+      const off = mobOffset(26 + i);
+      const unitIndex = i < 2 ? 2 : i < 14 ? 3 : 4;
+      nodes.push({
+        id: `z4n-${i}`,
+        x: midX + off,
+        y: 120 + i * 138,
+        bank: off >= 0 ? 'right' : 'left',
+        kind: i === 13 ? 'review' : 'lesson',
+        done: false,
+        hasCast: i === 3 || i === 8 || i === 12,
+        ...(i === 3 ? { castSide: 'left' as const } : i === 8 ? { castSide: 'right' as const } : i === 12 ? { castSide: 'left' as const } : {}),
+        unitIndex,
+      });
+    }
+    const seps = [
+      { id: SAVANNA_ZONE4_ID, y: 332, x: midX, hasCast: false },
+      { id: 'unit:slon-5', y: 1988, x: midX, hasCast: false },
+    ];
+    const units: JungleUnitBand[] = [
+      { id: SAVANNA_ZONE3_ID, yStart: 80, yEnd: 320, color: '#f59e0b' },
+      { id: SAVANNA_ZONE4_ID, yStart: 344, yEnd: 1976, color: '#ec4899' },
+      { id: 'unit:slon-5', yStart: 2000, yEnd: 2440, color: '#14b8a6' },
+    ];
+    const height = 2460;
+    const riverHalfWidth = 17;
+    const scene = buildRiverScene({
+      courseSlug: 'savanna-z4-mobile-test',
+      biome: 'savanna',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.ok(scene);
+
+    const z4 = scene.props.filter((p) => p.zoneId === SAVANNA_ZONE4_ID);
+    const trees = z4.filter((p) => p.kind === 'acacia' || p.kind === 'baobab');
+    const bushes = z4.filter((p) => p.kind === 'scrubBush' || p.kind === 'thornBush');
+    const trailTraces = z4.filter((p) => p.kind === 'sandHollow' || p.kind === 'softEarth');
+    const bankAccents = z4.filter((p) => p.kind === 'sandStone' || p.kind === 'dryGrass' || p.kind === 'moistGrass');
+
+    assert.ok(trees.length >= 2 && trees.length <= 4, `expected 2-4 gathering grove trees, got ${trees.length}`);
+    assert.ok(bushes.length >= 3, `expected companion bush clusters, got ${bushes.length}`);
+    assert.ok(trailTraces.length >= 5, `expected riverside trail & resting earth traces, got ${trailTraces.length}`);
+    assert.ok(bankAccents.length >= 4, `expected bank pebble/grass accents, got ${bankAccents.length}`);
+
+    // At least one tree has a companion bush clustered nearby (<= 55px)
+    const hasCluster = trees.some((t) =>
+      bushes.some((b) => Math.hypot(t.x - b.x, t.y - b.y) <= 55),
+    );
+    assert.equal(hasCluster, true, 'expected at least one tree+bush gathering cluster');
+
+    // Verify no overlapping with nodes, .cast-slot, mobile .node-tag, sep pills, crossings, or river water
+    for (const p of z4) {
+      assert.ok(p.y >= 316 && p.y <= 2100, `Zone 4 prop ${p.kind} leaked far outside Unit 4 at y=${p.y}`);
+      for (const n of nodes) {
+        assert.ok(Math.hypot(p.x - n.x, p.y - n.y) >= 44, `Zone 4 prop ${p.kind} overlapped node ${n.id}`);
+        if (n.hasCast && n.castSide) {
+          const castCenterX = n.castSide === 'left' ? n.x - 140 : n.x + 140;
+          const inCast = Math.abs(p.x - castCenterX) < 50 && Math.abs(p.y - n.y) < 48;
+          assert.equal(inCast, false, `Zone 4 prop ${p.kind} (${p.x},${p.y}) overlapped .cast-slot of ${n.id}`);
+        }
+        const tagLeft = n.bank === 'right' ? n.x - 62 : n.x - 82;
+        const tagRight = n.bank === 'right' ? n.x + 84 : n.x + 62;
+        const inTagBox = p.x >= tagLeft - 14 && p.x <= tagRight + 14 && p.y >= n.y + 12 && p.y <= n.y + 94;
+        assert.equal(inTagBox, false, `Zone 4 prop ${p.kind} (${p.x},${p.y}) overlapped mobile .node-tag of ${n.id}`);
+      }
+      for (const sep of seps) {
+        const inSepPill = Math.abs(p.x - width / 2) < 150 && Math.abs(p.y - sep.y) < 34;
+        assert.equal(inSepPill, false, `Zone 4 prop ${p.kind} overlapped sep pill ${sep.id}`);
+      }
+      for (const c of scene.crossings) {
+        assert.ok(Math.hypot(p.x - c.x, p.y - c.y) >= 38, `Zone 4 prop ${p.kind} overlapped crossing at (${c.x},${c.y})`);
+      }
+      let minRiverDist = Infinity;
+      for (const pt of scene.riverPts) {
+        const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+        if (d < minRiverDist) minRiverDist = d;
+      }
+      assert.ok(minRiverDist >= riverHalfWidth + 6, `Zone 4 prop ${p.kind} entered river channel (dist=${minRiverDist.toFixed(1)})`);
+    }
+
+    // Changing Unit 4 bounds invalidates buildRiverScene cache cleanly
+    const shiftedUnits = units.map((u) => (u.id === SAVANNA_ZONE4_ID ? { ...u, yEnd: u.yEnd + 40 } : u));
+    const shiftedScene = buildRiverScene({
+      courseSlug: 'savanna-z4-mobile-test',
+      biome: 'savanna',
+      units: shiftedUnits,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.notStrictEqual(shiftedScene, scene);
+
+    // Jungle biome never emits Savanna Zone 4 props
+    const jungleScene = buildRiverScene({
+      courseSlug: 'veterinary-z4-none',
+      biome: 'jungle',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth: 20,
+    });
+    assert.ok(jungleScene);
+    assert.equal(jungleScene.props.filter((p) => p.zoneId === SAVANNA_ZONE4_ID).length, 0);
+  });
+
+  it('builds Savanna Zone 5 (unit:slon-5) yellow-barked fever-tree grove & bush shelters cleanly on mobile 390px without overlaps', () => {
+    clearRiverSceneCache();
+    const width = 390;
+    const nodes: JungleNodeSpot[] = [
+      { id: 'lsn:slon-4-11', x: 138, y: 120, bank: 'left', unitIndex: 3 },
+      { id: 'rev:slon-4', x: 138, y: 260, bank: 'left', unitIndex: 3 },
+      { id: 'lsn:slon-5-1', x: 252, y: 452, bank: 'right', unitIndex: 4 },
+      { id: 'lsn:slon-5-2', x: 252, y: 604, bank: 'right', hasCast: true, castSide: 'left', unitIndex: 4 },
+      { id: 'lsn:slon-5-3', x: 252, y: 756, bank: 'right', unitIndex: 4 },
+      { id: 'lsn:slon-5-4', x: 138, y: 928, bank: 'left', unitIndex: 4 },
+      { id: 'lsn:slon-5-5', x: 138, y: 1080, bank: 'left', unitIndex: 4 },
+      { id: 'lsn:slon-5-6', x: 138, y: 1232, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 4 },
+      { id: 'lsn:slon-5-7', x: 252, y: 1404, bank: 'right', unitIndex: 4 },
+      { id: 'lsn:slon-5-8', x: 252, y: 1556, bank: 'right', unitIndex: 4 },
+      { id: 'lsn:slon-5-9', x: 252, y: 1708, bank: 'right', unitIndex: 4 },
+      { id: 'lsn:slon-5-10', x: 138, y: 1880, bank: 'left', unitIndex: 4 },
+      { id: 'rev:slon-5', x: 138, y: 2032, bank: 'left', unitIndex: 4 },
+      { id: 'lsn:slon-6-1', x: 252, y: 2224, bank: 'right', unitIndex: 5 },
+      { id: 'lsn:slon-6-2', x: 252, y: 2376, bank: 'right', unitIndex: 5 },
+    ];
+    const seps = [
+      { id: 'sep-5', x: 195, y: 356, crossingY: 394 },
+      { id: 'sep-6', x: 195, y: 2128, crossingY: 2166 },
+    ];
+    const units: JungleUnitBand[] = [
+      { id: SAVANNA_ZONE4_ID, yStart: 80, yEnd: 320, color: '#ec4899' },
+      { id: SAVANNA_ZONE5_ID, yStart: 344, yEnd: 2092, color: '#f97316' },
+      { id: 'unit:slon-6', yStart: 2116, yEnd: 2480, color: '#8b5cf6' },
+    ];
+    const height = 2500;
+    const riverHalfWidth = 17;
+    const scene = buildRiverScene({
+      courseSlug: 'savanna-z5-mobile-test',
+      biome: 'savanna',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.ok(scene);
+
+    const z5 = scene.props.filter((p) => p.zoneId === SAVANNA_ZONE5_ID);
+    const feverTrees = z5.filter((p) => p.kind === 'acacia' && (p.variant === 3 || p.variant === 4));
+    const bushes = z5.filter((p) => p.kind === 'scrubBush' || p.kind === 'thornBush');
+    const softGround = z5.filter((p) => p.kind === 'softEarth');
+    const bankAccents = z5.filter((p) => p.kind === 'sandStone' || p.kind === 'dryGrass' || p.kind === 'moistGrass');
+
+    assert.ok(feverTrees.length >= 2 && feverTrees.length <= 4, `expected 2-4 yellow-barked fever trees, got ${feverTrees.length}`);
+    assert.ok(bushes.length >= 4, `expected sheltering bush groups, got ${bushes.length}`);
+    assert.ok(softGround.length >= 4, `expected soft shelter earth pockets, got ${softGround.length}`);
+    assert.ok(bankAccents.length >= 4, `expected bank grass/pebble accents, got ${bankAccents.length}`);
+
+    // All fever trees stay cleanly inside 390px mobile viewport margins (no clipped trunks/canopies)
+    for (const t of feverTrees) {
+      assert.ok(t.x >= 46 && t.x <= width - 46, `fever tree at x=${t.x} too close to viewport edge`);
+    }
+
+    // At least one fever tree has a companion sheltering bush tucked beneath its canopy (<= 55px)
+    const hasUnderCanopyShelter = feverTrees.some((t) =>
+      bushes.some((b) => Math.hypot(t.x - b.x, t.y - b.y) <= 55),
+    );
+    assert.equal(hasUnderCanopyShelter, true, 'expected at least one fever tree + under-canopy bush shelter');
+
+    // Verify no overlapping with nodes, .cast-slot, mobile .node-tag, sep pills, crossings, or river water
+    for (const p of z5) {
+      assert.ok(p.y >= 316 && p.y <= 2220, `Zone 5 prop ${p.kind} leaked far outside Unit 5 at y=${p.y}`);
+      for (const n of nodes) {
+        assert.ok(Math.hypot(p.x - n.x, p.y - n.y) >= 44, `Zone 5 prop ${p.kind} overlapped node ${n.id}`);
+        if (n.hasCast && n.castSide) {
+          const castCenterX = n.castSide === 'left' ? n.x - 140 : n.x + 140;
+          const inCast = Math.abs(p.x - castCenterX) < 50 && Math.abs(p.y - n.y) < 48;
+          assert.equal(inCast, false, `Zone 5 prop ${p.kind} (${p.x},${p.y}) overlapped .cast-slot of ${n.id}`);
+        }
+        const tagLeft = n.bank === 'right' ? n.x - 62 : n.x - 82;
+        const tagRight = n.bank === 'right' ? n.x + 84 : n.x + 62;
+        const inTagBox = p.x >= tagLeft - 14 && p.x <= tagRight + 14 && p.y >= n.y + 12 && p.y <= n.y + 94;
+        assert.equal(inTagBox, false, `Zone 5 prop ${p.kind} (${p.x},${p.y}) overlapped mobile .node-tag of ${n.id}`);
+      }
+      for (const sep of seps) {
+        const inSepPill = Math.abs(p.x - width / 2) < 150 && Math.abs(p.y - sep.y) < 34;
+        assert.equal(inSepPill, false, `Zone 5 prop ${p.kind} overlapped sep pill ${sep.id}`);
+      }
+      for (const c of scene.crossings) {
+        assert.ok(Math.hypot(p.x - c.x, p.y - c.y) >= 38, `Zone 5 prop ${p.kind} overlapped crossing at (${c.x},${c.y})`);
+      }
+      let minRiverDist = Infinity;
+      for (const pt of scene.riverPts) {
+        const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+        if (d < minRiverDist) minRiverDist = d;
+      }
+      assert.ok(minRiverDist >= riverHalfWidth + 6, `Zone 5 prop ${p.kind} entered river channel (dist=${minRiverDist.toFixed(1)})`);
+    }
+
+    // Changing Unit 5 bounds invalidates buildRiverScene cache cleanly
+    const shiftedUnits = units.map((u) => (u.id === SAVANNA_ZONE5_ID ? { ...u, yEnd: u.yEnd + 40 } : u));
+    const shiftedScene = buildRiverScene({
+      courseSlug: 'savanna-z5-mobile-test',
+      biome: 'savanna',
+      units: shiftedUnits,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.notStrictEqual(shiftedScene, scene);
+
+    // Jungle biome never emits Savanna Zone 5 props
+    const jungleScene = buildRiverScene({
+      courseSlug: 'veterinary-z5-none',
+      biome: 'jungle',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth: 20,
+    });
+    assert.ok(jungleScene);
+    assert.equal(jungleScene.props.filter((p) => p.zoneId === SAVANNA_ZONE5_ID).length, 0);
+  });
+
+  it('builds Savanna Zone 6 (unit:slon-6) quiet clearing of old acacias, fallen branches/litter & calm stone waymarkers on mobile 390px without overlaps', () => {
+    clearRiverSceneCache();
+    const width = 390;
+    const nodes: JungleNodeSpot[] = [
+      { id: 'lsn:slon-5-10', x: 138, y: 120, bank: 'left', unitIndex: 4 },
+      { id: 'rev:slon-5', x: 138, y: 260, bank: 'left', unitIndex: 4 },
+      { id: 'lsn:slon-6-1', x: 252, y: 452, bank: 'right', unitIndex: 5 },
+      { id: 'lsn:slon-6-5', x: 252, y: 604, bank: 'right', hasCast: true, castSide: 'left', unitIndex: 5 },
+      { id: 'lsn:slon-6-2', x: 252, y: 756, bank: 'right', unitIndex: 5 },
+      { id: 'lsn:slon-6-3', x: 138, y: 928, bank: 'left', unitIndex: 5 },
+      { id: 'lsn:slon-6-4', x: 138, y: 1080, bank: 'left', unitIndex: 5 },
+      { id: 'lsn:slon-6-11', x: 138, y: 1232, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 5 },
+      { id: 'lsn:slon-6-12', x: 252, y: 1404, bank: 'right', unitIndex: 5 },
+      { id: 'lsn:slon-6-8', x: 252, y: 1556, bank: 'right', unitIndex: 5 },
+      { id: 'lsn:slon-6-9', x: 252, y: 1708, bank: 'right', unitIndex: 5 },
+      { id: 'lsn:slon-6-10', x: 138, y: 1880, bank: 'left', unitIndex: 5 },
+      { id: 'lsn:slon-6-13', x: 138, y: 2032, bank: 'left', unitIndex: 5 },
+      { id: 'lsn:slon-6-14', x: 138, y: 2184, bank: 'left', unitIndex: 5 },
+      { id: 'rev:slon-6', x: 252, y: 2356, bank: 'right', unitIndex: 5 },
+      { id: 'lsn:slon-7-1', x: 138, y: 2548, bank: 'left', unitIndex: 6 },
+      { id: 'lsn:slon-7-2', x: 138, y: 2700, bank: 'left', unitIndex: 6 },
+    ];
+    const seps = [
+      { id: 'sep-6', x: 195, y: 356, crossingY: 394 },
+      { id: 'sep-7', x: 195, y: 2452, crossingY: 2490 },
+    ];
+    const units: JungleUnitBand[] = [
+      { id: SAVANNA_ZONE5_ID, yStart: 80, yEnd: 320, color: '#f97316' },
+      { id: SAVANNA_ZONE6_ID, yStart: 344, yEnd: 2416, color: '#8b5cf6' },
+      { id: 'unit:slon-7', yStart: 2440, yEnd: 2800, color: '#14b8a6' },
+    ];
+    const height = 2820;
+    const riverHalfWidth = 17;
+    const scene = buildRiverScene({
+      courseSlug: 'savanna-z6-mobile-test',
+      biome: 'savanna',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.ok(scene);
+
+    const z6 = scene.props.filter((p) => p.zoneId === SAVANNA_ZONE6_ID);
+    const oldAcacias = z6.filter((p) => p.kind === 'acacia' && (p.variant === 5 || p.variant === 6));
+    const waymarkers = z6.filter((p) => p.kind === 'sandStone' && (p.variant === 2 || p.variant === 3));
+    const branchesAndLitter = z6.filter((p) => p.kind === 'sandHollow' && (p.variant === 3 || p.variant === 4));
+    const bankAccents = z6.filter((p) => p.kind === 'dryGrass' || p.kind === 'softEarth' || p.kind === 'sandStone');
+
+    assert.ok(oldAcacias.length >= 3 && oldAcacias.length <= 5, `expected 3-5 aged spreading acacias, got ${oldAcacias.length}`);
+    assert.ok(waymarkers.length >= 2 && waymarkers.length <= 5, `expected 2-5 calm stone waymarkers, got ${waymarkers.length}`);
+    assert.ok(branchesAndLitter.length >= 6, `expected fallen branches & leaf litter pockets, got ${branchesAndLitter.length}`);
+    assert.ok(bankAccents.length >= 6, `expected quiet clearing floor & grass accents, got ${bankAccents.length}`);
+
+    // All aged acacias stay cleanly inside 390px mobile viewport margins (zero edge clipping)
+    for (const t of oldAcacias) {
+      assert.ok(t.x >= 46 && t.x <= width - 46, `old acacia at x=${t.x} too close to viewport edge`);
+    }
+
+    // At least one old acacia has fallen branch / leaf litter resting underneath (<= 55px)
+    const hasUnderCanopyLitter = oldAcacias.some((t) =>
+      branchesAndLitter.some((b) => Math.hypot(t.x - b.x, t.y - b.y) <= 55),
+    );
+    assert.equal(hasUnderCanopyLitter, true, 'expected at least one old acacia with fallen branch/leaf litter underneath');
+
+    // Verify no overlapping with nodes, .cast-slot, mobile .node-tag, sep pills, crossings, or river water
+    for (const p of z6) {
+      assert.ok(p.y >= 316 && p.y <= 2545, `Zone 6 prop ${p.kind} leaked far outside Unit 6 at y=${p.y}`);
+      for (const n of nodes) {
+        assert.ok(Math.hypot(p.x - n.x, p.y - n.y) >= 44, `Zone 6 prop ${p.kind} overlapped node ${n.id}`);
+        if (n.hasCast && n.castSide) {
+          const castCenterX = n.castSide === 'left' ? n.x - 140 : n.x + 140;
+          const inCast = Math.abs(p.x - castCenterX) < 50 && Math.abs(p.y - n.y) < 48;
+          assert.equal(inCast, false, `Zone 6 prop ${p.kind} (${p.x},${p.y}) overlapped .cast-slot of ${n.id}`);
+        }
+        const tagLeft = n.bank === 'right' ? n.x - 62 : n.x - 82;
+        const tagRight = n.bank === 'right' ? n.x + 84 : n.x + 62;
+        const inTagBox = p.x >= tagLeft - 14 && p.x <= tagRight + 14 && p.y >= n.y + 12 && p.y <= n.y + 94;
+        assert.equal(inTagBox, false, `Zone 6 prop ${p.kind} (${p.x},${p.y}) overlapped mobile .node-tag of ${n.id}`);
+      }
+      for (const sep of seps) {
+        const inSepPill = Math.abs(p.x - width / 2) < 150 && Math.abs(p.y - sep.y) < 34;
+        assert.equal(inSepPill, false, `Zone 6 prop ${p.kind} overlapped sep pill ${sep.id}`);
+      }
+      for (const c of scene.crossings) {
+        assert.ok(Math.hypot(p.x - c.x, p.y - c.y) >= 38, `Zone 6 prop ${p.kind} overlapped crossing at (${c.x},${c.y})`);
+      }
+      let minRiverDist = Infinity;
+      for (const pt of scene.riverPts) {
+        const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+        if (d < minRiverDist) minRiverDist = d;
+      }
+      assert.ok(minRiverDist >= riverHalfWidth + 6, `Zone 6 prop ${p.kind} entered river channel (dist=${minRiverDist.toFixed(1)})`);
+    }
+
+    // Changing Unit 6 bounds invalidates buildRiverScene cache cleanly
+    const shiftedUnits = units.map((u) => (u.id === SAVANNA_ZONE6_ID ? { ...u, yEnd: u.yEnd + 40 } : u));
+    const shiftedScene = buildRiverScene({
+      courseSlug: 'savanna-z6-mobile-test',
+      biome: 'savanna',
+      units: shiftedUnits,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.notStrictEqual(shiftedScene, scene);
+
+    // Jungle biome never emits Savanna Zone 6 props
+    const jungleScene = buildRiverScene({
+      courseSlug: 'veterinary-z6-none',
+      biome: 'jungle',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth: 20,
+    });
+    assert.ok(jungleScene);
+    assert.equal(jungleScene.props.filter((p) => p.zoneId === SAVANNA_ZONE6_ID).length, 0);
+  });
+
+  it('builds Savanna Zone 7 (unit:slon-7) stratified ancient outcrops, dry erosion gullies, stony benches & unclipped living acacias on mobile 390px without overlaps', () => {
+    clearRiverSceneCache();
+    const width = 390;
+    const nodes: JungleNodeSpot[] = [
+      { id: 'lsn:slon-6-14', x: 138, y: 120, bank: 'left', unitIndex: 5 },
+      { id: 'rev:slon-6', x: 252, y: 260, bank: 'right', unitIndex: 5 },
+      { id: 'lsn:slon-7-1', x: 138, y: 452, bank: 'left', unitIndex: 6 },
+      { id: 'lsn:slon-7-2', x: 138, y: 604, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 6 },
+      { id: 'lsn:slon-7-3', x: 138, y: 756, bank: 'left', unitIndex: 6 },
+      { id: 'lsn:slon-7-4', x: 252, y: 928, bank: 'right', unitIndex: 6 },
+      { id: 'lsn:slon-7-5', x: 252, y: 1080, bank: 'right', unitIndex: 6 },
+      { id: 'lsn:slon-7-6', x: 252, y: 1232, bank: 'right', hasCast: true, castSide: 'left', unitIndex: 6 },
+      { id: 'lsn:slon-7-7', x: 138, y: 1404, bank: 'left', unitIndex: 6 },
+      { id: 'lsn:slon-7-9', x: 138, y: 1556, bank: 'left', unitIndex: 6 },
+      { id: 'lsn:slon-7-10', x: 138, y: 1708, bank: 'left', unitIndex: 6 },
+      { id: 'lsn:slon-7-11', x: 252, y: 1880, bank: 'right', unitIndex: 6 },
+      { id: 'lsn:slon-7-12', x: 252, y: 2032, bank: 'right', unitIndex: 6 },
+      { id: 'rev:slon-7', x: 252, y: 2184, bank: 'right', unitIndex: 6 },
+      { id: 'lsn:slon-8-1', x: 138, y: 2376, bank: 'left', unitIndex: 7 },
+      { id: 'lsn:slon-8-2', x: 138, y: 2528, bank: 'left', unitIndex: 7 },
+    ];
+    const seps = [
+      { id: 'sep-7', x: 195, y: 356, crossingY: 394 },
+      { id: 'sep-8', x: 195, y: 2280, crossingY: 2318 },
+    ];
+    const units: JungleUnitBand[] = [
+      { id: SAVANNA_ZONE6_ID, yStart: 80, yEnd: 320, color: '#8b5cf6' },
+      { id: SAVANNA_ZONE7_ID, yStart: 344, yEnd: 2244, color: '#14b8a6' },
+      { id: 'unit:slon-8', yStart: 2268, yEnd: 2620, color: '#22c55e' },
+    ];
+    const height = 2640;
+    const riverHalfWidth = 17;
+    const scene = buildRiverScene({
+      courseSlug: 'savanna-z7-mobile-test',
+      biome: 'savanna',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.ok(scene);
+
+    const z7 = scene.props.filter((p) => p.zoneId === SAVANNA_ZONE7_ID);
+    const strataCliffs = z7.filter((p) => p.kind === 'cliff' && (p.variant === 4 || p.variant === 5));
+    const strataSlabs = z7.filter((p) => p.kind === 'sandStone' && (p.variant === 4 || p.variant === 5));
+    const dryGullies = z7.filter((p) => p.kind === 'sandHollow' && (p.variant === 5 || p.variant === 6));
+    const acacias = z7.filter((p) => p.kind === 'acacia');
+
+    assert.ok(strataCliffs.length >= 3 && strataCliffs.length <= 5, `expected 3-5 stratified escarpments, got ${strataCliffs.length}`);
+    assert.ok(strataSlabs.length >= 3, `expected >= 3 layered sedimentary terrace slabs, got ${strataSlabs.length}`);
+    assert.ok(dryGullies.length >= 6, `expected >= 6 dry erosion gullies & stony washes, got ${dryGullies.length}`);
+    assert.ok(acacias.length >= 2 && acacias.length <= 4, `expected 2-4 unclipped living acacias, got ${acacias.length}`);
+
+    // All living acacias stay strictly unclipped inside 390px mobile viewport margins
+    for (const t of acacias) {
+      const halfW = 43 * t.scale;
+      assert.ok(t.x - halfW >= 5 && t.x + halfW <= width - 5, `Zone 7 acacia at x=${t.x} (scale=${t.scale}) clips viewport edge`);
+    }
+
+    // Verify zero overlaps for both edge cliffs and interior props against nodes, casts, tags, seps, crossings, obstacles, and river
+    for (const p of z7) {
+      assert.ok(p.y >= 316 && p.y <= 2370, `Zone 7 prop ${p.kind} leaked far outside Unit 7 at y=${p.y}`);
+      if (p.kind === 'cliff') {
+        const reachX = 58 * p.scale;
+        const x0 = p.flip ? width - reachX : 0;
+        const x1 = p.flip ? width : reachX;
+        const y0 = p.y - 38 * p.scale;
+        const y1 = p.y + 32 * p.scale;
+        for (const n of nodes) {
+          const nx = Math.max(x0, Math.min(n.x, x1));
+          const ny = Math.max(y0, Math.min(n.y, y1));
+          assert.ok(Math.hypot(n.x - nx, n.y - ny) >= 44, `Zone 7 cliff overlapped node ${n.id}`);
+          const tagLeft = n.bank === 'right' ? n.x - 62 : n.x - 82;
+          const tagRight = n.bank === 'right' ? n.x + 84 : n.x + 62;
+          const hitsTag = x1 >= tagLeft && x0 <= tagRight && y1 >= n.y + 16 && y0 <= n.y + 98;
+          assert.equal(hitsTag, false, `Zone 7 cliff at y=${p.y} overlapped mobile .node-tag of ${n.id}`);
+          if (n.hasCast && n.castSide) {
+            const castCenterX = n.castSide === 'left' ? n.x - 140 : n.x + 140;
+            const hitsCast = x1 >= castCenterX - 50 && x0 <= castCenterX + 50 && y1 >= n.y - 46 && y0 <= n.y + 46;
+            assert.equal(hitsCast, false, `Zone 7 cliff at y=${p.y} overlapped .cast-slot of ${n.id}`);
+          }
+        }
+        for (const sep of seps) {
+          const hitsSep = x1 >= width / 2 - 150 && x0 <= width / 2 + 150 && y1 >= sep.y - 34 && y0 <= sep.y + 34;
+          assert.equal(hitsSep, false, `Zone 7 cliff at y=${p.y} overlapped sep pill ${sep.id}`);
+        }
+        continue;
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i]!;
+        assert.ok(Math.hypot(p.x - n.x, p.y - n.y) >= 44, `Zone 7 prop ${p.kind} overlapped node ${n.id}`);
+        if (n.hasCast && n.castSide) {
+          const castCenterX = n.castSide === 'left' ? n.x - 140 : n.x + 140;
+          const inCast = Math.abs(p.x - castCenterX) < 50 && Math.abs(p.y - n.y) < 48;
+          assert.equal(inCast, false, `Zone 7 prop ${p.kind} (${p.x},${p.y}) overlapped .cast-slot of ${n.id}`);
+        }
+        const tagLeft = n.bank === 'right' ? n.x - 62 : n.x - 82;
+        const tagRight = n.bank === 'right' ? n.x + 84 : n.x + 62;
+        const inTagBox = p.x >= tagLeft - 14 && p.x <= tagRight + 14 && p.y >= n.y + 12 && p.y <= n.y + 94;
+        assert.equal(inTagBox, false, `Zone 7 prop ${p.kind} (${p.x},${p.y}) overlapped mobile .node-tag of ${n.id}`);
+        if (i + 1 < nodes.length) {
+          const next = nodes[i + 1]!;
+          const dySpan = next.y - n.y;
+          if (dySpan > 90 && dySpan < 340 && n.unitIndex === next.unitIndex) {
+            const obsX = width / 2 + Math.round(((n.x - width / 2) + (next.x - width / 2)) / 2);
+            const obsY = (n.y + next.y) / 2;
+            const inObs = Math.abs(p.x - obsX) < 54 && Math.abs(p.y - obsY) < 26;
+            assert.equal(inObs, false, `Zone 7 prop ${p.kind} (${p.x},${p.y}) overlapped inter-node obstacle between ${n.id} and ${next.id}`);
+          }
+        }
+      }
+      for (const sep of seps) {
+        const inSepPill = Math.abs(p.x - width / 2) < 150 && Math.abs(p.y - sep.y) < 34;
+        assert.equal(inSepPill, false, `Zone 7 prop ${p.kind} overlapped sep pill ${sep.id}`);
+      }
+      for (const c of scene.crossings) {
+        assert.ok(Math.hypot(p.x - c.x, p.y - c.y) >= 38, `Zone 7 prop ${p.kind} overlapped crossing at (${c.x},${c.y})`);
+      }
+      let minRiverDist = Infinity;
+      for (const pt of scene.riverPts) {
+        const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+        if (d < minRiverDist) minRiverDist = d;
+      }
+      assert.ok(minRiverDist >= riverHalfWidth + 6, `Zone 7 prop ${p.kind} entered river channel (dist=${minRiverDist.toFixed(1)})`);
+    }
+
+    // Changing Unit 7 bounds invalidates buildRiverScene cache cleanly
+    const shiftedUnits = units.map((u) => (u.id === SAVANNA_ZONE7_ID ? { ...u, yEnd: u.yEnd + 40 } : u));
+    const shiftedScene = buildRiverScene({
+      courseSlug: 'savanna-z7-mobile-test',
+      biome: 'savanna',
+      units: shiftedUnits,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.notStrictEqual(shiftedScene, scene);
+
+    // Jungle biome never emits Savanna Zone 7 props
+    const jungleScene = buildRiverScene({
+      courseSlug: 'veterinary-z7-none',
+      biome: 'jungle',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth: 20,
+    });
+    assert.ok(jungleScene);
+    assert.equal(jungleScene.props.filter((p) => p.zoneId === SAVANNA_ZONE7_ID).length, 0);
+  });
+
+  it('places Zone 8 charred regrowth trunks, shrub fringes, and grassy plain patches cleanly on mobile 390px without overlaps', () => {
+    clearRiverSceneCache();
+    const width = 390;
+    const nodes: JungleNodeSpot[] = [
+      { id: 'rev:slon-7', x: 252, y: 120, bank: 'right', unitIndex: 6 },
+      { id: 'lsn:slon-8-1', x: 138, y: 312, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 7 },
+      { id: 'lsn:slon-8-2', x: 138, y: 464, bank: 'left', unitIndex: 7 },
+      { id: 'lsn:slon-8-3', x: 252, y: 636, bank: 'right', unitIndex: 7 },
+      { id: 'lsn:slon-8-4', x: 252, y: 788, bank: 'right', unitIndex: 7 },
+      { id: 'lsn:slon-8-5', x: 138, y: 960, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 7 },
+      { id: 'lsn:slon-8-6', x: 138, y: 1112, bank: 'left', unitIndex: 7 },
+      { id: 'lsn:slon-8-7', x: 252, y: 1284, bank: 'right', unitIndex: 7 },
+      { id: 'lsn:slon-8-8', x: 252, y: 1436, bank: 'right', unitIndex: 7 },
+      { id: 'lsn:slon-8-9', x: 138, y: 1608, bank: 'left', unitIndex: 7 },
+      { id: 'lsn:slon-8-10', x: 138, y: 1760, bank: 'left', unitIndex: 7 },
+      { id: 'lsn:slon-8-11', x: 252, y: 1932, bank: 'right', unitIndex: 7 },
+      { id: 'rev:slon-8', x: 252, y: 2084, bank: 'right', unitIndex: 7 },
+      { id: 'lsn:slon-9-1', x: 138, y: 2276, bank: 'left', unitIndex: 8 },
+    ];
+    const seps = [
+      { id: 'sep-8', x: 195, y: 216, crossingY: 254 },
+      { id: 'sep-9', x: 195, y: 2180, crossingY: 2218 },
+    ];
+    const units: JungleUnitBand[] = [
+      { id: SAVANNA_ZONE7_ID, yStart: 40, yEnd: 180, color: '#14b8a6' },
+      { id: SAVANNA_ZONE8_ID, yStart: 204, yEnd: 2144, color: '#e55b48' },
+      { id: 'unit:slon-9', yStart: 2168, yEnd: 2440, color: '#eab308' },
+    ];
+    const height = 2480;
+    const riverHalfWidth = 17;
+    const scene = buildRiverScene({
+      courseSlug: 'savanna-z8-mobile-test',
+      biome: 'savanna',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.ok(scene);
+
+    const z8 = scene.props.filter((p) => p.zoneId === SAVANNA_ZONE8_ID);
+    const charred = z8.filter((p) => p.kind === 'acacia' && (p.variant === 7 || p.variant === 8));
+    const livingAcacias = z8.filter((p) => p.kind === 'acacia' && p.variant !== 7 && p.variant !== 8);
+    const shrubClusters = z8.filter((p) => p.kind === 'scrubBush' && p.variant === 3);
+    const allShrubs = z8.filter((p) => p.kind === 'scrubBush');
+    const plainPatches = z8.filter((p) => p.kind === 'softEarth' && p.variant === 2);
+    const plainGrass = z8.filter((p) => p.kind === 'moistGrass' && p.variant === 3);
+
+    assert.equal(charred.length, 1, `expected strictly 1 charred regrowth landmark, got ${charred.length}`);
+    assert.equal(charred[0]?.variant, 7, `expected single charred landmark to be v7 trunk with regrowth, got v${charred[0]?.variant}`);
+    assert.ok(livingAcacias.length >= 2 && livingAcacias.length <= 3, `expected 2-3 living acacias, got ${livingAcacias.length}`);
+    assert.ok(shrubClusters.length >= 2, `expected >= 2 dense shrub fringe clusters (v3), got ${shrubClusters.length}`);
+    assert.ok(allShrubs.length >= 5, `expected >= 5 shrub fringe props total, got ${allShrubs.length}`);
+    assert.ok(plainPatches.length >= 5, `expected >= 5 grassy plain loam patches (v2), got ${plainPatches.length}`);
+    assert.ok(plainGrass.length >= 2, `expected >= 2 plain grass mosaic tufts (v3), got ${plainGrass.length}`);
+
+    // Living acacias and charred regrowth trunks remain unclipped inside 390px mobile viewport
+    for (const t of [...charred, ...livingAcacias]) {
+      const halfW = (t.variant === 7 ? 32 : t.variant === 8 ? 28 : 43) * t.scale;
+      assert.ok(t.x - halfW >= 5 && t.x + halfW <= width - 5, `Zone 8 tree/snag v=${t.variant} at x=${t.x} (scale=${t.scale}) clips viewport edge`);
+    }
+
+    // Zero overlaps with nodes, casts, mobile .node-tag, obstacles, sep pills, crossings, and river
+    for (const p of z8) {
+      assert.ok(p.y >= 176 && p.y <= 2270, `Zone 8 prop ${p.kind} leaked far outside Unit 8 at y=${p.y}`);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i]!;
+        assert.ok(Math.hypot(p.x - n.x, p.y - n.y) >= 44, `Zone 8 prop ${p.kind} overlapped node ${n.id}`);
+        if (n.hasCast && n.castSide) {
+          const castCenterX = n.castSide === 'left' ? n.x - 140 : n.x + 140;
+          const inCast = Math.abs(p.x - castCenterX) < 50 && Math.abs(p.y - n.y) < 48;
+          assert.equal(inCast, false, `Zone 8 prop ${p.kind} (${p.x},${p.y}) overlapped .cast-slot of ${n.id}`);
+        }
+        const tagLeft = n.bank === 'right' ? n.x - 62 : n.x - 82;
+        const tagRight = n.bank === 'right' ? n.x + 84 : n.x + 62;
+        const inTagBox = p.x >= tagLeft - 14 && p.x <= tagRight + 14 && p.y >= n.y + 12 && p.y <= n.y + 94;
+        assert.equal(inTagBox, false, `Zone 8 prop ${p.kind} (${p.x},${p.y}) overlapped mobile .node-tag of ${n.id}`);
+        if (i + 1 < nodes.length) {
+          const next = nodes[i + 1]!;
+          const dySpan = next.y - n.y;
+          if (dySpan > 90 && dySpan < 340 && n.unitIndex === next.unitIndex) {
+            const obsX = width / 2 + Math.round(((n.x - width / 2) + (next.x - width / 2)) / 2);
+            const obsY = (n.y + next.y) / 2;
+            const inObs = Math.abs(p.x - obsX) < 54 && Math.abs(p.y - obsY) < 26;
+            assert.equal(inObs, false, `Zone 8 prop ${p.kind} (${p.x},${p.y}) overlapped obstacle between ${n.id} and ${next.id}`);
+          }
+        }
+      }
+      for (const sep of seps) {
+        const inSepPill = Math.abs(p.x - width / 2) < 150 && Math.abs(p.y - sep.y) < 34;
+        assert.equal(inSepPill, false, `Zone 8 prop ${p.kind} overlapped sep pill ${sep.id}`);
+      }
+      for (const c of scene.crossings) {
+        assert.ok(Math.hypot(p.x - c.x, p.y - c.y) >= 38, `Zone 8 prop ${p.kind} overlapped crossing at (${c.x},${c.y})`);
+      }
+      let minRiverDist = Infinity;
+      for (const pt of scene.riverPts) {
+        const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+        if (d < minRiverDist) minRiverDist = d;
+      }
+      assert.ok(minRiverDist >= riverHalfWidth + 6, `Zone 8 prop ${p.kind} entered river channel (dist=${minRiverDist.toFixed(1)})`);
+    }
+
+    // Changing Unit 8 bounds invalidates buildRiverScene cache cleanly
+    const shiftedUnits = units.map((u) => (u.id === SAVANNA_ZONE8_ID ? { ...u, yEnd: u.yEnd + 40 } : u));
+    const shiftedScene = buildRiverScene({
+      courseSlug: 'savanna-z8-mobile-test',
+      biome: 'savanna',
+      units: shiftedUnits,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.notStrictEqual(shiftedScene, scene);
+
+    // Jungle biome never emits Savanna Zone 8 props
+    const jungleScene = buildRiverScene({
+      courseSlug: 'veterinary-z8-none',
+      biome: 'jungle',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth: 20,
+    });
+    assert.ok(jungleScene);
+    assert.equal(jungleScene.props.filter((p) => p.zoneId === SAVANNA_ZONE8_ID).length, 0);
+  });
+
+  it('places Zone 9 calm boundary cairns, airy acacias & wide glade clearings cleanly on 390px mobile', () => {
+    clearRiverSceneCache();
+    const width = 390;
+    const height = 2400;
+    const riverHalfWidth = 17;
+    const midX = width / 2;
+    const units: JungleUnitBand[] = [
+      { id: SAVANNA_ZONE8_ID, yStart: 0, yEnd: 240 },
+      { id: SAVANNA_ZONE9_ID, yStart: 240, yEnd: 2150 },
+    ];
+    const nodes: JungleNodeSpot[] = Array.from({ length: 13 }, (_, idx) => {
+      const bank = idx % 2 === 0 ? 'right' : 'left';
+      const offset = savannaWaveOffset(idx, true);
+      const x = Math.round(midX + offset);
+      return {
+        id: `lsn:slon-9-${idx + 1}`,
+        x,
+        y: 330 + idx * 145,
+        bank,
+        kind: idx % 5 === 4 ? 'chest' : 'lesson',
+        done: false,
+        unitIndex: 8,
+        hasCast: idx % 4 === 1,
+        castSide: idx % 4 === 1 ? (bank === 'right' ? 'left' : 'right') : undefined,
+      };
+    });
+    const seps: JungleSepSpot[] = [{ id: 'sep-z9', y: 240 }];
+
+    const scene = buildRiverScene({
+      courseSlug: 'savanna-z9-mobile-test',
+      biome: 'savanna',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.ok(scene);
+
+    const z9 = scene.props.filter((p) => p.zoneId === SAVANNA_ZONE9_ID);
+    const cairns = z9.filter((p) => p.kind === 'sandStone' && (p.variant === 6 || p.variant === 7));
+    const livingAcacias = z9.filter((p) => p.kind === 'acacia');
+    const glades = z9.filter((p) => p.kind === 'softEarth');
+    const shrubs = z9.filter((p) => p.kind === 'scrubBush');
+
+    assert.ok(cairns.length >= 3 && cairns.length <= 4, `expected 3-4 natural boundary cairns, got ${cairns.length}`);
+    assert.ok(livingAcacias.length >= 2 && livingAcacias.length <= 3, `expected 2-3 airy living acacias, got ${livingAcacias.length}`);
+    assert.ok(glades.length >= 5, `expected >= 5 sunlit glade loam patches, got ${glades.length}`);
+    assert.ok(shrubs.length <= 3, `expected sparse shrubs (<= 3) preserving calm open corridor, got ${shrubs.length}`);
+
+    // Living acacias remain strictly unclipped inside 390px mobile viewport
+    for (const t of livingAcacias) {
+      const halfW = 43 * t.scale;
+      assert.ok(t.x - halfW >= 5 && t.x + halfW <= width - 5, `Zone 9 acacia at x=${t.x} (scale=${t.scale}) clips viewport edge`);
+    }
+
+    // Zero overlaps with nodes, casts, mobile .node-tag, obstacles, sep pills, crossings, and river
+    for (const p of z9) {
+      assert.ok(p.y >= 240 && p.y <= 2150, `Zone 9 prop ${p.kind} leaked outside Unit 9 at y=${p.y}`);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i]!;
+        assert.ok(Math.hypot(p.x - n.x, p.y - n.y) >= 44, `Zone 9 prop ${p.kind} overlapped node ${n.id}`);
+        if (n.hasCast && n.castSide) {
+          const castCenterX = n.castSide === 'left' ? n.x - 140 : n.x + 140;
+          const inCast = Math.abs(p.x - castCenterX) < 50 && Math.abs(p.y - n.y) < 48;
+          assert.equal(inCast, false, `Zone 9 prop ${p.kind} (${p.x},${p.y}) overlapped .cast-slot of ${n.id}`);
+        }
+        const tagLeft = n.bank === 'right' ? n.x - 62 : n.x - 82;
+        const tagRight = n.bank === 'right' ? n.x + 84 : n.x + 62;
+        const inTagBox = p.x >= tagLeft - 14 && p.x <= tagRight + 14 && p.y >= n.y + 12 && p.y <= n.y + 94;
+        assert.equal(inTagBox, false, `Zone 9 prop ${p.kind} (${p.x},${p.y}) overlapped mobile .node-tag of ${n.id}`);
+        if (i + 1 < nodes.length) {
+          const next = nodes[i + 1]!;
+          const dySpan = next.y - n.y;
+          if (dySpan > 90 && dySpan < 340 && n.unitIndex === next.unitIndex) {
+            const obsX = width / 2 + Math.round(((n.x - width / 2) + (next.x - width / 2)) / 2);
+            const obsY = (n.y + next.y) / 2;
+            const inObs = Math.abs(p.x - obsX) < 54 && Math.abs(p.y - obsY) < 26;
+            assert.equal(inObs, false, `Zone 9 prop ${p.kind} (${p.x},${p.y}) overlapped obstacle between ${n.id} and ${next.id}`);
+          }
+        }
+      }
+      for (const sep of seps) {
+        const inSepPill = Math.abs(p.x - width / 2) < 150 && Math.abs(p.y - sep.y) < 34;
+        assert.equal(inSepPill, false, `Zone 9 prop ${p.kind} overlapped sep pill ${sep.id}`);
+      }
+      for (const c of scene.crossings) {
+        assert.ok(Math.hypot(p.x - c.x, p.y - c.y) >= 38, `Zone 9 prop ${p.kind} overlapped crossing at (${c.x},${c.y})`);
+      }
+      let minRiverDist = Infinity;
+      for (const pt of scene.riverPts) {
+        const d = Math.hypot(p.x - pt.x, p.y - pt.y);
+        if (d < minRiverDist) minRiverDist = d;
+      }
+      assert.ok(minRiverDist >= riverHalfWidth + 6, `Zone 9 prop ${p.kind} entered river channel (dist=${minRiverDist.toFixed(1)})`);
+    }
+
+    // Changing Unit 9 bounds invalidates buildRiverScene cache cleanly
+    const shiftedUnits = units.map((u) => (u.id === SAVANNA_ZONE9_ID ? { ...u, yEnd: u.yEnd + 40 } : u));
+    const shiftedScene = buildRiverScene({
+      courseSlug: 'savanna-z9-mobile-test',
+      biome: 'savanna',
+      units: shiftedUnits,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth,
+    });
+    assert.notStrictEqual(shiftedScene, scene);
+
+    // Jungle biome never emits Savanna Zone 9 props
+    const jungleScene = buildRiverScene({
+      courseSlug: 'veterinary-z9-none',
+      biome: 'jungle',
+      units,
+      nodes,
+      seps,
+      width,
+      height,
+      riverHalfWidth: 20,
+    });
+    assert.ok(jungleScene);
+    assert.equal(jungleScene.props.filter((p) => p.zoneId === SAVANNA_ZONE9_ID).length, 0);
   });
 });

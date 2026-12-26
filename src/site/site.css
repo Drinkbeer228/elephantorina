@@ -54,14 +54,8 @@ body{margin:0;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--
     overflow:visible;
   }
   .shell.is-path:has(.jungle-scene[data-biome="savanna"]) .jungle-backdrop{
-    mask-image:
-      linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 8%,#000 18%,#000 82%,rgba(0,0,0,.6) 92%,transparent 100%),
-      linear-gradient(180deg,transparent 0%,transparent 118px,rgba(0,0,0,.32) 162px,#000 228px,#000 100%);
-    mask-composite:intersect;
-    -webkit-mask-image:
-      linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 8%,#000 18%,#000 82%,rgba(0,0,0,.6) 92%,transparent 100%),
-      linear-gradient(180deg,transparent 0%,transparent 118px,rgba(0,0,0,.32) 162px,#000 228px,#000 100%);
-    -webkit-mask-composite:source-in;
+    mask-image:none;
+    -webkit-mask-image:none;
   }
   .shell.is-path:has(.jungle-scene[data-biome="savanna"]) .savanna-horizon-group,
   .shell.is-path:has(.jungle-scene[data-biome="savanna"]) .savanna-corridor-bands,
@@ -1452,7 +1446,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   animation: ev1-flow 9s linear infinite;
 }
 @keyframes ev1-foam { 0%,100% { opacity:.55; } 50% { opacity:.95; } }
-.jf-crossing .jf-water-foam { animation: ev1-foam 3.2s ease-in-out infinite; }
+.jf-crossing .jf-water-foam { opacity: .72; }
 
 /* ===== Characters: idle life (classes from PathCharacters.tsx) ===== */
 @keyframes ev1-head { from { transform: rotate(-1deg); } to { transform: rotate(1.2deg); } }
@@ -1619,13 +1613,121 @@ h3{font-size:16px;margin:.8em 0 .3em}
 
 /* Пена у переправ */
 @keyframes ev1-foam { 0%,100% { opacity: .5; } 50% { opacity: .95; } }
-.jf-crossing .jf-water-foam { animation: ev1-foam 3.2s ease-in-out infinite; }
+.jf-crossing .jf-water-foam { opacity: .72; }
 
-/* Флора качается с индивидуальной фазой и ритмом */
+/* Флора качается с индивидуальной фазой и ритмом (только transform, 6–12 с) */
 @keyframes ev1-sway { from { transform: rotate(-1.7deg); } to { transform: rotate(1.9deg); } }
-@keyframes ev1-sway-soft { from { transform: rotate(-1.05deg); } to { transform: rotate(1.25deg); } }
-.jf-sway { animation: ev1-sway var(--jf-sway-dur, 5.8s) ease-in-out var(--jf-sway-delay, 0s) infinite alternate; }
+@keyframes ev1-sway-soft {
+  0%   { transform: rotate(-1.15deg) skewX(-0.6deg); }
+  50%  { transform: rotate(0.2deg) skewX(0.1deg); }
+  100% { transform: rotate(1.35deg) skewX(0.7deg); }
+}
+.jf-sway { animation: ev1-sway var(--jf-sway-dur, 7.4s) ease-in-out var(--jf-sway-delay, 0s) infinite alternate; }
 .jf-sway.jf-sway-soft { animation-name: ev1-sway-soft; }
+
+/* Редкие низовые порывы ветра и пыльцы в свободных карманах саванны (translate3d + opacity) */
+@keyframes sv-breeze-drift {
+  0%   { opacity: 0; transform: translate3d(-12px, 4px, 0); }
+  24%  { opacity: .38; transform: translate3d(2px, -1px, 0); }
+  58%  { opacity: .28; transform: translate3d(var(--sv-breeze-dx, 28px), -4px, 0); }
+  100% { opacity: 0; transform: translate3d(calc(var(--sv-breeze-dx, 28px) + 14px), -7px, 0); }
+}
+.sv-breeze-gust {
+  opacity: 0;
+  animation: sv-breeze-drift var(--sv-breeze-dur, 11s) ease-in-out var(--sv-breeze-delay, 0s) infinite;
+}
+.sv-breeze-wisp {
+  fill: none;
+  stroke: rgba(244, 224, 168, .66);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+.sv-breeze-mote {
+  fill: rgba(248, 232, 182, .72);
+}
+[data-theme="dark"] .sv-breeze-wisp { stroke: rgba(196, 174, 128, .42); }
+[data-theme="dark"] .sv-breeze-mote { fill: rgba(214, 194, 146, .52); }
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] .sv-breeze-wisp { stroke: rgba(196, 174, 128, .42); }
+  [data-theme="auto"] .sv-breeze-mote { fill: rgba(214, 194, 146, .52); }
+}
+
+/* Пауза анимаций при скрытой вкладке / фоне */
+:root.is-page-hidden .jungle-scene *,
+:root.is-page-hidden .savanna-breeze-layer * {
+  animation-play-state: paused !important;
+}
+
+/* Диагностический fallback для SceneErrorBoundary */
+.scene-error-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+.scene-error-box.is-page {
+  min-height: 55vh;
+}
+.scene-error-box.is-scene {
+  position: sticky;
+  top: 76px;
+  z-index: 4;
+  pointer-events: auto;
+}
+.scene-error-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--card, #fffdf7);
+  color: var(--ink, #1f2428);
+  border: 1px solid var(--line, rgba(0, 0, 0, .14));
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+.scene-error-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.scene-error-sub {
+  margin: 0 0 10px;
+  font-size: 13px;
+  opacity: .82;
+  line-height: 1.4;
+}
+.scene-error-detail {
+  display: block;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .06);
+  font-size: 11px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+[data-theme="dark"] .scene-error-detail {
+  background: rgba(255, 255, 255, .08);
+}
+.scene-error-actions {
+  display: flex;
+  gap: 8px;
+}
+.scene-error-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line, rgba(0, 0, 0, .16));
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.scene-error-btn.primary {
+  background: var(--brand, #8b5a2b);
+  border-color: transparent;
+  color: #fff;
+}
 
 /* ---------- 3. Слоники-персонажи (PathCharacters) ---------- */
 
@@ -1728,10 +1830,14 @@ h3{font-size:16px;margin:.8em 0 .3em}
   background: var(--sf-stone-hi, #e8d4a6);
 }
 
-/* ---------- 5. Доступность ---------- */
+/* ---------- 5. Доступность и пауза анимаций вне экрана ---------- */
+.jungle-scene [data-offscreen="1"],
+.jungle-scene [data-offscreen="1"] * {
+  animation-play-state: paused !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .jf-river-flow, .jf-river-glint, .jf-river-reflect, .jf-river-caustic, .jf-lily-bob,
-  .jf-sway, .jf-sway-soft, .jf-cloud, .jf-air-veil, .jf-savanna-haze, .jf-birds,
+  .jf-sway, .jf-sway-soft, .sv-breeze-gust, .jf-cloud, .jf-air-veil, .jf-savanna-haze, .jf-birds,
   .jf-mist-band, .jf-mist-wisp, .jf-bf-flutter, .pc-head, .pc-torso,
   .pc-ear-front, .pc-tail, .pc-pupils,
   .bolus-squash, .bolus-sprout, .bolus-shadow, .bolus-stick, .bolus-sack,
@@ -1741,6 +1847,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   .node-dust-p {
     animation: none !important;
   }
+  .sv-breeze-gust { opacity: 0 !important; }
   .node-dust { display: none !important; }
 }
 
@@ -2016,7 +2123,13 @@ h3{font-size:16px;margin:.8em 0 .3em}
 /* Скрываем плоские векторные стикеры-дубли поверх цельной живописной саванны (оставляя их в DOM для совместимости и динамики прогресса) */
 .jungle-scene[data-biome="savanna"] .savanna-svg-side-cliffs,
 .jungle-scene[data-biome="savanna"] .savanna-svg-side-flora,
-.jungle-scene[data-biome="savanna"] .savanna-svg-pools{
+.jungle-scene[data-biome="savanna"] .savanna-svg-pools,
+.jungle-scene[data-biome="savanna"] .sf-forest-flora-layer,
+.jungle-scene[data-biome="savanna"] .sf-forest-river-layer{
+  opacity:0;
+  pointer-events:none;
+}
+.jungle-scene[data-biome="savanna"]:not(:has([data-bolus-start="1"] .bolus-mover)) .sf-bolus-rock{
   opacity:0;
   pointer-events:none;
 }
@@ -2277,9 +2390,718 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .sf-soft-earth-fill{fill:var(--sf-soft-earth)}
 .sf-soft-earth-core{fill:var(--sf-soft-earth-core)}
 .sf-soft-earth-rim{fill:none;stroke:var(--sf-soft-earth-rim);stroke-width:1.15;stroke-linecap:round}
+/* Участок 4 («Семья, общество, общение»): мягкие кластеры акаций/кустов, теневые карманы и акценты береговых троп */
+.jungle-scene[data-biome="savanna"]{
+  --sf-z4-edge:rgba(182,142,74,.23);
+  --sf-z4-mid:rgba(194,156,88,.15);
+  --sf-z4-core:rgba(224,190,122,.09);
+  --sf-z4-shade:rgba(72,62,32,.36);
+  --sf-z4-glade:rgba(232,196,124,.40);
+  --sf-z4-trail-fill:rgba(154,116,66,.28);
+  --sf-z4-trail-rim:rgba(112,80,42,.36);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"]{
+  --sf-z4-edge:rgba(48,36,24,.44);
+  --sf-z4-mid:rgba(38,29,20,.28);
+  --sf-z4-core:rgba(32,25,18,.14);
+  --sf-z4-shade:rgba(10,12,14,.58);
+  --sf-z4-glade:rgba(88,66,38,.34);
+  --sf-z4-trail-fill:rgba(56,42,26,.4);
+  --sf-z4-trail-rim:rgba(146,118,82,.28);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"]{
+    --sf-z4-edge:rgba(48,36,24,.44);
+    --sf-z4-mid:rgba(38,29,20,.28);
+    --sf-z4-core:rgba(32,25,18,.14);
+    --sf-z4-shade:rgba(10,12,14,.58);
+    --sf-z4-glade:rgba(88,66,38,.34);
+    --sf-z4-trail-fill:rgba(56,42,26,.4);
+    --sf-z4-trail-rim:rgba(146,118,82,.28);
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-z4-grove-wash{
+  opacity:.86;
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone4-ground{
+  opacity:.8;
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone4-ground{
+  opacity:.84;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone4-ground{
+    opacity:.84;
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone4-landmarks{
+  opacity:.92;
+  --sf-leaf-dark:#4f6630;
+  --sf-leaf-mid:#6f863f;
+  --sf-leaf-light:#96ab54;
+  --sf-leaf-vein:rgba(44,56,22,.34);
+  --sf-trunk:#6e4e34;
+  --sf-baobab:#846a53;
+  --sf-baobab-hi:#a68b71;
+  --sf-cast-shadow:rgba(66,44,18,.18);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone4-landmarks{
+  opacity:.9;
+  --sf-leaf-dark:#223120;
+  --sf-leaf-mid:#33462d;
+  --sf-leaf-light:#485d3c;
+  --sf-leaf-vein:rgba(12,20,10,.48);
+  --sf-trunk:#4a3322;
+  --sf-baobab:#524033;
+  --sf-baobab-hi:#6b5544;
+  --sf-cast-shadow:rgba(6,4,6,.38);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone4-landmarks{
+    opacity:.9;
+    --sf-leaf-dark:#223120;
+    --sf-leaf-mid:#33462d;
+    --sf-leaf-light:#485d3c;
+    --sf-leaf-vein:rgba(12,20,10,.48);
+    --sf-trunk:#4a3322;
+    --sf-baobab:#524033;
+    --sf-baobab-hi:#6b5544;
+    --sf-cast-shadow:rgba(6,4,6,.38);
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone4-landmarks .sf-leaf-dark,
+.jungle-scene[data-biome="savanna"] .savanna-zone4-landmarks .sf-leaf-mid,
+.jungle-scene[data-biome="savanna"] .savanna-zone4-landmarks .sf-trunk,
+.jungle-scene[data-biome="savanna"] .savanna-zone4-landmarks .sf-baobab-trunk,
+.jungle-scene[data-biome="savanna"] .savanna-zone4-landmarks .sf-ford-stone,
+.jungle-scene[data-biome="savanna"] .savanna-zone4-landmarks .sf-ford-stone-alt{
+  stroke-opacity:.28;
+}
+.sf-trail-trace-fill{fill:var(--sf-z4-trail-fill)}
+.sf-trail-trace-arc{fill:none;stroke:var(--sf-z4-trail-rim);stroke-width:1.15;stroke-linecap:round;stroke-dasharray:4.5 3.5}
+.sf-trail-trace-arc.is-soft{stroke-width:.9;opacity:.68;stroke-dasharray:3 4}
+/* Участок 5 («Размножение, муст и взросление»): роща жёлтокорых акаций (Acacia xanthophloea), деликатные следы коры и укрытия под кронами */
+.jungle-scene[data-biome="savanna"]{
+  --sf-z5-edge:rgba(154,152,66,.26);
+  --sf-z5-mid:rgba(170,164,74,.16);
+  --sf-z5-core:rgba(206,194,110,.09);
+  --sf-z5-shade:rgba(66,64,30,.38);
+  --sf-z5-dapple:rgba(214,202,118,.38);
+  --sf-fever-trunk:#c2a44c;
+  --sf-fever-bark-hi:rgba(246,232,164,.70);
+  --sf-bark-mark:rgba(116,84,44,.50);
+  --sf-bark-mark-hi:rgba(174,138,78,.62);
+  --sf-fever-blossom:#edd880;
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"]{
+  --sf-z5-edge:rgba(38,40,22,.46);
+  --sf-z5-mid:rgba(32,33,20,.30);
+  --sf-z5-core:rgba(26,26,18,.14);
+  --sf-z5-shade:rgba(10,12,12,.58);
+  --sf-z5-dapple:rgba(82,76,40,.32);
+  --sf-fever-trunk:#6a5d2e;
+  --sf-fever-bark-hi:rgba(154,140,86,.38);
+  --sf-bark-mark:rgba(48,34,20,.62);
+  --sf-bark-mark-hi:rgba(108,90,52,.42);
+  --sf-fever-blossom:#a49252;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"]{
+    --sf-z5-edge:rgba(38,40,22,.46);
+    --sf-z5-mid:rgba(32,33,20,.30);
+    --sf-z5-core:rgba(26,26,18,.14);
+    --sf-z5-shade:rgba(10,12,12,.58);
+    --sf-z5-dapple:rgba(82,76,40,.32);
+    --sf-fever-trunk:#6a5d2e;
+    --sf-fever-bark-hi:rgba(154,140,86,.38);
+    --sf-bark-mark:rgba(48,34,20,.62);
+    --sf-bark-mark-hi:rgba(108,90,52,.42);
+    --sf-fever-blossom:#a49252;
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-z5-grove-wash{
+  opacity:.88;
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone5-ground{
+  opacity:.82;
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone5-ground{
+  opacity:.86;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone5-ground{
+    opacity:.86;
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone5-landmarks{
+  opacity:.89;
+  --sf-leaf-dark:#5a6729;
+  --sf-leaf-mid:#7e8d38;
+  --sf-leaf-light:#adb852;
+  --sf-leaf-vein:rgba(50,56,20,.32);
+  --sf-trunk:#6e4e34;
+  --sf-cast-shadow:rgba(62,46,18,.18);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone5-landmarks{
+  opacity:.86;
+  --sf-leaf-dark:#2a311a;
+  --sf-leaf-mid:#3d4424;
+  --sf-leaf-light:#545a31;
+  --sf-leaf-vein:rgba(16,18,10,.46);
+  --sf-trunk:#4a3322;
+  --sf-cast-shadow:rgba(6,4,6,.38);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone5-landmarks{
+    opacity:.86;
+    --sf-leaf-dark:#2a311a;
+    --sf-leaf-mid:#3d4424;
+    --sf-leaf-light:#545a31;
+    --sf-leaf-vein:rgba(16,18,10,.46);
+    --sf-trunk:#4a3322;
+    --sf-cast-shadow:rgba(6,4,6,.38);
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone5-landmarks .sf-leaf-dark,
+.jungle-scene[data-biome="savanna"] .savanna-zone5-landmarks .sf-leaf-mid,
+.jungle-scene[data-biome="savanna"] .savanna-zone5-landmarks .sf-trunk,
+.jungle-scene[data-biome="savanna"] .savanna-zone5-landmarks .sf-fever-trunk,
+.jungle-scene[data-biome="savanna"] .savanna-zone5-landmarks .sf-ford-stone,
+.jungle-scene[data-biome="savanna"] .savanna-zone5-landmarks .sf-ford-stone-alt{
+  stroke-opacity:.28;
+}
+.sf-fever-trunk{fill:var(--sf-fever-trunk);stroke:var(--sf-stroke);stroke-width:1.1;stroke-linejoin:round}
+.sf-fever-bark-hi{fill:none;stroke:var(--sf-fever-bark-hi);stroke-width:1.45;stroke-linecap:round}
+.sf-bark-mark{fill:var(--sf-bark-mark)}
+.sf-bark-mark-hi{fill:none;stroke:var(--sf-bark-mark-hi);stroke-width:.85;stroke-linecap:round}
+.sf-fever-blossom{fill:var(--sf-fever-blossom);opacity:.86}
+/* Участок 6 («Разум, память и социальное познание»): тихая прогалина старых акаций, приглушённый свет, сухие ветви/опад и каменные вехи */
+.jungle-scene[data-biome="savanna"]{
+  --sf-z6-edge:rgba(84,78,56,.34);
+  --sf-z6-mid:rgba(98,90,64,.22);
+  --sf-z6-core:rgba(138,126,90,.09);
+  --sf-z6-shade:rgba(48,42,28,.48);
+  --sf-z6-hush:rgba(182,168,128,.34);
+  --sf-old-trunk:#543d28;
+  --sf-old-bark-hi:rgba(186,160,122,.52);
+  --sf-bark-lichen:rgba(148,158,110,.70);
+  --sf-litter-earth:rgba(112,82,46,.28);
+  --sf-fallen-branch:#705337;
+  --sf-fallen-branch-hi:rgba(198,168,124,.58);
+  --sf-fallen-twig:#62472e;
+  --sf-leaf-litter:#967840;
+  --sf-leaf-litter-hi:#b89756;
+  --sf-waymarker-base:#968a76;
+  --sf-waymarker-cap:#afa28b;
+  --sf-waymarker-hi:rgba(240,230,208,.62);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"]{
+  --sf-z6-edge:rgba(18,18,17,.56);
+  --sf-z6-mid:rgba(18,18,16,.38);
+  --sf-z6-core:rgba(15,15,14,.18);
+  --sf-z6-shade:rgba(6,8,10,.66);
+  --sf-z6-hush:rgba(66,62,48,.30);
+  --sf-old-trunk:#3c2c1e;
+  --sf-old-bark-hi:rgba(130,112,84,.40);
+  --sf-bark-lichen:rgba(102,110,78,.54);
+  --sf-litter-earth:rgba(22,16,11,.42);
+  --sf-fallen-branch:#543e2a;
+  --sf-fallen-branch-hi:rgba(138,114,84,.40);
+  --sf-fallen-twig:#493624;
+  --sf-leaf-litter:#6e5836;
+  --sf-leaf-litter-hi:#8a7046;
+  --sf-waymarker-base:#5d564c;
+  --sf-waymarker-cap:#736b5e;
+  --sf-waymarker-hi:rgba(176,168,152,.42);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"]{
+    --sf-z6-edge:rgba(18,18,17,.56);
+    --sf-z6-mid:rgba(18,18,16,.38);
+    --sf-z6-core:rgba(15,15,14,.18);
+    --sf-z6-shade:rgba(6,8,10,.66);
+    --sf-z6-hush:rgba(66,62,48,.30);
+    --sf-old-trunk:#3c2c1e;
+    --sf-old-bark-hi:rgba(130,112,84,.40);
+    --sf-bark-lichen:rgba(102,110,78,.54);
+    --sf-litter-earth:rgba(22,16,11,.42);
+    --sf-fallen-branch:#543e2a;
+    --sf-fallen-branch-hi:rgba(138,114,84,.40);
+    --sf-fallen-twig:#493624;
+    --sf-leaf-litter:#6e5836;
+    --sf-leaf-litter-hi:#8a7046;
+    --sf-waymarker-base:#5d564c;
+    --sf-waymarker-cap:#736b5e;
+    --sf-waymarker-hi:rgba(176,168,152,.42);
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-z6-clearing-wash{
+  opacity:.92;
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone6-ground{
+  opacity:.88;
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone6-ground{
+  opacity:.90;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone6-ground{
+    opacity:.90;
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone6-landmarks{
+  opacity:.92;
+  --sf-leaf-dark:#505c28;
+  --sf-leaf-mid:#6e7b36;
+  --sf-leaf-light:#929e4c;
+  --sf-leaf-vein:rgba(44,50,19,.34);
+  --sf-trunk:#543d28;
+  --sf-cast-shadow:rgba(52,38,16,.24);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone6-landmarks{
+  opacity:.86;
+  --sf-leaf-dark:#262d18;
+  --sf-leaf-mid:#373f22;
+  --sf-leaf-light:#4d542e;
+  --sf-leaf-vein:rgba(14,16,9,.48);
+  --sf-trunk:#3e2e20;
+  --sf-cast-shadow:rgba(6,4,6,.40);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone6-landmarks{
+    opacity:.86;
+    --sf-leaf-dark:#262d18;
+    --sf-leaf-mid:#373f22;
+    --sf-leaf-light:#4d542e;
+    --sf-leaf-vein:rgba(14,16,9,.48);
+    --sf-trunk:#3e2e20;
+    --sf-cast-shadow:rgba(6,4,6,.40);
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone6-landmarks .sf-leaf-dark,
+.jungle-scene[data-biome="savanna"] .savanna-zone6-landmarks .sf-leaf-mid,
+.jungle-scene[data-biome="savanna"] .savanna-zone6-landmarks .sf-old-trunk,
+.jungle-scene[data-biome="savanna"] .savanna-zone6-landmarks .sf-waymarker-base,
+.jungle-scene[data-biome="savanna"] .savanna-zone6-landmarks .sf-waymarker-cap,
+.jungle-scene[data-biome="savanna"] .savanna-zone6-landmarks .sf-ford-stone,
+.jungle-scene[data-biome="savanna"] .savanna-zone6-landmarks .sf-ford-stone-alt{
+  stroke-opacity:.28;
+}
+.sf-old-trunk{fill:var(--sf-old-trunk);stroke:var(--sf-stroke);stroke-width:1.1;stroke-linejoin:round}
+.sf-old-bark-hi{fill:none;stroke:var(--sf-old-bark-hi);stroke-width:1.25;stroke-linecap:round}
+.sf-bark-lichen{fill:var(--sf-bark-lichen)}
+.sf-litter-earth{fill:var(--sf-litter-earth)}
+.sf-fallen-branch{fill:var(--sf-fallen-branch);stroke:var(--sf-stroke);stroke-width:.85;stroke-opacity:.32;stroke-linejoin:round}
+.sf-fallen-branch-hi{fill:none;stroke:var(--sf-fallen-branch-hi);stroke-width:.9;stroke-linecap:round}
+.sf-fallen-twig{fill:none;stroke:var(--sf-fallen-twig);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:.86}
+.sf-fallen-twig.is-fine{stroke-width:.95;opacity:.72}
+.sf-leaf-litter{fill:var(--sf-leaf-litter);opacity:.84}
+.sf-leaf-litter-hi{fill:var(--sf-leaf-litter-hi);opacity:.82}
+.sf-waymarker-base{fill:var(--sf-waymarker-base);stroke:var(--sf-stroke);stroke-width:1.1;stroke-linejoin:round}
+.sf-waymarker-cap{fill:var(--sf-waymarker-cap);stroke:var(--sf-stroke);stroke-width:1.05;stroke-linejoin:round}
+.sf-waymarker-hi{fill:none;stroke:var(--sf-waymarker-hi);stroke-width:1.2;stroke-linecap:round}
+/* Участок 7 («Эволюция, палеонтология и геномика»): древние слоистые обрывы, страты, каменистая почва и сухие промоины */
+.jungle-scene[data-biome="savanna"]{
+  --sf-z7-edge:rgba(148,84,48,.34);
+  --sf-z7-mid:rgba(164,104,60,.22);
+  --sf-z7-core:rgba(182,140,92,.09);
+  --sf-z7-scree:rgba(158,100,58,.46);
+  --sf-z7-shade:rgba(56,42,26,.44);
+  --sf-strata-apron:rgba(138,94,56,.26);
+  --sf-strata-base:#a9744d;
+  --sf-strata-mid:#c39264;
+  --sf-strata-cap:#d9ba8c;
+  --sf-strata-band-rust:#8f4f32;
+  --sf-strata-band-pale:#d4b991;
+  --sf-strata-band-dark:#6e4a35;
+  --sf-strata-shadow:rgba(66,39,24,.34);
+  --sf-strata-rim:rgba(248,233,204,.74);
+  --sf-strata-seam:rgba(62,38,24,.46);
+  --sf-strata-crack:rgba(56,34,20,.44);
+  --sf-talus-slab:#9f7b58;
+  --sf-talus-slab-hi:#be9972;
+  --sf-talus-pebble:#8e7052;
+  --sf-gully-apron:rgba(134,94,54,.24);
+  --sf-gully-bed:rgba(104,70,40,.46);
+  --sf-gully-branch:rgba(94,62,35,.58);
+  --sf-gully-rim:rgba(232,202,154,.68);
+  --sf-gully-floor-line:rgba(72,46,24,.44);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"]{
+  --sf-z7-edge:rgba(42,24,18,.56);
+  --sf-z7-mid:rgba(34,22,17,.38);
+  --sf-z7-core:rgba(24,18,15,.16);
+  --sf-z7-scree:rgba(54,34,24,.52);
+  --sf-z7-shade:rgba(8,7,10,.62);
+  --sf-strata-apron:rgba(36,24,18,.40);
+  --sf-strata-base:#624230;
+  --sf-strata-mid:#78563f;
+  --sf-strata-cap:#8e6f52;
+  --sf-strata-band-rust:#522d20;
+  --sf-strata-band-pale:#8a7259;
+  --sf-strata-band-dark:#3d281f;
+  --sf-strata-shadow:rgba(14,9,10,.48);
+  --sf-strata-rim:rgba(182,158,130,.46);
+  --sf-strata-seam:rgba(20,12,10,.58);
+  --sf-strata-crack:rgba(18,11,9,.54);
+  --sf-talus-slab:#5c4838;
+  --sf-talus-slab-hi:#745c47;
+  --sf-talus-pebble:#524033;
+  --sf-gully-apron:rgba(30,20,14,.40);
+  --sf-gully-bed:rgba(24,15,11,.58);
+  --sf-gully-branch:rgba(22,14,10,.66);
+  --sf-gully-rim:rgba(142,116,88,.44);
+  --sf-gully-floor-line:rgba(16,10,8,.56);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"]{
+    --sf-z7-edge:rgba(42,24,18,.56);
+    --sf-z7-mid:rgba(34,22,17,.38);
+    --sf-z7-core:rgba(24,18,15,.16);
+    --sf-z7-scree:rgba(54,34,24,.52);
+    --sf-z7-shade:rgba(8,7,10,.62);
+    --sf-strata-apron:rgba(36,24,18,.40);
+    --sf-strata-base:#624230;
+    --sf-strata-mid:#78563f;
+    --sf-strata-cap:#8e6f52;
+    --sf-strata-band-rust:#522d20;
+    --sf-strata-band-pale:#8a7259;
+    --sf-strata-band-dark:#3d281f;
+    --sf-strata-shadow:rgba(14,9,10,.48);
+    --sf-strata-rim:rgba(182,158,130,.46);
+    --sf-strata-seam:rgba(20,12,10,.58);
+    --sf-strata-crack:rgba(18,11,9,.54);
+    --sf-talus-slab:#5c4838;
+    --sf-talus-slab-hi:#745c47;
+    --sf-talus-pebble:#524033;
+    --sf-gully-apron:rgba(30,20,14,.40);
+    --sf-gully-bed:rgba(24,15,11,.58);
+    --sf-gully-branch:rgba(22,14,10,.66);
+    --sf-gully-rim:rgba(142,116,88,.44);
+    --sf-gully-floor-line:rgba(16,10,8,.56);
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-z7-strata-wash{
+  opacity:.90;
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone7-ground{
+  opacity:.90;
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone7-ground{
+  opacity:.92;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone7-ground{
+    opacity:.92;
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks{
+  opacity:.93;
+  --sf-leaf-dark:#4f5d28;
+  --sf-leaf-mid:#6d7c37;
+  --sf-leaf-light:#93a04d;
+  --sf-leaf-vein:rgba(44,50,19,.34);
+  --sf-trunk:#5a4029;
+  --sf-cast-shadow:rgba(52,36,16,.24);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks{
+  opacity:.87;
+  --sf-leaf-dark:#262e18;
+  --sf-leaf-mid:#374023;
+  --sf-leaf-light:#4e562f;
+  --sf-leaf-vein:rgba(14,16,9,.48);
+  --sf-trunk:#412f20;
+  --sf-cast-shadow:rgba(6,4,6,.40);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks{
+    opacity:.87;
+    --sf-leaf-dark:#262e18;
+    --sf-leaf-mid:#374023;
+    --sf-leaf-light:#4e562f;
+    --sf-leaf-vein:rgba(14,16,9,.48);
+    --sf-trunk:#412f20;
+    --sf-cast-shadow:rgba(6,4,6,.40);
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks .sf-leaf-dark,
+.jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks .sf-leaf-mid,
+.jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks .sf-trunk,
+.jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks .sf-old-trunk,
+.jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks .sf-strata-base,
+.jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks .sf-strata-mid,
+.jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks .sf-talus-slab,
+.jungle-scene[data-biome="savanna"] .savanna-zone7-landmarks .sf-talus-slab-hi{
+  stroke-opacity:.32;
+}
+.sf-strata-apron{fill:var(--sf-strata-apron)}
+.sf-strata-base{fill:var(--sf-strata-base);stroke:var(--sf-stroke);stroke-width:1.05;stroke-linejoin:round}
+.sf-strata-mid{fill:var(--sf-strata-mid);stroke:var(--sf-stroke);stroke-width:1;stroke-linejoin:round}
+.sf-strata-cap{fill:var(--sf-strata-cap);stroke:none}
+.sf-strata-band-rust{fill:var(--sf-strata-band-rust);opacity:.82}
+.sf-strata-band-pale{fill:var(--sf-strata-band-pale);opacity:.78}
+.sf-strata-band-dark{fill:var(--sf-strata-band-dark);opacity:.72}
+.sf-strata-shadow{fill:var(--sf-strata-shadow)}
+.sf-strata-rim{fill:none;stroke:var(--sf-strata-rim);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.sf-strata-seam{fill:none;stroke:var(--sf-strata-seam);stroke-width:1;stroke-linecap:round}
+.sf-strata-crack{fill:none;stroke:var(--sf-strata-crack);stroke-width:.95;stroke-linecap:round}
+.sf-talus-slab{fill:var(--sf-talus-slab);stroke:var(--sf-stroke);stroke-width:.95;stroke-linejoin:round}
+.sf-talus-slab-hi{fill:var(--sf-talus-slab-hi);stroke:var(--sf-stroke);stroke-width:.9;stroke-linejoin:round}
+.sf-talus-pebble{fill:var(--sf-talus-pebble);stroke:var(--sf-stroke);stroke-width:.75;stroke-opacity:.32}
+.sf-gully-apron{fill:var(--sf-gully-apron)}
+.sf-gully-bed{fill:var(--sf-gully-bed)}
+.sf-gully-branch{fill:none;stroke:var(--sf-gully-branch);stroke-width:1.4;stroke-linecap:round}
+.sf-gully-rim{fill:none;stroke:var(--sf-gully-rim);stroke-width:1.15;stroke-linecap:round}
+.sf-gully-floor-line{fill:none;stroke:var(--sf-gully-floor-line);stroke-width:.95;stroke-linecap:round;stroke-dasharray:5 3}
+/* Участок 8 («Слоны и природа»): экологическая мозаика саванны — обугленные стволы с молодой порослью, травяная равнина и густые кустарниковые кромки */
+.jungle-scene[data-biome="savanna"]{
+  --sf-z8-edge:rgba(96,108,52,.28);
+  --sf-z8-mid:rgba(124,132,68,.18);
+  --sf-z8-core:rgba(166,158,98,.08);
+  --sf-z8-meadow:rgba(118,132,64,.38);
+  --sf-z8-ash:rgba(76,64,54,.30);
+  --sf-ash-apron:rgba(98,84,72,.30);
+  --sf-charred-trunk:#443934;
+  --sf-charred-crack:#261f1c;
+  --sf-charred-ash:rgba(166,152,138,.48);
+  --sf-regrowth-stem:#596832;
+  --sf-regrowth-dark:#5c6c34;
+  --sf-regrowth-mid:#75863f;
+  --sf-regrowth-light:#98a454;
+  --sf-plain-patch-fill:rgba(134,138,72,.30);
+  --sf-plain-patch-core:rgba(112,122,58,.28);
+  --sf-plain-patch-rim:rgba(218,204,142,.48);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"]{
+  --sf-z8-edge:rgba(28,38,22,.50);
+  --sf-z8-mid:rgba(28,32,20,.34);
+  --sf-z8-core:rgba(22,22,17,.14);
+  --sf-z8-meadow:rgba(48,62,34,.44);
+  --sf-z8-ash:rgba(16,13,13,.54);
+  --sf-ash-apron:rgba(36,30,27,.44);
+  --sf-charred-trunk:#2f2825;
+  --sf-charred-crack:#171211;
+  --sf-charred-ash:rgba(128,116,104,.38);
+  --sf-regrowth-stem:#3c4926;
+  --sf-regrowth-dark:#394624;
+  --sf-regrowth-mid:#4d5c2f;
+  --sf-regrowth-light:#66753d;
+  --sf-plain-patch-fill:rgba(48,54,32,.40);
+  --sf-plain-patch-core:rgba(38,46,26,.42);
+  --sf-plain-patch-rim:rgba(122,118,78,.34);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"]{
+    --sf-z8-edge:rgba(28,38,22,.50);
+    --sf-z8-mid:rgba(28,32,20,.34);
+    --sf-z8-core:rgba(22,22,17,.14);
+    --sf-z8-meadow:rgba(48,62,34,.44);
+    --sf-z8-ash:rgba(16,13,13,.54);
+    --sf-ash-apron:rgba(36,30,27,.44);
+    --sf-charred-trunk:#2f2825;
+    --sf-charred-crack:#171211;
+    --sf-charred-ash:rgba(128,116,104,.38);
+    --sf-regrowth-stem:#3c4926;
+    --sf-regrowth-dark:#394624;
+    --sf-regrowth-mid:#4d5c2f;
+    --sf-regrowth-light:#66753d;
+    --sf-plain-patch-fill:rgba(48,54,32,.40);
+    --sf-plain-patch-core:rgba(38,46,26,.42);
+    --sf-plain-patch-rim:rgba(122,118,78,.34);
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-z8-mosaic-wash{
+  opacity:.88;
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone8-ground{
+  opacity:.90;
+  --sf-moist-dark:#5e6734;
+  --sf-moist-light:#828a48;
+  --sf-grass-light:#b69f5d;
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone8-ground{
+  opacity:.88;
+  --sf-moist-dark:#3b4225;
+  --sf-moist-light:#565d35;
+  --sf-grass-light:#766b43;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone8-ground{
+    opacity:.88;
+    --sf-moist-dark:#3b4225;
+    --sf-moist-light:#565d35;
+    --sf-grass-light:#766b43;
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone8-landmarks{
+  opacity:.91;
+  --sf-leaf-dark:#585e32;
+  --sf-leaf-mid:#747940;
+  --sf-leaf-light:#989b56;
+  --sf-leaf-vein:rgba(46,48,24,.32);
+  --sf-trunk:#5d442d;
+  --sf-cast-shadow:rgba(46,36,18,.20);
+  --sf-moist-dark:#5e6734;
+  --sf-moist-light:#828a48;
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone8-landmarks{
+  opacity:.86;
+  --sf-leaf-dark:#2f331d;
+  --sf-leaf-mid:#414528;
+  --sf-leaf-light:#5a5d36;
+  --sf-leaf-vein:rgba(16,17,10,.46);
+  --sf-trunk:#413022;
+  --sf-cast-shadow:rgba(6,5,7,.36);
+  --sf-moist-dark:#3b4225;
+  --sf-moist-light:#565d35;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone8-landmarks{
+    opacity:.86;
+    --sf-leaf-dark:#2f331d;
+    --sf-leaf-mid:#414528;
+    --sf-leaf-light:#5a5d36;
+    --sf-leaf-vein:rgba(16,17,10,.46);
+    --sf-trunk:#413022;
+    --sf-cast-shadow:rgba(6,5,7,.36);
+    --sf-moist-dark:#3b4225;
+    --sf-moist-light:#565d35;
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone8-landmarks .sf-leaf-dark,
+.jungle-scene[data-biome="savanna"] .savanna-zone8-landmarks .sf-leaf-mid,
+.jungle-scene[data-biome="savanna"] .savanna-zone8-landmarks .sf-trunk,
+.jungle-scene[data-biome="savanna"] .savanna-zone8-landmarks .sf-charred-trunk{
+  stroke-opacity:.28;
+}
+.sf-ash-apron{fill:var(--sf-ash-apron)}
+.sf-charred-trunk{fill:var(--sf-charred-trunk);stroke:var(--sf-charred-crack);stroke-width:1;stroke-linejoin:round}
+.sf-charred-crack{fill:none;stroke:var(--sf-charred-crack);stroke-width:1;stroke-linecap:round}
+.sf-charred-ash{fill:none;stroke:var(--sf-charred-ash);stroke-width:1.15;stroke-linecap:round}
+.sf-regrowth-stem{fill:none;stroke:var(--sf-regrowth-stem);stroke-width:1.25;stroke-linecap:round}
+.sf-regrowth-dark{fill:var(--sf-regrowth-dark);stroke:var(--sf-regrowth-stem);stroke-width:.6;stroke-opacity:.34}
+.sf-regrowth-mid{fill:var(--sf-regrowth-mid);stroke:var(--sf-regrowth-stem);stroke-width:.5;stroke-opacity:.28}
+.sf-regrowth-light{fill:var(--sf-regrowth-light)}
+.sf-plain-patch-fill{fill:var(--sf-plain-patch-fill)}
+.sf-plain-patch-core{fill:var(--sf-plain-patch-core)}
+.sf-plain-patch-rim{fill:none;stroke:var(--sf-plain-patch-rim);stroke-width:1.1;stroke-linecap:round}
+/* Участок 9 («Слоны и человек»): спокойный коридор сохранения — широкие солнечные прогалины, мягкий тёплый свет и редкие природные туры-камни */
+.jungle-scene[data-biome="savanna"]{
+  --sf-z9-edge:rgba(162,144,88,.16);
+  --sf-z9-mid:rgba(206,184,120,.14);
+  --sf-z9-core:rgba(250,234,178,.22);
+  --sf-z9-glade:rgba(234,212,146,.48);
+  --sf-z9-cairn-wash:rgba(138,116,86,.26);
+  --sf-cairn-base:#b49d7d;
+  --sf-cairn-mid:#c5b08f;
+  --sf-cairn-cap:#d5c3a4;
+  --sf-cairn-hi:rgba(248,238,214,.62);
+  --sf-cairn-lichen:rgba(146,154,112,.54);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"]{
+  --sf-z9-edge:rgba(38,34,23,.44);
+  --sf-z9-mid:rgba(50,42,28,.30);
+  --sf-z9-core:rgba(68,56,36,.24);
+  --sf-z9-glade:rgba(98,80,48,.38);
+  --sf-z9-cairn-wash:rgba(24,19,16,.46);
+  --sf-cairn-base:#625442;
+  --sf-cairn-mid:#756650;
+  --sf-cairn-cap:#8a7a61;
+  --sf-cairn-hi:rgba(216,198,162,.36);
+  --sf-cairn-lichen:rgba(92,102,70,.48);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"]{
+    --sf-z9-edge:rgba(38,34,23,.44);
+    --sf-z9-mid:rgba(50,42,28,.30);
+    --sf-z9-core:rgba(68,56,36,.24);
+    --sf-z9-glade:rgba(98,80,48,.38);
+    --sf-z9-cairn-wash:rgba(24,19,16,.46);
+    --sf-cairn-base:#625442;
+    --sf-cairn-mid:#756650;
+    --sf-cairn-cap:#8a7a61;
+    --sf-cairn-hi:rgba(216,198,162,.36);
+    --sf-cairn-lichen:rgba(92,102,70,.48);
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-z9-corridor-wash{
+  opacity:.92;
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone9-ground{
+  opacity:.86;
+  --sf-soft-earth-fill:rgba(196,174,124,.30);
+  --sf-soft-earth-core:rgba(176,154,104,.24);
+  --sf-soft-earth-rim:rgba(242,226,176,.50);
+  --sf-moist-dark:#6f7840;
+  --sf-moist-light:#969b58;
+  --sf-grass-light:#c8b06c;
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone9-ground{
+  opacity:.84;
+  --sf-soft-earth-fill:rgba(76,64,42,.34);
+  --sf-soft-earth-core:rgba(62,52,34,.32);
+  --sf-soft-earth-rim:rgba(154,134,92,.32);
+  --sf-moist-dark:#464e2c;
+  --sf-moist-light:#636b3c;
+  --sf-grass-light:#8a7c4e;
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone9-ground{
+    opacity:.84;
+    --sf-soft-earth-fill:rgba(76,64,42,.34);
+    --sf-soft-earth-core:rgba(62,52,34,.32);
+    --sf-soft-earth-rim:rgba(154,134,92,.32);
+    --sf-moist-dark:#464e2c;
+    --sf-moist-light:#636b3c;
+    --sf-grass-light:#8a7c4e;
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone9-landmarks{
+  opacity:.92;
+  --sf-leaf-dark:#646a3a;
+  --sf-leaf-mid:#82864a;
+  --sf-leaf-light:#a8aa62;
+  --sf-leaf-vein:rgba(54,54,28,.28);
+  --sf-trunk:#6a5036;
+  --sf-cast-shadow:rgba(54,42,22,.18);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .savanna-zone9-landmarks{
+  opacity:.86;
+  --sf-leaf-dark:#363a22;
+  --sf-leaf-mid:#4b4f2e;
+  --sf-leaf-light:#676a3f;
+  --sf-leaf-vein:rgba(18,19,12,.42);
+  --sf-trunk:#483626;
+  --sf-cast-shadow:rgba(8,6,8,.34);
+}
+@media (prefers-color-scheme:dark){
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .savanna-zone9-landmarks{
+    opacity:.86;
+    --sf-leaf-dark:#363a22;
+    --sf-leaf-mid:#4b4f2e;
+    --sf-leaf-light:#676a3f;
+    --sf-leaf-vein:rgba(18,19,12,.42);
+    --sf-trunk:#483626;
+    --sf-cast-shadow:rgba(8,6,8,.34);
+  }
+}
+.jungle-scene[data-biome="savanna"] .savanna-zone9-landmarks .sf-leaf-dark,
+.jungle-scene[data-biome="savanna"] .savanna-zone9-landmarks .sf-leaf-mid,
+.jungle-scene[data-biome="savanna"] .savanna-zone9-landmarks .sf-trunk,
+.jungle-scene[data-biome="savanna"] .savanna-zone9-landmarks .sf-cairn-base,
+.jungle-scene[data-biome="savanna"] .savanna-zone9-landmarks .sf-cairn-mid,
+.jungle-scene[data-biome="savanna"] .savanna-zone9-landmarks .sf-cairn-cap{
+  stroke-opacity:.30;
+}
+.sf-cairn-base{fill:var(--sf-cairn-base);stroke:var(--sf-stroke);stroke-width:.95;stroke-linejoin:round}
+.sf-cairn-mid{fill:var(--sf-cairn-mid);stroke:var(--sf-stroke);stroke-width:.85;stroke-linejoin:round}
+.sf-cairn-cap{fill:var(--sf-cairn-cap);stroke:var(--sf-stroke);stroke-width:.8;stroke-linejoin:round}
+.sf-cairn-hi{fill:none;stroke:var(--sf-cairn-hi);stroke-width:1.05;stroke-linecap:round}
+.sf-cairn-lichen{fill:var(--sf-cairn-lichen)}
 .jungle-scene[data-biome="savanna"] .savanna-ground-tex,
 .jungle-scene[data-biome="savanna"] .savanna-ground-tex-rich{
-  opacity:.18;
+  opacity:.14;
+  mix-blend-mode:normal;
 }
 .savanna-ground-tex{opacity:var(--sf-tex-op,.42);mix-blend-mode:var(--sf-tex-blend,multiply)}
 .savanna-ground-tex-rich{opacity:.38;mix-blend-mode:multiply}
@@ -2314,11 +3136,12 @@ h3{font-size:16px;margin:.8em 0 .3em}
 .sf-ford-stone-alt{fill:var(--sf-stone-alt);stroke:var(--sf-stroke);stroke-width:.95;stroke-opacity:.48;stroke-linejoin:round}
 .sf-stone-hi{fill:none;stroke:var(--sf-stone-hi);stroke-width:1.5;stroke-linecap:round;opacity:.78}
 .sf-ford.done .sf-ford-stone{stroke:var(--sf-stroke)}
-.sf-ford .jf-water-foam{animation:ev1-foam 3.2s ease-in-out infinite}
+.sf-ford .jf-water-foam{opacity:.72}
 
 .sf-sparkle{fill:#ffffff;opacity:.92}
-@keyframes sf-twinkle{0%,100%{opacity:.45;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
-.sf-water-glint{transform-box:fill-box;transform-origin:center;animation:sf-twinkle 4.2s ease-in-out infinite}
+@keyframes sf-twinkle{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:.95;transform:scale(1.08)}}
+.sf-water-glint{transform-box:fill-box;transform-origin:center;opacity:.62}
+.sf-water-glint.is-twinkle{animation:sf-twinkle 6.4s ease-in-out infinite}
 
 .sf-cliff-wall{fill:var(--sf-cliff-wall);stroke:var(--sf-stroke);stroke-width:1.05;stroke-opacity:.5;stroke-linejoin:round}
 .sf-cliff-top{fill:var(--sf-cliff-top);stroke:var(--sf-stroke);stroke-width:.95;stroke-opacity:.44;stroke-linejoin:round}
@@ -2385,7 +3208,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --jf-water-foam:color-mix(in srgb,rgba(248,253,255,.88) calc(var(--sf-river-vitality,0) * 100%),rgba(228,236,240,.46));
 
   /* Мягкое оживление полян вокруг пройденных узлов без резких скачков */
-  --jf-clearing:color-mix(in srgb,#d9e49c calc(var(--sf-life,0) * 42%),#faecad);
+  --jf-clearing:#efe0b4;
 }
 [data-theme="dark"] .jungle-scene[data-biome="savanna"] .jungle-backdrop[data-savanna-life]{
   --sf-life-ground:#4c7b40;
@@ -2408,7 +3231,7 @@ h3{font-size:16px;margin:.8em 0 .3em}
   --jf-river-stream:color-mix(in srgb,#6fd0f7 calc(var(--sf-river-vitality,0) * 100%),#477d99);
   --jf-river-glint:color-mix(in srgb,rgba(224,247,255,.88) calc(var(--sf-river-vitality,0) * 100%),rgba(182,212,228,.34));
   --jf-water-foam:color-mix(in srgb,rgba(196,234,255,.56) calc(var(--sf-river-vitality,0) * 100%),rgba(148,178,198,.26));
-  --jf-clearing:color-mix(in srgb,#3b4a2b calc(var(--sf-life,0) * 52%),#453722);
+  --jf-clearing:#3d2f1e;
 }
 @media (prefers-color-scheme:dark){
   [data-theme="auto"] .jungle-scene[data-biome="savanna"] .jungle-backdrop[data-savanna-life]{
@@ -2432,60 +3255,72 @@ h3{font-size:16px;margin:.8em 0 .3em}
     --jf-river-stream:color-mix(in srgb,#6fd0f7 calc(var(--sf-river-vitality,0) * 100%),#477d99);
     --jf-river-glint:color-mix(in srgb,rgba(224,247,255,.88) calc(var(--sf-river-vitality,0) * 100%),rgba(182,212,228,.34));
     --jf-water-foam:color-mix(in srgb,rgba(196,234,255,.56) calc(var(--sf-river-vitality,0) * 100%),rgba(148,178,198,.26));
-    --jf-clearing:color-mix(in srgb,#3b4a2b calc(var(--sf-life,0) * 52%),#453722);
+    --jf-clearing:#3d2f1e;
   }
 }
 
-/* Плавная модуляция течения и ряби реки саванны */
+/* Плавная модуляция течения и ряби реки саванны (композитная анимация без CPU-перерисовки штрихов) */
+@keyframes sf-water-sheen{
+  from{opacity:calc(var(--sf-flow-op,.45) * .72)}
+  to{opacity:var(--sf-flow-op,.45)}
+}
+@keyframes sf-ripple-sheen{
+  from{opacity:calc(var(--sf-glint-op,.45) * .68)}
+  to{opacity:var(--sf-glint-op,.45)}
+}
+@keyframes sf-ripple-sheen-slow{
+  from{opacity:calc(var(--sf-glint-op,.45) * .56)}
+  to{opacity:calc(var(--sf-glint-op,.45) * .85)}
+}
 .jungle-scene[data-biome="savanna"] .sf-river-stream{transition:opacity .45s ease}
 .jungle-scene[data-biome="savanna"] .sf-river-flow{
   opacity:var(--sf-flow-op,.45);
-  animation-duration:var(--sf-river-flow-dur,9s);
-  transition:opacity .45s ease;
+  animation:sf-water-sheen var(--sf-river-flow-dur,9s) ease-in-out infinite alternate;
+  will-change:opacity;
 }
 .jungle-scene[data-biome="savanna"] .sf-river-ripple{
   opacity:var(--sf-glint-op,.45);
-  animation-duration:var(--sf-ripple-dur,12s);
-  transition:opacity .45s ease;
+  animation:sf-ripple-sheen var(--sf-ripple-dur,12s) ease-in-out infinite alternate;
+  will-change:opacity;
 }
 .jungle-scene[data-biome="savanna"] .sf-river-ripple-slow{
   opacity:calc(var(--sf-glint-op,.45) * .85);
-  animation-duration:var(--sf-ripple-slow-dur,16s);
-  transition:opacity .45s ease;
+  animation:sf-ripple-sheen-slow var(--sf-ripple-slow-dur,16s) ease-in-out -4s infinite alternate;
+  will-change:opacity;
 }
 .jungle-scene[data-biome="savanna"] .sf-ford-foam{
   opacity:var(--sf-foam-op,.6);
   transition:opacity .45s ease;
 }
 
-/* Постепенное оживление исходных деревьев, кустов, кактусов и сухой травы саванны от сухого покоя (0%) к живой зелени и цветению (100%) */
+/* Постепенное оживление исходных деревьев, кустов, кактусов и сухой травы саванны от тёплого сухого покоя (0%) к живой зелени и цветению (100%) */
 .jungle-scene[data-biome="savanna"] .is-savanna-prop{
-  --sf-grass:color-mix(in srgb,var(--sf-life-blade) calc(var(--sf-prop-life,0) * 100%),#8e7438);
-  --sf-grass-light:color-mix(in srgb,#b5cf6d calc(var(--sf-prop-life,0) * 100%),#c4a65e);
-  --sf-leaf-dark:color-mix(in srgb,#4d7e34 calc(var(--sf-prop-life,0) * 100%),#5c723f);
-  --sf-leaf-mid:color-mix(in srgb,#6ba342 calc(var(--sf-prop-life,0) * 100%),#799252);
-  --sf-leaf-light:color-mix(in srgb,#94c25c calc(var(--sf-prop-life,0) * 100%),#9ab36c);
-  --sf-leaf-vein:color-mix(in srgb,rgba(44,68,24,.38) calc(var(--sf-prop-life,0) * 100%),rgba(64,52,28,.34));
-  --sf-berry-ochre:color-mix(in srgb,#d98836 calc(var(--sf-prop-life,0) * 100%),#9f7c54);
+  --sf-grass:color-mix(in srgb,var(--sf-life-blade) calc(var(--sf-prop-life,0) * 100%),#967a3c);
+  --sf-grass-light:color-mix(in srgb,#b5cf6d calc(var(--sf-prop-life,0) * 100%),#ccb066);
+  --sf-leaf-dark:color-mix(in srgb,#4d7e34 calc(var(--sf-prop-life,0) * 100%),#6a733a);
+  --sf-leaf-mid:color-mix(in srgb,#6ba342 calc(var(--sf-prop-life,0) * 100%),#89924b);
+  --sf-leaf-light:color-mix(in srgb,#94c25c calc(var(--sf-prop-life,0) * 100%),#b0b566);
+  --sf-leaf-vein:color-mix(in srgb,rgba(44,68,24,.38) calc(var(--sf-prop-life,0) * 100%),rgba(68,56,28,.32));
+  --sf-berry-ochre:color-mix(in srgb,#d98836 calc(var(--sf-prop-life,0) * 100%),#b38850);
 }
 [data-theme="dark"] .jungle-scene[data-biome="savanna"] .is-savanna-prop{
-  --sf-grass:color-mix(in srgb,var(--sf-life-blade) calc(var(--sf-prop-life,0) * 100%),#735e34);
-  --sf-grass-light:color-mix(in srgb,#7ea862 calc(var(--sf-prop-life,0) * 100%),#9e844d);
-  --sf-leaf-dark:color-mix(in srgb,#2f562b calc(var(--sf-prop-life,0) * 100%),#3a5230);
-  --sf-leaf-mid:color-mix(in srgb,#4b7c40 calc(var(--sf-prop-life,0) * 100%),#4e6a3e);
-  --sf-leaf-light:color-mix(in srgb,#6b9e54 calc(var(--sf-prop-life,0) * 100%),#6a8652);
-  --sf-leaf-vein:color-mix(in srgb,rgba(14,26,14,.48) calc(var(--sf-prop-life,0) * 100%),rgba(24,20,12,.44));
-  --sf-berry-ochre:color-mix(in srgb,#c4762c calc(var(--sf-prop-life,0) * 100%),#765a3e);
+  --sf-grass:color-mix(in srgb,var(--sf-life-blade) calc(var(--sf-prop-life,0) * 100%),#786336);
+  --sf-grass-light:color-mix(in srgb,#7ea862 calc(var(--sf-prop-life,0) * 100%),#a38a50);
+  --sf-leaf-dark:color-mix(in srgb,#2f562b calc(var(--sf-prop-life,0) * 100%),#3d4c2d);
+  --sf-leaf-mid:color-mix(in srgb,#4b7c40 calc(var(--sf-prop-life,0) * 100%),#55673d);
+  --sf-leaf-light:color-mix(in srgb,#6b9e54 calc(var(--sf-prop-life,0) * 100%),#74864f);
+  --sf-leaf-vein:color-mix(in srgb,rgba(14,26,14,.48) calc(var(--sf-prop-life,0) * 100%),rgba(24,20,12,.42));
+  --sf-berry-ochre:color-mix(in srgb,#c4762c calc(var(--sf-prop-life,0) * 100%),#826342);
 }
 @media (prefers-color-scheme:dark){
   [data-theme="auto"] .jungle-scene[data-biome="savanna"] .is-savanna-prop{
-    --sf-grass:color-mix(in srgb,var(--sf-life-blade) calc(var(--sf-prop-life,0) * 100%),#735e34);
-    --sf-grass-light:color-mix(in srgb,#7ea862 calc(var(--sf-prop-life,0) * 100%),#9e844d);
-    --sf-leaf-dark:color-mix(in srgb,#2f562b calc(var(--sf-prop-life,0) * 100%),#3a5230);
-    --sf-leaf-mid:color-mix(in srgb,#4b7c40 calc(var(--sf-prop-life,0) * 100%),#4e6a3e);
-    --sf-leaf-light:color-mix(in srgb,#6b9e54 calc(var(--sf-prop-life,0) * 100%),#6a8652);
-    --sf-leaf-vein:color-mix(in srgb,rgba(14,26,14,.48) calc(var(--sf-prop-life,0) * 100%),rgba(24,20,12,.44));
-    --sf-berry-ochre:color-mix(in srgb,#c4762c calc(var(--sf-prop-life,0) * 100%),#765a3e);
+    --sf-grass:color-mix(in srgb,var(--sf-life-blade) calc(var(--sf-prop-life,0) * 100%),#786336);
+    --sf-grass-light:color-mix(in srgb,#7ea862 calc(var(--sf-prop-life,0) * 100%),#a38a50);
+    --sf-leaf-dark:color-mix(in srgb,#2f562b calc(var(--sf-prop-life,0) * 100%),#3d4c2d);
+    --sf-leaf-mid:color-mix(in srgb,#4b7c40 calc(var(--sf-prop-life,0) * 100%),#55673d);
+    --sf-leaf-light:color-mix(in srgb,#6b9e54 calc(var(--sf-prop-life,0) * 100%),#74864f);
+    --sf-leaf-vein:color-mix(in srgb,rgba(14,26,14,.48) calc(var(--sf-prop-life,0) * 100%),rgba(24,20,12,.42));
+    --sf-berry-ochre:color-mix(in srgb,#c4762c calc(var(--sf-prop-life,0) * 100%),#826342);
   }
 }
 
@@ -3026,13 +3861,18 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
 
 /* Мягкая подложка-тень под соединительными тропами и бродами саванны */
 .jungle-scene[data-biome="savanna"] .trail-seg-bed{
-  stroke:rgba(72,44,16,.24);
+  stroke:rgba(72,44,16,.22);
   stroke-width:8;
   stroke-dasharray:7 9;
 }
 .jungle-scene[data-biome="savanna"] .trail-seg-bed.bridge{
-  stroke:rgba(46,44,36,.24);
+  stroke:rgba(46,44,36,.22);
   stroke-width:7.5;
+}
+.jungle-scene[data-biome="savanna"] .trail-seg-bed.is-active{
+  stroke:rgba(126,64,18,.34);
+  stroke-width:9.5;
+  stroke-dasharray:8 7;
 }
 .jungle-scene[data-biome="savanna"] .trail-seg-bed.done{
   stroke:rgba(68,40,14,.28);
@@ -3040,14 +3880,20 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   stroke-dasharray:none;
 }
 .jungle-scene[data-biome="savanna"] .trail-seg{
-  stroke:#d69939;
-  stroke-width:3.8;
+  stroke:#c99648;
+  stroke-width:3.6;
   stroke-dasharray:7 9;
-  opacity:.86;
+  opacity:.72;
 }
 .jungle-scene[data-biome="savanna"] .trail-seg.bridge{
-  stroke:#d69939;
-  opacity:.72;
+  stroke:#c99648;
+  opacity:.64;
+}
+.jungle-scene[data-biome="savanna"] .trail-seg.is-active{
+  stroke:#efaa36;
+  stroke-width:4.8;
+  stroke-dasharray:8 7;
+  opacity:.98;
 }
 .jungle-scene[data-biome="savanna"] .trail-seg.done{
   stroke:#e3aa42;
@@ -3055,17 +3901,24 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   opacity:.95;
 }
 [data-theme="dark"] .jungle-scene[data-biome="savanna"] .trail-seg-bed{
-  stroke:rgba(8,6,12,.54);
+  stroke:rgba(8,6,12,.52);
 }
 [data-theme="dark"] .jungle-scene[data-biome="savanna"] .trail-seg-bed.bridge{
-  stroke:rgba(8,10,16,.56);
+  stroke:rgba(8,10,16,.54);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .trail-seg-bed.is-active{
+  stroke:rgba(18,12,8,.62);
 }
 [data-theme="dark"] .jungle-scene[data-biome="savanna"] .trail-seg-bed.done{
   stroke:rgba(8,6,10,.58);
 }
 [data-theme="dark"] .jungle-scene[data-biome="savanna"] .trail-seg{
-  stroke:#ca8f38;
-  opacity:.82;
+  stroke:#b8843a;
+  opacity:.68;
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .trail-seg.is-active{
+  stroke:#ebb24e;
+  opacity:.96;
 }
 [data-theme="dark"] .jungle-scene[data-biome="savanna"] .trail-seg.done{
   stroke:#e0a748;
@@ -3073,17 +3926,24 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
 }
 @media (prefers-color-scheme:dark){
   [data-theme="auto"] .jungle-scene[data-biome="savanna"] .trail-seg-bed{
-    stroke:rgba(8,6,12,.54);
+    stroke:rgba(8,6,12,.52);
   }
   [data-theme="auto"] .jungle-scene[data-biome="savanna"] .trail-seg-bed.bridge{
-    stroke:rgba(8,10,16,.56);
+    stroke:rgba(8,10,16,.54);
+  }
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .trail-seg-bed.is-active{
+    stroke:rgba(18,12,8,.62);
   }
   [data-theme="auto"] .jungle-scene[data-biome="savanna"] .trail-seg-bed.done{
     stroke:rgba(8,6,10,.58);
   }
   [data-theme="auto"] .jungle-scene[data-biome="savanna"] .trail-seg{
-    stroke:#ca8f38;
-    opacity:.82;
+    stroke:#b8843a;
+    opacity:.68;
+  }
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .trail-seg.is-active{
+    stroke:#ebb24e;
+    opacity:.96;
   }
   [data-theme="auto"] .jungle-scene[data-biome="savanna"] .trail-seg.done{
     stroke:#e0a748;
@@ -3192,21 +4052,21 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   --sn-done-text:#302716;
   --sn-done-mark:#546a37;
 
-  --sn-cur-face:#f0c26b;
-  --sn-cur-face-hi:#fbe2a4;
-  --sn-cur-hearth:#df9f42;
+  --sn-cur-face:#f4c668;
+  --sn-cur-face-hi:#fde6a6;
+  --sn-cur-hearth:#e29e3c;
   --sn-cur-bevel:#a4651d;
-  --sn-cur-rim-hi:rgba(255,252,238,.88);
-  --sn-cur-rim:rgba(166,77,28,.82);
-  --sn-cur-glow:rgba(232,162,54,.24);
+  --sn-cur-rim-hi:rgba(255,252,238,.92);
+  --sn-cur-rim:rgba(176,72,22,.94);
+  --sn-cur-glow:rgba(238,166,48,.34);
   --sn-cur-text:#261406;
 
-  --sn-locked-face:#bfb39e;
-  --sn-locked-face-hi:#c8beaa;
-  --sn-locked-hearth:#b1a690;
-  --sn-locked-bevel:#8d816d;
-  --sn-locked-rim-hi:rgba(250,244,230,.38);
-  --sn-locked-text:#4d4133;
+  --sn-locked-face:#c3b7a2;
+  --sn-locked-face-hi:#ccc1ad;
+  --sn-locked-hearth:#b5aa94;
+  --sn-locked-bevel:#968a76;
+  --sn-locked-rim-hi:rgba(250,244,230,.36);
+  --sn-locked-text:#5b4e3e;
 
   --sn-cairn-face:#e6c98e;
   --sn-cairn-face-hi:#f2dca5;
@@ -3238,7 +4098,11 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   padding-bottom:calc(72px + env(safe-area-inset-bottom));
 }
 .jungle-scene[data-biome="savanna"] .nodebox.cur{
-  margin-top:40px;
+  margin-top:46px;
+}
+.jungle-scene[data-biome="savanna"] .nodebox.cur.has-bolus{
+  margin-top:60px;
+  margin-bottom:10px;
 }
 .jungle-scene[data-biome="savanna"] > .unit:first-of-type .path > .nodebox.cur:first-of-type{
   margin-top:0;
@@ -3274,7 +4138,7 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   inset:-11px -11px -13px;
   background:radial-gradient(closest-side,var(--sn-cur-glow) 0%,transparent 74%);
   animation:none;
-  opacity:.82;
+  opacity:.92;
 }
 
 .jungle-scene[data-biome="savanna"] .node.is-savanna,
@@ -3370,7 +4234,7 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
 .sn-rim-hi{fill:none;stroke:var(--sn-rim-hi);stroke-width:1.7;stroke-linecap:round}
 .sn-grain{fill:none;stroke:var(--sn-ink-soft);stroke-width:1.05;stroke-linecap:round}
 .sn-notch-mark{fill:none;stroke:var(--sn-ink-bevel);stroke-width:1.15;stroke-linecap:round}
-.sn-cur-rim{fill:none;stroke:var(--sn-cur-rim);stroke-width:1.45;opacity:.76}
+.sn-cur-rim{fill:none;stroke:var(--sn-cur-rim);stroke-width:1.75;opacity:.92}
 
 .sn-face-content{
   position:relative;
@@ -3532,9 +4396,17 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
 .jungle-scene[data-biome="savanna"] .nodebox[data-has-stars="1"] > .node-tag{
   top:calc(100% + 17px);
 }
+.jungle-scene[data-biome="savanna"] .nodebox.has-bolus > .node-tag{
+  top:calc(100% + 12px);
+}
 .jungle-scene[data-biome="savanna"] .node-tag.cur{
   border-color:rgba(164,77,29,.58);
   background:#fdf7e9;
+}
+.jungle-scene[data-biome="savanna"] .node-tag-meta{
+  margin-top:4px;
+  padding-top:3px;
+  border-top:1px solid rgba(164,126,72,.22);
 }
 .jungle-scene[data-biome="savanna"] .node-tag-here{
   color:var(--sn-focus);
@@ -3565,7 +4437,7 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   box-shadow:0 0 0 2.5px color-mix(in srgb,var(--unit,var(--green)) 20%,transparent);
 }
 .jungle-scene[data-biome="savanna"] .bubble{
-  bottom:calc(100% + 4px);
+  bottom:calc(100% + 10px);
   padding:6px 14px;
   border-width:1.5px;
   border-bottom-width:3px;
@@ -3577,6 +4449,9 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   letter-spacing:.07em;
   box-shadow:0 6px 14px rgba(66,40,14,.18);
   animation:none !important;
+}
+.jungle-scene[data-biome="savanna"] .nodebox.has-bolus > .bubble{
+  bottom:calc(100% + 14px);
 }
 .jungle-scene[data-biome="savanna"] .bubble:after{
   bottom:-7px;
@@ -3682,21 +4557,21 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   --sn-done-text:#f1ead6;
   --sn-done-mark:#9ab977;
 
-  --sn-cur-face:#76522b;
-  --sn-cur-face-hi:#8d6336;
-  --sn-cur-hearth:#5c3f1f;
+  --sn-cur-face:#855a2b;
+  --sn-cur-face-hi:#9e6d36;
+  --sn-cur-hearth:#66441f;
   --sn-cur-bevel:#382411;
-  --sn-cur-rim-hi:rgba(252,220,166,.44);
-  --sn-cur-rim:rgba(228,162,74,.86);
-  --sn-cur-glow:rgba(224,158,66,.22);
+  --sn-cur-rim-hi:rgba(252,220,166,.48);
+  --sn-cur-rim:rgba(242,174,78,.94);
+  --sn-cur-glow:rgba(236,164,64,.30);
   --sn-cur-text:#fff6e2;
 
-  --sn-locked-face:#27231f;
-  --sn-locked-face-hi:#312c27;
-  --sn-locked-hearth:#201d19;
+  --sn-locked-face:#25221e;
+  --sn-locked-face-hi:#2e2a25;
+  --sn-locked-hearth:#1f1c18;
   --sn-locked-bevel:#161311;
-  --sn-locked-rim-hi:rgba(186,174,156,.15);
-  --sn-locked-text:#b8ac99;
+  --sn-locked-rim-hi:rgba(186,174,156,.14);
+  --sn-locked-text:#9e9382;
 
   --sn-cairn-face:#564227;
   --sn-cairn-face-hi:#695030;
@@ -3730,6 +4605,9 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
 [data-theme="dark"] .jungle-scene[data-biome="savanna"] .node-tag.cur{
   border-color:rgba(224,159,72,.52);
   background:rgba(46,35,24,.95);
+}
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .node-tag-meta{
+  border-top-color:rgba(212,174,114,.22);
 }
 [data-theme="dark"] .jungle-scene[data-biome="savanna"] .node-tag.done{
   border-color:rgba(222,172,76,.42);
@@ -3798,21 +4676,21 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
     --sn-done-text:#f1ead6;
     --sn-done-mark:#9ab977;
 
-    --sn-cur-face:#76522b;
-    --sn-cur-face-hi:#8d6336;
-    --sn-cur-hearth:#5c3f1f;
+    --sn-cur-face:#855a2b;
+    --sn-cur-face-hi:#9e6d36;
+    --sn-cur-hearth:#66441f;
     --sn-cur-bevel:#382411;
-    --sn-cur-rim-hi:rgba(252,220,166,.44);
-    --sn-cur-rim:rgba(228,162,74,.86);
-    --sn-cur-glow:rgba(224,158,66,.22);
+    --sn-cur-rim-hi:rgba(252,220,166,.48);
+    --sn-cur-rim:rgba(242,174,78,.94);
+    --sn-cur-glow:rgba(236,164,64,.30);
     --sn-cur-text:#fff6e2;
 
-    --sn-locked-face:#27231f;
-    --sn-locked-face-hi:#312c27;
-    --sn-locked-hearth:#201d19;
+    --sn-locked-face:#25221e;
+    --sn-locked-face-hi:#2e2a25;
+    --sn-locked-hearth:#1f1c18;
     --sn-locked-bevel:#161311;
-    --sn-locked-rim-hi:rgba(186,174,156,.15);
-    --sn-locked-text:#b8ac99;
+    --sn-locked-rim-hi:rgba(186,174,156,.14);
+    --sn-locked-text:#9e9382;
 
     --sn-cairn-face:#564227;
     --sn-cairn-face-hi:#695030;
@@ -3846,6 +4724,9 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   [data-theme="auto"] .jungle-scene[data-biome="savanna"] .node-tag.cur{
     border-color:rgba(224,159,72,.52);
     background:rgba(46,35,24,.95);
+  }
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .node-tag-meta{
+    border-top-color:rgba(212,174,114,.22);
   }
   [data-theme="auto"] .jungle-scene[data-biome="savanna"] .node-tag.done{
     border-color:rgba(222,172,76,.42);

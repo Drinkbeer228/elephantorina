@@ -522,6 +522,13 @@ export const ru = {
   'world.openCourseLabel': 'Курс: {title}',
   'world.allDone': 'Весь мир ожил!',
   'world.lockedBadge': 'Недоступно',
+  'errorBoundary.sceneTitle': 'Не удалось отрисовать фон маршрута',
+  'errorBoundary.pageTitle': 'Не удалось отобразить экран',
+  'errorBoundary.sceneSub': 'Узлы уроков остаются доступными. Можно повторить отрисовку фона или перезагрузить страницу.',
+  'errorBoundary.pageSub': 'Попробуйте перезагрузить страницу. Диагностика приведена ниже.',
+  'errorBoundary.unknown': 'Неизвестная ошибка',
+  'errorBoundary.retry': 'Повторить',
+  'errorBoundary.reload': 'Перезагрузить',
 } as const satisfies Record<string, Msg>;
 
 export type Key = keyof typeof ru;

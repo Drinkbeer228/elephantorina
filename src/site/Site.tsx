@@ -8,6 +8,7 @@ import { useRoute } from './state';
 import { usePathMode } from './pathMode';
 import { Loading } from './ui';
 import { loadManifest, useAsync } from './data';
+import { SceneErrorBoundary } from './SceneErrorBoundary';
 
 function routeKey(r: Route): string {
   switch (r.page) {
@@ -53,6 +54,17 @@ export function Site() {
     if (route.page === 'course') return;
     window.scrollTo(0, 0);
   }, [route.page, route.page === 'lesson' ? route.id : '']);
+  useEffect(() => {
+    const sync = () => {
+      document.documentElement.classList.toggle('is-page-hidden', document.hidden);
+    };
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      document.removeEventListener('visibilitychange', sync);
+      document.documentElement.classList.remove('is-page-hidden');
+    };
+  }, []);
 
   const isDevSort = route.page === 'demo-sort' && import.meta.env.DEV;
 
@@ -75,7 +87,13 @@ export function Site() {
 
   const pageKey = routeKey(route);
   if (route.page === 'lesson' || route.page === 'review-session' || isDevSort) {
-    return <div className="lessonview"><div className="page-fade" key={pageKey}>{page}</div></div>;
+    return (
+      <div className="lessonview">
+        <div className="page-fade" key={pageKey}>
+          <SceneErrorBoundary scope="page">{page}</SceneErrorBoundary>
+        </div>
+      </div>
+    );
   }
 
   const isPath = route.page === 'home' || route.page === 'course';
@@ -109,7 +127,9 @@ export function Site() {
       </nav>
       <div className="main">
         <div className={`content${isPath ? ' path-flush' : ''}`}>
-          <div className="page-fade" key={pageKey}>{page}</div>
+          <div className="page-fade" key={pageKey}>
+            <SceneErrorBoundary scope="page">{page}</SceneErrorBoundary>
+          </div>
         </div>
       </div>
     </div>

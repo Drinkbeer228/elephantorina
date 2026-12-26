@@ -2,6 +2,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 
 import type { CourseOverlay, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { shownStatus } from '../content-model/status';
 import type { Term } from '../content-model/types';
+import { attachActiveUnitTracker } from './activeUnit';
 import { Bolus } from './Bolus';
 import {
   BOLUS_HOP_TIMING,
@@ -25,6 +26,7 @@ import {
   type JungleUnitBand,
 } from './jungleLayout';
 import { JungleScene } from './JungleScene';
+import { SceneErrorBoundary } from './SceneErrorBoundary';
 import { FarRidges } from './FarRidges.tsx';
 import {
   buildSproutSchedule,
@@ -548,7 +550,7 @@ function BiomeBandView({
 
   const crossTrailSegments = useMemo(() => {
     if (metrics.width <= 0 || metrics.height <= 0 || metrics.nodes.length === 0) return [];
-    const segs: Array<{ key: string; d: string; done: boolean; toId: string; yMin: number; yMax: number; isBridge?: boolean }> = [];
+    const segs: Array<{ key: string; d: string; done: boolean; active: boolean; toId: string; yMin: number; yMax: number; isBridge?: boolean }> = [];
     const midX = Math.round((metrics.width / 2) * 10) / 10;
     if (!isFirstBand) {
       const first = metrics.nodes[0]!;
@@ -557,6 +559,7 @@ function BiomeBandView({
         key: `lead->${first.id}`,
         d: `M ${midX} 0 C ${midX} ${midY}, ${first.x} ${midY}, ${first.x} ${first.y}`,
         done: first.done,
+        active: !first.done && first.id === currentLessonId,
         toId: first.id,
         yMin: 0,
         yMax: first.y + 10,
@@ -567,10 +570,12 @@ function BiomeBandView({
       const a = metrics.nodes[i]!;
       const b = metrics.nodes[i + 1]!;
       const midY = (a.y + b.y) / 2;
+      const done = a.done && b.done;
       segs.push({
         key: `${a.id}->${b.id}`,
         d: `M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`,
-        done: a.done && b.done,
+        done,
+        active: !done && (b.id === currentLessonId || (isFirstBand && i === 0 && a.id === currentLessonId && !a.done)),
         toId: b.id,
         yMin: Math.min(a.y, b.y) - 10,
         yMax: Math.max(a.y, b.y) + 10,
@@ -583,6 +588,7 @@ function BiomeBandView({
         key: `${last.id}->tail`,
         d: `M ${last.x} ${last.y} C ${last.x} ${midY}, ${midX} ${midY}, ${midX} ${metrics.height}`,
         done: last.done,
+        active: false,
         toId: last.id,
         yMin: last.y - 10,
         yMax: metrics.height,
@@ -590,7 +596,7 @@ function BiomeBandView({
       });
     }
     return segs;
-  }, [metrics, isFirstBand, isLastBand, hasTransition]);
+  }, [metrics, isFirstBand, isLastBand, hasTransition, currentLessonId]);
 
   let localCursor = 0;
   const firstEntry = band.entries[0]!;
@@ -603,25 +609,27 @@ function BiomeBandView({
       data-biome={biome}
       data-next-biome={hasTransition ? band.nextBiome! : undefined}
     >
-      <JungleScene
-        courseSlug={firstEntry.course.slug ?? biome}
-        biome={biome}
-        nextBiome={hasTransition ? band.nextBiome! : null}
-        transitionHeight={transitionHeight}
-        savannaSeason={biome === 'savanna' ? savannaSeason : undefined}
-        savannaSeasonRealDone={biome === 'savanna' ? savannaSeasonRealDone : undefined}
-        savannaSeasonActiveId={biome === 'savanna' && savannaSeasonRealDone ? currentLessonId : undefined}
-        nodes={metrics.nodes}
-        seps={metrics.seps}
-        units={metrics.units}
-        width={metrics.width}
-        height={metrics.height}
-        topFade={!isFirstBand}
-        startAtCenter={!isFirstBand}
-        endAtCenter={hasTransition || !isLastBand}
-        naturalHeadwater={isFirstBand}
-        terminusY={isLastBand && !hasTransition ? metrics.riverTerminusY : undefined}
-      />
+      <SceneErrorBoundary scope="scene" lang={lang}>
+        <JungleScene
+          courseSlug={firstEntry.course.slug ?? biome}
+          biome={biome}
+          nextBiome={hasTransition ? band.nextBiome! : null}
+          transitionHeight={transitionHeight}
+          savannaSeason={biome === 'savanna' ? savannaSeason : undefined}
+          savannaSeasonRealDone={biome === 'savanna' ? savannaSeasonRealDone : undefined}
+          savannaSeasonActiveId={biome === 'savanna' && savannaSeasonRealDone ? currentLessonId : undefined}
+          nodes={metrics.nodes}
+          seps={metrics.seps}
+          units={metrics.units}
+          width={metrics.width}
+          height={metrics.height}
+          topFade={!isFirstBand}
+          startAtCenter={!isFirstBand}
+          endAtCenter={hasTransition || !isLastBand}
+          naturalHeadwater={isFirstBand}
+          terminusY={isLastBand && !hasTransition ? metrics.riverTerminusY : undefined}
+        />
+      </SceneErrorBoundary>
       <FarRidges biome={biome} />
       {crossTrailSegments.length > 0 && (
         <svg
@@ -648,17 +656,28 @@ function BiomeBandView({
           {crossTrailSegments.map((seg, idx) => {
             const plan = seg.isBridge ? undefined : sprouting.get(seg.toId);
             const maskUrl = plan ? `url(#trail-reveal-${band.key}-${idx})` : undefined;
+            const activeSuffix = seg.active ? ' is-active' : '';
+            const bedClass = seg.done
+              ? 'trail-seg-bed done'
+              : seg.isBridge
+                ? `trail-seg-bed bridge${activeSuffix}`
+                : `trail-seg-bed${activeSuffix}`;
+            const segClass = seg.done
+              ? 'trail-seg done'
+              : seg.isBridge
+                ? `trail-seg bridge${activeSuffix}`
+                : `trail-seg${activeSuffix}`;
             return (
               <Fragment key={seg.key}>
                 <path
                   d={seg.d}
-                  className={seg.done ? 'trail-seg-bed done' : seg.isBridge ? 'trail-seg-bed bridge' : 'trail-seg-bed'}
+                  className={bedClass}
                   mask={maskUrl}
                   aria-hidden="true"
                 />
                 <path
                   d={seg.d}
-                  className={seg.done ? 'trail-seg done' : seg.isBridge ? 'trail-seg bridge' : 'trail-seg'}
+                  className={segClass}
                   mask={maskUrl}
                   data-trail-revealing={plan ? '1' : undefined}
                 />
@@ -1066,15 +1085,9 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   // Активный уровень — последний, чьё начало уже ушло под верхнюю плашку.
   useEffect(() => {
     if (model.entries.length === 0) return;
-    const onScroll = () => {
-      const line = (document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 0) + 24;
-      let id = '';
-      document.querySelectorAll('.unit').forEach((el) => { if (!id || el.getBoundingClientRect().top <= line) id = el.id; });
-      setActiveUnitId(id);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return attachActiveUnitTracker((id) => {
+      setActiveUnitId((prev) => (prev === id ? prev : id));
+    });
   }, [model.entries.length]);
 
   const activeEntry = useMemo(
@@ -1107,7 +1120,12 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     if (resolvedBolusKeyRef.current === key) return;
     resolvedBolusKeyRef.current = key;
 
-    const storage = typeof window !== 'undefined' ? window.localStorage : null;
+    let storage: Storage | null = null;
+    try {
+      storage = typeof window !== 'undefined' ? window.localStorage : null;
+    } catch {
+      storage = null;
+    }
     const map = loadBolusAnchors(storage);
     const decision = resolveBolusTransition(model.nodes, map[UNIFIED_BOLUS_KEY], bolusPlacement);
 
