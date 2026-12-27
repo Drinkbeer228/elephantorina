@@ -17,15 +17,24 @@ export function readTheme(storage: Pick<Storage, 'getItem'> | undefined): Theme 
 }
 const store = (): Storage | undefined => { try { return typeof localStorage === 'undefined' ? undefined : localStorage; } catch { return undefined; } };
 
-let theme: Theme = readTheme(store());
+/** В текущем спринте фиксируем базовый дневной режим (light); тёмные токены и API сохранены. */
+export const DAY_ONLY_THEME = true;
+
+let theme: Theme = DAY_ONLY_THEME ? DEFAULT_THEME : readTheme(store());
 const subs = new Set<() => void>();
-const apply = () => { if (typeof document !== 'undefined') document.documentElement.dataset.theme = theme; };
+const apply = () => {
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.theme = DAY_ONLY_THEME ? DEFAULT_THEME : theme;
+  }
+};
 apply();
 
-export const getTheme = (): Theme => theme;
+export const getTheme = (): Theme => (DAY_ONLY_THEME ? DEFAULT_THEME : theme);
 export function setTheme(t: Theme): void {
-  theme = t;
-  try { store()?.setItem(THEME_KEY, t); } catch { /* ничего */ }
+  theme = DAY_ONLY_THEME ? DEFAULT_THEME : t;
+  if (!DAY_ONLY_THEME) {
+    try { store()?.setItem(THEME_KEY, t); } catch { /* ничего */ }
+  }
   apply();
   subs.forEach((s) => s());
 }

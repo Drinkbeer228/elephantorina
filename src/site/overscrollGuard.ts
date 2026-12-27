@@ -58,11 +58,31 @@ export function shouldPreventDocumentOverscroll(input: OverscrollCheckInput): bo
   return false;
 }
 
+export interface CachedScrollAncestor {
+  el: Pick<Element, 'scrollTop' | 'scrollHeight' | 'clientHeight'>;
+  overflowY: string;
+}
+
+/** Читает актуальные метрики прокрутки только из кэшированных элементов без вызова getComputedStyle. */
+export function readCachedAncestorMetrics(cached: readonly CachedScrollAncestor[]): ScrollBoxMetrics[] {
+  const out: ScrollBoxMetrics[] = [];
+  for (let i = 0; i < cached.length; i++) {
+    const entry = cached[i]!;
+    out.push({
+      scrollTop: entry.el.scrollTop,
+      scrollHeight: entry.el.scrollHeight,
+      clientHeight: entry.el.clientHeight,
+      overflowY: entry.overflowY,
+    });
+  }
+  return out;
+}
+
 function collectScrollAncestors(target: EventTarget | null): {
-  ancestors: ScrollBoxMetrics[];
+  ancestors: CachedScrollAncestor[];
   hasFixedOverlay: boolean;
 } {
-  const ancestors: ScrollBoxMetrics[] = [];
+  const ancestors: CachedScrollAncestor[] = [];
   let hasFixedOverlay = false;
   let el: Element | null = target instanceof Element ? target : null;
   const docEl = document.documentElement;
@@ -75,9 +95,7 @@ function collectScrollAncestors(target: EventTarget | null): {
     }
     if (SCROLL_Y_VALUES.has(cs.overflowY)) {
       ancestors.push({
-        scrollTop: el.scrollTop,
-        scrollHeight: el.scrollHeight,
-        clientHeight: el.clientHeight,
+        el,
         overflowY: cs.overflowY,
       });
     }
@@ -99,17 +117,21 @@ export function installOverscrollGuard(): () => void {
   let active = false;
   let lastX = 0;
   let lastY = 0;
-  let cachedAncestors: ScrollBoxMetrics[] = [];
+  let cachedAncestors: CachedScrollAncestor[] = [];
   let cachedOverlay = false;
 
   const onTouchStart = (e: TouchEvent) => {
     if (e.touches.length !== 1) {
       active = false;
+      cachedAncestors = [];
+      cachedOverlay = false;
       return;
     }
     const target = e.target;
     if (target instanceof HTMLInputElement && target.type === 'range') {
       active = false;
+      cachedAncestors = [];
+      cachedOverlay = false;
       return;
     }
     const touch = e.touches[0]!;
@@ -129,10 +151,9 @@ export function installOverscrollGuard(): () => void {
     lastX = touch.clientX;
     lastY = touch.clientY;
 
-    // Обновляем метрики скролла предков перед проверкой границ.
-    const live = collectScrollAncestors(e.target);
-    const ancestors = live.ancestors.length > 0 ? live.ancestors : cachedAncestors;
-    const hasFixedOverlay = live.hasFixedOverlay || cachedOverlay;
+    // Используем предки и флаги, закэшированные на touchstart (без getComputedStyle на каждый touchmove).
+    const ancestors = cachedAncestors.length > 0 ? readCachedAncestorMetrics(cachedAncestors) : [];
+    const hasFixedOverlay = cachedOverlay;
 
     const se = document.scrollingElement || document.documentElement;
     const doc = {
@@ -157,6 +178,8 @@ export function installOverscrollGuard(): () => void {
 
   const onTouchEnd = () => {
     active = false;
+    cachedAncestors = [];
+    cachedOverlay = false;
   };
 
   document.addEventListener('touchstart', onTouchStart, { passive: true });

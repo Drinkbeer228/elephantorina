@@ -256,6 +256,10 @@ export interface JungleUnitBand {
   yStart: number;
   yEnd: number;
   color: string;
+  /** Необязательный владелец раздела (курс) для контракта границ чанков и атмосферы. */
+  courseSlug?: string;
+  /** Необязательный собственный биом раздела до склейки `mergeAdjacentBiomeBands`. */
+  biome?: PathBiome;
 }
 
 export const SAVANNA_ZONE2_ID = 'unit:slon-2';

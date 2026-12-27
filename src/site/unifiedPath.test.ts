@@ -90,6 +90,20 @@ test('buildUnifiedPath merges savanna->jungle with transition and keeps unthemed
       { kind: 'neutral', biome: undefined, count: 1 },
     ],
   );
+  assert.equal(unified[0]?.key, 'biome:savanna:u1');
+  assert.deepEqual(
+    unified[0]?.chunks?.map((c) => ({ courseSlug: c.courseSlug, biome: c.biome, units: c.unitIds })),
+    [
+      { courseSlug: 'slonovedenie', biome: 'savanna', units: ['u1', 'u2'] },
+      { courseSlug: 'veterinary', biome: 'jungle', units: ['v1', 'v2'] },
+    ],
+  );
+  assert.deepEqual(
+    unified[0]?.boundaries?.map((br) => ({ kind: br.kind, anchorUnitId: br.anchorUnitId })),
+    [{ kind: 'biome+course', anchorUnitId: 'v1' }],
+  );
+  assert.equal(unified[1]?.chunks?.length, 1);
+  assert.equal(unified[1]?.boundaries?.length, 0);
 });
 
 test('adding a theme later changes only visual band grouping without changing node IDs or order', () => {

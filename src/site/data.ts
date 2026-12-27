@@ -3,21 +3,41 @@ import { useEffect, useState } from 'react';
 import type { CourseOverlay, GlossaryEntry, LangManifest, Manifest, SiteCourse, SiteData, TItem } from '../content-model/siteData';
 import type { Lang } from './i18n';
 
-const base = () => import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = () => (import.meta.env?.BASE_URL ?? '/').replace(/\/?$/, '/');
 let version = '';
 let manifestPromise: Promise<Manifest> | null = null;
 const cache = new Map<string, Promise<unknown>>();
+
+async function fetchJsonOnce<T>(url: string, path: string): Promise<{ data?: T; retryable?: boolean; error?: Error }> {
+  try {
+    const r = await fetch(url);
+    if (!r.ok) {
+      const retryable = r.status === 502 || r.status === 503 || r.status === 504;
+      return { retryable, error: new Error(`${path}: ${r.status}`) };
+    }
+    const ct = r.headers.get('content-type') || '';
+    if (ct.includes('text/html')) {
+      return { retryable: true, error: new Error(`${path}: ожидался JSON, но получен HTML (${ct})`) };
+    }
+    return { data: (await r.json()) as T };
+  } catch (e) {
+    return { retryable: true, error: e instanceof Error ? e : new Error(String(e)) };
+  }
+}
 
 function load<T>(path: string, useVersion = true): Promise<T> {
   const url = `${base()}${path}${useVersion && version ? `?v=${version}` : ''}`;
   let p = cache.get(url) as Promise<T> | undefined;
   if (!p) {
-    p = fetch(url).then((r) => {
-      if (!r.ok) throw new Error(`${path}: ${r.status}`);
-      const ct = r.headers.get('content-type') || '';
-      if (ct.includes('text/html')) throw new Error(`${path}: ожидался JSON, но получен HTML (${ct})`);
-      return r.json() as Promise<T>;
-    });
+    p = (async () => {
+      const first = await fetchJsonOnce<T>(url, path);
+      if (!first.error) return first.data as T;
+      if (!first.retryable) throw first.error;
+      await new Promise((res) => setTimeout(res, 350));
+      const second = await fetchJsonOnce<T>(url, path);
+      if (!second.error) return second.data as T;
+      throw second.error;
+    })();
     p.catch(() => cache.delete(url));
     cache.set(url, p);
   }
@@ -51,11 +71,23 @@ export const loadManifest = (): Promise<Manifest> => {
   return manifestPromise;
 };
 export const loadCourse = async (slug: string): Promise<SiteCourse> => { await loadManifest(); return load<SiteCourse>(`content/courses/${slug}.json`); };
+export const loadManifestCourses = async (): Promise<{ manifest: Manifest; courses: SiteCourse[] }> => {
+  const manifest = await loadManifest();
+  const courses = await Promise.all(manifest.courses.map((mc) => load<SiteCourse>(`content/courses/${mc.slug}.json`)));
+  return { manifest, courses };
+};
 export const loadGlossary = async (): Promise<GlossaryEntry[]> => { await loadManifest(); return load<GlossaryEntry[]>('content/glossary.json'); };
 export const loadIdMap = async (): Promise<SiteData['idMap']> => { await loadManifest(); return load<SiteData['idMap']>('content/id-map.json'); };
 
 /** id заданий, которые сейчас идут в тест. Нужны, чтобы счётчики и повторение не считали скрытые задания. */
 export const loadShown = async (): Promise<Set<string>> => new Set((await loadIdMap()).shown);
+
+/** Выбирает только те slug курсов, для которых оверлей действительно заявлен в языковом манифесте. */
+export const selectOverlaySlugs = (slugs: readonly string[], langManifest: LangManifest | null): string[] => {
+  if (!langManifest || slugs.length === 0) return [];
+  const available = new Set(langManifest.overlays);
+  return slugs.filter((slug) => available.has(slug));
+};
 
 /** Переводы: манифест языка и наложения курсов. Для русского — ничего (оригинал). Файлы запрашиваются, только если они есть. */
 export const loadLangManifest = async (lang: Lang): Promise<LangManifest | null> => {
@@ -67,6 +99,27 @@ export const loadLangCourse = async (lang: Lang, slug: string): Promise<CourseOv
   const lm = await loadLangManifest(lang);
   if (!lm || !lm.overlays.includes(slug)) return null;
   return load<CourseOverlay>(`content/i18n/${lang}/courses/${slug}.json`).catch(() => null);
+};
+/** Загружает языковой манифест и оверлеи курсов единым проходом через общий кэш манифеста. */
+export const loadCourseOverlays = async (
+  lang: Lang,
+  slugs?: readonly string[],
+): Promise<{ langManifest: LangManifest | null; overlays: Record<string, CourseOverlay | null> }> => {
+  if (lang === 'ru') return { langManifest: null, overlays: {} };
+  const targetSlugs = slugs ?? (await loadManifest()).courses.map((c) => c.slug);
+  if (targetSlugs.length === 0) return { langManifest: null, overlays: {} };
+  const lm = await loadLangManifest(lang);
+  if (!lm) return { langManifest: null, overlays: {} };
+  const available = new Set(selectOverlaySlugs(targetSlugs, lm));
+  const pairs = await Promise.all(
+    targetSlugs.map(async (slug) => [
+      slug,
+      available.has(slug)
+        ? await load<CourseOverlay>(`content/i18n/${lang}/courses/${slug}.json`).catch(() => null)
+        : null,
+    ] as const),
+  );
+  return { langManifest: lm, overlays: Object.fromEntries(pairs) };
 };
 export const loadLangGlossary = async (lang: Lang): Promise<Record<string, TItem<{ term: string; definition: string }>> | null> => {
   if (lang === 'ru') return null;

@@ -11,7 +11,6 @@ import { LEGACY_PROGRESS_KEY, migrateLegacy } from './store';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
 import { ReviewBlock } from './ReviewBlock';
 export { ReviewBlock };
-export { GuidebookPage, PathPage, Settings } from './Path';
 
 const lessonsOf = (c: SiteCourse) => c.units.flatMap((u) => u.lessons);
 

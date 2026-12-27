@@ -175,6 +175,62 @@ export function computeSvgMountWindow(
   };
 }
 
+/**
+ * Checks whether the current scroll viewport [localTop, localBot] has drifted close enough
+ * to the edges of the mounted SVG window that the viewport band should be re-centered.
+ * Using hysteresis avoids destroying and re-rasterizing WebKit SVG backing stores on every small scroll.
+ */
+export function shouldRecenterViewportBand(
+  localTop: number,
+  localBot: number,
+  currentBand: ViewportBand,
+  height: number,
+  mountMarginPx: number,
+  safeEdgePx = 360,
+): boolean {
+  if (height <= 0) return false;
+  const clampedTop = Math.max(0, Math.min(height, localTop));
+  const clampedBot = Math.max(clampedTop, Math.min(height, localBot));
+  const win = computeSvgMountWindow(currentBand.top, currentBand.bot, height, mountMarginPx);
+  const safePad = Math.max(0, Math.min(mountMarginPx - 40, safeEdgePx));
+  const needTopShift = win.y0 > 0 && clampedTop < win.y0 + safePad;
+  const needBotShift = win.y1 < height && clampedBot > win.y1 - safePad;
+  return needTopShift || needBotShift;
+}
+
+export interface CorridorTileSlice {
+  index: number;
+  y: number;
+  mirrored: boolean;
+}
+
+/**
+ * Computes the vertical slices of the seamless mirrored savanna corridor image
+ * intersecting [y0, y1]. Rendering 4–5 direct <image> slices inside the active SVG window
+ * avoids nesting SVG <mask> inside <pattern>, which triggers tile drops in iOS Safari WebKit.
+ */
+export function computeCorridorTiles(
+  y0: number,
+  y1: number,
+  tileHeight = 680,
+  stride = 580,
+): CorridorTileSlice[] {
+  if (y1 <= y0 || tileHeight <= 0 || stride <= 0) return [];
+  const startIdx = Math.max(0, Math.floor((y0 - tileHeight) / stride));
+  const endIdx = Math.max(startIdx, Math.ceil(y1 / stride));
+  const tiles: CorridorTileSlice[] = [];
+  for (let idx = startIdx; idx <= endIdx; idx++) {
+    const y = idx * stride;
+    if (y + tileHeight <= y0 || y >= y1) continue;
+    tiles.push({
+      index: idx,
+      y,
+      mirrored: idx % 2 === 1,
+    });
+  }
+  return tiles;
+}
+
 function round1(n: number): number {
   return Math.round(n * 10) / 10;
 }

@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
-import { About, Glossary, ArticlePage, GuidebookPage, Library, PathPage, ReviewPage, Settings, useLegacyMigration } from './Pages';
+import { About, Glossary, ArticlePage, Library, ReviewPage, useLegacyMigration } from './Pages';
+import { PathPage } from './Path';
+import { GuidebookPage } from './GuidebookPage';
+import { Settings } from './SettingsPage';
 import { LessonPage, ReviewSession, SortDemoLessonPage } from './LessonPage';
 import { IconLibrary, IconPath, IconSettings } from './icons';
 import { useT, type Key } from './i18n';

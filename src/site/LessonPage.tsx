@@ -5,7 +5,7 @@ import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
-import { hash, href, interleave, optionOrder, reviewPool, termPairRounds, termQuestions, unlockedLessons, type TermPair } from './logic';
+import { hash, href, interleave, optionOrder, REVIEW_PREFIX, reviewPool, termPairRounds, termQuestions, unlockedLessons, type TermPair } from './logic';
 import { displayLessonTitle, formatStageLabel, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle, type Loc, type LocExercise } from './localize';
 import { SortExerciseView } from './SortExerciseView';
 import { Markup } from './md';
@@ -15,7 +15,6 @@ import { completeLesson, completeReviewSession, dayKey, dueForReview, recordAnsw
 import { dedupeSources, ErrorBox, Loading, Page, Ru, sourceBibLabel, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Confetti, StarBurst } from './fx';
 import { IconCheck, IconCross, IconNotes, Mascot, Stars5 } from './icons';
-import { REVIEW_PREFIX } from './Path';
 import { computeNewlyUnlockedNodeIds, enqueueUnlockedNodes } from './nodeUnlock';
 
 interface Opt { text: string; correct: boolean; note?: string | null }

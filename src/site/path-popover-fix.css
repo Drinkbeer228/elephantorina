@@ -1,7 +1,9 @@
 /* Keep an open lesson or section-review popover unclipped and above the
    following unit separator, section landmark, and band boundary.
    In WebKit/iOS Safari, overflow-x: clip on .unit or its band wrapper also
-   clips vertical overflow of .pop right below the last node of a section. */
+   clips vertical overflow of .pop right below the last node of a section,
+   and :has() invalidation can lag on dynamic inserts — so we match both the
+   explicit .has-open-pop class and :has(.pop). */
 .unit {
   overflow: visible;
 }
@@ -10,6 +12,8 @@
   max-width: calc(100vw - 28px);
 }
 
+.jungle-scene.has-open-pop,
+.neutral-section-band.has-open-pop,
 .jungle-scene:has(.pop),
 .neutral-section-band:has(.pop) {
   position: relative;
@@ -17,6 +21,8 @@
   z-index: 10;
 }
 
+.jungle-scene .unit.has-open-pop,
+.neutral-section-band .unit.has-open-pop,
 .jungle-scene .unit:has(.pop),
 .neutral-section-band .unit:has(.pop) {
   position: relative;

@@ -45,6 +45,15 @@ test('повреждённое хранилище не ломает сайт', (
   assert.deepEqual(parseProgress('{не json'), emptyProgress());
   assert.deepEqual(parseProgress(null), emptyProgress());
   assert.deepEqual(parseProgress(JSON.stringify({ v: 2 })), emptyProgress());
+  assert.deepEqual(parseProgress(JSON.stringify({ v: 1, lessons: null, ex: null })), emptyProgress());
+  assert.deepEqual(parseProgress(JSON.stringify({ v: 1, lessons: [], ex: {} })), emptyProgress());
+  const sanitized = parseProgress(
+    JSON.stringify({ v: 1, lessons: {}, ex: {}, days: 'bad', frozen: 42, chests: null, xpByDay: [] }),
+  );
+  assert.deepEqual(sanitized.days, []);
+  assert.deepEqual(sanitized.frozen, []);
+  assert.deepEqual(sanitized.chests, []);
+  assert.equal(sanitized.xpByDay, undefined);
 });
 
 test('перенос прежнего прогресса: вопросы по таблице id, термины и неизвестные пропускаются', () => {

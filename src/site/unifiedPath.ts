@@ -8,6 +8,12 @@
  */
 import type { SiteCourse, SiteLesson, SiteUnit } from '../content-model/siteData';
 import { effectiveBiome, type SectionTheme } from '../content-model/pathLayout';
+import {
+  buildBandBoundaries,
+  buildBandChunks,
+  type BandBoundaryMarker,
+  type BandChunkDescriptor,
+} from './bandChunks';
 import type { PathBiome } from './jungleLayout';
 import type { Progress } from './store';
 
@@ -49,6 +55,10 @@ export interface UnifiedPathBand {
   theme?: SectionTheme;
   courseSlug?: string;
   entries: UnifiedUnitEntry[];
+  /** Явные чанки `(courseSlug, biome)` внутри полосы, сохраняемые даже после `mergeAdjacentBiomeBands`. */
+  chunks?: BandChunkDescriptor[];
+  /** Явные маркеры границ между чанками внутри полосы. */
+  boundaries?: BandBoundaryMarker[];
 }
 
 export interface UnifiedPathModel {
@@ -176,6 +186,12 @@ export function buildUnifiedPath(courses: readonly SiteCourse[], progress: Progr
     }
   }
 
+  for (const band of bands) {
+    const chunks = buildBandChunks(band.entries);
+    band.chunks = chunks;
+    band.boundaries = buildBandBoundaries(chunks);
+  }
+
   return { entries, nodes: allNodes, bands };
 }
 
@@ -183,6 +199,8 @@ export function buildUnifiedPath(courses: readonly SiteCourse[], progress: Progr
  * Объединяет соседние биомные полосы (`savanna`, `jungle`) в единую непрерывную полосу живого ландшафта,
  * где каждый раздел начинается как сухая саванна и эволюционирует в зрелый лес по мере прохождения.
  * Нейтральные / кастомные разделы вне биомов остаются обособленными.
+ *
+ * Исходные границы курсов и биомов сохраняются в полях `chunks` и `boundaries` каждой полосы.
  */
 export function mergeAdjacentBiomeBands(bands: readonly UnifiedPathBand[]): UnifiedPathBand[] {
   const out: UnifiedPathBand[] = [];
@@ -191,10 +209,17 @@ export function mergeAdjacentBiomeBands(bands: readonly UnifiedPathBand[]): Unif
     if (band.kind === 'biome' && prev && prev.kind === 'biome') {
       prev.entries = [...prev.entries, ...band.entries];
       prev.nextBiome = band.nextBiome ?? null;
+      const chunks = buildBandChunks(prev.entries);
+      prev.chunks = chunks;
+      prev.boundaries = buildBandBoundaries(chunks);
     } else {
+      const entries = [...band.entries];
+      const chunks = buildBandChunks(entries);
       out.push({
         ...band,
-        entries: [...band.entries],
+        entries,
+        chunks,
+        boundaries: buildBandBoundaries(chunks),
       });
     }
   }

@@ -34,7 +34,7 @@ describe('review flow', () => {
     const fixCss = readFileSync(resolve(import.meta.dirname, 'path-popover-fix.css'), 'utf8');
     assert.equal(/\.unit\s*\{\s*overflow-x\s*:\s*clip/.test(siteCss), false);
     assert.match(fixCss, /\.unit\s*\{[^}]*overflow:\s*visible/);
-    assert.match(fixCss, /\.jungle-scene:has\(\.pop\)[\s\S]*overflow:\s*visible/);
-    assert.match(fixCss, /\.jungle-scene \.unit:has\(\.pop\)[\s\S]*z-index:\s*10\b/);
+    assert.match(fixCss, /\.jungle-scene\.has-open-pop[\s\S]*overflow:\s*visible/);
+    assert.match(fixCss, /\.jungle-scene \.unit\.has-open-pop[\s\S]*z-index:\s*10\b/);
   });
 });

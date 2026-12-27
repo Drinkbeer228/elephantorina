@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import {
   buildRiverShoals,
   buildRiverSubpath,
+  computeCorridorTiles,
   computeSavannaCanopyStyle,
   computeSvgMountWindow,
   isBandInWindow,
   isPointInWindow,
   quantizeViewportBand,
+  shouldRecenterViewportBand,
 } from './savannaViewport';
 import { buildSmoothSvgPath } from './jungleLayout';
 
@@ -24,6 +26,36 @@ describe('savannaViewport helpers', () => {
     assert.deepEqual(computeSvgMountWindow(10080, 11160, 24872, 1500), { y0: 8580, y1: 12660, span: 4080 });
     assert.deepEqual(computeSvgMountWindow(24000, 24872, 24872, 1500), { y0: 22500, y1: 24872, span: 2372 });
     assert.deepEqual(computeSvgMountWindow(0, 100, 0, 1500), { y0: 0, y1: 0, span: 1 });
+  });
+
+  it('uses hysteresis in shouldRecenterViewportBand so small scrolls do not churn SVG backing store', () => {
+    const band = { top: 10080, bot: 11160 }; // with margin=840 -> y0=9240, y1=12000; safe edge=360 -> [9600, 11640]
+    assert.equal(shouldRecenterViewportBand(10100, 10944, band, 24872, 840, 360), false);
+    assert.equal(shouldRecenterViewportBand(9700, 10544, band, 24872, 840, 360), false);
+    assert.equal(shouldRecenterViewportBand(9500, 10344, band, 24872, 840, 360), true);
+    assert.equal(shouldRecenterViewportBand(10850, 11694, band, 24872, 840, 360), true);
+    assert.equal(shouldRecenterViewportBand(22000, 22844, band, 24872, 840, 360), true);
+    // Clamped at top boundary (y0 === 0): never asks to shift upward past 0
+    assert.equal(shouldRecenterViewportBand(0, 844, { top: 0, bot: 1080 }, 24872, 840, 360), false);
+    // Clamped at bottom boundary (y1 === height): never asks to shift downward past height
+    assert.equal(shouldRecenterViewportBand(24028, 24872, { top: 23760, bot: 24872 }, 24872, 840, 360), false);
+  });
+
+  it('computes overlapping mirrored corridor tile slices covering the mounted window', () => {
+    const topTiles = computeCorridorTiles(0, 1920, 680, 580);
+    assert.equal(topTiles[0]?.index, 0);
+    assert.equal(topTiles[0]?.y, 0);
+    assert.equal(topTiles[0]?.mirrored, false);
+    assert.equal(topTiles[1]?.index, 1);
+    assert.equal(topTiles[1]?.y, 580);
+    assert.equal(topTiles[1]?.mirrored, true);
+    assert.ok(topTiles[topTiles.length - 1]!.y + 680 >= 1920);
+
+    const deepTiles = computeCorridorTiles(18000, 20600, 680, 580);
+    assert.ok(deepTiles.length >= 4 && deepTiles.length <= 7, `expected 4..7 slices, got ${deepTiles.length}`);
+    assert.ok(deepTiles[0]!.y <= 18000 && deepTiles[0]!.y + 680 > 18000);
+    assert.ok(deepTiles[deepTiles.length - 1]!.y + 680 >= 20600);
+    assert.deepEqual(computeCorridorTiles(500, 500, 680, 580), []);
   });
 
   it('slices river spline to exact segments within window without distorting tangents', () => {

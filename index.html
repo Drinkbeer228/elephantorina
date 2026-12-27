@@ -16,7 +16,40 @@
     <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div data-boot-fallback="1" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font:15px/1.5 system-ui,-apple-system,sans-serif;color:#334155;background:#f8fafc;text-align:center;">
+        <span data-boot-msg="1">Загрузка…</span>
+      </div>
+    </div>
+    <script>
+      (function () {
+        function showBootError(err) {
+          var box = document.querySelector('#root [data-boot-fallback="1"]');
+          if (!box) return;
+          var msg = (err && (err.message || String(err))) || 'Ошибка запуска приложения';
+          box.textContent = '';
+          var wrap = document.createElement('div');
+          wrap.style.cssText = 'max-width:420px;background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:18px 20px;box-shadow:0 8px 24px rgba(15,23,42,.08);text-align:left;';
+          var h = document.createElement('div');
+          h.style.cssText = 'font-weight:700;color:#0f172a;margin-bottom:6px;';
+          h.textContent = 'Не удалось запустить приложение';
+          var d = document.createElement('div');
+          d.style.cssText = 'font-size:13px;color:#475569;word-break:break-word;margin-bottom:12px;';
+          d.textContent = msg;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'Перезагрузить';
+          btn.style.cssText = 'padding:8px 14px;border-radius:10px;border:0;background:#2bb673;color:#fff;font-weight:700;cursor:pointer;';
+          btn.onclick = function () { window.location.reload(); };
+          wrap.appendChild(h);
+          wrap.appendChild(d);
+          wrap.appendChild(btn);
+          box.appendChild(wrap);
+        }
+        window.addEventListener('error', function (e) { showBootError(e.error || e.message); });
+        window.addEventListener('unhandledrejection', function (e) { showBootError(e.reason); });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

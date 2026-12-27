@@ -1,7 +1,5 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CourseOverlay, SiteCourse, SiteLesson } from '../content-model/siteData';
-import { shownStatus } from '../content-model/status';
-import type { Term } from '../content-model/types';
 import { attachActiveUnitTracker } from './activeUnit';
 import { Bolus } from './Bolus';
 import {
@@ -15,8 +13,8 @@ import {
   saveBolusAnchors,
   type BolusPhase,
 } from './bolusLogic';
-import { loadChangelog, loadCourse, loadLangCourse, loadLangManifest, loadManifest, useAsync, type ChangelogEntry, type ChangelogType } from './data';
-import { IconArrowLeft, IconBook, IconCheck, IconChevronDown, IconGuidebook, IconStar, IconTrophy, Mascot, Stars5 } from './icons';
+import { loadCourseOverlays, loadManifestCourses, useAsync, type loadLangManifest } from './data';
+import { IconBook, IconCheck, IconStar, IconTrophy, Stars5 } from './icons';
 import {
   module1TagOnRight,
   module1WaveOffset,
@@ -36,21 +34,28 @@ import {
   sproutCascadeDurationMs,
   type NodeSproutPlan,
 } from './nodeUnlock';
+import { PathBanner } from './PathBanner';
 import { PathCharacter } from './PathCharacters';
 import { SavannaNodeArt, resolveSavannaNodeState, resolveSavannaNodeVariant } from './SavannaNodeArt';
 import { planPathCast, tagOnRightForNode } from './pathCast';
 import { clearedSeen, PATH_OBSTACLES, type ObstacleKind } from './pathObstacles';
 import { unitColor } from './header';
+import {
+  buildBandBoundaries,
+  buildBandChunks,
+  buildUnitToChunkMap,
+  measureBandChunks,
+  resolveTrailChunkMeta,
+} from './bandChunks';
 import { ModulePicker } from './ModulePicker';
+import type { SceneWindowRegistry } from './sceneWindowRegistry';
+import { useSectionJump } from './useSectionJump';
 import { useT } from './i18n';
-import { href, unlockedLessons } from './logic';
-import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle, stripStagePrefix } from './localize';
-import { Markup } from './md';
-import { setSoundEnabled, useSoundEnabled } from './sound';
-import { getProgress, updateProgress, useProgress } from './state';
-import { clearLegacyTrainerProgress, type Progress as P } from './store';
-import { THEMES, setTheme, useTheme, type Theme } from './theme';
-import { ErrorBox, LangSwitch, Loading, Page, StatusBadge, TransBadge } from './ui';
+import { href, REVIEW_PREFIX, unlockedLessons } from './logic';
+import { displayLessonTitle, locCourseMeta, locUnitTitle, stripStagePrefix } from './localize';
+import { getProgress, useProgress } from './state';
+import { type Progress as P } from './store';
+import { ErrorBox, Loading, Page } from './ui';
 
 import {
   applyFirstSectionVisualPreview,
@@ -65,24 +70,14 @@ import {
   type UnifiedUnitEntry,
 } from './unifiedPath';
 import { setPathMode, usePathMode } from './pathMode';
-import { PathModeToggle, WorldMapView } from './WorldMap';
+import { WorldMapView } from './WorldMap';
 
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
-export const REVIEW_PREFIX = 'review:';
+export { REVIEW_PREFIX };
 const UNIFIED_BOLUS_KEY = '__unified__';
 const UNIFIED_TRANSITION_HEIGHT = 220;
 const REVIEW_MIN = 3;
-
-const CHANGELOG_TYPE_KEYS: Record<ChangelogType, 'changelog.type.content' | 'changelog.type.feat' | 'changelog.type.fix' | 'changelog.type.design'> = {
-  content: 'changelog.type.content',
-  feat: 'changelog.type.feat',
-  fix: 'changelog.type.fix',
-  design: 'changelog.type.design',
-};
-
-const sortChangelogItems = (items: ChangelogEntry[]) =>
-  [...items].sort((a, b) => b.date.localeCompare(a.date));
 
 export interface NodeInfo { id: string; unitIndex: number; indexInUnit: number; unitTotal: number; kind: 'lesson' | 'review'; lesson?: SiteLesson; done: boolean; locked: boolean }
 
@@ -386,7 +381,14 @@ function BiomeBandView({
   bolusMoverRef,
   sprouting,
   seenOnEnter,
-}: SharedBandProps & { savannaSeason?: number; savannaSeasonRealDone?: Readonly<Record<string, boolean>> }) {
+  prewarmScrollY,
+  sceneWindowRegistry,
+}: SharedBandProps & {
+  savannaSeason?: number;
+  savannaSeasonRealDone?: Readonly<Record<string, boolean>>;
+  prewarmScrollY?: number | null;
+  sceneWindowRegistry?: SceneWindowRegistry;
+}) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const biome = band.biome!;
   const hasTransition = Boolean(band.nextBiome && band.nextBiome !== biome);
@@ -503,6 +505,7 @@ function BiomeBandView({
         measuredSeps.push({ ...meta, x, y, ...(crossingY !== undefined ? { crossingY } : {}) });
       });
 
+      const entryByUnitId = new Map(band.entries.map((e) => [e.unit.id, e]));
       const measuredUnits: JungleUnitBand[] = [];
       wrap.querySelectorAll<HTMLElement>('section.unit[id]').forEach((el) => {
         const color = unitColorMap.get(el.id);
@@ -510,7 +513,17 @@ function BiomeBandView({
         const r = el.getBoundingClientRect();
         const yStart = Math.round((r.top - wrapRect.top) * 10) / 10;
         const yEnd = Math.round((r.bottom - wrapRect.top) * 10) / 10;
-        if (yEnd > yStart) measuredUnits.push({ id: el.id, yStart, yEnd, color });
+        const entryMeta = entryByUnitId.get(el.id);
+        if (yEnd > yStart) {
+          measuredUnits.push({
+            id: el.id,
+            yStart,
+            yEnd,
+            color,
+            ...(entryMeta ? { courseSlug: entryMeta.course.slug } : {}),
+            ...(entryMeta?.biome ? { biome: entryMeta.biome } : {}),
+          });
+        }
       });
 
       const pathEndEl = isLastBand ? wrap.querySelector<HTMLElement>('.path-end') : null;
@@ -548,12 +561,43 @@ function BiomeBandView({
     };
   }, [band.entries, castPlans, isLastBand, lang, overlays, t]);
 
+  const bandChunks = useMemo(
+    () => band.chunks ?? buildBandChunks(band.entries),
+    [band.chunks, band.entries],
+  );
+  const bandBoundaries = useMemo(
+    () => band.boundaries ?? buildBandBoundaries(bandChunks),
+    [band.boundaries, bandChunks],
+  );
+  const unitToChunk = useMemo(() => buildUnitToChunkMap(bandChunks), [bandChunks]);
+  const measuredChunks = useMemo(
+    () => measureBandChunks(bandChunks, metrics.units),
+    [bandChunks, metrics.units],
+  );
+
   const crossTrailSegments = useMemo(() => {
     if (metrics.width <= 0 || metrics.height <= 0 || metrics.nodes.length === 0) return [];
-    const segs: Array<{ key: string; d: string; done: boolean; active: boolean; toId: string; yMin: number; yMax: number; isBridge?: boolean }> = [];
+    const nodeUnitById = new Map<string, string>();
+    for (const entry of band.entries) {
+      for (const n of entry.nodes) nodeUnitById.set(n.id, entry.unit.id);
+    }
+    const segs: Array<{
+      key: string;
+      d: string;
+      done: boolean;
+      active: boolean;
+      toId: string;
+      yMin: number;
+      yMax: number;
+      isBridge?: boolean;
+      chunkId: string | null;
+      crossesBoundary: boolean;
+    }> = [];
     const midX = Math.round((metrics.width / 2) * 10) / 10;
     if (!isFirstBand) {
       const first = metrics.nodes[0]!;
+      const firstChunkId = unitToChunk.get(nodeUnitById.get(first.id) ?? '') ?? null;
+      const meta = resolveTrailChunkMeta(null, firstChunkId, true);
       const midY = first.y / 2;
       segs.push({
         key: `lead->${first.id}`,
@@ -564,11 +608,16 @@ function BiomeBandView({
         yMin: 0,
         yMax: first.y + 10,
         isBridge: true,
+        chunkId: meta.chunkId,
+        crossesBoundary: meta.crossesBoundary,
       });
     }
     for (let i = 0; i < metrics.nodes.length - 1; i++) {
       const a = metrics.nodes[i]!;
       const b = metrics.nodes[i + 1]!;
+      const fromChunkId = unitToChunk.get(nodeUnitById.get(a.id) ?? '') ?? null;
+      const toChunkId = unitToChunk.get(nodeUnitById.get(b.id) ?? '') ?? null;
+      const meta = resolveTrailChunkMeta(fromChunkId, toChunkId, false);
       const midY = (a.y + b.y) / 2;
       const done = a.done && b.done;
       segs.push({
@@ -579,10 +628,14 @@ function BiomeBandView({
         toId: b.id,
         yMin: Math.min(a.y, b.y) - 10,
         yMax: Math.max(a.y, b.y) + 10,
+        chunkId: meta.chunkId,
+        crossesBoundary: meta.crossesBoundary,
       });
     }
     if (!isLastBand || hasTransition) {
       const last = metrics.nodes[metrics.nodes.length - 1]!;
+      const lastChunkId = unitToChunk.get(nodeUnitById.get(last.id) ?? '') ?? null;
+      const meta = resolveTrailChunkMeta(lastChunkId, null, true);
       const midY = (last.y + metrics.height) / 2;
       segs.push({
         key: `${last.id}->tail`,
@@ -593,21 +646,27 @@ function BiomeBandView({
         yMin: last.y - 10,
         yMax: metrics.height,
         isBridge: true,
+        chunkId: meta.chunkId,
+        crossesBoundary: meta.crossesBoundary,
       });
     }
     return segs;
-  }, [metrics, isFirstBand, isLastBand, hasTransition, currentLessonId]);
+  }, [metrics, band.entries, unitToChunk, isFirstBand, isLastBand, hasTransition, currentLessonId]);
 
   let localCursor = 0;
-  const firstEntry = band.entries[0]!;
+  const firstEntry = band.entries[0];
+  if (!firstEntry) return null;
   const firstCourseMeta = locCourseMeta(firstEntry.course, langManifest);
+  const bandHasOpen = Boolean(open && band.entries.some((entry) => entry.nodes.some((n) => n.id === open)));
 
   return (
     <div
       ref={wrapRef}
-      className={`jungle-scene${isFirstBand ? '' : ' after-band'}`}
+      className={`jungle-scene${isFirstBand ? '' : ' after-band'}${bandHasOpen ? ' has-open-pop' : ''}`}
       data-biome={biome}
       data-next-biome={hasTransition ? band.nextBiome! : undefined}
+      data-chunk-count={bandChunks.length}
+      data-boundary-count={bandBoundaries.length}
     >
       <SceneErrorBoundary scope="scene" lang={lang}>
         <JungleScene
@@ -628,6 +687,11 @@ function BiomeBandView({
           endAtCenter={hasTransition || !isLastBand}
           naturalHeadwater={isFirstBand}
           terminusY={isLastBand && !hasTransition ? metrics.riverTerminusY : undefined}
+          prewarmScrollY={prewarmScrollY}
+          sceneWindowId={band.key}
+          sceneWindowRegistry={sceneWindowRegistry}
+          sceneWindowChunks={measuredChunks}
+          sceneWindowBoundaries={bandBoundaries}
         />
       </SceneErrorBoundary>
       <FarRidges biome={biome} />
@@ -673,12 +737,16 @@ function BiomeBandView({
                   d={seg.d}
                   className={bedClass}
                   mask={maskUrl}
+                  data-chunk-id={seg.chunkId ?? undefined}
+                  data-chunk-boundary={seg.crossesBoundary ? '1' : undefined}
                   aria-hidden="true"
                 />
                 <path
                   d={seg.d}
                   className={segClass}
                   mask={maskUrl}
+                  data-chunk-id={seg.chunkId ?? undefined}
+                  data-chunk-boundary={seg.crossesBoundary ? '1' : undefined}
                   data-trail-revealing={plan ? '1' : undefined}
                 />
               </Fragment>
@@ -709,12 +777,13 @@ function BiomeBandView({
           entry.nodes.length > 0 &&
           (offsetFor(before - 1) >= 0) !== (offsetFor(before) >= 0);
         const unitTitleLoc = locUnitTitle(entry.unit, ov);
+        const unitHasOpen = Boolean(open && entry.nodes.some((n) => n.id === open));
 
         return (
           <section
             key={entry.unit.id}
             id={entry.unit.id}
-            className="unit"
+            className={`unit${unitHasOpen ? ' has-open-pop' : ''}`}
             data-course-slug={entry.course.slug}
             style={{ ['--unit' as string]: color }}
           >
@@ -808,9 +877,9 @@ function NeutralBandView({
   sprouting,
   seenOnEnter,
 }: SharedBandProps) {
-  const firstEntry = band.entries[0]!;
-  const firstCourseMeta = locCourseMeta(firstEntry.course, langManifest);
-  const ovFirst = overlays[firstEntry.course.slug] ?? null;
+  const firstEntry = band.entries[0];
+  const firstCourseMeta = firstEntry ? locCourseMeta(firstEntry.course, langManifest) : null;
+  const ovFirst = firstEntry ? (overlays[firstEntry.course.slug] ?? null) : null;
   const bgImageUrl = resolveThemeImageUrl(band.theme?.backgroundImage, import.meta.env.BASE_URL);
   const style: React.CSSProperties = {
     ...(band.theme?.backgroundColor ? { ['--section-bg' as string]: band.theme.backgroundColor } : {}),
@@ -831,10 +900,12 @@ function NeutralBandView({
   }, [band.entries, currentLessonId]);
 
   let localCursor = 0;
+  if (!firstEntry || !firstCourseMeta) return null;
+  const bandHasOpen = Boolean(open && band.entries.some((entry) => entry.nodes.some((n) => n.id === open)));
 
   return (
     <div
-      className={`neutral-section-band${isFirstBand ? ' is-first' : ''}${bgImageUrl ? ' has-bg-image' : ''}`}
+      className={`neutral-section-band${isFirstBand ? ' is-first' : ''}${bgImageUrl ? ' has-bg-image' : ''}${bandHasOpen ? ' has-open-pop' : ''}`}
       data-course-slug={firstEntry.course.slug}
       data-biome="neutral"
       style={style}
@@ -875,12 +946,13 @@ function NeutralBandView({
           return { x: 200 + waveOffset(before + i), y, done: n.done };
         });
         const trailH = Math.max(120, accY - NODE_GAP + 20);
+        const unitHasOpen = Boolean(open && entry.nodes.some((n) => n.id === open));
 
         return (
           <section
             key={entry.unit.id}
             id={entry.unit.id}
-            className="unit"
+            className={`unit${unitHasOpen ? ' has-open-pop' : ''}`}
             data-course-slug={entry.course.slug}
             style={{ ['--unit' as string]: color }}
           >
@@ -969,27 +1041,9 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const { t, lang } = useT();
   const p = useProgress();
   const pathMode = usePathMode();
-  const man = useAsync(loadManifest, []);
-
-  const allSlugsKey = man.state === 'ready' ? man.value.courses.map((c) => c.slug).join('|') : '';
-  const allCourses = useAsync(
-    async () => {
-      if (man.state !== 'ready') return [] as SiteCourse[];
-      return Promise.all(man.value.courses.map((mc) => loadCourse(mc.slug)));
-    },
-    [allSlugsKey],
-  );
-  const lm = useAsync(() => loadLangManifest(lang), [lang]);
-  const allOverlays = useAsync(
-    async () => {
-      if (man.state !== 'ready' || lang === 'ru') return {} as Record<string, CourseOverlay | null>;
-      const pairs = await Promise.all(
-        man.value.courses.map(async (mc) => [mc.slug, await loadLangCourse(lang, mc.slug)] as const),
-      );
-      return Object.fromEntries(pairs);
-    },
-    [allSlugsKey, lang],
-  );
+  const bundle = useAsync(loadManifestCourses, []);
+  const langData = useAsync(() => loadCourseOverlays(lang), [lang]);
+  const hasLoadedOnceRef = useRef(false);
 
   const [open, setOpen] = useState<string | null>(null);
   const [activeUnitId, setActiveUnitId] = useState<string>('');
@@ -1012,7 +1066,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   }, []);
   const previewFirstSection = isFirstSectionPreviewEnabled(urlQuery);
 
-  const readyCourses = man.state === 'ready' && allCourses.state === 'ready' ? allCourses.value : [];
+  const readyCourses = bundle.state === 'ready' ? bundle.value.courses : [];
   const model = useMemo(() => buildUnifiedPath(readyCourses, p), [readyCourses, p]);
   const seasonPreviewOverride = parseSeasonPreviewParam(urlQuery);
   const firstSectionSeason = useMemo(
@@ -1032,8 +1086,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     [model, previewFirstSection],
   );
   const bands = useMemo(() => mergeAdjacentBiomeBands(visualModel.bands), [visualModel.bands]);
-  const overlays = allOverlays.state === 'ready' ? allOverlays.value : {};
-  const langManifest = lm.state === 'ready' ? lm.value : null;
+  const overlays = langData.state === 'ready' ? langData.value.overlays : {};
+  const langManifest = langData.state === 'ready' ? langData.value.langManifest : null;
 
   // Плавный скролл к явно запрошенному разделу/уровню (`#/course/:slug?unit=...`) или к текущему уроку.
   const initialScrolledRef = useRef<string>('');
@@ -1082,34 +1136,48 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const prevProgressRef = useRef<P | null>(null);
   const sproutTimerRef = useRef<number | null>(null);
 
-  // Активный уровень — последний, чьё начало уже ушло под верхнюю плашку.
+  const handleBeforeJump = useCallback((resolvedUnitId: string) => {
+    setOpen(null);
+    setActiveUnitId(resolvedUnitId);
+    initialScrolledRef.current = `unit:${resolvedUnitId}`;
+  }, []);
+
+  const handleJumpSettled = useCallback((resolvedUnitId: string) => {
+    setActiveUnitId(resolvedUnitId);
+  }, []);
+
+  const handleClosePicker = useCallback(() => {
+    setPicking(false);
+  }, []);
+
+  const {
+    jumping,
+    jumpingRef,
+    prewarmScrollY,
+    sceneWindowRegistry,
+    handleJumpToUnit,
+    cancelJump,
+  } = useSectionJump({
+    courses: readyCourses,
+    onBeforeJump: handleBeforeJump,
+    onJumpSettled: handleJumpSettled,
+    onClosePicker: handleClosePicker,
+  });
+
+  // Активный раздел — последний, чьё начало уже ушло под верхнюю плашку.
   useEffect(() => {
     if (model.entries.length === 0) return;
     return attachActiveUnitTracker((id) => {
+      if (jumpingRef.current) return;
       setActiveUnitId((prev) => (prev === id ? prev : id));
     });
-  }, [model.entries.length]);
+  }, [model.entries.length, jumpingRef]);
 
   const activeEntry = useMemo(
     () => model.entries.find((e) => e.unit.id === activeUnitId) ?? model.entries[0],
     [model.entries, activeUnitId],
   );
   const activeColor = activeEntry ? (activeEntry.theme?.accent ?? unitColor(activeEntry.courseIndex, activeEntry.unitIndex)) : undefined;
-
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    if (pathMode === 'classic' && activeColor) {
-      root.style.setProperty('--section-accent', activeColor);
-      root.dataset.sectionAccent = '1';
-    } else {
-      root.style.removeProperty('--section-accent');
-      delete root.dataset.sectionAccent;
-    }
-    return () => {
-      root.style.removeProperty('--section-accent');
-      delete root.dataset.sectionAccent;
-    };
-  }, [activeColor, pathMode]);
 
   const bolusPlacement = useMemo(() => getBolusPlacement(model.nodes), [model.nodes]);
   const currentLessonId = useMemo(() => getCurrentLessonId(model.nodes), [model.nodes]);
@@ -1272,17 +1340,12 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     };
   }, [jumpState]);
 
-  const handleJumpToSection = (targetSlug: string) => {
-    const targetCourse = readyCourses.find((c) => c.slug === targetSlug);
-    const firstUnit = targetCourse?.units[0];
-    if (!firstUnit) return;
-    initialScrolledRef.current = `slug:${targetSlug}`;
-    document.getElementById(firstUnit.id)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  };
-
-  if (man.state === 'loading' || allCourses.state === 'loading') return <Page><Loading /></Page>;
-  if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
-  if (allCourses.state === 'error') return <Page><ErrorBox message={allCourses.message} /></Page>;
+  const pathInitialReady = bundle.state === 'ready' && (lang === 'ru' || langData.state === 'ready');
+  if (pathInitialReady) hasLoadedOnceRef.current = true;
+  if (bundle.state === 'loading' || (lang !== 'ru' && langData.state === 'loading' && !hasLoadedOnceRef.current)) {
+    return <Page><Loading /></Page>;
+  }
+  if (bundle.state === 'error') return <Page><ErrorBox message={bundle.message} /></Page>;
   if (!activeEntry) return <Page><div className="state">{t('path.end')}</div></Page>;
 
   if (pathMode === 'world-map') {
@@ -1310,32 +1373,33 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   return (
     <div ref={pathRootRef} onClick={() => setOpen(null)}>
       <h1 className="sr-only">{activeTitle}</h1>
-      <div className="banner-overlay">
-        <div className="banner" style={{ ['--unit' as string]: activeColor }}>
-          <button type="button" className="banner-main" onClick={() => setPicking(true)} aria-haspopup="dialog" title={t('modules.open')}>
-            <span className="banner-copy">
-              <span className="banner-kicker" {...(lang !== 'ru' && !activeCourseMeta.translated ? { lang: 'ru' } : {})}>
-                {activeTitle} · {t('path.section', { n: activeEntry.unitIndex + 1 })}
-              </span>
-              <span className="bh" {...(lang !== 'ru' && !activeUt.translated ? { lang: 'ru' } : {})}>{stripStagePrefix(activeUt.text)}</span>
-            </span>
-            <IconChevronDown size={16} />
-          </button>
-          <div className="banner-actions">
-            <PathModeToggle mode={pathMode} onChange={setPathMode} />
-            <a className="banner-guide" href={href.guide(activeEntry.course.slug, activeEntry.unit.id)} title={t('path.guidebook')} aria-label={t('path.guidebook')}>
-              <IconGuidebook size={18} />
-              <span className="banner-guide-lbl">{t('path.guidebook')}</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <PathBanner
+        activeColor={activeColor}
+        activeTitle={activeTitle}
+        courseTranslated={activeCourseMeta.translated}
+        unitIndex={activeEntry.unitIndex}
+        unitTitle={activeUt.text}
+        unitTranslated={activeUt.translated}
+        courseSlug={activeEntry.course.slug}
+        unitId={activeEntry.unit.id}
+        pathMode={pathMode}
+        onChangeMode={setPathMode}
+        onOpenPicker={() => setPicking(true)}
+        pickerOpen={picking}
+      />
       {picking && (
         <ModulePicker
-          courses={man.value.courses}
-          current={activeEntry.course.slug}
-          onClose={() => setPicking(false)}
-          onSelect={handleJumpToSection}
+          courses={readyCourses}
+          currentCourseSlug={activeEntry.course.slug}
+          currentUnitId={activeEntry.unit.id}
+          overlays={overlays}
+          langManifest={langManifest}
+          isJumping={jumping}
+          onClose={() => {
+            cancelJump();
+            setPicking(false);
+          }}
+          onSelectUnit={handleJumpToUnit}
         />
       )}
       {bands.map((band, bi) => {
@@ -1366,6 +1430,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
                 {...shared}
                 savannaSeason={hasFirstSection ? firstSectionSeason : undefined}
                 savannaSeasonRealDone={hasFirstSection ? firstSectionRealDone : undefined}
+                prewarmScrollY={prewarmScrollY}
+                sceneWindowRegistry={sceneWindowRegistry}
               />
             )
           : <NeutralBandView key={band.key} {...shared} />;
@@ -1374,364 +1440,4 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   );
 }
 
-export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unitId: string }) {
-  const { t, lang } = useT();
-  const man = useAsync(loadManifest, []);
-  const c = useAsync(() => loadCourse(courseSlug), [courseSlug]);
-  const lm = useAsync(() => loadLangManifest(lang), [lang]);
-  const ovr = useAsync(() => loadLangCourse(lang, courseSlug), [lang, courseSlug]);
-  if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
-  if (c.state === 'error') return <Page><ErrorBox message={c.message} /></Page>;
-  if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
-  const course = c.value;
-  const ov = ovr.state === 'ready' ? ovr.value : null;
-  const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
-  const ui = course.units.findIndex((u) => u.id === unitId);
-  const unit = ui >= 0 ? course.units[ui] : undefined;
-  if (!unit) {
-    return (
-      <Page back={{ to: href.course(course.slug), label: t('guide.back') }}>
-        <div className="state err">{t('guide.notFound')}</div>
-      </Page>
-    );
-  }
-  const ut = locUnitTitle(unit, ov);
-  // Тот же цвет, что у раздела на «Пути»: первый раздел — цвет модуля в списке.
-  const color = unitColor(man.value.courses.findIndex((x) => x.slug === course.slug), ui);
-  const sources = new Map(man.value.sources.map((s) => [s.id, s]));
-  const seenUnitSourceIds = new Set<string>();
-  const unitSources = (unit.source_ids ?? []).flatMap((sid) => {
-    if (seenUnitSourceIds.has(sid)) return [];
-    seenUnitSourceIds.add(sid);
-    const s = sources.get(sid);
-    return s ? [s] : [];
-  });
 
-  const seenTerms = new Set<string>();
-  const terms: Term[] = [];
-  for (const l of unit.lessons) {
-    for (const tm of l.terms) {
-      if (!seenTerms.has(tm.id)) {
-        seenTerms.add(tm.id);
-        terms.push(tm);
-      }
-    }
-  }
-  const lessonNotes = unit.lessons
-    .map((l, li) => {
-      const loc = locLesson(l, ov);
-      const title = displayLessonTitle(l, ov, li, lang, t).text;
-      return {
-        id: l.id,
-        title,
-        cards: loc.text.cards,
-        cardsTranslated: loc.cardsTranslated,
-        status: l.status,
-        tstatus: loc.tstatus,
-      };
-    })
-    .filter((l) => l.cards.length > 0);
-
-  return (
-    <Page wide>
-      <div className="guide-page" style={{ ['--unit' as string]: color }}>
-        <div className="guide-topbar">
-          <a className="guide-back" href={href.course(course.slug, unit.id)}>
-            <IconArrowLeft size={16} />
-            <span>{t('guide.back')}</span>
-          </a>
-          <span className="mut small guide-crumb" {...(lang !== 'ru' && !cm.translated ? { lang: 'ru' } : {})}>{cm.text.title}</span>
-        </div>
-
-        <header className="guide-hero">
-          <div className="guide-mascot">
-            <Mascot pose="explain" size={110} anim="enter" />
-          </div>
-          <div className="guide-hero-body">
-            <h1>{t('guide.title', { n: ui + 1 })}</h1>
-            <p className="guide-unit-title" {...(lang !== 'ru' && !ut.translated ? { lang: 'ru' } : {})}>{ut.text}</p>
-            <p className="mut guide-sub">{t('guide.subtitle')}</p>
-          </div>
-        </header>
-
-        <hr className="guide-hr" />
-        {lang !== 'ru' && !ov && <p className="mut small fallback">{t('fallback.note')}</p>}
-
-        {terms.length > 0 && (
-          <section className="guide-section">
-            <h2 className="guide-sec">{t('guide.termsHeading')}</h2>
-            <div className="guide-terms">
-              {terms.map((tm) => {
-                const lt = locTerm(tm, ov);
-                const ruTerm = lang !== 'ru' && !lt.translated;
-                const st = shownStatus(tm.review);
-                return (
-                  <article key={tm.id} className="guide-bubble" {...(ruTerm ? { lang: 'ru' } : {})}>
-                    <span className="guide-bubble-ico" aria-hidden="true"><IconBook size={18} /></span>
-                    <div className="guide-bubble-body">
-                      <div className="guide-term-row">
-                        <span className="guide-term">{lt.text.term}</span>
-                        <span className="guide-term-status mut small">{t(`status.${st}` as const)}</span>
-                      </div>
-                      <p className="guide-def">{lt.text.definition}</p>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {lessonNotes.length > 0 && (
-          <section className="guide-section">
-            <h2 className="guide-sec">{t('guide.notesHeading')}</h2>
-            <div className="guide-lessons">
-              {lessonNotes.map((ln) => {
-                const ruCards = lang !== 'ru' && !ln.cardsTranslated;
-                return (
-                  <div key={ln.id} className="guide-lesson">
-                    <div className="guide-lesson-head">
-                      <h3><a href={href.lesson(course.slug, ln.id)}>{ln.title}</a></h3>
-                      <div className="row tight">
-                        <StatusBadge status={ln.status} small />
-                        {ln.cardsTranslated && ln.tstatus && <TransBadge status={ln.tstatus} small />}
-                      </div>
-                    </div>
-                    <div className="guide-cards" {...(ruCards ? { lang: 'ru' } : {})}>
-                      {ln.cards.map((card, ci) => (
-                        <article key={ci} className="guide-note">
-                          <h4>{card.heading}</h4>
-                          <Markup text={card.body} />
-                          {card.images && card.images.length > 0 && (
-                            <div className="cardpics-wrap">
-                              <div className="cardpics">
-                                {card.images.map((pic) => (
-                                  <figure key={pic.file}>
-                                    <img src={`${import.meta.env.BASE_URL}${pic.file}`} alt={pic.caption} width={800} height={597} />
-                                    <figcaption>{pic.caption}</figcaption>
-                                  </figure>
-                                ))}
-                              </div>
-                              <p className="cardpics-note">{t('lesson.aiDrawings')}</p>
-                            </div>
-                          )}
-                        </article>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {terms.length === 0 && lessonNotes.length === 0 && (
-          <p className="mut">{t('guide.empty')}</p>
-        )}
-
-        <section className="guide-section guide-library" id="guide-library" data-testid="guide-library">
-          <h2 className="guide-sec">{t('guide.libraryHeading')}</h2>
-          <p className="mut small guide-lib-sub">{t('guide.librarySub')}</p>
-          {unitSources.length > 0 ? (
-            <div className="guide-source-list">
-              {unitSources.map((s) => {
-                const external = s.url && /^https?:/.test(s.url) ? s.url : s.doi ? `https://doi.org/${s.doi}` : undefined;
-                const authorText = s.authors?.length ? s.authors.join(', ') : undefined;
-                const metaParts = [
-                  authorText,
-                  s.year ? String(s.year) : undefined,
-                  t(`lib.kind.${s.kind}` as const),
-                  t(`lib.bib.${s.bibliography_status}` as const),
-                ].filter(Boolean);
-                const citation = s.citation && s.citation.trim() !== s.title.trim() ? s.citation : undefined;
-                const checkedNote =
-                  s.bibliography_status === 'verified' && s.checked_via && s.checked_at
-                    ? t('lib.checkedVia', { via: s.checked_via, date: s.checked_at })
-                    : !citation && s.discipline
-                      ? s.discipline
-                      : undefined;
-                return (
-                  <article key={s.id} className="guide-source-card" data-source-id={s.id}>
-                    <h3 className="guide-src-title" {...(lang !== 'ru' && s.library_book_id ? { lang: 'ru' } : {})}>{s.title}</h3>
-                    <p className="guide-src-meta mut small">{metaParts.join(' · ')}</p>
-                    {citation && <p className="guide-src-cite small">{citation}</p>}
-                    {checkedNote && <p className="guide-src-check mut small">{checkedNote}</p>}
-                    {(s.library_book_id || external) && (
-                      <div className="guide-src-actions">
-                        {s.library_book_id && (
-                          <a className="btn alt guide-src-btn" href={href.book(s.library_book_id)}>
-                            {t('guide.openArticle')}
-                          </a>
-                        )}
-                        {external && (
-                          <a className="btn alt guide-src-btn" href={external} target="_blank" rel="noreferrer">
-                            {s.doi ? `DOI: ${s.doi}` : t('lib.read')}
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          ) : (
-            <p className="mut guide-lib-empty">{t('guide.libraryEmpty')}</p>
-          )}
-        </section>
-
-        <div className="guide-foot row">
-          <a className="btn" href={href.course(course.slug, unit.id)}>{t('guide.openUnit')}</a>
-          <a className="btn alt" href={href.library()}>{t('guide.allLibrary')}</a>
-        </div>
-      </div>
-    </Page>
-  );
-}
-
-const INSTALL_STEPS = {
-  android: ['install.android1', 'install.android2', 'install.android3'],
-  ios: ['install.ios1', 'install.ios2', 'install.ios3'],
-} as const;
-
-/** «Установить на устройство»: кнопка, выбор системы и шаги. */
-function InstallHelp() {
-  const { t } = useT();
-  const [open, setOpen] = useState(false);
-  const [os, setOs] = useState<keyof typeof INSTALL_STEPS | null>(null);
-  return (
-    <div className="install">
-      <div className="setrow"><button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>{t('install.button')}</button></div>
-      {open && (
-        <>
-          <div className="setrow"><span>{t('install.pick')}</span>
-            <div className="opts-seg" role="group" aria-label={t('install.pick')}>
-              <button type="button" className={os === 'android' ? 'on' : ''} aria-pressed={os === 'android'} onClick={() => setOs('android')}>Android</button>
-              <button type="button" className={os === 'ios' ? 'on' : ''} aria-pressed={os === 'ios'} onClick={() => setOs('ios')}>iPhone / iPad</button>
-            </div>
-          </div>
-          {os && <ol>{INSTALL_STEPS[os].map((k) => <li key={k}>{t(k)}</li>)}</ol>}
-        </>
-      )}
-    </div>
-  );
-}
-
-const THEME_KEYS = { auto: 'theme.auto', dark: 'theme.dark', light: 'theme.light' } as const;
-
-const CHANGELOG_PREVIEW_COUNT = 5;
-
-export function Settings() {
-  const { t } = useT();
-  const theme = useTheme();
-  const soundOn = useSoundEnabled();
-  const man = useAsync(loadManifest, []);
-  const changelog = useAsync(loadChangelog, []);
-  const [showAllChangelog, setShowAllChangelog] = useState(false);
-
-  const sortedItems = useMemo(
-    () => (changelog.state === 'ready' && changelog.value ? sortChangelogItems(changelog.value.items) : []),
-    [changelog],
-  );
-  const visibleItems = showAllChangelog ? sortedItems : sortedItems.slice(0, CHANGELOG_PREVIEW_COUNT);
-
-  const reset = () => {
-    if (window.confirm(t('settings.resetConfirm'))) {
-      clearLegacyTrainerProgress();
-      updateProgress(() => ({ v: 1, lessons: {}, ex: {}, migrated: true, trainersMigrated: true }));
-    }
-  };
-
-  return (
-    <Page title={t('settings.title')} wide>
-      <div className="settings-grid">
-        <div className="settings-main">
-          <section className="settings-card" aria-labelledby="settings-prefs-h">
-            <h2 id="settings-prefs-h">{t('settings.prefs')}</h2>
-            <div className="setrow">
-              <span>{t('settings.lang')}</span>
-              <LangSwitch />
-            </div>
-            <div className="setrow">
-              <span>{t('settings.sound')}</span>
-              <div className="opts-seg" role="group" aria-label={t('settings.sound')}>
-                <button type="button" className={soundOn ? 'on' : ''} aria-pressed={soundOn} onClick={() => setSoundEnabled(true)}>{t('settings.soundOn')}</button>
-                <button type="button" className={!soundOn ? 'on' : ''} aria-pressed={!soundOn} onClick={() => setSoundEnabled(false)}>{t('settings.soundOff')}</button>
-              </div>
-            </div>
-            <div className="setrow">
-              <span>{t('settings.theme')}</span>
-              <div className="opts-seg" role="group" aria-label={t('settings.theme')}>
-                {THEMES.map((x: Theme) => (
-                  <button key={x} type="button" className={x === theme ? 'on' : ''} aria-pressed={x === theme} onClick={() => setTheme(x)}>{t(THEME_KEYS[x])}</button>
-                ))}
-              </div>
-            </div>
-            <InstallHelp />
-          </section>
-
-          <section className="settings-card" aria-labelledby="settings-app-h">
-            <h2 id="settings-app-h">{t('settings.app')}</h2>
-            <a className="settings-linkrow" href={href.about}>
-              <span>{t('settings.about')}</span>
-              <span aria-hidden="true">›</span>
-            </a>
-            {man.state === 'ready' && (
-              <div className="settings-metarow">
-                <span>{t('settings.versionLabel')}</span>
-                <span className="mut tabnum">{man.value.version}</span>
-              </div>
-            )}
-            {changelog.state === 'ready' && changelog.value?.version?.date && changelog.value?.version?.hash && (
-              <div className="settings-metarow">
-                <span>{t('settings.buildLabel')}</span>
-                <span className="mut tabnum">{changelog.value.version.date} · {changelog.value.version.hash}</span>
-              </div>
-            )}
-            <div className="settings-danger-row">
-              <button type="button" className="danger" onClick={reset}>{t('settings.reset')}</button>
-            </div>
-          </section>
-        </div>
-
-        <section className="settings-card settings-changelog" aria-labelledby="settings-changelog-h" data-testid="settings-changelog">
-          <div className="settings-card-head">
-            <h2 id="settings-changelog-h">{t('changelog.title')}</h2>
-            {sortedItems.length > 0 && <span className="small mut tabnum">{sortedItems.length}</span>}
-          </div>
-          {changelog.state === 'loading' ? (
-            <p className="mut small">{t('state.loading')}</p>
-          ) : sortedItems.length > 0 ? (
-            <>
-              <ul className="changelog-list">
-                {visibleItems.map((item, i) => (
-                  <li key={`${item.hash}-${i}`} className="changelog-item">
-                    <div className="changelog-meta">
-                      <time dateTime={item.date}>{item.date}</time>
-                      <span aria-hidden="true">·</span>
-                      <span className={`changelog-kind kind-${item.type}`}>
-                        {CHANGELOG_TYPE_KEYS[item.type] ? t(CHANGELOG_TYPE_KEYS[item.type]) : item.type}
-                      </span>
-                    </div>
-                    <p className="changelog-text">{item.text}</p>
-                  </li>
-                ))}
-              </ul>
-              {sortedItems.length > CHANGELOG_PREVIEW_COUNT && (
-                <button
-                  type="button"
-                  className="settings-changelog-more"
-                  onClick={() => setShowAllChangelog((v) => !v)}
-                  aria-expanded={showAllChangelog}
-                >
-                  {showAllChangelog ? t('changelog.showLess') : t('changelog.showAll', { n: sortedItems.length })}
-                </button>
-              )}
-            </>
-          ) : (
-            <p className="mut small">{t('changelog.empty')}</p>
-          )}
-        </section>
-      </div>
-    </Page>
-  );
-}

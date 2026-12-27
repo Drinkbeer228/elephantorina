@@ -92,3 +92,29 @@ test('formatStageLabel форматирует «Этап N.» / «Stage N.» ч�
   assert.equal(formatStageLabel('Stage 4. Family, society and communication'), 'Stage 4 · Family, society and communication');
   assert.equal(formatStageLabel('Клиническая анестезиология и полевая'), 'Клиническая анестезиология и полевая');
 });
+
+test('единая терминология Курс / Раздел / Урок и отсутствие опечатки «Посторение раздела» в RU и EN', () => {
+  assert.equal(ru['path.reviewTitle'], 'Повторение раздела');
+  assert.equal(en['path.reviewTitle'], 'Section review');
+  assert.equal(ru['courses.currentSectionLabel'], 'Текущий раздел');
+  assert.equal(ru['courses.nextSectionLabel'], 'Следующий раздел');
+  assert.equal(en['courses.currentSectionLabel'], 'Current section');
+  assert.equal(en['courses.nextSectionLabel'], 'Next section');
+  assert.match(ru['guide.librarySub'], /разделом/i);
+  assert.match(ru['guide.libraryEmpty'], /раздела/i);
+  assert.doesNotMatch(ru['guide.librarySub'], /уровн/i);
+  assert.doesNotMatch(ru['guide.libraryEmpty'], /уровн/i);
+  assert.match(en['guide.librarySub'], /section/i);
+  assert.match(en['guide.libraryEmpty'], /section/i);
+  assert.doesNotMatch(en['guide.librarySub'], /\blevel\b/i);
+  assert.doesNotMatch(en['guide.libraryEmpty'], /\blevel\b/i);
+
+  for (const [lang, dict] of [['ru', ru], ['en', en]] as const) {
+    for (const [k, v] of Object.entries(dict)) {
+      const strs = typeof v === 'string' ? [v] : Object.values(v);
+      for (const s of strs) {
+        assert.doesNotMatch(s ?? '', /посторен/i, `${lang}[${k}] содержит опечатку «Посторение»`);
+      }
+    }
+  }
+});

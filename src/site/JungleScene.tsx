@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   buildRiverScene,
   findUnitBand,
@@ -42,11 +42,18 @@ import {
 import {
   buildRiverShoals,
   buildRiverSubpath,
+  computeCorridorTiles,
   computeSvgMountWindow,
   isBandInWindow,
   isPointInWindow,
   quantizeViewportBand,
+  shouldRecenterViewportBand,
 } from './savannaViewport';
+import { subscribeScrollSync } from './activeUnit';
+import { computePrewarmBand } from './sectionJump';
+import type { BandBoundaryMarker, MeasuredBandChunk } from './bandChunks';
+import type { SceneWindowRegistry } from './sceneWindowRegistry';
+import { AtmosphereLayer } from './AtmosphereLayer';
 const SAVANNA_IMG_BASE = `${(import.meta.env?.BASE_URL ?? '/').replace(/\/?$/, '/')}img/savanna/`;
 const savannaGroundTile = `${SAVANNA_IMG_BASE}savanna_ground_tile_1798113000521.jpg`;
 const savannaTerrainRichTile = `${SAVANNA_IMG_BASE}savanna_terrain_rich_tile_1798115415171.jpg`;
@@ -59,6 +66,25 @@ const savannaPlainLowerDay = `${SAVANNA_IMG_BASE}savanna_plain_lower_day_1798117
 const savannaPlainLowerDusk = `${SAVANNA_IMG_BASE}savanna_plain_lower_dusk_1798117129905.jpg`;
 const savannaCorridorDay = `${SAVANNA_IMG_BASE}savanna_corridor_day_1798117127414.jpg`;
 const savannaCorridorDusk = `${SAVANNA_IMG_BASE}savanna_corridor_dusk_1798117128843.jpg`;
+
+const warmedSavannaUrls = new Set<string>();
+function warmSavannaTextures(): void {
+  if (typeof window === 'undefined' || typeof Image === 'undefined') return;
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const urls = isDark
+    ? [savannaGroundTile, savannaCorridorDusk, savannaHorizonDusk]
+    : [savannaGroundTile, savannaCorridorDay, savannaHorizonDay];
+  for (const url of urls) {
+    if (warmedSavannaUrls.has(url)) continue;
+    warmedSavannaUrls.add(url);
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
+    if (typeof img.decode === 'function') {
+      img.decode().catch(() => {});
+    }
+  }
+}
 
 export interface JungleSceneProps {
   courseSlug?: string;
@@ -80,33 +106,22 @@ export interface JungleSceneProps {
   endAtCenter?: boolean;
   naturalHeadwater?: boolean;
   terminusY?: number;
+  /** Целевой scrollY документа для немедленного предпрогрева SVG-бакета перед снятием оверлея прыжка. */
+  prewarmScrollY?: number | null;
+  /** Идентификатор полосы сцены для контракта окон (`SceneWindowRegistry`). */
+  sceneWindowId?: string;
+  /** Реестр смонтированных окон сцены для проверки готовности кадра без чтения DOM. */
+  sceneWindowRegistry?: SceneWindowRegistry;
+  /** Необязательные измеренные чанки `(courseSlug, biome)` внутри полосы сцены. */
+  sceneWindowChunks?: readonly MeasuredBandChunk[];
+  /** Необязательные маркеры границ между чанками внутри полосы сцены. */
+  sceneWindowBoundaries?: readonly BandBoundaryMarker[];
 }
 
 /** Deterministic 0..1 pseudo-random from an integer seed (mirrors jungleLayout's PRNG). */
 function ambRand(seed: number): number {
   const s = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
   return s - Math.floor(s);
-}
-
-interface AmbienceCloud {
-  x: number;
-  y: number;
-  s: number;
-  drift: number;
-  dur: number;
-  delay: number;
-  layer: 'high' | 'mid';
-}
-interface AmbienceBird { x: number; y: number; s: number; dur: number; delay: number; glide: number }
-interface AmbienceVeil {
-  x: number;
-  y: number;
-  rx: number;
-  ry: number;
-  drift: number;
-  dur: number;
-  delay: number;
-  alt: boolean;
 }
 
 /** Deterministic staggered CSS motion variables from coordinates so nearby elements move organically. */
@@ -123,56 +138,6 @@ function swayVars(x: number, y: number, baseDur = 5.6, span = 3.2): CSSPropertie
 
 function shouldSway(x: number, y: number, chance = 0.4): boolean {
   return ambRand(Math.round(x * 41 + y * 83 + 5)) < chance;
-}
-
-/** Soft drifting cumulus puffs — pure decoration, never intercepts touches. */
-function AmbienceCloud({ c, opacity, offscreen }: { c: AmbienceCloud; opacity?: number; offscreen?: boolean }) {
-  return (
-    <g
-      className={`jf-cloud${c.layer === 'high' ? ' jf-cloud--high' : ''}`}
-      style={
-        {
-          animationDuration: `${c.dur}s`,
-          animationDelay: `-${c.delay}s`,
-          '--cloud-drift': `${c.drift}px`,
-        } as CSSProperties
-      }
-      opacity={opacity}
-      data-offscreen={offscreen ? '1' : undefined}
-    >
-      <g transform={`translate(${c.x}, ${c.y}) scale(${c.s})`}>
-        <ellipse cx="0" cy="0" rx="34" ry="11" className="jf-cloud-puff" />
-        <ellipse cx="-16" cy="-4" rx="15" ry="9" className="jf-cloud-puff" />
-        <ellipse cx="4" cy="-8" rx="19" ry="11" className="jf-cloud-puff" />
-        <ellipse cx="20" cy="-3" rx="13" ry="8" className="jf-cloud-puff" />
-        <ellipse cx="0" cy="4" rx="30" ry="7" className="jf-cloud-base" />
-      </g>
-    </g>
-  );
-}
-
-/** Tiny gliding bird flock chevrons crossing the open sky. */
-function AmbienceBirds({ b, opacity, offscreen }: { b: AmbienceBird; opacity?: number; offscreen?: boolean }) {
-  return (
-    <g
-      className="jf-birds"
-      style={
-        {
-          animationDuration: `${b.dur}s`,
-          animationDelay: `-${b.delay}s`,
-          '--bird-glide': `${b.glide}px`,
-        } as CSSProperties
-      }
-      opacity={opacity}
-      data-offscreen={offscreen ? '1' : undefined}
-    >
-      <g transform={`translate(${b.x}, ${b.y}) scale(${b.s})`}>
-        <path d="M0 0 Q4 -4 8 0 Q4 -2 0 0 Z" className="jf-bird" />
-        <path d="M12 5 Q16 1 20 5 Q16 3 12 5 Z" className="jf-bird" />
-        <path d="M-9 6 Q-5 2 -1 6 Q-5 4 -9 6 Z" className="jf-bird" />
-      </g>
-    </g>
-  );
 }
 
 /** Arched wooden plank footbridge with stone approaches, handrails, and hanging vines. */
@@ -600,6 +565,11 @@ export function JungleScene({
   endAtCenter = false,
   naturalHeadwater = false,
   terminusY,
+  prewarmScrollY = null,
+  sceneWindowId,
+  sceneWindowRegistry,
+  sceneWindowChunks,
+  sceneWindowBoundaries,
 }: JungleSceneProps) {
   const uid = useId().replace(/:/g, '');
   const backdropRef = useRef<HTMLDivElement | null>(null);
@@ -607,6 +577,8 @@ export function JungleScene({
   const isSavanna = biome === 'savanna';
   const riverHalfWidth = isSavanna ? (compact ? 17 : 21) : compact ? 20 : 26;
   const slug = courseSlug ?? biome;
+  const MOUNT_MARGIN = 960;
+  const SCROLL_SAFE_EDGE = 420;
   const virtualize = isSavanna && typeof window !== 'undefined' && height > 2400;
 
   const [viewBand, setViewBand] = useState<{ top: number; bot: number }>(() => {
@@ -617,32 +589,98 @@ export function JungleScene({
     const sy = Math.max(0, window.scrollY || 0);
     return quantizeViewportBand(sy, sy + vh, height, 360);
   });
+  const viewBandRef = useRef(viewBand);
+  viewBandRef.current = viewBand;
+  const prewarmScrollYRef = useRef(prewarmScrollY);
+  prewarmScrollYRef.current = prewarmScrollY;
+
+  useEffect(() => {
+    if (!isSavanna) return;
+    warmSavannaTextures();
+  }, [isSavanna]);
+
+  const prewarmBand = useMemo(() => {
+    if (!virtualize || prewarmScrollY == null || typeof window === 'undefined') return null;
+    const vh = window.innerHeight || 900;
+    const rect = backdropRef.current?.getBoundingClientRect();
+    const bandDocTop = rect ? rect.top + (window.scrollY || 0) : 0;
+    return computePrewarmBand(prewarmScrollY, bandDocTop, height, vh, 360, MOUNT_MARGIN);
+  }, [virtualize, prewarmScrollY, height]);
+
+  const activeBand = prewarmBand ?? viewBand;
+
+  useLayoutEffect(() => {
+    if (!prewarmBand) return;
+    viewBandRef.current = prewarmBand;
+    setViewBand((prev) => (prev.top === prewarmBand.top && prev.bot === prewarmBand.bot ? prev : prewarmBand));
+  }, [prewarmBand]);
 
   useEffect(() => {
     if (!virtualize) return;
     let raf = 0;
-    const measure = () => {
-      raf = 0;
+    let settleTimer = 0;
+    const readCurrentScrollY = () =>
+      window.scrollY || document.documentElement?.scrollTop || document.scrollingElement?.scrollTop || 0;
+    const measure = (force = false, knownScrollY?: number) => {
+      // Во время предпрогрева прыжка игнорируем устаревший scrollY, чтобы старый бакет не перетёр целевой.
+      if (prewarmScrollYRef.current != null) return;
+      const scrollY = knownScrollY ?? readCurrentScrollY();
+      const vh = window.visualViewport?.height || window.innerHeight || 900;
+      const rect = backdropRef.current?.getBoundingClientRect();
+      const localTop = rect ? -rect.top : scrollY;
+      const localBot = rect ? vh - rect.top : localTop + vh;
+      if (
+        !force &&
+        !shouldRecenterViewportBand(localTop, localBot, viewBandRef.current, height, MOUNT_MARGIN, SCROLL_SAFE_EDGE)
+      ) {
+        return;
+      }
+      const next = quantizeViewportBand(localTop, localBot, height, 360);
+      viewBandRef.current = next;
+      setViewBand((prev) => (prev.top === next.top && prev.bot === next.bot ? prev : next));
+    };
+    measure(true);
+    // Используем единый общий трекер скролла/размера/дрейфа scrollY вместо второго setInterval(80ms).
+    const unsubscribe = subscribeScrollSync((_reason, scrollY) => {
+      if (prewarmScrollYRef.current != null) return;
+      measure(false, scrollY);
+      if (!raf) {
+        raf = window.requestAnimationFrame(() => {
+          raf = 0;
+          measure(false);
+        });
+      }
+      if (settleTimer) window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        settleTimer = 0;
+        measure(false);
+      }, 120);
+    });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      if (settleTimer) window.clearTimeout(settleTimer);
+      unsubscribe();
+    };
+  }, [virtualize, height]);
+
+  // После снятия prewarmScrollY делаем мягкую проверку, что viewBand точно соответствует фактическому scrollY.
+  useEffect(() => {
+    if (!virtualize || prewarmScrollY != null) return;
+    const raf = window.requestAnimationFrame(() => {
+      if (prewarmScrollYRef.current != null) return;
       const vh = window.innerHeight || 900;
       const rect = backdropRef.current?.getBoundingClientRect();
       const localTop = rect ? -rect.top : window.scrollY || 0;
       const localBot = rect ? vh - rect.top : localTop + vh;
+      if (!shouldRecenterViewportBand(localTop, localBot, viewBandRef.current, height, MOUNT_MARGIN, SCROLL_SAFE_EDGE)) {
+        return;
+      }
       const next = quantizeViewportBand(localTop, localBot, height, 360);
+      viewBandRef.current = next;
       setViewBand((prev) => (prev.top === next.top && prev.bot === next.bot ? prev : next));
-    };
-    const onScrollOrResize = () => {
-      if (raf) return;
-      raf = window.requestAnimationFrame(measure);
-    };
-    measure();
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize, { passive: true });
-    return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScrollOrResize);
-      window.removeEventListener('resize', onScrollOrResize);
-    };
-  }, [virtualize, height]);
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [virtualize, prewarmScrollY, height]);
 
   const ecoMaxY = useMemo(
     () =>
@@ -811,79 +849,6 @@ export function JungleScene({
     });
   }, [hasSeasonScope, scene, section1EndY, width, compact, riverHalfWidth, nodes]);
 
-  // Deterministic ambient sky life: multi-speed parallax clouds, translucent mist/haze veils, and distant gliding birds.
-  const ambience = useMemo(() => {
-    const seedBase = slug.length * 31 + Math.round(width) + height;
-    const skySpan = Math.min(200, Math.max(96, Math.round(height * 0.14)));
-    const clouds: AmbienceCloud[] = [];
-    const midBands = Math.min(9, Math.floor(Math.max(0, height - 420) / 1450));
-    const topClouds = isSavanna ? 3 : 2;
-    const cloudCount = topClouds + midBands;
-    for (let i = 0; i < cloudCount; i++) {
-      const r1 = ambRand(seedBase + i * 7);
-      const r2 = ambRand(seedBase + i * 7 + 1);
-      const r3 = ambRand(seedBase + i * 7 + 2);
-      const isHigh = i % 2 === 0;
-      const inUpperSky = i < topClouds;
-      const slotX = inUpperSky ? (i + 0.18 + 0.64 * r1) / topClouds : 0.16 + 0.68 * r1;
-      const baseY = inUpperSky
-        ? Math.round(62 + skySpan * r2)
-        : Math.round(480 + ((i - topClouds + 0.35 + 0.35 * r2) / Math.max(1, midBands)) * Math.max(300, height - 760));
-      const baseDur = isHigh ? 56 + 22 * r2 : 41 + 15 * r2;
-      clouds.push({
-        x: Math.round(width * (0.08 + 0.84 * slotX)),
-        y: baseY,
-        s: (isSavanna ? 0.76 + 0.62 * r3 : 0.68 + 0.52 * r3) * (isHigh ? 1.08 : 0.92),
-        drift: Math.round((isHigh ? 44 + 28 * r1 : 28 + 20 * r1) * (compact ? 0.85 : 1) * (i % 3 === 0 ? -1 : 1)),
-        dur: Math.round(baseDur * 10) / 10,
-        delay: Math.round(r3 * baseDur * 10) / 10,
-        layer: isHigh ? 'high' : 'mid',
-      });
-    }
-
-    const veilCount = Math.min(12, Math.max(2, Math.round(height / 1200)));
-    const airVeils: AmbienceVeil[] = [];
-    for (let i = 0; i < veilCount; i++) {
-      const r1 = ambRand(seedBase + 109 + i * 9);
-      const r2 = ambRand(seedBase + 109 + i * 9 + 1);
-      const r3 = ambRand(seedBase + 109 + i * 9 + 2);
-      const dur = Math.round((46 + 28 * r2) * 10) / 10;
-      const y = Math.round(220 + ((i + 0.25 + 0.5 * r1) / veilCount) * Math.max(240, height - 480));
-      airVeils.push({
-        x: Math.round(width * (0.24 + 0.52 * r2)),
-        y,
-        rx: Math.round(width * (0.44 + 0.2 * r3)),
-        ry: Math.round(isSavanna ? 58 + 22 * r1 : 48 + 20 * r1),
-        drift: Math.round((22 + 24 * r1) * (i % 2 === 0 ? 1 : -1)),
-        dur,
-        delay: Math.round(r3 * dur * 10) / 10,
-        alt: i % 2 === 1,
-      });
-    }
-
-    const birds: AmbienceBird[] = [];
-    const birdCount = Math.min(5, isSavanna ? Math.max(3, Math.round(height / 3600)) : Math.max(2, Math.round(height / 3600)));
-    for (let i = 0; i < birdCount; i++) {
-      const r1 = ambRand(seedBase + 53 + i * 5);
-      const r2 = ambRand(seedBase + 53 + i * 5 + 1);
-      const r3 = ambRand(seedBase + 53 + i * 5 + 2);
-      const slotX = (i + 0.22 + 0.56 * r1) / birdCount;
-      const yBand = i >= 2 && height > 1400
-        ? Math.round(420 + ((i - 1.5) / Math.max(1, birdCount - 2)) * Math.max(400, height - 900) + (r2 - 0.5) * 180)
-        : Math.round(84 + skySpan * r2);
-      const dur = Math.round((44 + 24 * r2) * 10) / 10;
-      birds.push({
-        x: Math.round(width * (0.14 + 0.72 * slotX)),
-        y: yBand,
-        s: 0.85 + 0.42 * r3,
-        dur,
-        delay: Math.round(r3 * dur * 10) / 10,
-        glide: Math.round((34 + 24 * r1) * (i % 2 === 0 ? 1 : -1)),
-      });
-    }
-    return { clouds, airVeils, birds };
-  }, [slug, width, height, isSavanna, compact]);
-
   // Deterministic rolling savanna contours, dry drainage swales, olive grass meadows & quiet watering pools
   const savannaRelief = useMemo(() => {
     if (!isSavanna || !scene || width <= 0 || height <= 0) return null;
@@ -980,19 +945,405 @@ export function JungleScene({
     [isSavanna, scene, riverHalfWidth, compact],
   );
 
-  const MOUNT_MARGIN = 720;
   const mountWindow = useMemo(
     () =>
       virtualize
-        ? computeSvgMountWindow(viewBand.top, viewBand.bot, height, MOUNT_MARGIN)
+        ? computeSvgMountWindow(activeBand.top, activeBand.bot, height, MOUNT_MARGIN)
         : { y0: 0, y1: Math.max(0, height), span: Math.max(1, height) },
-    [virtualize, viewBand.top, viewBand.bot, height],
+    [virtualize, activeBand.top, activeBand.bot, height, MOUNT_MARGIN],
   );
+  const reportedWindowY0 = virtualize ? mountWindow.y0 : 0;
+  const reportedWindowY1 = virtualize ? mountWindow.y1 : height;
+  const hasRenderedScene = Boolean(scene);
+  const registryWindowId = sceneWindowId ?? uid;
+
+  useLayoutEffect(() => {
+    if (!sceneWindowRegistry) return;
+    if (!hasRenderedScene || !Number.isFinite(height) || height <= 0) {
+      sceneWindowRegistry.unregister(registryWindowId);
+      return;
+    }
+    sceneWindowRegistry.upsert({
+      id: registryWindowId,
+      bandHeight: height,
+      mountedWindow: { y0: reportedWindowY0, y1: reportedWindowY1 },
+      getBandDocTop: (actualScrollY: number) => {
+        const el = backdropRef.current;
+        return el ? el.getBoundingClientRect().top + actualScrollY : 0;
+      },
+      ...(sceneWindowChunks && sceneWindowChunks.length > 0 ? { chunks: sceneWindowChunks } : {}),
+      ...(sceneWindowBoundaries && sceneWindowBoundaries.length > 0 ? { boundaries: sceneWindowBoundaries } : {}),
+    });
+  }, [sceneWindowRegistry, registryWindowId, hasRenderedScene, height, reportedWindowY0, reportedWindowY1, sceneWindowChunks, sceneWindowBoundaries]);
+
+  useEffect(() => {
+    if (!sceneWindowRegistry) return;
+    return () => {
+      sceneWindowRegistry.unregister(registryWindowId);
+    };
+  }, [sceneWindowRegistry, registryWindowId]);
+
   const animRiverPath = useMemo(() => {
     if (!scene) return '';
     if (!virtualize) return scene.riverPath;
     return buildRiverSubpath(scene.riverPts, mountWindow.y0 - 180, mountWindow.y1 + 180, 0.45);
   }, [scene, virtualize, mountWindow.y0, mountWindow.y1]);
+
+  const zoneBands = useMemo(
+    () => ({
+      zone2Band: isSavanna ? findUnitBand(units, SAVANNA_ZONE2_ID) : null,
+      zone3Band: isSavanna ? findUnitBand(units, SAVANNA_ZONE3_ID) : null,
+      zone4Band: isSavanna ? findUnitBand(units, SAVANNA_ZONE4_ID) : null,
+      zone5Band: isSavanna ? findUnitBand(units, SAVANNA_ZONE5_ID) : null,
+      zone6Band: isSavanna ? findUnitBand(units, SAVANNA_ZONE6_ID) : null,
+      zone7Band: isSavanna ? findUnitBand(units, SAVANNA_ZONE7_ID) : null,
+      zone8Band: isSavanna ? findUnitBand(units, SAVANNA_ZONE8_ID) : null,
+      zone9Band: isSavanna ? findUnitBand(units, SAVANNA_ZONE9_ID) : null,
+    }),
+    [isSavanna, units],
+  );
+
+  const partitionedProps = useMemo(() => {
+    const empty: BankProp[] = [];
+    if (!scene) {
+      return {
+        savannaGroundProps: empty,
+        savannaCliffProps: empty,
+        jungleGrassProps: empty,
+        floraProps: empty,
+        zone2GroundProps: empty,
+        zone2LandmarkProps: empty,
+        zone2UnderlayPockets: empty,
+        zone3GroundProps: empty,
+        zone3LandmarkProps: empty,
+        zone3UnderlayPockets: empty,
+        zone4GroundProps: empty,
+        zone4LandmarkProps: empty,
+        zone4UnderlayPockets: empty,
+        zone5GroundProps: empty,
+        zone5LandmarkProps: empty,
+        zone5UnderlayPockets: empty,
+        zone6GroundProps: empty,
+        zone6LandmarkProps: empty,
+        zone6UnderlayPockets: empty,
+        zone7GroundProps: empty,
+        zone7LandmarkProps: empty,
+        zone7UnderlayPockets: empty,
+        zone8GroundProps: empty,
+        zone8LandmarkProps: empty,
+        zone8UnderlayPockets: empty,
+        zone9GroundProps: empty,
+        zone9LandmarkProps: empty,
+        zone9UnderlayPockets: empty,
+      };
+    }
+
+    const props = scene.props;
+    const savannaGroundProps = props.filter(
+      (p) =>
+        (p.biome ?? biome) === 'savanna' &&
+        !p.zoneId &&
+        (p.kind === 'crackedEarth' || p.kind === 'sandHollow' || p.kind === 'sandStone'),
+    );
+    const savannaCliffProps = props.filter(
+      (p) => (p.biome ?? biome) === 'savanna' && !p.zoneId && p.kind === 'cliff',
+    );
+    const jungleGrassProps = props.filter(
+      (p) => (p.biome ?? biome) === 'jungle' && p.kind === 'grassPatch',
+    );
+    const floraProps = props.filter((p) => {
+      const b = p.biome ?? biome;
+      if (b === 'savanna') {
+        if (p.zoneId) return false;
+        return (
+          p.kind !== 'crackedEarth' &&
+          p.kind !== 'sandHollow' &&
+          p.kind !== 'sandStone' &&
+          p.kind !== 'cliff'
+        );
+      }
+      return p.kind !== 'grassPatch';
+    });
+
+    if (!isSavanna) {
+      return {
+        savannaGroundProps,
+        savannaCliffProps,
+        jungleGrassProps,
+        floraProps,
+        zone2GroundProps: empty,
+        zone2LandmarkProps: empty,
+        zone2UnderlayPockets: empty,
+        zone3GroundProps: empty,
+        zone3LandmarkProps: empty,
+        zone3UnderlayPockets: empty,
+        zone4GroundProps: empty,
+        zone4LandmarkProps: empty,
+        zone4UnderlayPockets: empty,
+        zone5GroundProps: empty,
+        zone5LandmarkProps: empty,
+        zone5UnderlayPockets: empty,
+        zone6GroundProps: empty,
+        zone6LandmarkProps: empty,
+        zone6UnderlayPockets: empty,
+        zone7GroundProps: empty,
+        zone7LandmarkProps: empty,
+        zone7UnderlayPockets: empty,
+        zone8GroundProps: empty,
+        zone8LandmarkProps: empty,
+        zone8UnderlayPockets: empty,
+        zone9GroundProps: empty,
+        zone9LandmarkProps: empty,
+        zone9UnderlayPockets: empty,
+      };
+    }
+
+    // Single pass grouping props by zoneId instead of ~24 full-array scans.
+    const byZone = new Map<string, BankProp[]>();
+    for (let i = 0; i < props.length; i++) {
+      const p = props[i]!;
+      if (!p.zoneId) continue;
+      let list = byZone.get(p.zoneId);
+      if (!list) {
+        list = [];
+        byZone.set(p.zoneId, list);
+      }
+      list.push(p);
+    }
+
+    const z2 = byZone.get(SAVANNA_ZONE2_ID) ?? empty;
+    const isZone2GroundKind = (k: BankProp['kind']) => k === 'crackedEarth' || k === 'sandHollow';
+    const zone2GroundProps = z2.filter((p) => isZone2GroundKind(p.kind));
+    const zone2LandmarkProps = z2
+      .filter((p) => !isZone2GroundKind(p.kind))
+      .sort((a, b) => {
+        const dy = a.y - b.y;
+        if (Math.abs(dy) > 14) return dy;
+        const rank = (k: BankProp['kind']) =>
+          k === 'cliff' ? 0 : k === 'lizardRock' ? 1 : k === 'termiteMound' ? 2 : k === 'acacia' ? 3 : 4;
+        return rank(a.kind) - rank(b.kind);
+      });
+    const zone2UnderlayPockets = zone2LandmarkProps.filter(
+      (p) => p.kind === 'cliff' || p.kind === 'acacia' || p.kind === 'lizardRock',
+    );
+
+    const z3 = byZone.get(SAVANNA_ZONE3_ID) ?? empty;
+    const isZone3GroundKind = (k: BankProp['kind']) => k === 'softEarth' || k === 'saltLick';
+    const zone3GroundProps = z3
+      .filter((p) => isZone3GroundKind(p.kind))
+      .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : 1));
+    const zone3LandmarkProps = z3
+      .filter((p) => !isZone3GroundKind(p.kind))
+      .sort((a, b) => {
+        const dy = a.y - b.y;
+        if (Math.abs(dy) > 14) return dy;
+        const rank = (k: BankProp['kind']) =>
+          k === 'termiteMound' ? 0 : k === 'scrubBush' || k === 'thornBush' ? 1 : k === 'sedgeClump' ? 2 : 3;
+        return rank(a.kind) - rank(b.kind);
+      });
+    const zone3UnderlayPockets = z3.filter(
+      (p) => p.kind === 'saltLick' || p.kind === 'sedgeClump' || p.kind === 'softEarth',
+    );
+
+    const z4 = byZone.get(SAVANNA_ZONE4_ID) ?? empty;
+    const isZone4GroundKind = (k: BankProp['kind']) => k === 'softEarth' || k === 'sandHollow';
+    const zone4GroundProps = z4
+      .filter((p) => isZone4GroundKind(p.kind))
+      .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : 1));
+    const zone4LandmarkProps = z4
+      .filter((p) => !isZone4GroundKind(p.kind))
+      .sort((a, b) => {
+        const dy = a.y - b.y;
+        if (Math.abs(dy) > 14) return dy;
+        const rank = (k: BankProp['kind']) =>
+          k === 'baobab' || k === 'acacia'
+            ? 0
+            : k === 'scrubBush' || k === 'thornBush'
+              ? 1
+              : k === 'sandStone'
+                ? 2
+                : 3;
+        return rank(a.kind) - rank(b.kind);
+      });
+    const zone4UnderlayPockets = z4.filter(
+      (p) =>
+        p.kind === 'acacia' ||
+        p.kind === 'baobab' ||
+        p.kind === 'scrubBush' ||
+        p.kind === 'sandHollow' ||
+        p.kind === 'softEarth',
+    );
+
+    const z5 = byZone.get(SAVANNA_ZONE5_ID) ?? empty;
+    const isZone5GroundKind = (k: BankProp['kind']) => k === 'softEarth';
+    const zone5GroundProps = z5
+      .filter((p) => isZone5GroundKind(p.kind))
+      .sort((a, b) => a.y - b.y);
+    const zone5LandmarkProps = z5
+      .filter((p) => !isZone5GroundKind(p.kind))
+      .sort((a, b) => {
+        const dy = a.y - b.y;
+        if (Math.abs(dy) > 14) return dy;
+        const rank = (k: BankProp['kind']) =>
+          k === 'acacia'
+            ? 0
+            : k === 'scrubBush' || k === 'thornBush'
+              ? 1
+              : k === 'sandStone'
+                ? 2
+                : 3;
+        return rank(a.kind) - rank(b.kind);
+      });
+    const zone5UnderlayPockets = z5.filter(
+      (p) => p.kind === 'acacia' || p.kind === 'scrubBush' || p.kind === 'softEarth',
+    );
+
+    const z6 = byZone.get(SAVANNA_ZONE6_ID) ?? empty;
+    const isZone6GroundKind = (k: BankProp['kind']) => k === 'softEarth' || k === 'sandHollow';
+    const zone6GroundProps = z6
+      .filter((p) => isZone6GroundKind(p.kind))
+      .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : 1));
+    const zone6LandmarkProps = z6
+      .filter((p) => !isZone6GroundKind(p.kind))
+      .sort((a, b) => {
+        const dy = a.y - b.y;
+        if (Math.abs(dy) > 14) return dy;
+        const rank = (k: BankProp['kind']) =>
+          k === 'acacia'
+            ? 0
+            : k === 'scrubBush' || k === 'thornBush'
+              ? 1
+              : k === 'sandStone'
+                ? 2
+                : 3;
+        return rank(a.kind) - rank(b.kind);
+      });
+    const zone6UnderlayPockets = z6.filter(
+      (p) =>
+        p.kind === 'acacia' ||
+        (p.kind === 'sandStone' && (p.variant === 2 || p.variant === 3)) ||
+        p.kind === 'sandHollow' ||
+        p.kind === 'softEarth',
+    );
+
+    const z7 = byZone.get(SAVANNA_ZONE7_ID) ?? empty;
+    const isZone7GroundKind = (k: BankProp['kind']) =>
+      k === 'sandHollow' || k === 'crackedEarth' || k === 'softEarth';
+    const zone7GroundProps = z7
+      .filter((p) => isZone7GroundKind(p.kind))
+      .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'crackedEarth' ? -1 : 1));
+    const zone7LandmarkProps = z7
+      .filter((p) => !isZone7GroundKind(p.kind))
+      .sort((a, b) => {
+        const dy = a.y - b.y;
+        if (Math.abs(dy) > 14) return dy;
+        const rank = (k: BankProp['kind']) =>
+          k === 'cliff'
+            ? 0
+            : k === 'acacia'
+              ? 1
+              : k === 'sandStone'
+                ? 2
+                : k === 'scrubBush' || k === 'thornBush'
+                  ? 3
+                  : 4;
+        return rank(a.kind) - rank(b.kind);
+      });
+    const zone7UnderlayPockets = z7.filter(
+      (p) =>
+        p.kind === 'cliff' ||
+        p.kind === 'acacia' ||
+        (p.kind === 'sandStone' && (p.variant === 4 || p.variant === 5)) ||
+        (p.kind === 'sandHollow' && (p.variant === 5 || p.variant === 6)),
+    );
+
+    const z8 = byZone.get(SAVANNA_ZONE8_ID) ?? empty;
+    const isZone8GroundKind = (k: BankProp['kind']) =>
+      k === 'softEarth' || k === 'moistGrass' || k === 'dryGrass';
+    const zone8GroundProps = z8
+      .filter((p) => isZone8GroundKind(p.kind))
+      .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : b.kind === 'softEarth' ? 1 : a.y - b.y));
+    const zone8LandmarkProps = z8
+      .filter((p) => !isZone8GroundKind(p.kind))
+      .sort((a, b) => {
+        const dy = a.y - b.y;
+        if (Math.abs(dy) > 14) return dy;
+        const rank = (p: BankProp) =>
+          p.kind === 'acacia' && (p.variant === 7 || p.variant === 8)
+            ? 0
+            : p.kind === 'acacia'
+              ? 1
+              : p.kind === 'scrubBush'
+                ? 2
+                : 3;
+        return rank(a) - rank(b);
+      });
+    const zone8UnderlayPockets = z8.filter(
+      (p) =>
+        p.kind === 'acacia' ||
+        (p.kind === 'scrubBush' && p.variant === 3) ||
+        (p.kind === 'softEarth' && p.variant === 2),
+    );
+
+    const z9 = byZone.get(SAVANNA_ZONE9_ID) ?? empty;
+    const isZone9GroundKind = (k: BankProp['kind']) =>
+      k === 'softEarth' || k === 'moistGrass' || k === 'dryGrass';
+    const zone9GroundProps = z9
+      .filter((p) => isZone9GroundKind(p.kind))
+      .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : b.kind === 'softEarth' ? 1 : a.y - b.y));
+    const zone9LandmarkProps = z9
+      .filter((p) => !isZone9GroundKind(p.kind))
+      .sort((a, b) => {
+        const dy = a.y - b.y;
+        if (Math.abs(dy) > 14) return dy;
+        const rank = (p: BankProp) =>
+          p.kind === 'sandStone'
+            ? 0
+            : p.kind === 'acacia'
+              ? 1
+              : p.kind === 'scrubBush'
+                ? 2
+                : 3;
+        return rank(a) - rank(b);
+      });
+    const zone9UnderlayPockets = z9.filter(
+      (p) =>
+        p.kind === 'acacia' ||
+        (p.kind === 'sandStone' && (p.variant === 6 || p.variant === 7)) ||
+        p.kind === 'softEarth',
+    );
+
+    return {
+      savannaGroundProps,
+      savannaCliffProps,
+      jungleGrassProps,
+      floraProps,
+      zone2GroundProps,
+      zone2LandmarkProps,
+      zone2UnderlayPockets,
+      zone3GroundProps,
+      zone3LandmarkProps,
+      zone3UnderlayPockets,
+      zone4GroundProps,
+      zone4LandmarkProps,
+      zone4UnderlayPockets,
+      zone5GroundProps,
+      zone5LandmarkProps,
+      zone5UnderlayPockets,
+      zone6GroundProps,
+      zone6LandmarkProps,
+      zone6UnderlayPockets,
+      zone7GroundProps,
+      zone7LandmarkProps,
+      zone7UnderlayPockets,
+      zone8GroundProps,
+      zone8LandmarkProps,
+      zone8UnderlayPockets,
+      zone9GroundProps,
+      zone9LandmarkProps,
+      zone9UnderlayPockets,
+    };
+  }, [scene, biome, isSavanna]);
 
   if (!scene) return null;
 
@@ -1012,293 +1363,46 @@ export function JungleScene({
   const waveY = tStart + 34;
   const wavePath = `M 0 ${Math.max(0, waveY - 38)} L ${width} ${Math.max(0, waveY - 38)} L ${width} ${waveY} C ${Math.round(width * 0.78)} ${waveY - 22}, ${Math.round(width * 0.62)} ${waveY + 24}, ${Math.round(width * 0.5)} ${waveY + 6} C ${Math.round(width * 0.34)} ${waveY - 18}, ${Math.round(width * 0.16)} ${waveY + 20}, 0 ${waveY - 6} Z`;
 
-  const zone2Band = isSavanna ? findUnitBand(units, SAVANNA_ZONE2_ID) : null;
-  const isZone2GroundKind = (k: BankProp['kind']) =>
-    k === 'crackedEarth' || k === 'sandHollow';
-
-  const savannaGroundProps = scene.props.filter(
-    (p) =>
-      (p.biome ?? biome) === 'savanna' &&
-      !p.zoneId &&
-      (p.kind === 'crackedEarth' || p.kind === 'sandHollow' || p.kind === 'sandStone'),
-  );
-  const savannaCliffProps = scene.props.filter(
-    (p) => (p.biome ?? biome) === 'savanna' && !p.zoneId && p.kind === 'cliff',
-  );
-  const jungleGrassProps = scene.props.filter(
-    (p) => (p.biome ?? biome) === 'jungle' && p.kind === 'grassPatch',
-  );
-  const floraProps = scene.props.filter((p) => {
-    const b = p.biome ?? biome;
-    if (b === 'savanna') {
-      if (p.zoneId) return false;
-      return (
-        p.kind !== 'crackedEarth' &&
-        p.kind !== 'sandHollow' &&
-        p.kind !== 'sandStone' &&
-        p.kind !== 'cliff'
-      );
-    }
-    return p.kind !== 'grassPatch';
-  });
-
-  const zone2GroundProps = isSavanna
-    ? scene.props.filter((p) => p.zoneId === SAVANNA_ZONE2_ID && isZone2GroundKind(p.kind))
-    : [];
-  const zone2LandmarkProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE2_ID && !isZone2GroundKind(p.kind))
-        .sort((a, b) => {
-          const dy = a.y - b.y;
-          if (Math.abs(dy) > 14) return dy;
-          const rank = (k: BankProp['kind']) =>
-            k === 'cliff' ? 0 : k === 'lizardRock' ? 1 : k === 'termiteMound' ? 2 : k === 'acacia' ? 3 : 4;
-          return rank(a.kind) - rank(b.kind);
-        })
-    : [];
-  const zone2UnderlayPockets = zone2LandmarkProps.filter(
-    (p) => p.kind === 'cliff' || p.kind === 'acacia' || p.kind === 'lizardRock',
-  );
-
-  const zone3Band = isSavanna ? findUnitBand(units, SAVANNA_ZONE3_ID) : null;
-  const isZone3GroundKind = (k: BankProp['kind']) =>
-    k === 'softEarth' || k === 'saltLick';
-  const zone3GroundProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE3_ID && isZone3GroundKind(p.kind))
-        .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : 1))
-    : [];
-  const zone3LandmarkProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE3_ID && !isZone3GroundKind(p.kind))
-        .sort((a, b) => {
-          const dy = a.y - b.y;
-          if (Math.abs(dy) > 14) return dy;
-          const rank = (k: BankProp['kind']) =>
-            k === 'termiteMound' ? 0 : k === 'scrubBush' || k === 'thornBush' ? 1 : k === 'sedgeClump' ? 2 : 3;
-          return rank(a.kind) - rank(b.kind);
-        })
-    : [];
-  const zone3UnderlayPockets = isSavanna
-    ? scene.props.filter(
-        (p) =>
-          p.zoneId === SAVANNA_ZONE3_ID &&
-          (p.kind === 'saltLick' || p.kind === 'sedgeClump' || p.kind === 'softEarth'),
-      )
-    : [];
-
-  const zone4Band = isSavanna ? findUnitBand(units, SAVANNA_ZONE4_ID) : null;
-  const isZone4GroundKind = (k: BankProp['kind']) =>
-    k === 'softEarth' || k === 'sandHollow';
-  const zone4GroundProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE4_ID && isZone4GroundKind(p.kind))
-        .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : 1))
-    : [];
-  const zone4LandmarkProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE4_ID && !isZone4GroundKind(p.kind))
-        .sort((a, b) => {
-          const dy = a.y - b.y;
-          if (Math.abs(dy) > 14) return dy;
-          const rank = (k: BankProp['kind']) =>
-            k === 'baobab' || k === 'acacia'
-              ? 0
-              : k === 'scrubBush' || k === 'thornBush'
-                ? 1
-                : k === 'sandStone'
-                  ? 2
-                  : 3;
-          return rank(a.kind) - rank(b.kind);
-        })
-    : [];
-  const zone4UnderlayPockets = isSavanna
-    ? scene.props.filter(
-        (p) =>
-          p.zoneId === SAVANNA_ZONE4_ID &&
-          (p.kind === 'acacia' ||
-            p.kind === 'baobab' ||
-            p.kind === 'scrubBush' ||
-            p.kind === 'sandHollow' ||
-            p.kind === 'softEarth'),
-      )
-    : [];
-
-  const zone5Band = isSavanna ? findUnitBand(units, SAVANNA_ZONE5_ID) : null;
-  const isZone5GroundKind = (k: BankProp['kind']) => k === 'softEarth';
-  const zone5GroundProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE5_ID && isZone5GroundKind(p.kind))
-        .sort((a, b) => a.y - b.y)
-    : [];
-  const zone5LandmarkProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE5_ID && !isZone5GroundKind(p.kind))
-        .sort((a, b) => {
-          const dy = a.y - b.y;
-          if (Math.abs(dy) > 14) return dy;
-          const rank = (k: BankProp['kind']) =>
-            k === 'acacia'
-              ? 0
-              : k === 'scrubBush' || k === 'thornBush'
-                ? 1
-                : k === 'sandStone'
-                  ? 2
-                  : 3;
-          return rank(a.kind) - rank(b.kind);
-        })
-    : [];
-  const zone5UnderlayPockets = isSavanna
-    ? scene.props.filter(
-        (p) =>
-          p.zoneId === SAVANNA_ZONE5_ID &&
-          (p.kind === 'acacia' || p.kind === 'scrubBush' || p.kind === 'softEarth'),
-      )
-    : [];
-
-  const zone6Band = isSavanna ? findUnitBand(units, SAVANNA_ZONE6_ID) : null;
-  const isZone6GroundKind = (k: BankProp['kind']) =>
-    k === 'softEarth' || k === 'sandHollow';
-  const zone6GroundProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE6_ID && isZone6GroundKind(p.kind))
-        .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : 1))
-    : [];
-  const zone6LandmarkProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE6_ID && !isZone6GroundKind(p.kind))
-        .sort((a, b) => {
-          const dy = a.y - b.y;
-          if (Math.abs(dy) > 14) return dy;
-          const rank = (k: BankProp['kind']) =>
-            k === 'acacia'
-              ? 0
-              : k === 'scrubBush' || k === 'thornBush'
-                ? 1
-                : k === 'sandStone'
-                  ? 2
-                  : 3;
-          return rank(a.kind) - rank(b.kind);
-        })
-    : [];
-  const zone6UnderlayPockets = isSavanna
-    ? scene.props.filter(
-        (p) =>
-          p.zoneId === SAVANNA_ZONE6_ID &&
-          (p.kind === 'acacia' ||
-            (p.kind === 'sandStone' && (p.variant === 2 || p.variant === 3)) ||
-            p.kind === 'sandHollow' ||
-            p.kind === 'softEarth'),
-      )
-    : [];
-
-  const zone7Band = isSavanna ? findUnitBand(units, SAVANNA_ZONE7_ID) : null;
-  const isZone7GroundKind = (k: BankProp['kind']) =>
-    k === 'sandHollow' || k === 'crackedEarth' || k === 'softEarth';
-  const zone7GroundProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE7_ID && isZone7GroundKind(p.kind))
-        .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'crackedEarth' ? -1 : 1))
-    : [];
-  const zone7LandmarkProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE7_ID && !isZone7GroundKind(p.kind))
-        .sort((a, b) => {
-          const dy = a.y - b.y;
-          if (Math.abs(dy) > 14) return dy;
-          const rank = (k: BankProp['kind']) =>
-            k === 'cliff'
-              ? 0
-              : k === 'acacia'
-                ? 1
-                : k === 'sandStone'
-                  ? 2
-                  : k === 'scrubBush' || k === 'thornBush'
-                    ? 3
-                    : 4;
-          return rank(a.kind) - rank(b.kind);
-        })
-    : [];
-  const zone7UnderlayPockets = isSavanna
-    ? scene.props.filter(
-        (p) =>
-          p.zoneId === SAVANNA_ZONE7_ID &&
-          (p.kind === 'cliff' ||
-            p.kind === 'acacia' ||
-            (p.kind === 'sandStone' && (p.variant === 4 || p.variant === 5)) ||
-            (p.kind === 'sandHollow' && (p.variant === 5 || p.variant === 6))),
-      )
-    : [];
-
-  const zone8Band = isSavanna ? findUnitBand(units, SAVANNA_ZONE8_ID) : null;
-  const isZone8GroundKind = (k: BankProp['kind']) =>
-    k === 'softEarth' || k === 'moistGrass' || k === 'dryGrass';
-  const zone8GroundProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE8_ID && isZone8GroundKind(p.kind))
-        .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : b.kind === 'softEarth' ? 1 : a.y - b.y))
-    : [];
-  const zone8LandmarkProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE8_ID && !isZone8GroundKind(p.kind))
-        .sort((a, b) => {
-          const dy = a.y - b.y;
-          if (Math.abs(dy) > 14) return dy;
-          const rank = (p: BankProp) =>
-            p.kind === 'acacia' && (p.variant === 7 || p.variant === 8)
-              ? 0
-              : p.kind === 'acacia'
-                ? 1
-                : p.kind === 'scrubBush'
-                  ? 2
-                  : 3;
-          return rank(a) - rank(b);
-        })
-    : [];
-  const zone8UnderlayPockets = isSavanna
-    ? scene.props.filter(
-        (p) =>
-          p.zoneId === SAVANNA_ZONE8_ID &&
-          (p.kind === 'acacia' ||
-            (p.kind === 'scrubBush' && p.variant === 3) ||
-            (p.kind === 'softEarth' && p.variant === 2)),
-      )
-    : [];
-
-  const zone9Band = isSavanna ? findUnitBand(units, SAVANNA_ZONE9_ID) : null;
-  const isZone9GroundKind = (k: BankProp['kind']) =>
-    k === 'softEarth' || k === 'moistGrass' || k === 'dryGrass';
-  const zone9GroundProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE9_ID && isZone9GroundKind(p.kind))
-        .sort((a, b) => (a.kind === b.kind ? a.y - b.y : a.kind === 'softEarth' ? -1 : b.kind === 'softEarth' ? 1 : a.y - b.y))
-    : [];
-  const zone9LandmarkProps = isSavanna
-    ? scene.props
-        .filter((p) => p.zoneId === SAVANNA_ZONE9_ID && !isZone9GroundKind(p.kind))
-        .sort((a, b) => {
-          const dy = a.y - b.y;
-          if (Math.abs(dy) > 14) return dy;
-          const rank = (p: BankProp) =>
-            p.kind === 'sandStone'
-              ? 0
-              : p.kind === 'acacia'
-                ? 1
-                : p.kind === 'scrubBush'
-                  ? 2
-                  : 3;
-          return rank(a) - rank(b);
-        })
-    : [];
-  const zone9UnderlayPockets = isSavanna
-    ? scene.props.filter(
-        (p) =>
-          p.zoneId === SAVANNA_ZONE9_ID &&
-          (p.kind === 'acacia' ||
-            (p.kind === 'sandStone' && (p.variant === 6 || p.variant === 7)) ||
-            p.kind === 'softEarth'),
-      )
-    : [];
+  const {
+    zone2Band,
+    zone3Band,
+    zone4Band,
+    zone5Band,
+    zone6Band,
+    zone7Band,
+    zone8Band,
+    zone9Band,
+  } = zoneBands;
+  const {
+    savannaGroundProps,
+    savannaCliffProps,
+    jungleGrassProps,
+    floraProps,
+    zone2GroundProps,
+    zone2LandmarkProps,
+    zone2UnderlayPockets,
+    zone3GroundProps,
+    zone3LandmarkProps,
+    zone3UnderlayPockets,
+    zone4GroundProps,
+    zone4LandmarkProps,
+    zone4UnderlayPockets,
+    zone5GroundProps,
+    zone5LandmarkProps,
+    zone5UnderlayPockets,
+    zone6GroundProps,
+    zone6LandmarkProps,
+    zone6UnderlayPockets,
+    zone7GroundProps,
+    zone7LandmarkProps,
+    zone7UnderlayPockets,
+    zone8GroundProps,
+    zone8LandmarkProps,
+    zone8UnderlayPockets,
+    zone9GroundProps,
+    zone9LandmarkProps,
+    zone9UnderlayPockets,
+  } = partitionedProps;
 
   // Top & bottom subtle edge fade stops calibrated in fixed px ratio so content isn't washed out
   const vStopTop = Math.min(4, Math.round((34 / Math.max(height, 1)) * 1000) / 10);
@@ -1315,14 +1419,15 @@ export function JungleScene({
   const shoreStrokePath = scene.banks.shoreContourPath;
 
   const ANIM_MARGIN = 220;
-  const winTop = viewBand.top;
-  const winBot = viewBand.bot;
+  const winTop = activeBand.top;
+  const winBot = activeBand.bot;
   const isYMounted = (y: number) => !virtualize || isPointInWindow(y, winTop, winBot, MOUNT_MARGIN);
   const isBandMounted = (y0: number, y1: number) => !virtualize || isBandInWindow(y0, y1, winTop, winBot, MOUNT_MARGIN);
   const isOffscreen = (y: number) => virtualize && !isPointInWindow(y, winTop, winBot, ANIM_MARGIN);
-  const isBandOffscreen = (y0: number, y1: number) => virtualize && !isBandInWindow(y0, y1, winTop, winBot, ANIM_MARGIN);
   const svgY0 = virtualize ? mountWindow.y0 : 0;
+  const svgY1 = virtualize ? mountWindow.y1 : height;
   const svgSpan = virtualize ? mountWindow.span : height;
+  const corridorTiles = isSavanna ? computeCorridorTiles(svgY0, svgY1, 680, 580) : [];
   const showTransitionInWindow = hasTransition && isBandMounted(Math.min(yGround0, yCanopy0, yRiv0) - 40, height);
   const hasSeasonGroundTint = Boolean(
     hasSeasonScope &&
@@ -1599,25 +1704,25 @@ export function JungleScene({
     );
   };
 
-  const backdropStyle: CSSProperties | undefined =
-    isSavanna && (savannaLife || seasonVisual)
-      ? ({
-          ...(savannaLife
-            ? {
-                '--sf-life': savannaLife.overallRatio,
-                '--sf-river-vitality': savannaLife.riverLife.vitality,
-                '--sf-river-flow-dur': `${savannaLife.riverLife.flowDurationSec}s`,
-                '--sf-ripple-dur': `${savannaLife.riverLife.rippleDurationSec}s`,
-                '--sf-ripple-slow-dur': `${savannaLife.riverLife.rippleSlowDurationSec}s`,
-                '--sf-stream-op': savannaLife.riverLife.streamOpacity,
-                '--sf-flow-op': savannaLife.riverLife.flowOpacity,
-                '--sf-glint-op': savannaLife.riverLife.glintOpacity,
-                '--sf-foam-op': savannaLife.riverLife.foamOpacity,
-              }
-            : {}),
-          ...(seasonVisual ? seasonVisual.cssVars : {}),
-        } as CSSProperties)
-      : undefined;
+  const backdropStyle: CSSProperties | undefined = isSavanna
+    ? ({
+        '--sv-ground-tile-url': `url("${savannaGroundTile}")`,
+        ...(savannaLife
+          ? {
+              '--sf-life': savannaLife.overallRatio,
+              '--sf-river-vitality': savannaLife.riverLife.vitality,
+              '--sf-river-flow-dur': `${savannaLife.riverLife.flowDurationSec}s`,
+              '--sf-ripple-dur': `${savannaLife.riverLife.rippleDurationSec}s`,
+              '--sf-ripple-slow-dur': `${savannaLife.riverLife.rippleSlowDurationSec}s`,
+              '--sf-stream-op': savannaLife.riverLife.streamOpacity,
+              '--sf-flow-op': savannaLife.riverLife.flowOpacity,
+              '--sf-glint-op': savannaLife.riverLife.glintOpacity,
+              '--sf-foam-op': savannaLife.riverLife.foamOpacity,
+            }
+          : {}),
+        ...(seasonVisual ? seasonVisual.cssVars : {}),
+      } as CSSProperties)
+    : undefined;
 
   const s1BlendAtY = (y: number): number => {
     if (!hasSeasonScope || section1EndY <= 0) return 0;
@@ -1845,6 +1950,7 @@ export function JungleScene({
         data-savanna-season={seasonVisual?.stage}
         data-savanna-season-val={seasonVisual?.season}
         data-backwater-count={scene.backwaters?.length ?? 0}
+        data-band-height={height}
         aria-hidden="true"
       >
       <svg
@@ -1852,6 +1958,9 @@ export function JungleScene({
         viewBox={`0 ${svgY0} ${width} ${svgSpan}`}
         width={width}
         height={svgSpan}
+        data-svg-y0={svgY0}
+        data-svg-y1={svgY1}
+        data-prewarming={prewarmBand ? '1' : undefined}
         style={
           virtualize
             ? {
@@ -1989,42 +2098,6 @@ export function JungleScene({
               >
                 <rect x="0" y="0" width={width} height="680" fill={`url(#${uid}-sv-tile-fade)`} />
               </mask>
-              <pattern
-                id={`${uid}-sv-corridor-pat-day`}
-                patternUnits="userSpaceOnUse"
-                width={width}
-                height="1160"
-              >
-                <image href={savannaCorridorDay} x="0" y="0" width={width} height="680" preserveAspectRatio="xMidYMid slice" />
-                <g transform={`translate(${width}, 580) scale(-1, 1)`}>
-                  <g mask={`url(#${uid}-sv-tile-mask)`}>
-                    <image href={savannaCorridorDay} x="0" y="0" width={width} height="680" preserveAspectRatio="xMidYMid slice" />
-                  </g>
-                </g>
-                <g transform={`translate(${width}, -580) scale(-1, 1)`}>
-                  <g mask={`url(#${uid}-sv-tile-mask)`}>
-                    <image href={savannaCorridorDay} x="0" y="0" width={width} height="680" preserveAspectRatio="xMidYMid slice" />
-                  </g>
-                </g>
-              </pattern>
-              <pattern
-                id={`${uid}-sv-corridor-pat-dusk`}
-                patternUnits="userSpaceOnUse"
-                width={width}
-                height="1160"
-              >
-                <image href={savannaCorridorDusk} x="0" y="0" width={width} height="680" preserveAspectRatio="xMidYMid slice" />
-                <g transform={`translate(${width}, 580) scale(-1, 1)`}>
-                  <g mask={`url(#${uid}-sv-tile-mask)`}>
-                    <image href={savannaCorridorDusk} x="0" y="0" width={width} height="680" preserveAspectRatio="xMidYMid slice" />
-                  </g>
-                </g>
-                <g transform={`translate(${width}, -580) scale(-1, 1)`}>
-                  <g mask={`url(#${uid}-sv-tile-mask)`}>
-                    <image href={savannaCorridorDusk} x="0" y="0" width={width} height="680" preserveAspectRatio="xMidYMid slice" />
-                  </g>
-                </g>
-              </pattern>
               <radialGradient id={`${uid}-sv-ct-hi`} cx="50%" cy="50%" r="50%">
                 <stop offset="0%" className="savanna-stop-hi" stopOpacity="1" />
                 <stop offset="55%" className="savanna-stop-hi" stopOpacity="0.46" />
@@ -2141,26 +2214,6 @@ export function JungleScene({
             <stop offset="72%" stopColor="var(--jf-clearing)" stopOpacity="0.48" />
             <stop offset="100%" stopColor="var(--jf-clearing)" stopOpacity="0" />
           </radialGradient>
-          <radialGradient id={`${uid}-sun-wash`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="var(--jf-beam)" stopOpacity={isSavanna ? '0.26' : '0.10'} />
-            <stop offset="55%" stopColor="var(--jf-beam)" stopOpacity={isSavanna ? '0.11' : '0.04'} />
-            <stop offset="100%" stopColor="var(--jf-beam)" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id={`${uid}-sunmote`}>
-            <stop offset="0%" stopColor="#fef3c7" stopOpacity="0.72" />
-            <stop offset="50%" stopColor="#fde68a" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#fde68a" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id={`${uid}-moon`}>
-            <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.14" />
-            <stop offset="55%" stopColor="#38bdf8" stopOpacity="0.05" />
-            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id={`${uid}-firefly`}>
-            <stop offset="0%" stopColor="#fef9c3" stopOpacity="1" />
-            <stop offset="35%" stopColor="#fde047" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#fde047" stopOpacity="0" />
-          </radialGradient>
           <radialGradient id={`${uid}-sky-glow`} cx="50%" cy="18%" r="60%">
             <stop offset="0%" stopColor="var(--jf-sky-glow)" stopOpacity={isSavanna ? '0.28' : '0.12'} />
             <stop offset="58%" stopColor="var(--jf-sky-glow)" stopOpacity={isSavanna ? '0.11' : '0.045'} />
@@ -2182,11 +2235,6 @@ export function JungleScene({
             <stop offset="68%" stopColor="var(--jf-mist-color)" stopOpacity="0.34" />
             <stop offset="100%" stopColor="var(--jf-mist-color)" stopOpacity="0" />
           </linearGradient>
-          <radialGradient id={`${uid}-solar-haze`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="var(--jf-sky-glow)" stopOpacity="0.22" />
-            <stop offset="48%" stopColor="var(--jf-sky-haze)" stopOpacity="0.46" />
-            <stop offset="100%" stopColor="var(--jf-sky-haze)" stopOpacity="0" />
-          </radialGradient>
           <linearGradient id={`${uid}-vignette`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="var(--jf-canopy-sil)" stopOpacity={isSavanna ? '0.2' : '0.34'} />
             <stop offset="9%" stopColor="var(--jf-canopy-sil)" stopOpacity="0" />
@@ -2949,24 +2997,58 @@ export function JungleScene({
                   className="savanna-ground-tex-rich"
                 />
               )}
-              {/* Mobile/compact cohesive hand-painted ink-and-gouache valley corridor (single cached 1080px repeating pattern, zero 46x mask stalls) */}
+              {/* Mobile/compact cohesive hand-painted ink-and-gouache valley corridor (direct mounted window slices: even base tiles first, feathered mirrored odd tiles on top for seamless joins without nested mask-in-pattern) */}
               <g className="savanna-corridor-bands">
-                <rect
-                  x="0"
-                  y={svgY0}
-                  width={width}
-                  height={svgSpan}
-                  fill={`url(#${uid}-sv-corridor-pat-day)`}
-                  className="savanna-corridor-img is-day"
-                />
-                <rect
-                  x="0"
-                  y={svgY0}
-                  width={width}
-                  height={svgSpan}
-                  fill={`url(#${uid}-sv-corridor-pat-dusk)`}
-                  className="savanna-corridor-img is-dusk"
-                />
+                {corridorTiles
+                  .filter((tile) => !tile.mirrored)
+                  .map((tile) => (
+                    <g key={`sv-cor-${tile.index}`} transform={`translate(0, ${tile.y})`}>
+                      <image
+                        href={savannaCorridorDay}
+                        x="0"
+                        y="0"
+                        width={width}
+                        height="680"
+                        preserveAspectRatio="xMidYMid slice"
+                        className="savanna-corridor-img is-day"
+                      />
+                      <image
+                        href={savannaCorridorDusk}
+                        x="0"
+                        y="0"
+                        width={width}
+                        height="680"
+                        preserveAspectRatio="xMidYMid slice"
+                        className="savanna-corridor-img is-dusk"
+                      />
+                    </g>
+                  ))}
+                {corridorTiles
+                  .filter((tile) => tile.mirrored)
+                  .map((tile) => (
+                    <g key={`sv-cor-${tile.index}`} transform={`translate(${width}, ${tile.y}) scale(-1, 1)`}>
+                      <g mask={`url(#${uid}-sv-tile-mask)`}>
+                        <image
+                          href={savannaCorridorDay}
+                          x="0"
+                          y="0"
+                          width={width}
+                          height="680"
+                          preserveAspectRatio="xMidYMid slice"
+                          className="savanna-corridor-img is-day"
+                        />
+                        <image
+                          href={savannaCorridorDusk}
+                          x="0"
+                          y="0"
+                          width={width}
+                          height="680"
+                          preserveAspectRatio="xMidYMid slice"
+                          className="savanna-corridor-img is-dusk"
+                        />
+                      </g>
+                    </g>
+                  ))}
               </g>
               {/* Soft radial rolling hill contours, sunlit crests & muted olive-grass depressions */}
               {savannaRelief?.contours
@@ -3381,47 +3463,6 @@ export function JungleScene({
               ry={isSavanna ? '280' : '250'}
               fill={`url(#${uid}-sky-glow)`}
             />
-            <g className="jf-daylight" data-offscreen={isBandOffscreen(0, 860) ? '1' : undefined}>
-              {isSavanna ? (
-                <>
-                  {/* Warm golden savanna sunlight radiating softly across the upper open plain */}
-                  <ellipse
-                    cx={Math.round(width * 0.26)}
-                    cy={Math.min(180, Math.round(height * 0.12))}
-                    rx={Math.round(width * 0.52)}
-                    ry="280"
-                    fill={`url(#${uid}-sun-wash)`}
-                    className="jf-savanna-haze"
-                  />
-                  <ellipse
-                    cx={Math.round(width * 0.72)}
-                    cy={Math.min(540, Math.round(height * 0.34))}
-                    rx={Math.round(width * 0.44)}
-                    ry="290"
-                    fill={`url(#${uid}-sun-wash)`}
-                    className="jf-savanna-haze jf-savanna-haze-alt"
-                  />
-                </>
-              ) : (
-                <>
-                  {/* Soft diffused canopy-filtered jungle light pools (no harsh white shafts) */}
-                  <ellipse
-                    cx={Math.round(width * 0.34)}
-                    cy={Math.min(260, Math.round(height * 0.16))}
-                    rx={Math.round(width * 0.46)}
-                    ry="290"
-                    fill={`url(#${uid}-sun-wash)`}
-                  />
-                  <ellipse
-                    cx={Math.round(width * 0.66)}
-                    cy={Math.min(560, Math.round(height * 0.36))}
-                    rx={Math.round(width * 0.42)}
-                    ry="300"
-                    fill={`url(#${uid}-sun-wash)`}
-                  />
-                </>
-              )}
-            </g>
           </>
         )}
         {mountSeasonScope && seasonVisual && isBandMounted(0, 480) && (
@@ -3472,51 +3513,6 @@ export function JungleScene({
             )}
           </g>
         )}
-
-        {/* Ambient sky & air layer: parallax drifting clouds, translucent atmospheric haze veils & distant gliding birds */}
-        <g className="jf-ambience" pointerEvents="none">
-          {ambience.airVeils
-            .filter((v) => !virtualize || isYMounted(v.y))
-            .map((v, idx) => {
-            const localF = isSavanna && savannaLife ? savannaLife.forestAtY(v.y) : isSavanna ? 0 : 1;
-            const veilFill = isSavanna && localF < 0.55 ? `url(#${uid}-solar-haze)` : `url(#${uid}-mist-puff)`;
-            const veilOp = isSavanna ? (localF < 0.55 ? 0.16 : 0.14) : 0.34;
-            return (
-              <ellipse
-                key={`av-${idx}`}
-                cx={v.x}
-                cy={v.y}
-                rx={v.rx}
-                ry={v.ry}
-                fill={veilFill}
-                className={`jf-air-veil${v.alt ? ' jf-air-veil-alt' : ''}`}
-                data-offscreen={isBandOffscreen(v.y - v.ry, v.y + v.ry) ? '1' : undefined}
-                style={
-                  {
-                    animationDuration: `${v.dur}s`,
-                    animationDelay: `-${v.delay}s`,
-                    '--veil-drift': `${v.drift}px`,
-                    '--veil-op': veilOp,
-                  } as CSSProperties
-                }
-              />
-            );
-          })}
-          {ambience.clouds
-            .filter((c) => !virtualize || isYMounted(c.y))
-            .map((c, idx) => {
-            const localF = isSavanna && savannaLife ? savannaLife.forestAtY(c.y) : isSavanna ? 0 : 1;
-            const cloudOp = isSavanna ? clamp01(0.24 - localF * 0.1) : 0.72;
-            return <AmbienceCloud key={`cl-${idx}`} c={c} opacity={cloudOp < 0.99 ? Math.round(cloudOp * 100) / 100 : undefined} offscreen={isOffscreen(c.y)} />;
-          })}
-          {ambience.birds
-            .filter((b) => !virtualize || isYMounted(b.y))
-            .map((b, idx) => {
-            const localF = isSavanna && savannaLife ? savannaLife.forestAtY(b.y) : isSavanna ? 0 : 1;
-            const birdOp = isSavanna ? clamp01(1 - localF * 0.35) : 0.68;
-            return <AmbienceBirds key={`bd-${idx}`} b={b} opacity={birdOp < 0.99 ? Math.round(birdOp * 100) / 100 : undefined} offscreen={isOffscreen(b.y)} />;
-          })}
-        </g>
 
         {/* Soft atmospheric mist along forest transitions & succession seams (gradient-only for smooth mobile perf) */}
         <g className="jf-mist" pointerEvents="none">
@@ -4104,93 +4100,28 @@ export function JungleScene({
           </g>
         )}
 
-        {/* Sparse ground-level savanna breeze gusts & drifting dust motes (strictly 8 total, translate3d + opacity only) */}
-        {isSavanna && height > 600 && (
-          <g className="savanna-breeze-layer" pointerEvents="none" aria-hidden="true">
-            {Array.from({ length: 8 }, (_, idx) => {
-              const frac = (idx + 0.52) / 8;
-              const y = Math.round(height * frac * 0.88 + 260);
-              if (!isYMounted(y)) return null;
-              const onRight = idx % 2 === 0;
-              const x = Math.round(onRight ? width * 0.72 + (ambRand(idx * 17 + 3) - 0.5) * 44 : width * 0.24 + (ambRand(idx * 19 + 7) - 0.5) * 44);
-              const dur = Math.round((9.4 + ambRand(idx * 23 + 11) * 4.6) * 10) / 10;
-              const delay = -Math.round(ambRand(idx * 31 + 5) * dur * 10) / 10;
-              const scale = compact ? 0.88 : 1.08;
-              return (
-                <g key={`bz-${idx}`} transform={`translate(${x}, ${y}) scale(${scale})`} data-offscreen={isOffscreen(y) ? '1' : undefined}>
-                  <g
-                    className="sv-breeze-gust"
-                    style={
-                      {
-                        '--sv-breeze-dur': `${dur}s`,
-                        '--sv-breeze-delay': `${delay}s`,
-                        '--sv-breeze-dx': `${onRight ? 28 : 34}px`,
-                      } as CSSProperties
-                    }
-                  >
-                    <path d="M-18 0 Q-4 -4 10 -1 Q18 1 24 -2" className="sv-breeze-wisp" />
-                    <circle cx="-6" cy="5" r="1.4" className="sv-breeze-mote" />
-                    <circle cx="14" cy="-5" r="1.05" className="sv-breeze-mote" />
-                  </g>
-                </g>
-              );
-            })}
-          </g>
-        )}
-
         {/* Ecological succession layer (globally hidden at opacity:0 on savanna; keep container in DOM without invisible nodes) */}
         {isSavanna && (
           <g className="sf-forest-flora-layer" data-sf-forest-count={savannaLife?.forestProps.length ?? 0} />
         )}
-
-        {/* Daytime drifting sunlit motes */}
-        <g className="jf-sunbeams">
-          {scene.fireflies
-            .filter((f, i) => i % 2 === 0 && (!isSavanna || isYMounted(f.y)))
-            .map((f, idx) => {
-            const s1F = s1BlendAtY(f.y);
-            const warmOp = s1F > 0.02 && seasonVisual ? 1 + (seasonVisual.warmHazeMultiplier - 1) * s1F : 1;
-            return (
-              <circle
-                key={`sm-${idx}`}
-                cx={f.x}
-                cy={f.y}
-                r={f.r * 2.6}
-                fill={`url(#${uid}-sunmote)`}
-                className="jf-sunmote"
-                data-offscreen={isOffscreen(f.y) ? '1' : undefined}
-                opacity={warmOp < 0.99 ? Math.round(warmOp * 100) / 100 : undefined}
-                style={{ animationDelay: `${f.delay}s`, animationDuration: `${f.duration + 1.4}s` }}
-              />
-            );
-          })}
-        </g>
-
-        {/* Nighttime soft ambient moonlight pools & glowing fireflies */}
-        <g className="jf-moonwash">
-          <ellipse cx={Math.round(width * 0.5)} cy={Math.min(260, Math.round(height * 0.18))} rx={Math.round(width * 0.48)} ry="230" fill={`url(#${uid}-moon)`} />
-          <ellipse cx={Math.round(width * 0.52)} cy={Math.round(height * 0.58)} rx={Math.round(width * 0.44)} ry="240" fill={`url(#${uid}-moon)`} />
-        </g>
-        <g className="jf-fireflies">
-          {scene.fireflies
-            .filter((f) => !isSavanna || isYMounted(f.y))
-            .map((f, idx) => (
-            <g
-              key={`ff-${idx}`}
-              className="jf-firefly"
-              data-offscreen={isOffscreen(f.y) ? '1' : undefined}
-              style={{
-                animationDelay: `${f.delay}s`,
-                animationDuration: `${f.duration}s`,
-              }}
-            >
-              <circle cx={f.x} cy={f.y} r={isSavanna ? f.r * (f.warm ? 2.6 : 1.9) : f.warm ? f.r * 5.8 : f.r * 3.8} fill={`url(#${uid}-firefly)`} opacity={isSavanna ? 0.56 : undefined} />
-              <circle cx={f.x} cy={f.y} r={isSavanna ? f.r * 0.62 : f.r * 0.9} fill={isSavanna ? '#ffedc2' : '#fefce8'} opacity={isSavanna ? 0.78 : undefined} />
-            </g>
-          ))}
-        </g>
       </svg>
       </div>
+      <AtmosphereLayer
+        seedKey={slug}
+        biome={biome}
+        nextBiome={hasTransition ? nextBiome : null}
+        transitionStartY={hasTransition ? tStart : null}
+        transitionHeight={transitionHeight}
+        width={width}
+        height={height}
+        compact={compact}
+        units={units}
+        fireflies={scene.fireflies}
+        season={seasonVisual?.season ?? null}
+        warmHazeMultiplier={seasonVisual?.warmHazeMultiplier ?? 1}
+        forestAtY={savannaLife?.forestAtY}
+        prewarmScrollY={prewarmScrollY}
+      />
     </>
   );
 }

@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {
   ACTIVE_UNIT_LINE_OFFSET_PX,
   attachActiveUnitTracker,
+  createScrollSyncHub,
   pickActiveUnitId,
   type ActiveUnitTrackerEnv,
+  type SharedScrollHubEnv,
 } from './activeUnit';
 
 function makeFakeEnv(unitStarts: readonly { id: string; yStart: number }[], bannerBottom = 70) {
@@ -128,4 +130,72 @@ test('attachActiveUnitTracker catches programmatic scrollTo even when scroll eve
 
   detach();
   assert.equal(fake.isCleanedUp(), true);
+});
+
+test('createScrollSyncHub shares a single interval across subscribers and cleans up on last unsubscribe', () => {
+  let scrollY = 0;
+  let intervalCreates = 0;
+  let intervalClears = 0;
+  let intervalCb: (() => void) | null = null;
+  const listeners = new Map<string, Set<(type: 'scroll' | 'scrollend' | 'resize') => void>>();
+  const fakeTimer = 77 as unknown as ReturnType<typeof setInterval>;
+
+  const env: SharedScrollHubEnv = {
+    getScrollY: () => scrollY,
+    addListener: (type, fn) => {
+      if (!listeners.has(type)) listeners.set(type, new Set());
+      listeners.get(type)!.add(fn);
+    },
+    removeListener: (type, fn) => {
+      listeners.get(type)?.delete(fn);
+    },
+    setIntervalFn: (fn) => {
+      intervalCreates += 1;
+      intervalCb = fn;
+      return fakeTimer;
+    },
+    clearIntervalFn: (id) => {
+      if (id === fakeTimer) intervalClears += 1;
+    },
+  };
+
+  const hub = createScrollSyncHub(env);
+  const eventsA: string[] = [];
+  const eventsB: string[] = [];
+
+  const unsubA = hub.subscribe((reason, y) => eventsA.push(`${reason}:${y}`));
+  const unsubB = hub.subscribe((reason, y) => eventsB.push(`${reason}:${y}`));
+
+  assert.equal(hub.subscriberCount(), 2);
+  assert.equal(intervalCreates, 1);
+  assert.equal(intervalClears, 0);
+
+  // Unchanged scrollY must not emit drift
+  intervalCb?.();
+  assert.deepEqual(eventsA, []);
+  assert.deepEqual(eventsB, []);
+
+  // Drift emits to both subscribers on the single timer
+  scrollY = 1200;
+  intervalCb?.();
+  assert.deepEqual(eventsA, ['drift:1200']);
+  assert.deepEqual(eventsB, ['drift:1200']);
+
+  // Unsubscribing A keeps the shared timer alive for B
+  unsubA();
+  assert.equal(hub.subscriberCount(), 1);
+  assert.equal(intervalClears, 0);
+
+  scrollY = 2400;
+  listeners.get('scroll')?.forEach((fn) => fn('scroll'));
+  assert.deepEqual(eventsA, ['drift:1200']);
+  assert.deepEqual(eventsB, ['drift:1200', 'scroll:2400']);
+
+  // Unsubscribing B clears timer and listeners
+  unsubB();
+  assert.equal(hub.subscriberCount(), 0);
+  assert.equal(intervalClears, 1);
+  assert.equal(listeners.get('scroll')?.size ?? 0, 0);
+  assert.equal(listeners.get('scrollend')?.size ?? 0, 0);
+  assert.equal(listeners.get('resize')?.size ?? 0, 0);
 });

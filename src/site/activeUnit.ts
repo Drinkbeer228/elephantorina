@@ -33,6 +33,124 @@ export interface ActiveUnitTrackerEnv {
   intervalMs?: number;
 }
 
+export type ScrollSyncReason = 'scroll' | 'scrollend' | 'resize' | 'drift';
+export type ScrollSyncListener = (reason: ScrollSyncReason, scrollY: number) => void;
+
+const readBrowserScrollY = (): number =>
+  window.scrollY || document.documentElement?.scrollTop || document.scrollingElement?.scrollTop || 0;
+
+export interface SharedScrollHubEnv {
+  getScrollY: () => number;
+  addListener: (type: 'scroll' | 'scrollend' | 'resize', handler: (type: 'scroll' | 'scrollend' | 'resize') => void) => void;
+  removeListener: (type: 'scroll' | 'scrollend' | 'resize', handler: (type: 'scroll' | 'scrollend' | 'resize') => void) => void;
+  setIntervalFn: (handler: () => void, ms: number) => ReturnType<typeof setInterval>;
+  clearIntervalFn: (id: ReturnType<typeof setInterval>) => void;
+  intervalMs?: number;
+}
+
+/**
+ * Создаёт единый ref-counted источник уведомлений о скролле и дрейфе scrollY.
+ * Держит ровно один таймер setInterval(80ms) вне зависимости от числа подписчиков
+ * (трекер активного раздела, виртуализация окна JungleScene и т.д.).
+ */
+export function createScrollSyncHub(customEnv?: SharedScrollHubEnv) {
+  const listeners = new Set<ScrollSyncListener>();
+  let detachAll: (() => void) | null = null;
+  let lastScrollY = Number.NaN;
+
+  const ensureAttached = () => {
+    if (detachAll || (customEnv === undefined && typeof window === 'undefined')) return;
+
+    let env: SharedScrollHubEnv;
+    let vv: VisualViewport | null = null;
+    if (customEnv) {
+      env = customEnv;
+    } else {
+      vv = window.visualViewport ?? null;
+      env = {
+        getScrollY: readBrowserScrollY,
+        addListener: () => {},
+        removeListener: () => {},
+        setIntervalFn: (handler, ms) => window.setInterval(handler, ms) as unknown as ReturnType<typeof setInterval>,
+        clearIntervalFn: (id) => window.clearInterval(id as unknown as number),
+      };
+    }
+
+    lastScrollY = env.getScrollY();
+
+    const emit = (reason: ScrollSyncReason) => {
+      const y = env.getScrollY();
+      lastScrollY = y;
+      listeners.forEach((fn) => fn(reason, y));
+    };
+
+    const onScroll = () => emit('scroll');
+    const onScrollEnd = () => emit('scrollend');
+    const onResize = () => emit('resize');
+
+    if (customEnv) {
+      env.addListener('scroll', onScroll);
+      env.addListener('scrollend', onScrollEnd);
+      env.addListener('resize', onResize);
+    } else {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('scrollend', onScrollEnd, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      vv?.addEventListener('scroll', onScroll, { passive: true });
+      vv?.addEventListener('resize', onResize, { passive: true });
+    }
+
+    const timerId = env.setIntervalFn(() => {
+      const y = env.getScrollY();
+      if (y !== lastScrollY) {
+        lastScrollY = y;
+        listeners.forEach((fn) => fn('drift', y));
+      }
+    }, env.intervalMs ?? ACTIVE_UNIT_SYNC_INTERVAL_MS);
+
+    detachAll = () => {
+      if (customEnv) {
+        customEnv.removeListener('scroll', onScroll);
+        customEnv.removeListener('scrollend', onScrollEnd);
+        customEnv.removeListener('resize', onResize);
+      } else {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('scrollend', onScrollEnd);
+        window.removeEventListener('resize', onResize);
+        vv?.removeEventListener('scroll', onScroll);
+        vv?.removeEventListener('resize', onResize);
+      }
+      env.clearIntervalFn(timerId);
+      lastScrollY = Number.NaN;
+      detachAll = null;
+    };
+  };
+
+  return {
+    subscribe(listener: ScrollSyncListener): () => void {
+      listeners.add(listener);
+      ensureAttached();
+      return () => {
+        listeners.delete(listener);
+        if (listeners.size === 0 && detachAll) {
+          detachAll();
+        }
+      };
+    },
+    subscriberCount: () => listeners.size,
+  };
+}
+
+const defaultScrollHub = createScrollSyncHub();
+
+/**
+ * Подписывает слушателя на общий лёгкий трекер скролла/размера/дрейфа scrollY
+ * (один общий setInterval(80ms) на всю страницу).
+ */
+export function subscribeScrollSync(listener: ScrollSyncListener): () => void {
+  return defaultScrollHub.subscribe(listener);
+}
+
 /**
  * Подписывает обновление активного раздела на события прокрутки и изменения размера,
  * плюс проверяет сдвиг scrollY по таймеру, чтобы программный window.scrollTo не ждал
@@ -42,28 +160,37 @@ export function attachActiveUnitTracker(
   onActiveUnit: (unitId: string) => void,
   env?: ActiveUnitTrackerEnv,
 ): () => void {
-  const e: ActiveUnitTrackerEnv = env ?? {
-    getScrollY: () => window.scrollY || document.documentElement?.scrollTop || document.scrollingElement?.scrollTop || 0,
-    getBannerBottom: () => document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 0,
-    getUnits: () =>
-      Array.from(document.querySelectorAll('.unit'), (el) => ({
-        id: el.id,
-        top: el.getBoundingClientRect().top,
-      })),
-    addListener: (type, handler) => window.addEventListener(type, handler, { passive: true }),
-    removeListener: (type, handler) => window.removeEventListener(type, handler),
-    setIntervalFn: (handler, ms) => window.setInterval(handler, ms) as unknown as ReturnType<typeof setInterval>,
-    clearIntervalFn: (id) => window.clearInterval(id as unknown as number),
-  };
-
-  let lastScrollY = Number.NaN;
   let lastUnitId: string | null = null;
 
+  const readBannerBottom = () => document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 0;
+  const readUnits = (): readonly UnitRectTop[] =>
+    Array.from(document.querySelectorAll('.unit'), (el) => ({
+      id: el.id,
+      top: el.getBoundingClientRect().top,
+    }));
+
+  if (!env) {
+    const syncDom = () => {
+      const units = readUnits();
+      if (units.length === 0) return;
+      const line = readBannerBottom() + ACTIVE_UNIT_LINE_OFFSET_PX;
+      const id = pickActiveUnitId(units, line);
+      if (id && id !== lastUnitId) {
+        lastUnitId = id;
+        onActiveUnit(id);
+      }
+    };
+    syncDom();
+    return subscribeScrollSync(syncDom);
+  }
+
+  let lastScrollY = Number.NaN;
+
   const sync = () => {
-    lastScrollY = e.getScrollY();
-    const units = e.getUnits();
+    lastScrollY = env.getScrollY();
+    const units = env.getUnits();
     if (units.length === 0) return;
-    const line = e.getBannerBottom() + ACTIVE_UNIT_LINE_OFFSET_PX;
+    const line = env.getBannerBottom() + ACTIVE_UNIT_LINE_OFFSET_PX;
     const id = pickActiveUnitId(units, line);
     if (id && id !== lastUnitId) {
       lastUnitId = id;
@@ -72,19 +199,19 @@ export function attachActiveUnitTracker(
   };
 
   const checkDrift = () => {
-    if (e.getScrollY() !== lastScrollY) sync();
+    if (env.getScrollY() !== lastScrollY) sync();
   };
 
   sync();
-  e.addListener('scroll', sync);
-  e.addListener('scrollend', sync);
-  e.addListener('resize', sync);
-  const timerId = e.setIntervalFn(checkDrift, e.intervalMs ?? ACTIVE_UNIT_SYNC_INTERVAL_MS);
+  env.addListener('scroll', sync);
+  env.addListener('scrollend', sync);
+  env.addListener('resize', sync);
+  const timerId = env.setIntervalFn(checkDrift, env.intervalMs ?? ACTIVE_UNIT_SYNC_INTERVAL_MS);
 
   return () => {
-    e.removeListener('scroll', sync);
-    e.removeListener('scrollend', sync);
-    e.removeListener('resize', sync);
-    e.clearIntervalFn(timerId);
+    env.removeListener('scroll', sync);
+    env.removeListener('scrollend', sync);
+    env.removeListener('resize', sync);
+    env.clearIntervalFn(timerId);
   };
 }

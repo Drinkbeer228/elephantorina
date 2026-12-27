@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isScrollableY, shouldPreventDocumentOverscroll } from './overscrollGuard';
+import {
+  isScrollableY,
+  readCachedAncestorMetrics,
+  shouldPreventDocumentOverscroll,
+} from './overscrollGuard';
 
 const longDoc = { scrollTop: 0, scrollHeight: 2400, clientHeight: 844 };
 
@@ -112,4 +116,26 @@ test('isScrollableY requires scrollable overflow and excess height', () => {
   assert.equal(isScrollableY({ scrollTop: 0, scrollHeight: 500, clientHeight: 500, overflowY: 'auto' }), false);
   assert.equal(isScrollableY({ scrollTop: 0, scrollHeight: 600, clientHeight: 500, overflowY: 'hidden' }), false);
   assert.equal(isScrollableY({ scrollTop: 0, scrollHeight: 600, clientHeight: 500, overflowY: 'auto' }), true);
+});
+
+test('readCachedAncestorMetrics reads live scroll metrics using cached overflowY', () => {
+  const el = { scrollTop: 40, scrollHeight: 900, clientHeight: 400 };
+  const cached = [{ el, overflowY: 'auto' }];
+
+  const first = readCachedAncestorMetrics(cached);
+  assert.deepEqual(first, [{ scrollTop: 40, scrollHeight: 900, clientHeight: 400, overflowY: 'auto' }]);
+
+  el.scrollTop = 0;
+  const second = readCachedAncestorMetrics(cached);
+  assert.deepEqual(second, [{ scrollTop: 0, scrollHeight: 900, clientHeight: 400, overflowY: 'auto' }]);
+  assert.equal(
+    shouldPreventDocumentOverscroll({
+      dx: 0,
+      dy: 12,
+      doc: { ...longDoc, scrollTop: 100 },
+      ancestors: second,
+      hasFixedOverlay: true,
+    }),
+    true,
+  );
 });

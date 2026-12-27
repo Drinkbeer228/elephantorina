@@ -91,12 +91,27 @@ function normalizeTrainerRecords(raw: unknown): TrainerProgressMap {
   return out;
 }
 
+const isPlainRecord = (v: unknown): v is Record<string, unknown> =>
+  Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+
 export function parseProgress(raw: string | null, aliases: ResolvedAliases = ALIASES): Progress {
   if (!raw) return emptyProgress();
   try {
     const x = JSON.parse(raw);
-    if (x && x.v === 1 && typeof x.lessons === 'object' && typeof x.ex === 'object') {
+    if (x && x.v === 1 && isPlainRecord(x.lessons) && isPlainRecord(x.ex)) {
       const merged: Progress = { ...emptyProgress(), ...x };
+      if (x.days !== undefined) {
+        merged.days = Array.isArray(x.days) ? x.days.filter((d: unknown): d is string => typeof d === 'string') : [];
+      }
+      if (x.frozen !== undefined) {
+        merged.frozen = Array.isArray(x.frozen) ? x.frozen.filter((d: unknown): d is string => typeof d === 'string') : [];
+      }
+      if (x.chests !== undefined) {
+        merged.chests = Array.isArray(x.chests) ? x.chests.filter((c: unknown): c is string => typeof c === 'string') : [];
+      }
+      if (x.xpByDay !== undefined && !isPlainRecord(x.xpByDay)) {
+        delete merged.xpByDay;
+      }
       if (x.calf !== undefined) merged.calf = normalizeCalfState(x.calf);
       if (x.trainers !== undefined) {
         const norm = normalizeTrainerRecords(x.trainers);

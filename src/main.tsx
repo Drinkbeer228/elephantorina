@@ -5,12 +5,22 @@ import './site/site.css';
 import './site/path-popover-fix.css';
 import './site/worldMap.css';
 import { Site } from './site/Site';
+import { SceneErrorBoundary } from './site/SceneErrorBoundary';
 import { installOverscrollGuard } from './site/overscrollGuard';
 
-installOverscrollGuard();
+try {
+  installOverscrollGuard();
+} catch (err) {
+  console.error('[overscrollGuard]', err);
+}
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Site />
-  </StrictMode>,
-);
+const rootEl = document.getElementById('root');
+if (rootEl) {
+  ReactDOM.createRoot(rootEl).render(
+    <StrictMode>
+      <SceneErrorBoundary scope="page">
+        <Site />
+      </SceneErrorBoundary>
+    </StrictMode>,
+  );
+}
