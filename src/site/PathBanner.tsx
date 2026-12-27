@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react';
+import { memo, useLayoutEffect } from 'react';
 import { useT } from './i18n';
 import { IconChevronDown, IconGuidebook } from './icons';
 import { stripStagePrefix } from './localize';
@@ -45,7 +45,7 @@ export interface PathBannerProps {
 }
 
 /** Верхний липкий баннер пути (`.banner`) с императивной синхронизацией `--section-accent`. */
-export function PathBanner({
+export const PathBanner = memo(function PathBanner({
   activeColor,
   activeTitle,
   courseTranslated,
@@ -96,4 +96,4 @@ export function PathBanner({
       </div>
     </div>
   );
-}
+});

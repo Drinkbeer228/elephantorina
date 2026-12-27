@@ -1,7 +1,7 @@
-import { useId } from 'react';
+import { memo, useId } from 'react';
 import { getFarRidgeBundle } from './farRidges';
 
-export function FarRidges({ biome }: { biome?: string | null }) {
+export const FarRidges = memo(function FarRidges({ biome }: { biome?: string | null }) {
   const uid = useId().replace(/:/g, '');
   const bundle = getFarRidgeBundle(biome);
   const farGradId = `farFade-${uid}-far`;
@@ -43,4 +43,4 @@ export function FarRidges({ biome }: { biome?: string | null }) {
       </div>
     </div>
   );
-}
+});

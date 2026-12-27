@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CourseOverlay, LangManifest, SiteCourse } from '../content-model/siteData';
 import { useT } from './i18n';
 import { IconCheck, IconNotes } from './icons';
@@ -46,7 +46,7 @@ const NavArrowIcon = ({ dir }: { dir: 'left' | 'right' }) => (
  * экран справочника выбранного курса и раздела.
  * На время прыжка (`isJumping`) включает непрозрачную занавеску до готовности окна сцены.
  */
-export function ModulePicker({
+export const ModulePicker = memo(function ModulePicker({
   courses,
   currentCourseSlug,
   currentUnitId,
@@ -131,7 +131,7 @@ export function ModulePicker({
     };
   }, []);
 
-  const syncEdgeFades = () => {
+  const syncEdgeFades = useCallback(() => {
     const listEl = listRef.current;
     if (!listEl) return;
     const next = computeListEdgeFades({
@@ -142,7 +142,19 @@ export function ModulePicker({
     setEdgeFades((prev) =>
       prev.fadeTop === next.fadeTop && prev.fadeBottom === next.fadeBottom ? prev : next,
     );
-  };
+  }, []);
+
+  useEffect(() => {
+    const listEl = listRef.current;
+    if (!listEl || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      syncEdgeFades();
+    });
+    ro.observe(listEl);
+    return () => {
+      ro.disconnect();
+    };
+  }, [syncEdgeFades]);
 
   // Центрируем текущий/фокусный раздел строго внутри локального списка, не затрагивая window.scrollY.
   useEffect(() => {
@@ -165,23 +177,24 @@ export function ModulePicker({
       });
       syncEdgeFades();
     });
-    const ro =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(() => {
-            syncEdgeFades();
-          })
-        : null;
-    ro?.observe(listEl);
     return () => {
       window.cancelAnimationFrame(rafId);
-      ro?.disconnect();
     };
-  }, [selectedCourse?.slug, currentUnitId]);
+  }, [selectedCourse?.slug, currentUnitId, syncEdgeFades]);
 
-  // Согласовано с useSectionJump: удерживаем прокрутку фона при открытом окне и снимаем перед scrollTo.
+  // Согласовано с useSectionJump: блокируем прокрутку фона после первого кадра открытия и снимаем перед scrollTo.
   useEffect(() => {
-    document.body.style.overflow = isJumping ? '' : 'hidden';
+    if (isJumping) {
+      document.body.style.overflow = '';
+      return;
+    }
+    const rafId = window.requestAnimationFrame(() => {
+      if (!isJumpingRef.current) {
+        document.body.style.overflow = 'hidden';
+      }
+    });
     return () => {
+      window.cancelAnimationFrame(rafId);
       document.body.style.overflow = '';
     };
   }, [isJumping]);
@@ -389,9 +402,7 @@ export function ModulePicker({
                       onClick={(e) => {
                         if (isJumping) {
                           e.preventDefault();
-                          return;
                         }
-                        onClose();
                       }}
                     >
                       <IconNotes size={17} />
@@ -405,4 +416,4 @@ export function ModulePicker({
       </div>
     </div>
   );
-}
+});

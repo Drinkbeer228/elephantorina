@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   buildRiverScene,
   findUnitBand,
@@ -547,7 +547,7 @@ function buildCanopySilhouette(
  * сказочный тропический лес с извилистой рекой, кувшинками, арочными мостиками,
  * ягодными кустами, грибами, полевыми цветами, солнечными лучами днём и светлячками ночью.
  */
-export function JungleScene({
+export const JungleScene = memo(function JungleScene({
   courseSlug,
   biome = 'jungle',
   nextBiome = null,
@@ -4124,4 +4124,4 @@ export function JungleScene({
       />
     </>
   );
-}
+});

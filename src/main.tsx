@@ -6,11 +6,18 @@ import './site/path-popover-fix.css';
 import { Site } from './site/Site';
 import { SceneErrorBoundary } from './site/SceneErrorBoundary';
 import { installOverscrollGuard } from './site/overscrollGuard';
+import { installTapFeedback } from './site/tapFeedback';
 
 try {
   installOverscrollGuard();
 } catch (err) {
   console.error('[overscrollGuard]', err);
+}
+
+try {
+  installTapFeedback();
+} catch (err) {
+  console.error('[tapFeedback]', err);
 }
 
 const rootEl = document.getElementById('root');

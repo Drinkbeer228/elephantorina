@@ -116,14 +116,10 @@ export function useSectionJump({
       return areRegisteredSceneWindowsReady(entries, actualScrollY, expectedScrollY, vh, 4);
     };
 
-    let targetScrollY = measureTargetScrollY();
-
     onBeforeJumpRef.current?.(resolvedUnitId);
     jumpingRef.current = true;
+    // Кадр 0: мгновенно переводим оверлей в состояние посадки (.is-jumping) без синхронного пересчёта SVG/layout.
     setJumping(true);
-    setPrewarmScrollY(targetScrollY);
-    // Освобождаем body scroll до scrollTo, пока .mpick остаётся фиксированной непрозрачной занавеской.
-    document.body.style.overflow = '';
 
     const finishJump = () => {
       onJumpSettledRef.current?.(resolvedUnitId);
@@ -135,33 +131,40 @@ export function useSectionJump({
     };
 
     scheduleRaf(() => {
-      const refreshedTarget = measureTargetScrollY();
-      if (Math.abs(refreshedTarget - targetScrollY) > 1) {
-        targetScrollY = refreshedTarget;
-        setPrewarmScrollY(targetScrollY);
-      }
-      window.scrollTo({ top: targetScrollY, behavior: 'auto' });
+      // Освобождаем body scroll и предпрогреваем целевой SVG-бакет уже под отрисованной непрозрачной занавеской.
+      document.body.style.overflow = '';
+      let targetScrollY = measureTargetScrollY();
+      setPrewarmScrollY(targetScrollY);
 
-      let attempts = 0;
+      scheduleRaf(() => {
+        const refreshedTarget = measureTargetScrollY();
+        if (Math.abs(refreshedTarget - targetScrollY) > 1) {
+          targetScrollY = refreshedTarget;
+          setPrewarmScrollY(targetScrollY);
+        }
+        window.scrollTo({ top: targetScrollY, behavior: 'auto' });
 
-      const waitForReady = () => {
-        attempts += 1;
-        const actualY = readBrowserScrollY();
-        if (!isScrollSettled(actualY, targetScrollY, 4)) {
-          window.scrollTo({ top: targetScrollY, behavior: 'auto' });
-        }
-        const ready = areSceneWindowsReady(readBrowserScrollY(), targetScrollY);
-        if (ready || attempts >= MAX_SETTLE_FRAMES) {
-          // Два кадра композитинга под непрозрачным оверлеем, чтобы WebKit/GPU гарантированно отрисовал тайлы.
-          scheduleRaf(() => {
-            scheduleRaf(finishJump);
-          });
-          return;
-        }
+        let attempts = 0;
+
+        const waitForReady = () => {
+          attempts += 1;
+          const actualY = readBrowserScrollY();
+          if (!isScrollSettled(actualY, targetScrollY, 4)) {
+            window.scrollTo({ top: targetScrollY, behavior: 'auto' });
+          }
+          const ready = areSceneWindowsReady(readBrowserScrollY(), targetScrollY);
+          if (ready || attempts >= MAX_SETTLE_FRAMES) {
+            // Два кадра композитинга под непрозрачным оверлеем, чтобы WebKit/GPU гарантированно отрисовал тайлы.
+            scheduleRaf(() => {
+              scheduleRaf(finishJump);
+            });
+            return;
+          }
+          scheduleRaf(waitForReady);
+        };
+
         scheduleRaf(waitForReady);
-      };
-
-      scheduleRaf(waitForReady);
+      });
     });
   }, [cancelPendingJump, sceneWindowRegistry]);
 

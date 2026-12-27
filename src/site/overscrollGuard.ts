@@ -117,12 +117,16 @@ export function installOverscrollGuard(): () => void {
   let active = false;
   let lastX = 0;
   let lastY = 0;
+  let touchTarget: EventTarget | null = null;
+  let ancestorsCollected = false;
   let cachedAncestors: CachedScrollAncestor[] = [];
   let cachedOverlay = false;
 
   const onTouchStart = (e: TouchEvent) => {
     if (e.touches.length !== 1) {
       active = false;
+      touchTarget = null;
+      ancestorsCollected = false;
       cachedAncestors = [];
       cachedOverlay = false;
       return;
@@ -130,6 +134,8 @@ export function installOverscrollGuard(): () => void {
     const target = e.target;
     if (target instanceof HTMLInputElement && target.type === 'range') {
       active = false;
+      touchTarget = null;
+      ancestorsCollected = false;
       cachedAncestors = [];
       cachedOverlay = false;
       return;
@@ -138,20 +144,29 @@ export function installOverscrollGuard(): () => void {
     active = true;
     lastX = touch.clientX;
     lastY = touch.clientY;
-    const collected = collectScrollAncestors(target);
-    cachedAncestors = collected.ancestors;
-    cachedOverlay = collected.hasFixedOverlay;
+    // Не вызываем getComputedStyle на каждый обычный тап (touchstart без touchmove):
+    // собираем предков лениво только при первом реальном touchmove жеста.
+    touchTarget = target;
+    ancestorsCollected = false;
+    cachedAncestors = [];
+    cachedOverlay = false;
   };
 
   const onTouchMove = (e: TouchEvent) => {
     if (!active || e.touches.length !== 1) return;
+    if (!ancestorsCollected) {
+      const collected = collectScrollAncestors(touchTarget);
+      cachedAncestors = collected.ancestors;
+      cachedOverlay = collected.hasFixedOverlay;
+      ancestorsCollected = true;
+    }
     const touch = e.touches[0]!;
     const dx = touch.clientX - lastX;
     const dy = touch.clientY - lastY;
     lastX = touch.clientX;
     lastY = touch.clientY;
 
-    // Используем предки и флаги, закэшированные на touchstart (без getComputedStyle на каждый touchmove).
+    // Используем предки и флаги, закэшированные при старте движения (без getComputedStyle на каждый touchmove).
     const ancestors = cachedAncestors.length > 0 ? readCachedAncestorMetrics(cachedAncestors) : [];
     const hasFixedOverlay = cachedOverlay;
 
@@ -178,6 +193,8 @@ export function installOverscrollGuard(): () => void {
 
   const onTouchEnd = () => {
     active = false;
+    touchTarget = null;
+    ancestorsCollected = false;
     cachedAncestors = [];
     cachedOverlay = false;
   };
