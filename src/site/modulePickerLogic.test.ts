@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import type { SiteUnit } from '../content-model/siteData';
 import {
   computeCenteredListScrollTop,
   computeListEdgeFades,
   resolveCourseStepIndex,
   resolveFocusTrapIndex,
+  resolvePickerHeaderUnit,
   shouldDismissOnBackdropClick,
 } from './modulePickerLogic';
 
@@ -129,4 +131,30 @@ test('resolveCourseStepIndex циклически переключает кур�
   assert.equal(resolveCourseStepIndex(1, 2, -1), 0);
   assert.equal(resolveCourseStepIndex(2, 3, 1), 0);
   assert.equal(resolveCourseStepIndex(-1, 3, -1), 2);
+});
+
+test('resolvePickerHeaderUnit синхронизирует заголовок шапки с активным «Вы здесь», а в другом курсе показывает focusUnit', () => {
+  const mkUnit = (id: string, title: string): SiteUnit => ({ id, title, lessons: [] });
+  const u1 = mkUnit('u1', 'Знакомство');
+  const u3 = mkUnit('u3', 'Питание и работа организма');
+  const v1 = mkUnit('v1', 'Осмотр');
+
+  // В текущем курсе «Вы здесь» стоит на 03, тогда как focusUnit — на 01: шапка обязана показать 03.
+  const currentCourseHeader = resolvePickerHeaderUnit({
+    focusUnit: u1,
+    items: [
+      { unit: u1, unitIndex: 0, done: 0, total: 3, pct: 0, unlocked: true, completed: false, isHere: false, isFocus: true, status: 'active' },
+      { unit: u3, unitIndex: 2, done: 0, total: 3, pct: 0, unlocked: true, completed: false, isHere: true, isFocus: false, status: 'here' },
+    ],
+  });
+  assert.equal(currentCourseHeader?.id, 'u3');
+
+  // При переключении стрелками на другой курс без «Вы здесь» шапка показывает focusUnit этого курса.
+  const otherCourseHeader = resolvePickerHeaderUnit({
+    focusUnit: v1,
+    items: [
+      { unit: v1, unitIndex: 0, done: 0, total: 2, pct: 0, unlocked: true, completed: false, isHere: false, isFocus: true, status: 'active' },
+    ],
+  });
+  assert.equal(otherCourseHeader?.id, 'v1');
 });

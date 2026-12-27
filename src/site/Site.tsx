@@ -102,6 +102,13 @@ export function Site() {
 
   return (
     <div className={`shell${isPath ? ' is-path' : ''}`}>
+      <div className="main">
+        <div className={`content${isPath ? ' path-flush' : ''}`}>
+          <div className="page-fade" key={pageKey}>
+            <SceneErrorBoundary scope="page">{page}</SceneErrorBoundary>
+          </div>
+        </div>
+      </div>
       <nav className="tabbar" aria-label={t('nav.aria')}>
         {TABS.map((x) => {
           const active = (x.pages as readonly string[]).includes(route.page);
@@ -125,13 +132,6 @@ export function Site() {
           <IconSettings size={24} /><span>{t('tab.settings')}</span>
         </a>
       </nav>
-      <div className="main">
-        <div className={`content${isPath ? ' path-flush' : ''}`}>
-          <div className="page-fade" key={pageKey}>
-            <SceneErrorBoundary scope="page">{page}</SceneErrorBoundary>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

@@ -91,7 +91,7 @@ function AllSources({ source }: { source?: string }) {
     const url = s.url ?? (s.doi ? `https://doi.org/${s.doi}` : undefined);
     return (
       <article key={s.id} id={s.id} className={`src${source === s.id ? ' hl' : ''}`}>
-        <h3 lang={s.library_book_id ? 'ru' : undefined}>{s.library_book_id ? <a href={href.book(s.library_book_id)}>{title}</a> : url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}</h3>
+        <h3 title={title} lang={s.library_book_id ? 'ru' : undefined}>{s.library_book_id ? <a href={href.book(s.library_book_id)}>{title}</a> : url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}</h3>
       </article>
     );
   };

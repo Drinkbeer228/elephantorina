@@ -198,9 +198,9 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
                           : undefined;
                     return (
                       <article key={s.id} className="guide-source-card" data-source-id={s.id}>
-                        <h3 className="guide-src-title" {...(lang !== 'ru' && s.library_book_id ? { lang: 'ru' } : {})}>{s.title}</h3>
+                        <h3 className="guide-src-title" title={s.title} {...(lang !== 'ru' && s.library_book_id ? { lang: 'ru' } : {})}>{s.title}</h3>
                         <p className="guide-src-meta">{metaParts.join(' · ')}</p>
-                        {citation && <p className="guide-src-cite">{citation}</p>}
+                        {citation && <p className="guide-src-cite" title={citation}>{citation}</p>}
                         {checkedNote && <p className="guide-src-check">{checkedNote}</p>}
                         {(s.library_book_id || external) && (
                           <div className="guide-src-actions">
@@ -210,7 +210,13 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
                               </a>
                             )}
                             {external && (
-                              <a className="guide-btn-sec guide-src-btn" href={external} target="_blank" rel="noreferrer">
+                              <a
+                                className="guide-btn-sec guide-src-btn"
+                                href={external}
+                                target="_blank"
+                                rel="noreferrer"
+                                title={s.doi ? `DOI: ${s.doi}` : external}
+                              >
                                 {s.doi ? `DOI: ${s.doi}` : t('lib.read')}
                               </a>
                             )}

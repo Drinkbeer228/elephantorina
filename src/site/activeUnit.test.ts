@@ -199,3 +199,30 @@ test('createScrollSyncHub shares a single interval across subscribers and cleans
   assert.equal(listeners.get('scrollend')?.size ?? 0, 0);
   assert.equal(listeners.get('resize')?.size ?? 0, 0);
 });
+
+test('attachActiveUnitTracker pauses during jumps and resets lastUnitId so scrolling back is never dropped', () => {
+  const fake = makeFakeEnv(UNITS, 70);
+  let paused = false;
+  const seen: string[] = [];
+  const detach = attachActiveUnitTracker((id) => seen.push(id), fake.env, {
+    isPaused: () => paused,
+  });
+
+  assert.deepEqual(seen, ['unit:slon-1']);
+
+  // Jump in progress: intermediate scroll ticks must be ignored and clear stale lastUnitId
+  paused = true;
+  fake.setScrollY(14468);
+  fake.emit('scroll');
+  fake.tick();
+  assert.deepEqual(seen, ['unit:slon-1']);
+
+  // Jump finishes at unit:slon-8, then user scrolls back to unit:slon-1: must emit cleanly
+  paused = false;
+  fake.setScrollY(0);
+  fake.emit('scroll');
+  assert.deepEqual(seen, ['unit:slon-1', 'unit:slon-1']);
+
+  detach();
+  assert.equal(fake.isCleanedUp(), true);
+});

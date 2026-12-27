@@ -577,8 +577,8 @@ export function JungleScene({
   const isSavanna = biome === 'savanna';
   const riverHalfWidth = isSavanna ? (compact ? 17 : 21) : compact ? 20 : 26;
   const slug = courseSlug ?? biome;
-  const MOUNT_MARGIN = 960;
-  const SCROLL_SAFE_EDGE = 420;
+  const MOUNT_MARGIN = 1440;
+  const SCROLL_SAFE_EDGE = 640;
   const virtualize = isSavanna && typeof window !== 'undefined' && height > 2400;
 
   const [viewBand, setViewBand] = useState<{ top: number; bot: number }>(() => {

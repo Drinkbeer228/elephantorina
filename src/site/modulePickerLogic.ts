@@ -2,6 +2,8 @@
  * Чистые вспомогательные функции для компактного навигатора «Курсы» (`ModulePicker`):
  * позиционирование прокрутки внутреннего списка разделов и циклическая навигация фокуса (focus trap).
  */
+import type { SiteUnit } from '../content-model/siteData';
+import type { CourseSectionMapSummary } from './sectionJump';
 
 export interface CenteredScrollInput {
   /** Смещение целевой строки от верха контейнера списка (`row.offsetTop`). */
@@ -107,4 +109,15 @@ export function resolveCourseStepIndex(
   if (total <= 0) return -1;
   const safeCurrent = currentIndex >= 0 && currentIndex < total ? currentIndex : 0;
   return (safeCurrent + delta + total) % total;
+}
+
+/**
+ * Определяет раздел для заголовка в зелёной шапке `ModulePicker`:
+ * - если в выбранном курсе есть активный раздел «Вы здесь» (`item.isHere`), показывает именно его;
+ * - иначе (при просмотре другого курса стрелками) показывает фокусный раздел этого курса (`focusUnit`).
+ */
+export function resolvePickerHeaderUnit(
+  summary: Pick<CourseSectionMapSummary, 'items' | 'focusUnit'>,
+): SiteUnit | undefined {
+  return summary.items.find((item) => item.isHere)?.unit ?? summary.focusUnit;
 }

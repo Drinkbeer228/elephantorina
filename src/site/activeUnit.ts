@@ -151,6 +151,23 @@ export function subscribeScrollSync(listener: ScrollSyncListener): () => void {
   return defaultScrollHub.subscribe(listener);
 }
 
+export interface ActiveUnitTrackerOptions {
+  /** Пока возвращает `true` (например, на время прыжка), трекер не шлёт колбэк и сбрасывает кэш `lastUnitId`. */
+  isPaused?: () => boolean;
+}
+
+/** Читает текущий активный раздел напрямую из DOM по той же линии под `.banner`, что и трекер скролла. */
+export function readActiveUnitIdFromDom(): string {
+  if (typeof document === 'undefined') return '';
+  const units: UnitRectTop[] = Array.from(document.querySelectorAll('.unit'), (el) => ({
+    id: el.id,
+    top: el.getBoundingClientRect().top,
+  }));
+  if (units.length === 0) return '';
+  const bannerBottom = document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 0;
+  return pickActiveUnitId(units, bannerBottom + ACTIVE_UNIT_LINE_OFFSET_PX);
+}
+
 /**
  * Подписывает обновление активного раздела на события прокрутки и изменения размера,
  * плюс проверяет сдвиг scrollY по таймеру, чтобы программный window.scrollTo не ждал
@@ -159,22 +176,18 @@ export function subscribeScrollSync(listener: ScrollSyncListener): () => void {
 export function attachActiveUnitTracker(
   onActiveUnit: (unitId: string) => void,
   env?: ActiveUnitTrackerEnv,
+  options?: ActiveUnitTrackerOptions,
 ): () => void {
   let lastUnitId: string | null = null;
-
-  const readBannerBottom = () => document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 0;
-  const readUnits = (): readonly UnitRectTop[] =>
-    Array.from(document.querySelectorAll('.unit'), (el) => ({
-      id: el.id,
-      top: el.getBoundingClientRect().top,
-    }));
+  const isPaused = options?.isPaused;
 
   if (!env) {
     const syncDom = () => {
-      const units = readUnits();
-      if (units.length === 0) return;
-      const line = readBannerBottom() + ACTIVE_UNIT_LINE_OFFSET_PX;
-      const id = pickActiveUnitId(units, line);
+      if (isPaused?.()) {
+        lastUnitId = null;
+        return;
+      }
+      const id = readActiveUnitIdFromDom();
       if (id && id !== lastUnitId) {
         lastUnitId = id;
         onActiveUnit(id);
@@ -188,6 +201,10 @@ export function attachActiveUnitTracker(
 
   const sync = () => {
     lastScrollY = env.getScrollY();
+    if (isPaused?.()) {
+      lastUnitId = null;
+      return;
+    }
     const units = env.getUnits();
     if (units.length === 0) return;
     const line = env.getBannerBottom() + ACTIVE_UNIT_LINE_OFFSET_PX;
@@ -199,6 +216,11 @@ export function attachActiveUnitTracker(
   };
 
   const checkDrift = () => {
+    if (isPaused?.()) {
+      lastUnitId = null;
+      lastScrollY = env.getScrollY();
+      return;
+    }
     if (env.getScrollY() !== lastScrollY) sync();
   };
 

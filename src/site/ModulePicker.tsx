@@ -9,6 +9,7 @@ import {
   computeListEdgeFades,
   resolveCourseStepIndex,
   resolveFocusTrapIndex,
+  resolvePickerHeaderUnit,
   shouldDismissOnBackdropClick,
   type ListEdgeFades,
 } from './modulePickerLogic';
@@ -69,6 +70,15 @@ export function ModulePicker({
   const [selectedSlug, setSelectedSlug] = useState<string>(() =>
     courses.some((c) => c.slug === currentCourseSlug) ? currentCourseSlug : (courses[0]?.slug ?? ''),
   );
+  const prevCurrentCourseSlugRef = useRef(currentCourseSlug);
+  useEffect(() => {
+    if (prevCurrentCourseSlugRef.current !== currentCourseSlug) {
+      prevCurrentCourseSlugRef.current = currentCourseSlug;
+      if (courses.some((c) => c.slug === currentCourseSlug)) {
+        setSelectedSlug(currentCourseSlug);
+      }
+    }
+  }, [currentCourseSlug, courses]);
   const [edgeFades, setEdgeFades] = useState<ListEdgeFades>({ fadeTop: false, fadeBottom: false });
   const dialogRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -166,7 +176,7 @@ export function ModulePicker({
       window.cancelAnimationFrame(rafId);
       ro?.disconnect();
     };
-  }, [selectedCourse?.slug]);
+  }, [selectedCourse?.slug, currentUnitId]);
 
   // Согласовано с useSectionJump: удерживаем прокрутку фона при открытом окне и снимаем перед scrollTo.
   useEffect(() => {
@@ -182,10 +192,10 @@ export function ModulePicker({
   const prevCourseMeta = prevCourse ? locCourseMeta(prevCourse, langManifest) : null;
   const nextCourseMeta = nextCourse ? locCourseMeta(nextCourse, langManifest) : null;
   const selectedOverlay = overlays[selectedCourse.slug] ?? null;
-  const focusUnit = selectedSummary.focusUnit;
-  const focusUnitLoc = focusUnit ? locUnitTitle(focusUnit, selectedOverlay) : null;
-  const headerUnitTitle = focusUnitLoc
-    ? stripStagePrefix(focusUnitLoc.text)
+  const headerUnit = resolvePickerHeaderUnit(selectedSummary);
+  const headerUnitLoc = headerUnit ? locUnitTitle(headerUnit, selectedOverlay) : null;
+  const headerUnitTitle = headerUnitLoc
+    ? stripStagePrefix(headerUnitLoc.text)
     : selectedCourseMeta.text.title;
 
   const stepCourse = (delta: -1 | 1) => {
@@ -292,7 +302,7 @@ export function ModulePicker({
             <h2
               id="mpick-title"
               className="mpick-head-title"
-              {...(lang !== 'ru' && focusUnitLoc && !focusUnitLoc.translated ? { lang: 'ru' } : {})}
+              {...(lang !== 'ru' && headerUnitLoc && !headerUnitLoc.translated ? { lang: 'ru' } : {})}
             >
               {headerUnitTitle}
             </h2>
