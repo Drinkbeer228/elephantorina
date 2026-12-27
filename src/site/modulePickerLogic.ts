@@ -108,4 +108,3 @@ export function resolveCourseStepIndex(
   const safeCurrent = currentIndex >= 0 && currentIndex < total ? currentIndex : 0;
   return (safeCurrent + delta + total) % total;
 }
-

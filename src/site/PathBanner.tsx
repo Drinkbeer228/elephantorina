@@ -3,8 +3,6 @@ import { useT } from './i18n';
 import { IconChevronDown, IconGuidebook } from './icons';
 import { stripStagePrefix } from './localize';
 import { href } from './logic';
-import type { PathMode } from './pathMode';
-import { PathModeToggle } from './WorldMap';
 
 export interface SectionAccentTarget {
   style: {
@@ -16,7 +14,7 @@ export interface SectionAccentTarget {
 
 /**
  * Императивно синхронизирует CSS-переменную `--section-accent` и `data-section-accent`
- * на корневом элементе документа под цвет текущего раздела в классическом режиме пути.
+ * на корневом элементе документа под цвет текущего раздела.
  */
 export function applySectionAccent(
   root: SectionAccentTarget | null | undefined,
@@ -42,8 +40,6 @@ export interface PathBannerProps {
   unitTranslated: boolean;
   courseSlug: string;
   unitId: string;
-  pathMode: PathMode;
-  onChangeMode: (mode: PathMode) => void;
   onOpenPicker: () => void;
   pickerOpen?: boolean;
 }
@@ -58,8 +54,6 @@ export function PathBanner({
   unitTranslated,
   courseSlug,
   unitId,
-  pathMode,
-  onChangeMode,
   onOpenPicker,
   pickerOpen = false,
 }: PathBannerProps) {
@@ -67,11 +61,11 @@ export function PathBanner({
 
   useLayoutEffect(() => {
     const root = typeof document !== 'undefined' ? document.documentElement : null;
-    applySectionAccent(root, activeColor, pathMode === 'classic');
+    applySectionAccent(root, activeColor, true);
     return () => {
       applySectionAccent(root, undefined, false);
     };
-  }, [activeColor, pathMode]);
+  }, [activeColor]);
 
   return (
     <div className="banner-overlay">
@@ -94,7 +88,6 @@ export function PathBanner({
           <IconChevronDown size={16} />
         </button>
         <div className="banner-actions">
-          <PathModeToggle mode={pathMode} onChange={onChangeMode} />
           <a className="banner-guide" href={href.guide(courseSlug, unitId)} title={t('path.guidebook')} aria-label={t('path.guidebook')}>
             <IconGuidebook size={18} />
             <span className="banner-guide-lbl">{t('path.guidebook')}</span>

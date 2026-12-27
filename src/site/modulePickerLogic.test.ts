@@ -130,4 +130,3 @@ test('resolveCourseStepIndex циклически переключает кур�
   assert.equal(resolveCourseStepIndex(2, 3, 1), 0);
   assert.equal(resolveCourseStepIndex(-1, 3, -1), 2);
 });
-

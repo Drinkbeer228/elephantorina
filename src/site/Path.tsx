@@ -69,8 +69,6 @@ import {
   type UnifiedPathBand,
   type UnifiedUnitEntry,
 } from './unifiedPath';
-import { setPathMode, usePathMode } from './pathMode';
-import { WorldMapView } from './WorldMap';
 
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
@@ -1040,7 +1038,6 @@ function NeutralBandView({
 export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const { t, lang } = useT();
   const p = useProgress();
-  const pathMode = usePathMode();
   const bundle = useAsync(loadManifestCourses, []);
   const langData = useAsync(() => loadCourseOverlays(lang), [lang]);
   const hasLoadedOnceRef = useRef(false);
@@ -1348,23 +1345,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   if (bundle.state === 'error') return <Page><ErrorBox message={bundle.message} /></Page>;
   if (!activeEntry) return <Page><div className="state">{t('path.end')}</div></Page>;
 
-  if (pathMode === 'world-map') {
-    return (
-      <WorldMapView
-        model={visualModel}
-        realModel={model}
-        progress={p}
-        overlays={overlays}
-        langManifest={langManifest}
-        currentLessonId={currentLessonId}
-        pathMode={pathMode}
-        onChangeMode={setPathMode}
-        focusUnitId={unit}
-        focusCourseSlug={slug}
-      />
-    );
-  }
-
   const activeOv = overlays[activeEntry.course.slug] ?? null;
   const activeUt = locUnitTitle(activeEntry.unit, activeOv);
   const activeCourseMeta = locCourseMeta(activeEntry.course, langManifest);
@@ -1382,8 +1362,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         unitTranslated={activeUt.translated}
         courseSlug={activeEntry.course.slug}
         unitId={activeEntry.unit.id}
-        pathMode={pathMode}
-        onChangeMode={setPathMode}
         onOpenPicker={() => setPicking(true)}
         pickerOpen={picking}
       />

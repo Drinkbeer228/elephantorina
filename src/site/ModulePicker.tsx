@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CourseOverlay, LangManifest, SiteCourse } from '../content-model/siteData';
 import { useT } from './i18n';
-import { IconCheck } from './icons';
+import { IconCheck, IconNotes } from './icons';
 import { locCourseMeta, locUnitTitle, stripStagePrefix } from './localize';
+import { href } from './logic';
 import {
   computeCenteredListScrollTop,
   computeListEdgeFades,
@@ -37,16 +38,11 @@ const NavArrowIcon = ({ dir }: { dir: 'left' | 'right' }) => (
   </svg>
 );
 
-const RowChevronIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M9 6l6 6-6 6" />
-  </svg>
-);
-
 /**
  * Компактный навигатор разделов поверх «Пути» (саванно-бумажный референс 390×844):
- * зелёная шапка со стрелками переключения курсов влево/вправо и единый список разделов
- * без тяжёлых карточек курсов, счётчиков уроков и случайных оверлеев.
+ * зелёная шапка со стрелками переключения курсов влево/вправо и единый список разделов.
+ * Тап по строке прыгает к разделу на «Пути», иконка блокнота справа открывает единый
+ * экран справочника выбранного курса и раздела.
  * На время прыжка (`isJumping`) включает непрозрачную занавеску до готовности окна сцены.
  */
 export function ModulePicker({
@@ -188,7 +184,9 @@ export function ModulePicker({
   const selectedOverlay = overlays[selectedCourse.slug] ?? null;
   const focusUnit = selectedSummary.focusUnit;
   const focusUnitLoc = focusUnit ? locUnitTitle(focusUnit, selectedOverlay) : null;
-  const headerUnitTitle = focusUnitLoc ? stripStagePrefix(focusUnitLoc.text) : selectedCourseMeta.text.title;
+  const headerUnitTitle = focusUnitLoc
+    ? stripStagePrefix(focusUnitLoc.text)
+    : selectedCourseMeta.text.title;
 
   const stepCourse = (delta: -1 | 1) => {
     if (!canSwitchCourses) return;
@@ -335,42 +333,60 @@ export function ModulePicker({
                 const showBar = showHere || (item.done > 0 && !item.completed);
                 const barWidthPct = showHere && item.pct > 0 ? Math.max(8, item.pct) : item.pct;
                 return (
-                  <button
+                  <div
                     key={item.unit.id}
-                    ref={isFocusHighlight ? activeRowRef : undefined}
-                    type="button"
                     role="listitem"
-                    className={`mpick-unit-row is-${item.status}${isFocusHighlight ? ' is-highlight' : ''}`}
-                    aria-current={item.isHere ? 'location' : undefined}
-                    aria-label={t('courses.unitJumpAria', { n: item.unitIndex + 1, title: cleanTitle })}
-                    data-unit-id={item.unit.id}
-                    onClick={() => triggerJump(selectedCourse.slug, item.unit.id)}
+                    className={`mpick-unit-item is-${item.status}${isFocusHighlight ? ' is-highlight' : ''}`}
                   >
-                    <span className="mpick-unit-idx tabnum" aria-hidden="true">
-                      {item.completed ? <IconCheck size={14} /> : formatIndex(item.unitIndex + 1)}
-                    </span>
-
-                    <span className="mpick-unit-main">
-                      <span
-                        className="mpick-unit-name"
-                        {...(lang !== 'ru' && !ut.translated ? { lang: 'ru' } : {})}
-                      >
-                        {cleanTitle}
+                    <button
+                      ref={isFocusHighlight ? activeRowRef : undefined}
+                      type="button"
+                      className={`mpick-unit-row is-${item.status}${isFocusHighlight ? ' is-highlight' : ''}`}
+                      aria-current={item.isHere ? 'location' : undefined}
+                      aria-label={t('courses.unitJumpAria', { n: item.unitIndex + 1, title: cleanTitle })}
+                      data-unit-id={item.unit.id}
+                      onClick={() => triggerJump(selectedCourse.slug, item.unit.id)}
+                    >
+                      <span className="mpick-unit-idx tabnum" aria-hidden="true">
+                        {item.completed ? <IconCheck size={14} /> : formatIndex(item.unitIndex + 1)}
                       </span>
-                      {showHere && (
-                        <span className="mpick-unit-here">{t('courses.unitStatus.here')}</span>
-                      )}
-                      {showBar && (
-                        <span className="mpick-unit-bar" aria-hidden="true">
-                          <i style={{ width: `${barWidthPct}%` }} />
-                        </span>
-                      )}
-                    </span>
 
-                    <span className="mpick-unit-chev" aria-hidden="true">
-                      <RowChevronIcon />
-                    </span>
-                  </button>
+                      <span className="mpick-unit-main">
+                        <span
+                          className="mpick-unit-name"
+                          {...(lang !== 'ru' && !ut.translated ? { lang: 'ru' } : {})}
+                        >
+                          {cleanTitle}
+                        </span>
+                        {showHere && (
+                          <span className="mpick-unit-here">{t('courses.unitStatus.here')}</span>
+                        )}
+                        {showBar && (
+                          <span className="mpick-unit-bar" aria-hidden="true">
+                            <i style={{ width: `${barWidthPct}%` }} />
+                          </span>
+                        )}
+                      </span>
+                    </button>
+
+                    <a
+                      className="mpick-unit-guide-btn"
+                      href={href.guide(selectedCourse.slug, item.unit.id)}
+                      aria-label={`${t('path.guidebook')}: ${cleanTitle}`}
+                      title={t('path.guidebook')}
+                      data-testid="mpick-guide-open"
+                      data-guide-unit-id={item.unit.id}
+                      onClick={(e) => {
+                        if (isJumping) {
+                          e.preventDefault();
+                          return;
+                        }
+                        onClose();
+                      }}
+                    >
+                      <IconNotes size={17} />
+                    </a>
+                  </div>
                 );
               })}
             </div>

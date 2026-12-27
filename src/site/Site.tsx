@@ -8,7 +8,6 @@ import { IconLibrary, IconPath, IconSettings } from './icons';
 import { useT, type Key } from './i18n';
 import { href, legacySearchToHash, type Route } from './logic';
 import { useRoute } from './state';
-import { usePathMode } from './pathMode';
 import { Loading } from './ui';
 import { loadManifest, useAsync } from './data';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
@@ -43,7 +42,6 @@ const TABS = [
 
 export function Site() {
   const route = useRoute();
-  const pathMode = usePathMode();
   const { t } = useT();
   useLegacyMigration();
   useEffect(() => {
@@ -100,11 +98,10 @@ export function Site() {
   }
 
   const isPath = route.page === 'home' || route.page === 'course';
-  const isWorldMap = isPath && pathMode === 'world-map';
   const settingsActive = route.page === 'settings';
 
   return (
-    <div className={`shell${isPath ? ' is-path' : ''}${isWorldMap ? ' is-world-map' : ''}`}>
+    <div className={`shell${isPath ? ' is-path' : ''}`}>
       <nav className="tabbar" aria-label={t('nav.aria')}>
         {TABS.map((x) => {
           const active = (x.pages as readonly string[]).includes(route.page);
