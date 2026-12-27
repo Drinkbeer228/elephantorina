@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   computeCenteredListScrollTop,
   computeListEdgeFades,
+  resolveCourseStepIndex,
   resolveFocusTrapIndex,
   shouldDismissOnBackdropClick,
 } from './modulePickerLogic';
@@ -117,3 +118,16 @@ test('computeListEdgeFades включает верхнее и нижнее за�
     { fadeTop: true, fadeBottom: false },
   );
 });
+
+test('resolveCourseStepIndex циклически переключает курсы влево и вправо', () => {
+  assert.equal(resolveCourseStepIndex(0, 0, 1), -1);
+  assert.equal(resolveCourseStepIndex(0, 1, 1), 0);
+  assert.equal(resolveCourseStepIndex(0, 1, -1), 0);
+  assert.equal(resolveCourseStepIndex(0, 2, 1), 1);
+  assert.equal(resolveCourseStepIndex(1, 2, 1), 0);
+  assert.equal(resolveCourseStepIndex(0, 2, -1), 1);
+  assert.equal(resolveCourseStepIndex(1, 2, -1), 0);
+  assert.equal(resolveCourseStepIndex(2, 3, 1), 0);
+  assert.equal(resolveCourseStepIndex(-1, 3, -1), 2);
+});
+

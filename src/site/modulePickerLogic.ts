@@ -95,3 +95,17 @@ export function computeListEdgeFades({
   };
 }
 
+/**
+ * Вычисляет следующий индекс курса при циклическом переключении стрелками «влево / вправо»
+ * в шапке навигатора разделов.
+ */
+export function resolveCourseStepIndex(
+  currentIndex: number,
+  total: number,
+  delta: -1 | 1,
+): number {
+  if (total <= 0) return -1;
+  const safeCurrent = currentIndex >= 0 && currentIndex < total ? currentIndex : 0;
+  return (safeCurrent + delta + total) % total;
+}
+

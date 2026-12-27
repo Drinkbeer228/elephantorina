@@ -6,22 +6,13 @@ import { locCourseMeta, locUnitTitle, stripStagePrefix } from './localize';
 import {
   computeCenteredListScrollTop,
   computeListEdgeFades,
+  resolveCourseStepIndex,
   resolveFocusTrapIndex,
   shouldDismissOnBackdropClick,
   type ListEdgeFades,
 } from './modulePickerLogic';
-import { buildCourseSectionMap, type SectionMapStatus } from './sectionJump';
+import { buildCourseSectionMap } from './sectionJump';
 import { useProgress } from './state';
-
-const STATUS_KEY: Record<
-  SectionMapStatus,
-  'courses.unitStatus.here' | 'courses.unitStatus.done' | 'courses.unitStatus.active' | 'courses.unitStatus.upcoming'
-> = {
-  here: 'courses.unitStatus.here',
-  done: 'courses.unitStatus.done',
-  active: 'courses.unitStatus.active',
-  upcoming: 'courses.unitStatus.upcoming',
-};
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]):not([tabindex="-1"]), [href]:not([tabindex="-1"]), [tabindex="0"]';
@@ -30,10 +21,33 @@ function formatIndex(n: number): string {
   return n < 10 ? `0${n}` : String(n);
 }
 
+const NavArrowIcon = ({ dir }: { dir: 'left' | 'right' }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {dir === 'left' ? (
+      <>
+        <path d="M19 12H5" />
+        <path d="M11 6l-6 6 6 6" />
+      </>
+    ) : (
+      <>
+        <path d="M5 12h14" />
+        <path d="M13 6l6 6-6 6" />
+      </>
+    )}
+  </svg>
+);
+
+const RowChevronIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 6l6 6-6 6" />
+  </svg>
+);
+
 /**
- * Компактный контекстный навигатор «Курсы + карта разделов» поверх «Пути»:
- * закрепляется лёгким окошком под баннером, оставляя живую сцену видимой вокруг и ниже,
- * а на время прыжка (`isJumping`) включает непрозрачную подложку-занавеску до готовности окна сцены.
+ * Компактный навигатор разделов поверх «Пути» (саванно-бумажный референс 390×844):
+ * зелёная шапка со стрелками переключения курсов влево/вправо и единый список разделов
+ * без тяжёлых карточек курсов, счётчиков уроков и случайных оверлеев.
+ * На время прыжка (`isJumping`) включает непрозрачную занавеску до готовности окна сцены.
  */
 export function ModulePicker({
   courses,
@@ -54,7 +68,7 @@ export function ModulePicker({
   onClose: () => void;
   onSelectUnit: (courseSlug: string, unitId: string) => void;
 }) {
-  const { t, tp, lang } = useT();
+  const { t, lang } = useT();
   const progress = useProgress();
   const [selectedSlug, setSelectedSlug] = useState<string>(() =>
     courses.some((c) => c.slug === currentCourseSlug) ? currentCourseSlug : (courses[0]?.slug ?? ''),
@@ -64,7 +78,6 @@ export function ModulePicker({
   const listRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const activeRowRef = useRef<HTMLButtonElement>(null);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const pointerStartedInsideRef = useRef(false);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -79,13 +92,18 @@ export function ModulePicker({
   const selectedIndex = Math.max(0, courses.findIndex((c) => c.slug === selectedSlug));
   const selectedCourse = courses[selectedIndex] ?? courses[0];
   const selectedSummary = summaries[selectedIndex] ?? summaries[0];
+  const canSwitchCourses = courses.length > 1;
+  const prevIdx = resolveCourseStepIndex(selectedIndex, courses.length, -1);
+  const nextIdx = resolveCourseStepIndex(selectedIndex, courses.length, 1);
+  const prevCourse = prevIdx >= 0 ? courses[prevIdx] : undefined;
+  const nextCourse = nextIdx >= 0 ? courses[nextIdx] : undefined;
 
   useEffect(() => {
     const prevFocused =
       document.activeElement instanceof HTMLElement && document.activeElement !== document.body
         ? document.activeElement
         : null;
-    closeRef.current?.focus({ preventScroll: true });
+    dialogRef.current?.focus({ preventScroll: true });
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -165,24 +183,29 @@ export function ModulePicker({
   if (!selectedCourse || !selectedSummary) return null;
 
   const selectedCourseMeta = locCourseMeta(selectedCourse, langManifest);
+  const prevCourseMeta = prevCourse ? locCourseMeta(prevCourse, langManifest) : null;
+  const nextCourseMeta = nextCourse ? locCourseMeta(nextCourse, langManifest) : null;
   const selectedOverlay = overlays[selectedCourse.slug] ?? null;
   const focusUnit = selectedSummary.focusUnit;
   const focusUnitLoc = focusUnit ? locUnitTitle(focusUnit, selectedOverlay) : null;
+  const headerUnitTitle = focusUnitLoc ? stripStagePrefix(focusUnitLoc.text) : selectedCourseMeta.text.title;
 
-  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    if (courses.length <= 1) return;
-    let nextIdx = -1;
-    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % courses.length;
-    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + courses.length) % courses.length;
-    if (nextIdx >= 0) {
-      e.preventDefault();
-      const target = courses[nextIdx]!;
-      setSelectedSlug(target.slug);
-      tabRefs.current[nextIdx]?.focus({ preventScroll: true });
-    }
+  const stepCourse = (delta: -1 | 1) => {
+    if (!canSwitchCourses) return;
+    const idx = resolveCourseStepIndex(selectedIndex, courses.length, delta);
+    const target = idx >= 0 ? courses[idx] : undefined;
+    if (target) setSelectedSlug(target.slug);
   };
 
   const handleDialogKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (canSwitchCourses && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      const target = e.target as HTMLElement | null;
+      if (!target || !target.closest('.mpick-unit-list')) {
+        e.preventDefault();
+        stepCourse(e.key === 'ArrowLeft' ? -1 : 1);
+        return;
+      }
+    }
     if (e.key !== 'Tab') return;
     const dialogEl = dialogRef.current;
     if (!dialogEl) return;
@@ -191,10 +214,10 @@ export function ModulePicker({
     const currentIdx = document.activeElement instanceof HTMLElement
       ? focusables.indexOf(document.activeElement)
       : -1;
-    const nextIdx = resolveFocusTrapIndex(currentIdx, focusables.length, e.shiftKey);
-    if (nextIdx >= 0) {
+    const nextFocusIdx = resolveFocusTrapIndex(currentIdx, focusables.length, e.shiftKey);
+    if (nextFocusIdx >= 0) {
       e.preventDefault();
-      focusables[nextIdx]?.focus({ preventScroll: true });
+      focusables[nextFocusIdx]?.focus({ preventScroll: true });
     }
   };
 
@@ -231,127 +254,86 @@ export function ModulePicker({
         role="dialog"
         aria-modal="true"
         aria-labelledby="mpick-title"
+        tabIndex={-1}
         data-testid="courses-picker"
+        data-course-slug={selectedCourse.slug}
         onPointerDown={() => {
           pointerStartedInsideRef.current = true;
         }}
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleDialogKeyDown}
       >
-        <div className="mpick-head">
-          <h2 id="mpick-title">{t('modules.title')}</h2>
+        <div className="mpick-head" role="group" aria-label={t('courses.switcherAria')}>
+          <button
+            type="button"
+            className="mpick-nav-btn"
+            onClick={() => stepCourse(-1)}
+            disabled={!canSwitchCourses}
+            aria-label={prevCourseMeta ? prevCourseMeta.text.title : t('courses.switcherAria')}
+            title={prevCourseMeta?.text.title}
+            data-testid="courses-prev"
+          >
+            <NavArrowIcon dir="left" />
+          </button>
+
           <button
             ref={closeRef}
             type="button"
-            className="mpick-close"
+            className="mpick-head-center"
             onClick={onClose}
             aria-label={t('modules.close')}
+            title={t('modules.close')}
             data-testid="courses-close"
           >
-            <span aria-hidden="true">✕</span>
+            <span
+              className="mpick-head-kicker"
+              {...(lang !== 'ru' && !selectedCourseMeta.translated ? { lang: 'ru' } : {})}
+            >
+              {selectedCourseMeta.text.title}
+            </span>
+            <h2
+              id="mpick-title"
+              className="mpick-head-title"
+              {...(lang !== 'ru' && focusUnitLoc && !focusUnitLoc.translated ? { lang: 'ru' } : {})}
+            >
+              {headerUnitTitle}
+            </h2>
+          </button>
+
+          <button
+            type="button"
+            className="mpick-nav-btn"
+            onClick={() => stepCourse(1)}
+            disabled={!canSwitchCourses}
+            aria-label={nextCourseMeta ? nextCourseMeta.text.title : t('courses.switcherAria')}
+            title={nextCourseMeta?.text.title}
+            data-testid="courses-next"
+          >
+            <NavArrowIcon dir="right" />
           </button>
         </div>
 
         <div className="mpick-body">
           <div
-            className="mpick-tabs"
-            role="tablist"
-            aria-label={t('courses.switcherAria')}
+            className="mpick-unit-list-wrap"
+            data-fade-top={edgeFades.fadeTop ? '1' : undefined}
+            data-fade-bottom={edgeFades.fadeBottom ? '1' : undefined}
           >
-            {courses.map((course, idx) => {
-              const loc = locCourseMeta(course, langManifest);
-              const sum = summaries[idx]!;
-              const isSelected = course.slug === selectedCourse.slug;
-              const isCurrentOnPath = course.slug === currentCourseSlug;
-              return (
-                <button
-                  key={course.id}
-                  ref={(el) => { tabRefs.current[idx] = el; }}
-                  type="button"
-                  role="tab"
-                  id={`mpick-tab-${course.slug}`}
-                  aria-selected={isSelected}
-                  aria-controls={`mpick-panel-${course.slug}`}
-                  tabIndex={isSelected ? 0 : -1}
-                  className={`mpick-tab${isSelected ? ' on' : ''}${isCurrentOnPath ? ' current' : ''}`}
-                  data-course-slug={course.slug}
-                  onClick={() => setSelectedSlug(course.slug)}
-                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                >
-                  <span className="mpick-tab-top">
-                    <span className="mpick-tab-title" {...(lang !== 'ru' && !loc.translated ? { lang: 'ru' } : {})}>
-                      {loc.text.title}
-                    </span>
-                  </span>
-                  <span className="mpick-tab-meta tabnum">
-                    {t('header.courseProg', { done: sum.done, total: sum.total })}
-                  </span>
-                  <span className="mpick-tab-bar" aria-hidden="true">
-                    <i style={{ width: `${sum.pct}%` }} />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <section
-            id={`mpick-panel-${selectedCourse.slug}`}
-            role="tabpanel"
-            aria-labelledby={`mpick-tab-${selectedCourse.slug}`}
-            className="mpick-panel"
-          >
-            {focusUnit && focusUnitLoc && (
-              <div className="mpick-summary" data-testid="courses-summary">
-                <div className="mpick-summary-copy">
-                  <span className="mpick-summary-kicker">
-                    {selectedSummary.started ? t('courses.currentSectionLabel') : t('courses.nextSectionLabel')}
-                  </span>
-                  <span
-                    className="mpick-summary-title"
-                    title={`${t('path.section', { n: selectedSummary.focusUnitIndex + 1 })} · ${stripStagePrefix(focusUnitLoc.text)}`}
-                    {...(lang !== 'ru' && !focusUnitLoc.translated ? { lang: 'ru' } : {})}
-                  >
-                    {t('path.section', { n: selectedSummary.focusUnitIndex + 1 })} · {stripStagePrefix(focusUnitLoc.text)}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="mpick-summary-cta"
-                  onClick={() => triggerJump(selectedCourse.slug, focusUnit.id)}
-                  data-testid="courses-continue"
-                >
-                  {selectedSummary.started ? t('courses.continueSection') : t('courses.openCourse')}
-                </button>
-              </div>
-            )}
-
-            <div className="mpick-sec-head">
-              <h3 className="mpick-sec-title">{t('courses.sectionsHeading')}</h3>
-              <span className="mpick-sec-count tabnum">
-                {t('courses.sectionsCount', {
-                  n: selectedSummary.items.length,
-                  unitsW: tp('unit', selectedSummary.items.length),
-                })}
-              </span>
-            </div>
-
             <div
-              className="mpick-unit-list-wrap"
-              data-fade-top={edgeFades.fadeTop ? '1' : undefined}
-              data-fade-bottom={edgeFades.fadeBottom ? '1' : undefined}
+              ref={listRef}
+              id={`mpick-panel-${selectedCourse.slug}`}
+              className="mpick-unit-list"
+              role="list"
+              aria-label={t('courses.sectionsListAria', { title: selectedCourseMeta.text.title })}
+              onScroll={syncEdgeFades}
             >
-              <div
-                ref={listRef}
-                className="mpick-unit-list"
-                role="list"
-                aria-label={t('courses.sectionsListAria', { title: selectedCourseMeta.text.title })}
-                onScroll={syncEdgeFades}
-              >
               {selectedSummary.items.map((item) => {
                 const ut = locUnitTitle(item.unit, selectedOverlay);
                 const cleanTitle = stripStagePrefix(ut.text);
                 const isFocusHighlight = item.isHere || (selectedCourse.slug !== currentCourseSlug && item.isFocus);
-                const statusText = t(STATUS_KEY[item.status]);
+                const showHere = item.isHere;
+                const showBar = showHere || (item.done > 0 && !item.completed);
+                const barWidthPct = showHere && item.pct > 0 ? Math.max(8, item.pct) : item.pct;
                 return (
                   <button
                     key={item.unit.id}
@@ -375,28 +357,26 @@ export function ModulePicker({
                       >
                         {cleanTitle}
                       </span>
-                      <span className="mpick-unit-meta tabnum">
-                        <span>{t('courses.sectionLessons', { done: item.done, total: item.total })}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className={`mpick-unit-status is-${item.status}`}>{statusText}</span>
-                      </span>
-                      {item.done > 0 && !item.completed && (
+                      {showHere && (
+                        <span className="mpick-unit-here">{t('courses.unitStatus.here')}</span>
+                      )}
+                      {showBar && (
                         <span className="mpick-unit-bar" aria-hidden="true">
-                          <i style={{ width: `${item.pct}%` }} />
+                          <i style={{ width: `${barWidthPct}%` }} />
                         </span>
                       )}
                     </span>
 
-                    <span className="mpick-unit-chev" aria-hidden="true">›</span>
+                    <span className="mpick-unit-chev" aria-hidden="true">
+                      <RowChevronIcon />
+                    </span>
                   </button>
                 );
               })}
-              </div>
             </div>
-          </section>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-
