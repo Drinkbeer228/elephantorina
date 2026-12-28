@@ -6,6 +6,7 @@ import {
   computeListEdgeFades,
   resolveCourseStepIndex,
   resolveFocusTrapIndex,
+  resolvePickerCourseBiome,
   resolvePickerHeaderUnit,
   shouldDismissOnBackdropClick,
 } from './modulePickerLogic';
@@ -157,4 +158,17 @@ test('resolvePickerHeaderUnit синхронизирует заголовок ш
     ],
   });
   assert.equal(otherCourseHeader?.id, 'v1');
+});
+
+test('resolvePickerCourseBiome привязывает оформление ModulePicker к биому выбранного курса', () => {
+  assert.equal(resolvePickerCourseBiome(undefined), 'neutral');
+  assert.equal(resolvePickerCourseBiome({ slug: 'slonovedenie' }), 'savanna');
+  assert.equal(resolvePickerCourseBiome({ slug: 'veterinary' }), 'jungle');
+  assert.equal(resolvePickerCourseBiome({ slug: 'custom', biome: 'savanna' }), 'savanna');
+  assert.equal(resolvePickerCourseBiome({ slug: 'custom', theme: { biome: 'jungle' } }), 'jungle');
+  assert.equal(
+    resolvePickerCourseBiome({ slug: 'slonovedenie', biome: 'savanna', theme: { biome: 'neutral' } }),
+    'neutral',
+  );
+  assert.equal(resolvePickerCourseBiome({ slug: 'unknown-course' }), 'neutral');
 });

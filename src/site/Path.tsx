@@ -58,6 +58,13 @@ import { getProgress, useProgress } from './state';
 import { type Progress as P } from './store';
 import { ErrorBox, Loading, Page } from './ui';
 
+import { BiomeBlockView } from './BiomeBlockView';
+import {
+  buildBiomeBlockSpec,
+  isBiomeBlockPilotEnabled,
+  isPilotBlockUnitId,
+  resolveActivePilotBlockId,
+} from './biomeBlock';
 import {
   applyFirstSectionVisualPreview,
   buildUnifiedPath,
@@ -1190,6 +1197,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     };
   }, []);
   const previewFirstSection = isFirstSectionPreviewEnabled(urlQuery);
+  const pilotEnabled = isBiomeBlockPilotEnabled(urlQuery);
 
   const readyCourses = useMemo(
     () => (bundle.state === 'ready' ? bundle.value.courses : []),
@@ -1201,19 +1209,55 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     () => computeFirstSectionSeason(model, urlQuery),
     [model, urlQuery],
   );
+  const defaultHomeUnitId = useMemo(() => {
+    for (const c of readyCourses) {
+      const { next } = unlockedLessons(c, (id) => !!p.lessons[id]?.done);
+      if (next) {
+        const ui = c.units.findIndex((u) => u.lessons.some((l) => l.id === next));
+        if (ui >= 0) return c.units[ui]!.id;
+        break;
+      }
+    }
+    return model.entries[0]?.unit.id ?? null;
+  }, [readyCourses, p, model.entries]);
+  const activePilotBlockId = useMemo(
+    () =>
+      resolveActivePilotBlockId({
+        entries: model.entries,
+        routeSlug: slug,
+        routeUnit: unit,
+        defaultUnitId: defaultHomeUnitId,
+        pilotEnabled,
+      }),
+    [model.entries, slug, unit, defaultHomeUnitId, pilotEnabled],
+  );
+  const pilotBlock = useMemo(() => {
+    if (!activePilotBlockId) return null;
+    const idx = model.entries.findIndex((e) => e.unit.id === activePilotBlockId);
+    if (idx < 0) return null;
+    const entry = model.entries[idx]!;
+    const nextEntry = model.entries[idx + 1] ?? null;
+    return {
+      entry,
+      spec: buildBiomeBlockSpec(entry, nextEntry, entry.globalUnitIndex === 0 ? firstSectionSeason : undefined),
+    };
+  }, [activePilotBlockId, model.entries, firstSectionSeason]);
   const firstSectionRealDone = useMemo<Readonly<Record<string, boolean>> | undefined>(() => {
-    if (seasonPreviewOverride !== undefined) return undefined;
+    if (pilotBlock || seasonPreviewOverride !== undefined) return undefined;
     const first = model.entries.find((e) => e.globalUnitIndex === 0);
     if (!first) return undefined;
     const map: Record<string, boolean> = {};
     for (const n of first.nodes) map[n.id] = n.done;
     return map;
-  }, [model, seasonPreviewOverride]);
+  }, [pilotBlock, model, seasonPreviewOverride]);
   const visualModel = useMemo(
-    () => applyFirstSectionVisualPreview(model, previewFirstSection),
-    [model, previewFirstSection],
+    () => (pilotBlock ? null : applyFirstSectionVisualPreview(model, previewFirstSection)),
+    [pilotBlock, model, previewFirstSection],
   );
-  const bands = useMemo(() => mergeAdjacentBiomeBands(visualModel.bands), [visualModel.bands]);
+  const bands = useMemo(
+    () => (visualModel ? mergeAdjacentBiomeBands(visualModel.bands) : []),
+    [visualModel],
+  );
   const overlays = langData.state === 'ready' ? langData.value.overlays : EMPTY_OVERLAYS;
   const langManifest = langData.state === 'ready' ? langData.value.langManifest : null;
 
@@ -1227,25 +1271,31 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const prevProgressRef = useRef<P | null>(null);
   const sproutTimerRef = useRef<number | null>(null);
   const consumedRouteKeyRef = useRef<string>('');
-  const routeScrollTimerRef = useRef<number | null>(null);
+  const routeScrollRafsRef = useRef<number[]>([]);
+  const routeScrollGenRef = useRef(0);
+  const routeScrollingRef = useRef(false);
   const modelEntriesRef = useRef(model.entries);
   modelEntriesRef.current = model.entries;
 
-  const cancelRouteScrollTimer = useCallback(() => {
-    if (routeScrollTimerRef.current !== null) {
-      window.clearTimeout(routeScrollTimerRef.current);
-      routeScrollTimerRef.current = null;
+  const cancelRouteScroll = useCallback(() => {
+    routeScrollGenRef.current += 1;
+    routeScrollingRef.current = false;
+    for (const id of routeScrollRafsRef.current) {
+      window.cancelAnimationFrame(id);
     }
+    routeScrollRafsRef.current = [];
   }, []);
 
+  useEffect(() => () => cancelRouteScroll(), [cancelRouteScroll]);
+
   const handleBeforeJump = useCallback((resolvedUnitId: string) => {
-    cancelRouteScrollTimer();
+    cancelRouteScroll();
     setOpen(null);
     setActiveUnitId(resolvedUnitId);
     if (!consumedRouteKeyRef.current) {
       consumedRouteKeyRef.current = 'home';
     }
-  }, [cancelRouteScrollTimer]);
+  }, [cancelRouteScroll]);
 
   const handleJumpSettled = useCallback((resolvedUnitId: string) => {
     setActiveUnitId(resolvedUnitId);
@@ -1296,40 +1346,179 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     setOpen((prev) => (prev === null ? prev : null));
   }, []);
 
-  // Скролл к явно запрошенному разделу/уровню (`#/course/:slug?unit=...`) или к текущему уроку.
-  // Отслеживает только потреблённый ключ маршрута (не конфликтует с ручными прыжками useSectionJump).
-  useEffect(() => {
-    if (readyCourses.length === 0) return;
-
-    const scrollToUnitEl = (targetUnitId: string) => {
-      if (jumpingRef.current) return;
-      const el = document.getElementById(targetUnitId);
-      if (!el) return;
-      const bannerBottom = document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 72;
-      const curY = window.scrollY || document.documentElement?.scrollTop || document.scrollingElement?.scrollTop || 0;
-      const unitDocTop = el.getBoundingClientRect().top + curY;
-      const docHeight = document.documentElement?.scrollHeight || document.body?.scrollHeight || 0;
-      const viewportHeight = window.innerHeight || 844;
-      const targetY = computeUnitScrollTop({
-        unitDocTop,
-        bannerBottom,
-        docHeight,
-        viewportHeight,
-      });
-      window.scrollTo({ top: targetY, behavior: 'auto' });
+  // Ожидание готовности DOM и стабилизации разметки целевого `#unitId` через rAF
+  // вместо слепого setTimeout(40ms), с паузой activeUnit-трекера на время позиционирования.
+  const scheduleScrollToUnit = useCallback(
+    (targetUnitId: string) => {
+      cancelRouteScroll();
+      const gen = routeScrollGenRef.current;
+      routeScrollingRef.current = true;
       setActiveUnitId(targetUnitId);
-    };
+
+      const MAX_READY_FRAMES = 24;
+      let attempts = 0;
+      let settledFrames = 0;
+      let lastTargetY = Number.NaN;
+
+      const readScrollY = () =>
+        window.scrollY || document.documentElement?.scrollTop || document.scrollingElement?.scrollTop || 0;
+
+      const scheduleFrame = (fn: () => void) => {
+        const id = window.requestAnimationFrame(() => {
+          if (routeScrollGenRef.current !== gen) return;
+          fn();
+        });
+        routeScrollRafsRef.current.push(id);
+      };
+
+      const finish = () => {
+        if (routeScrollGenRef.current !== gen) return;
+        routeScrollingRef.current = false;
+        routeScrollRafsRef.current = [];
+        setActiveUnitId(targetUnitId);
+      };
+
+      const step = () => {
+        if (routeScrollGenRef.current !== gen || jumpingRef.current) {
+          routeScrollingRef.current = false;
+          return;
+        }
+        attempts += 1;
+        if (typeof document !== 'undefined' && document.body.style.overflow === 'hidden') {
+          document.body.style.overflow = '';
+        }
+
+        const el = document.getElementById(targetUnitId);
+        if (!el || el.getBoundingClientRect().height <= 0) {
+          if (attempts < MAX_READY_FRAMES) {
+            scheduleFrame(step);
+          } else {
+            finish();
+          }
+          return;
+        }
+
+        const bannerBottom = document.querySelector('.banner')?.getBoundingClientRect().bottom ?? 72;
+        const curY = readScrollY();
+        const unitDocTop = el.getBoundingClientRect().top + curY;
+        const docHeight = document.documentElement?.scrollHeight || document.body?.scrollHeight || 0;
+        const viewportHeight = window.innerHeight || 844;
+        const targetY = computeUnitScrollTop({
+          unitDocTop,
+          bannerBottom,
+          docHeight,
+          viewportHeight,
+        });
+
+        if (Math.abs(curY - targetY) > 2) {
+          window.scrollTo({ top: targetY, behavior: 'auto' });
+        }
+
+        const actualY = readScrollY();
+        const layoutStable = Number.isFinite(lastTargetY) && Math.abs(targetY - lastTargetY) <= 2;
+        const scrollSettled = Math.abs(actualY - targetY) <= 4;
+        lastTargetY = targetY;
+
+        if (layoutStable && scrollSettled) {
+          settledFrames += 1;
+        } else {
+          settledFrames = 0;
+        }
+
+        if (settledFrames >= 2 || attempts >= MAX_READY_FRAMES) {
+          finish();
+          return;
+        }
+        scheduleFrame(step);
+      };
+
+      scheduleFrame(step);
+    },
+    [cancelRouteScroll, jumpingRef],
+  );
+
+  const handleBeforePilotExit = useCallback(
+    (targetUnitId: string) => {
+      cancelRouteScroll();
+      cancelJump();
+      const targetIsPilot = pilotEnabled && isPilotBlockUnitId(targetUnitId);
+      if (!targetIsPilot) {
+        routeScrollingRef.current = true;
+      }
+      setOpen(null);
+      setPicking(false);
+      setActiveUnitId(targetUnitId);
+      if (typeof document !== 'undefined' && document.body.style.overflow === 'hidden') {
+        document.body.style.overflow = '';
+      }
+    },
+    [cancelRouteScroll, cancelJump, pilotEnabled],
+  );
+
+  const handleSelectUnit = useCallback(
+    (targetSlug: string, targetUnitId: string) => {
+      const targetCourse = readyCourses.find((c) => c.slug === targetSlug);
+      const resolvedUnitId = targetUnitId || targetCourse?.units[0]?.id || '';
+      const targetIsPilot = pilotEnabled && isPilotBlockUnitId(resolvedUnitId);
+
+      if (pilotBlock || targetIsPilot) {
+        cancelRouteScroll();
+        cancelJump();
+        setOpen(null);
+        setPicking(false);
+        if (typeof document !== 'undefined' && document.body.style.overflow === 'hidden') {
+          document.body.style.overflow = '';
+        }
+        if (pilotBlock && targetIsPilot && pilotBlock.spec.id === resolvedUnitId) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        if (resolvedUnitId) {
+          if (!targetIsPilot) {
+            routeScrollingRef.current = true;
+          }
+          setActiveUnitId(resolvedUnitId);
+          const nextHash = href.course(targetSlug, resolvedUnitId);
+          if (window.location.hash !== nextHash) {
+            window.location.hash = nextHash;
+          } else if (!targetIsPilot) {
+            consumedRouteKeyRef.current = '';
+            scheduleScrollToUnit(resolvedUnitId);
+          }
+        }
+        return;
+      }
+
+      handleJumpToUnit(targetSlug, targetUnitId);
+    },
+    [readyCourses, pilotEnabled, pilotBlock, cancelRouteScroll, cancelJump, handleJumpToUnit, scheduleScrollToUnit],
+  );
+
+  // Вход в автономный пилотный блок: до отрисовки сбрасываем скролл/overflow и чистим ключ маршрута старой ленты.
+  useLayoutEffect(() => {
+    if (!pilotBlock) return;
+    cancelRouteScroll();
+    consumedRouteKeyRef.current = '';
+    setOpen(null);
+    setPicking(false);
+    setActiveUnitId(pilotBlock.spec.id);
+    if (typeof document !== 'undefined' && document.body.style.overflow === 'hidden') {
+      document.body.style.overflow = '';
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pilotBlock?.spec.id, cancelRouteScroll]);
+
+  // Скролл к явно запрошенному разделу/уровню (`#/course/:slug?unit=...`) или к текущему уроку.
+  // Выполняется в useLayoutEffect, чтобы поставить routeScrollingRef до syncDom() в attachActiveUnitTracker.
+  useLayoutEffect(() => {
+    if (readyCourses.length === 0 || pilotBlock) return;
 
     if (unit) {
       const targetKey = `unit:${unit}`;
       if (consumedRouteKeyRef.current === targetKey) return;
       consumedRouteKeyRef.current = targetKey;
-      cancelRouteScrollTimer();
-      routeScrollTimerRef.current = window.setTimeout(() => {
-        routeScrollTimerRef.current = null;
-        scrollToUnitEl(unit);
-      }, 40);
-      return cancelRouteScrollTimer;
+      scheduleScrollToUnit(unit);
+      return cancelRouteScroll;
     }
     if (slug) {
       const targetKey = `slug:${slug}`;
@@ -1338,16 +1527,13 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
       const firstUnit = targetCourse?.units[0];
       if (firstUnit) {
         consumedRouteKeyRef.current = targetKey;
-        cancelRouteScrollTimer();
-        routeScrollTimerRef.current = window.setTimeout(() => {
-          routeScrollTimerRef.current = null;
-          scrollToUnitEl(firstUnit.id);
-        }, 40);
-        return cancelRouteScrollTimer;
+        scheduleScrollToUnit(firstUnit.id);
+        return cancelRouteScroll;
       }
       return;
     }
-    if (consumedRouteKeyRef.current) return;
+    // Возврат на `#/` после посещения другого раздела/курса сбрасывает прежний ключ маршрута.
+    if (consumedRouteKeyRef.current === 'home') return;
     consumedRouteKeyRef.current = 'home';
     for (const c of readyCourses) {
       const { next } = unlockedLessons(c, (id) => !!getProgress().lessons[id]?.done);
@@ -1355,29 +1541,36 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         const ui = c.units.findIndex((u) => u.lessons.some((l) => l.id === next));
         const isFirstOverall = c === readyCourses[0] && ui === 0;
         if (!isFirstOverall && ui >= 0) {
-          scrollToUnitEl(c.units[ui]!.id);
+          scheduleScrollToUnit(c.units[ui]!.id);
+          return cancelRouteScroll;
+        }
+        if (isFirstOverall && c.units[0]) {
+          setActiveUnitId(c.units[0].id);
         }
         break;
       }
     }
-  }, [readyCourses, slug, unit, cancelRouteScrollTimer, jumpingRef]);
+  }, [readyCourses, slug, unit, pilotBlock, scheduleScrollToUnit, cancelRouteScroll]);
 
   // Активный раздел — последний, чьё начало уже ушло под верхнюю плашку.
   useEffect(() => {
-    if (model.entries.length === 0) return;
+    if (model.entries.length === 0 || pilotBlock) return;
     return attachActiveUnitTracker(
       (id) => {
-        if (jumpingRef.current) return;
+        if (jumpingRef.current || routeScrollingRef.current) return;
         setActiveUnitId((prev) => (prev === id ? prev : id));
       },
       undefined,
-      { isPaused: () => jumpingRef.current },
+      { isPaused: () => jumpingRef.current || routeScrollingRef.current },
     );
-  }, [model.entries.length, jumpingRef]);
+  }, [model.entries.length, pilotBlock, jumpingRef]);
 
   const activeEntry = useMemo(
-    () => model.entries.find((e) => e.unit.id === activeUnitId) ?? model.entries[0],
-    [model.entries, activeUnitId],
+    () =>
+      pilotBlock
+        ? pilotBlock.entry
+        : (model.entries.find((e) => e.unit.id === activeUnitId) ?? model.entries[0]),
+    [pilotBlock, model.entries, activeUnitId],
   );
   const activeColor = activeEntry ? (activeEntry.theme?.accent ?? unitColor(activeEntry.courseIndex, activeEntry.unitIndex)) : undefined;
 
@@ -1579,44 +1772,65 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           langManifest={langManifest}
           isJumping={jumping}
           onClose={handleDismissPicker}
-          onSelectUnit={handleJumpToUnit}
+          onSelectUnit={handleSelectUnit}
         />
       )}
-      {bands.map((band, bi) => {
-        const bandHasOpen = Boolean(open && band.entries.some((entry) => entry.nodes.some((n) => n.id === open)));
-        const shared: SharedBandProps = {
-          band,
-          isFirstBand: bi === 0,
-          isLastBand: bi === bands.length - 1,
-          p,
-          lang,
-          t,
-          overlays,
-          langManifest,
-          open: bandHasOpen ? open : null,
-          setOpen,
-          currentLessonId,
-          bolusPlacement,
-          jumpState,
-          bolusPhase,
-          bolusMoverRef,
-          sprouting,
-          seenOnEnter,
-        };
-        const hasFirstSection = band.entries.some((e) => e.globalUnitIndex === 0);
-        return band.kind === 'biome'
-          ? (
-              <BiomeBandView
-                key={band.key}
-                {...shared}
-                savannaSeason={hasFirstSection ? firstSectionSeason : undefined}
-                savannaSeasonRealDone={hasFirstSection ? firstSectionRealDone : undefined}
-                prewarmScrollY={prewarmScrollY}
-                sceneWindowRegistry={sceneWindowRegistry}
-              />
-            )
-          : <NeutralBandView key={band.key} {...shared} />;
-      })}
+      {pilotBlock ? (
+        <BiomeBlockView
+          key={pilotBlock.spec.id}
+          spec={pilotBlock.spec}
+          entry={pilotBlock.entry}
+          p={p}
+          lang={lang}
+          t={t}
+          overlays={overlays}
+          open={open}
+          setOpen={setOpen}
+          currentLessonId={currentLessonId}
+          bolusPlacement={bolusPlacement}
+          jumpState={jumpState}
+          bolusPhase={bolusPhase}
+          bolusMoverRef={bolusMoverRef}
+          sprouting={sprouting}
+          onBeforeExitToUnit={handleBeforePilotExit}
+        />
+      ) : (
+        bands.map((band, bi) => {
+          const bandHasOpen = Boolean(open && band.entries.some((entry) => entry.nodes.some((n) => n.id === open)));
+          const shared: SharedBandProps = {
+            band,
+            isFirstBand: bi === 0,
+            isLastBand: bi === bands.length - 1,
+            p,
+            lang,
+            t,
+            overlays,
+            langManifest,
+            open: bandHasOpen ? open : null,
+            setOpen,
+            currentLessonId,
+            bolusPlacement,
+            jumpState,
+            bolusPhase,
+            bolusMoverRef,
+            sprouting,
+            seenOnEnter,
+          };
+          const hasFirstSection = band.entries.some((e) => e.globalUnitIndex === 0);
+          return band.kind === 'biome' ? (
+            <BiomeBandView
+              key={band.key}
+              {...shared}
+              savannaSeason={hasFirstSection ? firstSectionSeason : undefined}
+              savannaSeasonRealDone={hasFirstSection ? firstSectionRealDone : undefined}
+              prewarmScrollY={prewarmScrollY}
+              sceneWindowRegistry={sceneWindowRegistry}
+            />
+          ) : (
+            <NeutralBandView key={band.key} {...shared} />
+          );
+        })
+      )}
     </div>
   );
 }

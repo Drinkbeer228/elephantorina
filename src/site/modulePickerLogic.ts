@@ -2,8 +2,27 @@
  * Чистые вспомогательные функции для компактного навигатора «Курсы» (`ModulePicker`):
  * позиционирование прокрутки внутреннего списка разделов и циклическая навигация фокуса (focus trap).
  */
-import type { SiteUnit } from '../content-model/siteData';
+import type { SiteCourse, SiteUnit } from '../content-model/siteData';
 import type { CourseSectionMapSummary } from './sectionJump';
+import { resolveSectionBiome } from './unifiedPath';
+
+export type PickerBiome = 'savanna' | 'jungle' | 'neutral';
+
+/**
+ * Определяет визуальный биом для шапки и палитры `ModulePicker` по выбранному курсу.
+ * Учитывает явную тему курса (`resolveSectionBiome`) с безопасным fallback по `slug`.
+ */
+export function resolvePickerCourseBiome(
+  course: Pick<SiteCourse, 'slug' | 'biome' | 'theme'> | undefined,
+): PickerBiome {
+  if (!course) return 'neutral';
+  if (course.theme?.biome === 'neutral') return 'neutral';
+  const resolved = resolveSectionBiome(course);
+  if (resolved === 'savanna' || resolved === 'jungle') return resolved;
+  if (course.slug === 'slonovedenie') return 'savanna';
+  if (course.slug === 'veterinary') return 'jungle';
+  return 'neutral';
+}
 
 export interface CenteredScrollInput {
   /** Смещение целевой строки от верха контейнера списка (`row.offsetTop`). */

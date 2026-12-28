@@ -9,9 +9,11 @@ import {
   computeListEdgeFades,
   resolveCourseStepIndex,
   resolveFocusTrapIndex,
+  resolvePickerCourseBiome,
   resolvePickerHeaderUnit,
   shouldDismissOnBackdropClick,
   type ListEdgeFades,
+  type PickerBiome,
 } from './modulePickerLogic';
 import { buildCourseSectionMap } from './sectionJump';
 import { useProgress } from './state';
@@ -39,9 +41,64 @@ const NavArrowIcon = ({ dir }: { dir: 'left' | 'right' }) => (
   </svg>
 );
 
+const PickerHeadArt = ({ biome }: { biome: PickerBiome }) => {
+  if (biome === 'savanna') {
+    return (
+      <svg
+        className="mpick-head-art"
+        viewBox="0 0 360 72"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 72 L0 54 C52 44, 108 50, 174 44 C236 38, 294 45, 360 36 L360 72 Z"
+          fill="currentColor"
+          fillOpacity="0.11"
+        />
+        <path
+          d="M0 72 L0 61 C76 54, 152 60, 228 53 C282 48, 324 52, 360 47 L360 72 Z"
+          fill="currentColor"
+          fillOpacity="0.09"
+        />
+      </svg>
+    );
+  }
+  if (biome === 'jungle') {
+    return (
+      <svg
+        className="mpick-head-art"
+        viewBox="0 0 360 72"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        {/* Лёгкий угловой ботанический акцент строго внутри шапки, не заходя на список */}
+        <path
+          d="M-6 70 C8 46, 22 24, 48 10 C35 28, 28 45, 24 68 Z M-2 46 C14 38, 28 32, 42 30 C28 39, 14 48, 2 58 Z"
+          fill="currentColor"
+          fillOpacity="0.14"
+        />
+        <path
+          d="M366 8 C346 14, 330 28, 318 48 C332 42, 344 35, 356 26 C346 40, 336 52, 326 64 C344 58, 358 46, 366 30 Z"
+          fill="currentColor"
+          fillOpacity="0.15"
+        />
+        <path
+          d="M326 12 C336 10, 348 12, 362 18"
+          fill="none"
+          stroke="currentColor"
+          strokeOpacity="0.16"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+  return null;
+};
+
 /**
- * Компактный навигатор разделов поверх «Пути» (саванно-бумажный референс 390×844):
- * зелёная шапка со стрелками переключения курсов влево/вправо и единый список разделов.
+ * Компактный навигатор разделов поверх «Пути» (саванно-бумажный / лесной референс 390×844):
+ * биомная шапка со стрелками переключения курсов влево/вправо и единый список разделов.
  * Тап по строке прыгает к разделу на «Пути», иконка блокнота справа открывает единый
  * экран справочника выбранного курса и раздела.
  * На время прыжка (`isJumping`) включает непрозрачную занавеску до готовности окна сцены.
@@ -202,6 +259,7 @@ export const ModulePicker = memo(function ModulePicker({
   if (!selectedCourse || !selectedSummary) return null;
 
   const selectedCourseMeta = locCourseMeta(selectedCourse, langManifest);
+  const pickerBiome = resolvePickerCourseBiome(selectedCourse);
   const prevCourseMeta = prevCourse ? locCourseMeta(prevCourse, langManifest) : null;
   const nextCourseMeta = nextCourse ? locCourseMeta(nextCourse, langManifest) : null;
   const selectedOverlay = overlays[selectedCourse.slug] ?? null;
@@ -266,6 +324,7 @@ export const ModulePicker = memo(function ModulePicker({
     <div
       className={`mpick-backdrop${isJumping ? ' is-jumping' : ''}`}
       data-testid="courses-backdrop"
+      data-picker-biome={pickerBiome}
       onClick={handleBackdropClick}
     >
       <div
@@ -278,6 +337,7 @@ export const ModulePicker = memo(function ModulePicker({
         tabIndex={-1}
         data-testid="courses-picker"
         data-course-slug={selectedCourse.slug}
+        data-picker-biome={pickerBiome}
         onPointerDown={() => {
           pointerStartedInsideRef.current = true;
         }}
@@ -285,6 +345,7 @@ export const ModulePicker = memo(function ModulePicker({
         onKeyDown={handleDialogKeyDown}
       >
         <div className="mpick-head" role="group" aria-label={t('courses.switcherAria')}>
+          <PickerHeadArt biome={pickerBiome} />
           <button
             type="button"
             className="mpick-nav-btn"

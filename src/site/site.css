@@ -1182,6 +1182,62 @@ html[data-theme="dark"] body:has(.guide-page){
   --mp-shadow:rgba(46,28,12,.22);
   --mp-scrim:rgba(40,28,14,.24);
 }
+.mpick-backdrop[data-picker-biome="savanna"],
+.mpick[data-picker-biome="savanna"]{
+  --mp-bg:#f8f2e4;
+  --mp-head-bg:#8a4d1a;
+  --mp-head-bg-end:#a56226;
+  --mp-head-ink:#ffffff;
+  --mp-head-kicker:rgba(255,244,226,.82);
+  --mp-head-wash:rgba(255,255,255,.18);
+  --mp-surface:#fdf9f0;
+  --mp-surface-muted:#f4ecdc;
+  --mp-surface-hi:#f4dcc0;
+  --mp-border:rgba(132,94,52,.22);
+  --mp-border-strong:rgba(154,73,29,.58);
+  --mp-badge-border:rgba(154,104,60,.28);
+  --mp-divider:rgba(132,94,52,.11);
+  --mp-ink:#241911;
+  --mp-ink-strong:#1a1009;
+  --mp-sub:#765e47;
+  --mp-accent:#9a491d;
+  --mp-accent-hover:#823c16;
+  --mp-accent-ink:#fffaf0;
+  --mp-accent-wash:rgba(154,73,29,.06);
+  --mp-done:#3e6e46;
+  --mp-done-wash:rgba(62,110,70,.10);
+  --mp-track:rgba(132,94,52,.20);
+  --mp-shadow:rgba(46,28,12,.22);
+  --mp-scrim:rgba(42,28,14,.26);
+}
+.mpick-backdrop[data-picker-biome="jungle"],
+.mpick[data-picker-biome="jungle"]{
+  --mp-bg:#e9f2ea;
+  --mp-head-bg:#14442a;
+  --mp-head-bg-end:#1e603c;
+  --mp-head-ink:#ffffff;
+  --mp-head-kicker:rgba(220,245,228,.82);
+  --mp-head-wash:rgba(255,255,255,.18);
+  --mp-surface:#f9fcf9;
+  --mp-surface-muted:#e7f1e8;
+  --mp-surface-hi:#ccead2;
+  --mp-border:rgba(24,84,48,.18);
+  --mp-border-strong:rgba(21,101,58,.60);
+  --mp-badge-border:rgba(28,104,62,.25);
+  --mp-divider:rgba(24,84,48,.10);
+  --mp-ink:#14291c;
+  --mp-ink-strong:#091e12;
+  --mp-sub:#4b6b56;
+  --mp-accent:#15653a;
+  --mp-accent-hover:#0f502d;
+  --mp-accent-ink:#f5fcf7;
+  --mp-accent-wash:rgba(21,101,58,.06);
+  --mp-done:#1f6f44;
+  --mp-done-wash:rgba(31,111,68,.10);
+  --mp-track:rgba(24,84,48,.18);
+  --mp-shadow:rgba(12,38,22,.26);
+  --mp-scrim:rgba(14,36,22,.30);
+}
 [data-theme="dark"] .mpick-backdrop,
 [data-theme="dark"] .mpick,
 [data-theme="dark"] .guide-page{
@@ -1288,12 +1344,30 @@ html[data-theme="dark"] body:has(.guide-page){
 }
 
 .mpick-head{
+  position:relative;
   flex:none;
-  min-height:62px;
+  min-height:68px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:8px 6px;
-  background:var(--mp-head-bg);
+  padding:10px 8px;
+  background:linear-gradient(135deg,var(--mp-head-bg) 0%,var(--mp-head-bg-end,var(--mp-head-bg)) 100%);
   color:var(--mp-head-ink);
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.14);
+  overflow:hidden;
+  transition:background-color 160ms ease;
+}
+.mpick-head > :not(.mpick-head-art){
+  position:relative;
+  z-index:1;
+}
+.mpick-head-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  color:var(--mp-head-ink);
+  opacity:.82;
 }
 .mpick-nav-btn{
   flex:none;
@@ -1311,10 +1385,10 @@ html[data-theme="dark"] body:has(.guide-page){
 .mpick-nav-btn:focus-visible{outline:2px solid rgba(255,255,255,.88);outline-offset:1px}
 
 .mpick-head-center{
-  flex:1 1 auto;min-width:0;min-height:46px;
-  border:0;border-radius:12px;padding:4px 10px;
+  flex:1 1 auto;min-width:0;min-height:48px;
+  border:0;border-radius:12px;padding:4px 6px;
   background:transparent;color:var(--mp-head-ink);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   text-align:center;cursor:pointer;
   touch-action:manipulation;user-select:none;-webkit-user-select:none;
   transition:background-color 110ms ease,transform 80ms ease;
@@ -1324,18 +1398,18 @@ html[data-theme="dark"] body:has(.guide-page){
 .mpick-head-center:focus:not(:focus-visible){outline:none}
 .mpick-head-center:focus-visible{outline:2px solid rgba(255,255,255,.88);outline-offset:1px}
 .mpick-head-kicker{
-  max-width:100%;
-  font-size:10.5px;font-weight:500;line-height:1.2;letter-spacing:.07em;
-  text-transform:uppercase;color:rgba(255,255,255,.88);
+  width:100%;max-width:100%;text-align:center;
+  font-size:10px;font-weight:700;line-height:1.2;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mp-head-kicker,rgba(255,255,255,.82));
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .mpick-head-title{
-  margin:0;max-width:100%;
-  font-family:inherit;
-  font-size:15px;font-weight:500;line-height:1.22;letter-spacing:-.005em;
+  display:block;width:100%;margin:0;max-width:100%;
+  font-family:inherit;text-align:center;
+  font-size:16px;font-weight:800;line-height:1.22;letter-spacing:-.012em;
   color:var(--mp-head-ink);
-  text-wrap:balance;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  text-shadow:0 1px 2px rgba(8,24,14,.22);
+  text-wrap:balance;overflow-wrap:break-word;
 }
 .mpick-head-title:focus{outline:none}
 
@@ -1395,49 +1469,57 @@ html[data-theme="dark"] body:has(.guide-page){
   transition:background-color 140ms cubic-bezier(0.16,1,0.3,1);
 }
 .mpick-unit-item + .mpick-unit-item{border-top:1px solid var(--mp-divider)}
-.mpick-unit-item:hover{background:var(--mp-surface-hi)}
+.mpick-unit-item:hover{background:color-mix(in srgb,var(--mp-surface-hi) 46%,var(--mp-surface))}
 .mpick-unit-item.is-highlight{
-  background:var(--mp-surface-hi);
+  z-index:1;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--mp-surface-hi) 92%,#fff) 0%,var(--mp-surface-hi) 100%);
+}
+.mpick-unit-item.is-highlight::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:var(--mp-accent);
+  pointer-events:none;z-index:2;
 }
 .mpick-unit-item.is-highlight::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  box-shadow:inset 0 0 0 1px var(--mp-border-strong);
+  box-shadow:inset 0 0 0 1.5px var(--mp-border-strong),inset 0 1px 0 rgba(255,255,255,.62);
 }
+.mpick-unit-item:first-child.is-highlight::before{border-radius:15px 0 0 0}
+.mpick-unit-item:last-child.is-highlight::before{border-radius:0 0 0 15px}
 .mpick-unit-item:first-child.is-highlight::after{border-radius:15px 15px 0 0}
 .mpick-unit-item:last-child.is-highlight::after{border-radius:0 0 15px 15px}
 
 .mpick-unit-row{
   position:relative;flex:1 1 auto;min-width:0;min-height:52px;
   display:flex;align-items:center;gap:12px;
-  padding:9px 4px 9px 12px;border:0;text-align:left;
+  padding:9px 4px 9px 14px;border:0;text-align:left;
   background:transparent;color:var(--mp-ink);
   cursor:pointer;
   touch-action:manipulation;user-select:none;-webkit-user-select:none;
   transition:background-color 110ms ease,transform 80ms ease;
 }
 .mpick-unit-row:is(:active,[data-pressed="1"]){
-  background:color-mix(in srgb,var(--mp-accent) 11%,var(--mp-surface-hi));
+  background:color-mix(in srgb,var(--mp-accent) 10%,var(--mp-surface-hi));
   transform:scale(.992);
   transition-duration:0ms;
 }
 .mpick-unit-row:focus:not(:focus-visible){outline:none}
 .mpick-unit-row:focus-visible{outline:2px solid var(--mp-accent);outline-offset:-2px;z-index:1}
 .mpick-unit-item.is-highlight .mpick-unit-row{
-  padding-block:11px;
+  padding-block:12px;
 }
 
 .mpick-unit-guide-btn{
   position:relative;flex:none;width:42px;min-height:52px;
   display:inline-flex;align-items:center;justify-content:center;
   padding:0 8px 0 6px;border:0;background:transparent;
-  color:var(--mp-sub);text-decoration:none;cursor:pointer;
+  color:color-mix(in srgb,var(--mp-sub) 76%,transparent);text-decoration:none;cursor:pointer;
   touch-action:manipulation;user-select:none;-webkit-user-select:none;
   transition:color 110ms ease,background-color 110ms ease;
 }
 .mpick-unit-guide-btn svg{transition:transform 80ms ease}
 .mpick-unit-guide-btn::before{
-  content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;
-  background:var(--mp-divider);
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;
+  background:color-mix(in srgb,var(--mp-divider) 80%,transparent);
 }
 .mpick-unit-guide-btn:hover{
   color:var(--mp-accent);
@@ -1445,41 +1527,72 @@ html[data-theme="dark"] body:has(.guide-page){
 }
 .mpick-unit-guide-btn:is(:active,[data-pressed="1"]){
   color:var(--mp-accent);
-  background:color-mix(in srgb,var(--mp-accent) 16%,transparent);
+  background:color-mix(in srgb,var(--mp-accent) 15%,transparent);
   transition-duration:0ms;
 }
 .mpick-unit-guide-btn:is(:active,[data-pressed="1"]) svg{
   transform:scale(.9);
   transition-duration:0ms;
 }
-.mpick-unit-item.is-highlight .mpick-unit-guide-btn{color:var(--mp-accent)}
+.mpick-unit-item.is-highlight .mpick-unit-guide-btn{
+  color:var(--mp-accent);
+  background:transparent;
+}
+.mpick-unit-item.is-highlight .mpick-unit-guide-btn:hover{
+  background:color-mix(in srgb,var(--mp-accent) 8%,transparent);
+}
+.mpick-unit-item.is-highlight .mpick-unit-guide-btn::before{
+  opacity:0;
+}
 .mpick-unit-guide-btn:focus:not(:focus-visible){outline:none}
 .mpick-unit-guide-btn:focus-visible{outline:2px solid var(--mp-accent);outline-offset:-2px;z-index:1}
 
 .mpick-unit-idx{
   flex:none;width:32px;height:32px;border-radius:9px;
   display:inline-flex;align-items:center;justify-content:center;
-  font-size:12.5px;font-weight:600;letter-spacing:.01em;
-  background:var(--mp-surface);color:var(--mp-accent);
-  border:1.25px solid var(--mp-badge-border);
+  font-size:12px;font-weight:600;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+  background:var(--mp-accent-wash);
+  color:color-mix(in srgb,var(--mp-accent) 74%,var(--mp-sub));
+  border:1px solid var(--mp-badge-border);
 }
 .mpick-unit-row.is-done .mpick-unit-idx{
-  background:var(--mp-done-wash);color:var(--mp-done);border-color:color-mix(in srgb,var(--mp-done) 42%,transparent);
+  background:var(--mp-done-wash);color:var(--mp-done);border-color:color-mix(in srgb,var(--mp-done) 34%,transparent);
 }
 .mpick-unit-row.is-highlight .mpick-unit-idx{
-  background:color-mix(in srgb,var(--mp-surface) 72%,var(--mp-surface-hi));
-  color:var(--mp-accent);border-color:var(--mp-border-strong);
+  font-weight:700;
+  background:var(--mp-accent);
+  color:var(--mp-accent-ink);
+  border-color:var(--mp-accent);
+  box-shadow:0 2px 6px color-mix(in srgb,var(--mp-accent) 30%,transparent);
 }
 
 .mpick-unit-main{
-  flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;
+  flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;
 }
 .mpick-unit-name{
-  font-size:14.5px;font-weight:400;line-height:1.26;letter-spacing:-.005em;color:var(--mp-ink);
+  font-size:14.5px;font-weight:500;line-height:1.28;letter-spacing:-.005em;
+  color:color-mix(in srgb,var(--mp-ink) 74%,var(--mp-sub));
 }
-.mpick-unit-row.is-upcoming .mpick-unit-name{color:color-mix(in srgb,var(--mp-ink) 92%,var(--mp-sub))}
+.mpick-unit-row.is-upcoming .mpick-unit-name{
+  color:color-mix(in srgb,var(--mp-ink) 70%,var(--mp-sub));
+}
+.mpick-unit-row.is-highlight .mpick-unit-name{
+  font-weight:700;
+  color:var(--mp-ink-strong,var(--mp-ink));
+}
 .mpick-unit-here{
-  font-size:12.5px;font-weight:500;line-height:1.2;color:var(--mp-accent);
+  display:inline-flex;align-items:center;gap:5px;align-self:flex-start;
+  margin-top:1px;
+  font-size:10.5px;font-weight:800;line-height:1.2;letter-spacing:.085em;
+  text-transform:uppercase;
+  color:var(--mp-accent);
+}
+.mpick-unit-here::before{
+  content:"";
+  flex:none;width:6px;height:6px;border-radius:99px;
+  background:var(--mp-accent);
 }
 .mpick-unit-bar{
   display:block;height:4px;margin-top:3px;border-radius:99px;
@@ -5523,5 +5636,550 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
     -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.58) 66%,transparent 100%);
   }
 }
+
+/* ── Автономный биом джунглей (veterinary, BiomeBlockView): визуальный паритет с саванной ── */
+.jungle-world-backdrop,
+.jungle-world-top-vista{
+  display:none;
+}
+
+/* Непрерывная растрово-тайловая подложка лесной подстилки на мобильных (WebP с JPG фолбэком): без чёрных кадров на скролле */
+.jungle-scene[data-biome-block][data-biome="jungle"] .jungle-backdrop{
+  background-color:var(--jf-canopy-bg,#2b6b42);
+  background-image:
+    linear-gradient(90deg, rgba(16,46,28,.44) 0%, rgba(34,84,50,.12) 24%, rgba(124,196,104,.12) 50%, rgba(34,84,50,.12) 76%, rgba(16,46,28,.44) 100%),
+    var(--jf-ground-tile-fallback);
+  background-image:
+    linear-gradient(90deg, rgba(16,46,28,.44) 0%, rgba(34,84,50,.12) 24%, rgba(124,196,104,.12) 50%, rgba(34,84,50,.12) 76%, rgba(16,46,28,.44) 100%),
+    var(--jf-ground-tile-url);
+  background-repeat:repeat-y,repeat;
+  background-position:center top,left top;
+  background-size:100% 64px,280px 280px;
+}
+.jungle-corridor-band{
+  background-image:var(--jf-band-fallback);
+  background-image:var(--jf-band-img);
+}
+.jungle-compact-vista{
+  background-image:var(--jf-vista-fallback);
+  background-image:var(--jf-vista-img);
+}
+
+@media(min-width:481px){
+  html:has(.jungle-world-backdrop){background:#235536}
+  body:has(.jungle-world-backdrop){isolation:isolate;background:transparent}
+  .shell.is-path:has(.jungle-scene[data-biome-block][data-biome="jungle"]){
+    background:transparent;
+    box-shadow:none;
+    overflow:visible;
+  }
+  .shell.is-path:has(.jungle-scene[data-biome-block][data-biome="jungle"]) .jungle-scene[data-biome-block][data-biome="jungle"]{
+    background:transparent;
+    overflow:visible;
+  }
+  .shell.is-path:has(.jungle-scene[data-biome-block][data-biome="jungle"]) .jungle-backdrop{
+    background:none;
+    mask-image:none;
+    -webkit-mask-image:none;
+  }
+  .shell.is-path:has(.jungle-scene[data-biome-block][data-biome="jungle"]) .content.path-flush{
+    overflow:visible;
+  }
+  .jungle-world-backdrop{
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    overflow:hidden;
+    background:#235536;
+  }
+  .jungle-world-flanks{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+    opacity:1;
+    user-select:none;
+  }
+  .jungle-world-backdrop[data-zone-variant="jungle-deep"] .jungle-world-flanks{
+    filter:brightness(.88) saturate(1.06);
+  }
+  .jungle-world-backdrop[data-zone-variant="jungle-clearing"] .jungle-world-flanks{
+    filter:brightness(1.04) saturate(1.03);
+  }
+  .jungle-world-top-vista{
+    display:block;
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100vw;
+    height:clamp(260px,36vh,360px);
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+    mask-image:linear-gradient(180deg,#000 0%,#000 36%,rgba(0,0,0,.55) 64%,transparent 100%);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 36%,rgba(0,0,0,.55) 64%,transparent 100%);
+  }
+  .jungle-world-horizon{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 46%;
+    user-select:none;
+  }
+  .jungle-world-atmosphere{
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 30% 100% at 50% 50%, rgba(186,232,148,.16) 0%, rgba(114,176,104,.06) 58%, transparent 84%),
+      radial-gradient(ellipse 68% 42% at 14% 12%, rgba(232,248,184,.14) 0%, transparent 72%),
+      linear-gradient(180deg, transparent 0%, transparent 76%, rgba(12,38,22,.28) 100%);
+  }
+  .jungle-world-backdrop[data-zone-variant="jungle-deep"] .jungle-world-atmosphere{
+    background:
+      radial-gradient(ellipse 30% 100% at 50% 50%, rgba(24,66,41,.18) 0%, rgba(16,48,30,.12) 56%, rgba(10,32,18,.28) 92%),
+      linear-gradient(180deg, rgba(12,38,22,.22) 0%, transparent 28%, transparent 74%, rgba(10,32,18,.38) 100%);
+  }
+}
+
+/* Токены иллюстрированных каменных ступеней JungleNodeArt и читаемого UI джунглей */
+.jungle-scene[data-biome-block][data-biome="jungle"]{
+  --jn-ink:rgba(16,38,24,.76);
+  --jn-ink-bevel:rgba(10,28,18,.84);
+  --jn-ink-soft:rgba(16,42,26,.42);
+  --jn-clearing-halo:rgba(218,244,168,.30);
+  --jn-clearing-center:rgba(14,44,24,.34);
+  --jn-clearing-edge:rgba(14,44,24,.08);
+  --jn-shadow-ambient:rgba(10,32,18,.34);
+  --jn-shadow-contact:rgba(8,26,14,.52);
+  --jn-moss-collar:rgba(36,84,48,.58);
+  --jn-moss-lap:rgba(66,136,72,.82);
+  --jn-moss-tuft:#58ab58;
+  --jn-pebble:#7c8f88;
+  --jn-pebble-alt:#5c706a;
+  --jn-cobble:#889b92;
+  --jn-cobble-alt:#6c8078;
+  --jn-fern:#2f7d46;
+  --jn-fern-hi:#9be07a;
+  --jn-focus:#1f6f43;
+
+  --jn-face:#dfe9dd;
+  --jn-face-hi:#eef5ea;
+  --jn-hearth:#c8d8c6;
+  --jn-bevel:#6d8476;
+  --jn-rim-hi:rgba(255,255,248,.88);
+  --jn-text:#12291b;
+  --jn-glyph:#285438;
+
+  --jn-done-face:#cbe7c4;
+  --jn-done-face-hi:#e1f3da;
+  --jn-done-hearth:#a9d1a2;
+  --jn-done-bevel:#48784d;
+  --jn-done-rim-hi:rgba(246,255,238,.9);
+  --jn-done-text:#112e1a;
+  --jn-done-mark:#1f7a3f;
+
+  --jn-cur-face:#f3ce72;
+  --jn-cur-face-hi:#fce8aa;
+  --jn-cur-hearth:#dba33c;
+  --jn-cur-bevel:#8a5a18;
+  --jn-cur-rim-hi:rgba(255,253,240,.94);
+  --jn-cur-rim:rgba(245,176,46,.96);
+  --jn-cur-glow:rgba(232,200,82,.38);
+  --jn-cur-text:#241806;
+
+  --jn-locked-face:#aebdb5;
+  --jn-locked-face-hi:#bac8c1;
+  --jn-locked-hearth:#99aaa1;
+  --jn-locked-bevel:#5e7168;
+  --jn-locked-rim-hi:rgba(240,248,242,.38);
+  --jn-locked-text:#2d4036;
+
+  --jn-shrine-face:#e5d29c;
+  --jn-shrine-face-hi:#f4e6b8;
+  --jn-shrine-bevel:#7d6b38;
+  --jn-shrine-text:#241c09;
+
+  --jn-pop-bg:#f4faf3;
+  --jn-pop-bg-bot:#e5f1e4;
+  --jn-pop-border:rgba(36,92,56,.42);
+  --jn-pop-ink:#12281a;
+  --jn-pop-sub:#385b44;
+  --jn-pop-shadow:rgba(10,34,18,.28);
+  --jn-pop-cta-bg:#1f6f43;
+  --jn-pop-cta-bd:#134a2c;
+  --jn-pop-cta-ink:#f7fff8;
+}
+
+.jungle-scene[data-biome-block][data-biome="jungle"] .path{
+  gap:76px;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] > .unit .path{
+  padding-top:20px;
+  padding-bottom:54px;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] > .unit:first-of-type .path{
+  padding-top:calc(160px + env(safe-area-inset-top));
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] > .unit:last-of-type .path{
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.cur{
+  margin-top:42px;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] > .unit:first-of-type .path > .nodebox.cur:first-of-type{
+  margin-top:0;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox::after{
+  width:94px;
+  height:50px;
+  transform:translate(-50%,-24%);
+  background:radial-gradient(closest-side,var(--jn-clearing-center) 0%,var(--jn-clearing-edge) 68%,transparent 100%);
+  box-shadow:none;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.cur::before,
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.has-bolus::before{
+  inset:-11px -11px -13px;
+  background:radial-gradient(closest-side,var(--jn-cur-glow) 0%,transparent 74%);
+  animation:none;
+  opacity:.92;
+}
+
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle,
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle.todo,
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle.done,
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle.cur,
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle.locked,
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle.review{
+  width:76px;
+  height:64px;
+  margin-top:-2px;
+  padding:0;
+  border:0;
+  border-radius:50%/46%;
+  background:transparent;
+  box-shadow:none;
+  color:var(--jn-text);
+  filter:none;
+  cursor:pointer;
+  overflow:visible;
+  transition:transform 150ms cubic-bezier(.22,.61,.36,1);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox:not(.cur) > .node.todo.is-jungle,
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.todo.locked.is-jungle,
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.locked.is-jungle,
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.review.locked.is-jungle{
+  filter:none;
+  opacity:1;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle:is(:active,[data-pressed="1"]){
+  transform:none;
+  box-shadow:none;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle:focus-visible{
+  outline:3px solid var(--jn-focus);
+  outline-offset:3px;
+}
+
+.jn-marker{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:76px;
+  height:64px;
+  pointer-events:none;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle .jn-marker-svg{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:96px;
+  height:84px;
+  transform:translate(-50%,-48%);
+  overflow:visible;
+  opacity:1;
+  pointer-events:none;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle.locked .jn-face-glyph svg{
+  width:11px;
+  height:11px;
+  opacity:1;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle.locked .jn-face-trophy svg{
+  width:21px;
+  height:21px;
+  opacity:1;
+}
+.jn-clearing-halo{fill:var(--jn-clearing-halo)}
+.jn-shadow-ambient{fill:var(--jn-shadow-ambient)}
+.jn-shadow-contact{fill:var(--jn-shadow-contact)}
+.jn-moss-collar{fill:var(--jn-moss-collar);stroke:none}
+.jn-moss-lap{fill:var(--jn-moss-lap);stroke:none}
+.jn-moss-tuft{fill:var(--jn-moss-tuft);stroke:var(--jn-ink-soft);stroke-width:.85;stroke-linejoin:round}
+.jn-pebble{fill:var(--jn-pebble);stroke:var(--jn-ink);stroke-width:.95}
+.jn-pebble-alt{fill:var(--jn-pebble-alt);stroke:var(--jn-ink);stroke-width:.9}
+.jn-cobble{fill:var(--jn-cobble);stroke:var(--jn-ink);stroke-width:1.05}
+.jn-cobble-alt{fill:var(--jn-cobble-alt);stroke:var(--jn-ink);stroke-width:1.05}
+.jn-fern-blade{fill:none;stroke:var(--jn-fern);stroke-width:1.5;stroke-linecap:round}
+.jn-fern-blade-hi{fill:none;stroke:var(--jn-fern-hi);stroke-width:1.25;stroke-linecap:round}
+.jn-lock-clasp{fill:none;stroke:var(--jn-ink-soft);stroke-width:2;stroke-linecap:round}
+
+.jn-stone-body,
+.jn-cur-rim,
+.jn-face-content{
+  transition:transform 150ms cubic-bezier(.22,.61,.36,1),opacity 150ms ease;
+}
+.jn-stone-bevel{fill:var(--jn-bevel);stroke:var(--jn-ink-bevel);stroke-width:1.25;stroke-linejoin:round}
+.jn-bevel-crease{fill:none;stroke:var(--jn-ink-soft);stroke-width:1;stroke-linecap:round}
+.jn-stone-face{fill:var(--jn-face);stroke:var(--jn-ink);stroke-width:1.2;stroke-linejoin:round}
+.jn-stone-face-hi{fill:var(--jn-face-hi)}
+.jn-hearth-ring{fill:var(--jn-hearth);stroke:var(--jn-ink-soft);stroke-width:1}
+.jn-inner-groove{fill:none;stroke:var(--jn-ink-soft);stroke-width:1.05;stroke-linejoin:round}
+.jn-rim-hi{fill:none;stroke:var(--jn-rim-hi);stroke-width:1.75;stroke-linecap:round}
+.jn-notch-mark{fill:none;stroke:var(--jn-ink-bevel);stroke-width:1.15;stroke-linecap:round}
+.jn-cur-rim{fill:none;stroke:var(--jn-cur-rim);stroke-width:1.9;opacity:.96}
+
+.jn-face-content{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:56px;
+  height:42px;
+  margin-top:-7px;
+  color:var(--jn-text);
+}
+.jn-marker[data-variant="shrine"] .jn-face-content{
+  margin-top:-9px;
+}
+.jn-face-lesson{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+}
+.jn-face-glyph{
+  display:inline-flex;
+  align-items:center;
+  color:var(--jn-glyph);
+  transform:translateY(-0.5px);
+}
+.jn-done-inlay{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--jn-done-mark);
+  transform:translateY(-0.5px);
+}
+.jn-done-inlay.is-review{
+  margin-left:1px;
+  transform:translateY(1px);
+}
+.jn-face-num{
+  font-size:19px;
+  font-weight:900;
+  line-height:1;
+  letter-spacing:-0.02em;
+}
+.jn-face-trophy{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  color:var(--jn-text);
+}
+
+.jn-marker[data-state="done"]{
+  --jn-face:var(--jn-done-face);
+  --jn-face-hi:var(--jn-done-face-hi);
+  --jn-hearth:var(--jn-done-hearth);
+  --jn-bevel:var(--jn-done-bevel);
+  --jn-rim-hi:var(--jn-done-rim-hi);
+  --jn-text:var(--jn-done-text);
+  --jn-glyph:color-mix(in srgb,var(--jn-done-text) 68%,transparent);
+}
+.jn-marker[data-state="current"]{
+  --jn-face:var(--jn-cur-face);
+  --jn-face-hi:var(--jn-cur-face-hi);
+  --jn-hearth:var(--jn-cur-hearth);
+  --jn-bevel:var(--jn-cur-bevel);
+  --jn-rim-hi:var(--jn-cur-rim-hi);
+  --jn-text:var(--jn-cur-text);
+  --jn-glyph:color-mix(in srgb,var(--jn-cur-text) 78%,transparent);
+}
+.jn-marker[data-state="current"] .jn-stone-body,
+.jn-marker[data-state="current"] .jn-cur-rim,
+.jn-marker[data-state="current"] .jn-face-content{
+  transform:translateY(-2px);
+}
+.jn-marker[data-state="locked"]{
+  --jn-face:var(--jn-locked-face);
+  --jn-face-hi:var(--jn-locked-face-hi);
+  --jn-hearth:var(--jn-locked-hearth);
+  --jn-bevel:var(--jn-locked-bevel);
+  --jn-rim-hi:var(--jn-locked-rim-hi);
+  --jn-text:var(--jn-locked-text);
+  --jn-glyph:color-mix(in srgb,var(--jn-locked-text) 66%,transparent);
+}
+.jn-marker[data-state="locked"] .jn-stone-body{
+  transform:translateY(1px);
+}
+.jn-marker[data-state="locked"] .jn-cobble,
+.jn-marker[data-state="locked"] .jn-cobble-alt{
+  fill:var(--jn-locked-hearth);
+}
+.jn-marker[data-variant="shrine"]:not([data-state="locked"]){
+  --jn-face:var(--jn-shrine-face);
+  --jn-face-hi:var(--jn-shrine-face-hi);
+  --jn-bevel:var(--jn-shrine-bevel);
+  --jn-text:var(--jn-shrine-text);
+}
+
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox:not(.open) > .node.is-jungle:not(.locked):hover .jn-stone-body,
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox:not(.open) > .node.is-jungle:not(.locked):hover .jn-cur-rim,
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox:not(.open) > .node.is-jungle:not(.locked):hover .jn-face-content{
+  transform:translateY(-3px);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox:not(.open) > .node.is-jungle:not(.locked):hover .jn-stone-face{
+  fill:var(--jn-face-hi);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle:not(.locked):is(:active,[data-pressed="1"]) .jn-stone-body,
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle:not(.locked):is(:active,[data-pressed="1"]) .jn-cur-rim,
+.jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle:not(.locked):is(:active,[data-pressed="1"]) .jn-face-content{
+  transform:translateY(2px);
+  transition-duration:0ms;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.open > .node.is-jungle .jn-stone-body,
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.open > .node.is-jungle .jn-cur-rim,
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.open > .node.is-jungle .jn-face-content{
+  transform:translateY(1px);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.open > .node.is-jungle .jn-stone-face{
+  stroke:var(--jn-focus);
+  stroke-width:1.9;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.has-bolus > .node.is-jungle{
+  box-shadow:none;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.has-bolus > .node.is-jungle svg{
+  opacity:1;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.has-bolus > .node.is-jungle .jn-face-content{
+  opacity:0;
+}
+
+.jungle-scene[data-biome-block][data-biome="jungle"] .node-stars{
+  bottom:-9px;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .node-tag{
+  top:calc(100% + 6px);
+  background:rgba(247,252,246,.96);
+  border-color:rgba(36,92,56,.44);
+  color:var(--jn-pop-ink);
+  box-shadow:0 5px 14px rgba(10,34,18,.22);
+  transition:opacity .15s;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox[data-has-stars="1"] > .node-tag{
+  top:calc(100% + 17px);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.has-bolus > .node-tag{
+  top:calc(100% + 12px);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .node-tag.cur{
+  border-color:rgba(176,120,24,.64);
+  background:#fdfbf0;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .node-tag.done{
+  border-color:rgba(44,126,70,.56);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .node-tag.locked{
+  opacity:.92;
+  background:rgba(239,246,240,.94);
+  border-color:rgba(68,98,80,.42);
+  color:#253d2e;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .bubble{
+  bottom:calc(100% + 10px);
+  padding:6px 14px;
+  border-width:1.5px;
+  border-bottom-width:3px;
+  border-radius:12px;
+  background:#f7fcf4;
+  border-color:rgba(34,104,58,.56);
+  color:#175231;
+  font-size:13px;
+  letter-spacing:.07em;
+  box-shadow:0 6px 16px rgba(10,34,18,.24);
+  animation:none !important;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .bubble:after{
+  bottom:-7px;
+  width:11px;
+  height:11px;
+  background:#f7fcf4;
+  border-right:2px solid rgba(34,104,58,.56);
+  border-bottom:2px solid rgba(34,104,58,.56);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .path-end p{
+  background:rgba(247,252,246,.9);
+  border:1px solid rgba(36,92,56,.36);
+  color:var(--jn-pop-ink);
+  box-shadow:0 4px 14px rgba(10,34,18,.2);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .pop{
+  background:linear-gradient(180deg,var(--jn-pop-bg) 0%,var(--jn-pop-bg-bot) 100%);
+  color:var(--jn-pop-ink);
+  border:1.5px solid var(--jn-pop-border);
+  border-bottom-width:3px;
+  box-shadow:0 16px 34px var(--jn-pop-shadow),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .pop:before{
+  top:-8px;
+  background:var(--jn-pop-bg);
+  border-top:1.5px solid var(--jn-pop-border);
+  border-left:1.5px solid var(--jn-pop-border);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .pop h3{
+  color:var(--jn-pop-ink);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .pop .sub{
+  color:var(--jn-pop-sub);
+  opacity:1;
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .pop .btn{
+  background:var(--jn-pop-cta-bg);
+  color:var(--jn-pop-cta-ink);
+  border-bottom-color:var(--jn-pop-cta-bd);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .pop .btn:hover{
+  filter:brightness(1.06);
+}
+.jungle-scene[data-biome-block][data-biome="jungle"] .pop .btn:focus-visible{
+  outline:3px solid var(--jn-focus);
+  outline-offset:2px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .jungle-scene[data-biome-block][data-biome="jungle"] .node.is-jungle,
+  .jungle-scene[data-biome-block][data-biome="jungle"] .jn-stone-body,
+  .jungle-scene[data-biome-block][data-biome="jungle"] .jn-cur-rim,
+  .jungle-scene[data-biome-block][data-biome="jungle"] .jn-face-content{
+    transition:none !important;
+  }
+  .jungle-scene[data-biome-block][data-biome="jungle"] .nodebox:not(.open) > .node.is-jungle:not(.locked):hover .jn-stone-body,
+  .jungle-scene[data-biome-block][data-biome="jungle"] .nodebox:not(.open) > .node.is-jungle:not(.locked):hover .jn-cur-rim,
+  .jungle-scene[data-biome-block][data-biome="jungle"] .nodebox:not(.open) > .node.is-jungle:not(.locked):hover .jn-face-content{
+    transform:none;
+  }
+}
+
 
 
