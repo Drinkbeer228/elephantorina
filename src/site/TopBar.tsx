@@ -1,7 +1,7 @@
 import { useT } from './i18n';
 import { IconMoon, IconSettings, IconSoundOff, IconSoundOn, IconSun } from './icons';
 import { href, type Route } from './logic';
-import { setSoundEnabled, useSoundEnabled } from './sound';
+import { playUiSound, setSoundEnabled, useSoundEnabled } from './sound';
 import { setTheme, useTheme } from './theme';
 
 export function SoundButton() {
@@ -11,7 +11,12 @@ export function SoundButton() {
     <button
       type="button"
       className={`chip soundbtn${soundOn ? ' on' : ''}`}
-      onClick={() => setSoundEnabled(!soundOn)}
+      data-no-ui-sound="1"
+      onClick={(e) => {
+        const next = !soundOn;
+        setSoundEnabled(next);
+        if (next && e.nativeEvent.isTrusted) playUiSound('button', e.currentTarget);
+      }}
       aria-label={soundOn ? t('sound.on') : t('sound.off')}
       aria-pressed={soundOn}
       title={soundOn ? t('sound.on') : t('sound.off')}

@@ -53,21 +53,26 @@ function Articles() {
   const groups = m.courses.map((c) => ({ slug: c.slug, list: articles.filter((a) => a.course === c.slug).sort((a, b) => (a.sec?.n ?? 0) - (b.sec?.n ?? 0)) })).filter((g) => g.list.length);
   return (
     <Page title={t('lib.title')} hideTitleOn="all">
-      <LibTabs active="articles" />
-      <p className="mut">{t('lib.intro')}</p>
-      {groups.map((g) => {
-        const cm = meta(g.slug);
-        const ru = lang !== 'ru' && !cm.translated;
-        return (
-          <details key={g.slug} className="libgroup">
-            <summary><span {...(ru ? { lang: 'ru' } : {})}>{cm.text.title}</span><span className="mut small tabnum">{g.list.length}</span></summary>
-            {g.list.map((a) => (
-              <a key={a.id} className="libitem" href={href.book(a.id)}><span lang={a.titleLang}>{a.title}</span><span aria-hidden="true">›</span></a>
-            ))}
-          </details>
-        );
-      })}
-      <p className="center"><a className="small" href={href.allSources}>{t('lib.allSources', { n: m.sources.length })}</a></p>
+      <div className="archive-page">
+        <header className="archive-head" aria-hidden="true">
+          <span className="archive-head-title">{t('lib.title')}</span>
+        </header>
+        <LibTabs active="articles" />
+        <p className="archive-intro">{t('lib.intro')}</p>
+        {groups.map((g) => {
+          const cm = meta(g.slug);
+          const ru = lang !== 'ru' && !cm.translated;
+          return (
+            <details key={g.slug} className="libgroup">
+              <summary><span {...(ru ? { lang: 'ru' } : {})}>{cm.text.title}</span><span className="libgroup-count tabnum">{g.list.length}</span></summary>
+              {g.list.map((a) => (
+                <a key={a.id} className="libitem" href={href.book(a.id)}><span lang={a.titleLang}>{a.title}</span><span className="libitem-chev" aria-hidden="true">›</span></a>
+              ))}
+            </details>
+          );
+        })}
+        <p className="center archive-foot-link"><a className="small" href={href.allSources}>{t('lib.allSources', { n: m.sources.length })}</a></p>
+      </div>
     </Page>
   );
 }
@@ -141,14 +146,22 @@ export function Glossary() {
   const sources = new Map((man.state === 'ready' ? man.value.sources : []).map((s) => [s.id, s]));
   return (
     <Page title={t('glossary.title')} hideTitleOn="all">
-      <LibTabs active="glossary" />
-      <input className="search" type="search" placeholder={t('glossary.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('glossary.search')} />
-      <p className="small mut">{t('glossary.count', { n: view.length })}</p>
-      <div className="cards-grid">
-        {view.map(({ e, term, definition, tr, tstatus }) => (
-          <div key={e.id} className="term" {...(lang !== 'ru' && !tr ? { lang: 'ru' } : {})}><div className="row tight"><b>{term}</b> <StatusBadge status={e.status} small />{tr && tstatus && <TransBadge status={tstatus} small />}</div><div>{definition}</div>
-            <div className="small mut" lang={undefined}>{e.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div></div>
-        ))}
+      <div className="archive-page">
+        <header className="archive-head" aria-hidden="true">
+          <span className="archive-head-title">{t('glossary.title')}</span>
+        </header>
+        <LibTabs active="glossary" />
+        <input className="search" type="search" placeholder={t('glossary.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('glossary.search')} />
+        <p className="small mut archive-count">{t('glossary.count', { n: view.length })}</p>
+        <div className="cards-grid">
+          {view.map(({ e, term, definition, tr, tstatus }) => (
+            <div key={e.id} className="term" {...(lang !== 'ru' && !tr ? { lang: 'ru' } : {})}>
+              <div className="row tight"><b>{term}</b> <StatusBadge status={e.status} small />{tr && tstatus && <TransBadge status={tstatus} small />}</div>
+              <div className="term-def">{definition}</div>
+              <div className="small mut term-sources" lang={undefined}>{e.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div>
+            </div>
+          ))}
+        </div>
       </div>
     </Page>
   );

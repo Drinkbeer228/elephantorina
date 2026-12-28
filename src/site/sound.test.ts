@@ -1,0 +1,385 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  SOUND_KEY,
+  UI_SOUND_COOLDOWN_MS,
+  UI_SOUND_DEDUP_MS,
+  installUiClickSounds,
+  isSoundEnabled,
+  playBad,
+  playFinish,
+  playFlip,
+  playOk,
+  playTap,
+  playUiSound,
+  readSoundSetting,
+  resetSoundStateForTests,
+  resolveSoundEnabledFromValue,
+  resolveUiClickSoundKind,
+  setSoundEnabled,
+  shouldPlayUiSound,
+  writeSoundSetting,
+  type SoundStorageLike,
+  type UiClickElementLike,
+  type UiSoundKind,
+} from './sound';
+
+function makeMemoryStorage(initial?: Record<string, string>): SoundStorageLike & { data: Map<string, string> } {
+  const data = new Map<string, string>(Object.entries(initial ?? {}));
+  return {
+    data,
+    getItem: (key) => (data.has(key) ? data.get(key)! : null),
+    setItem: (key, value) => {
+      data.set(key, value);
+    },
+  };
+}
+
+function makeEl(opts: {
+  selectorHits?: Record<string, UiClickElementLike | null>;
+  matches?: string[];
+  classes?: string[];
+  attrs?: Record<string, string>;
+  disabled?: boolean;
+}): UiClickElementLike {
+  const classSet = new Set(opts.classes ?? []);
+  const matchSet = new Set(opts.matches ?? []);
+  const el: UiClickElementLike = {
+    disabled: opts.disabled,
+    matches: (sel) => matchSet.has(sel),
+    hasAttribute: (name) => Boolean(opts.attrs && name in opts.attrs),
+    getAttribute: (name) => (opts.attrs && name in opts.attrs ? opts.attrs[name]! : null),
+    classList: { contains: (cls) => classSet.has(cls) },
+    closest: (sel) => {
+      if (opts.selectorHits && sel in opts.selectorHits) return opts.selectorHits[sel]!;
+      return null;
+    },
+  };
+  return el;
+}
+
+interface RecordedNode {
+  kind: 'osc' | 'noise';
+  startedAt: number;
+  stoppedAt: number;
+  peakGain: number;
+}
+
+function createFakeAudioContextClass(records: RecordedNode[], onConstruct?: () => void) {
+  return class FakeAudioContext {
+    state: AudioContextState = 'suspended';
+    currentTime = 1.0;
+    sampleRate = 44100;
+    destination = {};
+    resumed = false;
+
+    constructor() {
+      onConstruct?.();
+    }
+
+    resume() {
+      this.resumed = true;
+      this.state = 'running';
+      return Promise.resolve();
+    }
+
+    createBuffer(_ch: number, len: number, _rate: number) {
+      const arr = new Float32Array(len);
+      return { getChannelData: () => arr };
+    }
+
+    createGain() {
+      const node = { peak: 0 };
+      return {
+        gain: {
+          setValueAtTime: (v: number) => {
+            if (v > node.peak) node.peak = v;
+          },
+          linearRampToValueAtTime: (v: number) => {
+            if (v > node.peak) node.peak = v;
+          },
+          exponentialRampToValueAtTime: (v: number) => {
+            if (v > node.peak) node.peak = v;
+          },
+        },
+        connect: () => {},
+        __node: node,
+      };
+    }
+
+    createBiquadFilter() {
+      return {
+        type: 'bandpass',
+        frequency: { setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} },
+        Q: { setValueAtTime: () => {} },
+        connect: () => {},
+      };
+    }
+
+    createOscillator() {
+      let peakGain = 0;
+      let startedAt = 0;
+      return {
+        type: 'sine',
+        frequency: { setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} },
+        connect: (target: { __node?: { peak: number } }) => {
+          if (target?.__node) {
+            Object.defineProperty(this, '_lastGainNode', { value: target.__node, configurable: true });
+          }
+          void peakGain;
+        },
+        start: (t: number) => {
+          startedAt = t;
+        },
+        stop: (t: number) => {
+          const g = (this as unknown as { _lastGainNode?: { peak: number } })._lastGainNode?.peak ?? 0;
+          records.push({ kind: 'osc', startedAt, stoppedAt: t, peakGain: g });
+        },
+      };
+    }
+
+    createBufferSource() {
+      let startedAt = 0;
+      let gainRef: { peak: number } | undefined;
+      return {
+        buffer: null,
+        connect: () => ({
+          connect: (target: { __node?: { peak: number } }) => {
+            gainRef = target?.__node;
+          },
+        }),
+        start: (t: number) => {
+          startedAt = t;
+        },
+        stop: (t: number) => {
+          records.push({ kind: 'noise', startedAt, stoppedAt: t, peakGain: gainRef?.peak ?? 0 });
+        },
+      };
+    }
+  };
+}
+
+test('resolveSoundEnabledFromValue and storage helpers persist slonolingo.sound and survive storage errors', () => {
+  assert.equal(SOUND_KEY, 'slonolingo.sound');
+  assert.equal(resolveSoundEnabledFromValue(null), true);
+  assert.equal(resolveSoundEnabledFromValue(undefined), true);
+  assert.equal(resolveSoundEnabledFromValue('1'), true);
+  assert.equal(resolveSoundEnabledFromValue('0'), false);
+  assert.equal(resolveSoundEnabledFromValue('other'), true);
+
+  const mem = makeMemoryStorage();
+  assert.equal(readSoundSetting(mem), true);
+  writeSoundSetting(false, mem);
+  assert.equal(mem.data.get(SOUND_KEY), '0');
+  assert.equal(readSoundSetting(mem), false);
+  writeSoundSetting(true, mem);
+  assert.equal(mem.data.get(SOUND_KEY), '1');
+  assert.equal(readSoundSetting(mem), true);
+
+  const broken: SoundStorageLike = {
+    getItem: () => {
+      throw new Error('blocked');
+    },
+    setItem: () => {
+      throw new Error('quota');
+    },
+  };
+  assert.equal(readSoundSetting(broken), true);
+  assert.doesNotThrow(() => writeSoundSetting(false, broken));
+});
+
+test('setSoundEnabled updates mute state and persists to global localStorage when available', () => {
+  const prevStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const mem = makeMemoryStorage();
+  Object.defineProperty(globalThis, 'localStorage', { value: mem, configurable: true });
+  try {
+    resetSoundStateForTests({ enabled: true });
+    assert.equal(isSoundEnabled(), true);
+    setSoundEnabled(false);
+    assert.equal(isSoundEnabled(), false);
+    assert.equal(mem.data.get(SOUND_KEY), '0');
+    setSoundEnabled(true);
+    assert.equal(isSoundEnabled(), true);
+    assert.equal(mem.data.get(SOUND_KEY), '1');
+  } finally {
+    if (prevStorage) Object.defineProperty(globalThis, 'localStorage', prevStorage);
+    else delete (globalThis as { localStorage?: unknown }).localStorage;
+    resetSoundStateForTests({ enabled: true });
+  }
+});
+
+test('shouldPlayUiSound enforces mute, global cooldown, and same-target dedup', () => {
+  assert.equal(shouldPlayUiSound({ enabled: false, nowMs: 1000, lastAnyMs: -Infinity }), false);
+  assert.equal(shouldPlayUiSound({ enabled: true, nowMs: 1000, lastAnyMs: -Infinity }), true);
+  assert.equal(shouldPlayUiSound({ enabled: true, nowMs: 1000, lastAnyMs: 1000 - UI_SOUND_COOLDOWN_MS + 1 }), false);
+  assert.equal(shouldPlayUiSound({ enabled: true, nowMs: 1000, lastAnyMs: 1000 - UI_SOUND_COOLDOWN_MS }), true);
+
+  // Повторный клик по той же кнопке блокируется до истечения UI_SOUND_DEDUP_MS
+  assert.equal(
+    shouldPlayUiSound({
+      enabled: true,
+      nowMs: 1000,
+      lastAnyMs: 900,
+      lastTargetMs: 1000 - UI_SOUND_DEDUP_MS + 5,
+      sameTarget: true,
+    }),
+    false,
+  );
+  assert.equal(
+    shouldPlayUiSound({
+      enabled: true,
+      nowMs: 1000,
+      lastAnyMs: 900,
+      lastTargetMs: 1000 - UI_SOUND_DEDUP_MS,
+      sameTarget: true,
+    }),
+    true,
+  );
+  // Другой элемент после глобального cooldown проходит
+  assert.equal(
+    shouldPlayUiSound({
+      enabled: true,
+      nowMs: 1000,
+      lastAnyMs: 1000 - UI_SOUND_COOLDOWN_MS - 1,
+      lastTargetMs: 990,
+      sameTarget: false,
+    }),
+    true,
+  );
+});
+
+test('resolveUiClickSoundKind classifies buttons, tabs, plaques, and Sheet close while skipping invalid targets', () => {
+  const mkClick = (btn: UiClickElementLike) =>
+    makeEl({ selectorHits: { 'button, a[href], summary, [role="button"], [role="tab"]': btn } });
+
+  assert.equal(resolveUiClickSoundKind(mkClick(makeEl({}))), 'button');
+  assert.equal(resolveUiClickSoundKind(mkClick(makeEl({ classes: ['notes-close'] }))), 'close');
+  assert.equal(
+    resolveUiClickSoundKind(mkClick(makeEl({ selectorHits: { '.tabbar': makeEl({}) } }))),
+    'tab',
+  );
+  assert.equal(resolveUiClickSoundKind(mkClick(makeEl({ matches: ['[role="tab"]'] }))), 'tab');
+  assert.equal(resolveUiClickSoundKind(mkClick(makeEl({ classes: ['is-plaque-btn'] }))), 'plaque');
+  assert.equal(
+    resolveUiClickSoundKind(mkClick(makeEl({ selectorHits: { '.nodebox.is-plaque': makeEl({}) } }))),
+    'plaque',
+  );
+
+  // Игнорируем disabled, locked, mute-кнопку и data-no-ui-sound
+  assert.equal(resolveUiClickSoundKind(mkClick(makeEl({ disabled: true }))), null);
+  assert.equal(resolveUiClickSoundKind(mkClick(makeEl({ attrs: { 'aria-disabled': 'true' } }))), null);
+  assert.equal(resolveUiClickSoundKind(mkClick(makeEl({ classes: ['locked'] }))), null);
+  assert.equal(resolveUiClickSoundKind(mkClick(makeEl({ classes: ['locked-btn'] }))), null);
+  assert.equal(resolveUiClickSoundKind(mkClick(makeEl({ attrs: { 'data-sound-toggle': 'off' } }))), null);
+  assert.equal(resolveUiClickSoundKind(mkClick(makeEl({ attrs: { 'data-no-ui-sound': '1' } }))), null);
+
+  // Внутри урока обычные кнопки молчат, но закрытие Sheet (.notes-close) звучит
+  assert.equal(
+    resolveUiClickSoundKind(mkClick(makeEl({ selectorHits: { '.lessonview': makeEl({}) } }))),
+    null,
+  );
+  assert.equal(
+    resolveUiClickSoundKind(
+      mkClick(makeEl({ classes: ['notes-close'], selectorHits: { '.lessonview': makeEl({}) } })),
+    ),
+    'close',
+  );
+  assert.equal(resolveUiClickSoundKind(null), null);
+});
+
+test('all audio helpers safely no-op without AudioContext or when constructor throws', () => {
+  const prevWin = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  try {
+    // Без window / AudioContext
+    delete (globalThis as { window?: unknown }).window;
+    resetSoundStateForTests({ enabled: true });
+    assert.equal(playUiSound('button'), false);
+    assert.doesNotThrow(() => {
+      playTap();
+      playFlip();
+      playOk();
+      playBad();
+      playFinish(true);
+      const cleanup = installUiClickSounds();
+      cleanup();
+    });
+
+    // AudioContext выбрасывает ошибку в конструкторе
+    Object.defineProperty(globalThis, 'window', {
+      value: {
+        AudioContext: class BrokenAudioContext {
+          constructor() {
+            throw new Error('audio blocked');
+          }
+        },
+      },
+      configurable: true,
+    });
+    resetSoundStateForTests({ enabled: true });
+    assert.equal(playUiSound('plaque'), false);
+    assert.doesNotThrow(() => playTap());
+  } finally {
+    if (prevWin) Object.defineProperty(globalThis, 'window', prevWin);
+    else delete (globalThis as { window?: unknown }).window;
+    resetSoundStateForTests({ enabled: true });
+  }
+});
+
+test('playUiSound respects mute, unlocks lazily, synthesizes short low-volume sounds, and throttles bursts', () => {
+  const prevWin = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const prevPerf = Object.getOwnPropertyDescriptor(globalThis, 'performance');
+  let now = 1000;
+  let constructed = 0;
+  const records: RecordedNode[] = [];
+
+  Object.defineProperty(globalThis, 'performance', { value: { now: () => now }, configurable: true });
+  Object.defineProperty(globalThis, 'window', {
+    value: {
+      AudioContext: createFakeAudioContextClass(records, () => {
+        constructed += 1;
+      }),
+    },
+    configurable: true,
+  });
+
+  try {
+    // В состоянии mute AudioContext вообще не создаётся
+    resetSoundStateForTests({ enabled: false });
+    assert.equal(playUiSound('button'), false);
+    assert.equal(constructed, 0);
+
+    // При первом клике со звуком AudioContext создаётся один раз и переиспользуется
+    resetSoundStateForTests({ enabled: true });
+    const kinds: UiSoundKind[] = ['button', 'tab', 'plaque', 'close'];
+    for (const kind of kinds) {
+      records.length = 0;
+      const ok = playUiSound(kind);
+      assert.equal(ok, true, `${kind} should play`);
+      assert.ok(records.length >= 1, `${kind} should schedule nodes`);
+      for (const r of records) {
+        const durMs = (r.stoppedAt - r.startedAt) * 1000;
+        assert.ok(durMs >= 20 && durMs <= 75, `${kind} ${r.kind} dur=${durMs.toFixed(1)}ms should be short`);
+        assert.ok(r.peakGain <= 0.055, `${kind} peakGain=${r.peakGain} should be subtle`);
+      }
+      now += UI_SOUND_COOLDOWN_MS + 10;
+    }
+    assert.equal(constructed, 1);
+
+    // Быстрый повторный клик внутри cooldown подавляется
+    const btnObj = {};
+    assert.equal(playUiSound('button', btnObj), true);
+    now += 15;
+    assert.equal(playUiSound('button', btnObj), false);
+    now += UI_SOUND_COOLDOWN_MS + 5;
+    // По той же кнопке всё ещё работает дедуп (UI_SOUND_DEDUP_MS)
+    assert.equal(playUiSound('button', btnObj), false);
+    now += UI_SOUND_DEDUP_MS;
+    assert.equal(playUiSound('button', btnObj), true);
+  } finally {
+    if (prevWin) Object.defineProperty(globalThis, 'window', prevWin);
+    else delete (globalThis as { window?: unknown }).window;
+    if (prevPerf) Object.defineProperty(globalThis, 'performance', prevPerf);
+    else delete (globalThis as { performance?: unknown }).performance;
+    resetSoundStateForTests({ enabled: true });
+  }
+});

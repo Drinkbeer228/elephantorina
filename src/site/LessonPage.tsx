@@ -14,7 +14,7 @@ import { getProgress, updateProgress, useProgress } from './state';
 import { completeLesson, completeReviewSession, dayKey, dueForReview, recordAnswer, visitLesson } from './store';
 import { dedupeSources, ErrorBox, Loading, Page, Ru, sourceBibLabel, SourceLink, StatusBadge, TransBadge } from './ui';
 import { Confetti, StarBurst } from './fx';
-import { IconCheck, IconCross, IconNotes, Mascot, Stars5 } from './icons';
+import { IconCheck, IconCross, IconNotes, Mascot } from './icons';
 import { computeNewlyUnlockedNodeIds, enqueueUnlockedNodes } from './nodeUnlock';
 
 interface Opt { text: string; correct: boolean; note?: string | null }
@@ -326,7 +326,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
           {total > 0 && (
             <div className="endstats">
               <div className={`es pct${wrong ? '' : ' full'}`}><b>{t('end.scorePct')}</b><span className="tabnum">{pct}%</span></div>
-              <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span><Stars5 value={(ok / total) * 5} size={18} /></span></div>
+              <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span className="tabnum">{ok}/{total}</span></div>
             </div>
           )}
           {total > 0 ? <p>{t('end.result', { ok, total })} {wrong && !demo ? t('end.mistakes') : wrong ? '' : t('end.clean')}</p> : <p>{t('end.read')}</p>}
@@ -975,7 +975,7 @@ function ReviewRunner({
           <h1>{perfect ? t('review.endPerfect') : t('review.endTitle')}</h1>
           <div className="endstats">
             <div className={`es pct${wrong ? '' : ' full'}`}><b>{t('end.scorePct')}</b><span className="tabnum">{pct}%</span></div>
-            <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span><Stars5 value={(ok / Math.max(1, results.length)) * 5} size={18} /></span></div>
+            <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span className="tabnum">{ok}/{results.length}</span></div>
           </div>
           <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p>
         </div>

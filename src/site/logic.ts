@@ -4,8 +4,8 @@ import type { Exercise, Term } from '../content-model/types';
 export const REVIEW_PREFIX = 'review:';
 
 /**
- * Все опубликованные уроки курса открыты сразу; `next` по-прежнему указывает на первый
- * непройденный урок для автопрокрутки и позиции Болюса.
+ * Все опубликованные уроки курса открыты сразу; `next` указывает на первый
+ * непройденный урок для автопрокрутки и подсветки текущего шага.
  */
 export function unlockedLessons(course: { units: { lessons: { id: string }[] }[] }, isDone: (lessonId: string) => boolean): { open: Set<string>; next: string | undefined } {
   const open = new Set<string>();
@@ -15,6 +15,16 @@ export function unlockedLessons(course: { units: { lessons: { id: string }[] }[]
     if (!isDone(l.id) && next === undefined) next = l.id;
   }
   return { open, next };
+}
+
+/**
+ * Находит id следующего активного урока основного пути (исключая необязательные
+ * повторения раздела и сундуки, которые не блокируют продвижение).
+ */
+export function getCurrentLessonId(
+  nodes: readonly { id: string; kind: 'lesson' | 'review' | 'chest'; done: boolean; locked: boolean }[],
+): string | undefined {
+  return nodes.find((n) => n.kind === 'lesson' && !n.done && !n.locked)?.id;
 }
 
 /** Все существующие опубликованные разделы курса открыты сразу. */

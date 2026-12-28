@@ -7,7 +7,6 @@ import assert from 'node:assert/strict';
 import { ALIASES_SCHEMA, resolveAliases, validateAliases, type AliasEntry, type AliasFile, type LiveIds } from '../content-model/aliases';
 import { normalizeProgress, normalizeBolusAnchors } from './progressAliases';
 import { dueForReview, emptyProgress, migrateLegacy, parseProgress, streak, type ExRecord, type LessonRecord, type Progress } from './store';
-import { BOLUS_START_ID, getBolusPlacement, loadBolusAnchors, resolveBolusTransition, type BolusNodeRef } from './bolusLogic';
 import { openCourses } from './header';
 import { unlockedLessons } from './logic';
 import { loadContent } from '../../scripts/content/lib';
@@ -166,18 +165,11 @@ test('11. review:<раздел> переписывается и сливаетс
   assert.deepEqual(r['review:unit:new-u1'], { done: true, best: 85, n: 3, at: T2 });
 });
 
-test('12. Болюс: якорь переносится; у цели уже есть якорь — он сохраняется; прыжка нет', () => {
+test('12. легаси-якоря Болюса в progressAliases: перенос по алиасам сохраняет обратную совместимость', () => {
   assert.deepEqual(normalizeBolusAnchors({ 'old-course': 'lsn:old-r' }, MAP).anchors, { 'new-course': 'lsn:new-r' });
   assert.deepEqual(normalizeBolusAnchors({ 'old-course': 'lsn:old-r', 'new-course': 'lsn:new-x' }, MAP).anchors, { 'new-course': 'lsn:new-x' });
   assert.deepEqual(normalizeBolusAnchors({ 'new-course': 'lsn:new-x', 'old-course': 'lsn:old-r' }, MAP).anchors, { 'new-course': 'lsn:new-x' });
   assert.deepEqual(normalizeBolusAnchors({ other: 'review:unit:old-u1' }, MAP).anchors, { other: 'review:unit:new-u1' });
-  const stored = { getItem: () => JSON.stringify({ 'old-course': 'lsn:old-r' }) };
-  const anchors = loadBolusAnchors(stored, MAP);
-  const nodes: BolusNodeRef[] = [{ id: 'lsn:new-x', kind: 'lesson', done: true }, { id: 'lsn:new-r', kind: 'lesson', done: false, locked: false }];
-  const d = resolveBolusTransition(nodes, anchors['new-course'], getBolusPlacement(nodes));
-  assert.equal(d.jump, null);
-  assert.equal(anchors['new-course'], 'lsn:new-r');
-  assert.notEqual(anchors['new-course'], BOLUS_START_ID);
 });
 
 test('13. код переноса: старый код нормализуется при разборе; нормализованный принимается как v:1', () => {

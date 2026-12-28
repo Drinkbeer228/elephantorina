@@ -8,7 +8,7 @@ import { IconLibrary, IconPath, IconSettings } from './icons';
 import { useT, type Key } from './i18n';
 import { href, legacySearchToHash, type Route } from './logic';
 import { useRoute } from './state';
-import { Loading } from './ui';
+import { Loading, SheetThemeContext } from './ui';
 import { loadManifest, useAsync } from './data';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
 
@@ -98,10 +98,19 @@ export function Site() {
   }
 
   const isPath = route.page === 'home' || route.page === 'course';
+  const isArchive =
+    route.page === 'guide' ||
+    route.page === 'library' ||
+    route.page === 'article' ||
+    route.page === 'glossary' ||
+    route.page === 'settings' ||
+    route.page === 'about' ||
+    route.page === 'review';
   const settingsActive = route.page === 'settings';
 
   return (
-    <div className={`shell${isPath ? ' is-path' : ''}`}>
+    <SheetThemeContext.Provider value={isArchive ? 'archive' : null}>
+      <div className={`shell${isPath ? ' is-path' : ''}${isArchive ? ' is-archive' : ''}`}>
       <div className="main">
         <div className={`content${isPath ? ' path-flush' : ''}`}>
           <div className="page-fade" key={pageKey}>
@@ -132,6 +141,7 @@ export function Site() {
           <IconSettings size={24} /><span>{t('tab.settings')}</span>
         </a>
       </nav>
-    </div>
+      </div>
+    </SheetThemeContext.Provider>
   );
 }

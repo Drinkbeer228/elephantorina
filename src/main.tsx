@@ -7,6 +7,7 @@ import { Site } from './site/Site';
 import { SceneErrorBoundary } from './site/SceneErrorBoundary';
 import { installOverscrollGuard } from './site/overscrollGuard';
 import { installTapFeedback } from './site/tapFeedback';
+import { installUiClickSounds } from './site/sound';
 
 try {
   installOverscrollGuard();
@@ -18,6 +19,12 @@ try {
   installTapFeedback();
 } catch (err) {
   console.error('[tapFeedback]', err);
+}
+
+try {
+  installUiClickSounds();
+} catch (err) {
+  console.error('[uiSounds]', err);
 }
 
 const rootEl = document.getElementById('root');

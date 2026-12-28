@@ -7,7 +7,8 @@ import {
   getActiveChunksAtScrollY,
   type SceneWindowEntry,
 } from './sceneWindowRegistry';
-import { applySectionAccent } from './PathBanner';
+import { applySectionAccent, resolvePathChromeBiome } from './PathBanner';
+import { resolveSheetTheme } from './ui';
 
 test('createSceneWindowRegistry tracks upsert, update, unregister, and clear', () => {
   const reg = createSceneWindowRegistry();
@@ -129,6 +130,32 @@ test('applySectionAccent imperatively sets and clears --section-accent and data-
   applySectionAccent(target, undefined, true);
   assert.equal(props.has('--section-accent'), false);
   assert.equal(target.dataset.sectionAccent, undefined);
+
+  // Biome dataset marker syncs independently and clears on disable/unmount
+  applySectionAccent(target, '#c58a3b', true, 'savanna');
+  assert.equal(target.dataset.sectionAccent, '1');
+  assert.equal(target.dataset.pathBiome, 'savanna');
+  applySectionAccent(target, '#2d7a4f', true, 'jungle');
+  assert.equal(target.dataset.pathBiome, 'jungle');
+  applySectionAccent(target, undefined, false);
+  assert.equal(target.dataset.pathBiome, undefined);
+});
+
+test('resolvePathChromeBiome maps biome and courseSlug cleanly to savanna or jungle', () => {
+  assert.equal(resolvePathChromeBiome('savanna', 'slonovedenie'), 'savanna');
+  assert.equal(resolvePathChromeBiome('jungle', 'veterinary'), 'jungle');
+  assert.equal(resolvePathChromeBiome(undefined, 'slonovedenie'), 'savanna');
+  assert.equal(resolvePathChromeBiome(undefined, 'veterinary'), 'jungle');
+  assert.equal(resolvePathChromeBiome(null, undefined), 'jungle');
+});
+
+test('resolveSheetTheme keeps archive and Path biome palettes aligned without default flash', () => {
+  assert.equal(resolveSheetTheme(true, 'savanna'), 'archive');
+  assert.equal(resolveSheetTheme(true, 'jungle'), 'archive');
+  assert.equal(resolveSheetTheme(false, 'savanna'), 'savanna');
+  assert.equal(resolveSheetTheme(false, 'jungle'), 'jungle');
+  assert.equal(resolveSheetTheme(false, undefined), 'archive');
+  assert.equal(resolveSheetTheme(false, null), 'archive');
 });
 
 test('SceneWindowRegistry exposes owning chunk lookup and active chunks at scrollY', () => {

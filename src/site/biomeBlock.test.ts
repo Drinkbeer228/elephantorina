@@ -5,17 +5,29 @@ import {
   BIOME_BLOCK_ALL_SECTIONS_ENABLED,
   BIOME_ZONE_PRESETS,
   buildBiomeBlockSpec,
+  computeJungleCorridorBands,
   computeRecycledPropSlots,
+  computeRiverGeometry,
   createBiomeAmbientController,
   getBiomeZonePreset,
   isBiomeBlockPilotEnabled,
-  isBolusStartAllowedInBlock,
   isGroundLayerPropKind,
   isPilotBlockUnitId,
   PILOT_BLOCK_UNIT_ID,
   PILOT_BLOCK_UNIT_IDS,
   resolveActivePilotBlockId,
 } from './biomeBlock';
+import {
+  NODE_PLAQUE_HEIGHT,
+  NODE_PLAQUE_WIDTH,
+  resolveNodePlaqueAssets,
+  resolveNodePlaqueState,
+  resolvePlaqueTitleDensity,
+  resolvePlaqueWaveOffset,
+  type NodePlaqueBiome,
+  type NodePlaqueState,
+} from './BiomeNodePlaque';
+import { getCurrentLessonId } from './logic';
 import type { UnifiedNodeInfo, UnifiedUnitEntry } from './unifiedPath';
 
 const VETERINARY_UNITS: ReadonlyArray<{ id: string; lessons: number; variant: 'jungle-entry' | 'jungle-deep' | 'jungle-clearing' }> = [
@@ -191,18 +203,97 @@ test('resolveActivePilotBlockId routes all 19 sections (slonovedenie + veterinar
   );
 });
 
-test('BOLUS_START_ID is allowed only in unit:slon-1, never in unit:slon-2..9 or veterinary', () => {
-  const entries = makeFixtureEntries();
-  const block1 = buildBiomeBlockSpec(entries[0]!, entries[1]!);
-  assert.equal(isBolusStartAllowedInBlock(block1, entries[0]!.globalUnitIndex), true);
-  assert.equal(isBolusStartAllowedInBlock(block1), true);
+test('3-state node plaque helpers resolve locked/active/completed, uniform assets on disk, and safe wave offsets', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
 
-  for (let idx = 1; idx < entries.length; idx++) {
-    const entry = entries[idx]!;
-    const spec = buildBiomeBlockSpec(entry, entries[idx + 1] ?? null);
-    assert.equal(isBolusStartAllowedInBlock(spec, entry.globalUnitIndex), false);
-    assert.equal(isBolusStartAllowedInBlock(spec), false);
+  assert.equal(NODE_PLAQUE_WIDTH, 720);
+  assert.equal(NODE_PLAQUE_HEIGHT, 344);
+
+  // locked имеет приоритет над done; иначе бинарный прогресс -> completed | active
+  assert.equal(resolveNodePlaqueState({ done: false, locked: true }), 'locked');
+  assert.equal(resolveNodePlaqueState({ done: true, locked: true }), 'locked');
+  assert.equal(resolveNodePlaqueState({ done: false, locked: false }), 'active');
+  assert.equal(resolveNodePlaqueState({ done: true, locked: false }), 'completed');
+
+  // Все 6 состояний × 2 формата (WebP + PNG) физически присутствуют в public/img/nodes/
+  const biomes: NodePlaqueBiome[] = ['savanna', 'jungle'];
+  const states: NodePlaqueState[] = ['locked', 'active', 'completed'];
+  for (const biome of biomes) {
+    for (const state of states) {
+      const assets = resolveNodePlaqueAssets(biome, state, '/');
+      assert.equal(assets.webp, `/img/nodes/${biome}-plaque-${state}.webp`);
+      assert.equal(assets.png, `/img/nodes/${biome}-plaque-${state}.png`);
+      const webpFile = path.resolve(process.cwd(), 'public', assets.webp.replace(/^\/+/, ''));
+      const pngFile = path.resolve(process.cwd(), 'public', assets.png.replace(/^\/+/, ''));
+      assert.ok(fs.existsSync(webpFile), `missing ${assets.webp}`);
+      assert.ok(fs.existsSync(pngFile), `missing ${assets.png}`);
+      assert.ok(fs.statSync(webpFile).size > 5_000, `${assets.webp} non-empty`);
+      assert.ok(fs.statSync(pngFile).size > 20_000, `${assets.png} non-empty`);
+    }
   }
+
+  // Горизонтальный ритм широких табличек безопасен для 390px и десктопа
+  for (let i = 0; i < 16; i++) {
+    const mobileOff = resolvePlaqueWaveOffset(i, true);
+    const desktopOff = resolvePlaqueWaveOffset(i, false);
+    assert.ok(Math.abs(mobileOff) <= 16, `mobile offset ${mobileOff} stays inside 390px`);
+    assert.ok(Math.abs(desktopOff) <= 28, `desktop offset ${desktopOff} stays inside desktop lane`);
+  }
+
+  // Плотность типографики внутри пергаментного окна подбирается по длине заголовка
+  assert.equal(resolvePlaqueTitleDensity('Три вида и как их отличить'), 'normal');
+  assert.equal(resolvePlaqueTitleDensity('Карантин и профилактика зоонозов'), 'compact');
+  assert.equal(resolvePlaqueTitleDensity('Сон и отдых слонов в неволе: влияние среды и условий содержания'), 'tight');
+});
+
+test('getCurrentLessonId selects first active unlocked lesson without BolusLogic and preserves legacy progress compatibility', async () => {
+  const { parseProgress, PROGRESS_KEY } = await import('./store');
+  assert.equal(PROGRESS_KEY, 'slonolingo.progress.v1');
+
+  // Чтение старого сохранения с полем best (0..100) из localStorage работает без ошибок и даёт бинарный статус done
+  const legacyRaw = JSON.stringify({
+    v: 1,
+    lessons: {
+      'lsn:slon-1-1': { done: true, best: 80, n: 2, at: '2026-12-01T10:00:00.000Z' },
+      'lsn:slon-1-2': { done: false, best: 40, n: 1, at: '2026-12-02T10:00:00.000Z' },
+    },
+    ex: {},
+    chests: [],
+    xp: 50,
+    xpByDay: {},
+    days: [],
+    freezes: 0,
+    frozen: [],
+    questClaimed: {},
+    goal: 30,
+  });
+  const parsed = parseProgress(legacyRaw);
+  assert.equal(resolveNodePlaqueState({ done: Boolean(parsed.lessons['lsn:slon-1-1']?.done), locked: false }), 'completed');
+  assert.equal(resolveNodePlaqueState({ done: Boolean(parsed.lessons['lsn:slon-1-2']?.done), locked: false }), 'active');
+  assert.equal(resolveNodePlaqueState({ done: false, locked: true }), 'locked');
+
+  const nodes = [
+    { id: 'lsn:slon-1-1', kind: 'lesson' as const, done: true, locked: false },
+    { id: 'lsn:slon-1-2', kind: 'lesson' as const, done: false, locked: false },
+    { id: 'lsn:slon-1-3', kind: 'lesson' as const, done: false, locked: true },
+    { id: 'review:unit:slon-1', kind: 'review' as const, done: false, locked: false },
+  ];
+  assert.equal(getCurrentLessonId(nodes), 'lsn:slon-1-2');
+  assert.equal(
+    getCurrentLessonId([
+      { id: 'lsn:1', kind: 'lesson', done: true, locked: false },
+      { id: 'review:u1', kind: 'review', done: false, locked: false },
+    ]),
+    undefined,
+  );
+  assert.equal(
+    getCurrentLessonId([
+      { id: 'lsn:1', kind: 'lesson', done: false, locked: true },
+      { id: 'lsn:2', kind: 'lesson', done: false, locked: false },
+    ]),
+    'lsn:2',
+  );
 });
 
 test('all 9 savanna zones resolve distinct presets, fixed propPools, and linear nextTarget -> veterinary', () => {
@@ -479,15 +570,13 @@ test('ambient audio controller supports jungle-day profile, prevents duplicate g
   assert.equal(createdContexts, 1);
 });
 
-test('real published manifest (all 19 sections) maps cleanly to blocks, slon-9 <-> vet #1 seam, Bolus guard, and ?pilot=0 rollback', async () => {
+test('real published manifest (all 19 sections) maps cleanly to blocks, slon-9 <-> vet #1 seam, and ?pilot=0 rollback', async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
   const { buildUnifiedPath } = await import('./unifiedPath');
   const { emptyProgress, PROGRESS_KEY } = await import('./store');
-  const { BOLUS_ANCHOR_KEY } = await import('./bolusLogic');
 
   assert.equal(PROGRESS_KEY, 'slonolingo.progress.v1');
-  assert.equal(BOLUS_ANCHOR_KEY, 'slonolingo.bolus.v1');
 
   const manifestPath = path.resolve(process.cwd(), 'public/content/manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as {
@@ -530,8 +619,6 @@ test('real published manifest (all 19 sections) maps cleanly to blocks, slon-9 <
       null,
     );
 
-    // BOLUS_START_ID допустим строго в первом глобальном блоке (unit:slon-1)
-    assert.equal(isBolusStartAllowedInBlock(spec, entry.globalUnitIndex), idx === 0);
     assert.equal(spec.biome.dayOnly, true);
     assert.ok(spec.nodes.length >= 2, `${entry.unit.id} has >= 2 nodes`);
     assert.ok(spec.propPool.size >= 14 && spec.propPool.size <= 18);
@@ -585,11 +672,11 @@ test('computeRecycledPropSlots: avoidRects исключает пересечен
     }
   }
 
-  // 2) Мобильный 390px с переданными avoidRects: ни один видимый проп не пересекает заданную подпись .node-tag
-  const tagRects = [
-    { left: 40, top: 300, right: 240, bottom: 356 },
-    { left: 150, top: 480, right: 350, bottom: 536 },
-    { left: 42, top: 660, right: 242, bottom: 716 },
+  // 2) Мобильный 390px с переданными avoidRects широких табличек (296×141): ни один видимый проп не пересекает табличку
+  const plaqueRects = [
+    { left: 59, top: 240, right: 355, bottom: 381 },
+    { left: 35, top: 410, right: 331, bottom: 551 },
+    { left: 55, top: 580, right: 351, bottom: 721 },
   ];
   const mobileSlots = computeRecycledPropSlots({
     pool: spec.propPool,
@@ -598,15 +685,96 @@ test('computeRecycledPropSlots: avoidRects исключает пересечен
     containerWidth: 390,
     containerHeight: 2200,
     viewportWidth: 390,
-    avoidRects: tagRects,
+    avoidRects: plaqueRects,
   });
   const visible = mobileSlots.filter((s) => s.visible);
   assert.ok(visible.length > 0);
   for (const s of visible) {
-    for (const r of tagRects) {
+    for (const r of plaqueRects) {
       const overlapsCenter = s.x >= r.left && s.x <= r.right && s.y >= r.top && s.y <= r.bottom;
-      assert.equal(overlapsCenter, false, `slot ${s.kind} should avoid tag rect`);
+      assert.equal(overlapsCenter, false, `slot ${s.kind} should avoid plaque rect`);
     }
   }
 });
+
+test('jungle mobile corridor bands have seamless overlap (< overlapPx fade), crop sky on repeats, and corridorOpacity=1', () => {
+  for (const variant of ['jungle-entry', 'jungle-deep', 'jungle-clearing'] as const) {
+    assert.equal(BIOME_ZONE_PRESETS[variant].corridorOpacity, 1, `${variant} corridorOpacity avoids ground_tile ghosting`);
+  }
+
+  for (const blockHeight of [844, 1480, 2143]) {
+    const bands = computeJungleCorridorBands(blockHeight);
+    assert.ok(bands.length >= 2, `height=${blockHeight} produces seamless bands`);
+    assert.equal(bands[0]!.top, 0);
+    assert.equal(bands[0]!.cropTopSky, false);
+    assert.equal(bands[0]!.fadeCompletePct, 0);
+
+    for (let i = 1; i < bands.length; i++) {
+      const prev = bands[i - 1]!;
+      const cur = bands[i]!;
+      const prevBottom = prev.top + prev.height;
+      const overlap = prevBottom - cur.top;
+      const fadeCompletePx = (cur.fadeCompletePct / 100) * cur.height;
+      assert.equal(cur.cropTopSky, true, `repeat band ${i} crops top sky opening`);
+      assert.ok(overlap > 0, `band ${i} overlaps previous band`);
+      assert.ok(
+        fadeCompletePx < overlap,
+        `band ${i} reaches 100% opacity (${fadeCompletePx}px) before previous band ends (${overlap}px)`,
+      );
+    }
+
+    const last = bands[bands.length - 1]!;
+    assert.ok(last.top + last.height >= blockHeight, `bands cover full block height ${blockHeight}`);
+  }
+});
+
+test('computeRiverGeometry locks creek and mask fade coordinates to real block height and mutes mobile jungle flank props', () => {
+  for (const height of [844, 2143]) {
+    const nonFinal = computeRiverGeometry({
+      width: 390,
+      height,
+      viewportWidth: 390,
+      isJungle: true,
+      isFinalBlock: false,
+    });
+    assert.ok(nonFinal);
+    assert.ok(nonFinal.fadeTopStartY >= 0 && nonFinal.fadeTopEndY > nonFinal.fadeTopStartY);
+    assert.ok(nonFinal.fadeBottomStartY > nonFinal.fadeTopEndY);
+    assert.ok(nonFinal.fadeBottomEndY <= height - 100, `non-final jungle river fades above bottom button (${nonFinal.fadeBottomEndY} <= ${height - 100})`);
+
+    const finalBlock = computeRiverGeometry({
+      width: 390,
+      height,
+      viewportWidth: 390,
+      isJungle: true,
+      isFinalBlock: true,
+    });
+    assert.ok(finalBlock);
+    assert.ok(finalBlock.fadeBottomEndY <= height - 180, `final jungle river fades above end-of-course block`);
+  }
+
+  const eehv = makeEntry('veterinary', 'unit:veterinary/eehv-endotheliotropic-herpesvirus-protocols', {
+    courseIndex: 1,
+    unitIndex: 1,
+    globalUnitIndex: 10,
+    lessonCount: 10,
+    withReview: true,
+    biome: 'jungle',
+  });
+  const spec = buildBiomeBlockSpec(eehv, null);
+  const mobileSlots = computeRecycledPropSlots({
+    pool: spec.propPool,
+    scrollTop: 0,
+    viewportHeight: 844,
+    containerWidth: 390,
+    containerHeight: 2143,
+    viewportWidth: 390,
+  });
+  for (const slot of mobileSlots) {
+    if (slot.kind === 'vineBranch' || slot.kind === 'buttressRoot' || slot.kind === 'banyanCanopy') {
+      assert.ok(slot.opacity <= 0.5, `mobile ${slot.kind} is muted (opacity=${slot.opacity})`);
+    }
+  }
+});
+
 

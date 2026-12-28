@@ -10,38 +10,38 @@ export const PoolPropArtwork = memo(function PoolPropArtwork({ kind }: { kind: B
   if (kind === 'canopyEdge') {
     return (
       <svg viewBox="0 0 68 92" width="68" height="92" aria-hidden="true">
-        {/* Глубокая тень краевой кроны полога, привязана к левому краю (на правом отражается через flip). */}
-        <ellipse cx="18" cy="79" rx="22" ry="8.5" fill="rgba(10,32,18,0.34)" />
+        {/* Мягкая краевая тень полога в оливково-лесной гамме коридора. */}
+        <ellipse cx="18" cy="79" rx="22" ry="8.5" fill="rgba(14,34,20,0.22)" />
         <path
           d="M0 14 L22 10 C39 11, 52 21, 54 34 C61 40, 62 54, 52 64 C44 72, 29 76, 12 77 L0 77 Z"
-          fill="var(--jf-canopy-sil, #184229)"
-          stroke="#0f2b1a"
-          strokeOpacity="0.62"
-          strokeWidth="1.4"
+          fill="#224529"
+          stroke="#132917"
+          strokeOpacity="0.38"
+          strokeWidth="1.2"
           strokeLinejoin="round"
         />
         <path
           d="M0 54 C11 52, 23 48, 34 42"
           fill="none"
-          stroke="var(--jf-trunk, #8a5a36)"
-          strokeWidth="4.2"
+          stroke="#5a5036"
+          strokeWidth="3.8"
           strokeLinecap="round"
         />
         <path
           d="M0 20 C16 17, 36 22, 46 34 C50 42, 44 54, 32 59 C20 63, 8 63, 0 61 Z"
-          fill="var(--jf-canopy-deep, #235737)"
+          fill="#2f5a33"
         />
         <path
           d="M0 24 C14 22, 29 27, 37 37 C40 44, 32 51, 20 52 C11 53, 5 52, 0 50 Z"
-          fill="var(--jf-leaf-dark, #2c7344)"
+          fill="#3f6e3b"
         />
-        <ellipse cx="17" cy="31" rx="14" ry="6.2" fill="var(--jf-leaf-mid, #48a356)" />
+        <ellipse cx="17" cy="31" rx="14" ry="6.2" fill="#568247" fillOpacity="0.72" />
         <path
           d="M6 26 C15 24, 26 27, 33 33 M8 43 C18 42, 28 44, 36 48"
           fill="none"
-          stroke="var(--jf-leaf-hi, #a2e080)"
-          strokeOpacity="0.72"
-          strokeWidth="1.6"
+          stroke="#8eb062"
+          strokeOpacity="0.46"
+          strokeWidth="1.35"
           strokeLinecap="round"
         />
       </svg>
@@ -114,66 +114,65 @@ export const PoolPropArtwork = memo(function PoolPropArtwork({ kind }: { kind: B
   if (kind === 'vineBranch') {
     return (
       <svg viewBox="0 0 66 86" width="66" height="86" aria-hidden="true">
-        {/* Нависающая от края замшелая ветвь с тропической листвой и тонкой лианой */}
-        <ellipse cx="20" cy="74" rx="22" ry="7" fill="rgba(10,32,18,0.28)" />
+        {/* Приглушённая замшелая ветвь с лианой в спокойной акварельной палитре растрового леса */}
+        <ellipse cx="20" cy="74" rx="22" ry="7" fill="rgba(14,34,20,0.18)" />
         <path
           d="M0 24 C14 21, 30 22, 46 31 C52 34, 56 38, 58 43"
           fill="none"
-          stroke="#2d1b0e"
-          strokeOpacity="0.65"
-          strokeWidth="6.4"
+          stroke="#2c2618"
+          strokeOpacity="0.38"
+          strokeWidth="5.8"
           strokeLinecap="round"
         />
         <path
           d="M0 24 C14 21, 30 22, 46 31 C52 34, 56 38, 58 43"
           fill="none"
-          stroke="var(--jf-trunk, #8a5a36)"
-          strokeWidth="4.4"
+          stroke="#5c5138"
+          strokeWidth="4"
           strokeLinecap="round"
         />
         <path
           d="M4 22 C16 19, 29 20, 42 27"
           fill="none"
-          stroke="var(--jf-stone-moss, #4ea35c)"
-          strokeWidth="2.2"
+          stroke="#4c7a44"
+          strokeWidth="2"
           strokeLinecap="round"
         />
-        {/* Листья на ветви */}
         <path
           d="M0 10 C12 8, 25 11, 32 19 C23 23, 11 23, 0 21 Z"
-          fill="var(--jf-canopy-deep, #235737)"
-          stroke="#0f2b1a"
-          strokeOpacity="0.62"
-          strokeWidth="1.25"
+          fill="#2d5631"
+          stroke="#152d18"
+          strokeOpacity="0.38"
+          strokeWidth="1.1"
         />
         <path
           d="M22 18 C32 14, 46 16, 52 24 C43 29, 30 28, 22 23 Z"
-          fill="var(--jf-leaf-dark, #2c7344)"
-          stroke="#0f2b1a"
-          strokeOpacity="0.58"
-          strokeWidth="1.2"
+          fill="#3b6b3a"
+          stroke="#152d18"
+          strokeOpacity="0.36"
+          strokeWidth="1.05"
         />
         <path
           d="M36 27 C46 25, 57 29, 61 38 C52 42, 42 39, 36 33 Z"
-          fill="var(--jf-leaf-mid, #48a356)"
-          stroke="#0f2b1a"
-          strokeOpacity="0.55"
-          strokeWidth="1.15"
+          fill="#4e7e44"
+          stroke="#152d18"
+          strokeOpacity="0.34"
+          strokeWidth="1"
         />
         <path
           d="M8 14 C16 13, 24 15, 29 19 M28 21 C36 19, 43 20, 48 24 M42 31 C48 30, 53 32, 57 36"
           fill="none"
-          stroke="var(--jf-leaf-hi, #a2e080)"
-          strokeOpacity="0.82"
-          strokeWidth="1.35"
+          stroke="#8bb062"
+          strokeOpacity="0.48"
+          strokeWidth="1.2"
           strokeLinecap="round"
         />
-        {/* Тонкая вьющаяся лиана с двумя листками */}
         <path
           d="M24 26 C21 38, 27 48, 23 62 C21 68, 17 72, 13 74"
           fill="none"
-          stroke="var(--jf-canopy-deep, #235737)"
-          strokeWidth="1.75"
+          stroke="#2f5633"
+          strokeOpacity="0.72"
+          strokeWidth="1.6"
           strokeLinecap="round"
         />
         <ellipse
@@ -182,10 +181,10 @@ export const PoolPropArtwork = memo(function PoolPropArtwork({ kind }: { kind: B
           rx="5.5"
           ry="2.6"
           transform="rotate(-24 18 44)"
-          fill="var(--jf-leaf-mid, #48a356)"
-          stroke="#0f2b1a"
-          strokeOpacity="0.52"
-          strokeWidth="0.9"
+          fill="#4b7b43"
+          stroke="#152d18"
+          strokeOpacity="0.34"
+          strokeWidth="0.85"
         />
         <ellipse
           cx="28"
@@ -193,10 +192,10 @@ export const PoolPropArtwork = memo(function PoolPropArtwork({ kind }: { kind: B
           rx="5.2"
           ry="2.5"
           transform="rotate(22 28 56)"
-          fill="var(--jf-leaf-dark, #2c7344)"
-          stroke="#0f2b1a"
-          strokeOpacity="0.52"
-          strokeWidth="0.9"
+          fill="#376438"
+          stroke="#152d18"
+          strokeOpacity="0.34"
+          strokeWidth="0.85"
         />
       </svg>
     );
@@ -204,51 +203,50 @@ export const PoolPropArtwork = memo(function PoolPropArtwork({ kind }: { kind: B
   if (kind === 'buttressRoot') {
     return (
       <svg viewBox="0 0 64 52" width="64" height="52" aria-hidden="true">
-        {/* Мощные досковидные корни тропического дерева с мхом и папоротником */}
-        <ellipse cx="30" cy="43" rx="26" ry="6.2" fill="rgba(10,32,18,0.34)" />
+        {/* Замшелые досковидные корни в приглушённой оливково-древесной гамме */}
+        <ellipse cx="30" cy="43" rx="26" ry="6.2" fill="rgba(14,34,20,0.22)" />
         <path
           d="M6 12 C12 18, 19 25, 29 31 C39 36, 48 39, 57 41 C49 44, 37 44, 24 41 C15 39, 8 36, 4 32 Z"
-          fill="var(--jf-trunk, #8a5a36)"
-          stroke="#2d1b0e"
-          strokeOpacity="0.64"
-          strokeWidth="1.4"
+          fill="#5d5239"
+          stroke="#252014"
+          strokeOpacity="0.4"
+          strokeWidth="1.2"
           strokeLinejoin="round"
         />
         <path
           d="M6 22 C13 28, 23 34, 36 39 C26 42, 14 41, 6 36 Z"
-          fill="var(--jf-trunk-ring, #5c3a20)"
-          fillOpacity="0.6"
+          fill="#423a27"
+          fillOpacity="0.5"
         />
         <path
           d="M12 19 C19 25, 28 30, 39 35"
           fill="none"
-          stroke="#c99b6a"
-          strokeOpacity="0.72"
-          strokeWidth="1.6"
+          stroke="#8b7f5d"
+          strokeOpacity="0.52"
+          strokeWidth="1.4"
           strokeLinecap="round"
         />
         <path
           d="M15 24 C20 19, 29 20, 34 26 C28 28, 21 28, 15 24 Z"
-          fill="var(--jf-stone-moss, #4ea35c)"
-          stroke="#184229"
-          strokeOpacity="0.54"
-          strokeWidth="1.1"
+          fill="#4f7f45"
+          stroke="#1b3a20"
+          strokeOpacity="0.36"
+          strokeWidth="1"
         />
-        {/* Небольшой куст папоротника в развилке корня */}
         <path
           d="M36 36 C34 28, 39 22, 46 21 C43 26, 42 31, 41 36 C46 30, 52 28, 57 31 C51 34, 45 37, 39 39 Z"
-          fill="var(--jf-leaf-dark, #2c7344)"
-          stroke="#0f2b1a"
-          strokeOpacity="0.58"
-          strokeWidth="1.1"
+          fill="#386638"
+          stroke="#152d18"
+          strokeOpacity="0.38"
+          strokeWidth="1"
           strokeLinejoin="round"
         />
         <path
           d="M39 35 Q41 28 45 23 M40 36 Q48 33 54 31"
           fill="none"
-          stroke="var(--jf-leaf-hi, #a2e080)"
-          strokeOpacity="0.82"
-          strokeWidth="1.25"
+          stroke="#89ae60"
+          strokeOpacity="0.52"
+          strokeWidth="1.15"
           strokeLinecap="round"
         />
       </svg>
@@ -257,57 +255,54 @@ export const PoolPropArtwork = memo(function PoolPropArtwork({ kind }: { kind: B
   if (kind === 'banyanCanopy') {
     return (
       <svg viewBox="0 0 84 78" width="84" height="78" aria-hidden="true">
-        {/* Живой ярусный силуэт тропического дерева с корнями и подлеском в ink-and-gouache палитре коридора */}
-        <ellipse cx="42" cy="69" rx="28" ry="6.4" fill="rgba(12,34,18,0.34)" />
-        {/* Устойчивые досковидные корни */}
+        {/* Приглушённый ярусный силуэт дерева в спокойной гамме растрового коридора */}
+        <ellipse cx="42" cy="69" rx="28" ry="6.4" fill="rgba(14,34,20,0.22)" />
         <path
           d="M27 68 C31 61, 35 50, 36 37 L48 37 C49 50, 53 61, 57 68 C50 70, 34 70, 27 68 Z"
-          fill="#6f5335"
-          stroke="#271c10"
-          strokeOpacity="0.68"
-          strokeWidth="1.35"
+          fill="#5c5138"
+          stroke="#252014"
+          strokeOpacity="0.42"
+          strokeWidth="1.2"
           strokeLinejoin="round"
         />
         <path
           d="M35 67 C37 58, 39 48, 40 39 M49 67 C47 58, 45 48, 44 39"
           fill="none"
-          stroke="#46331e"
-          strokeOpacity="0.65"
-          strokeWidth="1.8"
+          stroke="#3e3623"
+          strokeOpacity="0.48"
+          strokeWidth="1.6"
           strokeLinecap="round"
         />
-        {/* Подлесок у корней */}
         <path
           d="M21 67 C22 61, 28 58, 33 62 C36 57, 45 57, 48 62 C54 59, 61 61, 62 67 Z"
-          fill="#2d5a34"
-          stroke="#15321a"
-          strokeOpacity="0.62"
-          strokeWidth="1.15"
+          fill="#2d5631"
+          stroke="#152d18"
+          strokeOpacity="0.38"
+          strokeWidth="1.05"
         />
-        {/* Многолопастная лиственная крона без глянцевого «грибного» купола */}
         <path
           d="M15 39 C11 33, 14 24, 22 22 C24 14, 33 10, 42 12 C51 10, 60 14, 62 22 C70 24, 73 33, 69 39 C65 45, 55 47, 42 46 C29 47, 19 45, 15 39 Z"
-          fill="#244f2c"
-          stroke="#132c17"
-          strokeOpacity="0.72"
-          strokeWidth="1.45"
+          fill="#29522f"
+          stroke="#142b17"
+          strokeOpacity="0.42"
+          strokeWidth="1.2"
           strokeLinejoin="round"
         />
         <path
           d="M20 35 C18 28, 24 22, 31 22 C34 16, 44 15, 49 21 C57 20, 64 25, 63 34 C58 39, 49 41, 41 40 C31 41, 23 39, 20 35 Z"
-          fill="#3c7239"
+          fill="#3d6c3a"
         />
         <path
           d="M26 28 C28 21, 37 18, 44 21 C50 20, 56 24, 56 29 C50 32, 35 32, 26 28 Z"
-          fill="#5c9347"
-          fillOpacity="0.88"
+          fill="#558346"
+          fillOpacity="0.74"
         />
         <path
           d="M24 31 C29 28, 35 28, 39 30 M45 26 C50 25, 55 26, 58 29 M31 21 C36 19, 42 19, 46 21"
           fill="none"
-          stroke="#9bc269"
-          strokeOpacity="0.7"
-          strokeWidth="1.35"
+          stroke="#88ab5f"
+          strokeOpacity="0.48"
+          strokeWidth="1.2"
           strokeLinecap="round"
         />
       </svg>

@@ -1,5 +1,11 @@
 import { memo, useMemo, type CSSProperties, type MutableRefObject } from 'react';
-import { getBiomeZonePreset, isGroundLayerPropKind, type BiomeBlockSpec } from './biomeBlock';
+import {
+  computeJungleCorridorBands,
+  computeRiverGeometry,
+  getBiomeZonePreset,
+  isGroundLayerPropKind,
+  type BiomeBlockSpec,
+} from './biomeBlock';
 import { PoolPropArtwork } from './BiomeBlockProps';
 import { FarRidges } from './FarRidges';
 
@@ -35,9 +41,9 @@ const CORRIDOR_BAND_HEIGHT = 640;
 const CORRIDOR_BAND_OVERLAP = 88;
 const CORRIDOR_BAND_STRIDE = CORRIDOR_BAND_HEIGHT - CORRIDOR_BAND_OVERLAP;
 const CORRIDOR_CROSSFADE_MASK =
-  'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 14%, rgba(0,0,0,1) 100%)';
+  'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 100%)';
 const COMPACT_HORIZON_MASK =
-  'linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.68) 46%, rgba(0,0,0,0) 100%)';
+  'radial-gradient(ellipse 54% 96% at 50% 0%, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.44) 52%, rgba(0,0,0,0) 100%)';
 const DESKTOP_WASH_MASK =
   'linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 18%, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%)';
 
@@ -76,35 +82,25 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
     } as CSSProperties;
   }, [isJungle, isCompactWidth]);
 
-  const corridorBandCount = useMemo(() => {
-    if (!isThemed || !isCompactWidth || height <= 0) return 0;
+  const savannaCorridorBandCount = useMemo(() => {
+    if (!isSavanna || !isCompactWidth || height <= 0) return 0;
     return Math.max(1, Math.ceil((height - CORRIDOR_BAND_OVERLAP) / CORRIDOR_BAND_STRIDE));
-  }, [isThemed, isCompactWidth, height]);
+  }, [isSavanna, isCompactWidth, height]);
 
-  const creekPath = useMemo(() => {
-    if (!isThemed || width <= 0 || height <= 0) return '';
-    const cx = Math.round(width * 0.5);
-    const amp = isJungle
-      ? Math.min(40, Math.round(width * 0.095))
-      : Math.min(34, Math.round(width * 0.08));
-    const startY = viewportWidth > 480 ? (isJungle ? 128 : 156) : 64;
-    const bottomInset = spec.nextTarget === null ? 176 : 24;
-    const endY = Math.max(startY + 120, height - bottomInset);
-    const step = Math.max(168, Math.round((endY - startY) / Math.max(2, Math.round((endY - startY) / 240))));
-    let d = `M ${cx} ${startY}`;
-    let y = startY;
-    let dir = -1;
-    while (y < endY - 24) {
-      const ny = Math.min(endY, y + step);
-      const segH = ny - y;
-      const bowX = Math.round((cx + dir * amp * 1.33) * 10) / 10;
-      const y1 = Math.round((y + segH * 0.33) * 10) / 10;
-      const y2 = Math.round((ny - segH * 0.33) * 10) / 10;
-      d += ` C ${bowX} ${y1}, ${bowX} ${y2}, ${cx} ${ny}`;
-      y = ny;
-      dir = -dir;
-    }
-    return d;
+  const jungleCorridorBands = useMemo(() => {
+    if (!isJungle || !isCompactWidth || height <= 0) return [];
+    return computeJungleCorridorBands(height);
+  }, [isJungle, isCompactWidth, height]);
+
+  const river = useMemo(() => {
+    if (!isThemed || width <= 0 || height <= 0) return null;
+    return computeRiverGeometry({
+      width,
+      height,
+      viewportWidth,
+      isJungle,
+      isFinalBlock: spec.nextTarget === null,
+    });
   }, [isThemed, isJungle, width, height, viewportWidth, spec.nextTarget]);
 
   const water = preset.water;
@@ -178,7 +174,7 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
       {/* Лёгкая автономная подложка одного блока (без 4000-строчной сквозной JungleScene). */}
       <div className="jungle-backdrop" style={backdropStyle} aria-hidden="true">
         {/* Мобильный коридор саванны: CSS-полосы с мягким перехлёстом поверх var(--jf-canopy-bg), 0 lazy <img>. */}
-        {isSavanna && isCompactWidth && corridorBandCount > 0 && (
+        {isSavanna && isCompactWidth && savannaCorridorBandCount > 0 && (
           <div
             data-testid="savanna-corridor-layer"
             style={{
@@ -190,7 +186,7 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
               pointerEvents: 'none',
             }}
           >
-            {Array.from({ length: corridorBandCount }, (_, idx) => (
+            {Array.from({ length: savannaCorridorBandCount }, (_, idx) => (
               <div
                 key={idx}
                 style={{
@@ -214,8 +210,8 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
           </div>
         )}
 
-        {/* Мобильный коридор джунглей: бесшовные CSS-полосы (WebP + JPG фолбэк) поверх тайла лесной подстилки, 0 lazy <img>. */}
-        {isJungle && isCompactWidth && corridorBandCount > 0 && (
+        {/* Мобильный коридор джунглей: бесшовные CSS-полосы (WebP + JPG фолбэк) без повторного неба и двойного фона. */}
+        {isJungle && isCompactWidth && jungleCorridorBands.length > 0 && (
           <div
             data-testid="jungle-corridor-layer"
             style={{
@@ -227,33 +223,39 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
               pointerEvents: 'none',
             }}
           >
-            {Array.from({ length: corridorBandCount }, (_, idx) => (
-              <div
-                key={idx}
-                className="jungle-corridor-band"
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  right: 0,
-                  top: idx * CORRIDOR_BAND_STRIDE,
-                  height: CORRIDOR_BAND_HEIGHT,
-                  ['--jf-band-fallback' as string]: `url("${JUNGLE_CORRIDOR_DAY_JPG}")`,
-                  ['--jf-band-img' as string]: webpImageSet(JUNGLE_CORRIDOR_DAY_WEBP, JUNGLE_CORRIDOR_DAY_JPG),
-                  backgroundRepeat: 'no-repeat',
-                  backgroundPosition: 'center top',
-                  backgroundSize: '100% 100%',
-                  transform: idx % 2 === 1 ? 'scaleX(-1) translateZ(0)' : 'translateZ(0)',
-                  backfaceVisibility: 'hidden',
-                  WebkitMaskImage: idx > 0 ? CORRIDOR_CROSSFADE_MASK : undefined,
-                  maskImage: idx > 0 ? CORRIDOR_CROSSFADE_MASK : undefined,
-                  pointerEvents: 'none',
-                } as CSSProperties}
-              />
-            ))}
+            {jungleCorridorBands.map((band) => {
+              const bandMask =
+                band.fadeCompletePct > 0
+                  ? `linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) ${Math.round(band.fadeCompletePct * 0.46)}%, rgba(0,0,0,1) ${band.fadeCompletePct}%, rgba(0,0,0,1) 100%)`
+                  : undefined;
+              return (
+                <div
+                  key={band.index}
+                  className="jungle-corridor-band"
+                  style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    top: band.top,
+                    height: band.height,
+                    ['--jf-band-fallback' as string]: `url("${JUNGLE_CORRIDOR_DAY_JPG}")`,
+                    ['--jf-band-img' as string]: webpImageSet(JUNGLE_CORRIDOR_DAY_WEBP, JUNGLE_CORRIDOR_DAY_JPG),
+                    backgroundRepeat: 'no-repeat',
+                    backgroundPosition: band.cropTopSky ? 'center bottom' : 'center top',
+                    backgroundSize: band.cropTopSky ? '100% 138%' : '100% 100%',
+                    transform: band.flipX ? 'scaleX(-1) translateZ(0)' : 'translateZ(0)',
+                    backfaceVisibility: 'hidden',
+                    WebkitMaskImage: bandMask,
+                    maskImage: bandMask,
+                    pointerEvents: 'none',
+                  } as CSSProperties}
+                />
+              );
+            })}
           </div>
         )}
 
-        {/* Дальний утренний горизонт джунглей в верхней зоне мобильного экрана (`jungle-entry`, `jungle-clearing`). */}
+        {/* Дальний утренний горизонт джунглей: мягко подсвечивает только центральный просвет полога, не просвечивая сквозь боковые стволы. */}
         {isJungle && isCompactWidth && preset.showTopVista && (
           <div
             data-testid="jungle-compact-vista"
@@ -261,13 +263,13 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
             style={{
               position: 'absolute',
               inset: '0 0 auto 0',
-              height: 172,
+              height: 148,
               ['--jf-vista-fallback' as string]: `url("${JUNGLE_HORIZON_DAY_JPG}")`,
               ['--jf-vista-img' as string]: webpImageSet(JUNGLE_HORIZON_DAY_WEBP, JUNGLE_HORIZON_DAY_JPG),
               backgroundRepeat: 'no-repeat',
-              backgroundPosition: 'center 24%',
+              backgroundPosition: 'center 28%',
               backgroundSize: 'cover',
-              opacity: preset.variant === 'jungle-clearing' ? 0.56 : 0.48,
+              opacity: preset.variant === 'jungle-clearing' ? 0.34 : 0.28,
               WebkitMaskImage: COMPACT_HORIZON_MASK,
               maskImage: COMPACT_HORIZON_MASK,
               pointerEvents: 'none',
@@ -359,23 +361,26 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
           />
         )}
 
-        {isThemed && creekPath && width > 0 && height > 0 && (() => {
+        {isThemed && river && width > 0 && height > 0 && (() => {
           const safeId = spec.id.replace(/[^a-zA-Z0-9_-]/g, '_');
           const fadeId = `block-creek-fade-${safeId}`;
           const maskId = `block-creek-mask-${safeId}`;
+          const pct = (yVal: number) => `${Math.max(0, Math.min(100, Math.round((yVal / height) * 1000) / 10))}%`;
           return (
           <svg
             viewBox={`0 0 ${width} ${height}`}
             width={width}
             height={height}
+            preserveAspectRatio="none"
+            data-testid="biome-river-svg"
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}
           >
             <defs>
-              <linearGradient id={fadeId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#fff" stopOpacity="0" />
-                <stop offset="8%" stopColor="#fff" stopOpacity="1" />
-                <stop offset={spec.nextTarget === null ? '82%' : '93%'} stopColor="#fff" stopOpacity="1" />
-                <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+              <linearGradient id={fadeId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={height}>
+                <stop offset={pct(river.fadeTopStartY)} stopColor="#fff" stopOpacity="0" />
+                <stop offset={pct(river.fadeTopEndY)} stopColor="#fff" stopOpacity="1" />
+                <stop offset={pct(river.fadeBottomStartY)} stopColor="#fff" stopOpacity="1" />
+                <stop offset={pct(river.fadeBottomEndY)} stopColor="#fff" stopOpacity="0" />
               </linearGradient>
               <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
                 <rect x="0" y="0" width={width} height={height} fill={`url(#${fadeId})`} />
@@ -384,7 +389,7 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
             <g mask={`url(#${maskId})`}>
               {water.shadowColor && (
                 <path
-                  d={creekPath}
+                  d={river.path}
                   transform="translate(0, 3)"
                   fill="none"
                   stroke={water.shadowColor}
@@ -398,7 +403,7 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
                 />
               )}
               <path
-                d={creekPath}
+                d={river.path}
                 fill="none"
                 stroke={water.bankColor}
                 strokeOpacity={String(isCompactWidth ? water.bankOpacityCompact : water.bankOpacityDesktop)}
@@ -406,7 +411,7 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
                 strokeLinecap="round"
               />
               <path
-                d={creekPath}
+                d={river.path}
                 fill="none"
                 stroke={water.waterColor}
                 strokeOpacity={String(isCompactWidth ? water.waterOpacityCompact : water.waterOpacityDesktop)}
@@ -414,7 +419,7 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
                 strokeLinecap="round"
               />
               <path
-                d={creekPath}
+                d={river.path}
                 fill="none"
                 stroke={water.midColor}
                 strokeOpacity={String(isCompactWidth ? water.midOpacityCompact : water.midOpacityDesktop)}
@@ -422,13 +427,13 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
                 strokeLinecap="round"
               />
               <path
-                d={creekPath}
+                d={river.path}
                 fill="none"
                 stroke={water.glintColor}
                 strokeOpacity={String(isCompactWidth ? water.glintOpacityCompact : water.glintOpacityDesktop)}
                 strokeWidth={String(water.glintWidth)}
                 strokeLinecap="round"
-                strokeDasharray="18 42"
+                strokeDasharray={isJungle ? '14 48' : '18 42'}
               />
             </g>
           </svg>

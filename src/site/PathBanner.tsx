@@ -1,8 +1,20 @@
 import { memo, useLayoutEffect } from 'react';
 import { useT } from './i18n';
-import { IconChevronDown, IconGuidebook } from './icons';
+import { IconChevronDown } from './icons';
 import { stripStagePrefix } from './localize';
 import { href } from './logic';
+import { PathCharacter } from './PathCharacters';
+
+export type PathChromeBiome = 'savanna' | 'jungle';
+
+/** Определяет биом оформления шапки раздела и нижней панели навигации пути. */
+export function resolvePathChromeBiome(
+  biome?: string | null,
+  courseSlug?: string | null,
+): PathChromeBiome {
+  if (biome === 'savanna' || courseSlug === 'slonovedenie') return 'savanna';
+  return 'jungle';
+}
 
 export interface SectionAccentTarget {
   style: {
@@ -13,13 +25,14 @@ export interface SectionAccentTarget {
 }
 
 /**
- * Императивно синхронизирует CSS-переменную `--section-accent` и `data-section-accent`
- * на корневом элементе документа под цвет текущего раздела.
+ * Императивно синхронизирует CSS-переменную `--section-accent`, `data-section-accent`
+ * и `data-path-biome` на корневом элементе документа под текущий раздел и биом.
  */
 export function applySectionAccent(
   root: SectionAccentTarget | null | undefined,
   activeColor: string | undefined,
   enabled: boolean,
+  biome?: PathChromeBiome,
 ): void {
   if (!root) return;
   if (enabled && activeColor) {
@@ -28,6 +41,11 @@ export function applySectionAccent(
   } else {
     root.style.removeProperty('--section-accent');
     delete root.dataset.sectionAccent;
+  }
+  if (enabled && biome) {
+    root.dataset.pathBiome = biome;
+  } else {
+    delete root.dataset.pathBiome;
   }
 }
 
@@ -40,11 +58,12 @@ export interface PathBannerProps {
   unitTranslated: boolean;
   courseSlug: string;
   unitId: string;
+  biome?: string;
   onOpenPicker: () => void;
   pickerOpen?: boolean;
 }
 
-/** Верхний липкий баннер пути (`.banner`) с императивной синхронизацией `--section-accent`. */
+/** Верхний липкий баннер пути (`.banner`) с императивной синхронизацией `--section-accent` и `data-path-biome`. */
 export const PathBanner = memo(function PathBanner({
   activeColor,
   activeTitle,
@@ -54,22 +73,31 @@ export const PathBanner = memo(function PathBanner({
   unitTranslated,
   courseSlug,
   unitId,
+  biome,
   onOpenPicker,
   pickerOpen = false,
 }: PathBannerProps) {
   const { t, lang } = useT();
+  const chromeBiome = resolvePathChromeBiome(biome, courseSlug);
 
   useLayoutEffect(() => {
     const root = typeof document !== 'undefined' ? document.documentElement : null;
-    applySectionAccent(root, activeColor, true);
+    applySectionAccent(root, activeColor, true, chromeBiome);
     return () => {
       applySectionAccent(root, undefined, false);
     };
-  }, [activeColor]);
+  }, [activeColor, chromeBiome]);
 
   return (
     <div className="banner-overlay">
-      <div className="banner" style={{ ['--unit' as string]: activeColor }}>
+      <div
+        className="banner"
+        data-banner-biome={chromeBiome}
+        style={{ ['--unit' as string]: activeColor }}
+      >
+        <span className="banner-chrome" aria-hidden="true">
+          <span className="banner-alcove" />
+        </span>
         <button
           type="button"
           className="banner-main"
@@ -87,12 +115,14 @@ export const PathBanner = memo(function PathBanner({
           </span>
           <IconChevronDown size={16} />
         </button>
-        <div className="banner-actions">
-          <a className="banner-guide" href={href.guide(courseSlug, unitId)} title={t('path.guidebook')} aria-label={t('path.guidebook')}>
-            <IconGuidebook size={18} />
-            <span className="banner-guide-lbl">{t('path.guidebook')}</span>
-          </a>
-        </div>
+        <a
+          className="banner-guide is-mascot"
+          href={href.guide(courseSlug, unitId)}
+          title={t('path.guidebook')}
+          aria-label={t('path.guidebook')}
+        >
+          <PathCharacter role="reader" side="right" attitude="peek" variant="node" biome={chromeBiome} phase={3} />
+        </a>
       </div>
     </div>
   );

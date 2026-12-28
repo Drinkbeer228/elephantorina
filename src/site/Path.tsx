@@ -1,20 +1,8 @@
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CourseOverlay, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { attachActiveUnitTracker, readActiveUnitIdFromDom } from './activeUnit';
-import { Bolus } from './Bolus';
-import {
-  BOLUS_HOP_TIMING,
-  BOLUS_START_ID,
-  buildHopSequenceKeyframes,
-  getBolusPlacement,
-  getCurrentLessonId,
-  loadBolusAnchors,
-  resolveBolusTransition,
-  saveBolusAnchors,
-  type BolusPhase,
-} from './bolusLogic';
 import { loadCourseOverlays, loadManifestCourses, useAsync, type loadLangManifest } from './data';
-import { IconBook, IconCheck, IconStar, IconTrophy, Stars5 } from './icons';
+import { IconBook, IconCheck, IconStar, IconTrophy } from './icons';
 import {
   module1TagOnRight,
   module1WaveOffset,
@@ -52,7 +40,7 @@ import type { SceneWindowRegistry } from './sceneWindowRegistry';
 import { computeUnitScrollTop } from './sectionJump';
 import { useSectionJump } from './useSectionJump';
 import { useT } from './i18n';
-import { href, REVIEW_PREFIX, unlockedLessons } from './logic';
+import { getCurrentLessonId, href, REVIEW_PREFIX, unlockedLessons } from './logic';
 import { displayLessonTitle, locCourseMeta, locUnitTitle, stripStagePrefix } from './localize';
 import { getProgress, useProgress } from './state';
 import { type Progress as P } from './store';
@@ -81,7 +69,6 @@ import {
 /** Сквозная волна по всему курсу: влево — вправо — влево, без сброса в начале раздела. */
 const waveOffset = (n: number) => Math.round(Math.sin((n * Math.PI) / 3) * 72);
 export { REVIEW_PREFIX };
-const UNIFIED_BOLUS_KEY = '__unified__';
 const UNIFIED_TRANSITION_HEIGHT = 220;
 const REVIEW_MIN = 3;
 const EMPTY_OVERLAYS: Readonly<Record<string, CourseOverlay | null>> = {};
@@ -124,18 +111,6 @@ export function buildPathNodes(course: SiteCourse, p: P): NodeInfo[] {
   });
   return out;
 }
-
-/** Прогресс пройденного урока: 0–5 звёзд вместо сухого процента (процент остаётся в подсказке). */
-const Stars = ({ best }: { best: number }) => {
-  const n = Math.min(5, Math.max(0, Math.round(best / 20)));
-  return (
-    <span className="node-stars" title={`${best}%`} aria-label={`${best}%`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <span key={i} className={i <= n ? 'on' : ''}><IconStar size={12} /></span>
-      ))}
-    </span>
-  );
-};
 
 /** Препятствие на тропе, расчищающееся при завершении предшествующего урока (один раз за сессию). */
 function PathObstacle({ id, kind, cleared, animateOnce, offset }: { id: string; kind: ObstacleKind; cleared: boolean; animateOnce: boolean; offset: number }) {
@@ -188,10 +163,6 @@ interface SharedBandProps {
   open: string | null;
   setOpen: (id: string | null) => void;
   currentLessonId: string | undefined;
-  bolusPlacement: ReturnType<typeof getBolusPlacement>;
-  jumpState: { fromId: string; toId: string; key: string } | null;
-  bolusPhase: BolusPhase;
-  bolusMoverRef: React.MutableRefObject<HTMLSpanElement | null>;
   sprouting: Map<string, NodeSproutPlan>;
   seenOnEnter: Set<string>;
 }
@@ -206,7 +177,6 @@ function renderPathNode({
   biomeName,
   bandBiome,
   nodeCast,
-  isFirstGlobalNode,
   p,
   lang,
   t,
@@ -214,10 +184,6 @@ function renderPathNode({
   open,
   setOpen,
   currentLessonId,
-  bolusPlacement,
-  jumpState,
-  bolusPhase,
-  bolusMoverRef,
   sprouting,
   seenOnEnter,
   obsOffset,
@@ -230,7 +196,6 @@ function renderPathNode({
   biomeName?: 'savanna' | 'jungle';
   bandBiome?: 'savanna' | 'jungle';
   nodeCast?: ReturnType<typeof planPathCast>[number]['nodes'][number];
-  isFirstGlobalNode: boolean;
   p: P;
   lang: 'ru' | 'en';
   t: ReturnType<typeof useT>['t'];
@@ -238,10 +203,6 @@ function renderPathNode({
   open: string | null;
   setOpen: (id: string | null) => void;
   currentLessonId: string | undefined;
-  bolusPlacement: ReturnType<typeof getBolusPlacement>;
-  jumpState: { fromId: string; toId: string; key: string } | null;
-  bolusPhase: BolusPhase;
-  bolusMoverRef: React.MutableRefObject<HTMLSpanElement | null>;
   sprouting: Map<string, NodeSproutPlan>;
   seenOnEnter: Set<string>;
   obsOffset: number;
@@ -257,11 +218,7 @@ function renderPathNode({
   const nodeStateAttr = n.locked ? 'locked' : n.done ? 'done' : isCur ? 'current' : 'open';
   const savannaVariant = isSavanna ? resolveSavannaNodeVariant(entry.nodeStartIndex + i, n.kind) : undefined;
   const savannaState = isSavanna ? resolveSavannaNodeState({ done: n.done, isCur, locked: n.locked }) : undefined;
-  const isBolusStartHere = bolusPlacement.anchorId === BOLUS_START_ID;
-  const isBolusNodeHere = bolusPlacement.onNode && bolusPlacement.anchorId === n.id;
-  const isBolusJumpingHere = Boolean(jumpState && isBolusNodeHere);
   const obstacle = (PATH_OBSTACLES as Record<string, ObstacleKind | undefined>)[n.id];
-  const showStars = n.done && !!rec?.done;
   const sproutPlan = sprouting.get(n.id);
   const nodeBoxStyle: React.CSSProperties = sproutPlan
     ? { left: off, ['--sprout-delay' as string]: `${sproutPlan.nodeDelayMs}ms` }
@@ -275,9 +232,8 @@ function renderPathNode({
         data-node-state={nodeStateAttr}
         data-node-kind={nodeKindClass}
         data-node-variant={savannaVariant}
-        data-has-stars={showStars ? '1' : undefined}
         data-sprouting={sproutPlan ? '1' : undefined}
-        className={`nodebox${isCur ? ' cur' : ''}${n.done ? ' is-done' : ''}${n.locked ? ' is-locked' : ''}${n.kind === 'review' ? ' is-review' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}${sproutPlan ? ' sprouting' : ''}`}
+        className={`nodebox${isCur ? ' cur' : ''}${n.done ? ' is-done' : ''}${n.locked ? ' is-locked' : ''}${n.kind === 'review' ? ' is-review' : ''}${isOpen ? ' open' : ''}${sproutPlan ? ' sprouting' : ''}`}
         style={nodeBoxStyle}
       >
         {nodeCast && (
@@ -287,17 +243,12 @@ function renderPathNode({
         )}
         <button
           type="button"
-          className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusNodeHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}${n.locked ? ' locked' : ''}`}
+          className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${n.done ? ' done' : ''}${n.locked ? ' locked' : ''}`}
           onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}
           tabIndex={-1}
           aria-hidden="true"
         >
           <span className="node-tag-title">{title}</span>
-          {isBolusNodeHere && (
-            <span className="node-tag-meta tabnum">
-              <span className="node-tag-here">{t('modules.here')}</span>
-            </span>
-          )}
         </button>
         {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
         {isCur && !isSavanna && <span className="ring"><i /></span>}
@@ -316,7 +267,7 @@ function renderPathNode({
             ))}
           </span>
         )}
-        <button className={`node ${nodeKindClass}${n.locked && n.kind === 'review' ? ' locked' : ''}${isSavanna ? ' is-savanna' : ''}`} aria-label={isBolusNodeHere ? `${title} — ${t('modules.here')}` : title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
+        <button className={`node ${nodeKindClass}${n.locked && n.kind === 'review' ? ' locked' : ''}${isSavanna ? ' is-savanna' : ''}`} aria-label={title} aria-expanded={isOpen} onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? null : n.id); }}>
           {isSavanna ? (
             <SavannaNodeArt
               variant={savannaVariant!}
@@ -329,25 +280,6 @@ function renderPathNode({
             n.done ? <IconCheck /> : n.kind === 'review' ? <IconTrophy /> : lessonIcon(n.lesson!)
           )}
         </button>
-        {showStars && <Stars best={rec.best} />}
-        {isFirstGlobalNode && (
-          <span className="bolus-spot bolus-spot-start" data-bolus-start="1" aria-hidden="true">
-            {isBolusStartHere && (
-              <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={BOLUS_START_ID}>
-                <Bolus jumping={false} />
-              </span>
-            )}
-          </span>
-        )}
-        {(n.kind === 'lesson' || n.kind === 'review') && (
-          <span className="bolus-spot bolus-spot-node" data-bolus-node={n.id} aria-hidden="true">
-            {isBolusNodeHere && (
-              <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={n.id}>
-                <Bolus phase={isBolusJumpingHere ? bolusPhase : 'idle'} />
-              </span>
-            )}
-          </span>
-        )}
         {isOpen && (
           <div className="pop" id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
             <h3>{title}</h3>
@@ -355,7 +287,7 @@ function renderPathNode({
               {n.kind === 'review'
                 ? t('path.reviewOf', { n: doneExercises(entry.unit, p) })
                 : rec?.done
-                  ? <>{t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal })} · <Stars5 value={rec.best / 20} size={13} /></>
+                  ? t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal })
                   : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
             </p>
             <a className="btn" href={go}>{rec?.done ? t('path.again') : t('path.start')}</a>
@@ -471,10 +403,6 @@ const BiomeUnitSection = memo(function BiomeUnitSection({
   open,
   setOpen,
   currentLessonId,
-  bolusPlacement,
-  jumpState,
-  bolusPhase,
-  bolusMoverRef,
   sprouting,
   seenOnEnter,
 }: {
@@ -493,10 +421,6 @@ const BiomeUnitSection = memo(function BiomeUnitSection({
   open: string | null;
   setOpen: (id: string | null) => void;
   currentLessonId: string | undefined;
-  bolusPlacement: ReturnType<typeof getBolusPlacement>;
-  jumpState: { fromId: string; toId: string; key: string } | null;
-  bolusPhase: BolusPhase;
-  bolusMoverRef: React.MutableRefObject<HTMLSpanElement | null>;
   sprouting: Map<string, NodeSproutPlan>;
   seenOnEnter: Set<string>;
 }) {
@@ -547,7 +471,6 @@ const BiomeUnitSection = memo(function BiomeUnitSection({
             biomeName: entryDone ? 'jungle' : biome,
             bandBiome: biome,
             nodeCast: plan.nodes[i],
-            isFirstGlobalNode: entry.nodeStartIndex + i === 0,
             p,
             lang,
             t,
@@ -555,10 +478,6 @@ const BiomeUnitSection = memo(function BiomeUnitSection({
             open,
             setOpen,
             currentLessonId,
-            bolusPlacement,
-            jumpState,
-            bolusPhase,
-            bolusMoverRef,
             sprouting,
             seenOnEnter,
             obsOffset,
@@ -584,10 +503,6 @@ const BiomeBandView = memo(function BiomeBandView({
   open,
   setOpen,
   currentLessonId,
-  bolusPlacement,
-  jumpState,
-  bolusPhase,
-  bolusMoverRef,
   sprouting,
   seenOnEnter,
   prewarmScrollY,
@@ -958,10 +873,6 @@ const BiomeBandView = memo(function BiomeBandView({
             open={openUnitId === entry.unit.id ? open : null}
             setOpen={setOpen}
             currentLessonId={currentLessonId}
-            bolusPlacement={bolusPlacement}
-            jumpState={jumpState}
-            bolusPhase={bolusPhase}
-            bolusMoverRef={bolusMoverRef}
             sprouting={sprouting}
             seenOnEnter={seenOnEnter}
           />
@@ -993,10 +904,6 @@ const NeutralBandView = memo(function NeutralBandView({
   open,
   setOpen,
   currentLessonId,
-  bolusPlacement,
-  jumpState,
-  bolusPhase,
-  bolusMoverRef,
   sprouting,
   seenOnEnter,
 }: SharedBandProps) {
@@ -1128,7 +1035,6 @@ const NeutralBandView = memo(function NeutralBandView({
                   off,
                   hasBiome: false,
                   nodeCast: plan.nodes[i],
-                  isFirstGlobalNode: entry.nodeStartIndex + i === 0,
                   p,
                   lang,
                   t,
@@ -1136,10 +1042,6 @@ const NeutralBandView = memo(function NeutralBandView({
                   open,
                   setOpen,
                   currentLessonId,
-                  bolusPlacement,
-                  jumpState,
-                  bolusPhase,
-                  bolusMoverRef,
                   sprouting,
                   seenOnEnter,
                   obsOffset,
@@ -1261,13 +1163,8 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   const overlays = langData.state === 'ready' ? langData.value.overlays : EMPTY_OVERLAYS;
   const langManifest = langData.state === 'ready' ? langData.value.langManifest : null;
 
-  const [jumpState, setJumpState] = useState<{ fromId: string; toId: string; key: string } | null>(null);
-  const [bolusPhase, setBolusPhase] = useState<BolusPhase>('idle');
   const [sprouting, setSprouting] = useState<Map<string, NodeSproutPlan>>(() => new Map());
   const pathRootRef = useRef<HTMLDivElement | null>(null);
-  const bolusMoverRef = useRef<HTMLSpanElement | null>(null);
-  const resolvedBolusKeyRef = useRef<string>('');
-  const completedJumpKeyRef = useRef<string | null>(null);
   const prevProgressRef = useRef<P | null>(null);
   const sproutTimerRef = useRef<number | null>(null);
   const consumedRouteKeyRef = useRef<string>('');
@@ -1574,30 +1471,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   );
   const activeColor = activeEntry ? (activeEntry.theme?.accent ?? unitColor(activeEntry.courseIndex, activeEntry.unitIndex)) : undefined;
 
-  const bolusPlacement = useMemo(() => getBolusPlacement(model.nodes), [model.nodes]);
   const currentLessonId = useMemo(() => getCurrentLessonId(model.nodes), [model.nodes]);
-
-  useEffect(() => {
-    if (model.nodes.length === 0) return;
-    const key = `${UNIFIED_BOLUS_KEY}:${bolusPlacement.anchorId}`;
-    if (resolvedBolusKeyRef.current === key) return;
-    resolvedBolusKeyRef.current = key;
-
-    let storage: Storage | null = null;
-    try {
-      storage = typeof window !== 'undefined' ? window.localStorage : null;
-    } catch {
-      storage = null;
-    }
-    const map = loadBolusAnchors(storage);
-    const decision = resolveBolusTransition(model.nodes, map[UNIFIED_BOLUS_KEY], bolusPlacement);
-
-    if (map[UNIFIED_BOLUS_KEY] !== decision.nextStoredAnchor) {
-      saveBolusAnchors({ ...map, [UNIFIED_BOLUS_KEY]: decision.nextStoredAnchor }, storage);
-    }
-
-    if (decision.jump) setJumpState({ ...decision.jump, key });
-  }, [model.nodes, bolusPlacement]);
 
   useLayoutEffect(() => {
     if (readyCourses.length === 0) return;
@@ -1639,102 +1513,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
     };
   }, []);
 
-  useLayoutEffect(() => {
-    if (!jumpState) return;
-    if (completedJumpKeyRef.current === jumpState.key) {
-      setBolusPhase('idle');
-      setJumpState(null);
-      return;
-    }
-
-    const root = pathRootRef.current;
-    const mover = bolusMoverRef.current;
-    if (!root || !mover) return;
-
-    const resetDone = () => {
-      mover.style.transform = '';
-      completedJumpKeyRef.current = jumpState.key;
-      setBolusPhase('idle');
-      setJumpState(null);
-    };
-
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      resetDone();
-      return;
-    }
-
-    const measureDelta = () => {
-      const fromEl =
-        jumpState.fromId === BOLUS_START_ID
-          ? root.querySelector<HTMLElement>('[data-bolus-start="1"]')
-          : root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.fromId)}"]`);
-      const toEl = root.querySelector<HTMLElement>(`[data-bolus-node="${CSS.escape(jumpState.toId)}"]`);
-      if (!fromEl || !toEl) return null;
-      const fromRect = fromEl.getBoundingClientRect();
-      const toRect = toEl.getBoundingClientRect();
-      return { dx: fromRect.left - toRect.left, dy: fromRect.top - toRect.top };
-    };
-
-    const initial = measureDelta();
-    if (!initial || Math.hypot(initial.dx, initial.dy) < 4 || typeof mover.animate !== 'function') {
-      resetDone();
-      return;
-    }
-
-    // 1. Park Bolus calmly on the previous node before first paint.
-    mover.style.transform = `translate(${initial.dx}px, ${initial.dy}px)`;
-    setBolusPhase('hold');
-
-    let anim: Animation | null = null;
-    let cancelled = false;
-    const timers: number[] = [];
-    const { holdMs, prepMs, airMs, landMs } = BOLUS_HOP_TIMING;
-    const activeMs = prepMs + airMs + landMs;
-
-    // 2. Wait ~1.5s, then play anticipation -> arc -> soft landing -> recovery.
-    timers.push(window.setTimeout(() => {
-      if (cancelled) return;
-      const live = measureDelta() ?? initial;
-      const steps = buildHopSequenceKeyframes(live.dx, live.dy).map((k) => ({
-        offset: k.offset,
-        transform: `translate(${k.x}px, ${k.y}px) scale(${k.scaleX}, ${k.scaleY}) rotate(${k.rotateDeg}deg)`,
-      }));
-
-      setBolusPhase('prep');
-      anim = mover.animate(steps, {
-        duration: activeMs,
-        easing: 'linear',
-        fill: 'forwards',
-      });
-      mover.style.transform = '';
-
-      timers.push(window.setTimeout(() => {
-        if (!cancelled) setBolusPhase('air');
-      }, prepMs));
-
-      timers.push(window.setTimeout(() => {
-        if (!cancelled) setBolusPhase('land');
-      }, prepMs + airMs));
-
-      const finish = () => {
-        if (cancelled) return;
-        anim?.cancel();
-        resetDone();
-      };
-      anim.onfinish = finish;
-      anim.oncancel = () => {
-        if (!cancelled) mover.style.transform = '';
-      };
-    }, holdMs));
-
-    return () => {
-      cancelled = true;
-      for (const id of timers) window.clearTimeout(id);
-      if (anim) anim.cancel();
-      mover.style.transform = '';
-    };
-  }, [jumpState]);
-
   const pathInitialReady = bundle.state === 'ready' && (lang === 'ru' || langData.state === 'ready');
   if (pathInitialReady) hasLoadedOnceRef.current = true;
   if (bundle.state === 'loading' || (lang !== 'ru' && langData.state === 'loading' && !hasLoadedOnceRef.current)) {
@@ -1760,6 +1538,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         unitTranslated={activeUt.translated}
         courseSlug={activeEntry.course.slug}
         unitId={activeEntry.unit.id}
+        biome={activeEntry.biome}
         onOpenPicker={handleOpenPicker}
         pickerOpen={picking}
       />
@@ -1787,10 +1566,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           open={open}
           setOpen={setOpen}
           currentLessonId={currentLessonId}
-          bolusPlacement={bolusPlacement}
-          jumpState={jumpState}
-          bolusPhase={bolusPhase}
-          bolusMoverRef={bolusMoverRef}
           sprouting={sprouting}
           onBeforeExitToUnit={handleBeforePilotExit}
         />
@@ -1809,10 +1584,6 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
             open: bandHasOpen ? open : null,
             setOpen,
             currentLessonId,
-            bolusPlacement,
-            jumpState,
-            bolusPhase,
-            bolusMoverRef,
             sprouting,
             seenOnEnter,
           };

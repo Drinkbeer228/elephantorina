@@ -4,24 +4,25 @@ import { subscribeScrollSync } from './activeUnit';
 import {
   computeRecycledPropSlots,
   createBiomeAmbientController,
-  isBolusStartAllowedInBlock,
   type BiomeAmbientController,
   type BiomeBlockSpec,
   type PropAvoidRect,
 } from './biomeBlock';
 import { BiomeBlockBackdrop } from './BiomeBlockBackdrop';
-import { Bolus } from './Bolus';
-import { BOLUS_START_ID, type BolusPhase, type BolusPlacement } from './bolusLogic';
-import { IconBook, IconCheck, IconStar, IconTrophy, Stars5 } from './icons';
+import {
+  BiomeNodePlaque,
+  resolveNodePlaqueState,
+  resolvePlaqueWaveOffset,
+  type NodePlaqueBiome,
+} from './BiomeNodePlaque';
+import { IconBook, IconCheck, IconStar, IconTrophy } from './icons';
 import type { useT } from './i18n';
-import { module1TagOnRight, module1WaveOffset, savannaWaveOffset } from './jungleLayout';
+import { module1TagOnRight, module1WaveOffset } from './jungleLayout';
 import { displayLessonTitle, locUnitTitle, stripStagePrefix } from './localize';
 import { href } from './logic';
 import { SPROUT_DUST_PARTICLES, type NodeSproutPlan } from './nodeUnlock';
-import { JungleNodeArt, resolveJungleNodeState, resolveJungleNodeVariant } from './JungleNodeArt';
 import { PathCharacter } from './PathCharacters';
 import { planPathCast } from './pathCast';
-import { SavannaNodeArt, resolveSavannaNodeState, resolveSavannaNodeVariant } from './SavannaNodeArt';
 import { useSoundEnabled } from './sound';
 import type { Progress as P } from './store';
 import type { UnifiedUnitEntry } from './unifiedPath';
@@ -29,20 +30,6 @@ import type { UnifiedUnitEntry } from './unifiedPath';
 const lessonIcon = (l: SiteLesson) => (l.exercises.length ? <IconStar /> : <IconBook />);
 const doneExercises = (u: SiteUnit, p: P) =>
   u.lessons.reduce((a, l) => a + (p.lessons[l.id]?.done ? l.exercises.length : 0), 0);
-
-const BlockStars = ({ best }: { best: number }) => {
-  const n = Math.min(5, Math.max(0, Math.round(best / 20)));
-  return (
-    <span className="node-stars" title={`${best}%`} aria-label={`${best}%`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <span key={i} className={i <= n ? 'on' : ''}>
-          <IconStar size={12} />
-        </span>
-      ))}
-    </span>
-  );
-};
-
 
 interface TrailSegment {
   key: string;
@@ -64,10 +51,6 @@ export interface BiomeBlockViewProps {
   open: string | null;
   setOpen: (id: string | null) => void;
   currentLessonId: string | undefined;
-  bolusPlacement: BolusPlacement;
-  jumpState: { fromId: string; toId: string; key: string } | null;
-  bolusPhase: BolusPhase;
-  bolusMoverRef: React.MutableRefObject<HTMLSpanElement | null>;
   sprouting: Map<string, NodeSproutPlan>;
   onBeforeExitToUnit?: (targetUnitId: string) => void;
 }
@@ -76,6 +59,7 @@ export interface BiomeBlockViewProps {
  * Автономный mobile-first экран одного блока-главы («биома»).
  * - Сохраняет DOM-контракт `.jungle-scene` → `section.unit` → `.path` → `.nodebox` / `.pop`
  *   для `src/site/path-popover-fix.css`, текущих токенов, `DAY_ONLY_THEME = true`, `tapFeedback` и i18n.
+ * - Рендерит широкие 3-состоянные таблички (`locked` / `active` / `completed`) для биомов саванны и джунглей.
  * - Обновляет фиксированный `propPool` через `rAF` + CSS `transform` без пересоздания DOM.
  * - При размонтировании полностью выгружает Web Audio, rAF, подписки и ResizeObserver.
  */
@@ -89,10 +73,6 @@ export const BiomeBlockView = memo(function BiomeBlockView({
   open,
   setOpen,
   currentLessonId,
-  bolusPlacement,
-  jumpState,
-  bolusPhase,
-  bolusMoverRef,
   sprouting,
   onBeforeExitToUnit,
 }: BiomeBlockViewProps) {
@@ -103,33 +83,34 @@ export const BiomeBlockView = memo(function BiomeBlockView({
 
   const isSavanna = spec.biome.kind === 'savanna';
   const isJungle = spec.biome.kind === 'jungle';
+  const plaqueBiome: NodePlaqueBiome | null = isSavanna ? 'savanna' : isJungle ? 'jungle' : null;
   const isShortBlock = spec.nodes.length <= 3;
   const ov = overlays[spec.courseSlug] ?? null;
   const nextOv = spec.nextTarget ? (overlays[spec.nextTarget.courseSlug] ?? null) : null;
   const blockDone = spec.nodes.length > 0 && spec.nodes.every((n) => n.done);
   const blockHasOpen = Boolean(open && spec.nodes.some((n) => n.id === open));
 
-  // Проверяем, находится ли глобальный Болюс (`__unified__`) внутри этого блока; если вне — не рендерим и не трогаем.
-  // Стартовый якорь (`BOLUS_START_ID`) принадлежит исключительно самому первому глобальному разделу (`unit:slon-1`).
-  const isFirstGlobalBlock = isBolusStartAllowedInBlock(spec, entry.globalUnitIndex);
-  const bolusNodeInBlock = useMemo(
-    () => bolusPlacement.onNode && spec.nodes.some((n) => n.id === bolusPlacement.anchorId),
-    [bolusPlacement.onNode, bolusPlacement.anchorId, spec.nodes],
-  );
-  const bolusStartInBlock = isFirstGlobalBlock && bolusPlacement.anchorId === BOLUS_START_ID;
-
-  const castPlan = useMemo(() => {
-    const currentNodeIndex = spec.nodes.findIndex((n) => n.id === currentLessonId);
-    const waveOffsets = spec.nodes.map((_, i) => (isSavanna ? savannaWaveOffset(i) : module1WaveOffset(i)));
-    return planPathCast([{ id: spec.id, nodeCount: spec.nodes.length, currentNodeIndex, waveOffsets }])[0]!;
-  }, [spec.id, spec.nodes, currentLessonId, isSavanna]);
-
   const [layout, setLayout] = useState<{
     width: number;
     height: number;
     viewportWidth: number;
     nodes: Array<{ id: string; x: number; y: number; done: boolean }>;
-  }>({ width: 0, height: 0, viewportWidth: 390, nodes: [] });
+  }>(() => ({
+    width: 0,
+    height: 0,
+    viewportWidth: typeof window !== 'undefined' ? Math.round(window.innerWidth || 390) : 390,
+    nodes: [],
+  }));
+
+  const isCompact = layout.viewportWidth <= 480;
+
+  const castPlan = useMemo(() => {
+    const currentNodeIndex = spec.nodes.findIndex((n) => n.id === currentLessonId);
+    const waveOffsets = spec.nodes.map((_, i) =>
+      plaqueBiome ? resolvePlaqueWaveOffset(i, isCompact) : module1WaveOffset(i),
+    );
+    return planPathCast([{ id: spec.id, nodeCount: spec.nodes.length, currentNodeIndex, waveOffsets }])[0]!;
+  }, [spec.id, spec.nodes, currentLessonId, plaqueBiome, isCompact]);
 
   // Кэш геометрии блока для rAF-рециклинга пула без layout thrash на скролле.
   const geomRef = useRef<{
@@ -137,8 +118,8 @@ export const BiomeBlockView = memo(function BiomeBlockView({
     height: number;
     viewportWidth: number;
     docTop: number;
-    tagRects: PropAvoidRect[];
-  }>({ width: 390, height: 1400, viewportWidth: 390, docTop: 0, tagRects: [] });
+    avoidRects: PropAvoidRect[];
+  }>({ width: 390, height: 1400, viewportWidth: 390, docTop: 0, avoidRects: [] });
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
@@ -149,24 +130,24 @@ export const BiomeBlockView = memo(function BiomeBlockView({
       if (!alive || !wrap.isConnected) return;
       const rect = wrap.getBoundingClientRect();
       const width = Math.round(rect.width);
-      const height = Math.round(rect.height);
+      const height = Math.ceil(rect.height);
       const viewportWidth = Math.round(window.innerWidth || width || 390);
       if (width <= 0 || height <= 0) return;
 
       const curScrollY =
         window.scrollY || document.documentElement?.scrollTop || document.scrollingElement?.scrollTop || 0;
-      const tagRects: PropAvoidRect[] = [];
-      wrap.querySelectorAll<HTMLElement>('.node-tag').forEach((el) => {
+      const avoidRects: PropAvoidRect[] = [];
+      wrap.querySelectorAll<HTMLElement>('.node-plaque, .node-tag').forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.width <= 0 || r.height <= 0) return;
-        tagRects.push({
+        avoidRects.push({
           left: Math.round((r.left - rect.left) * 10) / 10,
           top: Math.round((r.top - rect.top) * 10) / 10,
           right: Math.round((r.right - rect.left) * 10) / 10,
           bottom: Math.round((r.bottom - rect.top) * 10) / 10,
         });
       });
-      geomRef.current = { width, height, viewportWidth, docTop: rect.top + curScrollY, tagRects };
+      geomRef.current = { width, height, viewportWidth, docTop: rect.top + curScrollY, avoidRects };
 
       const doneById = new Map(spec.nodes.map((n) => [n.id, n.done]));
       const measuredNodes: Array<{ id: string; x: number; y: number; done: boolean }> = [];
@@ -230,7 +211,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
     const applyPoolPositions = (knownScrollY?: number) => {
       rafId = 0;
       if (!active) return;
-      const { width, height, viewportWidth, docTop, tagRects } = geomRef.current;
+      const { width, height, viewportWidth, docTop, avoidRects } = geomRef.current;
       const scrollY = knownScrollY ?? readScrollY();
       const localScrollTop = Math.max(0, scrollY - docTop);
       const viewportHeight = window.visualViewport?.height || window.innerHeight || 844;
@@ -242,7 +223,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
         containerWidth: width,
         containerHeight: height,
         viewportWidth,
-        avoidRects: tagRects,
+        avoidRects,
       });
 
       for (let i = 0; i < slots.length; i++) {
@@ -359,6 +340,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
       data-biome={spec.biome.kind}
       data-biome-zone={spec.biome.zoneVariant}
       data-biome-block={spec.id}
+      data-plaque-nodes={plaqueBiome ? '1' : undefined}
       data-short-block={isShortBlock ? '1' : undefined}
       data-testid="biome-block-view"
       style={{ display: 'flex', flexDirection: 'column' }}
@@ -439,9 +421,12 @@ export const BiomeBlockView = memo(function BiomeBlockView({
         data-course-slug={spec.courseSlug}
         style={{ ['--unit' as string]: spec.biome.accent }}
       >
-        <div className="path" style={isShortBlock ? { gap: 76, paddingTop: 132 } : undefined}>
+        <div
+          className={`path${plaqueBiome ? ' is-plaque-path' : ''}`}
+          style={isShortBlock ? (plaqueBiome ? { gap: 38 } : { gap: 76, paddingTop: 132 }) : undefined}
+        >
           {spec.nodes.map((n, i) => {
-            const off = isSavanna ? savannaWaveOffset(i) : module1WaveOffset(i);
+            const off = plaqueBiome ? resolvePlaqueWaveOffset(i, isCompact) : module1WaveOffset(i);
             const nodeCast = castPlan?.nodes[i];
             const isCur = currentLessonId === n.id;
             const isOpen = open === n.id;
@@ -454,14 +439,16 @@ export const BiomeBlockView = memo(function BiomeBlockView({
             const tagOnRight = module1TagOnRight(off, nodeCast);
             const nodeKindClass =
               n.kind === 'review' ? 'review' : n.locked ? 'locked' : n.done ? 'done' : isCur ? 'cur' : 'todo';
-            const nodeStateAttr = n.locked ? 'locked' : n.done ? 'done' : isCur ? 'current' : 'open';
-            const savannaVariant = isSavanna ? resolveSavannaNodeVariant(i, n.kind) : undefined;
-            const savannaState = isSavanna ? resolveSavannaNodeState({ done: n.done, isCur, locked: n.locked }) : undefined;
-            const jungleVariant = isJungle ? resolveJungleNodeVariant(i, n.kind) : undefined;
-            const jungleState = isJungle ? resolveJungleNodeState({ done: n.done, isCur, locked: n.locked }) : undefined;
-            const isBolusHere = bolusNodeInBlock && bolusPlacement.anchorId === n.id;
-            const isBolusJumpingHere = Boolean(jumpState && isBolusHere);
-            const showStars = n.done && !!rec?.done;
+            const plaqueState = resolveNodePlaqueState({ done: n.done, locked: n.locked });
+            const nodeStateAttr = plaqueBiome
+              ? plaqueState
+              : n.locked
+                ? 'locked'
+                : n.done
+                  ? 'done'
+                  : isCur
+                    ? 'current'
+                    : 'open';
             const sproutPlan = sprouting.get(n.id);
             const nodeBoxStyle: CSSProperties = sproutPlan
               ? { left: off, ['--sprout-delay' as string]: `${sproutPlan.nodeDelayMs}ms` }
@@ -474,10 +461,8 @@ export const BiomeBlockView = memo(function BiomeBlockView({
                 data-bank={off >= 0 ? 'right' : 'left'}
                 data-node-state={nodeStateAttr}
                 data-node-kind={nodeKindClass}
-                data-node-variant={savannaVariant ?? jungleVariant}
-                data-has-stars={showStars ? '1' : undefined}
                 data-sprouting={sproutPlan ? '1' : undefined}
-                className={`nodebox${isCur ? ' cur' : ''}${n.done ? ' is-done' : ''}${n.locked ? ' is-locked' : ''}${n.kind === 'review' ? ' is-review' : ''}${isBolusHere ? ' has-bolus' : ''}${isOpen ? ' open' : ''}${isBolusJumpingHere ? ' bolus-jumping' : ''}${sproutPlan ? ' sprouting' : ''}`}
+                className={`nodebox${plaqueBiome ? ' is-plaque' : ''}${isCur ? ' cur' : ''}${n.done ? ' is-done' : ''}${n.locked ? ' is-locked' : ''}${n.kind === 'review' ? ' is-review' : ''}${isOpen ? ' open' : ''}${sproutPlan ? ' sprouting' : ''}`}
                 style={nodeBoxStyle}
               >
                 {nodeCast && (
@@ -495,25 +480,22 @@ export const BiomeBlockView = memo(function BiomeBlockView({
                     />
                   </span>
                 )}
-                <button
-                  type="button"
-                  className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${isBolusHere ? ' has-bolus' : ''}${n.done ? ' done' : ''}${n.locked ? ' locked' : ''}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setOpen(isOpen ? null : n.id);
-                  }}
-                  tabIndex={-1}
-                  aria-hidden="true"
-                >
-                  <span className="node-tag-title">{title}</span>
-                  {isBolusHere && (
-                    <span className="node-tag-meta tabnum">
-                      <span className="node-tag-here">{t('modules.here')}</span>
-                    </span>
-                  )}
-                </button>
+                {!plaqueBiome && (
+                  <button
+                    type="button"
+                    className={`node-tag ${tagOnRight ? 'side-r' : 'side-l'}${isCur ? ' cur' : ''}${n.done ? ' done' : ''}${n.locked ? ' locked' : ''}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setOpen(isOpen ? null : n.id);
+                    }}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <span className="node-tag-title">{title}</span>
+                  </button>
+                )}
                 {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
-                {isCur && !isSavanna && !isJungle && (
+                {isCur && !plaqueBiome && (
                   <span className="ring">
                     <i />
                   </span>
@@ -535,29 +517,22 @@ export const BiomeBlockView = memo(function BiomeBlockView({
                 )}
                 <button
                   type="button"
-                  className={`node ${nodeKindClass}${n.locked && n.kind === 'review' ? ' locked' : ''}${isSavanna ? ' is-savanna' : ''}${isJungle ? ' is-jungle' : ''}`}
-                  aria-label={isBolusHere ? `${title} — ${t('modules.here')}` : title}
+                  className={`node ${nodeKindClass}${n.locked && n.kind === 'review' ? ' locked' : ''}${plaqueBiome ? ` is-plaque-btn is-${plaqueBiome}` : ''}`}
+                  aria-label={title}
                   aria-expanded={isOpen}
                   onClick={(e) => {
                     e.stopPropagation();
                     setOpen(isOpen ? null : n.id);
                   }}
                 >
-                  {isSavanna ? (
-                    <SavannaNodeArt
-                      variant={savannaVariant!}
-                      state={savannaState!}
+                  {plaqueBiome ? (
+                    <BiomeNodePlaque
+                      biome={plaqueBiome}
+                      state={plaqueState}
                       kind={n.kind}
-                      lesson={n.lesson}
+                      title={title}
                       indexInUnit={n.indexInUnit}
-                    />
-                  ) : isJungle ? (
-                    <JungleNodeArt
-                      variant={jungleVariant!}
-                      state={jungleState!}
-                      kind={n.kind}
-                      lesson={n.lesson}
-                      indexInUnit={n.indexInUnit}
+                      isCurrent={isCur}
                     />
                   ) : n.done ? (
                     <IconCheck />
@@ -567,43 +542,29 @@ export const BiomeBlockView = memo(function BiomeBlockView({
                     lessonIcon(n.lesson!)
                   )}
                 </button>
-                {showStars && <BlockStars best={rec.best} />}
-                {isFirstGlobalBlock && i === 0 && (
-                  <span className="bolus-spot bolus-spot-start" data-bolus-start="1" aria-hidden="true">
-                    {bolusStartInBlock && (
-                      <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={BOLUS_START_ID}>
-                        <Bolus jumping={false} />
-                      </span>
-                    )}
-                  </span>
-                )}
-                {(n.kind === 'lesson' || n.kind === 'review') && (
-                  <span className="bolus-spot bolus-spot-node" data-bolus-node={n.id} aria-hidden="true">
-                    {isBolusHere && (
-                      <span ref={bolusMoverRef} className="bolus-mover" data-bolus-anchor={n.id}>
-                        <Bolus phase={isBolusJumpingHere ? bolusPhase : 'idle'} />
-                      </span>
-                    )}
-                  </span>
-                )}
                 {isOpen && (
-                  <div className="pop" id={`pop-${n.id}`} onClick={(e) => e.stopPropagation()}>
+                  <div
+                    className={`pop${n.locked ? ' locked' : ''}`}
+                    id={`pop-${n.id}`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <h3>{title}</h3>
                     <p className="sub">
-                      {n.kind === 'review' ? (
-                        t('path.reviewOf', { n: doneExercises(entry.unit, p) })
-                      ) : rec?.done ? (
-                        <>
-                          {t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal })} ·{' '}
-                          <Stars5 value={rec.best / 20} size={13} />
-                        </>
-                      ) : (
-                        t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })
-                      )}
+                      {n.kind === 'review'
+                        ? t('path.reviewOf', { n: doneExercises(entry.unit, p) })
+                        : rec?.done
+                          ? t('path.doneSub', { i: n.indexInUnit + 1, total: n.unitTotal })
+                          : t('path.lessonOf', { i: n.indexInUnit + 1, n: n.unitTotal })}
                     </p>
-                    <a className="btn" href={go}>
-                      {rec?.done ? t('path.again') : t('path.start')}
-                    </a>
+                    {n.locked ? (
+                      <button type="button" className="btn locked-btn" disabled>
+                        {t('path.start')}
+                      </button>
+                    ) : (
+                      <a className="btn" href={go}>
+                        {rec?.done ? t('path.again') : t('path.start')}
+                      </a>
+                    )}
                   </div>
                 )}
               </div>

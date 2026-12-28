@@ -1,8 +1,24 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { ShownStatus, SiteSource, StatusCounts } from '../content-model/siteData';
 import { href } from './logic';
 import { LANGS, setLang, useT, type Lang } from './i18n';
+import { playUiSound } from './sound';
+
+export type SheetTheme = 'archive' | 'savanna' | 'jungle';
+
+/** Определяет тему всплывающего окна Sheet по текущему экрану (архив или биом пути). */
+export function resolveSheetTheme(
+  isArchive: boolean,
+  pathBiome?: string | null,
+): SheetTheme {
+  if (isArchive) return 'archive';
+  if (pathBiome === 'savanna') return 'savanna';
+  if (pathBiome === 'jungle') return 'jungle';
+  return 'archive';
+}
+
+export const SheetThemeContext = createContext<SheetTheme | null>(null);
 
 export function StatusBadge({ status, small }: { status: ShownStatus; small?: boolean }) {
   const { t } = useT();
@@ -135,15 +151,30 @@ export function sourceBibLabel(source: SiteSource | undefined, fallbackId: strin
 /** Окно поверх страницы: страница под ним остаётся как была (урок не теряется). */
 export function Sheet({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   const { t } = useT();
+  const ctxTheme = useContext(SheetThemeContext);
+  const sheetTheme: SheetTheme = (() => {
+    if (ctxTheme) return ctxTheme;
+    if (typeof document !== 'undefined') {
+      const isArchive = Boolean(document.querySelector('.shell.is-archive'));
+      return resolveSheetTheme(isArchive, document.documentElement.dataset.pathBiome);
+    }
+    return 'archive';
+  })();
   useEffect(() => {
     // Перехватываем клавиши, чтобы Enter и цифры не управляли уроком под окном.
-    const onKey = (e: KeyboardEvent) => { e.stopPropagation(); if (e.key === 'Escape') onClose(); };
+    const onKey = (e: KeyboardEvent) => {
+      e.stopPropagation();
+      if (e.key === 'Escape') {
+        if (e.isTrusted) playUiSound('close');
+        onClose();
+      }
+    };
     window.addEventListener('keydown', onKey, true);
     window.addEventListener('hashchange', onClose);
     return () => { window.removeEventListener('keydown', onKey, true); window.removeEventListener('hashchange', onClose); };
   }, [onClose]);
   return createPortal(
-    <div className="sheet" onClick={(e) => { e.stopPropagation(); if (e.target === e.currentTarget) onClose(); }}>
+    <div className="sheet" data-sheet-theme={sheetTheme} onClick={(e) => { e.stopPropagation(); if (e.target === e.currentTarget) { if (e.nativeEvent.isTrusted) playUiSound('close'); onClose(); } }}>
       <div className={`in${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
         <div className="notes-head"><b>{title}</b><button className="notes-close" type="button" autoFocus onClick={onClose} aria-label={t('sheet.close')}>✕</button></div>
         <div className="sheet-body">{children}</div>

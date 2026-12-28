@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { loadChangelog, loadManifest, useAsync, type ChangelogEntry, type ChangelogType } from './data';
 import { useT } from './i18n';
 import { href } from './logic';
-import { setSoundEnabled, useSoundEnabled } from './sound';
+import { playUiSound, setSoundEnabled, useSoundEnabled } from './sound';
 import { updateProgress } from './state';
 import { clearLegacyTrainerProgress } from './store';
 import { LangSwitch, Page } from './ui';
@@ -68,8 +68,12 @@ export function Settings() {
   };
 
   return (
-    <Page title={t('settings.title')} wide>
-      <div className="settings-grid">
+    <Page title={t('settings.title')} wide hideTitleOn="all">
+      <div className="archive-page">
+        <header className="archive-head" aria-hidden="true">
+          <span className="archive-head-title">{t('settings.title')}</span>
+        </header>
+        <div className="settings-grid">
         <div className="settings-main">
           <section className="settings-card" aria-labelledby="settings-prefs-h">
             <h2 id="settings-prefs-h">{t('settings.prefs')}</h2>
@@ -80,8 +84,28 @@ export function Settings() {
             <div className="setrow">
               <span>{t('settings.sound')}</span>
               <div className="opts-seg" role="group" aria-label={t('settings.sound')}>
-                <button type="button" className={soundOn ? 'on' : ''} aria-pressed={soundOn} onClick={() => setSoundEnabled(true)}>{t('settings.soundOn')}</button>
-                <button type="button" className={!soundOn ? 'on' : ''} aria-pressed={!soundOn} onClick={() => setSoundEnabled(false)}>{t('settings.soundOff')}</button>
+                <button
+                  type="button"
+                  className={soundOn ? 'on' : ''}
+                  aria-pressed={soundOn}
+                  data-sound-toggle="on"
+                  data-no-ui-sound="1"
+                  onClick={(e) => {
+                    setSoundEnabled(true);
+                    if (e.nativeEvent.isTrusted) playUiSound('button', e.currentTarget);
+                  }}
+                >
+                  {t('settings.soundOn')}
+                </button>
+                <button
+                  type="button"
+                  className={!soundOn ? 'on' : ''}
+                  aria-pressed={!soundOn}
+                  data-sound-toggle="off"
+                  onClick={() => setSoundEnabled(false)}
+                >
+                  {t('settings.soundOff')}
+                </button>
               </div>
             </div>
             <InstallHelp />
@@ -149,6 +173,7 @@ export function Settings() {
             <p className="mut small">{t('changelog.empty')}</p>
           )}
         </section>
+      </div>
       </div>
     </Page>
   );
