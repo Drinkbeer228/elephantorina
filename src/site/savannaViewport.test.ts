@@ -120,7 +120,7 @@ describe('savannaViewport helpers', () => {
       { x: 200, y: 700 },
       { x: 202, y: 820 },
     ];
-    const crossings = [{ x: 200, y: 520, angleDeg: 0 }];
+    const crossings = [{ x: 200, y: 520, angleDeg: 0, done: false, fromBank: 'left' as const, toBank: 'right' as const }];
     const shoals = buildRiverShoals(pts, crossings, 17, true);
     assert.ok(shoals.length >= 1, 'should generate at least one straight-stretch shoal');
     for (const s of shoals) {

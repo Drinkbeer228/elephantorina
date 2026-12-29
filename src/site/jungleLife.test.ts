@@ -23,7 +23,7 @@ const sampleRiver: Point2D[] = [
 ];
 
 const sampleCrossings: RiverCrossing[] = [
-  { x: 400, y: 180, toBank: 'left', done: true },
+  { x: 400, y: 180, angleDeg: 0, fromBank: 'right', toBank: 'left', done: true },
 ];
 
 describe('computeJungleLife', () => {

@@ -24,9 +24,12 @@ function makeCourse(slug: string, unitDefs: Array<{ id: string; lessons: string[
     level: 'beginner',
     order: 1,
     status: 'draft',
+    review: { status: 'draft' },
+    sources: [],
     units: unitDefs.map((u, ui) => ({
       id: u.id,
       title: `Раздел ${ui + 1}`,
+      source_ids: [],
       lessons: u.lessons.map((lid, li) => ({
         id: lid,
         title: `Урок ${li + 1}`,

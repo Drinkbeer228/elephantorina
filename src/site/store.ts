@@ -426,9 +426,9 @@ export function loadProgress(
     const p = parseProgress(storage?.getItem(PROGRESS_KEY) ?? null);
     if (!p.trainersMigrated) {
       const legacyRaw = storage?.getItem(TRAINER_PROGRESS_KEY) ?? null;
-      if (legacyRaw) {
-        const { progress: migrated, moved } = migrateTrainerProgress(p, legacyRaw);
-        if (moved > 0 && storage?.setItem) {
+      if (legacyRaw !== null) {
+        const { progress: migrated } = migrateTrainerProgress(p, legacyRaw);
+        if (storage?.setItem) {
           saveProgress(migrated, { setItem: storage.setItem.bind(storage) });
         }
         return migrated;

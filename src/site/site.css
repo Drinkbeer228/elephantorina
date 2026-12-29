@@ -2389,61 +2389,8 @@ html[data-theme="dark"] body:has(.guide-page){
 .unit-sep-cast.side-right{right:12px}
 .unit-sep-cast .pc-svg{width:84px}
 @media(prefers-reduced-motion:reduce){
-  .path-cast,.path-cast *,.bolus-fig,.bolus-fig *{animation:none!important;transition:none!important}
+  .path-cast,.path-cast *{animation:none!important;transition:none!important}
 }
-
-/* ── Главный герой «Пути» — Болюс ── */
-.nodebox.bolus-jumping{z-index:14}
-.bolus-spot{position:absolute;width:0;height:0;pointer-events:none;z-index:6}
-.bolus-spot-node{left:50%;bottom:28%}
-.bolus-spot-start{left:calc(100% + 34px);bottom:calc(100% - 10px)}
-.bolus-mover{position:absolute;left:0;bottom:0;transform-origin:0 0;pointer-events:none;will-change:transform}
-.bolus-fig{display:block;transform:translateX(-50%);pointer-events:none;user-select:none}
-.bolus-svg{display:block;width:50px;height:auto;overflow:visible}
-.bolus-svg g,.bolus-svg path,.bolus-svg ellipse,.bolus-svg rect,.bolus-svg circle{transform-box:view-box}
-[data-theme="dark"] .bolus-shadow{fill:rgba(0,0,0,.38)}
-@media (prefers-color-scheme:dark){[data-theme="auto"] .bolus-shadow{fill:rgba(0,0,0,.38)}}
-
-@keyframes bolus-idle-squash{0%,100%{transform:scaleY(1) scaleX(1)}50%{transform:scaleY(.972) scaleX(1.022)}}
-@keyframes bolus-idle-body{0%,45%,100%{transform:rotate(0deg)}24%{transform:rotate(-1.5deg)}72%{transform:rotate(1.6deg)}}
-@keyframes bolus-sprout-sway{0%,50%,100%{transform:rotate(0deg)}25%{transform:rotate(4.5deg)}75%{transform:rotate(-3.5deg)}}
-@keyframes bolus-blink{0%,86%,94%,100%{transform:scaleY(1)}90%{transform:scaleY(.12)}}
-@keyframes bolus-sack-pendulum{0%,50%,100%{transform:rotate(0deg)}26%{transform:rotate(3.5deg)}76%{transform:rotate(-2.5deg)}}
-
-.bolus-fig:not(.is-jumping):not(.is-prep):not(.is-landing) .bolus-squash{animation:bolus-idle-squash 3.8s ease-in-out infinite}
-.bolus-fig:not(.is-jumping):not(.is-prep):not(.is-landing) .bolus-body{animation:bolus-idle-body 6.4s ease-in-out infinite}
-.bolus-fig:not(.is-jumping):not(.is-prep):not(.is-landing) .bolus-sprout{animation:bolus-sprout-sway 4.6s ease-in-out infinite}
-.bolus-fig:not(.is-jumping):not(.is-prep):not(.is-landing) .bolus-eyes{animation:bolus-blink 6.2s ease-in-out infinite}
-.bolus-fig:not(.is-jumping):not(.is-prep):not(.is-landing) .bolus-sack{animation:bolus-sack-pendulum 4.6s ease-in-out infinite}
-
-@keyframes bolus-prep-shadow{0%{transform:scale(1,1);opacity:1}72%{transform:scale(1.16,1.08);opacity:1}100%{transform:scale(.88,.9);opacity:.82}}
-@keyframes bolus-prep-stick{0%{transform:rotate(0deg)}72%{transform:rotate(8deg)}100%{transform:rotate(-5deg)}}
-@keyframes bolus-prep-sprout{0%{transform:rotate(0deg)}72%{transform:rotate(-9deg)}100%{transform:rotate(6deg)}}
-@keyframes bolus-prep-sack{0%{transform:rotate(0deg)}72%{transform:rotate(9deg)}100%{transform:rotate(-6deg)}}
-.bolus-fig.is-prep .bolus-shadow{animation:bolus-prep-shadow .26s ease-in-out 1 both}
-.bolus-fig.is-prep .bolus-stick{animation:bolus-prep-stick .26s ease-in-out 1 both}
-.bolus-fig.is-prep .bolus-sprout{animation:bolus-prep-sprout .26s ease-in-out 1 both}
-.bolus-fig.is-prep .bolus-sack{animation:bolus-prep-sack .26s ease-in-out 1 both}
-.bolus-fig.is-prep .bolus-squash,.bolus-fig.is-prep .bolus-body,.bolus-fig.is-prep .bolus-eyes{animation:none}
-
-.bolus-fig.is-jumping .bolus-shadow{transform:scale(.52,.6);opacity:.34;transition:transform .18s ease,opacity .18s ease}
-@keyframes bolus-jump-stick{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-10deg)}}
-@keyframes bolus-jump-arm-r{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-12deg)}}
-@keyframes bolus-jump-sprout{0%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}100%{transform:rotate(-4deg)}}
-.bolus-fig.is-jumping .bolus-stick{animation:bolus-jump-stick .64s ease-in-out 1 both}
-.bolus-fig.is-jumping .bolus-arm-r{animation:bolus-jump-arm-r .64s ease-in-out 1 both}
-.bolus-fig.is-jumping .bolus-sprout{animation:bolus-jump-sprout .64s ease-in-out 1 both}
-.bolus-fig.is-jumping .bolus-squash,.bolus-fig.is-jumping .bolus-body,.bolus-fig.is-jumping .bolus-eyes,.bolus-fig.is-jumping .bolus-sack{animation:none}
-
-@keyframes bolus-land-shadow{0%{transform:scale(.76,.8);opacity:.65}28%{transform:scale(1.2,1.1);opacity:1}58%{transform:scale(.92,.95);opacity:.88}100%{transform:scale(1,1);opacity:1}}
-@keyframes bolus-land-sprout{0%{transform:rotate(10deg)}30%{transform:rotate(-11deg)}62%{transform:rotate(5deg)}85%{transform:rotate(-2deg)}100%{transform:rotate(0deg)}}
-@keyframes bolus-land-sack{0%{transform:rotate(-9deg)}32%{transform:rotate(10deg)}64%{transform:rotate(-4deg)}100%{transform:rotate(0deg)}}
-@keyframes bolus-land-stick{0%{transform:rotate(-6deg)}30%{transform:rotate(6deg)}64%{transform:rotate(-2deg)}100%{transform:rotate(0deg)}}
-.bolus-fig.is-landing .bolus-shadow{animation:bolus-land-shadow .32s ease-out 1 both}
-.bolus-fig.is-landing .bolus-sprout{animation:bolus-land-sprout .32s ease-out 1 both}
-.bolus-fig.is-landing .bolus-sack{animation:bolus-land-sack .32s ease-out 1 both}
-.bolus-fig.is-landing .bolus-stick{animation:bolus-land-stick .32s ease-out 1 both}
-.bolus-fig.is-landing .bolus-squash,.bolus-fig.is-landing .bolus-body,.bolus-fig.is-landing .bolus-eyes{animation:none}
 
 /* ── Тропический лес и река для первого модуля («Кто такой слон») ── */
 .jungle-scene{
@@ -2800,29 +2747,9 @@ html[data-theme="dark"] body:has(.guide-page){
 .pc-torso { animation: ev1-head 6s ease-in-out infinite alternate-reverse; }
 .pc-svg { filter: drop-shadow(0 5px 8px rgba(15,23,42,.10)); }
 
-/* ===== Bolus: breathing idle (classes from Bolus.tsx) ===== */
-@keyframes ev1-bolus-idle {
-  0%,100% { transform: scale(1,1); }
-  50% { transform: scale(1.025,.975) translateY(.6px); }
-}
-.bolus-squash { animation: ev1-bolus-idle 3.4s ease-in-out infinite; }
-@keyframes ev1-sprout { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
-.bolus-sprout { animation: ev1-sprout 3.4s ease-in-out infinite; }
-@keyframes ev1-bolus-shadow {
-  0%,100% { transform: scaleX(1); opacity:1; }
-  50% { transform: scaleX(1.06); opacity:.85; }
-}
-.bolus-shadow { animation: ev1-bolus-shadow 3.4s ease-in-out infinite; }
-@keyframes ev1-stick { 0%,100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.4deg); } }
-.bolus-stick { animation: ev1-stick 3.4s ease-in-out infinite; }
-@keyframes ev1-sack { 0%,100% { transform: rotate(2.5deg); } 50% { transform: rotate(-2.5deg); } }
-.bolus-sack { animation: ev1-sack 3.4s ease-in-out infinite; }
-.bolus-fig { filter: drop-shadow(0 6px 10px rgba(15,23,42,.16)); }
-
 @media (prefers-reduced-motion: reduce) {
   .jf-river-flow, .jf-river-glint, .jf-sway, .pc-head, .pc-torso,
-  .pc-ear-front, .pc-tail, .pc-pupils, .bolus-squash, .bolus-sprout,
-  .bolus-shadow, .bolus-stick, .bolus-sack { animation: none !important; }
+  .pc-ear-front, .pc-tail, .pc-pupils { animation: none !important; }
 }
 /* ============================================================
    Module 1 «Кто такой слон» — visual upgrade
@@ -2837,9 +2764,8 @@ html[data-theme="dark"] body:has(.guide-page){
   from { opacity: .45; transform: scale(.94); }
   to   { opacity: .95; transform: scale(1.08); }
 }
-/* Активный узел (текущий урок + Болюс): единое изумрудное свечение на одном узле */
-.nodebox.cur::before,
-.nodebox.has-bolus::before {
+/* Активный узел (текущий урок): единое изумрудное свечение */
+.nodebox.cur::before {
   content: '';
   position: absolute;
   inset: -16px -14px -18px;
@@ -2880,22 +2806,6 @@ html[data-theme="dark"] body:has(.guide-page){
     0 14px 12px rgba(15,23,42,.15);
 }
 
-/* Узел, на котором сейчас стоит игрок (Болюс): чёткий изумрудный акцент и скрытие перекрытой галочки
-   (свечение ::before задан общим правилом .nodebox.cur::before / .nodebox.has-bolus::before выше) */
-.nodebox.has-bolus > .node {
-  box-shadow:
-    inset 0 2px 0 rgba(255,255,255,.36),
-    inset 0 -3px 0 rgba(0,0,0,.16),
-    0 0 0 3px var(--green2),
-    0 0 14px color-mix(in srgb, var(--green2) 45%, transparent),
-    0 9px 0 var(--nd),
-    0 14px 14px rgba(15,23,42,.20);
-}
-.nodebox.has-bolus > .node svg { opacity: 0; }
-.node-tag.has-bolus {
-  border-color: color-mix(in srgb, var(--green2) 65%, var(--line));
-  background: color-mix(in srgb, var(--green2) 9%, var(--surface));
-}
 .node-tag-here { color: var(--green2); font-weight: 800; }
 
 /* Заблокированный — чуть глубже приглушён */
@@ -3086,9 +2996,6 @@ html[data-theme="dark"] body:has(.guide-page){
 
 .pc-svg { filter: drop-shadow(0 5px 8px rgba(15,23,42,.10)); }
 
-/* ---------- 4. Болюс (Bolus) ---------- */
-/* Ключевые кадры и классы .bolus-* объявлены выше (блок «Bolus: breathing idle»): дубль удалён. */
-
 /* ---------- 4b. Вырастание нового узла из тропы (только по событию открытия) ---------- */
 @keyframes trail-reveal {
   from { transform: scaleY(0); }
@@ -3172,8 +3079,7 @@ html[data-theme="dark"] body:has(.guide-page){
   .jf-sway, .jf-sway-soft, .sv-breeze-gust, .jf-cloud, .jf-air-veil, .jf-savanna-haze, .jf-birds,
   .jf-mist-band, .jf-mist-wisp, .jf-bf-flutter, .pc-head, .pc-torso,
   .pc-ear-front, .pc-tail, .pc-pupils,
-  .bolus-squash, .bolus-sprout, .bolus-shadow, .bolus-stick, .bolus-sack,
-  .trail-seg, .nodebox .ring i, .nodebox.cur::before, .nodebox.has-bolus::before, .bubble,
+  .trail-seg, .nodebox .ring i, .nodebox.cur::before, .bubble,
   .trail-reveal-rect, .nodebox.sprouting > .node, .nodebox.sprouting > .ring,
   .nodebox.sprouting > .bubble, .nodebox.sprouting::before, .nodebox.sprouting::after,
   .node-dust-p {
@@ -5364,50 +5270,29 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   z-index:-1;
   pointer-events:none;
 }
-.jungle-scene[data-biome="savanna"] .bolus-spot::after{
-  content:'';
-  position:absolute;
-  left:0;
-  bottom:-2px;
-  width:46px;
-  height:12px;
-  transform:translateX(-50%);
-  border-radius:50%;
-  background:radial-gradient(closest-side,rgba(68,40,14,.34),rgba(68,40,14,.12) 60%,transparent 100%);
-  z-index:-1;
-  pointer-events:none;
-}
-.jungle-scene[data-biome="savanna"] .pc-shadow,
-.jungle-scene[data-biome="savanna"] .bolus-shadow{
+.jungle-scene[data-biome="savanna"] .pc-shadow{
   fill:rgba(70,40,14,.26);
 }
-.jungle-scene[data-biome="savanna"] .pc-svg,
-.jungle-scene[data-biome="savanna"] .bolus-svg{
+.jungle-scene[data-biome="savanna"] .pc-svg{
   filter:sepia(.12) saturate(.88) brightness(.98) contrast(.95) drop-shadow(0 3px 5px rgba(70,40,14,.22));
 }
-[data-theme="dark"] .jungle-scene[data-biome="savanna"] .path-cast::after,
-[data-theme="dark"] .jungle-scene[data-biome="savanna"] .bolus-spot::after{
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .path-cast::after{
   background:radial-gradient(closest-side,rgba(6,5,10,.58),rgba(6,5,10,.22) 60%,transparent 100%);
 }
-[data-theme="dark"] .jungle-scene[data-biome="savanna"] .pc-shadow,
-[data-theme="dark"] .jungle-scene[data-biome="savanna"] .bolus-shadow{
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .pc-shadow{
   fill:rgba(6,5,10,.48);
 }
-[data-theme="dark"] .jungle-scene[data-biome="savanna"] .pc-svg,
-[data-theme="dark"] .jungle-scene[data-biome="savanna"] .bolus-svg{
+[data-theme="dark"] .jungle-scene[data-biome="savanna"] .pc-svg{
   filter:brightness(.8) saturate(.82) sepia(.16) hue-rotate(-5deg) contrast(.94) drop-shadow(0 4px 8px rgba(6,5,10,.5));
 }
 @media (prefers-color-scheme:dark){
-  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .path-cast::after,
-  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .bolus-spot::after{
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .path-cast::after{
     background:radial-gradient(closest-side,rgba(6,5,10,.58),rgba(6,5,10,.22) 60%,transparent 100%);
   }
-  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .pc-shadow,
-  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .bolus-shadow{
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .pc-shadow{
     fill:rgba(6,5,10,.48);
   }
-  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .pc-svg,
-  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .bolus-svg{
+  [data-theme="auto"] .jungle-scene[data-biome="savanna"] .pc-svg{
     filter:brightness(.8) saturate(.82) sepia(.16) hue-rotate(-5deg) contrast(.94) drop-shadow(0 4px 8px rgba(6,5,10,.5));
   }
 }
@@ -5496,10 +5381,6 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
 .jungle-scene[data-biome="savanna"] .nodebox.cur{
   margin-top:46px;
 }
-.jungle-scene[data-biome="savanna"] .nodebox.cur.has-bolus{
-  margin-top:60px;
-  margin-bottom:10px;
-}
 .jungle-scene[data-biome="savanna"] > .unit:first-of-type .path > .nodebox.cur:first-of-type{
   margin-top:0;
 }
@@ -5529,8 +5410,7 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   background:radial-gradient(closest-side,var(--sn-clearing-center) 0%,var(--sn-clearing-edge) 68%,transparent 100%);
   box-shadow:none;
 }
-.jungle-scene[data-biome="savanna"] .nodebox.cur::before,
-.jungle-scene[data-biome="savanna"] .nodebox.has-bolus::before{
+.jungle-scene[data-biome="savanna"] .nodebox.cur::before{
   inset:-11px -11px -13px;
   background:radial-gradient(closest-side,var(--sn-cur-glow) 0%,transparent 74%);
   animation:none;
@@ -5758,17 +5638,6 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   stroke-width:1.85;
 }
 
-/* Keep stone marker base fully visible under Bolus; only hide covered inner icon/numeral */
-.jungle-scene[data-biome="savanna"] .nodebox.has-bolus > .node.is-savanna{
-  box-shadow:none;
-}
-.jungle-scene[data-biome="savanna"] .nodebox.has-bolus > .node.is-savanna svg{
-  opacity:1;
-}
-.jungle-scene[data-biome="savanna"] .nodebox.has-bolus > .node.is-savanna .sn-face-content{
-  opacity:0;
-}
-
 .jungle-scene[data-biome="savanna"] .node-stars{
   bottom:-9px;
 }
@@ -5792,9 +5661,6 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
 }
 .jungle-scene[data-biome="savanna"] .nodebox[data-has-stars="1"] > .node-tag{
   top:calc(100% + 17px);
-}
-.jungle-scene[data-biome="savanna"] .nodebox.has-bolus > .node-tag{
-  top:calc(100% + 12px);
 }
 .jungle-scene[data-biome="savanna"] .node-tag.cur{
   border-color:rgba(164,77,29,.58);
@@ -5846,9 +5712,6 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   letter-spacing:.07em;
   box-shadow:0 6px 14px rgba(66,40,14,.18);
   animation:none !important;
-}
-.jungle-scene[data-biome="savanna"] .nodebox.has-bolus > .bubble{
-  bottom:calc(100% + 14px);
 }
 .jungle-scene[data-biome="savanna"] .bubble:after{
   bottom:-7px;
@@ -6384,8 +6247,7 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   background:radial-gradient(closest-side,var(--jn-clearing-center) 0%,var(--jn-clearing-edge) 68%,transparent 100%);
   box-shadow:none;
 }
-.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.cur::before,
-.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.has-bolus::before{
+.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.cur::before{
   inset:-11px -11px -13px;
   background:radial-gradient(closest-side,var(--jn-cur-glow) 0%,transparent 74%);
   animation:none;
@@ -6607,16 +6469,6 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
   stroke:var(--jn-focus);
   stroke-width:1.9;
 }
-.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.has-bolus > .node.is-jungle{
-  box-shadow:none;
-}
-.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.has-bolus > .node.is-jungle svg{
-  opacity:1;
-}
-.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.has-bolus > .node.is-jungle .jn-face-content{
-  opacity:0;
-}
-
 .jungle-scene[data-biome-block][data-biome="jungle"] .node-stars{
   bottom:-9px;
 }
@@ -6630,9 +6482,6 @@ button.sort-card:active{transform:translateY(2px);border-bottom-width:2px}
 }
 .jungle-scene[data-biome-block][data-biome="jungle"] .nodebox[data-has-stars="1"] > .node-tag{
   top:calc(100% + 17px);
-}
-.jungle-scene[data-biome-block][data-biome="jungle"] .nodebox.has-bolus > .node-tag{
-  top:calc(100% + 12px);
 }
 .jungle-scene[data-biome-block][data-biome="jungle"] .node-tag.cur{
   border-color:rgba(176,120,24,.64);

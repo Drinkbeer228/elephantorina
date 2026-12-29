@@ -1,4 +1,4 @@
-import { ArticleBody } from './article';
+import { ArticleBody, resolveArticleLang } from './article';
 import { LottieScene } from './LottieScene';
 import { useEffect, useMemo, useState } from 'react';
 import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/siteData';
@@ -6,6 +6,7 @@ import { loadArticle, loadArticleTitles, loadGlossary, loadIdMap, loadLangGlossa
 import { useT } from './i18n';
 import { href } from './logic';
 import { locCourseMeta } from './localize';
+import { groupLibraryArticles, resolveLibraryDisciplineKey } from './libraryModel';
 import { getProgress, updateProgress } from './state';
 import { LEGACY_PROGRESS_KEY, migrateLegacy } from './store';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
@@ -43,14 +44,7 @@ function Articles() {
     const c = m.courses.find((x) => x.slug === slug);
     return c ? locCourseMeta(c, lm.state === 'ready' ? lm.value : null) : { text: { title: slug }, translated: false };
   };
-  const articles = m.sources.flatMap((s) => {
-    const id = s.library_book_id;
-    if (!id) return [];
-    const sec = m.legacyBooks[id];
-    const tr = en.state === 'ready' ? en.value[id] : undefined;
-    return [{ id, title: tr || s.title, titleLang: tr ? 'en' : 'ru', sec, course: sec?.course ?? id.split('/')[0]! }];
-  });
-  const groups = m.courses.map((c) => ({ slug: c.slug, list: articles.filter((a) => a.course === c.slug).sort((a, b) => (a.sec?.n ?? 0) - (b.sec?.n ?? 0)) })).filter((g) => g.list.length);
+  const { groups } = groupLibraryArticles(m, en.state === 'ready' ? en.value : {});
   return (
     <Page title={t('lib.title')} hideTitleOn="all">
       <div className="archive-page">
@@ -60,11 +54,13 @@ function Articles() {
         <LibTabs active="articles" />
         <p className="archive-intro">{t('lib.intro')}</p>
         {groups.map((g) => {
-          const cm = meta(g.slug);
-          const ru = lang !== 'ru' && !cm.translated;
+          const discKey = g.kind === 'discipline' ? resolveLibraryDisciplineKey(g.slug) : null;
+          const cm = g.kind === 'course' ? meta(g.slug) : null;
+          const title = cm ? cm.text.title : discKey ? t(discKey) : g.slug;
+          const ru = g.kind === 'course' && lang !== 'ru' && !cm?.translated;
           return (
-            <details key={g.slug} className="libgroup">
-              <summary><span {...(ru ? { lang: 'ru' } : {})}>{cm.text.title}</span><span className="libgroup-count tabnum">{g.list.length}</span></summary>
+            <details key={g.slug} className="libgroup" data-lib-group={g.slug} data-lib-kind={g.kind}>
+              <summary><span {...(ru ? { lang: 'ru' } : {})}>{title}</span><span className="libgroup-count tabnum">{g.list.length}</span></summary>
               {g.list.map((a) => (
                 <a key={a.id} className="libitem" href={href.book(a.id)}><span lang={a.titleLang}>{a.title}</span><span className="libitem-chev" aria-hidden="true">›</span></a>
               ))}
@@ -119,10 +115,11 @@ export function ArticlePage({ id }: { id: string }) {
   if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
   const title = (text.state === 'ready' ? text.value.title : null) ?? man.value.sources.find((s) => s.library_book_id === id)?.title ?? id;
   if (text.state === 'error') return <Page back={back}><ErrorBox message={text.message} /></Page>;
+  const articleLang = resolveArticleLang(text.value.translated);
   return (
     <Page title={title} back={back}>
       <p><StatusBadge status="draft" /> <span className="mut small">{t(lang === 'en' && !text.value.translated ? 'article.draftRu' : 'article.draft')}</span></p>
-      <div lang={text.value.translated ? 'en' : 'ru'}><ArticleBody key={`${id}:${lang}`} source={text.value.text} notesTitle={t('article.notes')} /></div>
+      <ArticleBody key={`${id}:${lang}`} source={text.value.text} notesTitle={t('article.notes')} lang={articleLang} />
     </Page>
   );
 }

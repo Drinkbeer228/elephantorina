@@ -22,13 +22,14 @@ test('LessonOriginNotice: не отображает название инстр�
 });
 
 test('dedupeSources: убирает дубли по id, DOI и названию+году, но сохраняет разные работы одного автора', () => {
+  const base = { rights: 'link_only' as const, bibliography_status: 'verified' as const, used_in: [] as SiteSource['used_in'] };
   const map = new Map<string, SiteSource>([
-    ['src:a', { id: 'src:a', title: 'Same Paper', authors: ['Smith A.'], year: 2020, doi: '10.1000/abc', kind: 'paper' }],
-    ['src:a-dup-doi', { id: 'src:a-dup-doi', title: 'Same Paper (Copy)', authors: ['Smith A.'], year: 2020, doi: 'https://doi.org/10.1000/ABC', kind: 'paper' }],
-    ['src:b', { id: 'src:b', title: 'Field Notes.pdf', authors: ['Jones B.'], year: 2019, kind: 'paper' }],
-    ['src:b-dup-title', { id: 'src:b-dup-title', title: 'field notes', authors: ['Jones B.'], year: 2019, kind: 'paper' }],
-    ['src:poole-poaching', { id: 'src:poole-poaching', title: 'Poole 1989 The effect of poaching on elephant populations.pdf', authors: ['Poole J. H.'], year: 1989, kind: 'paper' }],
-    ['src:poole-guarding', { id: 'src:poole-guarding', title: '1989 Poole mate guarding reproductive success female choice african elephants.pdf', authors: ['Poole J. H.'], year: 1989, doi: '10.1016/0003-3472(89)90068-7', kind: 'paper' }],
+    ['src:a', { ...base, id: 'src:a', title: 'Same Paper', authors: ['Smith A.'], year: 2020, doi: '10.1000/abc', kind: 'paper' }],
+    ['src:a-dup-doi', { ...base, id: 'src:a-dup-doi', title: 'Same Paper (Copy)', authors: ['Smith A.'], year: 2020, doi: 'https://doi.org/10.1000/ABC', kind: 'paper' }],
+    ['src:b', { ...base, id: 'src:b', title: 'Field Notes.pdf', authors: ['Jones B.'], year: 2019, kind: 'paper' }],
+    ['src:b-dup-title', { ...base, id: 'src:b-dup-title', title: 'field notes', authors: ['Jones B.'], year: 2019, kind: 'paper' }],
+    ['src:poole-poaching', { ...base, id: 'src:poole-poaching', title: 'Poole 1989 The effect of poaching on elephant populations.pdf', authors: ['Poole J. H.'], year: 1989, kind: 'paper' }],
+    ['src:poole-guarding', { ...base, id: 'src:poole-guarding', title: '1989 Poole mate guarding reproductive success female choice african elephants.pdf', authors: ['Poole J. H.'], year: 1989, doi: '10.1016/0003-3472(89)90068-7', kind: 'paper' }],
   ]);
 
   const deduped = dedupeSources(

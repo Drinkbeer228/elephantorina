@@ -136,7 +136,7 @@ test('createScrollSyncHub shares a single interval across subscribers and cleans
   let scrollY = 0;
   let intervalCreates = 0;
   let intervalClears = 0;
-  let intervalCb: (() => void) | null = null;
+  const intervalRef: { cb: (() => void) | null } = { cb: null };
   const listeners = new Map<string, Set<(type: 'scroll' | 'scrollend' | 'resize') => void>>();
   const fakeTimer = 77 as unknown as ReturnType<typeof setInterval>;
 
@@ -151,7 +151,7 @@ test('createScrollSyncHub shares a single interval across subscribers and cleans
     },
     setIntervalFn: (fn) => {
       intervalCreates += 1;
-      intervalCb = fn;
+      intervalRef.cb = fn;
       return fakeTimer;
     },
     clearIntervalFn: (id) => {
@@ -171,13 +171,13 @@ test('createScrollSyncHub shares a single interval across subscribers and cleans
   assert.equal(intervalClears, 0);
 
   // Unchanged scrollY must not emit drift
-  intervalCb?.();
+  intervalRef.cb?.();
   assert.deepEqual(eventsA, []);
   assert.deepEqual(eventsB, []);
 
   // Drift emits to both subscribers on the single timer
   scrollY = 1200;
-  intervalCb?.();
+  intervalRef.cb?.();
   assert.deepEqual(eventsA, ['drift:1200']);
   assert.deepEqual(eventsB, ['drift:1200']);
 

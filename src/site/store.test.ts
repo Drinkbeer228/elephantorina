@@ -232,7 +232,7 @@ test('после обрыва новая семидневная серия сн�
 });
 
 test('6 активных дней, 7-й закрыт заморозкой, возвращение на 8-й: серия 7 и новая заморозка', () => {
-  let p = { ...emptyProgress(), freezes: 1 };
+  let p: ReturnType<typeof emptyProgress> = { ...emptyProgress(), freezes: 1 };
   for (let i = 0; i < 6; i++) p = study(p, i, day(i));
   assert.equal(p.freezes, 1);
   p = study(p, 7, day(7)); // день 6 пропущен
@@ -342,7 +342,34 @@ test('безопасная миграция elephantorina.trainers.v1 в slonoli
   assert.deepEqual(transferred.trainers, loaded.trainers);
   assert.equal(transferred.trainersMigrated, true);
 
-  // Повреждённый JSON в старом ключе не ломает загрузку
+  // Повреждённый JSON в старом ключе не ломает загрузку и сохраняет trainersMigrated: true в localStorage,
+  // чтобы миграция не перезапускалась на каждой последующей загрузке
+  for (const rawLegacy of ['', '{}', '{не json']) {
+    const emptyMap = new Map<string, string>([[TRAINER_PROGRESS_KEY, rawLegacy]]);
+    let writes = 0;
+    let legacyReads = 0;
+    const trackingStorage = {
+      getItem: (k: string) => {
+        if (k === TRAINER_PROGRESS_KEY) legacyReads += 1;
+        return emptyMap.get(k) ?? null;
+      },
+      setItem: (k: string, v: string) => {
+        writes += 1;
+        emptyMap.set(k, v);
+      },
+    };
+    const first = loadProgress(trackingStorage);
+    assert.equal(first.trainersMigrated, true);
+    assert.equal(writes, 1, `trainersMigrated должен сохраняться при moved=0 (${JSON.stringify(rawLegacy)})`);
+    assert.equal(parseProgress(emptyMap.get(PROGRESS_KEY) ?? null).trainersMigrated, true);
+
+    const second = loadProgress(trackingStorage);
+    assert.equal(second.trainersMigrated, true);
+    assert.equal(writes, 1, 'повторная загрузка не перезаписывает прогресс');
+    assert.equal(legacyReads, 1, 'повторная загрузка не читает legacy-ключ повторно');
+  }
+
+  // Повреждённый JSON в migrateTrainerProgress напрямую
   const broken = migrateTrainerProgress(emptyProgress(), '{не json');
   assert.equal(broken.moved, 0);
   assert.equal(broken.progress.trainersMigrated, true);

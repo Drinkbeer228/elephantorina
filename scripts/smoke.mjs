@@ -202,29 +202,23 @@ ok((await page.locator('.rv').count()) > 0, 'повторение: есть за
 
 await goto(page, BASE + '#/library');
 await page.waitForSelector('.libgroup');
-const liveSlugs = new Set(manifest.courses.map((c) => c.slug));
-const expectedLibItems = manifest.sources.filter((s) => s.library_book_id && liveSlugs.has(manifest.legacyBooks[s.library_book_id]?.course ?? s.library_book_id.split('/')[0])).length;
-ok((await page.locator('.libitem').count()) === expectedLibItems && (await page.locator('.liblocked').count()) === 0, 'библиотека: все статьи по открытым курсам, после прохождения курсов замков нет');
+const expectedLibItems = manifest.sources.filter((s) => Boolean(s.library_book_id)).length;
+ok((await page.locator('.libitem').count()) === expectedLibItems && (await page.locator('.liblocked').count()) === 0, 'библиотека: все опубликованные статьи открыты сразу без замков');
 await page.click('.libgroup >> nth=0 >> summary');
-ok(await page.locator('.libitem >> nth=0').isVisible(), 'библиотека: курс раскрывается на месте');
+ok(await page.locator('.libitem >> nth=0').isVisible(), 'библиотека: аккордеон раскрывается на месте');
 
-// Новый ученик: окно источника в уроке; если есть привязанные к разделам статьи legacyBooks — проверяем замок и разблокировку.
+// Новый ученик: статьи библиотеки открыты сразу без замка; окно источника в уроке открывается поверх и закрывается по Escape.
 {
   const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ru-RU' });
   const f = await fresh.newPage();
   f.on('pageerror', (e) => errors.push(e.message));
-  const lockedEntry = Object.entries(manifest.legacyBooks).find(([, s]) => liveSlugs.has(s.course) && s.n === 1);
-  if (lockedEntry) {
-    const [book, sec] = lockedEntry;
-    await goto(f, BASE + '#/library/book/' + book);
-    await f.waitForSelector('.lockbox');
-    ok((await f.locator('.article').count()) === 0 && (await f.textContent('.lockbox')).includes('Пройдите раздел 1'), 'замок: прямая ссылка не пускает в статью');
-    await f.evaluate((ids) => localStorage.setItem('slonolingo.progress.v1', JSON.stringify({ v: 1, migrated: true, ex: {}, lessons: Object.fromEntries(ids.map((id) => [id, { done: true, best: 100, n: 1, at: new Date().toISOString() }])) })), sec.lessons.slice(0, -1));
-    await f.reload();
-    await goto(f, lessonUrl(sec.course, sec.lessons[0]));
-  } else {
-    await goto(f, lessonUrl('slonovedenie', manifest.courses.find((c) => c.slug === 'slonovedenie').lesson_ids[0]));
+  const sampleBook = Object.keys(manifest.legacyBooks)[0] ?? manifest.sources.find((s) => s.library_book_id)?.library_book_id;
+  if (sampleBook) {
+    await goto(f, BASE + '#/library/book/' + sampleBook);
+    await f.waitForSelector('.article');
+    ok((await f.locator('.lockbox').count()) === 0 && (await f.locator('.article').count()) === 1, 'открытый доступ: прямая ссылка сразу открывает статью без замка');
   }
+  await goto(f, lessonUrl('slonovedenie', manifest.courses.find((c) => c.slug === 'slonovedenie').lesson_ids[0]));
   const src = f.locator('.cardfoot .srclink').first();
   await src.waitFor();
   const url = f.url();
@@ -232,18 +226,6 @@ ok(await page.locator('.libitem >> nth=0').isVisible(), 'библиотека: �
   ok((await f.locator('.sheet').count()) === 1 && f.url() === url, 'урок: источник открывается поверх, урок на месте');
   await f.keyboard.press('Escape');
   ok((await f.locator('.sheet').count()) === 0 && (await f.locator('.leavebox').count()) === 0, 'урок: источник закрывается');
-  if (lockedEntry) {
-    const [, sec] = lockedEntry;
-    const g = await fresh.newPage();
-    g.on('pageerror', (e) => errors.push(e.message));
-    await goto(g, lessonUrl(sec.course, sec.lessons.at(-1)));
-    const crs = await g.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, manifest.courses.find((c) => c.slug === sec.course).file]);
-    await runLesson(g, undefined, buildAnswerMap(crs));
-    ok((await g.textContent('.newarticle')).includes('Открылась статья'), 'конец раздела: «Открылась статья»');
-    await g.click('.newarticle');
-    await g.waitForSelector('.article');
-    ok(true, 'замок: после раздела статья открыта');
-  }
   await fresh.close();
 }
 

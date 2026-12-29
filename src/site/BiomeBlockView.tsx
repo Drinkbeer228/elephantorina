@@ -31,6 +31,17 @@ const lessonIcon = (l: SiteLesson) => (l.exercises.length ? <IconStar /> : <Icon
 const doneExercises = (u: SiteUnit, p: P) =>
   u.lessons.reduce((a, l) => a + (p.lessons[l.id]?.done ? l.exercises.length : 0), 0);
 
+export function buildBiomeNodeButtonClass(opts: {
+  nodeKindClass: string;
+  locked: boolean;
+  plaqueBiome: NodePlaqueBiome | null;
+}): string {
+  const classes = ['node', opts.nodeKindClass];
+  if (opts.locked && opts.nodeKindClass !== 'locked') classes.push('locked');
+  if (opts.plaqueBiome) classes.push('is-plaque-btn', `is-${opts.plaqueBiome}`);
+  return classes.join(' ');
+}
+
 interface TrailSegment {
   key: string;
   d: string;
@@ -78,6 +89,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
 }: BiomeBlockViewProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const slotRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const nodeBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const ambientRef = useRef<BiomeAmbientController | null>(null);
   const soundEnabled = useSoundEnabled();
 
@@ -302,6 +314,19 @@ export const BiomeBlockView = memo(function BiomeBlockView({
     ambientRef.current?.setEnabled(soundEnabled);
   }, [soundEnabled]);
 
+  useEffect(() => {
+    if (!blockHasOpen || !open) return;
+    const openId = open;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      setOpen(null);
+      nodeBtnRefs.current[openId]?.focus();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [blockHasOpen, open, setOpen]);
+
   const trailSegments = useMemo<TrailSegment[]>(() => {
     if (layout.width <= 0 || layout.height <= 0 || layout.nodes.length < 2) return [];
     const segs: TrailSegment[] = [];
@@ -516,10 +541,18 @@ export const BiomeBlockView = memo(function BiomeBlockView({
                   </span>
                 )}
                 <button
+                  ref={(el) => {
+                    nodeBtnRefs.current[n.id] = el;
+                  }}
                   type="button"
-                  className={`node ${nodeKindClass}${n.locked && n.kind === 'review' ? ' locked' : ''}${plaqueBiome ? ` is-plaque-btn is-${plaqueBiome}` : ''}`}
+                  className={buildBiomeNodeButtonClass({
+                    nodeKindClass,
+                    locked: n.locked,
+                    plaqueBiome,
+                  })}
                   aria-label={title}
                   aria-expanded={isOpen}
+                  aria-controls={`pop-${n.id}`}
                   onClick={(e) => {
                     e.stopPropagation();
                     setOpen(isOpen ? null : n.id);
@@ -546,9 +579,11 @@ export const BiomeBlockView = memo(function BiomeBlockView({
                   <div
                     className={`pop${n.locked ? ' locked' : ''}`}
                     id={`pop-${n.id}`}
+                    role="dialog"
+                    aria-labelledby={`pop-title-${n.id}`}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <h3>{title}</h3>
+                    <h3 id={`pop-title-${n.id}`}>{title}</h3>
                     <p className="sub">
                       {n.kind === 'review'
                         ? t('path.reviewOf', { n: doneExercises(entry.unit, p) })

@@ -39,18 +39,57 @@ function inline(s: string): ReactNode[] {
   });
 }
 
-const Notes = createContext<Record<string, string>>({});
+export type ArticleLang = 'ru' | 'en';
 
-/** Номер сноски: нажатие открывает источник поверх статьи, не сбивая место чтения. */
-function FootRef({ id }: { id: string }) {
+/** Возвращает фактический язык текста статьи (`en` для переведённой статьи, иначе `ru`). */
+export function resolveArticleLang(translated: boolean): ArticleLang {
+  return translated ? 'en' : 'ru';
+}
+
+/**
+ * Разбирает одиночную (`1`) или групповую (`1, ^2`, `3; ^5`, `ref_a, ^ref_b`)
+ * ссылку на сноску в упорядоченный список уникальных ID без префикса `^`.
+ */
+export function parseFootRefIds(raw: string): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const part of raw.split(/[,;]+/)) {
+    const clean = part.trim().replace(/^\^+/, '').trim();
+    if (!clean || seen.has(clean)) continue;
+    seen.add(clean);
+    out.push(clean);
+  }
+  return out;
+}
+
+const Notes = createContext<{ map: Record<string, string>; lang: ArticleLang }>({ map: {}, lang: 'ru' });
+
+function SingleFootRef({ id }: { id: string }) {
   const { t } = useT();
-  const text = useContext(Notes)[id];
+  const { map, lang } = useContext(Notes);
+  const text = map[id];
   const [shown, setShown] = useState(false);
-  if (!text) return <sup className="fnref">{id}</sup>;
+  if (!text) return <span className="fnref">{id}</span>;
+  return (
+    <>
+      <button type="button" className="fnref" onClick={() => setShown(true)}>{id}</button>
+      {shown && <Sheet title={t('sheet.title')} onClose={() => setShown(false)}><p lang={lang}>{inline(text)}</p></Sheet>}
+    </>
+  );
+}
+
+/** Номер сноски (одиночной или групповой вида `[^1, ^2]`): нажатие открывает источник поверх статьи. */
+function FootRef({ id }: { id: string }) {
+  const parts = parseFootRefIds(id);
+  if (parts.length === 0) return <sup className="fnref">{id}</sup>;
   return (
     <sup>
-      <button type="button" className="fnref" onClick={() => setShown(true)}>{id}</button>
-      {shown && <Sheet title={t('sheet.title')} onClose={() => setShown(false)}><p lang="ru">{inline(text)}</p></Sheet>}
+      {parts.map((part, idx) => (
+        <Fragment key={part}>
+          {idx > 0 && ', '}
+          <SingleFootRef id={part} />
+        </Fragment>
+      ))}
     </sup>
   );
 }
@@ -127,11 +166,11 @@ export function splitArticle(source: string): { body: string; notes: { id: strin
   return { body: body.replace(/^\s*# .*\n/, ''), notes };
 }
 
-export function ArticleBody({ source, notesTitle }: { source: string; notesTitle: string }) {
+export function ArticleBody({ source, notesTitle, lang = 'ru' }: { source: string; notesTitle: string; lang?: ArticleLang }) {
   const { body, notes } = splitArticle(source);
   return (
-    <Notes.Provider value={Object.fromEntries(notes.map((n) => [n.id, n.text]))}>
-    <div className="md article" lang="ru">
+    <Notes.Provider value={{ map: Object.fromEntries(notes.map((n) => [n.id, n.text])), lang }}>
+    <div className="md article" lang={lang}>
       {blocks(body.split('\n'))}
       {notes.length > 0 && (
         <details className="fnotes">

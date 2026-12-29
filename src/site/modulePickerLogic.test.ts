@@ -135,7 +135,7 @@ test('resolveCourseStepIndex циклически переключает кур�
 });
 
 test('resolvePickerHeaderUnit синхронизирует заголовок шапки с активным «Вы здесь», а в другом курсе показывает focusUnit', () => {
-  const mkUnit = (id: string, title: string): SiteUnit => ({ id, title, lessons: [] });
+  const mkUnit = (id: string, title: string): SiteUnit => ({ id, title, source_ids: [], lessons: [] });
   const u1 = mkUnit('u1', 'Знакомство');
   const u3 = mkUnit('u3', 'Питание и работа организма');
   const v1 = mkUnit('v1', 'Осмотр');

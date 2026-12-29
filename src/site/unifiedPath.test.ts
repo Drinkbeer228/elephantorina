@@ -27,21 +27,26 @@ function makeCourse(
     title: slug,
     subtitle: '',
     level: 'beginner',
+    status: 'draft',
+    review: { status: 'draft' },
     sources: [],
     ...(opts.biome ? { biome: opts.biome } : {}),
     ...(opts.theme ? { theme: opts.theme } : {}),
     units: unitIds.map((id) => ({
       id,
       title: id,
+      source_ids: [],
       lessons: [
         {
           id: `lsn:${id}-1`,
           title: `${id}-1`,
           status: 'draft',
+          review: { status: 'draft' },
           cards: [],
+          source_ids: [],
+          legacy_lesson_ids: [],
           terms: [],
           exercises: [],
-          interleave: false,
         },
       ],
     })),
@@ -109,11 +114,11 @@ test('buildUnifiedPath merges savanna->jungle with transition and keeps unthemed
 test('adding a theme later changes only visual band grouping without changing node IDs or order', () => {
   const before = buildUnifiedPath(
     [makeCourse('trunks', ['t1', 't2'])],
-    { ...EMPTY_PROGRESS, lessons: { 'lsn:t1-1': { done: true, best: 100, attempts: 1, last: 1 } } },
+    { ...EMPTY_PROGRESS, lessons: { 'lsn:t1-1': { done: true, best: 100, n: 1, at: '2026-01-01T00:00:00.000Z' } } },
   );
   const after = buildUnifiedPath(
     [makeCourse('trunks', ['t1', 't2'], { theme: { biome: 'savanna', accent: '#d97706' } })],
-    { ...EMPTY_PROGRESS, lessons: { 'lsn:t1-1': { done: true, best: 100, attempts: 1, last: 1 } } },
+    { ...EMPTY_PROGRESS, lessons: { 'lsn:t1-1': { done: true, best: 100, n: 1, at: '2026-01-01T00:00:00.000Z' } } },
   );
 
   assert.equal(before.bands[0]?.kind, 'neutral');

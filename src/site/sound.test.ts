@@ -284,6 +284,31 @@ test('resolveUiClickSoundKind classifies buttons, tabs, plaques, and Sheet close
     ),
     'close',
   );
+  // Закрытые таблички-узлы (обычный урок и повторение) всегда имеют класс locked и не воспроизводят звук клика
+  assert.equal(
+    resolveUiClickSoundKind(
+      mkClick(makeEl({ classes: ['node', 'locked', 'is-plaque-btn', 'is-savanna'] })),
+    ),
+    null,
+  );
+  assert.equal(
+    resolveUiClickSoundKind(
+      mkClick(makeEl({ classes: ['node', 'review', 'locked', 'is-plaque-btn', 'is-jungle'] })),
+    ),
+    null,
+  );
+  assert.equal(
+    resolveUiClickSoundKind(
+      mkClick(makeEl({ classes: ['node', 'todo', 'locked', 'is-plaque-btn', 'is-savanna'] })),
+    ),
+    null,
+  );
+  assert.equal(
+    resolveUiClickSoundKind(
+      mkClick(makeEl({ classes: ['node', 'cur', 'is-plaque-btn', 'is-savanna'] })),
+    ),
+    'plaque',
+  );
   assert.equal(resolveUiClickSoundKind(null), null);
 });
 

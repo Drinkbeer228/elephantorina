@@ -58,19 +58,28 @@ function makeEntry(
   const lessons = Array.from({ length: opts.lessonCount }, (_, idx) => ({
     id: `lsn:${unitId}-${idx + 1}`,
     title: `Lesson ${idx + 1}`,
-    intro: '',
+    status: 'draft' as const,
+    review: { status: 'draft' as const },
+    cards: [],
+    source_ids: [],
+    legacy_lesson_ids: [],
     exercises: [],
+    terms: [],
   }));
   const unit: SiteUnit = {
     id: unitId,
     title: unitId,
-    description: '',
+    source_ids: [],
     lessons,
   };
   const course: SiteCourse = {
+    id: `crs:${courseSlug}`,
     slug: courseSlug,
     title: courseSlug,
-    description: '',
+    level: 'beginner',
+    status: 'draft',
+    review: { status: 'draft' },
+    sources: [],
     units: [unit],
   };
   const nodes: UnifiedNodeInfo[] = lessons.map((lesson, idx) => ({
@@ -102,13 +111,14 @@ function makeEntry(
       locked: true,
     });
   }
+  const resolvedBiome = opts.biome === 'neutral' ? undefined : (opts.biome ?? 'savanna');
   return {
     course,
     courseIndex: opts.courseIndex,
     unit,
     unitIndex: opts.unitIndex,
     globalUnitIndex: opts.globalUnitIndex,
-    biome: opts.biome ?? 'savanna',
+    biome: resolvedBiome,
     nodes,
     nodeStartIndex: 0,
   };
@@ -299,9 +309,13 @@ test('getCurrentLessonId selects first active unlocked lesson without BolusLogic
 test('all 9 savanna zones resolve distinct presets, fixed propPools, and linear nextTarget -> veterinary', () => {
   const entries = makeFixtureEntries();
 
+  const variants = [
+    'savanna-1', 'savanna-2', 'savanna-3', 'savanna-4', 'savanna-5',
+    'savanna-6', 'savanna-7', 'savanna-8', 'savanna-9',
+  ] as const;
   for (let i = 0; i < 9; i++) {
     const spec = buildBiomeBlockSpec(entries[i]!, entries[i + 1] ?? null);
-    const variant = `savanna-${i + 1}` as const;
+    const variant = variants[i]!;
     const preset = getBiomeZonePreset(variant);
 
     assert.equal(spec.id, `unit:slon-${i + 1}`);

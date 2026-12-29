@@ -16,15 +16,15 @@ const SAMPLE_RIVER = Array.from({ length: 16 }, (_, i) => ({
 }));
 
 const SAMPLE_NODES: JungleNodeSpot[] = [
-  { id: 'n1', x: 112, y: 180, unitIndex: 0, done: false, locked: false, kind: 'lesson' },
-  { id: 'n2', x: 278, y: 380, unitIndex: 0, done: false, locked: false, kind: 'lesson' },
-  { id: 'n3', x: 120, y: 620, unitIndex: 0, done: false, locked: false, kind: 'lesson' },
-  { id: 'n4', x: 270, y: 860, unitIndex: 0, done: false, locked: false, kind: 'review' },
+  { id: 'n1', x: 112, y: 180, bank: 'left', unitIndex: 0, done: false, hasCast: false, kind: 'lesson' },
+  { id: 'n2', x: 278, y: 380, bank: 'right', unitIndex: 0, done: false, hasCast: false, kind: 'lesson' },
+  { id: 'n3', x: 120, y: 620, bank: 'left', unitIndex: 0, done: false, hasCast: false, kind: 'lesson' },
+  { id: 'n4', x: 270, y: 860, bank: 'right', unitIndex: 0, done: false, hasCast: false, kind: 'review' },
 ];
 
 const SAMPLE_CROSSINGS: RiverCrossing[] = [
-  { x: 195, y: 280, toBank: 'right', done: false },
-  { x: 195, y: 500, toBank: 'left', done: false },
+  { x: 195, y: 280, angleDeg: 0, fromBank: 'left', toBank: 'right', done: false },
+  { x: 195, y: 500, angleDeg: 0, fromBank: 'right', toBank: 'left', done: false },
 ];
 
 test('computeSavannaSeasonVisual models dry-to-lush savanna restoration across all 5 stages with dual-theme hex tokens', () => {

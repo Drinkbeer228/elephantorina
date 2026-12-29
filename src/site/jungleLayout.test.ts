@@ -34,8 +34,22 @@ import {
   wrapUnitSignLines,
   zoneWeightAtY,
   type JungleNodeSpot,
+  type JungleSepSpot,
   type JungleUnitBand,
 } from './jungleLayout';
+
+function zoneSpot(
+  p: Pick<JungleNodeSpot, 'id' | 'x' | 'y' | 'bank' | 'unitIndex'> &
+    Partial<Pick<JungleNodeSpot, 'kind' | 'done' | 'hasCast' | 'castSide'>>,
+): JungleNodeSpot {
+  return { kind: 'lesson', done: false, hasCast: false, ...p };
+}
+
+function zoneSep(
+  p: Pick<JungleSepSpot, 'id' | 'y'> & Partial<Pick<JungleSepSpot, 'x' | 'crossingY' | 'hasCast' | 'castSide'>>,
+): JungleSepSpot {
+  return { hasCast: false, ...p };
+}
 
 function sampleNodes(midX = 344): JungleNodeSpot[] {
   return [
@@ -852,25 +866,25 @@ describe('jungleLayout', () => {
     clearRiverSceneCache();
     const width = 390;
     const nodes: JungleNodeSpot[] = [
-      { id: 'lsn:slon-4-11', x: 138, y: 120, bank: 'left', unitIndex: 3 },
-      { id: 'rev:slon-4', x: 138, y: 260, bank: 'left', unitIndex: 3 },
-      { id: 'lsn:slon-5-1', x: 252, y: 452, bank: 'right', unitIndex: 4 },
-      { id: 'lsn:slon-5-2', x: 252, y: 604, bank: 'right', hasCast: true, castSide: 'left', unitIndex: 4 },
-      { id: 'lsn:slon-5-3', x: 252, y: 756, bank: 'right', unitIndex: 4 },
-      { id: 'lsn:slon-5-4', x: 138, y: 928, bank: 'left', unitIndex: 4 },
-      { id: 'lsn:slon-5-5', x: 138, y: 1080, bank: 'left', unitIndex: 4 },
-      { id: 'lsn:slon-5-6', x: 138, y: 1232, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 4 },
-      { id: 'lsn:slon-5-7', x: 252, y: 1404, bank: 'right', unitIndex: 4 },
-      { id: 'lsn:slon-5-8', x: 252, y: 1556, bank: 'right', unitIndex: 4 },
-      { id: 'lsn:slon-5-9', x: 252, y: 1708, bank: 'right', unitIndex: 4 },
-      { id: 'lsn:slon-5-10', x: 138, y: 1880, bank: 'left', unitIndex: 4 },
-      { id: 'rev:slon-5', x: 138, y: 2032, bank: 'left', unitIndex: 4 },
-      { id: 'lsn:slon-6-1', x: 252, y: 2224, bank: 'right', unitIndex: 5 },
-      { id: 'lsn:slon-6-2', x: 252, y: 2376, bank: 'right', unitIndex: 5 },
+      zoneSpot({ id: 'lsn:slon-4-11', x: 138, y: 120, bank: 'left', unitIndex: 3 }),
+      zoneSpot({ id: 'rev:slon-4', x: 138, y: 260, bank: 'left', unitIndex: 3, kind: 'review' }),
+      zoneSpot({ id: 'lsn:slon-5-1', x: 252, y: 452, bank: 'right', unitIndex: 4 }),
+      zoneSpot({ id: 'lsn:slon-5-2', x: 252, y: 604, bank: 'right', hasCast: true, castSide: 'left', unitIndex: 4 }),
+      zoneSpot({ id: 'lsn:slon-5-3', x: 252, y: 756, bank: 'right', unitIndex: 4 }),
+      zoneSpot({ id: 'lsn:slon-5-4', x: 138, y: 928, bank: 'left', unitIndex: 4 }),
+      zoneSpot({ id: 'lsn:slon-5-5', x: 138, y: 1080, bank: 'left', unitIndex: 4 }),
+      zoneSpot({ id: 'lsn:slon-5-6', x: 138, y: 1232, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 4 }),
+      zoneSpot({ id: 'lsn:slon-5-7', x: 252, y: 1404, bank: 'right', unitIndex: 4 }),
+      zoneSpot({ id: 'lsn:slon-5-8', x: 252, y: 1556, bank: 'right', unitIndex: 4 }),
+      zoneSpot({ id: 'lsn:slon-5-9', x: 252, y: 1708, bank: 'right', unitIndex: 4 }),
+      zoneSpot({ id: 'lsn:slon-5-10', x: 138, y: 1880, bank: 'left', unitIndex: 4 }),
+      zoneSpot({ id: 'rev:slon-5', x: 138, y: 2032, bank: 'left', unitIndex: 4, kind: 'review' }),
+      zoneSpot({ id: 'lsn:slon-6-1', x: 252, y: 2224, bank: 'right', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-2', x: 252, y: 2376, bank: 'right', unitIndex: 5 }),
     ];
-    const seps = [
-      { id: 'sep-5', x: 195, y: 356, crossingY: 394 },
-      { id: 'sep-6', x: 195, y: 2128, crossingY: 2166 },
+    const seps: JungleSepSpot[] = [
+      zoneSep({ id: 'sep-5', x: 195, y: 356, crossingY: 394 }),
+      zoneSep({ id: 'sep-6', x: 195, y: 2128, crossingY: 2166 }),
     ];
     const units: JungleUnitBand[] = [
       { id: SAVANNA_ZONE4_ID, yStart: 80, yEnd: 320, color: '#ec4899' },
@@ -976,27 +990,27 @@ describe('jungleLayout', () => {
     clearRiverSceneCache();
     const width = 390;
     const nodes: JungleNodeSpot[] = [
-      { id: 'lsn:slon-5-10', x: 138, y: 120, bank: 'left', unitIndex: 4 },
-      { id: 'rev:slon-5', x: 138, y: 260, bank: 'left', unitIndex: 4 },
-      { id: 'lsn:slon-6-1', x: 252, y: 452, bank: 'right', unitIndex: 5 },
-      { id: 'lsn:slon-6-5', x: 252, y: 604, bank: 'right', hasCast: true, castSide: 'left', unitIndex: 5 },
-      { id: 'lsn:slon-6-2', x: 252, y: 756, bank: 'right', unitIndex: 5 },
-      { id: 'lsn:slon-6-3', x: 138, y: 928, bank: 'left', unitIndex: 5 },
-      { id: 'lsn:slon-6-4', x: 138, y: 1080, bank: 'left', unitIndex: 5 },
-      { id: 'lsn:slon-6-11', x: 138, y: 1232, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 5 },
-      { id: 'lsn:slon-6-12', x: 252, y: 1404, bank: 'right', unitIndex: 5 },
-      { id: 'lsn:slon-6-8', x: 252, y: 1556, bank: 'right', unitIndex: 5 },
-      { id: 'lsn:slon-6-9', x: 252, y: 1708, bank: 'right', unitIndex: 5 },
-      { id: 'lsn:slon-6-10', x: 138, y: 1880, bank: 'left', unitIndex: 5 },
-      { id: 'lsn:slon-6-13', x: 138, y: 2032, bank: 'left', unitIndex: 5 },
-      { id: 'lsn:slon-6-14', x: 138, y: 2184, bank: 'left', unitIndex: 5 },
-      { id: 'rev:slon-6', x: 252, y: 2356, bank: 'right', unitIndex: 5 },
-      { id: 'lsn:slon-7-1', x: 138, y: 2548, bank: 'left', unitIndex: 6 },
-      { id: 'lsn:slon-7-2', x: 138, y: 2700, bank: 'left', unitIndex: 6 },
+      zoneSpot({ id: 'lsn:slon-5-10', x: 138, y: 120, bank: 'left', unitIndex: 4 }),
+      zoneSpot({ id: 'rev:slon-5', x: 138, y: 260, bank: 'left', unitIndex: 4, kind: 'review' }),
+      zoneSpot({ id: 'lsn:slon-6-1', x: 252, y: 452, bank: 'right', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-5', x: 252, y: 604, bank: 'right', hasCast: true, castSide: 'left', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-2', x: 252, y: 756, bank: 'right', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-3', x: 138, y: 928, bank: 'left', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-4', x: 138, y: 1080, bank: 'left', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-11', x: 138, y: 1232, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-12', x: 252, y: 1404, bank: 'right', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-8', x: 252, y: 1556, bank: 'right', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-9', x: 252, y: 1708, bank: 'right', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-10', x: 138, y: 1880, bank: 'left', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-13', x: 138, y: 2032, bank: 'left', unitIndex: 5 }),
+      zoneSpot({ id: 'lsn:slon-6-14', x: 138, y: 2184, bank: 'left', unitIndex: 5 }),
+      zoneSpot({ id: 'rev:slon-6', x: 252, y: 2356, bank: 'right', unitIndex: 5, kind: 'review' }),
+      zoneSpot({ id: 'lsn:slon-7-1', x: 138, y: 2548, bank: 'left', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-2', x: 138, y: 2700, bank: 'left', unitIndex: 6 }),
     ];
-    const seps = [
-      { id: 'sep-6', x: 195, y: 356, crossingY: 394 },
-      { id: 'sep-7', x: 195, y: 2452, crossingY: 2490 },
+    const seps: JungleSepSpot[] = [
+      zoneSep({ id: 'sep-6', x: 195, y: 356, crossingY: 394 }),
+      zoneSep({ id: 'sep-7', x: 195, y: 2452, crossingY: 2490 }),
     ];
     const units: JungleUnitBand[] = [
       { id: SAVANNA_ZONE5_ID, yStart: 80, yEnd: 320, color: '#f97316' },
@@ -1102,26 +1116,26 @@ describe('jungleLayout', () => {
     clearRiverSceneCache();
     const width = 390;
     const nodes: JungleNodeSpot[] = [
-      { id: 'lsn:slon-6-14', x: 138, y: 120, bank: 'left', unitIndex: 5 },
-      { id: 'rev:slon-6', x: 252, y: 260, bank: 'right', unitIndex: 5 },
-      { id: 'lsn:slon-7-1', x: 138, y: 452, bank: 'left', unitIndex: 6 },
-      { id: 'lsn:slon-7-2', x: 138, y: 604, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 6 },
-      { id: 'lsn:slon-7-3', x: 138, y: 756, bank: 'left', unitIndex: 6 },
-      { id: 'lsn:slon-7-4', x: 252, y: 928, bank: 'right', unitIndex: 6 },
-      { id: 'lsn:slon-7-5', x: 252, y: 1080, bank: 'right', unitIndex: 6 },
-      { id: 'lsn:slon-7-6', x: 252, y: 1232, bank: 'right', hasCast: true, castSide: 'left', unitIndex: 6 },
-      { id: 'lsn:slon-7-7', x: 138, y: 1404, bank: 'left', unitIndex: 6 },
-      { id: 'lsn:slon-7-9', x: 138, y: 1556, bank: 'left', unitIndex: 6 },
-      { id: 'lsn:slon-7-10', x: 138, y: 1708, bank: 'left', unitIndex: 6 },
-      { id: 'lsn:slon-7-11', x: 252, y: 1880, bank: 'right', unitIndex: 6 },
-      { id: 'lsn:slon-7-12', x: 252, y: 2032, bank: 'right', unitIndex: 6 },
-      { id: 'rev:slon-7', x: 252, y: 2184, bank: 'right', unitIndex: 6 },
-      { id: 'lsn:slon-8-1', x: 138, y: 2376, bank: 'left', unitIndex: 7 },
-      { id: 'lsn:slon-8-2', x: 138, y: 2528, bank: 'left', unitIndex: 7 },
+      zoneSpot({ id: 'lsn:slon-6-14', x: 138, y: 120, bank: 'left', unitIndex: 5 }),
+      zoneSpot({ id: 'rev:slon-6', x: 252, y: 260, bank: 'right', unitIndex: 5, kind: 'review' }),
+      zoneSpot({ id: 'lsn:slon-7-1', x: 138, y: 452, bank: 'left', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-2', x: 138, y: 604, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-3', x: 138, y: 756, bank: 'left', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-4', x: 252, y: 928, bank: 'right', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-5', x: 252, y: 1080, bank: 'right', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-6', x: 252, y: 1232, bank: 'right', hasCast: true, castSide: 'left', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-7', x: 138, y: 1404, bank: 'left', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-9', x: 138, y: 1556, bank: 'left', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-10', x: 138, y: 1708, bank: 'left', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-11', x: 252, y: 1880, bank: 'right', unitIndex: 6 }),
+      zoneSpot({ id: 'lsn:slon-7-12', x: 252, y: 2032, bank: 'right', unitIndex: 6 }),
+      zoneSpot({ id: 'rev:slon-7', x: 252, y: 2184, bank: 'right', unitIndex: 6, kind: 'review' }),
+      zoneSpot({ id: 'lsn:slon-8-1', x: 138, y: 2376, bank: 'left', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-2', x: 138, y: 2528, bank: 'left', unitIndex: 7 }),
     ];
-    const seps = [
-      { id: 'sep-7', x: 195, y: 356, crossingY: 394 },
-      { id: 'sep-8', x: 195, y: 2280, crossingY: 2318 },
+    const seps: JungleSepSpot[] = [
+      zoneSep({ id: 'sep-7', x: 195, y: 356, crossingY: 394 }),
+      zoneSep({ id: 'sep-8', x: 195, y: 2280, crossingY: 2318 }),
     ];
     const units: JungleUnitBand[] = [
       { id: SAVANNA_ZONE6_ID, yStart: 80, yEnd: 320, color: '#8b5cf6' },
@@ -1260,24 +1274,24 @@ describe('jungleLayout', () => {
     clearRiverSceneCache();
     const width = 390;
     const nodes: JungleNodeSpot[] = [
-      { id: 'rev:slon-7', x: 252, y: 120, bank: 'right', unitIndex: 6 },
-      { id: 'lsn:slon-8-1', x: 138, y: 312, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 7 },
-      { id: 'lsn:slon-8-2', x: 138, y: 464, bank: 'left', unitIndex: 7 },
-      { id: 'lsn:slon-8-3', x: 252, y: 636, bank: 'right', unitIndex: 7 },
-      { id: 'lsn:slon-8-4', x: 252, y: 788, bank: 'right', unitIndex: 7 },
-      { id: 'lsn:slon-8-5', x: 138, y: 960, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 7 },
-      { id: 'lsn:slon-8-6', x: 138, y: 1112, bank: 'left', unitIndex: 7 },
-      { id: 'lsn:slon-8-7', x: 252, y: 1284, bank: 'right', unitIndex: 7 },
-      { id: 'lsn:slon-8-8', x: 252, y: 1436, bank: 'right', unitIndex: 7 },
-      { id: 'lsn:slon-8-9', x: 138, y: 1608, bank: 'left', unitIndex: 7 },
-      { id: 'lsn:slon-8-10', x: 138, y: 1760, bank: 'left', unitIndex: 7 },
-      { id: 'lsn:slon-8-11', x: 252, y: 1932, bank: 'right', unitIndex: 7 },
-      { id: 'rev:slon-8', x: 252, y: 2084, bank: 'right', unitIndex: 7 },
-      { id: 'lsn:slon-9-1', x: 138, y: 2276, bank: 'left', unitIndex: 8 },
+      zoneSpot({ id: 'rev:slon-7', x: 252, y: 120, bank: 'right', unitIndex: 6, kind: 'review' }),
+      zoneSpot({ id: 'lsn:slon-8-1', x: 138, y: 312, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-2', x: 138, y: 464, bank: 'left', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-3', x: 252, y: 636, bank: 'right', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-4', x: 252, y: 788, bank: 'right', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-5', x: 138, y: 960, bank: 'left', hasCast: true, castSide: 'right', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-6', x: 138, y: 1112, bank: 'left', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-7', x: 252, y: 1284, bank: 'right', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-8', x: 252, y: 1436, bank: 'right', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-9', x: 138, y: 1608, bank: 'left', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-10', x: 138, y: 1760, bank: 'left', unitIndex: 7 }),
+      zoneSpot({ id: 'lsn:slon-8-11', x: 252, y: 1932, bank: 'right', unitIndex: 7 }),
+      zoneSpot({ id: 'rev:slon-8', x: 252, y: 2084, bank: 'right', unitIndex: 7, kind: 'review' }),
+      zoneSpot({ id: 'lsn:slon-9-1', x: 138, y: 2276, bank: 'left', unitIndex: 8 }),
     ];
-    const seps = [
-      { id: 'sep-8', x: 195, y: 216, crossingY: 254 },
-      { id: 'sep-9', x: 195, y: 2180, crossingY: 2218 },
+    const seps: JungleSepSpot[] = [
+      zoneSep({ id: 'sep-8', x: 195, y: 216, crossingY: 254 }),
+      zoneSep({ id: 'sep-9', x: 195, y: 2180, crossingY: 2218 }),
     ];
     const units: JungleUnitBand[] = [
       { id: SAVANNA_ZONE7_ID, yStart: 40, yEnd: 180, color: '#14b8a6' },
@@ -1397,12 +1411,12 @@ describe('jungleLayout', () => {
     const riverHalfWidth = 17;
     const midX = width / 2;
     const units: JungleUnitBand[] = [
-      { id: SAVANNA_ZONE8_ID, yStart: 0, yEnd: 240 },
-      { id: SAVANNA_ZONE9_ID, yStart: 240, yEnd: 2150 },
+      { id: SAVANNA_ZONE8_ID, yStart: 0, yEnd: 240, color: '#e55b48' },
+      { id: SAVANNA_ZONE9_ID, yStart: 240, yEnd: 2150, color: '#eab308' },
     ];
     const nodes: JungleNodeSpot[] = Array.from({ length: 13 }, (_, idx) => {
       const bank = idx % 2 === 0 ? 'right' : 'left';
-      const offset = savannaWaveOffset(idx, true);
+      const offset = savannaWaveOffset(idx);
       const x = Math.round(midX + offset);
       return {
         id: `lsn:slon-9-${idx + 1}`,
@@ -1416,7 +1430,7 @@ describe('jungleLayout', () => {
         castSide: idx % 4 === 1 ? (bank === 'right' ? 'left' : 'right') : undefined,
       };
     });
-    const seps: JungleSepSpot[] = [{ id: 'sep-z9', y: 240 }];
+    const seps: JungleSepSpot[] = [zoneSep({ id: 'sep-z9', y: 240 })];
 
     const scene = buildRiverScene({
       courseSlug: 'savanna-z9-mobile-test',

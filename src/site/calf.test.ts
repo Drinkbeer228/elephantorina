@@ -23,13 +23,17 @@ test('спокойное взросление: 4 фазы зависят от ч
 test('существующие 4 рациона сохранены без числовых шкал сытости', () => {
   assert.deepEqual(CALF_FEEDS.map((f) => f.id), ['acacia', 'banana', 'sugarcane', 'bamboo']);
   for (const f of CALF_FEEDS) {
-    assert.doesNotMatch(ru[f.descKey], /\+\d+/);
-    assert.doesNotMatch(en[f.descKey], /\+\d+/);
+    const ruDesc = ru[f.descKey];
+    const enDesc = en[f.descKey];
+    assert.equal(typeof ruDesc, 'string');
+    assert.equal(typeof enDesc, 'string');
+    assert.doesNotMatch(String(ruDesc), /\+\d+/);
+    assert.doesNotMatch(String(enDesc), /\+\d+/);
   }
 });
 
 test('завершение сценки продвигает взросление и факты без начисления XP и без влияния на серии', () => {
-  let p = { ...emptyProgress(), xp: 20 };
+  let p: ReturnType<typeof emptyProgress> = { ...emptyProgress(), xp: 20 };
   const facts: number[] = [];
   for (let i = 0; i < CALF_FACT_KEYS.length + 2; i++) {
     const res = completeCalfVisit(p);
@@ -76,8 +80,12 @@ test('graceful migration: старое состояние тамагочи со�
 });
 
 test('имя Болюса остаётся на Пути, а в уголке слонёнка оно не используется', () => {
-  assert.match(ru['path.toBolus'], /Болюс/i);
-  assert.match(en['path.toBolus'], /Bolus/i);
+  const ruBolus = ru['path.toBolus'];
+  const enBolus = en['path.toBolus'];
+  assert.equal(typeof ruBolus, 'string');
+  assert.equal(typeof enBolus, 'string');
+  assert.match(String(ruBolus), /Болюс/i);
+  assert.match(String(enBolus), /Bolus/i);
 
   const calfKeys = (Object.keys(ru) as (keyof typeof ru)[]).filter((k) => k.startsWith('calf.'));
   for (const k of calfKeys) {

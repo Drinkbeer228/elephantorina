@@ -565,6 +565,7 @@ test('runContentImport: интеграция с копией реального 
       Object.entries(badSample.lesson.exercise_support ?? {}).map(([k, v]) => [badMap.get(k) ?? k, v]),
     );
     // Пакет lsn-slone-1-6.json был выровнен ранее, поэтому намеренно вносим расхождение чисел только в копию в памяти
+    assert.ok(badSample.lesson.intro_cards);
     badSample.lesson.intro_cards[1]!.body = badSample.lesson.intro_cards[1]!.body.replace('после 2 лет', 'после двух лет');
     badSample.lesson.exercise_support['ex:slon-1-900-03']![0]!.quote = badSample.lesson.exercise_support['ex:slon-1-900-03']![0]!.quote.replace('после 2 лет', 'после двух лет');
     for (const ex of badSample.exercises) ex.id = badMap.get(ex.id) ?? ex.id;

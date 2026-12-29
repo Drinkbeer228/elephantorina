@@ -101,11 +101,16 @@ test('topic file questions have valid content and supported inline markup', () =
   for (const { path, topic } of topicFiles) {
     assert.ok((topic.questions?.length ?? 0) > 0, `${path} has no questions`);
     for (const q of topic.questions ?? []) {
-      assert.ok(q.prompt.trim().length > 0, `${q.id} empty prompt`);
-      assert.ok(q.explanation.trim().length > 0, `${q.id} empty explanation`);
+      const headTexts =
+        q.kind === 'choice'
+          ? [q.prompt, q.explanation]
+          : [q.title, q.situation, ...q.options.map((o) => o.feedback)];
+      for (const h of headTexts) {
+        assert.ok(h.trim().length > 0, `${q.id} empty text`);
+      }
       const optTexts = q.kind === 'choice' ? q.options : q.options.map((o) => o.text);
       assert.equal(new Set(optTexts).size, optTexts.length, `${q.id} duplicate options`);
-      for (const txt of [q.prompt, q.explanation, ...optTexts]) {
+      for (const txt of [...headTexts, ...optTexts]) {
         const dollars = txt.match(/\$/g) ?? [];
         assert.equal(dollars.length % 2, 0, `${q.id} unbalanced $ in ${txt}`);
         for (const m of txt.matchAll(/\$([^$\n]+)\$/g)) {

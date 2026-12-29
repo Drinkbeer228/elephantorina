@@ -46,8 +46,9 @@ test('множественные числа: русский — три форм�
 
 test('перевод содержимого: при отсутствии перевода показывается оригинал; порядок вариантов сохраняется', () => {
   const e = { id: 'ex:a', legacy_ids: [], type: 'single_choice' as const, prompt: 'В', options: ['а', 'б', 'в'], correct_index: 1, explanation: 'п', option_notes: ['x', null, 'z'], source_refs: [], review: { status: 'draft' as const }, origin: { kind: 'topic-file' as const, ref: '' } };
-  assert.equal(locExercise(e, null).translated, false);
-  assert.equal(locExercise(e, null).text.kind === 'choice' && locExercise(e, null).text.options[1], 'б');
+  const orig = locExercise(e, null);
+  assert.equal(orig.translated, false);
+  assert.equal(orig.text.kind === 'choice' && orig.text.options[1], 'б');
   const ov = { lang: 'en' as const, units: {}, lessons: {}, terms: {}, exercises: { 'ex:a': { status: 'draft' as const, text: { prompt: 'Q', options: ['a', 'b', 'c'], explanation: 'e', option_notes: ['x', null, 'z'] } } } };
   const l = locExercise(e, ov);
   assert.equal(l.translated, true);
@@ -104,16 +105,20 @@ test('единая терминология Курс / Раздел / Урок �
   assert.match(ru['guide.libraryEmpty'], /раздела/i);
   assert.doesNotMatch(ru['guide.librarySub'], /уровн/i);
   assert.doesNotMatch(ru['guide.libraryEmpty'], /уровн/i);
-  assert.match(en['guide.librarySub'], /section/i);
-  assert.match(en['guide.libraryEmpty'], /section/i);
-  assert.doesNotMatch(en['guide.librarySub'], /\blevel\b/i);
-  assert.doesNotMatch(en['guide.libraryEmpty'], /\blevel\b/i);
+  const enSub = en['guide.librarySub'];
+  const enEmpty = en['guide.libraryEmpty'];
+  assert.equal(typeof enSub, 'string');
+  assert.equal(typeof enEmpty, 'string');
+  assert.match(String(enSub), /section/i);
+  assert.match(String(enEmpty), /section/i);
+  assert.doesNotMatch(String(enSub), /\blevel\b/i);
+  assert.doesNotMatch(String(enEmpty), /\blevel\b/i);
 
   for (const [lang, dict] of [['ru', ru], ['en', en]] as const) {
     for (const [k, v] of Object.entries(dict)) {
-      const strs = typeof v === 'string' ? [v] : Object.values(v);
+      const strs: string[] = typeof v === 'string' ? [v] : Object.values(v).filter((x): x is string => typeof x === 'string');
       for (const s of strs) {
-        assert.doesNotMatch(s ?? '', /посторен/i, `${lang}[${k}] содержит опечатку «Посторение»`);
+        assert.doesNotMatch(s, /посторен/i, `${lang}[${k}] содержит опечатку «Посторение»`);
       }
     }
   }

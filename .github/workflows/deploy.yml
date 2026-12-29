@@ -30,7 +30,16 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Lint and typecheck
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+
+      - name: Check content
+        run: npm run content:check
 
       - name: Build project
         run: npm run build
