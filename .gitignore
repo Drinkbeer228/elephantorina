@@ -48,3 +48,11 @@ public/content/
 workshop/.cache/
 
 .antigravity/
+
+# Local temporary images & screenshots
+tmp_*.png
+tmp_*.jpg
+tmp_*.jpeg
+tmp_*.webp
+изображение.png_*
+
