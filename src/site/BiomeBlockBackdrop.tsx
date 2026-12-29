@@ -1,7 +1,6 @@
 import { memo, useMemo, type CSSProperties, type MutableRefObject } from 'react';
 import {
   computeJungleCorridorBands,
-  computeRiverGeometry,
   getBiomeZonePreset,
   isGroundLayerPropKind,
   type BiomeBlockSpec,
@@ -91,19 +90,6 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
     if (!isJungle || !isCompactWidth || height <= 0) return [];
     return computeJungleCorridorBands(height);
   }, [isJungle, isCompactWidth, height]);
-
-  const river = useMemo(() => {
-    if (!isThemed || width <= 0 || height <= 0) return null;
-    return computeRiverGeometry({
-      width,
-      height,
-      viewportWidth,
-      isJungle,
-      isFinalBlock: spec.nextTarget === null,
-    });
-  }, [isThemed, isJungle, width, height, viewportWidth, spec.nextTarget]);
-
-  const water = preset.water;
 
   return (
     <>
@@ -360,85 +346,6 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
             }}
           />
         )}
-
-        {isThemed && river && width > 0 && height > 0 && (() => {
-          const safeId = spec.id.replace(/[^a-zA-Z0-9_-]/g, '_');
-          const fadeId = `block-creek-fade-${safeId}`;
-          const maskId = `block-creek-mask-${safeId}`;
-          const pct = (yVal: number) => `${Math.max(0, Math.min(100, Math.round((yVal / height) * 1000) / 10))}%`;
-          return (
-          <svg
-            viewBox={`0 0 ${width} ${height}`}
-            width={width}
-            height={height}
-            preserveAspectRatio="none"
-            data-testid="biome-river-svg"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}
-          >
-            <defs>
-              <linearGradient id={fadeId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={height}>
-                <stop offset={pct(river.fadeTopStartY)} stopColor="#fff" stopOpacity="0" />
-                <stop offset={pct(river.fadeTopEndY)} stopColor="#fff" stopOpacity="1" />
-                <stop offset={pct(river.fadeBottomStartY)} stopColor="#fff" stopOpacity="1" />
-                <stop offset={pct(river.fadeBottomEndY)} stopColor="#fff" stopOpacity="0" />
-              </linearGradient>
-              <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
-                <rect x="0" y="0" width={width} height={height} fill={`url(#${fadeId})`} />
-              </mask>
-            </defs>
-            <g mask={`url(#${maskId})`}>
-              {water.shadowColor && (
-                <path
-                  d={river.path}
-                  transform="translate(0, 3)"
-                  fill="none"
-                  stroke={water.shadowColor}
-                  strokeOpacity={String(
-                    isCompactWidth ? (water.shadowOpacityCompact ?? 0.42) : (water.shadowOpacityDesktop ?? 0.38),
-                  )}
-                  strokeWidth={String(
-                    isCompactWidth ? (water.shadowWidthCompact ?? water.bankWidthCompact + 8) : (water.shadowWidthDesktop ?? water.bankWidthDesktop + 10),
-                  )}
-                  strokeLinecap="round"
-                />
-              )}
-              <path
-                d={river.path}
-                fill="none"
-                stroke={water.bankColor}
-                strokeOpacity={String(isCompactWidth ? water.bankOpacityCompact : water.bankOpacityDesktop)}
-                strokeWidth={String(isCompactWidth ? water.bankWidthCompact : water.bankWidthDesktop)}
-                strokeLinecap="round"
-              />
-              <path
-                d={river.path}
-                fill="none"
-                stroke={water.waterColor}
-                strokeOpacity={String(isCompactWidth ? water.waterOpacityCompact : water.waterOpacityDesktop)}
-                strokeWidth={String(isCompactWidth ? water.waterWidthCompact : water.waterWidthDesktop)}
-                strokeLinecap="round"
-              />
-              <path
-                d={river.path}
-                fill="none"
-                stroke={water.midColor}
-                strokeOpacity={String(isCompactWidth ? water.midOpacityCompact : water.midOpacityDesktop)}
-                strokeWidth={String(isCompactWidth ? water.midWidthCompact : water.midWidthDesktop)}
-                strokeLinecap="round"
-              />
-              <path
-                d={river.path}
-                fill="none"
-                stroke={water.glintColor}
-                strokeOpacity={String(isCompactWidth ? water.glintOpacityCompact : water.glintOpacityDesktop)}
-                strokeWidth={String(water.glintWidth)}
-                strokeLinecap="round"
-                strokeDasharray={isJungle ? '14 48' : '18 42'}
-              />
-            </g>
-          </svg>
-          );
-        })()}
 
         {/* Фиксированный пул фоновых объектов: ровно spec.propPool.size слотов, обновление через rAF + transform. */}
         <div

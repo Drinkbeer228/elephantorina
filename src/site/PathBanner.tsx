@@ -88,6 +88,9 @@ export const PathBanner = memo(function PathBanner({
     };
   }, [activeColor, chromeBiome]);
 
+  const cleanUnitTitle = stripStagePrefix(unitTitle);
+  const isLongUnitTitle = cleanUnitTitle.length >= 24;
+
   return (
     <div className="banner-overlay">
       <div
@@ -109,9 +112,17 @@ export const PathBanner = memo(function PathBanner({
         >
           <span className="banner-copy">
             <span className="banner-kicker" {...(lang !== 'ru' && !courseTranslated ? { lang: 'ru' } : {})}>
-              {activeTitle} · {t('path.section', { n: unitIndex + 1 })}
+              <span className="banner-kicker-course">{activeTitle}</span>
+              <span className="banner-kicker-sep" aria-hidden="true">·</span>
+              <span className="banner-kicker-unit">{t('path.section', { n: unitIndex + 1 })}</span>
             </span>
-            <span className="bh" {...(lang !== 'ru' && !unitTranslated ? { lang: 'ru' } : {})}>{stripStagePrefix(unitTitle)}</span>
+            <span
+              className="bh"
+              data-long-title={isLongUnitTitle ? '1' : undefined}
+              {...(lang !== 'ru' && !unitTranslated ? { lang: 'ru' } : {})}
+            >
+              {cleanUnitTitle}
+            </span>
           </span>
           <IconChevronDown size={16} />
         </button>

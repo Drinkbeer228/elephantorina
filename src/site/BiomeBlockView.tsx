@@ -11,8 +11,10 @@ import {
 import { BiomeBlockBackdrop } from './BiomeBlockBackdrop';
 import {
   BiomeNodePlaque,
+  resolveJunglePlaqueOffset,
   resolveNodePlaqueState,
   resolvePlaqueWaveOffset,
+  resolveSavannaPlaqueOffset,
   type NodePlaqueBiome,
 } from './BiomeNodePlaque';
 import { IconBook, IconCheck, IconStar, IconTrophy } from './icons';
@@ -119,10 +121,16 @@ export const BiomeBlockView = memo(function BiomeBlockView({
   const castPlan = useMemo(() => {
     const currentNodeIndex = spec.nodes.findIndex((n) => n.id === currentLessonId);
     const waveOffsets = spec.nodes.map((_, i) =>
-      plaqueBiome ? resolvePlaqueWaveOffset(i, isCompact) : module1WaveOffset(i),
+      isSavanna && plaqueBiome
+        ? resolveSavannaPlaqueOffset(i, layout.viewportWidth)
+        : isJungle && plaqueBiome
+          ? resolveJunglePlaqueOffset(i, layout.viewportWidth)
+          : plaqueBiome
+            ? resolvePlaqueWaveOffset(i, isCompact)
+            : module1WaveOffset(i),
     );
     return planPathCast([{ id: spec.id, nodeCount: spec.nodes.length, currentNodeIndex, waveOffsets }])[0]!;
-  }, [spec.id, spec.nodes, currentLessonId, plaqueBiome, isCompact]);
+  }, [spec.id, spec.nodes, currentLessonId, isSavanna, isJungle, plaqueBiome, isCompact, layout.viewportWidth]);
 
   // Кэш геометрии блока для rAF-рециклинга пула без layout thrash на скролле.
   const geomRef = useRef<{
@@ -327,26 +335,95 @@ export const BiomeBlockView = memo(function BiomeBlockView({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [blockHasOpen, open, setOpen]);
 
-  const trailSegments = useMemo<TrailSegment[]>(() => {
-    if (layout.width <= 0 || layout.height <= 0 || layout.nodes.length < 2) return [];
+  const { trailSegments, biomeRoad } = useMemo<{
+    trailSegments: TrailSegment[];
+    biomeRoad: {
+      kind: 'savanna' | 'jungle';
+      fullPath: string;
+      fadeTopStartY: number;
+      fadeTopEndY: number;
+      fadeBottomStartY: number;
+      fadeBottomEndY: number;
+    } | null;
+  }>(() => {
+    if (layout.width <= 0 || layout.height <= 0 || layout.nodes.length < 2) {
+      return { trailSegments: [], biomeRoad: null };
+    }
+    const roadKind: 'savanna' | 'jungle' | null =
+      isSavanna && plaqueBiome === 'savanna'
+        ? 'savanna'
+        : isJungle && plaqueBiome === 'jungle'
+          ? 'jungle'
+          : null;
+    const centerX = layout.width * 0.5;
+    // Придорожная привязка: тропа вьётся по коридору между левыми и правыми табличками-указателями.
+    const innerPull = isCompact ? 30 : layout.viewportWidth >= 720 ? 54 : 38;
+    const anchorPoint = (node: { x: number; y: number }): { x: number; y: number } => {
+      if (!roadKind) return node;
+      const side = node.x < centerX ? -1 : 1;
+      const pulledX = side < 0 ? Math.min(centerX - 6, node.x + innerPull) : Math.max(centerX + 6, node.x - innerPull);
+      return { x: Math.round(pulledX * 10) / 10, y: node.y };
+    };
+
+    const pts = layout.nodes.map(anchorPoint);
     const segs: TrailSegment[] = [];
     for (let i = 0; i < layout.nodes.length - 1; i++) {
       const a = layout.nodes[i]!;
       const b = layout.nodes[i + 1]!;
-      const midY = (a.y + b.y) / 2;
+      const pa = pts[i]!;
+      const pb = pts[i + 1]!;
+      const midY = Math.round(((pa.y + pb.y) / 2) * 10) / 10;
       const done = a.done && b.done;
       segs.push({
         key: `${a.id}->${b.id}`,
-        d: `M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}`,
+        d: `M ${pa.x} ${pa.y} C ${pa.x} ${midY}, ${pb.x} ${midY}, ${pb.x} ${pb.y}`,
         done,
         active: !done && (b.id === currentLessonId || (i === 0 && a.id === currentLessonId && !a.done)),
         toId: b.id,
-        yMin: Math.min(a.y, b.y) - 10,
-        yMax: Math.max(a.y, b.y) + 10,
+        yMin: Math.min(pa.y, pb.y) - 10,
+        yMax: Math.max(pa.y, pb.y) + 10,
       });
     }
-    return segs;
-  }, [layout.width, layout.height, layout.nodes, currentLessonId]);
+
+    if (!roadKind) {
+      return { trailSegments: segs, biomeRoad: null };
+    }
+
+    const first = pts[0]!;
+    const last = pts[pts.length - 1]!;
+    const leadStartY = Math.max(24, Math.round(first.y - (isCompact ? 92 : 124)));
+    const leadStartX = Math.round((centerX + (first.x < centerX ? 14 : -14)) * 10) / 10;
+    const leadMidY = Math.round(((leadStartY + first.y) / 2) * 10) / 10;
+    const tailBottomLimit =
+      roadKind === 'jungle' && spec.nextTarget ? layout.height - 104 : layout.height - 20;
+    const tailEndY = Math.max(
+      Math.round(last.y + 36),
+      Math.min(tailBottomLimit, Math.round(last.y + (isCompact ? 92 : 112))),
+    );
+    const tailEndX = Math.round((centerX + (last.x < centerX ? 14 : -14)) * 10) / 10;
+    const tailMidY = Math.round(((last.y + tailEndY) / 2) * 10) / 10;
+
+    let fullPath = `M ${leadStartX} ${leadStartY} C ${leadStartX} ${leadMidY}, ${first.x} ${leadMidY}, ${first.x} ${first.y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const pa = pts[i]!;
+      const pb = pts[i + 1]!;
+      const midY = Math.round(((pa.y + pb.y) / 2) * 10) / 10;
+      fullPath += ` C ${pa.x} ${midY}, ${pb.x} ${midY}, ${pb.x} ${pb.y}`;
+    }
+    fullPath += ` C ${last.x} ${tailMidY}, ${tailEndX} ${tailMidY}, ${tailEndX} ${tailEndY}`;
+
+    return {
+      trailSegments: segs,
+      biomeRoad: {
+        kind: roadKind,
+        fullPath,
+        fadeTopStartY: leadStartY,
+        fadeTopEndY: Math.min(first.y, leadStartY + (isCompact ? 68 : 88)),
+        fadeBottomStartY: Math.max(last.y, tailEndY - (isCompact ? 68 : 84)),
+        fadeBottomEndY: tailEndY,
+      },
+    };
+  }, [layout.width, layout.height, layout.viewportWidth, layout.nodes, currentLessonId, isSavanna, isJungle, plaqueBiome, isCompact, spec.nextTarget]);
 
   const nextUnitLabel = useMemo(() => {
     if (!spec.nextTarget) return null;
@@ -378,7 +455,13 @@ export const BiomeBlockView = memo(function BiomeBlockView({
         slotRefs={slotRefs}
       />
 
-      {trailSegments.length > 0 && (
+      {trailSegments.length > 0 && (() => {
+        const safeRoadId = spec.id.replace(/[^a-zA-Z0-9_-]/g, '_');
+        const roadFadeId = `biome-road-fade-${safeRoadId}`;
+        const roadMaskId = `biome-road-mask-${safeRoadId}`;
+        const pctY = (yVal: number) =>
+          `${Math.max(0, Math.min(100, Math.round((yVal / Math.max(1, layout.height)) * 1000) / 10))}%`;
+        return (
         <svg
           className="path-cross-trail"
           viewBox={`0 0 ${layout.width} ${layout.height}`}
@@ -386,8 +469,21 @@ export const BiomeBlockView = memo(function BiomeBlockView({
           height={layout.height}
           aria-hidden="true"
         >
-          {sprouting.size > 0 && (
+          {(sprouting.size > 0 || biomeRoad) && (
             <defs>
+              {biomeRoad && (
+                <>
+                  <linearGradient id={roadFadeId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={layout.height}>
+                    <stop offset={pctY(biomeRoad.fadeTopStartY)} stopColor="#fff" stopOpacity="0" />
+                    <stop offset={pctY(biomeRoad.fadeTopEndY)} stopColor="#fff" stopOpacity="1" />
+                    <stop offset={pctY(biomeRoad.fadeBottomStartY)} stopColor="#fff" stopOpacity="1" />
+                    <stop offset={pctY(biomeRoad.fadeBottomEndY)} stopColor="#fff" stopOpacity="0" />
+                  </linearGradient>
+                  <mask id={roadMaskId} maskUnits="userSpaceOnUse" x="0" y="0" width={layout.width} height={layout.height}>
+                    <rect x="0" y="0" width={layout.width} height={layout.height} fill={`url(#${roadFadeId})`} />
+                  </mask>
+                </>
+              )}
               {trailSegments.map((seg, idx) => {
                 const plan = sprouting.get(seg.toId);
                 if (!plan) return null;
@@ -416,6 +512,114 @@ export const BiomeBlockView = memo(function BiomeBlockView({
               })}
             </defs>
           )}
+          {biomeRoad?.kind === 'savanna' && (
+            <g className="savanna-dirt-road" data-testid="savanna-dirt-road" mask={`url(#${roadMaskId})`}>
+              {/* Мягкая пыльная обочина, плавно связывающая дорогу с окружающим песком */}
+              <path
+                d={biomeRoad.fullPath}
+                fill="none"
+                stroke="#9e6430"
+                strokeOpacity="0.22"
+                strokeWidth={isCompact ? '44' : '54'}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Тёплый контур утоптанного края дороги */}
+              <path
+                d={biomeRoad.fullPath}
+                fill="none"
+                stroke="#854f22"
+                strokeOpacity="0.38"
+                strokeWidth={isCompact ? '33' : '41'}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Основное полотно грунтово-охристой дороги саванны */}
+              <path
+                d={biomeRoad.fullPath}
+                fill="none"
+                stroke="#b77b41"
+                strokeOpacity="0.82"
+                strokeWidth={isCompact ? '27' : '34'}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Высветленная утоптанная середина тропы */}
+              <path
+                d={biomeRoad.fullPath}
+                fill="none"
+                stroke="#cfa062"
+                strokeOpacity="0.46"
+                strokeWidth={isCompact ? '15' : '19'}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Лёгкая фактура камешков/песчаной колеи в тон гуаши */}
+              <path
+                d={biomeRoad.fullPath}
+                fill="none"
+                stroke="#7f4b20"
+                strokeOpacity="0.16"
+                strokeWidth={isCompact ? '21' : '26'}
+                strokeLinecap="round"
+                strokeDasharray="2 14 5 18 3 13"
+              />
+            </g>
+          )}
+          {biomeRoad?.kind === 'jungle' && (
+            <g className="jungle-dirt-road" data-testid="jungle-dirt-road" mask={`url(#${roadMaskId})`}>
+              {/* Мягкая мшистая обочина, органично вплетающая тропу в лесную траву */}
+              <path
+                d={biomeRoad.fullPath}
+                fill="none"
+                stroke="#4d6d34"
+                strokeOpacity="0.28"
+                strokeWidth={isCompact ? '46' : '56'}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Влажная тёмная земляная кромка лесной тропы */}
+              <path
+                d={biomeRoad.fullPath}
+                fill="none"
+                stroke="#463522"
+                strokeOpacity="0.44"
+                strokeWidth={isCompact ? '34' : '42'}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Основное полотно тёплой влажной глинисто-земляной тропы джунглей */}
+              <path
+                d={biomeRoad.fullPath}
+                fill="none"
+                stroke="#6f5335"
+                strokeOpacity="0.86"
+                strokeWidth={isCompact ? '27' : '34'}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Утоптанная суглинистая середина тропы */}
+              <path
+                d={biomeRoad.fullPath}
+                fill="none"
+                stroke="#8d6d48"
+                strokeOpacity="0.5"
+                strokeWidth={isCompact ? '15' : '19'}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Лёгкая лесная фактура камешков и корешков в тон гуаши */}
+              <path
+                d={biomeRoad.fullPath}
+                fill="none"
+                stroke="#3c2a18"
+                strokeOpacity="0.2"
+                strokeWidth={isCompact ? '21' : '26'}
+                strokeLinecap="round"
+                strokeDasharray="2 14 5 18 3 13"
+              />
+            </g>
+          )}
           {trailSegments.map((seg, idx) => {
             const plan = sprouting.get(seg.toId);
             const maskUrl = plan ? `url(#block-trail-reveal-${spec.id}-${idx})` : undefined;
@@ -438,7 +642,8 @@ export const BiomeBlockView = memo(function BiomeBlockView({
             );
           })}
         </svg>
-      )}
+        );
+      })()}
 
       <section
         id={spec.id}
@@ -451,7 +656,14 @@ export const BiomeBlockView = memo(function BiomeBlockView({
           style={isShortBlock ? (plaqueBiome ? { gap: 38 } : { gap: 76, paddingTop: 132 }) : undefined}
         >
           {spec.nodes.map((n, i) => {
-            const off = plaqueBiome ? resolvePlaqueWaveOffset(i, isCompact) : module1WaveOffset(i);
+            const off =
+              isSavanna && plaqueBiome
+                ? resolveSavannaPlaqueOffset(i, layout.viewportWidth)
+                : isJungle && plaqueBiome
+                  ? resolveJunglePlaqueOffset(i, layout.viewportWidth)
+                  : plaqueBiome
+                    ? resolvePlaqueWaveOffset(i, isCompact)
+                    : module1WaveOffset(i);
             const nodeCast = castPlan?.nodes[i];
             const isCur = currentLessonId === n.id;
             const isOpen = open === n.id;
@@ -476,8 +688,15 @@ export const BiomeBlockView = memo(function BiomeBlockView({
                     : 'open';
             const sproutPlan = sprouting.get(n.id);
             const nodeBoxStyle: CSSProperties = sproutPlan
-              ? { left: off, ['--sprout-delay' as string]: `${sproutPlan.nodeDelayMs}ms` }
-              : { left: off };
+              ? {
+                  left: off,
+                  ['--node-off' as string]: `${off}px`,
+                  ['--sprout-delay' as string]: `${sproutPlan.nodeDelayMs}ms`,
+                }
+              : {
+                  left: off,
+                  ['--node-off' as string]: `${off}px`,
+                };
 
             return (
               <div
@@ -519,7 +738,6 @@ export const BiomeBlockView = memo(function BiomeBlockView({
                     <span className="node-tag-title">{title}</span>
                   </button>
                 )}
-                {isCur && !isOpen && <span className="bubble">{t('path.start')}</span>}
                 {isCur && !plaqueBiome && (
                   <span className="ring">
                     <i />

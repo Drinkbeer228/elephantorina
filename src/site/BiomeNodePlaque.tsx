@@ -11,6 +11,11 @@ export const NODE_PLAQUE_HEIGHT = 344;
 const MOBILE_PLAQUE_OFFSETS: readonly number[] = [12, 16, -12, -16, 10, 15, -14, -10];
 const DESKTOP_PLAQUE_OFFSETS: readonly number[] = [20, 28, -20, -28, 18, 26, -24, -18];
 
+/** Поочерёдный зигзаг слева/справа от грунтовой дороги саванны (придорожные указатели). */
+const SAVANNA_MOBILE_PLAQUE_OFFSETS: readonly number[] = [-68, 66, -64, 68, -66, 64, -68, 66];
+const SAVANNA_TABLET_PLAQUE_OFFSETS: readonly number[] = [-82, 84, -80, 82, -84, 80, -82, 84];
+const SAVANNA_DESKTOP_PLAQUE_OFFSETS: readonly number[] = [-118, 122, -124, 118, -120, 124, -118, 120];
+
 /**
  * Переводит бинарный статус прохождения и блокировки узла в ровно 3 визуальных состояния таблички:
  * - `locked`: закрытый узел (каменный замок в медальоне);
@@ -45,6 +50,29 @@ export function resolvePlaqueWaveOffset(index: number, compact: boolean): number
   const table = compact ? MOBILE_PLAQUE_OFFSETS : DESKTOP_PLAQUE_OFFSETS;
   const safe = Math.max(0, Math.trunc(index));
   return table[safe % table.length]!;
+}
+
+/**
+ * Поочерёдный разнос табличек саванны слева и справа от центральной грунтовой тропы
+ * с сохранением безопасных полей на 390px и выразительного S-изгиба на десктопе.
+ */
+export function resolveSavannaPlaqueOffset(index: number, viewportWidth: number): number {
+  const table =
+    viewportWidth <= 480
+      ? SAVANNA_MOBILE_PLAQUE_OFFSETS
+      : viewportWidth < 720
+        ? SAVANNA_TABLET_PLAQUE_OFFSETS
+        : SAVANNA_DESKTOP_PLAQUE_OFFSETS;
+  const safe = Math.max(0, Math.trunc(index));
+  return table[safe % table.length]!;
+}
+
+/**
+ * Поочерёдный разнос табличек джунглей слева и справа от лесной тропы
+ * по той же схеме безопасного зигзага, что и в саванне.
+ */
+export function resolveJunglePlaqueOffset(index: number, viewportWidth: number): number {
+  return resolveSavannaPlaqueOffset(index, viewportWidth);
 }
 
 export type NodePlaqueTitleDensity = 'normal' | 'compact' | 'tight';
@@ -94,7 +122,7 @@ export const BiomeNodePlaque = memo(function BiomeNodePlaque({
       data-plaque-state={state}
       data-plaque-kind={kind}
       data-plaque-density={density}
-      data-plaque-current={isCurrent ? '1' : undefined}
+      data-plaque-current={isCurrent && state !== 'locked' ? '1' : undefined}
     >
       <picture className="node-plaque-art" aria-hidden="true">
         <source type="image/webp" srcSet={assets.webp} />

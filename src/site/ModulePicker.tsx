@@ -10,7 +10,6 @@ import {
   resolveCourseStepIndex,
   resolveFocusTrapIndex,
   resolvePickerCourseBiome,
-  resolvePickerHeaderUnit,
   shouldDismissOnBackdropClick,
   type ListEdgeFades,
   type PickerBiome,
@@ -263,11 +262,6 @@ export const ModulePicker = memo(function ModulePicker({
   const prevCourseMeta = prevCourse ? locCourseMeta(prevCourse, langManifest) : null;
   const nextCourseMeta = nextCourse ? locCourseMeta(nextCourse, langManifest) : null;
   const selectedOverlay = overlays[selectedCourse.slug] ?? null;
-  const headerUnit = resolvePickerHeaderUnit(selectedSummary);
-  const headerUnitLoc = headerUnit ? locUnitTitle(headerUnit, selectedOverlay) : null;
-  const headerUnitTitle = headerUnitLoc
-    ? stripStagePrefix(headerUnitLoc.text)
-    : selectedCourseMeta.text.title;
 
   const stepCourse = (delta: -1 | 1) => {
     if (!canSwitchCourses) return;
@@ -367,18 +361,12 @@ export const ModulePicker = memo(function ModulePicker({
             title={t('modules.close')}
             data-testid="courses-close"
           >
-            <span
-              className="mpick-head-kicker"
-              {...(lang !== 'ru' && !selectedCourseMeta.translated ? { lang: 'ru' } : {})}
-            >
-              {selectedCourseMeta.text.title}
-            </span>
             <h2
               id="mpick-title"
               className="mpick-head-title"
-              {...(lang !== 'ru' && headerUnitLoc && !headerUnitLoc.translated ? { lang: 'ru' } : {})}
+              {...(lang !== 'ru' && !selectedCourseMeta.translated ? { lang: 'ru' } : {})}
             >
-              {headerUnitTitle}
+              {selectedCourseMeta.text.title}
             </h2>
           </button>
 
