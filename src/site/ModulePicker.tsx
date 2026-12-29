@@ -352,23 +352,49 @@ export const ModulePicker = memo(function ModulePicker({
             <NavArrowIcon dir="left" />
           </button>
 
-          <button
-            ref={closeRef}
-            type="button"
-            className="mpick-head-center"
-            onClick={onClose}
-            aria-label={t('modules.close')}
-            title={t('modules.close')}
-            data-testid="courses-close"
-          >
-            <h2
-              id="mpick-title"
-              className="mpick-head-title"
-              {...(lang !== 'ru' && !selectedCourseMeta.translated ? { lang: 'ru' } : {})}
+          <div className={`mpick-head-mid${canSwitchCourses ? ' has-dots' : ''}`}>
+            <button
+              ref={closeRef}
+              type="button"
+              className="mpick-head-center"
+              onClick={onClose}
+              aria-label={t('modules.close')}
+              title={t('modules.close')}
+              data-testid="courses-close"
             >
-              {selectedCourseMeta.text.title}
-            </h2>
-          </button>
+              <h2
+                id="mpick-title"
+                className="mpick-head-title"
+                {...(lang !== 'ru' && !selectedCourseMeta.translated ? { lang: 'ru' } : {})}
+              >
+                {selectedCourseMeta.text.title}
+              </h2>
+            </button>
+
+            {canSwitchCourses && (
+              <div className="mpick-dots" data-testid="courses-dots">
+                {courses.map((course) => {
+                  const meta = locCourseMeta(course, langManifest);
+                  const isActive = course.slug === selectedCourse.slug;
+                  return (
+                    <button
+                      key={course.slug}
+                      type="button"
+                      className={`mpick-dot${isActive ? ' is-active' : ''}`}
+                      aria-label={meta.text.title}
+                      aria-current={isActive ? 'true' : undefined}
+                      title={meta.text.title}
+                      data-testid={`courses-dot-${course.slug}`}
+                      data-active={isActive ? '1' : undefined}
+                      onClick={() => setSelectedSlug(course.slug)}
+                    >
+                      <span className="mpick-dot-bar" aria-hidden="true" />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
           <button
             type="button"
