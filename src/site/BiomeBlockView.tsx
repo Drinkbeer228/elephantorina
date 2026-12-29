@@ -429,7 +429,8 @@ export const BiomeBlockView = memo(function BiomeBlockView({
     if (!spec.nextTarget) return null;
     const loc = locUnitTitle(spec.nextTarget.unit, nextOv);
     return {
-      text: `${t('path.section', { n: spec.nextTarget.unitIndex + 1 })} · ${stripStagePrefix(loc.text)}`,
+      kicker: t('path.section', { n: spec.nextTarget.unitIndex + 1 }),
+      title: stripStagePrefix(loc.text),
       translated: loc.translated,
       href: href.course(spec.nextTarget.courseSlug, spec.nextTarget.unitId),
     };
@@ -832,9 +833,10 @@ export const BiomeBlockView = memo(function BiomeBlockView({
           style={{ marginTop: 'auto', ...(isShortBlock ? { paddingTop: 40 } : {}) }}
         >
           <a
-            className="btn"
+            className="btn biome-next-btn"
             href={nextUnitLabel.href}
             data-testid="biome-block-next"
+            data-next-biome={spec.biome.kind}
             onClick={() => {
               if (spec.nextTarget) {
                 onBeforeExitToUnit?.(spec.nextTarget.unitId);
@@ -842,7 +844,12 @@ export const BiomeBlockView = memo(function BiomeBlockView({
             }}
             {...(lang !== 'ru' && !nextUnitLabel.translated ? { lang: 'ru' } : {})}
           >
-            {nextUnitLabel.text}
+            <span className="biome-next-copy">
+              <span className="biome-next-kicker">{nextUnitLabel.kicker}</span>
+              <span className="sr-only"> · </span>
+              <span className="biome-next-title">{nextUnitLabel.title}</span>
+            </span>
+            <span className="biome-next-arrow" aria-hidden="true">→</span>
           </a>
         </div>
       ) : (

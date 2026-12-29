@@ -12,6 +12,17 @@ import { Loading, SheetThemeContext } from './ui';
 import { loadManifest, useAsync } from './data';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
 
+function resolveLessonBiome(
+  courseSlug: string | undefined,
+  courses: readonly { slug: string; biome?: string }[] | undefined,
+): 'savanna' | 'jungle' | 'archive' {
+  if (!courseSlug) return 'archive';
+  const found = courses?.find((c) => c.slug === courseSlug);
+  if (found?.biome === 'jungle' || courseSlug === 'veterinary') return 'jungle';
+  if (found?.biome === 'savanna' || courseSlug === 'slonovedenie') return 'savanna';
+  return 'archive';
+}
+
 function routeKey(r: Route): string {
   switch (r.page) {
     case 'home':
@@ -43,6 +54,7 @@ const TABS = [
 export function Site() {
   const route = useRoute();
   const { t } = useT();
+  const man = useAsync(loadManifest, []);
   useLegacyMigration();
   useEffect(() => {
     const h = legacySearchToHash(window.location.search);
@@ -88,12 +100,17 @@ export function Site() {
 
   const pageKey = routeKey(route);
   if (route.page === 'lesson' || route.page === 'review-session' || isDevSort) {
+    const lessonBiome = route.page === 'lesson'
+      ? resolveLessonBiome(route.course, man.state === 'ready' ? man.value.courses : undefined)
+      : 'archive';
     return (
-      <div className="lessonview">
-        <div className="page-fade" key={pageKey}>
-          <SceneErrorBoundary scope="page">{page}</SceneErrorBoundary>
+      <SheetThemeContext.Provider value="archive">
+        <div className="lessonview" data-lesson-biome={lessonBiome}>
+          <div className="page-fade" key={pageKey}>
+            <SceneErrorBoundary scope="page">{page}</SceneErrorBoundary>
+          </div>
         </div>
-      </div>
+      </SheetThemeContext.Provider>
     );
   }
 

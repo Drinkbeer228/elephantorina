@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import type { ShownStatus, SiteSource, StatusCounts } from '../content-model/siteData';
+import type { SiteSource, StatusCounts } from '../content-model/siteData';
 import { href } from './logic';
 import { LANGS, setLang, useT, type Lang } from './i18n';
 import { playUiSound } from './sound';
@@ -19,19 +19,6 @@ export function resolveSheetTheme(
 }
 
 export const SheetThemeContext = createContext<SheetTheme | null>(null);
-
-export function StatusBadge({ status, small }: { status: ShownStatus; small?: boolean }) {
-  const { t } = useT();
-  return <span className={`badge b-${status}${small ? ' sm' : ''}`} title={t(`status.hint.${status}` as const)}>{t(`status.${status}` as const)}</span>;
-}
-
-/** Состояние перевода: показывается рядом с состоянием содержимого, когда читается перевод. */
-export function TransBadge({ status, small }: { status: ShownStatus; small?: boolean }) {
-  const { t } = useT();
-  // О черновом переводе читателю не сообщаем (решение автора); статус в данных остаётся.
-  if (status === 'draft') return null;
-  return <span className={`badge tb t-${status}${small ? ' sm' : ''}`} title={t(`tr.hint.${status}` as const)}>{t(`tr.${status}` as const)}</span>;
-}
 
 export function CountsBar({ c }: { c: StatusCounts }) {
   const { t } = useT();

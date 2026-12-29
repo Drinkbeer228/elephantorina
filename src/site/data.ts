@@ -44,11 +44,16 @@ function load<T>(path: string, useVersion = true): Promise<T> {
   return p;
 }
 
+/** Индекс английских переводов статей (для бейджа RU / EN в справочнике на любом языке). */
+export const loadEnArticleIndex = async (): Promise<Record<string, string>> => {
+  await loadManifest();
+  return load<Record<string, string>>('content/articles-en/index.json').catch(() => ({}));
+};
+
 /** Переведённые статьи и их английские названия; для русского — пусто. */
 export const loadArticleTitles = async (lang: Lang): Promise<Record<string, string>> => {
   if (lang !== 'en') return {};
-  await loadManifest();
-  return load<Record<string, string>>('content/articles-en/index.json').catch(() => ({}));
+  return loadEnArticleIndex();
 };
 
 /** Текст статьи: отдельный файл, чтобы не скачивать всю библиотеку сразу. */
@@ -142,8 +147,45 @@ export interface ChangelogData {
   items: ChangelogEntry[];
 }
 
-export const loadChangelog = (): Promise<ChangelogData | null> =>
-  load<ChangelogData>('changelog.json').catch(() => null);
+function isValidChangelogData(raw: unknown): raw is ChangelogData {
+  if (!raw || typeof raw !== 'object') return false;
+  const d = raw as Record<string, unknown>;
+  return Array.isArray(d.items) && !!d.version && typeof d.version === 'object';
+}
+
+export const loadChangelog = async (): Promise<ChangelogData | null> => {
+  const url = `${base()}changelog.json`;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (!r.ok) {
+        if (attempt === 0) {
+          await new Promise((res) => setTimeout(res, 250));
+          continue;
+        }
+        return null;
+      }
+      const ct = r.headers.get('content-type') || '';
+      if (ct.includes('text/html')) {
+        if (attempt === 0) {
+          await new Promise((res) => setTimeout(res, 250));
+          continue;
+        }
+        return null;
+      }
+      const data: unknown = await r.json();
+      if (!isValidChangelogData(data)) return null;
+      return data;
+    } catch {
+      if (attempt === 0) {
+        await new Promise((res) => setTimeout(res, 250));
+        continue;
+      }
+      return null;
+    }
+  }
+  return null;
+};
 
 export type Async<T> = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; value: T };
 

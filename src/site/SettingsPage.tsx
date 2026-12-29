@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { loadChangelog, loadManifest, useAsync, type ChangelogEntry, type ChangelogType } from './data';
-import { useT } from './i18n';
+import { useT, type Lang } from './i18n';
 import { href } from './logic';
 import { playUiSound, setSoundEnabled, useSoundEnabled } from './sound';
 import { updateProgress } from './state';
@@ -14,8 +14,47 @@ const CHANGELOG_TYPE_KEYS: Record<ChangelogType, 'changelog.type.content' | 'cha
   design: 'changelog.type.design',
 };
 
+const CHANGELOG_TAG_KEYS: Record<ChangelogType, 'changelog.tag.content' | 'changelog.tag.feat' | 'changelog.tag.fix' | 'changelog.tag.design'> = {
+  content: 'changelog.tag.content',
+  feat: 'changelog.tag.feat',
+  fix: 'changelog.tag.fix',
+  design: 'changelog.tag.design',
+};
+
+interface ChangelogDayGroup {
+  date: string;
+  items: ChangelogEntry[];
+}
+
 const sortChangelogItems = (items: ChangelogEntry[]) =>
   [...items].sort((a, b) => b.date.localeCompare(a.date));
+
+function groupChangelogByDate(items: ChangelogEntry[]): ChangelogDayGroup[] {
+  const groups: ChangelogDayGroup[] = [];
+  for (const item of items) {
+    const last = groups[groups.length - 1];
+    if (last && last.date === item.date) {
+      last.items.push(item);
+    } else {
+      groups.push({ date: item.date, items: [item] });
+    }
+  }
+  return groups;
+}
+
+function formatChangelogDate(isoDate: string, lang: Lang): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!m) return isoDate;
+  const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  if (Number.isNaN(dt.getTime())) return isoDate;
+  const formatted = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
+    day: 'numeric',
+    month: lang === 'ru' ? 'long' : 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(dt);
+  return lang === 'ru' ? formatted.replace(/\s*г\.$/, '') : formatted;
+}
 
 const INSTALL_STEPS = {
   android: ['install.android1', 'install.android2', 'install.android3'],
@@ -45,10 +84,10 @@ function InstallHelp() {
   );
 }
 
-const CHANGELOG_PREVIEW_COUNT = 5;
+const CHANGELOG_PREVIEW_COUNT = 8;
 
 export function Settings() {
-  const { t } = useT();
+  const { t, lang } = useT();
   const soundOn = useSoundEnabled();
   const man = useAsync(loadManifest, []);
   const changelog = useAsync(loadChangelog, []);
@@ -58,7 +97,11 @@ export function Settings() {
     () => (changelog.state === 'ready' && changelog.value ? sortChangelogItems(changelog.value.items) : []),
     [changelog],
   );
-  const visibleItems = showAllChangelog ? sortedItems : sortedItems.slice(0, CHANGELOG_PREVIEW_COUNT);
+  const visibleItems = useMemo(
+    () => (showAllChangelog ? sortedItems : sortedItems.slice(0, CHANGELOG_PREVIEW_COUNT)),
+    [showAllChangelog, sortedItems],
+  );
+  const groupedItems = useMemo(() => groupChangelogByDate(visibleItems), [visibleItems]);
 
   const reset = () => {
     if (window.confirm(t('settings.resetConfirm'))) {
@@ -70,7 +113,7 @@ export function Settings() {
   return (
     <Page title={t('settings.title')} wide hideTitleOn="all">
       <div className="archive-page">
-        <header className="archive-head" aria-hidden="true">
+        <header className="archive-head settings-head" aria-hidden="true">
           <span className="archive-head-title">{t('settings.title')}</span>
         </header>
         <div className="settings-grid">
@@ -144,20 +187,29 @@ export function Settings() {
             <p className="mut small">{t('state.loading')}</p>
           ) : sortedItems.length > 0 ? (
             <>
-              <ul className="changelog-list">
-                {visibleItems.map((item, i) => (
-                  <li key={`${item.hash}-${i}`} className="changelog-item">
-                    <div className="changelog-meta">
-                      <time dateTime={item.date}>{item.date}</time>
-                      <span aria-hidden="true">·</span>
-                      <span className={`changelog-kind kind-${item.type}`}>
-                        {CHANGELOG_TYPE_KEYS[item.type] ? t(CHANGELOG_TYPE_KEYS[item.type]) : item.type}
-                      </span>
-                    </div>
-                    <p className="changelog-text">{item.text}</p>
-                  </li>
+              <div className="changelog-groups">
+                {groupedItems.map((group) => (
+                  <section key={group.date} className="changelog-day" data-changelog-date={group.date}>
+                    <h3 className="changelog-day-head">
+                      <time dateTime={group.date}>{formatChangelogDate(group.date, lang)}</time>
+                    </h3>
+                    <ul className="changelog-day-list">
+                      {group.items.map((item, i) => (
+                        <li key={`${item.hash}-${i}`} className="changelog-entry">
+                          <span
+                            className={`changelog-tag kind-${item.type}`}
+                            title={CHANGELOG_TYPE_KEYS[item.type] ? t(CHANGELOG_TYPE_KEYS[item.type]) : item.type}
+                          >
+                            <span className="changelog-dot" aria-hidden="true" />
+                            <span>{CHANGELOG_TAG_KEYS[item.type] ? t(CHANGELOG_TAG_KEYS[item.type]) : item.type}</span>
+                          </span>
+                          <span className="changelog-text">{item.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 ))}
-              </ul>
+              </div>
               {sortedItems.length > CHANGELOG_PREVIEW_COUNT && (
                 <button
                   type="button"

@@ -1,19 +1,38 @@
 import { ArticleBody, resolveArticleLang } from './article';
 import { LottieScene } from './LottieScene';
 import { useEffect, useMemo, useState } from 'react';
-import type { GlossaryEntry, SiteCourse, SiteSource } from '../content-model/siteData';
-import { loadArticle, loadArticleTitles, loadGlossary, loadIdMap, loadLangGlossary, loadLangManifest, loadManifest, useAsync } from './data';
+import type { GlossaryEntry, SiteSource } from '../content-model/siteData';
+import {
+  buildArticleCourseIndex,
+  countLibraryArticleRoles,
+  filterLibraryGroupsByRole,
+  pickSecondaryLessonChips,
+  resolveArticleCourseLinks,
+  resolveArticleRole,
+  type LibraryRoleFilter,
+} from './contentLinks';
+import {
+  loadArticle,
+  loadArticleTitles,
+  loadCourseOverlays,
+  loadEnArticleIndex,
+  loadGlossary,
+  loadIdMap,
+  loadLangGlossary,
+  loadLangManifest,
+  loadManifest,
+  loadManifestCourses,
+  useAsync,
+} from './data';
 import { useT } from './i18n';
 import { href } from './logic';
-import { locCourseMeta } from './localize';
+import { locCourseMeta, locUnitTitle, stripStagePrefix } from './localize';
 import { groupLibraryArticles, resolveLibraryDisciplineKey } from './libraryModel';
 import { getProgress, updateProgress } from './state';
 import { LEGACY_PROGRESS_KEY, migrateLegacy } from './store';
-import { ErrorBox, LibTabs, Loading, Page, SourceLink, StatusBadge, TransBadge } from './ui';
+import { ErrorBox, LibTabs, Loading, Page, SourceLink } from './ui';
 import { ReviewBlock } from './ReviewBlock';
 export { ReviewBlock };
-
-const lessonsOf = (c: SiteCourse) => c.units.flatMap((u) => u.lessons);
 
 /** Один раз переносит результаты старого приложения, если они есть в этом браузере. */
 export function useLegacyMigration() {
@@ -35,16 +54,36 @@ export function Library({ source, all }: { source?: string; all?: boolean }) {
 function Articles() {
   const { t, lang } = useT();
   const man = useAsync(loadManifest, []);
+  const mc = useAsync(loadManifestCourses, []);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const en = useAsync(() => loadArticleTitles(lang), [lang]);
+  const enIdx = useAsync(loadEnArticleIndex, []);
+  const [roleFilter, setRoleFilter] = useState<LibraryRoleFilter>('all');
+
+  const courseIndex = useMemo(
+    () => (mc.state === 'ready' ? buildArticleCourseIndex(mc.value.manifest.sources, mc.value.courses) : null),
+    [mc],
+  );
+
   if (man.state === 'loading') return <Page><Loading /></Page>;
   if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
   const m = man.value;
+  const enTitles = enIdx.state === 'ready' ? enIdx.value : {};
   const meta = (slug: string) => {
     const c = m.courses.find((x) => x.slug === slug);
     return c ? locCourseMeta(c, lm.state === 'ready' ? lm.value : null) : { text: { title: slug }, translated: false };
   };
-  const { groups } = groupLibraryArticles(m, en.state === 'ready' ? en.value : {});
+  const { all, groups } = groupLibraryArticles(m, en.state === 'ready' ? en.value : {});
+  const roleCounts = courseIndex ? countLibraryArticleRoles(all, courseIndex) : null;
+  const visibleGroups = courseIndex ? filterLibraryGroupsByRole(groups, courseIndex, roleFilter) : groups;
+  const filterOptions: readonly { id: LibraryRoleFilter; label: string; count: number }[] = roleCounts
+    ? [
+        { id: 'all', label: t('lib.filterAll'), count: roleCounts.all },
+        { id: 'course', label: t('lib.filterCourse'), count: roleCounts.course },
+        { id: 'standalone', label: t('lib.filterStandalone'), count: roleCounts.standalone },
+      ]
+    : [];
+
   return (
     <Page title={t('lib.title')} hideTitleOn="all">
       <div className="archive-page">
@@ -52,18 +91,70 @@ function Articles() {
           <span className="archive-head-title">{t('lib.title')}</span>
         </header>
         <LibTabs active="articles" />
-        <p className="archive-intro">{t('lib.intro')}</p>
-        {groups.map((g) => {
+        {filterOptions.length > 0 && (
+          <div className="lib-role-filter" role="group" aria-label={t('lib.filterAria')} data-testid="lib-role-filter">
+            {filterOptions.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`lib-role-btn${roleFilter === opt.id ? ' on' : ''}`}
+                aria-pressed={roleFilter === opt.id}
+                onClick={() => setRoleFilter(opt.id)}
+                data-role-filter={opt.id}
+              >
+                <span>{opt.label}</span>
+                <span className="lib-role-count tabnum">{opt.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {visibleGroups.map((g) => {
           const discKey = g.kind === 'discipline' ? resolveLibraryDisciplineKey(g.slug) : null;
           const cm = g.kind === 'course' ? meta(g.slug) : null;
           const title = cm ? cm.text.title : discKey ? t(discKey) : g.slug;
           const ru = g.kind === 'course' && lang !== 'ru' && !cm?.translated;
+          const groupCourse = g.kind === 'course' ? m.courses.find((x) => x.slug === g.slug) : undefined;
+          const groupBiome =
+            g.kind === 'course'
+              ? groupCourse?.biome === 'jungle' || g.slug === 'veterinary'
+                ? 'jungle'
+                : groupCourse?.biome === 'savanna' || g.slug === 'slonovedenie'
+                  ? 'savanna'
+                  : undefined
+              : undefined;
           return (
-            <details key={g.slug} className="libgroup" data-lib-group={g.slug} data-lib-kind={g.kind}>
+            <details
+              key={`${g.slug}:${roleFilter}`}
+              className="libgroup"
+              data-lib-group={g.slug}
+              data-lib-kind={g.kind}
+              data-lib-biome={groupBiome}
+              open={roleFilter === 'standalone' ? true : undefined}
+            >
               <summary><span {...(ru ? { lang: 'ru' } : {})}>{title}</span><span className="libgroup-count tabnum">{g.list.length}</span></summary>
-              {g.list.map((a) => (
-                <a key={a.id} className="libitem" href={href.book(a.id)}><span lang={a.titleLang}>{a.title}</span><span className="libitem-chev" aria-hidden="true">›</span></a>
-              ))}
+              {g.list.map((a) => {
+                const role = courseIndex ? resolveArticleRole(a.id, courseIndex) : null;
+                const hasEn = Boolean(enTitles[a.id]);
+                return (
+                  <a key={a.id} className="libitem" href={href.book(a.id)} data-article-role={role ?? undefined}>
+                    <span className="libitem-main">
+                      <span className="libitem-title" lang={a.titleLang}>{a.title}</span>
+                      <span className="libitem-meta">
+                        {role && (
+                          <span className={`libitem-role is-${role}`}>
+                            {role === 'course' ? t('lib.roleCourse') : t('lib.roleStandalone')}
+                          </span>
+                        )}
+                        {role && <span className="libitem-sep" aria-hidden="true">·</span>}
+                        <span className="libitem-lang" data-lang-badge={hasEn ? 'ru-en' : 'ru'}>
+                          {hasEn ? t('guide.langRuEn') : t('guide.langRu')}
+                        </span>
+                      </span>
+                    </span>
+                    <span className="libitem-chev" aria-hidden="true">→</span>
+                  </a>
+                );
+              })}
             </details>
           );
         })}
@@ -109,17 +200,108 @@ function AllSources({ source }: { source?: string }) {
 export function ArticlePage({ id }: { id: string }) {
   const { t, lang } = useT();
   const man = useAsync(loadManifest, []);
+  const mc = useAsync(loadManifestCourses, []);
+  const ov = useAsync(() => loadCourseOverlays(lang), [lang]);
   const text = useAsync(() => loadArticle(id, lang), [id, lang]);
+  const courseLinks = useMemo(() => {
+    if (mc.state !== 'ready') return null;
+    const index = buildArticleCourseIndex(mc.value.manifest.sources, mc.value.courses);
+    return resolveArticleCourseLinks(id, index);
+  }, [mc, id]);
   const back = { to: href.library(), label: t('lib.title') };
   if (man.state === 'loading' || text.state === 'loading') return <Page back={back}><Loading /></Page>;
   if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
   const title = (text.state === 'ready' ? text.value.title : null) ?? man.value.sources.find((s) => s.library_book_id === id)?.title ?? id;
   if (text.state === 'error') return <Page back={back}><ErrorBox message={text.message} /></Page>;
   const articleLang = resolveArticleLang(text.value.translated);
+  const langManifest = ov.state === 'ready' ? ov.value.langManifest : null;
+  const overlays = ov.state === 'ready' ? ov.value.overlays : {};
+  const primarySlug = courseLinks?.[0]?.courseSlug;
+  const primaryCourse = primarySlug ? man.value.courses.find((c) => c.slug === primarySlug) : undefined;
+  const articleBiome = primarySlug
+    ? primaryCourse?.biome === 'jungle' || primarySlug === 'veterinary'
+      ? 'jungle'
+      : primaryCourse?.biome === 'savanna' || primarySlug === 'slonovedenie'
+        ? 'savanna'
+        : 'archive'
+    : 'archive';
+
   return (
-    <Page title={title} back={back}>
-      <p><StatusBadge status="draft" /> <span className="mut small">{t(lang === 'en' && !text.value.translated ? 'article.draftRu' : 'article.draft')}</span></p>
-      <ArticleBody key={`${id}:${lang}`} source={text.value.text} notesTitle={t('article.notes')} lang={articleLang} />
+    <Page back={back}>
+      <div className="article-page" data-article-biome={articleBiome} data-testid="article-page">
+        <header className="article-header">
+          <h1 className="article-title">{title}</h1>
+        </header>
+        {courseLinks !== null && (
+          courseLinks.length > 0 ? (
+            <aside className="article-usage" aria-label={t('article.usedInHeading')} data-testid="article-usage">
+              <h2 className="article-usage-head">{t('article.usedInHeading')}</h2>
+              <ul className="article-usage-list">
+                {courseLinks.map((link) => {
+                  const cm = locCourseMeta({ id: link.courseId, title: link.courseTitle }, langManifest);
+                  const courseOvr = overlays[link.courseSlug] ?? null;
+                  const ut = locUnitTitle({ id: link.unitId, title: link.unitTitle }, courseOvr);
+                  const cleanUnitTitle = stripStagePrefix(ut.text);
+                  const ruCourse = lang !== 'ru' && !cm.translated;
+                  const ruUnit = lang !== 'ru' && !ut.translated;
+                  const lessonChips = pickSecondaryLessonChips(link.lessons);
+                  return (
+                    <li key={`${link.courseSlug}:${link.unitId}`} className="article-usage-item">
+                      <a
+                        className="article-usage-link"
+                        href={href.guide(link.courseSlug, link.unitId)}
+                        data-testid="article-guide-link"
+                      >
+                        <span className="article-usage-main">
+                          <span className="article-usage-kicker">
+                            <span {...(ruCourse ? { lang: 'ru' } : {})}>{cm.text.title}</span>
+                            {' · '}
+                            {t('article.usedInSection', { n: link.unitIndex + 1 })}
+                          </span>
+                          <span className="article-usage-title" {...(ruUnit ? { lang: 'ru' } : {})}>
+                            {cleanUnitTitle}
+                          </span>
+                        </span>
+                        <span className="article-usage-cta">
+                          <span>{t('article.openGuidebook')}</span>
+                          <span aria-hidden="true">→</span>
+                        </span>
+                      </a>
+                      {lessonChips.length > 0 && (
+                        <div className="article-lesson-chips">
+                          {lessonChips.map((lsn) => {
+                            const locLsn = courseOvr?.lessons[lsn.id];
+                            const lsnTitle = locLsn?.text.title ?? lsn.title;
+                            const ruLsn = lang !== 'ru' && !locLsn;
+                            return (
+                              <a
+                                key={lsn.id}
+                                className="article-lesson-chip"
+                                href={href.lesson(link.courseSlug, lsn.id)}
+                                {...(ruLsn ? { lang: 'ru' } : {})}
+                              >
+                                {lsnTitle}
+                              </a>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </aside>
+          ) : (
+            <aside className="article-usage article-usage-standalone" data-testid="article-usage-standalone">
+              <h2 className="article-usage-head">{t('article.standaloneHeading')}</h2>
+              <p className="article-usage-standalone-text">{t('article.standaloneText')}</p>
+            </aside>
+          )
+        )}
+        <div className="article-sheet">
+          <ArticleBody key={`${id}:${lang}`} source={text.value.text} notesTitle={t('article.notes')} lang={articleLang} />
+        </div>
+      </div>
     </Page>
   );
 }
@@ -135,7 +317,7 @@ export function Glossary() {
     const ov = go.state === 'ready' ? go.value : null;
     return g.value.map((e: GlossaryEntry) => {
       const it = ov?.[e.id];
-      return { e, term: it?.text.term ?? e.term, definition: it?.text.definition ?? e.definition, tr: !!it, tstatus: it?.status };
+      return { e, term: it?.text.term ?? e.term, definition: it?.text.definition ?? e.definition, tr: !!it };
     }).sort((a, b) => a.term.localeCompare(b.term, lang)).filter((x) => !q.trim() || `${x.term} ${x.definition}`.toLowerCase().includes(q.trim().toLowerCase()));
   }, [g, go, q, lang]);
   if (g.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
@@ -151,9 +333,9 @@ export function Glossary() {
         <input className="search" type="search" placeholder={t('glossary.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('glossary.search')} />
         <p className="small mut archive-count">{t('glossary.count', { n: view.length })}</p>
         <div className="cards-grid">
-          {view.map(({ e, term, definition, tr, tstatus }) => (
+          {view.map(({ e, term, definition, tr }) => (
             <div key={e.id} className="term" {...(lang !== 'ru' && !tr ? { lang: 'ru' } : {})}>
-              <div className="row tight"><b>{term}</b> <StatusBadge status={e.status} small />{tr && tstatus && <TransBadge status={tstatus} small />}</div>
+              <div className="row tight"><b>{term}</b></div>
               <div className="term-def">{definition}</div>
               <div className="small mut term-sources" lang={undefined}>{e.source_ids.map((id, i) => <span key={id}>{i > 0 && ', '}<SourceLink id={id} source={sources.get(id)} /></span>)}</div>
             </div>
@@ -167,31 +349,39 @@ export function Glossary() {
 export function About() {
   const { t } = useT();
   const man = useAsync(loadManifest, []);
-  const lm = useAsync(() => loadLangManifest('en'), []);
-  if (man.state === 'loading') return <Page><Loading /></Page>;
-  if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
+  const back = { to: href.settings, label: t('tab.settings') };
+  if (man.state === 'loading') return <Page back={back}><Loading /></Page>;
+  if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
   const s = man.value.stats;
-  const total = s.exercises.draft + s.exercises.editorial + s.exercises.expert;
-  const cv = lm.state === 'ready' && lm.value ? lm.value.coverage : null;
+  const articleCount = groupLibraryArticles(man.value, {}).all.length;
+  const termCount = s.terms.draft + s.terms.editorial + s.terms.expert;
+  const rows = [
+    { label: t('about.row.courses'), value: s.courses },
+    { label: t('about.row.units'), value: s.units },
+    { label: t('about.row.lessons'), value: s.lessons },
+    { label: t('about.row.articles'), value: articleCount },
+    { label: t('about.row.terms'), value: termCount },
+    { label: t('about.row.sources'), value: s.sources },
+  ];
   return (
-    <Page title={t('about.title')} back={{ to: href.settings, label: t('tab.settings') }}>
-      <p>{t('about.intro')}</p>
-      <div className="def"><StatusBadge status="draft" /><p>{t('status.hint.draft')} {t('about.draft')}</p></div>
-      <div className="def"><StatusBadge status="editorial" /><p>{t('status.hint.editorial')} {t('about.editorial')}</p></div>
-      <div className="def"><StatusBadge status="expert" /><p>{t('status.hint.expert')} {t('about.expert')}</p></div>
-      <h2>{t('about.now')}</h2>
-      <table className="tbl"><tbody>
-        <tr><td>{t('about.row.courses')}</td><td>{s.courses}</td></tr><tr><td>{t('about.row.units')}</td><td>{s.units}</td></tr><tr><td>{t('about.row.lessons')}</td><td>{s.lessons}</td></tr>
-        <tr><td>{t('about.row.exercises')}</td><td>{t('about.row.exercisesValue', { total, editorial: s.exercises.editorial, expert: s.exercises.expert, draft: s.exercises.draft })}</td></tr>
-        <tr><td>{t('about.row.terms')}</td><td>{s.terms.draft + s.terms.editorial + s.terms.expert}</td></tr><tr><td>{t('about.row.cards')}</td><td>{s.cards}</td></tr><tr><td>{t('about.row.sources')}</td><td>{s.sources}</td></tr>
-      </tbody></table>
-      <h2>{t('about.how')}</h2>
-      <p>{t('about.how.text')}</p>
-      <p>{t('about.storage')}</p>
-      <p className="small mut">{t('about.legacy')}</p>
-      <h2>{t('about.lang.title')}</h2>
-      <p>{t('about.lang.text')}</p>
-      {cv && <p className="small">{t('about.lang.coverage', { done: cv.exercises.translated, total: cv.exercises.total, editorial: cv.exercises.editorial, expert: cv.exercises.expert, tdone: cv.terms.translated, ttotal: cv.terms.total, ldone: cv.lessons.translated, ltotal: cv.lessons.total })}</p>}
+    <Page title={t('about.title')} back={back}>
+      <div className="archive-page about-sources" data-testid="about-sources">
+        <p className="about-lead">{t('about.intro')}</p>
+        <section className="settings-card about-stats-card" aria-labelledby="about-stats-h">
+          <h2 id="about-stats-h">{t('about.now')}</h2>
+          {rows.map((r) => (
+            <div key={r.label} className="settings-metarow">
+              <span>{r.label}</span>
+              <span className="about-stat-val tabnum">{r.value}</span>
+            </div>
+          ))}
+        </section>
+        <div className="about-actions">
+          <a className="btn about-cta" href={href.allSources}>{t('about.openSources', { n: s.sources })}</a>
+          <a className="btn alt about-cta" href={href.library()}>{t('about.openLibrary')}</a>
+        </div>
+        <p className="small mut about-note">{t('about.storage')}</p>
+      </div>
     </Page>
   );
 }

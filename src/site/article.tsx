@@ -163,7 +163,10 @@ export function splitArticle(source: string): { body: string; notes: { id: strin
   const text = source.replace(/\r/g, '').replace(/^---\n[\s\S]*?\n---\n/, '');
   const notes: { id: string; text: string }[] = [];
   const body = text.replace(/^\[\^([^\]]+)\]:[ \t]*(.*)$/gm, (_, id: string, t: string) => { notes.push({ id, text: t }); return ''; });
-  return { body: body.replace(/^\s*# .*\n/, ''), notes };
+  const cleaned = body
+    .replace(/^\s*# .*\n/, '')
+    .replace(/^(?:\s*---+[ \t]*(?:\n|$))+/, '');
+  return { body: cleaned, notes };
 }
 
 export function ArticleBody({ source, notesTitle, lang = 'ru' }: { source: string; notesTitle: string; lang?: ArticleLang }) {

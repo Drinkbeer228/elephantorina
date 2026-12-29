@@ -145,7 +145,7 @@ for (const c of manifest.courses) {
   for (const u of course.units) for (const l of u.lessons) {
     lessons++;
     await goto(page, lessonUrl(c.slug, l.id));
-    steps += await runLesson(page, async () => { badges += (await page.locator('.evid .badge').count()) > 0 ? 1 : 0; }, answers);
+    steps += await runLesson(page, async () => { badges += (await page.locator('.evid').count()) > 0 ? 1 : 0; }, answers);
     if (!(await page.locator(END).count())) { fails.push(`урок не завершился: ${l.id}`); console.log('✗ урок не завершился', l.id); }
   }
 }
@@ -171,7 +171,7 @@ ok(lessons === manifest.stats.lessons, `прошли все ${manifest.stats.les
   ok(hiddenText.includes('Такого урока нет') && !/JSON|Unexpected|<!doctype/i.test(hiddenText), `ссылка на урок скрытого курса: «${hiddenText.trim()}»`);
 }
 const shownEx = manifest.stats.exercises.draft + manifest.stats.exercises.editorial + manifest.stats.exercises.expert;
-ok(shownEx > 0 && badges >= shownEx, `у каждого разбора есть метка состояния (${badges} из ${shownEx} заданий)`);
+ok(shownEx > 0 && badges >= shownEx, `у каждого разбора есть шторка источников (${badges} из ${shownEx} заданий)`);
 
 // Настройки, темы и «Что нового».
 await goto(page, BASE + '#/settings');
@@ -247,7 +247,7 @@ await page.waitForSelector('.term');
 ok((await page.locator('.term').count()) === manifest.stats.terms.draft + manifest.stats.terms.editorial + manifest.stats.terms.expert, 'глоссарий: все термины');
 
 await goto(page, BASE + '#/about');
-ok((await page.textContent('main')).includes('Проверено редакционно'), 'о проверке: описаны состояния');
+ok((await page.textContent('main')).includes('Об источниках') && (await page.locator('[data-testid="about-sources"]').count()) === 1, 'об источниках: сводка на месте');
 
 // Прежние ссылки без ошибок открывают приложение (для скрытых книг — перенаправление на главную пути).
 await goto(page, BASE + '?book=anatomy/muscular-hydrostat-and-trunk-biomechanics');

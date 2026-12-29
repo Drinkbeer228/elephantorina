@@ -44,9 +44,11 @@ test('у каждой книги библиотеки есть статья, а 
 
 test('адрес статьи разбирается, шапка и сноски отделяются от текста', () => {
   assert.deepEqual(parseHash(href.book(books[0]!)), { page: 'article', id: books[0] });
-  const a = splitArticle('---\ntitle: x\n---\n# Заголовок\nТекст [^1].\n\n[^1]: Источник.\n');
+  const a = splitArticle('---\ntitle: x\n---\n# Заголовок\n\n---\n## Раздел 1\nТекст [^1].\n\n---\n\n## Раздел 2\nЕщё текст.\n\n[^1]: Источник.\n');
   assert.deepEqual(a.notes, [{ id: '1', text: 'Источник.' }]);
   assert.ok(!a.body.includes('title:') && !a.body.includes('# Заголовок') && !a.body.includes('Источник'));
+  assert.ok(a.body.trimStart().startsWith('## Раздел 1'), 'ведущий разделитель --- над первым заголовком должен удаляться');
+  assert.ok(a.body.includes('\n---\n'), 'внутренние разделители --- между разделами должны сохраняться');
 });
 
 test('FootRef разбирает групповые сноски [^1, ^2], не падает на отсутствующих и ArticleBody выставляет динамический lang', () => {

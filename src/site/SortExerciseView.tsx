@@ -23,7 +23,6 @@ import {
 } from './sortLogic';
 import { IconCheck, IconCross } from './icons';
 import { StarBurst } from './fx';
-import { StatusBadge, TransBadge } from './ui';
 
 type SortLoc = Loc<Extract<LocExercise, { kind: 'sort' }>>;
 
@@ -74,7 +73,6 @@ export interface SortExerciseViewProps {
 export function SortExerciseView({
   exercise,
   loc,
-  status,
   retry,
   initialAttempt,
   bar,
@@ -243,8 +241,6 @@ export function SortExerciseView({
           <div className="ex-head row tight">
             <span className="ex-kind">{t('lesson.kind.sort')}</span>
             {retry && <span className="ex-retry">{t('lesson.retryTag')}</span>}
-            <StatusBadge status={status} small />
-            {loc.translated && loc.tstatus && <TransBadge status={loc.tstatus} small />}
           </div>
           {ruShown && !loc.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
 

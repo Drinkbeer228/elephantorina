@@ -6,13 +6,13 @@ import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
 import { hash, href, interleave, optionOrder, REVIEW_PREFIX, reviewPool, termPairRounds, termQuestions, unlockedLessons, type TermPair } from './logic';
-import { displayLessonTitle, formatStageLabel, locCourseMeta, locExercise, locLesson, locTerm, locUnitTitle, type Loc, type LocExercise } from './localize';
+import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, type Loc, type LocExercise } from './localize';
 import { SortExerciseView } from './SortExerciseView';
 import { Markup } from './md';
 import { playBad, playFinish, playFlip, playOk, playTap } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
 import { completeLesson, completeReviewSession, dayKey, dueForReview, recordAnswer, visitLesson } from './store';
-import { dedupeSources, ErrorBox, Loading, Page, Ru, sourceBibLabel, SourceLink, StatusBadge, TransBadge } from './ui';
+import { ErrorBox, Loading, Page } from './ui';
 import { Confetti, StarBurst } from './fx';
 import { IconCheck, IconCross, IconNotes, Mascot } from './icons';
 import { computeNewlyUnlockedNodeIds, enqueueUnlockedNodes } from './nodeUnlock';
@@ -197,7 +197,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const leave = (to: string) => { setLeaveTo(null); location.hash = to.replace(/^#/, ''); };
   const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
   const unit = course.units.find((u) => u.id === unitId)!;
-  const unitTitle = locUnitTitle(unit, ov);
   const loc = review ? { text: { title: t('path.reviewTitle'), cards: [] as IntroCard[] }, translated: true, tstatus: undefined, cardsTranslated: true } : { ...locLesson(lesson, ov), text: { ...locLesson(lesson, ov).text, title: displayLessonTitle(lesson, ov, Math.max(0, unit.lessons.findIndex((l) => l.id === lesson.id)), lang, t).text } };
   const back = demo ? { to: href.home, label: t('end.toMap') } : { to: href.course(course.slug, unitId), label: cm.text.title };
   const sources = new Map(manifest.sources.map((s) => [s.id, s]));
@@ -330,8 +329,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
             </div>
           )}
           {total > 0 ? <p>{t('end.result', { ok, total })} {wrong && !demo ? t('end.mistakes') : wrong ? '' : t('end.clean')}</p> : <p>{t('end.read')}</p>}
-          {!review && <StatusBadge status={lesson.status} />}
-          {!review && <p className="mut small">{t(`status.hint.${lesson.status}` as const)}</p>}
         </div>
         {originNote}
         <div className="checkbar ok"><div className="in">
@@ -370,22 +367,18 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const canPeek = !inRetryIntro && step.t !== 'card' && loc.text.cards.length > 0;
   const answeredOk = !inRetryIntro && step.t === 'q' && checked && pick !== null && step.item.opts[pick].correct;
   const heat = run >= 6 ? 'hot' : run >= 3 ? 'warm' : '';
-  const stageLabel = review ? t('review.titleSession') : formatStageLabel(unitTitle.text);
   const stepCounter = `${Math.min(idx + 1, all.length)}/${all.length}`;
   const bar = (
     <header className="lhead">
       <div className="lbar">
         <button className="x" type="button" onClick={() => setLeaveTo(exitTo)} aria-label={t('lesson.close')}>✕</button>
         <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
+        <span className="lbar-count tabnum">{stepCounter}</span>
         {canPeek && (
           <button className={`peekbtn${showTheory ? ' on' : ''}`} type="button" aria-expanded={showTheory} onClick={() => { playTap(); setShowTheory((v) => !v); }} title={t('lesson.peekTitle')}>
             <IconNotes size={16} /><span>{t('lesson.peekMaterial')}</span>
           </button>
         )}
-      </div>
-      <div className="lbar-meta">
-        <span className="lbar-stage" {...(!review && ruShown && !unitTitle.translated ? { lang: 'ru' } : {})}>{stageLabel}</span>
-        <span className="lbar-count tabnum">{stepCounter}</span>
       </div>
     </header>
   );
@@ -442,7 +435,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
 
   if (step.t === 'card') {
     const cardTranslated = loc.cardsTranslated;
-    const uniqueSources = dedupeSources(lesson.source_ids, sources);
     return (
       <main className="lessonpad">{bar}{leaveBox}
         <div className="lesson step-anim" key={`card-${idx}`}>{head}
@@ -457,28 +449,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
               </div>
             )}
           </article>
-          <details className="evid card-meta-details" data-testid="lesson-sources-details">
-            <summary>
-              <span>{t('lesson.sourcesAndReview')}</span>
-              {uniqueSources.length > 0 && <span className="card-meta-count tabnum">{uniqueSources.length}</span>}
-            </summary>
-            <div className="evid-body card-meta-body">
-              <div className="row tight card-meta-status">
-                <StatusBadge status={lesson.status} small />
-                {cardTranslated && loc.tstatus && <TransBadge status={loc.tstatus} small />}
-                <span className="mut small">{lesson.status === 'draft' ? t('lesson.cardDraft') : t('lesson.cardChecked')}</span>
-              </div>
-              {uniqueSources.length > 0 && (
-                <ul className="card-src-list small">
-                  {uniqueSources.map(({ id, source }) => (
-                    <li key={id}>
-                      <SourceLink id={id} source={source} label={sourceBibLabel(source, id)} className="bib" />
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </details>
         </div>
         {nextBar(t('lesson.next'), next)}
       </main>
@@ -499,8 +469,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
             <div className="ex-head row tight">
               <span className="ex-kind">{t('lesson.flash')}</span>
               {step.retry && <span className="ex-retry">{t('lesson.retryTag')}</span>}
-              <StatusBadge status={shownStatus(step.term.review)} small />
-              {step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}
             </div>
             {fallbackNote(step.translated)}
             <button
@@ -623,9 +591,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const check = () => { if (pick !== null) answerQuestion(it.opts[pick].correct, it, step.retry); };
   const skip = () => answerQuestion(false, it, step.retry);
   const attempts = getProgress().ex[it.key]?.n ?? 0;
-  const mascotMsg = correct
-    ? (run >= 3 ? t('lesson.mascotCombo', { n: run }) : (idx % 2 === 0 ? t('lesson.mascotGood1') : t('lesson.mascotGood2')))
-    : t('lesson.mascotOops');
   return (
     <QuestionStepLayout
       stepKey={`q-${idx}-${it.key}`}
@@ -641,9 +606,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       correct={correct}
       attempts={attempts}
       ruShown={ruShown}
-      sources={sources}
       footerNote={originNote}
-      mascotMsg={mascotMsg}
       buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
       onPick={(i) => { playTap(); setPick(i); }}
       onCheck={check}
@@ -723,8 +686,6 @@ function PairsStep({
           {head}
           <div className="ex-head row tight">
             <span className="ex-kind">{t('lesson.kind.pairs')}</span>
-            <StatusBadge status={step.status} small />
-            {step.translated && step.tstatus && <TransBadge status={step.tstatus} small />}
           </div>
           {ruShown && !step.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
           <div className="q-stage">
@@ -895,7 +856,6 @@ function ReviewRunner({
   const [run, setRun] = useState(0);
   const [bestRun, setBestRun] = useState(0);
   const all = useMemo(() => [...initialItems.map((x) => ({ ...x, retry: false })), ...extra], [initialItems, extra]);
-  const sources = useMemo(() => new Map(manifest.sources.map((s) => [s.id, s])), [manifest.sources]);
   const ruShown = lang !== 'ru';
 
   const finish = (rs: { ok: boolean }[]) => {
@@ -1014,9 +974,6 @@ function ReviewRunner({
       <div className="lbar">
         <a className="x" href={href.review} aria-label={t('lesson.close')}>✕</a>
         <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
-      </div>
-      <div className="lbar-meta">
-        <span className="lbar-stage">{t('review.titleSession')}</span>
         <span className="lbar-count tabnum">{Math.min(idx + 1, all.length)}/{all.length}</span>
       </div>
     </header>
@@ -1040,9 +997,6 @@ function ReviewRunner({
 
   const it = entry.item;
   const correct = pick !== null && it.opts[pick].correct;
-  const mascotMsg = correct
-    ? (run >= 3 ? t('lesson.mascotCombo', { n: run }) : (idx % 2 === 0 ? t('lesson.mascotGood1') : t('lesson.mascotGood2')))
-    : t('lesson.mascotOops');
   return (
     <QuestionStepLayout
       stepKey={`rv-${idx}-${it.key}`}
@@ -1058,8 +1012,6 @@ function ReviewRunner({
       correct={correct}
       attempts={0}
       ruShown={ruShown}
-      sources={sources}
-      mascotMsg={mascotMsg}
       buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
       onPick={(i) => { playTap(); setPick(i); }}
       onCheck={() => { if (pick !== null) answer(it.opts[pick].correct); }}
@@ -1084,8 +1036,6 @@ function QuestionStepLayout({
   correct,
   attempts,
   ruShown,
-  sources,
-  mascotMsg,
   buttonLabel,
   onPick,
   onCheck,
@@ -1106,8 +1056,6 @@ function QuestionStepLayout({
   correct: boolean;
   attempts: number;
   ruShown: boolean;
-  sources: Map<string, Manifest['sources'][number]>;
-  mascotMsg: string;
   buttonLabel: string;
   onPick: (i: number) => void;
   onCheck: () => void;
@@ -1116,7 +1064,7 @@ function QuestionStepLayout({
 }) {
   const { t, tp, lang } = useT();
   const [checkbarH, setCheckbarH] = useState(0);
-  const kindLabel = item.kind === 'case' ? t('lesson.kind.case') : item.kind === 'term' ? t('lesson.kind.term') : t('lesson.kind.choice');
+  const kindLabel = item.kind === 'case' ? t('lesson.kind.case') : item.kind === 'term' ? t('lesson.kind.term') : null;
   const showSubject = item.kind === 'case' && item.subject && (lang === 'ru' || !item.translated);
   const ruAttr = ruShown && !item.translated ? { lang: 'ru' as const } : {};
   const padStyle = checked && checkbarH > 0 ? ({ paddingBottom: `${checkbarH + 30}px` } as const) : undefined;
@@ -1128,12 +1076,12 @@ function QuestionStepLayout({
       <div className={`lesson-split${withNotes ? ' with-notes' : ''}`}>
         <div className="lesson step-anim" key={stepKey}>
           {head}
-          <div className="ex-head row tight">
-            <span className={`ex-kind${item.kind === 'case' ? ' is-case' : ''}`}>{kindLabel}</span>
-            {retry && <span className="ex-retry">{t('lesson.retryTag')}</span>}
-            <StatusBadge status={item.status} small />
-            {item.translated && item.tstatus && <TransBadge status={item.tstatus} small />}
-          </div>
+          {(kindLabel || retry) && (
+            <div className="ex-head row tight">
+              {kindLabel && <span className={`ex-kind${item.kind === 'case' ? ' is-case' : ''}`}>{kindLabel}</span>}
+              {retry && <span className="ex-retry">{t('lesson.retryTag')}</span>}
+            </div>
+          )}
           {ruShown && !item.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
 
           <div {...ruAttr}>
@@ -1214,8 +1162,6 @@ function QuestionStepLayout({
         <FeedbackBar
           correct={correct}
           item={item}
-          sources={sources}
-          mascotMsg={mascotMsg}
           ruShown={ruShown}
           buttonLabel={buttonLabel}
           onNext={onNext}
@@ -1229,8 +1175,6 @@ function QuestionStepLayout({
 function FeedbackBar({
   correct,
   item,
-  sources,
-  mascotMsg,
   ruShown,
   buttonLabel,
   onNext,
@@ -1238,8 +1182,6 @@ function FeedbackBar({
 }: {
   correct: boolean;
   item: Item;
-  sources: Map<string, Manifest['sources'][number]>;
-  mascotMsg: string;
   ruShown: boolean;
   buttonLabel: string;
   onNext: () => void;
@@ -1270,31 +1212,21 @@ function FeedbackBar({
         <div className="verdict verdict-rich">
           <div className="verdict-top">
             <span className="verdict-circle" aria-hidden="true">
-              {correct ? <><StarBurst /><IconCheck size={30} /></> : <IconCross size={28} />}
+              {correct ? <><StarBurst /><IconCheck size={26} /></> : <IconCross size={24} />}
             </span>
             <div className="verdict-head" {...(ruShown && !item.translated ? { lang: 'ru' } : {})}>
               <div className="verdict-title">{correct ? t('lesson.correct') : t('lesson.rightAnswer')}</div>
-              {rightOption ? (
-                <p className="rightans">{rightOption}</p>
-              ) : (
-                <div className="verdict-say">{mascotMsg}</div>
-              )}
+              {rightOption && <p className="rightans">{rightOption}</p>}
             </div>
           </div>
-          <div className="verdict-extra" {...(ruShown && !item.translated ? { lang: 'ru' } : {})}>
-            {visibleExplanation && (
+          {visibleExplanation && (
+            <div className="verdict-extra" {...(ruShown && !item.translated ? { lang: 'ru' } : {})}>
               <div className="feedback-expl">
                 <span className="feedback-expl-label">{t('lesson.explanationLabel')}</span>
                 <p>{visibleExplanation}</p>
               </div>
-            )}
-            <details className="evid">
-              <summary>{t('lesson.evidence')}</summary>
-              <div className="evid-body">
-                <Evidence item={item} sources={sources} />
-              </div>
-            </details>
-          </div>
+            </div>
+          )}
         </div>
         <button className={`go checkbar-next${correct ? '' : ' bad'}`} type="button" onClick={onNext}>{buttonLabel}</button>
       </div>
@@ -1302,29 +1234,3 @@ function FeedbackBar({
   );
 }
 
-function Evidence({ item, sources }: { item: Item; sources: Map<string, Manifest['sources'][number]> }) {
-  const { t, lang } = useT();
-  const refs = item.ex?.source_refs ?? [];
-  return (
-    <div>
-      <div className="row tight"><StatusBadge status={item.status} small /> <span className="mut small">{t(`status.hint.${item.status}` as const)}</span></div>
-      {item.tstatus && item.tstatus !== 'draft' && item.translated && <div className="row tight"><TransBadge status={item.tstatus} small /> <span className="mut small">{t(`tr.hint.${item.tstatus}` as const)}</span></div>}
-      {item.status === 'draft' ? (
-        <div className="small">
-          {refs.length === 0 ? <p>{t('evid.noSource')}</p> : (
-            <>
-              <p>{t('evid.unverified')} {refs.map((r) => <SourceLink key={r.source_id} id={r.source_id} source={sources.get(r.source_id)} />)}.</p>
-              {refs[0].citation_text && <p>{t('evid.cited')} {refs[0].citation_text}</p>}
-            </>
-          )}
-        </div>
-      ) : (
-        <ul className="small">
-          {refs.filter((r) => r.verified).map((r, i) => (
-            <li key={i}><SourceLink id={r.source_id} source={sources.get(r.source_id)} /> <span className="tag">{r.basis ? t(`basis.${r.basis}` as Key) : '—'}</span> <Ru show={lang !== 'ru'}>{r.evidence_note}</Ru></li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
