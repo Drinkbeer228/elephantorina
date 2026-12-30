@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import type { SiteSource, StatusCounts } from '../content-model/siteData';
+import type { SiteSource } from '../content-model/siteData';
 import { href } from './logic';
 import { LANGS, setLang, useT, type Lang } from './i18n';
 import { playUiSound } from './sound';
@@ -19,18 +19,6 @@ export function resolveSheetTheme(
 }
 
 export const SheetThemeContext = createContext<SheetTheme | null>(null);
-
-export function CountsBar({ c }: { c: StatusCounts }) {
-  const { t } = useT();
-  const total = c.draft + c.editorial + c.expert || 1;
-  return (
-    <div className="counts" role="img" aria-label={t('counts.aria', c as unknown as Record<string, number>)}>
-      <i className="s-expert" style={{ width: `${(c.expert / total) * 100}%` }} />
-      <i className="s-editorial" style={{ width: `${(c.editorial / total) * 100}%` }} />
-      <i className="s-draft" style={{ width: `${(c.draft / total) * 100}%` }} />
-    </div>
-  );
-}
 
 export function Progress({ value, max }: { value: number; max: number }) {
   return <div className="prog" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}><i style={{ width: `${max ? (value / max) * 100 : 0}%` }} /></div>;
@@ -54,11 +42,6 @@ export function Page({ title, back, children, wide, lang, hideTitleOn }: { title
       {children}
     </main>
   );
-}
-
-/** Русский оригинал внутри английского интерфейса помечается языком (для чтения с экрана и переносов). */
-export function Ru({ children, show }: { children: ReactNode; show: boolean }) {
-  return show ? <span lang="ru">{children}</span> : <>{children}</>;
 }
 
 export const sourceShort = (s: SiteSource | undefined, fallback = ''): string => {

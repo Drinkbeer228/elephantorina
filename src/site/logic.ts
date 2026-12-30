@@ -1,5 +1,5 @@
 /** Чистая логика уроков: порядок вариантов, вопросы на термины, разбор адреса. */
-import type { Exercise, Term } from '../content-model/types';
+import type { Term } from '../content-model/types';
 
 export const REVIEW_PREFIX = 'review:';
 
@@ -98,11 +98,6 @@ export function termPairRounds(terms: readonly TermPair[], maxPerRound = 4): Ter
     }
   }
   return rounds.filter((r) => r.length >= 2);
-}
-
-export function toChoice(e: Exercise): Choice | null {
-  if (e.type !== 'single_choice') return null;
-  return { id: e.id, prompt: e.prompt, options: e.options, answer: e.correct_index, explanation: e.explanation, notes: e.option_notes ?? e.options.map(() => null) };
 }
 
 export type Route =
