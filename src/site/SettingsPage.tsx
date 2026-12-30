@@ -3,6 +3,7 @@ import { loadChangelog, loadManifest, useAsync, type ChangelogEntry, type Change
 import { useT, type Lang } from './i18n';
 import { href } from './logic';
 import { playUiSound, setSoundEnabled, useSoundEnabled } from './sound';
+import { setMotdDisabled, useMotdDisabled } from './motd';
 import { updateProgress } from './state';
 import { clearLegacyTrainerProgress } from './store';
 import { LangSwitch, Page } from './ui';
@@ -89,6 +90,8 @@ const CHANGELOG_PREVIEW_COUNT = 8;
 export function Settings() {
   const { t, lang } = useT();
   const soundOn = useSoundEnabled();
+  const motdDisabled = useMotdDisabled();
+  const motdOn = !motdDisabled;
   const man = useAsync(loadManifest, []);
   const changelog = useAsync(loadChangelog, []);
   const [showAllChangelog, setShowAllChangelog] = useState(false);
@@ -146,6 +149,29 @@ export function Settings() {
                   aria-pressed={!soundOn}
                   data-sound-toggle="off"
                   onClick={() => setSoundEnabled(false)}
+                >
+                  {t('settings.soundOff')}
+                </button>
+              </div>
+            </div>
+            <div className="setrow">
+              <span>{t('settings.motd')}</span>
+              <div className="opts-seg" role="group" aria-label={t('settings.motd')}>
+                <button
+                  type="button"
+                  className={motdOn ? 'on' : ''}
+                  aria-pressed={motdOn}
+                  data-testid="settings-motd-on"
+                  onClick={() => setMotdDisabled(false)}
+                >
+                  {t('settings.soundOn')}
+                </button>
+                <button
+                  type="button"
+                  className={!motdOn ? 'on' : ''}
+                  aria-pressed={!motdOn}
+                  data-testid="settings-motd-off"
+                  onClick={() => setMotdDisabled(true)}
                 >
                   {t('settings.soundOff')}
                 </button>

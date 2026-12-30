@@ -48,6 +48,7 @@ import { ErrorBox, Loading, Page } from './ui';
 
 import { BiomeBlockView } from './BiomeBlockView';
 import { BiomeTransitionBridge } from './BiomeTransitionBridge';
+import { MotdModal } from './MotdModal';
 import {
   SECTION_TRANSITION_BRIDGE_HEIGHT,
   SECTION_TRANSITION_DURATION_MS,
@@ -1968,6 +1969,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
           );
         })
       )}
+      <MotdModal />
     </div>
   );
 }
