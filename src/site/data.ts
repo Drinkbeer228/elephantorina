@@ -140,6 +140,7 @@ export interface ChangelogEntry {
   type: ChangelogType;
   scope?: string | null;
   text: string;
+  text_en?: string;
 }
 
 export interface ChangelogData {

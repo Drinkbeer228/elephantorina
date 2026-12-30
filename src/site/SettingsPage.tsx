@@ -380,7 +380,9 @@ export function Settings() {
                             <span className="changelog-dot" aria-hidden="true" />
                             <span>{CHANGELOG_TAG_KEYS[item.type] ? t(CHANGELOG_TAG_KEYS[item.type]) : item.type}</span>
                           </span>
-                          <span className="changelog-text">{item.text}</span>
+                          <span className="changelog-text">
+                            {lang === 'en' && item.text_en ? item.text_en : item.text}
+                          </span>
                         </li>
                       ))}
                     </ul>
