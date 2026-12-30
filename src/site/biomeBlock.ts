@@ -2,13 +2,12 @@
  * Минимальный контракт автономного блока-главы («биома»), детерминированный
  * фиксированный пул фоновых объектов с рециклингом и контроллер аудио-атмосферы.
  *
- * Не изменяет ID курсов/разделов/уроков, i18n, DAY_ONLY_THEME, роутинг и ключи localStorage.
+ * Не изменяет ID курсов/разделов/уроков, i18n, роутинг и ключи localStorage.
  */
 import type { SiteCourse, SiteUnit } from '../content-model/siteData';
 import type { SectionBiome } from '../content-model/pathLayout';
 import { unitColor } from './header';
 import { isSoundEnabled } from './sound';
-import { DAY_ONLY_THEME } from './theme';
 import type { UnifiedNodeInfo, UnifiedUnitEntry } from './unifiedPath';
 
 /** Целевой пилотный раздел первого среза («Этап 1. Знакомство»). */
@@ -41,14 +40,7 @@ export const PILOT_BLOCK_UNIT_IDS: readonly string[] = [
 export const PILOT_BLOCK_COURSE_SLUG = 'slonovedenie';
 
 /**
- * Простой переключатель автономных блоков-глав.
- * Замена на `false` (или URL-флаг `?pilot=0`) мгновенно возвращает старую ленту `JungleScene`.
- */
-export const BIOME_BLOCK_PILOT_ENABLED = true;
-
-/**
- * Режим «все разделы на блоках» при включённом `BIOME_BLOCK_PILOT_ENABLED`.
- * Любой раздел (текущие `slonovedenie` + `veterinary` и будущие курсы) рендерится в `BiomeBlockView`.
+ * Все разделы (текущие `slonovedenie` + `veterinary` и будущие курсы) рендерятся в `BiomeBlockView`.
  */
 export const BIOME_BLOCK_ALL_SECTIONS_ENABLED = true;
 
@@ -168,13 +160,12 @@ export interface BiomeBlockSpec {
   nodes: readonly UnifiedNodeInfo[];
   /** Линейный переход к следующему разделу без добавления «Карты». */
   nextTarget: BiomeBlockNextTarget | null;
-  /** Визуальный биом и токены (строго дневной режим при `DAY_ONLY_THEME = true`). */
+  /** Визуальный биом и токены дневной палитры. */
   biome: {
     kind: SectionBiome;
     zoneVariant: BiomeZoneVariant;
     accent: string;
     backdropClass: 'jungle-scene' | 'neutral-section-band';
-    dayOnly: boolean;
     season?: number;
   };
   /** Аудио-атмосфера блока (уважает `isSoundEnabled()` из `sound.ts`). */
@@ -1007,34 +998,21 @@ export function isPilotBlockUnitId(unitId: string | null | undefined): boolean {
   return PILOT_BLOCK_UNIT_IDS.includes(unitId);
 }
 
-/** Проверяет, включены ли автономные блоки с поддержкой URL-отката `?pilot=0` / `?pilot=1`. */
-export function isBiomeBlockPilotEnabled(
-  searchAndHash = '',
-  defaultEnabled: boolean = BIOME_BLOCK_PILOT_ENABLED,
-): boolean {
-  const match = /[?&]pilot=(0|1)(?:[&#]|$)/.exec(searchAndHash);
-  if (match) return match[1] === '1';
-  return defaultEnabled;
-}
-
 /**
- * Определяет, должен ли текущий вход в `PathPage` отрендерить автономный блок-главу
- * вместо общей бесконечной ленты.
+ * Определяет активный автономный блок-главу `BiomeBlockView` для текущего маршрута `PathPage`.
  */
 export function resolveActivePilotBlockId({
   entries,
   routeSlug,
   routeUnit,
   defaultUnitId,
-  pilotEnabled,
 }: {
   entries: readonly UnifiedUnitEntry[];
   routeSlug?: string;
   routeUnit?: string;
   defaultUnitId?: string | null;
-  pilotEnabled: boolean;
 }): string | null {
-  if (!pilotEnabled || entries.length === 0) return null;
+  if (entries.length === 0) return null;
   const availablePilotIds = new Set(entries.map((e) => e.unit.id).filter((id) => isPilotBlockUnitId(id)));
   if (availablePilotIds.size === 0) return null;
 
@@ -1121,7 +1099,6 @@ export function buildBiomeBlockSpec(
       zoneVariant,
       accent,
       backdropClass,
-      dayOnly: DAY_ONLY_THEME,
       ...(season !== undefined ? { season: Math.max(0, Math.min(1, season)) } : {}),
     },
     ambientAudio: {

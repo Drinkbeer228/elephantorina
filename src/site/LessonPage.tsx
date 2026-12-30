@@ -255,7 +255,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       const order = optionOrder(`${curItem.key}#retry`, curItem.opts.length, 0);
       setExtra((e) => [...e, { t: 'q', retry: true, item: { ...curItem, opts: order.map((i) => curItem.opts[i]) } }]);
     }
-    updateProgress((p) => recordAnswer(p, curItem.exId ?? curItem.key, course.slug, ok));
+    updateProgress((p) => recordAnswer(p, curItem.exId ?? curItem.key, course.slug, ok, undefined, Boolean(isRetry)));
   };
 
   // Горячие клавиши: 1-4 выбор, Enter проверка/дальше, Space переворот карточки, Escape закрытие окон.
@@ -760,6 +760,11 @@ function PairsStep({
   );
 }
 
+function buildDueSnapshot(): { id: string; c?: string }[] {
+  const p = getProgress();
+  return dueForReview(p).map((id) => ({ id, c: p.ex[id]?.c }));
+}
+
 /** Живая тренировка ошибок и интервальных повторений со всех пройденных уроков. */
 export function ReviewSession() {
   const { t, lang } = useT();
@@ -767,10 +772,7 @@ export function ReviewSession() {
   const progress = useProgress();
   const shown = useAsync(loadShown, []);
   const manifest = useAsync(loadManifest, []);
-  const [dueSnapshot] = useState(() => {
-    const p = getProgress();
-    return dueForReview(p).map((id) => ({ id, c: p.ex[id]?.c }));
-  });
+  const [dueSnapshot, setDueSnapshot] = useState(buildDueSnapshot);
   const liveSlugs = useMemo(
     () => (manifest.state === 'ready' ? new Set(manifest.value.courses.map((c) => c.slug)) : null),
     [manifest.state, manifest.state === 'ready' ? manifest.value : null],
@@ -829,7 +831,19 @@ export function ReviewSession() {
     );
   }
 
-  return <ReviewRunner key={`${lang}:${sessionIds.join(',')}:${retryKey}`} initialItems={items} manifest={manifest.value} lang={lang} onRetry={() => setRetryKey((k) => k + 1)} />;
+  return (
+    <ReviewRunner
+      key={`${lang}:${sessionIds.join(',')}:${retryKey}`}
+      initialItems={items}
+      manifest={manifest.value}
+      lang={lang}
+      onRetry={() => setRetryKey((k) => k + 1)}
+      onNextBatch={() => {
+        setDueSnapshot(buildDueSnapshot());
+        setRetryKey((k) => k + 1);
+      }}
+    />
+  );
 }
 
 function ReviewRunner({
@@ -837,11 +851,13 @@ function ReviewRunner({
   manifest,
   lang,
   onRetry,
+  onNextBatch,
 }: {
   initialItems: { courseSlug: string; item: Item }[];
   manifest: Manifest;
   lang: Lang;
   onRetry: () => void;
+  onNextBatch: () => void;
 }) {
   const { t, tp } = useT();
   const progress = useProgress();
@@ -853,10 +869,20 @@ function ReviewRunner({
   const [inRetryIntro, setInRetryIntro] = useState(false);
   const [retryIntroShown, setRetryIntroShown] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [leaveTo, setLeaveTo] = useState<string | null>(null);
   const [run, setRun] = useState(0);
   const [bestRun, setBestRun] = useState(0);
   const all = useMemo(() => [...initialItems.map((x) => ({ ...x, retry: false })), ...extra], [initialItems, extra]);
   const ruShown = lang !== 'ru';
+  const hasAnswered = results.length > 0 || checked;
+  const leave = (to: string) => {
+    setLeaveTo(null);
+    window.location.hash = to;
+  };
+  const handleRequestClose = () => {
+    if (!hasAnswered) leave(href.review);
+    else setLeaveTo(href.review);
+  };
 
   const finish = (rs: { ok: boolean }[]) => {
     const okCount = rs.filter((r) => r.ok).length;
@@ -896,13 +922,17 @@ function ReviewRunner({
       const order = optionOrder(`${entry.item.key}#retry`, entry.item.opts.length, 0);
       setExtra((e) => [...e, { courseSlug: entry.courseSlug, retry: true, item: { ...entry.item, opts: order.map((i) => entry.item.opts[i]) } }]);
     }
-    updateProgress((p) => recordAnswer(p, entry.item.exId ?? entry.item.key, entry.courseSlug, ok));
+    updateProgress((p) => recordAnswer(p, entry.item.exId ?? entry.item.key, entry.courseSlug, ok, undefined, entry.retry));
   };
 
   useEffect(() => {
     if (finished || !all.length) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (leaveTo) {
+        if (e.key === 'Escape') { e.preventDefault(); setLeaveTo(null); }
+        return;
+      }
       if (inRetryIntro) {
         if (e.key === 'Enter') { e.preventDefault(); next(); }
         return;
@@ -919,7 +949,7 @@ function ReviewRunner({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [finished, all, idx, checked, pick, inRetryIntro, run, bestRun, results, extra, retryIntroShown]);
+  }, [finished, leaveTo, all, idx, checked, pick, inRetryIntro, run, bestRun, results, extra, retryIntroShown]);
 
   if (finished) {
     const ok = results.filter((r) => r.ok).length;
@@ -944,7 +974,16 @@ function ReviewRunner({
             <a className="btn alt" href={href.review}>{t('review.backList')}</a>
           </div>
           {remainingDue > 0 ? (
-            <button className="go" type="button" onClick={() => window.location.reload()}>{t('review.again')}</button>
+            <button
+              className="go"
+              type="button"
+              onClick={() => {
+                playTap();
+                onNextBatch();
+              }}
+            >
+              {t('review.again')}
+            </button>
           ) : (
             <a className="go" style={{ textAlign: 'center' }} href={href.home}>{t('back.home')}</a>
           )}
@@ -972,16 +1011,26 @@ function ReviewRunner({
   const bar = (
     <header className="lhead">
       <div className="lbar">
-        <a className="x" href={href.review} aria-label={t('lesson.close')}>✕</a>
+        <button className="x" type="button" onClick={handleRequestClose} aria-label={t('review.close')}>✕</button>
         <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
         <span className="lbar-count tabnum">{Math.min(idx + 1, all.length)}/{all.length}</span>
       </div>
     </header>
   );
+  const leaveBox = leaveTo && (
+    <div className="leavebox" role="dialog" aria-modal="true" aria-labelledby="rv-leave-t" data-testid="review-leave-dialog">
+      <div className="in">
+        <h3 id="rv-leave-t">{t('review.leaveTitle')}</h3>
+        <p className="mut">{t('review.leaveText')}</p>
+        <button className="go" type="button" autoFocus onClick={() => setLeaveTo(null)}>{t('lesson.leaveStay')}</button>
+        <button className="btn alt" type="button" onClick={() => leave(leaveTo)}>{t('lesson.leaveGo')}</button>
+      </div>
+    </div>
+  );
 
   if (inRetryIntro) {
     return (
-      <main className="lessonpad">{bar}
+      <main className="lessonpad">{bar}{leaveBox}
         <div className="lesson retry-intro step-anim">
           <div className="end">
             <Mascot pose="thinking" size={112} anim="enter" />
@@ -1002,7 +1051,7 @@ function ReviewRunner({
       stepKey={`rv-${idx}-${it.key}`}
       head={null}
       bar={bar}
-      leaveBox={null}
+      leaveBox={leaveBox}
       theoryPane={null}
       withNotes={false}
       item={it}

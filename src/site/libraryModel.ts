@@ -36,6 +36,7 @@ export function resolveLibraryDisciplineKey(slug: string): Key | null {
 export interface LibraryArticleItem {
   id: string;
   title: string;
+  titleRu: string;
   titleLang: 'ru' | 'en';
   sec: Manifest['legacyBooks'][string] | undefined;
   course: string;
@@ -53,11 +54,61 @@ export interface LibraryGroupingResult {
   ungrouped: LibraryArticleItem[];
 }
 
+export interface LibrarySearchOptions {
+  /** Английские заголовки статей (`articleId -> title`) для двуязычного поиска. */
+  enTitles?: Readonly<Record<string, string>>;
+  /** Поисковые названия дисциплин/курсов (`group.slug -> строка(и) названий на RU и EN`). */
+  groupLabels?: Readonly<Record<string, readonly string[]>>;
+}
+
 function compareArticles(a: LibraryArticleItem, b: LibraryArticleItem): number {
   const an = a.sec?.n ?? Number.MAX_SAFE_INTEGER;
   const bn = b.sec?.n ?? Number.MAX_SAFE_INTEGER;
   if (an !== bn) return an - bn;
   return a.title.localeCompare(b.title, 'ru') || a.id.localeCompare(b.id);
+}
+
+const normalizeSearchText = (value: string): string =>
+  value.trim().toLocaleLowerCase().replace(/\s+/g, ' ');
+
+/**
+ * Фильтрует сгруппированные статьи Библиотеки без учёта регистра
+ * по заголовку статьи (RU и EN) и названию её дисциплины/курса.
+ */
+export function filterLibraryGroupsByQuery(
+  groups: readonly LibraryCourseGroup[],
+  rawQuery: string,
+  opts: LibrarySearchOptions = {},
+): LibraryCourseGroup[] {
+  const query = normalizeSearchText(rawQuery);
+  if (!query) return [...groups];
+
+  const enTitles = opts.enTitles ?? {};
+  const groupLabels = opts.groupLabels ?? {};
+  const out: LibraryCourseGroup[] = [];
+
+  for (const group of groups) {
+    const labels = groupLabels[group.slug] ?? [];
+    const groupMatches = labels.some((label) => normalizeSearchText(label).includes(query));
+    if (groupMatches) {
+      if (group.list.length > 0) out.push({ ...group, list: [...group.list] });
+      continue;
+    }
+
+    const matched = group.list.filter((item) => {
+      if (normalizeSearchText(item.title).includes(query)) return true;
+      if (item.titleRu && normalizeSearchText(item.titleRu).includes(query)) return true;
+      const enTitle = enTitles[item.id];
+      if (enTitle && normalizeSearchText(enTitle).includes(query)) return true;
+      return false;
+    });
+
+    if (matched.length > 0) {
+      out.push({ ...group, list: matched });
+    }
+  }
+
+  return out;
 }
 
 /**
@@ -82,6 +133,7 @@ export function groupLibraryArticles(
     all.push({
       id,
       title: tr || s.title,
+      titleRu: s.title,
       titleLang: tr ? 'en' : 'ru',
       sec,
       course: sec?.course ?? id.split('/')[0]!,

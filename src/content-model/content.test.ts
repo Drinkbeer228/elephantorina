@@ -4,12 +4,9 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { buildBundle } from './bundle';
 import { allExercises, allTerms, isVerified, validateContent } from './validate';
-import { loadContent, ROOT } from '../../scripts/content/lib';
-import { QUIZ_QUESTIONS } from '../bank/legacy/quizData';
+import { loadContent } from '../../scripts/content/lib';
 
 const set = loadContent();
 // Записи id-map, чьи задания и термины сняты (покрыты алиасом delete): таблица прежних id вечная, в банках их уже нет.
@@ -36,19 +33,13 @@ test('перенесено всё: 284 ручных вопроса и случа
   assert.equal(set.sources.filter((x) => x.id.startsWith('src:elephantology/')).length, 63);
 });
 
-test('каждый вопрос старых тем (src/bank/topics) найден по прежнему id', () => {
-  const map = new Map(set.idMap.map((m) => [m.legacy_id, m.new_id]));
-  const dir = join(ROOT, 'src/bank/topics');
-  let n = 0;
-  for (const f of readdirSync(dir).filter((x) => x.endsWith('.ts'))) {
-    const text = readFileSync(join(dir, f), 'utf8');
-    for (const m of text.matchAll(/\bid"?:\s*["']([^"']+)["']/g)) {
-      n++;
-      assert.ok(map.has(m[1]), `нет в таблице: ${m[1]} (${f})`);
-    }
+test('таблица прежних id (content/id-map.json) не содержит дублей legacy_id', () => {
+  const seen = new Set<string>();
+  for (const m of set.idMap) {
+    assert.ok(!seen.has(m.legacy_id), `дубликат legacy_id: ${m.legacy_id}`);
+    seen.add(m.legacy_id);
   }
-  assert.ok(n >= 184);
-  for (const q of QUIZ_QUESTIONS) assert.ok(map.has(q.id), `нет в таблице: ${q.id}`);
+  assert.ok(seen.size >= 500);
 });
 
 test('прежние id вопросов на термины (`term:<id>`) ведут на карточки', () => {

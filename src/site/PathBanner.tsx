@@ -61,6 +61,7 @@ export interface PathBannerProps {
   biome?: string;
   onOpenPicker: () => void;
   pickerOpen?: boolean;
+  dueCount?: number;
 }
 
 /** Верхний липкий баннер пути (`.banner`) с императивной синхронизацией `--section-accent` и `data-path-biome`. */
@@ -76,6 +77,7 @@ export const PathBanner = memo(function PathBanner({
   biome,
   onOpenPicker,
   pickerOpen = false,
+  dueCount = 0,
 }: PathBannerProps) {
   const { t, lang } = useT();
   const chromeBiome = resolvePathChromeBiome(biome, courseSlug);
@@ -124,6 +126,16 @@ export const PathBanner = memo(function PathBanner({
               {cleanUnitTitle}
             </span>
           </span>
+          {dueCount > 0 && (
+            <span
+              className="banner-due-badge tabnum"
+              data-testid="banner-due-badge"
+              aria-label={t('topbar.reviewDue', { n: dueCount })}
+              title={t('topbar.reviewDue', { n: dueCount })}
+            >
+              {dueCount > 99 ? '99+' : dueCount}
+            </span>
+          )}
           <IconChevronDown size={16} />
         </button>
         <a

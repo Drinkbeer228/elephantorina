@@ -9,17 +9,21 @@ import {
   applyCalfVisit, defaultCalfState, normalizeCalfState,
   type CalfState,
 } from './calf';
-import {
-  TRAINERS,
-  TRAINER_PROGRESS_KEY,
-  type TrainerId,
-  type TrainerProgressMap,
-  type TrainerRecord,
-} from '../practice/trainers';
+export type TrainerId =
+  | 'ethogram-body-signals'
+  | 'pc-rotation-safety'
+  | 'coprology-diet-diagnostics';
+
+export interface TrainerRecord {
+  score: number;
+  at: string;
+}
+
+export type TrainerProgressMap = Partial<Record<TrainerId, TrainerRecord>>;
 
 export const PROGRESS_KEY = 'slonolingo.progress.v1';
 export const LEGACY_PROGRESS_KEY = 'elephantorina.progress.v2';
-export { TRAINER_PROGRESS_KEY };
+export const TRAINER_PROGRESS_KEY = 'elephantorina.trainers.v1';
 
 export interface ExRecord {
   /** Курс (slug), в котором лежит упражнение: нужен, чтобы подгрузить его при повторении. */
@@ -75,7 +79,11 @@ export interface Progress {
 
 export const emptyProgress = (): Progress => ({ v: 1, lessons: {}, ex: {} });
 
-const KNOWN_TRAINER_IDS = new Set<string>(TRAINERS.map((tr) => tr.id));
+const KNOWN_TRAINER_IDS = new Set<string>([
+  'ethogram-body-signals',
+  'pc-rotation-safety',
+  'coprology-diet-diagnostics',
+]);
 
 function normalizeTrainerRecords(raw: unknown): TrainerProgressMap {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
@@ -191,8 +199,39 @@ function applyStreakFreezeMilestone(p: Progress, now: Date): Progress {
   return p;
 }
 
-export function recordAnswer(p: Progress, exId: string, course: string, ok: boolean, now = new Date()): Progress {
+export function recordAnswer(
+  p: Progress,
+  exId: string,
+  course: string,
+  ok: boolean,
+  now = new Date(),
+  isRetry = false,
+): Progress {
   const prev = p.ex[exId];
+  if (isRetry) {
+    // Внутриурочный повтор ошибки не стирает её из долговременного повторения Лейтнера:
+    // сохраняем last: false и box: 0 (не повышаем до 1), фиксируя попытку.
+    if (prev && !prev.last) {
+      return {
+        ...p,
+        ...touch(p, now),
+        ex: {
+          ...p.ex,
+          [exId]: { ...prev, n: prev.n + 1, ok: prev.ok + (ok ? 1 : 0), last: false, box: 0, at: now.toISOString() },
+        },
+      };
+    }
+    if (ok) {
+      return {
+        ...p,
+        ...touch(p, now),
+        ex: {
+          ...p.ex,
+          [exId]: { c: course, n: (prev?.n ?? 0) + 1, ok: (prev?.ok ?? 0) + 1, last: false, box: 0, at: now.toISOString() },
+        },
+      };
+    }
+  }
   const box = ok ? Math.min((prev?.box ?? 0) + 1, 4) : 0;
   return { ...p, ...touch(p, now), ex: { ...p.ex, [exId]: { c: course, n: (prev?.n ?? 0) + 1, ok: (prev?.ok ?? 0) + (ok ? 1 : 0), last: ok, box, at: now.toISOString() } } };
 }

@@ -10,7 +10,6 @@ import {
   computeRiverGeometry,
   createBiomeAmbientController,
   getBiomeZonePreset,
-  isBiomeBlockPilotEnabled,
   isGroundLayerPropKind,
   isPilotBlockUnitId,
   PILOT_BLOCK_UNIT_ID,
@@ -20,12 +19,9 @@ import {
 import {
   NODE_PLAQUE_HEIGHT,
   NODE_PLAQUE_WIDTH,
-  resolveNodePlaqueAssets,
   resolveNodePlaqueState,
   resolvePlaqueTitleDensity,
   resolvePlaqueWaveOffset,
-  type NodePlaqueBiome,
-  type NodePlaqueState,
 } from './BiomeNodePlaque';
 import { getCurrentLessonId } from './logic';
 import type { UnifiedNodeInfo, UnifiedUnitEntry } from './unifiedPath';
@@ -165,31 +161,12 @@ test('Batch 2 all-sections mode includes all 9 savanna + all 10 veterinary secti
   assert.equal(isPilotBlockUnitId(undefined), false);
 });
 
-test('?pilot=0 disables autonomous blocks across both savanna and veterinary', () => {
-  assert.equal(isBiomeBlockPilotEnabled('?pilot=0', true), false);
-  assert.equal(isBiomeBlockPilotEnabled('#/course/veterinary?unit=unit%3Aveterinary%2Ffield-emergency-care&pilot=0', true), false);
-  assert.equal(isBiomeBlockPilotEnabled('?pilot=1', false), true);
-  assert.equal(isBiomeBlockPilotEnabled('', true), true);
-
-  const entries = makeFixtureEntries();
-  for (const entry of entries) {
-    assert.equal(
-      resolveActivePilotBlockId({ entries, routeUnit: entry.unit.id, pilotEnabled: false }),
-      null,
-    );
-  }
-  assert.equal(
-    resolveActivePilotBlockId({ entries, defaultUnitId: 'unit:slon-1', pilotEnabled: false }),
-    null,
-  );
-});
-
 test('resolveActivePilotBlockId routes all 19 sections (slonovedenie + veterinary) to BiomeBlockView', () => {
   const entries = makeFixtureEntries();
 
   for (const entry of entries) {
     assert.equal(
-      resolveActivePilotBlockId({ entries, defaultUnitId: entry.unit.id, pilotEnabled: true }),
+      resolveActivePilotBlockId({ entries, defaultUnitId: entry.unit.id }),
       entry.unit.id,
     );
     assert.equal(
@@ -197,26 +174,22 @@ test('resolveActivePilotBlockId routes all 19 sections (slonovedenie + veterinar
         entries,
         routeSlug: entry.course.slug,
         routeUnit: entry.unit.id,
-        pilotEnabled: true,
       }),
       entry.unit.id,
     );
   }
 
   assert.equal(
-    resolveActivePilotBlockId({ entries, routeSlug: 'slonovedenie', pilotEnabled: true }),
+    resolveActivePilotBlockId({ entries, routeSlug: 'slonovedenie' }),
     'unit:slon-1',
   );
   assert.equal(
-    resolveActivePilotBlockId({ entries, routeSlug: 'veterinary', pilotEnabled: true }),
+    resolveActivePilotBlockId({ entries, routeSlug: 'veterinary' }),
     'unit:veterinary/chemical-immobilization-and-anesthesia',
   );
 });
 
-test('3-state node plaque helpers resolve locked/active/completed, uniform assets on disk, and safe wave offsets', async () => {
-  const fs = await import('node:fs');
-  const path = await import('node:path');
-
+test('3-state node plaque helpers resolve locked/active/completed and safe wave offsets', () => {
   assert.equal(NODE_PLAQUE_WIDTH, 720);
   assert.equal(NODE_PLAQUE_HEIGHT, 344);
 
@@ -225,23 +198,6 @@ test('3-state node plaque helpers resolve locked/active/completed, uniform asset
   assert.equal(resolveNodePlaqueState({ done: true, locked: true }), 'locked');
   assert.equal(resolveNodePlaqueState({ done: false, locked: false }), 'active');
   assert.equal(resolveNodePlaqueState({ done: true, locked: false }), 'completed');
-
-  // Все 6 состояний × 2 формата (WebP + PNG) физически присутствуют в public/img/nodes/
-  const biomes: NodePlaqueBiome[] = ['savanna', 'jungle'];
-  const states: NodePlaqueState[] = ['locked', 'active', 'completed'];
-  for (const biome of biomes) {
-    for (const state of states) {
-      const assets = resolveNodePlaqueAssets(biome, state, '/');
-      assert.equal(assets.webp, `/img/nodes/${biome}-plaque-${state}.webp`);
-      assert.equal(assets.png, `/img/nodes/${biome}-plaque-${state}.png`);
-      const webpFile = path.resolve(process.cwd(), 'public', assets.webp.replace(/^\/+/, ''));
-      const pngFile = path.resolve(process.cwd(), 'public', assets.png.replace(/^\/+/, ''));
-      assert.ok(fs.existsSync(webpFile), `missing ${assets.webp}`);
-      assert.ok(fs.existsSync(pngFile), `missing ${assets.png}`);
-      assert.ok(fs.statSync(webpFile).size > 5_000, `${assets.webp} non-empty`);
-      assert.ok(fs.statSync(pngFile).size > 20_000, `${assets.png} non-empty`);
-    }
-  }
 
   // Горизонтальный ритм широких табличек безопасен для 390px и десктопа
   for (let i = 0; i < 16; i++) {
@@ -321,7 +277,6 @@ test('all 9 savanna zones resolve distinct presets, fixed propPools, and linear 
     assert.equal(spec.id, `unit:slon-${i + 1}`);
     assert.equal(spec.biome.kind, 'savanna');
     assert.equal(spec.biome.zoneVariant, variant);
-    assert.equal(spec.biome.dayOnly, true);
     assert.equal(spec.propPool.size, preset.propKinds.length);
     assert.ok(spec.propPool.size >= 14 && spec.propPool.size <= 16);
     assert.equal(preset.showTopVista, i === 0);
@@ -352,7 +307,6 @@ test('all 10 veterinary jungle sections resolve jungle-entry/deep/clearing prese
     assert.equal(spec.biome.kind, 'jungle');
     assert.equal(spec.biome.zoneVariant, expected.variant);
     assert.equal(spec.biome.backdropClass, 'jungle-scene');
-    assert.equal(spec.biome.dayOnly, true);
     assert.equal(spec.ambientAudio.profile, 'jungle-day');
     assert.equal(spec.propPool.size, preset.propKinds.length);
     assert.equal(spec.propPool.size, 18);
@@ -607,8 +561,7 @@ test('real published manifest (all 19 sections) maps cleanly to blocks, slon-9 <
   const unified = buildUnifiedPath(courses, emptyProgress());
   assert.equal(unified.entries.length, 19, 'all 19 published sections (9 savanna + 10 veterinary)');
 
-  // 1) Каждый из 19 реальных разделов маршрутизируется в BiomeBlockView при pilotEnabled=true
-  //    и откатывается в старую ленту (null) при ?pilot=0 (pilotEnabled=false).
+  // 1) Каждый из 19 реальных разделов маршрутизируется в BiomeBlockView.
   for (let idx = 0; idx < unified.entries.length; idx++) {
     const entry = unified.entries[idx]!;
     const nextEntry = unified.entries[idx + 1] ?? null;
@@ -619,21 +572,10 @@ test('real published manifest (all 19 sections) maps cleanly to blocks, slon-9 <
         entries: unified.entries,
         routeSlug: entry.course.slug,
         routeUnit: entry.unit.id,
-        pilotEnabled: true,
       }),
       entry.unit.id,
     );
-    assert.equal(
-      resolveActivePilotBlockId({
-        entries: unified.entries,
-        routeSlug: entry.course.slug,
-        routeUnit: entry.unit.id,
-        pilotEnabled: false,
-      }),
-      null,
-    );
 
-    assert.equal(spec.biome.dayOnly, true);
     assert.ok(spec.nodes.length >= 2, `${entry.unit.id} has >= 2 nodes`);
     assert.ok(spec.propPool.size >= 14 && spec.propPool.size <= 18);
   }

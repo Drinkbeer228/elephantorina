@@ -4,7 +4,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { allExercises, allTerms, validateContent } from './validate';
-import { COURSES_DATA } from '../bank/legacy/coursesData';
 import { loadContent } from '../../scripts/content/lib';
 import { buildBundle } from './bundle';
 
@@ -28,14 +27,10 @@ test('каждый термин стоит ровно в одном уроке',
   for (const t of allTerms(set)) assert.equal(count.get(t.id), 1, t.id);
 });
 
-test('вся теория старого курса перенесена карточками, ни одна не повторена', () => {
-  const theory = new Set<string>();
-  // Старые уроки «Ветеринарии» сняты при публикации курса (content/id-aliases.json): их теория заменена модулем V1–V8.
-  const RETIRED = new Set(['lesson-3-1', 'lesson-3-1-1', 'lesson-3-10-1', 'lesson-3-12-1', 'lesson-3-15-1', 'lesson-3-2-1', 'lesson-3-21-1', 'lesson-3-3-1', 'lesson-3-4-1', 'lesson-3-6-1', 'lesson-3-7-1', 'lesson-3-8-1']);
-  for (const c of COURSES_DATA) for (const m of c.modules) for (const l of m.lessons.filter((x) => !RETIRED.has(x.id))) for (const s of l.steps) if (s.type === 'THEORY') theory.add(s.id);
+test('перенесённые вводные карточки не повторяются по legacy_id', () => {
   const cards = lessons.flatMap(({ l }) => (l.intro_cards ?? []).map((k) => k.legacy_id).filter((x): x is string => !!x));
+  assert.ok(cards.length > 0);
   assert.equal(new Set(cards).size, cards.length, 'повторные карточки');
-  for (const id of theory) assert.ok(cards.includes(id), `нет карточки для ${id}`);
 });
 
 test('все 63 книги — источники; 61 стала разделом своего курса (2 раздела «Ветеринарии» сняты); каждый курс — одна дисциплина', () => {

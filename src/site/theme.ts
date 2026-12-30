@@ -1,41 +1,31 @@
-/** Тема оформления: по умолчанию светлая; тёмная и «как в системе» включаются в настройках или кнопкой в меню. */
-import { useSyncExternalStore } from 'react';
-
-export type Theme = 'auto' | 'dark' | 'light';
+/** Тема оформления: фиксированная дневная палитра полевого журнала (`light`). */
+export type Theme = 'light';
 export const THEME_KEY = 'slonolingo.theme';
-export const THEMES: Theme[] = ['light', 'dark', 'auto'];
 export const DEFAULT_THEME: Theme = 'light';
 
+/**
+ * Безопасно читает тему из хранилища.
+ * Устаревшие значения (`'dark'`, `'auto'` и др. в `localStorage`) игнорируются —
+ * приложение всегда работает в дневном режиме `'light'`.
+ */
 export function readTheme(storage: Pick<Storage, 'getItem'> | undefined): Theme {
   try {
-    const t = storage?.getItem(THEME_KEY);
-    if (t === 'dark' || t === 'light' || t === 'auto') return t;
+    storage?.getItem(THEME_KEY);
   } catch {
     /* хранилище недоступно */
   }
   return DEFAULT_THEME;
 }
-const store = (): Storage | undefined => { try { return typeof localStorage === 'undefined' ? undefined : localStorage; } catch { return undefined; } };
 
-/** В текущем спринте фиксируем базовый дневной режим (light); тёмные токены и API сохранены. */
-export const DAY_ONLY_THEME = true;
-
-let theme: Theme = DAY_ONLY_THEME ? DEFAULT_THEME : readTheme(store());
-const subs = new Set<() => void>();
-const apply = () => {
+const applyDayTheme = (): void => {
   if (typeof document !== 'undefined') {
-    document.documentElement.dataset.theme = DAY_ONLY_THEME ? DEFAULT_THEME : theme;
+    document.documentElement.dataset.theme = DEFAULT_THEME;
   }
 };
-apply();
+applyDayTheme();
 
-export const getTheme = (): Theme => (DAY_ONLY_THEME ? DEFAULT_THEME : theme);
-export function setTheme(t: Theme): void {
-  theme = DAY_ONLY_THEME ? DEFAULT_THEME : t;
-  if (!DAY_ONLY_THEME) {
-    try { store()?.setItem(THEME_KEY, t); } catch { /* ничего */ }
-  }
-  apply();
-  subs.forEach((s) => s());
+export const getTheme = (): Theme => DEFAULT_THEME;
+export function setTheme(_t?: string): void {
+  applyDayTheme();
 }
-export const useTheme = (): Theme => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, getTheme);
+export const useTheme = (): Theme => DEFAULT_THEME;

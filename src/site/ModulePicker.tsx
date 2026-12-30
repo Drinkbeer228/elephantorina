@@ -109,6 +109,7 @@ export const ModulePicker = memo(function ModulePicker({
   overlays,
   langManifest,
   isJumping = false,
+  dueCount = 0,
   onClose,
   onSelectUnit,
 }: {
@@ -118,10 +119,11 @@ export const ModulePicker = memo(function ModulePicker({
   overlays: Readonly<Record<string, CourseOverlay | null>>;
   langManifest: LangManifest | null;
   isJumping?: boolean;
+  dueCount?: number;
   onClose: () => void;
   onSelectUnit: (courseSlug: string, unitId: string) => void;
 }) {
-  const { t, lang } = useT();
+  const { t, tp, lang } = useT();
   const progress = useProgress();
   const [selectedSlug, setSelectedSlug] = useState<string>(() =>
     courses.some((c) => c.slug === currentCourseSlug) ? currentCourseSlug : (courses[0]?.slug ?? ''),
@@ -487,6 +489,25 @@ export const ModulePicker = memo(function ModulePicker({
               })}
             </div>
           </div>
+          <a
+            className={`mpick-review-row${dueCount > 0 ? ' has-due' : ''}`}
+            href={href.review}
+            data-testid="mpick-review-link"
+            aria-label={dueCount > 0 ? t('review.openAriaDue', { n: dueCount }) : t('review.openAria')}
+            onClick={() => {
+              onClose();
+            }}
+          >
+            <span className="mpick-review-label">{t('review.title')}</span>
+            <span className="mpick-review-right">
+              {dueCount > 0 && (
+                <span className="mpick-review-badge tabnum" data-testid="mpick-review-count">
+                  {tp('review.dueCount', dueCount)}
+                </span>
+              )}
+              <span className="mpick-review-chev" aria-hidden="true">→</span>
+            </span>
+          </a>
         </div>
       </div>
     </div>

@@ -1,12 +1,29 @@
-import { useMemo, useState } from 'react';
-import { loadChangelog, loadManifest, useAsync, type ChangelogEntry, type ChangelogType } from './data';
-import { useT, type Lang } from './i18n';
+import { useMemo, useRef, useState, type ChangeEvent } from 'react';
+import {
+  loadChangelog,
+  loadLangManifest,
+  loadManifest,
+  loadManifestCourses,
+  loadShown,
+  useAsync,
+  type ChangelogEntry,
+  type ChangelogType,
+} from './data';
+import { setLang, useT, type Key, type Lang } from './i18n';
+import { locCourseMeta } from './localize';
 import { href } from './logic';
 import { playUiSound, setSoundEnabled, useSoundEnabled } from './sound';
 import { setMotdDisabled, useMotdDisabled } from './motd';
-import { updateProgress } from './state';
+import {
+  buildBackupFilename,
+  serializeProgressBackup,
+  summarizeCourseProgress,
+  validateProgressBackup,
+  type BackupErrorReason,
+} from './progressBackup';
+import { updateProgress, useProgress } from './state';
 import { clearLegacyTrainerProgress } from './store';
-import { LangSwitch, Page } from './ui';
+import { LangSwitch, Page, Sheet } from './ui';
 
 const CHANGELOG_TYPE_KEYS: Record<ChangelogType, 'changelog.type.content' | 'changelog.type.feat' | 'changelog.type.fix' | 'changelog.type.design'> = {
   content: 'changelog.type.content',
@@ -20,6 +37,13 @@ const CHANGELOG_TAG_KEYS: Record<ChangelogType, 'changelog.tag.content' | 'chang
   feat: 'changelog.tag.feat',
   fix: 'changelog.tag.fix',
   design: 'changelog.tag.design',
+};
+
+const BACKUP_ERROR_KEYS: Record<BackupErrorReason, Key> = {
+  invalid_json: 'settings.backupErrJson',
+  invalid_format: 'settings.backupErrFormat',
+  unsupported_version: 'settings.backupErrVersion',
+  invalid_progress: 'settings.backupErrProgress',
 };
 
 interface ChangelogDayGroup {
@@ -89,12 +113,25 @@ const CHANGELOG_PREVIEW_COUNT = 8;
 
 export function Settings() {
   const { t, lang } = useT();
+  const progress = useProgress();
   const soundOn = useSoundEnabled();
   const motdDisabled = useMotdDisabled();
   const motdOn = !motdDisabled;
   const man = useAsync(loadManifest, []);
+  const mc = useAsync(loadManifestCourses, []);
+  const shown = useAsync(loadShown, []);
+  const langMan = useAsync(() => loadLangManifest(lang), [lang]);
   const changelog = useAsync(loadChangelog, []);
   const [showAllChangelog, setShowAllChangelog] = useState(false);
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+  const [backupNotice, setBackupNotice] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const progressSummary = useMemo(() => {
+    const courses = mc.state === 'ready' ? mc.value.courses : [];
+    const shownIds = shown.state === 'ready' ? shown.value : undefined;
+    return summarizeCourseProgress(courses, progress, shownIds);
+  }, [mc, progress, shown]);
 
   const sortedItems = useMemo(
     () => (changelog.state === 'ready' && changelog.value ? sortChangelogItems(changelog.value.items) : []),
@@ -106,12 +143,67 @@ export function Settings() {
   );
   const groupedItems = useMemo(() => groupChangelogByDate(visibleItems), [visibleItems]);
 
-  const reset = () => {
-    if (window.confirm(t('settings.resetConfirm'))) {
-      clearLegacyTrainerProgress();
-      updateProgress(() => ({ v: 1, lessons: {}, ex: {}, migrated: true, trainersMigrated: true }));
+  const handleExportJson = () => {
+    const now = new Date();
+    const json = serializeProgressBackup(
+      progress,
+      { lang, soundEnabled: soundOn, motdDisabled },
+      now,
+    );
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = buildBackupFilename(now);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setBackupNotice({ kind: 'ok', text: t('settings.backupExported') });
+  };
+
+  const handleImportFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const input = e.currentTarget;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const result = validateProgressBackup(text);
+      if (!result.ok) {
+        setBackupNotice({ kind: 'err', text: t(BACKUP_ERROR_KEYS[result.reason]) });
+        return;
+      }
+      updateProgress(() => result.progress);
+      if (result.prefs.soundEnabled !== undefined) {
+        setSoundEnabled(result.prefs.soundEnabled);
+      }
+      if (result.prefs.motdDisabled !== undefined) {
+        setMotdDisabled(result.prefs.motdDisabled);
+      }
+      if (result.prefs.lang) {
+        setLang(result.prefs.lang);
+      }
+      setBackupNotice({
+        kind: 'ok',
+        text: t('settings.backupImported', {
+          lessons: result.completedLessons,
+          ex: result.trackedExercises,
+        }),
+      });
+    } catch {
+      setBackupNotice({ kind: 'err', text: t('settings.backupErrJson') });
     }
   };
+
+  const confirmReset = () => {
+    clearLegacyTrainerProgress();
+    updateProgress(() => ({ v: 1, lessons: {}, ex: {}, migrated: true, trainersMigrated: true }));
+    setBackupNotice(null);
+    setConfirmResetOpen(false);
+  };
+
+  const lm = langMan.state === 'ready' ? langMan.value : null;
 
   return (
     <Page title={t('settings.title')} wide hideTitleOn="all">
@@ -180,6 +272,65 @@ export function Settings() {
             <InstallHelp />
           </section>
 
+          <section className="settings-card settings-progress-card" aria-labelledby="settings-progress-h" data-testid="settings-progress">
+            <h2 id="settings-progress-h">{t('settings.progress')}</h2>
+            {mc.state === 'ready' && progressSummary.courses.map((row) => {
+              const course = mc.value.courses.find((c) => c.slug === row.slug);
+              const meta = course ? locCourseMeta(course, lm) : { text: { title: row.slug }, translated: false };
+              return (
+                <div key={row.slug} className="settings-metarow" data-testid={`settings-course-prog-${row.slug}`}>
+                  <span {...(lang !== 'ru' && !meta.translated ? { lang: 'ru' } : {})}>{meta.text.title}</span>
+                  <span className="settings-prog-val tabnum">{row.done} / {row.total}</span>
+                </div>
+              );
+            })}
+            <a className="settings-linkrow" href={href.review} data-testid="settings-review-link">
+              <span>{t('settings.progressDue')}</span>
+              <span className="settings-due-right">
+                <span className={`settings-due-count tabnum${progressSummary.dueCount > 0 ? ' has-due' : ''}`}>
+                  {progressSummary.dueCount}
+                </span>
+                <span aria-hidden="true">›</span>
+              </span>
+            </a>
+            <div className="settings-backup-actions">
+              <button
+                type="button"
+                className="settings-backup-btn"
+                data-testid="settings-export-json"
+                onClick={handleExportJson}
+              >
+                {t('settings.progressExport')}
+              </button>
+              <button
+                type="button"
+                className="settings-backup-btn"
+                data-testid="settings-import-json"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                {t('settings.progressImport')}
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json,application/json"
+                className="sr-only"
+                aria-label={t('settings.progressImport')}
+                data-testid="settings-import-file"
+                onChange={handleImportFile}
+              />
+            </div>
+            {backupNotice && (
+              <p
+                className={`settings-backup-status is-${backupNotice.kind}`}
+                role={backupNotice.kind === 'err' ? 'alert' : 'status'}
+                data-testid="settings-backup-status"
+              >
+                {backupNotice.text}
+              </p>
+            )}
+          </section>
+
           <section className="settings-card" aria-labelledby="settings-app-h">
             <h2 id="settings-app-h">{t('settings.app')}</h2>
             <a className="settings-linkrow" href={href.about}>
@@ -199,7 +350,7 @@ export function Settings() {
               </div>
             )}
             <div className="settings-danger-row">
-              <button type="button" className="danger" onClick={reset}>{t('settings.reset')}</button>
+              <button type="button" className="danger" onClick={() => setConfirmResetOpen(true)}>{t('settings.reset')}</button>
             </div>
           </section>
         </div>
@@ -253,6 +404,19 @@ export function Settings() {
         </section>
       </div>
       </div>
+      {confirmResetOpen && (
+        <Sheet title={t('settings.reset')} onClose={() => setConfirmResetOpen(false)}>
+          <p className="sheet-confirm-text">{t('settings.resetConfirm')}</p>
+          <div className="sheet-confirm-actions">
+            <button type="button" className="btn alt" onClick={() => setConfirmResetOpen(false)}>
+              {t('settings.resetCancel')}
+            </button>
+            <button type="button" className="danger" onClick={confirmReset}>
+              {t('settings.resetConfirmBtn')}
+            </button>
+          </div>
+        </Sheet>
+      )}
     </Page>
   );
 }

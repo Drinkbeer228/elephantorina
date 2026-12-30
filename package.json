@@ -9,7 +9,6 @@
     "lint": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
     "test": "node scripts/run-tests.mjs",
-    "coverage": "tsx scripts/coverage.ts",
     "content:check": "tsx scripts/content/check.ts",
     "content:import": "tsx scripts/content/import.ts",
     "workshop:ingest": "tsx scripts/content/import.ts",
@@ -19,7 +18,6 @@
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.2.9",
-    "lottie-web": "^5.13.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },

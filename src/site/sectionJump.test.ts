@@ -13,7 +13,7 @@ import {
   JUMP_BANNER_CLEARANCE_PX,
 } from './sectionJump';
 import { emptyProgress } from './store';
-import { DAY_ONLY_THEME, getTheme, readTheme, setTheme } from './theme';
+import { getTheme, readTheme, setTheme } from './theme';
 
 function makeCourse(slug: string, unitDefs: Array<{ id: string; lessons: string[] }>): SiteCourse {
   return {
@@ -175,11 +175,19 @@ test('isJumpFrameReady не снимает оверлей, пока scrollY и S
   );
 });
 
-test('тема в этом спринте зафиксирована в базовом дневном режиме (light), но readTheme сохранён', () => {
-  assert.equal(DAY_ONLY_THEME, true);
+test('приложение всегда работает в дневной теме и безопасно игнорирует старые значения в localStorage', () => {
   assert.equal(getTheme(), 'light');
   setTheme('dark');
   assert.equal(getTheme(), 'light');
-  assert.equal(readTheme({ getItem: () => 'dark' }), 'dark');
+  assert.equal(readTheme({ getItem: () => 'dark' }), 'light');
+  assert.equal(readTheme({ getItem: () => 'auto' }), 'light');
   assert.equal(readTheme({ getItem: () => null }), 'light');
+  assert.equal(
+    readTheme({
+      getItem: () => {
+        throw new Error('storage unavailable');
+      },
+    }),
+    'light',
+  );
 });

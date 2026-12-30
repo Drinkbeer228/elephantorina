@@ -29,20 +29,6 @@ export function resolveNodePlaqueState(opts: { done: boolean; locked: boolean })
   return 'active';
 }
 
-/** Возвращает пару WebP + PNG-фолбэк для старых спрайтов (сохранено для совместимости тестов). */
-export function resolveNodePlaqueAssets(
-  biome: NodePlaqueBiome,
-  state: NodePlaqueState,
-  baseUrl = '/',
-): { webp: string; png: string } {
-  const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  const prefix = `${cleanBase}img/nodes/${biome}-plaque-${state}`;
-  return {
-    webp: `${prefix}.webp`,
-    png: `${prefix}.png`,
-  };
-}
-
 /**
  * Мягкое горизонтальное смещение для широких указателей, чтобы они сохраняли живой ритм тропы,
  * но гарантированно не выходили за края экрана на 390px и не перекрывали боковые пропсы.

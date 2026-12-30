@@ -26,6 +26,37 @@ test('ошибка попадает в повторение сразу, верн
   assert.deepEqual(dueForReview(p, day(4)), ['ex:a']);
 });
 
+test('внутриурочный повтор (isRetry=true) не затирает ошибку last:false и не повышает box до 1', () => {
+  let p = recordAnswer(emptyProgress(), 'ex:a', 'slonovedenie', false, T0);
+  assert.equal(p.ex['ex:a'].last, false);
+  assert.equal(p.ex['ex:a'].box, 0);
+  assert.equal(mistakeCount(p), 1);
+  assert.deepEqual(dueForReview(p, T0), ['ex:a']);
+
+  // Верный ответ на внутриурочном повторе не должен убирать задание из Лейтнера
+  p = recordAnswer(p, 'ex:a', 'slonovedenie', true, T0, true);
+  assert.equal(p.ex['ex:a'].last, false);
+  assert.equal(p.ex['ex:a'].box, 0);
+  assert.equal(p.ex['ex:a'].n, 2);
+  assert.equal(p.ex['ex:a'].ok, 1);
+  assert.equal(mistakeCount(p), 1);
+  assert.deepEqual(dueForReview(p, T0), ['ex:a']);
+
+  // Повторная ошибка на внутриурочном повторе также оставляет last:false и box:0
+  p = recordAnswer(p, 'ex:a', 'slonovedenie', false, T0, true);
+  assert.equal(p.ex['ex:a'].last, false);
+  assert.equal(p.ex['ex:a'].box, 0);
+  assert.equal(mistakeCount(p), 1);
+
+  // Обычный верный ответ в следующем сеансе уже переводит задание в коробку 1
+  p = recordAnswer(p, 'ex:a', 'slonovedenie', true, day(1), false);
+  assert.equal(p.ex['ex:a'].last, true);
+  assert.equal(p.ex['ex:a'].box, 1);
+  assert.equal(mistakeCount(p), 0);
+  assert.deepEqual(dueForReview(p, day(1)), []);
+  assert.deepEqual(dueForReview(p, day(2)), ['ex:a']);
+});
+
 test('ошибка сбрасывает коробку; пройденный урок помнится вместе с лучшим результатом', () => {
   let p = recordAnswer(recordAnswer(emptyProgress(), 'ex:a', 'c', true, T0), 'ex:a', 'c', false, day(1));
   assert.equal(p.ex['ex:a'].box, 0);

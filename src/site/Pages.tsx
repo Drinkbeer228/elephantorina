@@ -1,6 +1,6 @@
 import { ArticleBody, resolveArticleLang } from './article';
-import { LottieScene } from './LottieScene';
-import { useEffect, useMemo, useState } from 'react';
+import { Mascot } from './icons';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { GlossaryEntry, SiteSource } from '../content-model/siteData';
 import {
   buildArticleCourseIndex,
@@ -17,34 +17,21 @@ import {
   loadCourseOverlays,
   loadEnArticleIndex,
   loadGlossary,
-  loadIdMap,
   loadLangGlossary,
   loadLangManifest,
   loadManifest,
   loadManifestCourses,
   useAsync,
 } from './data';
-import { useT } from './i18n';
+import { translate, useT } from './i18n';
 import { href } from './logic';
 import { locCourseMeta, locUnitTitle, stripStagePrefix } from './localize';
-import { groupLibraryArticles, resolveLibraryDisciplineKey } from './libraryModel';
-import { getProgress, updateProgress } from './state';
-import { LEGACY_PROGRESS_KEY, migrateLegacy } from './store';
+import { filterLibraryGroupsByQuery, groupLibraryArticles, resolveLibraryDisciplineKey } from './libraryModel';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink } from './ui';
-import { ReviewBlock } from './ReviewBlock';
-export { ReviewBlock };
 
-/** Один раз переносит результаты старого приложения, если они есть в этом браузере. */
-export function useLegacyMigration() {
-  useEffect(() => {
-    const p = getProgress();
-    if (p.migrated) return;
-    let raw: string | null = null;
-    try { raw = localStorage.getItem(LEGACY_PROGRESS_KEY); } catch { /* недоступно */ }
-    if (!raw) { updateProgress((x) => ({ ...x, migrated: true })); return; }
-    loadIdMap().then((m) => updateProgress((x) => migrateLegacy(x, raw, m.map, m.course).progress)).catch(() => undefined);
-  }, []);
-}
+const LazyReviewBlock = lazy(() =>
+  import('./ReviewBlock').then((m) => ({ default: m.ReviewBlock })),
+);
 
 /** Статьи библиотеки по курсам: все подготовленные статьи открыты сразу. */
 export function Library({ source, all }: { source?: string; all?: boolean }) {
@@ -56,9 +43,11 @@ function Articles() {
   const man = useAsync(loadManifest, []);
   const mc = useAsync(loadManifestCourses, []);
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
+  const enMan = useAsync(() => loadLangManifest('en'), []);
   const en = useAsync(() => loadArticleTitles(lang), [lang]);
   const enIdx = useAsync(loadEnArticleIndex, []);
   const [roleFilter, setRoleFilter] = useState<LibraryRoleFilter>('all');
+  const [query, setQuery] = useState('');
 
   const courseIndex = useMemo(
     () => (mc.state === 'ready' ? buildArticleCourseIndex(mc.value.manifest.sources, mc.value.courses) : null),
@@ -75,7 +64,27 @@ function Articles() {
   };
   const { all, groups } = groupLibraryArticles(m, en.state === 'ready' ? en.value : {});
   const roleCounts = courseIndex ? countLibraryArticleRoles(all, courseIndex) : null;
-  const visibleGroups = courseIndex ? filterLibraryGroupsByRole(groups, courseIndex, roleFilter) : groups;
+  const roleGroups = courseIndex ? filterLibraryGroupsByRole(groups, courseIndex, roleFilter) : groups;
+  const groupLabels: Record<string, string[]> = {};
+  for (const g of groups) {
+    const labels: string[] = [g.slug];
+    if (g.kind === 'course') {
+      const c = m.courses.find((x) => x.slug === g.slug);
+      if (c) {
+        labels.push(c.title);
+        const enCourseTitle = enMan.state === 'ready' ? enMan.value?.courses?.[c.id]?.text.title : undefined;
+        if (enCourseTitle) labels.push(enCourseTitle);
+      }
+    } else {
+      const discKey = resolveLibraryDisciplineKey(g.slug);
+      if (discKey) {
+        labels.push(translate('ru', discKey), translate('en', discKey));
+      }
+    }
+    groupLabels[g.slug] = labels;
+  }
+  const hasQuery = query.trim().length > 0;
+  const visibleGroups = filterLibraryGroupsByQuery(roleGroups, query, { enTitles, groupLabels });
   const filterOptions: readonly { id: LibraryRoleFilter; label: string; count: number }[] = roleCounts
     ? [
         { id: 'all', label: t('lib.filterAll'), count: roleCounts.all },
@@ -91,6 +100,28 @@ function Articles() {
           <span className="archive-head-title">{t('lib.title')}</span>
         </header>
         <LibTabs active="articles" />
+        <div className="lib-search-wrap">
+          <input
+            className="search lib-search-input"
+            type="search"
+            placeholder={t('lib.searchArticles')}
+            aria-label={t('lib.searchArticles')}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            data-testid="lib-article-search"
+          />
+          {query.length > 0 && (
+            <button
+              type="button"
+              className="lib-search-clear"
+              onClick={() => setQuery('')}
+              aria-label={t('lib.searchClear')}
+              data-testid="lib-article-search-clear"
+            >
+              ×
+            </button>
+          )}
+        </div>
         {filterOptions.length > 0 && (
           <div className="lib-role-filter" role="group" aria-label={t('lib.filterAria')} data-testid="lib-role-filter">
             {filterOptions.map((opt) => (
@@ -108,56 +139,62 @@ function Articles() {
             ))}
           </div>
         )}
-        {visibleGroups.map((g) => {
-          const discKey = g.kind === 'discipline' ? resolveLibraryDisciplineKey(g.slug) : null;
-          const cm = g.kind === 'course' ? meta(g.slug) : null;
-          const title = cm ? cm.text.title : discKey ? t(discKey) : g.slug;
-          const ru = g.kind === 'course' && lang !== 'ru' && !cm?.translated;
-          const groupCourse = g.kind === 'course' ? m.courses.find((x) => x.slug === g.slug) : undefined;
-          const groupBiome =
-            g.kind === 'course'
-              ? groupCourse?.biome === 'jungle' || g.slug === 'veterinary'
-                ? 'jungle'
-                : groupCourse?.biome === 'savanna' || g.slug === 'slonovedenie'
-                  ? 'savanna'
-                  : undefined
-              : undefined;
-          return (
-            <details
-              key={`${g.slug}:${roleFilter}`}
-              className="libgroup"
-              data-lib-group={g.slug}
-              data-lib-kind={g.kind}
-              data-lib-biome={groupBiome}
-              open={roleFilter === 'standalone' ? true : undefined}
-            >
-              <summary><span {...(ru ? { lang: 'ru' } : {})}>{title}</span><span className="libgroup-count tabnum">{g.list.length}</span></summary>
-              {g.list.map((a) => {
-                const role = courseIndex ? resolveArticleRole(a.id, courseIndex) : null;
-                const hasEn = Boolean(enTitles[a.id]);
-                return (
-                  <a key={a.id} className="libitem" href={href.book(a.id)} data-article-role={role ?? undefined}>
-                    <span className="libitem-main">
-                      <span className="libitem-title" lang={a.titleLang}>{a.title}</span>
-                      <span className="libitem-meta">
-                        {role && (
-                          <span className={`libitem-role is-${role}`}>
-                            {role === 'course' ? t('lib.roleCourse') : t('lib.roleStandalone')}
+        {hasQuery && visibleGroups.length === 0 ? (
+          <div className="lib-empty" role="status" data-testid="lib-article-empty">
+            {t('lib.searchEmpty')}
+          </div>
+        ) : (
+          visibleGroups.map((g) => {
+            const discKey = g.kind === 'discipline' ? resolveLibraryDisciplineKey(g.slug) : null;
+            const cm = g.kind === 'course' ? meta(g.slug) : null;
+            const title = cm ? cm.text.title : discKey ? t(discKey) : g.slug;
+            const ru = g.kind === 'course' && lang !== 'ru' && !cm?.translated;
+            const groupCourse = g.kind === 'course' ? m.courses.find((x) => x.slug === g.slug) : undefined;
+            const groupBiome =
+              g.kind === 'course'
+                ? groupCourse?.biome === 'jungle' || g.slug === 'veterinary'
+                  ? 'jungle'
+                  : groupCourse?.biome === 'savanna' || g.slug === 'slonovedenie'
+                    ? 'savanna'
+                    : undefined
+                : undefined;
+            return (
+              <details
+                key={`${g.slug}:${roleFilter}:${hasQuery ? 'q' : 'idle'}`}
+                className="libgroup"
+                data-lib-group={g.slug}
+                data-lib-kind={g.kind}
+                data-lib-biome={groupBiome}
+                open={hasQuery || roleFilter === 'standalone' ? true : undefined}
+              >
+                <summary><span {...(ru ? { lang: 'ru' } : {})}>{title}</span><span className="libgroup-count tabnum">{g.list.length}</span></summary>
+                {g.list.map((a) => {
+                  const role = courseIndex ? resolveArticleRole(a.id, courseIndex) : null;
+                  const hasEn = Boolean(enTitles[a.id]);
+                  return (
+                    <a key={a.id} className="libitem" href={href.book(a.id)} data-article-role={role ?? undefined}>
+                      <span className="libitem-main">
+                        <span className="libitem-title" lang={a.titleLang}>{a.title}</span>
+                        <span className="libitem-meta">
+                          {role && (
+                            <span className={`libitem-role is-${role}`}>
+                              {role === 'course' ? t('lib.roleCourse') : t('lib.roleStandalone')}
+                            </span>
+                          )}
+                          {role && <span className="libitem-sep" aria-hidden="true">·</span>}
+                          <span className="libitem-lang" data-lang-badge={hasEn ? 'ru-en' : 'ru'}>
+                            {hasEn ? t('guide.langRuEn') : t('guide.langRu')}
                           </span>
-                        )}
-                        {role && <span className="libitem-sep" aria-hidden="true">·</span>}
-                        <span className="libitem-lang" data-lang-badge={hasEn ? 'ru-en' : 'ru'}>
-                          {hasEn ? t('guide.langRuEn') : t('guide.langRu')}
                         </span>
                       </span>
-                    </span>
-                    <span className="libitem-chev" aria-hidden="true">→</span>
-                  </a>
-                );
-              })}
-            </details>
-          );
-        })}
+                      <span className="libitem-chev" aria-hidden="true">→</span>
+                    </a>
+                  );
+                })}
+              </details>
+            );
+          })
+        )}
         <p className="center archive-foot-link"><a className="small" href={href.allSources}>{t('lib.allSources', { n: m.sources.length })}</a></p>
       </div>
     </Page>
@@ -191,7 +228,7 @@ function AllSources({ source }: { source?: string }) {
     <Page title={t('lib.sourcesTitle')} back={back}>
       <input className="search" type="search" placeholder={t('lib.search')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('lib.search')} />
       <p className="small mut">{t('lib.shown', { n: visible.length })}</p>
-      {visible.length === 0 && <div className="state"><LottieScene src="anim/thinking.json" size={220} />{t('lib.none')}</div>}
+      {visible.length === 0 && <div className="state"><Mascot pose="thinking" size={118} anim="enter" />{t('lib.none')}</div>}
       <div className="cards-grid">{visible.map(card)}</div>
     </Page>
   );
@@ -391,7 +428,9 @@ export function ReviewPage() {
   const { t } = useT();
   return (
     <Page title={t('review.title')} back={{ to: href.home, label: t('tab.path') }} wide>
-      <ReviewBlock />
+      <Suspense fallback={<Loading />}>
+        <LazyReviewBlock />
+      </Suspense>
     </Page>
   );
 }

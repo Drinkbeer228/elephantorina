@@ -162,8 +162,6 @@ export const href = {
   book: (id: string) => `#/library/book/${id}`,
   review: '#/review',
   reviewSession: '#/review/session',
-  quests: '#/quests',
-  league: '#/league',
   about: '#/about',
   demoSort: '#/demo/sort',
 };

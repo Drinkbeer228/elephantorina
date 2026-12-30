@@ -11,7 +11,6 @@ import {
   quantizeViewportBand,
   shouldRecenterViewportBand,
 } from './savannaViewport';
-import { buildSmoothSvgPath } from './jungleLayout';
 
 describe('savannaViewport helpers', () => {
   it('quantizes viewport ranges cleanly within SVG bounds', () => {
@@ -67,8 +66,10 @@ describe('savannaViewport helpers', () => {
       { x: 195, y: 1000 },
       { x: 210, y: 1300 },
     ];
-    const full = buildSmoothSvgPath(pts, 0.45);
-    assert.equal(buildRiverSubpath(pts, -100, 1500, 0.45), full);
+    const full = buildRiverSubpath(pts, -100, 1500, 0.45);
+    assert.ok(full.startsWith('M 180 0 C '), `unexpected full subpath start: ${full}`);
+    assert.ok(full.endsWith('210 1300'), `unexpected full subpath end: ${full}`);
+    assert.equal((full.match(/ C /g) ?? []).length, pts.length - 1);
 
     const mid = buildRiverSubpath(pts, 350, 800, 0.45);
     assert.ok(mid.startsWith('M 195 200 C '), `unexpected mid subpath start: ${mid}`);

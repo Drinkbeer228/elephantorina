@@ -8,6 +8,7 @@ import {
   type BiomeBlockSpec,
   type PropAvoidRect,
 } from './biomeBlock';
+import { BiomeAtmosphere } from './BiomeAtmosphere';
 import { BiomeBlockBackdrop } from './BiomeBlockBackdrop';
 import {
   BiomeNodePlaque,
@@ -74,7 +75,7 @@ export interface BiomeBlockViewProps {
 /**
  * Автономный mobile-first экран одного блока-главы («биома»).
  * - Сохраняет DOM-контракт `.jungle-scene` → `section.unit` → `.path` → `.nodebox` / `.pop`
- *   для `src/site/path-popover-fix.css`, текущих токенов, `DAY_ONLY_THEME = true`, `tapFeedback` и i18n.
+ *   для `src/site/path-popover-fix.css`, текущих дневных токенов, `tapFeedback` и i18n.
  * - Рендерит широкие 3-состоянные таблички (`locked` / `active` / `completed`) для биомов саванны и джунглей.
  * - Обновляет фиксированный `propPool` через `rAF` + CSS `transform` без пересоздания DOM.
  * - При размонтировании полностью выгружает Web Audio, rAF, подписки и ResizeObserver.
@@ -464,6 +465,13 @@ export const BiomeBlockView = memo(function BiomeBlockView({
         viewportWidth={layout.viewportWidth}
         slotRefs={slotRefs}
       />
+      {(isSavanna || isJungle) && (
+        <BiomeAtmosphere
+          biome={isSavanna ? 'savanna' : 'jungle'}
+          isTransitioning={isTransitioning}
+          transitionRole={transitionRole}
+        />
+      )}
 
       {trailSegments.length > 0 && (() => {
         const safeRoadId = spec.id.replace(/[^a-zA-Z0-9_-]/g, '_');

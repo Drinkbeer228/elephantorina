@@ -1,16 +1,64 @@
-import { useEffect } from 'react';
-import { About, Glossary, ArticlePage, Library, ReviewPage, useLegacyMigration } from './Pages';
+import { lazy, Suspense, useEffect } from 'react';
 import { PathPage } from './Path';
-import { GuidebookPage } from './GuidebookPage';
-import { Settings } from './SettingsPage';
-import { LessonPage, ReviewSession, SortDemoLessonPage } from './LessonPage';
 import { IconLibrary, IconPath, IconSettings } from './icons';
 import { useT, type Key } from './i18n';
 import { href, legacySearchToHash, type Route } from './logic';
-import { useRoute } from './state';
+import { getProgress, updateProgress, useRoute } from './state';
+import { LEGACY_PROGRESS_KEY, migrateLegacy } from './store';
 import { Loading, SheetThemeContext } from './ui';
-import { loadManifest, useAsync } from './data';
+import { loadIdMap, loadManifest, useAsync } from './data';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
+
+const GuidebookPage = lazy(() =>
+  import('./GuidebookPage').then((m) => ({ default: m.GuidebookPage })),
+);
+const Settings = lazy(() =>
+  import('./SettingsPage').then((m) => ({ default: m.Settings })),
+);
+const LessonPage = lazy(() =>
+  import('./LessonPage').then((m) => ({ default: m.LessonPage })),
+);
+const ReviewSession = lazy(() =>
+  import('./LessonPage').then((m) => ({ default: m.ReviewSession })),
+);
+const SortDemoLessonPage = lazy(() =>
+  import('./LessonPage').then((m) => ({ default: m.SortDemoLessonPage })),
+);
+const Library = lazy(() =>
+  import('./Pages').then((m) => ({ default: m.Library })),
+);
+const ArticlePage = lazy(() =>
+  import('./Pages').then((m) => ({ default: m.ArticlePage })),
+);
+const Glossary = lazy(() =>
+  import('./Pages').then((m) => ({ default: m.Glossary })),
+);
+const About = lazy(() =>
+  import('./Pages').then((m) => ({ default: m.About })),
+);
+const ReviewPage = lazy(() =>
+  import('./Pages').then((m) => ({ default: m.ReviewPage })),
+);
+
+/** Один раз переносит результаты старого приложения, если они есть в этом браузере. */
+function useLegacyMigration() {
+  useEffect(() => {
+    const p = getProgress();
+    if (p.migrated) return;
+    let raw: string | null = null;
+    try { raw = localStorage.getItem(LEGACY_PROGRESS_KEY); } catch { /* недоступно */ }
+    if (!raw) { updateProgress((x) => ({ ...x, migrated: true })); return; }
+    loadIdMap().then((m) => updateProgress((x) => migrateLegacy(x, raw, m.map, m.course).progress)).catch(() => undefined);
+  }, []);
+}
+
+function RouteFallback({ what }: { what?: 'lesson' | 'book' }) {
+  return (
+    <main className="page min-h-[60vh] bg-[#F5EFE2]">
+      <Loading what={what} />
+    </main>
+  );
+}
 
 function resolveLessonBiome(
   courseSlug: string | undefined,
@@ -107,7 +155,9 @@ export function Site() {
       <SheetThemeContext.Provider value="archive">
         <div className="lessonview" data-lesson-biome={lessonBiome}>
           <div className="page-fade" key={pageKey}>
-            <SceneErrorBoundary scope="page">{page}</SceneErrorBoundary>
+            <SceneErrorBoundary scope="page">
+              <Suspense fallback={<RouteFallback what="lesson" />}>{page}</Suspense>
+            </SceneErrorBoundary>
           </div>
         </div>
       </SheetThemeContext.Provider>
@@ -131,7 +181,9 @@ export function Site() {
       <div className="main">
         <div className={`content${isPath ? ' path-flush' : ''}`}>
           <div className="page-fade" key={pageKey}>
-            <SceneErrorBoundary scope="page">{page}</SceneErrorBoundary>
+            <SceneErrorBoundary scope="page">
+              <Suspense fallback={<RouteFallback />}>{page}</Suspense>
+            </SceneErrorBoundary>
           </div>
         </div>
       </div>

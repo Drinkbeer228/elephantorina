@@ -292,7 +292,7 @@ function GuidebookUnitContent({
                                       <div className="cardpics">
                                         {card.images.map((pic) => (
                                           <figure key={pic.file}>
-                                            <img src={`${import.meta.env.BASE_URL}${pic.file}`} alt={pic.caption} width={800} height={597} />
+                                            <img src={`${import.meta.env.BASE_URL}${pic.file}`} alt={pic.caption} loading="lazy" decoding="async" />
                                             <figcaption>{pic.caption}</figcaption>
                                           </figure>
                                         ))}
