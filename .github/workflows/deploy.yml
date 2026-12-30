@@ -32,11 +32,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint and typecheck
-        run: npm run lint
-
       - name: Generate site content
         run: npm run content:site
+
+      - name: Lint and typecheck
+        run: npm run lint
 
       - name: Run tests
         run: npm test
