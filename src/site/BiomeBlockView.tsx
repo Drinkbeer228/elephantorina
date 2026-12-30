@@ -66,6 +66,9 @@ export interface BiomeBlockViewProps {
   currentLessonId: string | undefined;
   sprouting: Map<string, NodeSproutPlan>;
   onBeforeExitToUnit?: (targetUnitId: string) => void;
+  onNavigateToUnit?: (targetCourseSlug: string, targetUnitId: string) => void;
+  transitionRole?: 'incoming' | 'outgoing';
+  isTransitioning?: boolean;
 }
 
 /**
@@ -88,6 +91,9 @@ export const BiomeBlockView = memo(function BiomeBlockView({
   currentLessonId,
   sprouting,
   onBeforeExitToUnit,
+  onNavigateToUnit,
+  transitionRole,
+  isTransitioning = false,
 }: BiomeBlockViewProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const slotRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -217,7 +223,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
       ro?.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [spec.nodes, lang, overlays]);
+  }, [spec.nodes, lang, overlays, transitionRole]);
 
   // Фиксированный пул фоновых объектов: обновление позиций исключительно через rAF + CSS transform.
   useEffect(() => {
@@ -292,7 +298,8 @@ export const BiomeBlockView = memo(function BiomeBlockView({
     syncVisibility();
 
     const onFirstInteraction = (e: Event) => {
-      // Не запускаем новый AudioContext на тапе по кнопке выхода в следующий раздел.
+      // Не запускаем новый AudioContext на тапе по кнопке выхода или во время съезда камеры.
+      if (isTransitioning || transitionRole) return;
       const target = e.target as Element | null;
       if (target?.closest?.('[data-testid="biome-block-next"]')) return;
       controller.start();
@@ -316,7 +323,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
         ambientRef.current = null;
       }
     };
-  }, [spec.id, spec.ambientAudio]);
+  }, [spec.id, spec.ambientAudio, isTransitioning, transitionRole]);
 
   useEffect(() => {
     ambientRef.current?.setEnabled(soundEnabled);
@@ -446,6 +453,8 @@ export const BiomeBlockView = memo(function BiomeBlockView({
       data-plaque-nodes={plaqueBiome ? '1' : undefined}
       data-short-block={isShortBlock ? '1' : undefined}
       data-testid="biome-block-view"
+      data-transition-role={transitionRole}
+      aria-hidden={transitionRole === 'outgoing' ? true : undefined}
       style={{ display: 'flex', flexDirection: 'column' }}
     >
       <BiomeBlockBackdrop
@@ -654,7 +663,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
       >
         <div
           className={`path${plaqueBiome ? ' is-plaque-path' : ''}`}
-          style={isShortBlock ? (plaqueBiome ? { gap: 38 } : { gap: 76, paddingTop: 132 }) : undefined}
+          style={isShortBlock ? (plaqueBiome ? { gap: 48 } : { gap: 76, paddingTop: 132 }) : undefined}
         >
           {spec.nodes.map((n, i) => {
             const off =
@@ -785,6 +794,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
                       title={title}
                       indexInUnit={n.indexInUnit}
                       isCurrent={isCur}
+                      side={off >= 0 ? 'right' : 'left'}
                     />
                   ) : n.done ? (
                     <IconCheck />
@@ -837,8 +847,24 @@ export const BiomeBlockView = memo(function BiomeBlockView({
             href={nextUnitLabel.href}
             data-testid="biome-block-next"
             data-next-biome={spec.biome.kind}
-            onClick={() => {
+            onClick={(e) => {
+              if (isTransitioning || transitionRole) {
+                e.preventDefault();
+                return;
+              }
               if (spec.nextTarget) {
+                if (
+                  onNavigateToUnit &&
+                  !e.metaKey &&
+                  !e.ctrlKey &&
+                  !e.shiftKey &&
+                  !e.altKey &&
+                  e.button === 0
+                ) {
+                  e.preventDefault();
+                  onNavigateToUnit(spec.nextTarget.courseSlug, spec.nextTarget.unitId);
+                  return;
+                }
                 onBeforeExitToUnit?.(spec.nextTarget.unitId);
               }
             }}
