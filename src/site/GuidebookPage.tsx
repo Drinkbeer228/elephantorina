@@ -430,8 +430,8 @@ export function GuidebookPage({ courseSlug, unitId }: { courseSlug: string; unit
   const enIdx = useAsync(loadEnArticleIndex, []);
 
   if (c.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
-  if (c.state === 'error') return <Page><ErrorBox message={c.message} /></Page>;
-  if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
+  if (c.state === 'error') return <Page><ErrorBox message={c.message} offline={c.offline} onRetry={c.retry} /></Page>;
+  if (man.state === 'error') return <Page><ErrorBox message={man.message} offline={man.offline} onRetry={man.retry} /></Page>;
 
   const course = c.value;
   const ov = ovr.state === 'ready' ? ovr.value : null;

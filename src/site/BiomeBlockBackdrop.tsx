@@ -91,6 +91,11 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
     return computeJungleCorridorBands(height);
   }, [isJungle, isCompactWidth, height]);
 
+  const disabledPropKinds = useMemo(
+    () => (spec.propPool.disabledKinds?.length ? new Set(spec.propPool.disabledKinds) : null),
+    [spec.propPool.disabledKinds],
+  );
+
   return (
     <>
       {/* Десктопный дневной фон саванны (совместим с правилами site.css для >= 481px). */}
@@ -353,28 +358,33 @@ export const BiomeBlockBackdrop = memo(function BiomeBlockBackdrop({
           data-pool-size={spec.propPool.size}
           style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}
         >
-          {spec.propPool.kinds.map((kind, slotIndex) => (
-            <div
-              key={slotIndex}
-              ref={(el) => {
-                slotRefs.current[slotIndex] = el;
-              }}
-              data-prop-slot={slotIndex}
-              data-prop-kind={kind}
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                zIndex: isGroundLayerPropKind(kind) ? 0 : 1,
-                opacity: 0,
-                willChange: 'transform',
-                transform: 'translate3d(-9999px, -9999px, 0)',
-                pointerEvents: 'none',
-              }}
-            >
-              <PoolPropArtwork kind={kind} />
-            </div>
-          ))}
+          {spec.propPool.kinds.map((kind, slotIndex) => {
+            const isDisabled = Boolean(disabledPropKinds?.has(kind));
+            return (
+              <div
+                key={slotIndex}
+                ref={(el) => {
+                  slotRefs.current[slotIndex] = el;
+                }}
+                data-prop-slot={slotIndex}
+                data-prop-kind={kind}
+                data-prop-disabled={isDisabled ? '1' : undefined}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  display: isDisabled ? 'none' : undefined,
+                  zIndex: isGroundLayerPropKind(kind) ? 0 : 1,
+                  opacity: 0,
+                  willChange: isDisabled ? undefined : 'transform',
+                  transform: 'translate3d(-9999px, -9999px, 0)',
+                  pointerEvents: 'none',
+                }}
+              >
+                {isDisabled ? null : <PoolPropArtwork kind={kind} />}
+              </div>
+            );
+          })}
         </div>
       </div>
 

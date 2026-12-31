@@ -22,8 +22,10 @@ import {
   type BackupErrorReason,
 } from './progressBackup';
 import { updateProgress, useProgress } from './state';
-import { clearLegacyTrainerProgress } from './store';
+import { clearAllLegacyProgress, createResetProgress } from './store';
+import { clearPendingUnlocks } from './nodeUnlock';
 import { LangSwitch, Page, Sheet } from './ui';
+import { applyAppUpdate, checkForAppUpdate, usePwaStatus } from './pwa';
 
 const CHANGELOG_TYPE_KEYS: Record<ChangelogType, 'changelog.type.content' | 'changelog.type.feat' | 'changelog.type.fix' | 'changelog.type.design'> = {
   content: 'changelog.type.content',
@@ -117,6 +119,7 @@ export function Settings() {
   const soundOn = useSoundEnabled();
   const motdDisabled = useMotdDisabled();
   const motdOn = !motdDisabled;
+  const pwa = usePwaStatus();
   const man = useAsync(loadManifest, []);
   const mc = useAsync(loadManifestCourses, []);
   const shown = useAsync(loadShown, []);
@@ -197,8 +200,9 @@ export function Settings() {
   };
 
   const confirmReset = () => {
-    clearLegacyTrainerProgress();
-    updateProgress(() => ({ v: 1, lessons: {}, ex: {}, migrated: true, trainersMigrated: true }));
+    clearAllLegacyProgress();
+    clearPendingUnlocks();
+    updateProgress(() => createResetProgress());
     setBackupNotice(null);
     setConfirmResetOpen(false);
   };
@@ -347,6 +351,55 @@ export function Settings() {
               <div className="settings-metarow">
                 <span>{t('settings.buildLabel')}</span>
                 <span className="mut tabnum">{changelog.value.version.date} · {changelog.value.version.hash}</span>
+              </div>
+            )}
+            <div className="settings-metarow settings-offline-row" data-testid="settings-offline-row">
+              <span>{t('settings.offlineLabel')}</span>
+              <span className="settings-offline-val">
+                <span
+                  className={`settings-offline-dot${!pwa.online ? ' is-offline' : pwa.cacheState === 'ready' ? ' is-ready' : pwa.cacheState === 'update-ready' ? ' is-update' : pwa.cacheState === 'quota-error' ? ' is-warn' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>
+                  {!pwa.online
+                    ? t('settings.offlineActive')
+                    : pwa.cacheState === 'update-ready'
+                      ? t('settings.offlineUpdate')
+                      : pwa.cacheState === 'ready'
+                        ? t('settings.offlineReady')
+                        : pwa.cacheState === 'caching'
+                          ? t('settings.offlineCaching')
+                          : pwa.cacheState === 'quota-error'
+                            ? t('settings.offlineQuota')
+                            : pwa.cacheState === 'unsupported'
+                              ? t('settings.offlineUnsupported')
+                              : t('settings.offlineIdle')}
+                </span>
+              </span>
+            </div>
+            {pwa.online && pwa.cacheState === 'update-ready' && (
+              <div className="settings-offline-actions">
+                <button
+                  type="button"
+                  className="settings-backup-btn"
+                  onClick={() => void applyAppUpdate()}
+                  data-testid="settings-pwa-update-btn"
+                >
+                  {t('pwa.updateBtn')}
+                </button>
+              </div>
+            )}
+            {pwa.online && pwa.cacheState === 'ready' && (
+              <div className="settings-offline-actions">
+                <button
+                  type="button"
+                  className="settings-backup-btn"
+                  disabled={pwa.updateChecking}
+                  onClick={() => void checkForAppUpdate(true)}
+                  data-testid="settings-pwa-check-btn"
+                >
+                  {pwa.updateChecking ? t('settings.offlineChecking') : t('settings.offlineCheckBtn')}
+                </button>
               </div>
             )}
             <div className="settings-danger-row">

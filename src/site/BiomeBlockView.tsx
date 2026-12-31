@@ -26,7 +26,7 @@ import { href } from './logic';
 import { SPROUT_DUST_PARTICLES, type NodeSproutPlan } from './nodeUnlock';
 import { PathCharacter } from './PathCharacters';
 import { planPathCast } from './pathCast';
-import { useSoundEnabled } from './sound';
+import { isSharedAudioUnlocked, useSoundEnabled } from './sound';
 import type { Progress as P } from './store';
 import type { UnifiedUnitEntry } from './unifiedPath';
 
@@ -100,6 +100,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
   const slotRefs = useRef<Array<HTMLDivElement | null>>([]);
   const nodeBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const ambientRef = useRef<BiomeAmbientController | null>(null);
+  const transitionBlockedRef = useRef(Boolean(isTransitioning || transitionRole));
   const soundEnabled = useSoundEnabled();
 
   const isSavanna = spec.biome.kind === 'savanna';
@@ -288,10 +289,37 @@ export const BiomeBlockView = memo(function BiomeBlockView({
     };
   }, [spec.propPool, layout.width, layout.height, layout.viewportWidth]);
 
+  const ambientProfile = spec.ambientAudio.profile;
+  const ambientGain = spec.ambientAudio.gain;
+  const ambientUnlockOnFirstTap = spec.ambientAudio.unlockOnFirstTap;
+
+  // Синхронизируем флаг перехода без пересоздания аудиоконтроллера.
+  useEffect(() => {
+    const blocked = Boolean(isTransitioning || transitionRole);
+    transitionBlockedRef.current = blocked;
+    if (!blocked && ambientRef.current && isSharedAudioUnlocked() && !document.hidden) {
+      ambientRef.current.start();
+    }
+  }, [isTransitioning, transitionRole]);
+
   // Автономная аудио-атмосфера блока с полной выгрузкой при уходе в урок или другой раздел.
   useEffect(() => {
-    const controller = createBiomeAmbientController(spec.ambientAudio);
+    const controller = createBiomeAmbientController({
+      profile: ambientProfile,
+      gain: ambientGain,
+      unlockOnFirstTap: ambientUnlockOnFirstTap,
+    });
     ambientRef.current = controller;
+
+    const wrap = wrapRef.current;
+    let listenersAttached = false;
+
+    const detachUnlockListeners = () => {
+      if (!listenersAttached) return;
+      listenersAttached = false;
+      wrap?.removeEventListener('pointerdown', onFirstInteraction, true);
+      wrap?.removeEventListener('keydown', onFirstInteraction, true);
+    };
 
     const syncVisibility = () => {
       controller.setPaused(Boolean(document.hidden));
@@ -299,32 +327,40 @@ export const BiomeBlockView = memo(function BiomeBlockView({
     syncVisibility();
 
     const onFirstInteraction = (e: Event) => {
-      // Не запускаем новый AudioContext на тапе по кнопке выхода или во время съезда камеры.
-      if (isTransitioning || transitionRole) return;
+      // Не запускаем AudioContext на тапе по кнопке выхода или во время съезда камеры.
+      if (transitionBlockedRef.current) return;
       const target = e.target as Element | null;
       if (target?.closest?.('[data-testid="biome-block-next"]')) return;
       controller.start();
+      if (controller.getState().unlocked) {
+        detachUnlockListeners();
+      }
     };
 
-    const wrap = wrapRef.current;
-    if (spec.ambientAudio.unlockOnFirstTap && wrap) {
-      wrap.addEventListener('pointerdown', onFirstInteraction, { passive: true, capture: true });
-      wrap.addEventListener('keydown', onFirstInteraction, { passive: true, capture: true });
-    } else if (!spec.ambientAudio.unlockOnFirstTap) {
+    if (ambientUnlockOnFirstTap && wrap) {
+      if (!transitionBlockedRef.current && isSharedAudioUnlocked() && !document.hidden) {
+        controller.start();
+      } else {
+        wrap.addEventListener('pointerdown', onFirstInteraction, { passive: true, capture: true });
+        wrap.addEventListener('keydown', onFirstInteraction, { passive: true, capture: true });
+        listenersAttached = true;
+      }
+    } else if (!ambientUnlockOnFirstTap) {
       controller.start();
     }
     document.addEventListener('visibilitychange', syncVisibility);
+    window.addEventListener('pageshow', syncVisibility);
 
     return () => {
-      wrap?.removeEventListener('pointerdown', onFirstInteraction, true);
-      wrap?.removeEventListener('keydown', onFirstInteraction, true);
+      detachUnlockListeners();
       document.removeEventListener('visibilitychange', syncVisibility);
+      window.removeEventListener('pageshow', syncVisibility);
       controller.dispose();
       if (ambientRef.current === controller) {
         ambientRef.current = null;
       }
     };
-  }, [spec.id, spec.ambientAudio, isTransitioning, transitionRole]);
+  }, [spec.id, ambientProfile, ambientGain, ambientUnlockOnFirstTap]);
 
   useEffect(() => {
     ambientRef.current?.setEnabled(soundEnabled);
@@ -855,6 +891,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
             href={nextUnitLabel.href}
             data-testid="biome-block-next"
             data-next-biome={spec.biome.kind}
+            data-no-ui-sound="1"
             onClick={(e) => {
               if (isTransitioning || transitionRole) {
                 e.preventDefault();

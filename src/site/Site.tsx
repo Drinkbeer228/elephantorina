@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { PathPage } from './Path';
 import { IconLibrary, IconPath, IconSettings } from './icons';
 import { useT, type Key } from './i18n';
@@ -8,35 +8,37 @@ import { LEGACY_PROGRESS_KEY, migrateLegacy } from './store';
 import { Loading, SheetThemeContext } from './ui';
 import { loadIdMap, loadManifest, useAsync } from './data';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
+import { NetworkStatusBar } from './NetworkStatusBar';
+import { lazyRetry } from './lazyRetry';
 
-const GuidebookPage = lazy(() =>
+const GuidebookPage = lazyRetry(() =>
   import('./GuidebookPage').then((m) => ({ default: m.GuidebookPage })),
 );
-const Settings = lazy(() =>
+const Settings = lazyRetry(() =>
   import('./SettingsPage').then((m) => ({ default: m.Settings })),
 );
-const LessonPage = lazy(() =>
+const LessonPage = lazyRetry(() =>
   import('./LessonPage').then((m) => ({ default: m.LessonPage })),
 );
-const ReviewSession = lazy(() =>
+const ReviewSession = lazyRetry(() =>
   import('./LessonPage').then((m) => ({ default: m.ReviewSession })),
 );
-const SortDemoLessonPage = lazy(() =>
+const SortDemoLessonPage = lazyRetry(() =>
   import('./LessonPage').then((m) => ({ default: m.SortDemoLessonPage })),
 );
-const Library = lazy(() =>
+const Library = lazyRetry(() =>
   import('./Pages').then((m) => ({ default: m.Library })),
 );
-const ArticlePage = lazy(() =>
+const ArticlePage = lazyRetry(() =>
   import('./Pages').then((m) => ({ default: m.ArticlePage })),
 );
-const Glossary = lazy(() =>
+const Glossary = lazyRetry(() =>
   import('./Pages').then((m) => ({ default: m.Glossary })),
 );
-const About = lazy(() =>
+const About = lazyRetry(() =>
   import('./Pages').then((m) => ({ default: m.About })),
 );
-const ReviewPage = lazy(() =>
+const ReviewPage = lazyRetry(() =>
   import('./Pages').then((m) => ({ default: m.ReviewPage })),
 );
 
@@ -48,7 +50,11 @@ function useLegacyMigration() {
     let raw: string | null = null;
     try { raw = localStorage.getItem(LEGACY_PROGRESS_KEY); } catch { /* недоступно */ }
     if (!raw) { updateProgress((x) => ({ ...x, migrated: true })); return; }
-    loadIdMap().then((m) => updateProgress((x) => migrateLegacy(x, raw, m.map, m.course).progress)).catch(() => undefined);
+    loadIdMap()
+      .then((m) =>
+        updateProgress((x) => (x.migrated ? x : migrateLegacy(x, raw, m.map, m.course).progress)),
+      )
+      .catch(() => undefined);
   }, []);
 }
 
@@ -159,6 +165,7 @@ export function Site() {
               <Suspense fallback={<RouteFallback what="lesson" />}>{page}</Suspense>
             </SceneErrorBoundary>
           </div>
+          <NetworkStatusBar inLesson />
         </div>
       </SheetThemeContext.Provider>
     );
@@ -210,6 +217,7 @@ export function Site() {
           <IconSettings size={24} /><span>{t('tab.settings')}</span>
         </a>
       </nav>
+      <NetworkStatusBar />
       </div>
     </SheetThemeContext.Provider>
   );

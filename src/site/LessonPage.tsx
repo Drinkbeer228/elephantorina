@@ -112,8 +112,8 @@ export function LessonPage({ courseSlug, lessonId }: { courseSlug: string; lesso
   const manifest = useAsync(loadManifest, []);
   const overlay = useAsync(() => loadLangCourse(lang, courseSlug), [lang, courseSlug]);
   if (course.state === 'loading' || manifest.state === 'loading' || overlay.state === 'loading') return <Page><Loading what="lesson" /></Page>;
-  if (course.state === 'error') return <Page><ErrorBox message={course.message} /></Page>;
-  if (manifest.state === 'error') return <Page><ErrorBox message={manifest.message} /></Page>;
+  if (course.state === 'error') return <Page><ErrorBox message={course.message} offline={course.offline} onRetry={course.retry} /></Page>;
+  if (manifest.state === 'error') return <Page><ErrorBox message={manifest.message} offline={manifest.offline} onRetry={manifest.retry} /></Page>;
   if (!course.value) return <NotFound slug={courseSlug} />;
   const isReview = lessonId.startsWith(REVIEW_PREFIX);
   const unit = isReview ? course.value.units.find((u) => `${REVIEW_PREFIX}${u.id}` === lessonId) : course.value.units.find((u) => u.lessons.some((l) => l.id === lessonId));
@@ -797,9 +797,9 @@ export function ReviewSession() {
     [slugs ? slugs.join('|') : null, lang],
   );
 
-  if (shown.state === 'error') return <Page><ErrorBox message={shown.message} /></Page>;
-  if (manifest.state === 'error') return <Page><ErrorBox message={manifest.message} /></Page>;
-  if (loaded.state === 'error') return <Page><ErrorBox message={loaded.message} /></Page>;
+  if (shown.state === 'error') return <Page><ErrorBox message={shown.message} offline={shown.offline} onRetry={shown.retry} /></Page>;
+  if (manifest.state === 'error') return <Page><ErrorBox message={manifest.message} offline={manifest.offline} onRetry={manifest.retry} /></Page>;
+  if (loaded.state === 'error') return <Page><ErrorBox message={loaded.message} offline={loaded.offline} onRetry={loaded.retry} /></Page>;
   if (shown.state === 'loading' || manifest.state === 'loading' || loaded.state === 'loading' || !loaded.value || !sessionIds) {
     return <Page><Loading what="lesson" /></Page>;
   }

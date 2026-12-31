@@ -106,6 +106,7 @@ export const PathBanner = memo(function PathBanner({
         <button
           type="button"
           className="banner-main"
+          data-no-ui-sound="1"
           onClick={onOpenPicker}
           aria-haspopup="dialog"
           aria-expanded={pickerOpen}

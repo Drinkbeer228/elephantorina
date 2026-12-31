@@ -486,7 +486,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
   if (bundle.state === 'loading' || (lang !== 'ru' && langData.state === 'loading' && !hasLoadedOnceRef.current)) {
     return <Page><Loading /></Page>;
   }
-  if (bundle.state === 'error') return <Page><ErrorBox message={bundle.message} /></Page>;
+  if (bundle.state === 'error') return <Page><ErrorBox message={bundle.message} offline={bundle.offline} onRetry={bundle.retry} /></Page>;
   if (!activeEntry || !activeBlock) return <Page><div className="state">{t('path.end')}</div></Page>;
 
   const activeOv = overlays[activeEntry.course.slug] ?? null;

@@ -28,9 +28,26 @@ export function Loading({ what }: { what?: 'lesson' | 'book' }) {
   const { t } = useT();
   return <div className="state">{what === 'lesson' ? t('state.loadingLesson') : what === 'book' ? t('state.loadingBook') : t('state.loading')}</div>;
 }
-export function ErrorBox({ message }: { message: string }) {
+export function ErrorBox({ message, offline, onRetry }: { message: string; offline?: boolean; onRetry?: () => void }) {
   const { t } = useT();
-  return <div className="state err">{t('state.error', { message })}</div>;
+  const isOffline = offline ?? (typeof navigator !== 'undefined' && navigator.onLine === false && !/:\s*404\b/.test(message));
+  const handleRetry = () => {
+    if (onRetry) {
+      onRetry();
+    } else if (typeof window !== 'undefined') {
+      window.location.reload();
+    }
+  };
+  return (
+    <div className="state err" role="alert" data-testid="error-box" data-offline={isOffline ? '1' : '0'}>
+      <p className="err-msg">{isOffline ? t('state.offlineError') : t('state.error', { message })}</p>
+      <div className="err-actions">
+        <button type="button" className="btn alt err-retry-btn" onClick={handleRetry} data-testid="error-retry-btn">
+          {t('state.retry')}
+        </button>
+      </div>
+    </div>
+  );
 }
 
 export function Page({ title, back, children, wide, lang, hideTitleOn }: { title?: string; back?: { to: string; label: string }; children: ReactNode; wide?: boolean; lang?: string; hideTitleOn?: 'desk' | 'all' }) {

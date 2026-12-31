@@ -108,16 +108,136 @@ export function resolveUiClickSoundKind(start: UiClickElementLike | null | undef
   return 'button';
 }
 
+/** Задержка перед suspend() при выключении звука, чтобы короткий fade-out не обрывался щелчком. */
+export const SHARED_AUDIO_SUSPEND_DELAY_MS = 180;
+
+/** Проверяет, нужно ли вызывать `resume()` для данного состояния AudioContext (включая iOS `'interrupted'`). */
+export function isAudioContextResumableState(state: string | null | undefined): boolean {
+  return state === 'suspended' || state === 'interrupted';
+}
+
+/** Проверяет, нужно ли пересоздать AudioContext (отсутствует или перешёл в `'closed'`). */
+export function shouldRecreateAudioContext(state: string | null | undefined): boolean {
+  return !state || state === 'closed';
+}
+
 let enabled = typeof window === 'undefined' ? true : readSoundSetting();
 const subs = new Set<() => void>();
 
 export const isSoundEnabled = (): boolean => enabled;
 
+let ctx: AudioContext | null = null;
+let masterGain: GainNode | null = null;
+let noiseCache: { ctx: AudioContext; buf: AudioBuffer } | null = null;
+let sharedUnlocked = false;
+let pageHidden = false;
+let resumeInFlight: Promise<boolean> | null = null;
+let suspendTimer: ReturnType<typeof setTimeout> | null = null;
+let lastAnyAt = -Infinity;
+let lastTargetAt = -Infinity;
+let lastTargetRef: object | null = null;
+
+function notifyEnabledSubscribers(): void {
+  subs.forEach((f) => f());
+}
+
+function clearSuspendTimer(): void {
+  if (suspendTimer !== null) {
+    clearTimeout(suspendTimer);
+    suspendTimer = null;
+  }
+}
+
+function isDocumentHidden(): boolean {
+  if (typeof document !== 'undefined' && typeof document.hidden === 'boolean') {
+    return document.hidden;
+  }
+  return pageHidden;
+}
+
+function setMasterGainLevel(c: AudioContext, level: number, rampSec = 0): void {
+  if (!masterGain) return;
+  try {
+    const param = masterGain.gain;
+    const now = c.currentTime;
+    if (typeof param.cancelScheduledValues === 'function') {
+      param.cancelScheduledValues(now);
+    }
+    const target = Math.max(0.0001, level);
+    if (rampSec > 0 && typeof param.linearRampToValueAtTime === 'function') {
+      const current =
+        typeof param.value === 'number' && Number.isFinite(param.value) ? Math.max(0.0001, param.value) : target;
+      param.setValueAtTime(current, now);
+      param.linearRampToValueAtTime(target, now + rampSec);
+    } else {
+      param.setValueAtTime(target, now);
+    }
+  } catch {
+    /* AudioParam недоступен */
+  }
+}
+
+function suspendSharedAudioNow(): void {
+  clearSuspendTimer();
+  resumeInFlight = null;
+  if (!ctx || shouldRecreateAudioContext(ctx.state)) return;
+  if (ctx.state === 'running' && typeof ctx.suspend === 'function') {
+    try {
+      const p = ctx.suspend();
+      if (p && typeof p.catch === 'function') p.catch(() => undefined);
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+function scheduleSuspendSharedAudio(delayMs = SHARED_AUDIO_SUSPEND_DELAY_MS): void {
+  clearSuspendTimer();
+  if (!ctx || shouldRecreateAudioContext(ctx.state)) return;
+  if (delayMs <= 0) {
+    suspendSharedAudioNow();
+    return;
+  }
+  suspendTimer = setTimeout(() => {
+    suspendTimer = null;
+    if (!enabled || isDocumentHidden()) {
+      suspendSharedAudioNow();
+    }
+  }, delayMs);
+}
+
+function dropClosedContextIfNeeded(): void {
+  if (ctx && shouldRecreateAudioContext(ctx.state)) {
+    ctx = null;
+    masterGain = null;
+    noiseCache = null;
+    resumeInFlight = null;
+    clearSuspendTimer();
+  }
+}
+
+/** Приглушает и переводит общий контекст в suspend при mute или скрытой вкладке. */
+function syncSharedContextPower(immediateSuspend = false): void {
+  dropClosedContextIfNeeded();
+  if (!ctx) return;
+  if (!enabled || isDocumentHidden()) {
+    setMasterGainLevel(ctx, 0.0001, immediateSuspend ? 0 : 0.1);
+    scheduleSuspendSharedAudio(immediateSuspend ? 0 : SHARED_AUDIO_SUSPEND_DELAY_MS);
+    return;
+  }
+  clearSuspendTimer();
+  setMasterGainLevel(ctx, 1, 0);
+  if (sharedUnlocked && isAudioContextResumableState(ctx.state)) {
+    void resumeSharedAudio();
+  }
+}
+
 export function setSoundEnabled(next: boolean): void {
   if (next === enabled) return;
   enabled = next;
   writeSoundSetting(next);
-  subs.forEach((f) => f());
+  syncSharedContextPower(false);
+  notifyEnabledSubscribers();
 }
 
 export const useSoundEnabled = (): boolean =>
@@ -130,12 +250,6 @@ export const useSoundEnabled = (): boolean =>
     },
     isSoundEnabled,
   );
-
-let ctx: AudioContext | null = null;
-let noiseCache: { ctx: AudioContext; buf: AudioBuffer } | null = null;
-let lastAnyAt = -Infinity;
-let lastTargetAt = -Infinity;
-let lastTargetRef: object | null = null;
 
 function nowClock(): number {
   return typeof performance !== 'undefined' && typeof performance.now === 'function'
@@ -151,27 +265,103 @@ function getAudioCtor(): (new () => AudioContext) | undefined {
   );
 }
 
-/** Создаёт или пробуждает AudioContext строго по пользовательскому жесту; безопасно молчит без аудио. */
-function audio(): AudioContext | null {
-  if (!enabled) return null;
+/** Возвращает общий мастер-узел (gain = 1 при включённом звуке), чтобы все слои шли через единую шину. */
+export function getAudioDestination(c: AudioContext): AudioNode {
+  if (ctx === c && masterGain) return masterGain;
+  if (typeof c.createGain !== 'function') return c.destination;
+  try {
+    const g = c.createGain();
+    g.gain.setValueAtTime(enabled ? 1 : 0.0001, c.currentTime);
+    g.connect(c.destination);
+    if (ctx === c) {
+      masterGain = g;
+    }
+    return g;
+  } catch {
+    return c.destination;
+  }
+}
+
+/** Возвращает `true`, если общий AudioContext уже был разблокирован пользовательским жестом. */
+export function isSharedAudioUnlocked(): boolean {
+  return sharedUnlocked;
+}
+
+/** Пробуждает общий AudioContext из состояний `'suspended'` и `'interrupted'` (iOS Safari). */
+export function resumeSharedAudio(): Promise<boolean> {
+  dropClosedContextIfNeeded();
+  if (!enabled || isDocumentHidden() || !ctx) return Promise.resolve(false);
+  const activeCtx = ctx;
+  if (!isAudioContextResumableState(activeCtx.state)) {
+    return Promise.resolve(activeCtx.state === 'running');
+  }
+  if (typeof activeCtx.resume !== 'function') return Promise.resolve(false);
+  if (resumeInFlight) return resumeInFlight;
+  clearSuspendTimer();
+  setMasterGainLevel(activeCtx, 1, 0);
+  let rawResume: Promise<void>;
+  try {
+    rawResume = Promise.resolve(activeCtx.resume());
+  } catch {
+    return Promise.resolve(false);
+  }
+  const attempt = rawResume
+    .then(() => ctx === activeCtx && !shouldRecreateAudioContext(activeCtx.state))
+    .catch(() => false);
+  attempt.then(
+    () => {
+      if (resumeInFlight === attempt) resumeInFlight = null;
+    },
+    () => {
+      if (resumeInFlight === attempt) resumeInFlight = null;
+    },
+  );
+  resumeInFlight = attempt;
+  return attempt;
+}
+
+/**
+ * Создаёт или возвращает единый общий AudioContext (безопасно пересоздаёт при `'closed'`,
+ * пробуждает при `'suspended'` / `'interrupted'`). При выключенном звуке или скрытой вкладке
+ * новый контекст не создаётся.
+ */
+export function acquireSharedAudioContext(opts?: { fromUserGesture?: boolean }): AudioContext | null {
+  if (!enabled || isDocumentHidden()) return null;
+  dropClosedContextIfNeeded();
   const Ctor = getAudioCtor();
   if (!Ctor) return null;
+  if (opts?.fromUserGesture) sharedUnlocked = true;
   if (!ctx) {
     try {
       ctx = new Ctor();
+      masterGain = null;
+      noiseCache = null;
+      if (typeof ctx.createGain === 'function') {
+        getAudioDestination(ctx);
+      }
+      if ('onstatechange' in ctx) {
+        const createdCtx = ctx;
+        createdCtx.onstatechange = () => {
+          if (ctx === createdCtx && shouldRecreateAudioContext(createdCtx.state)) {
+            dropClosedContextIfNeeded();
+          }
+        };
+      }
     } catch {
       return null;
     }
   }
-  try {
-    if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
-      const p = ctx.resume();
-      if (p && typeof p.catch === 'function') p.catch(() => undefined);
-    }
-  } catch {
-    return null;
+  clearSuspendTimer();
+  setMasterGainLevel(ctx, 1, 0);
+  if (isAudioContextResumableState(ctx.state)) {
+    void resumeSharedAudio();
   }
   return ctx;
+}
+
+/** Создаёт или пробуждает общий AudioContext строго по пользовательскому жесту; безопасно молчит без аудио. */
+function audio(): AudioContext | null {
+  return acquireSharedAudioContext({ fromUserGesture: true });
 }
 
 function getNoiseBuffer(c: AudioContext): AudioBuffer | null {
@@ -194,6 +384,15 @@ function getNoiseBuffer(c: AudioContext): AudioBuffer | null {
   }
 }
 
+function safeDisconnect(node: { disconnect?: () => void } | null | undefined): void {
+  if (!node || typeof node.disconnect !== 'function') return;
+  try {
+    node.disconnect();
+  } catch {
+    /* ignore */
+  }
+}
+
 function tone(
   c: AudioContext,
   freq: number,
@@ -213,7 +412,13 @@ function tone(
   gain.gain.linearRampToValueAtTime(vol, start + Math.min(attack, dur * 0.4));
   gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
   osc.connect(gain);
-  gain.connect(c.destination);
+  gain.connect(getAudioDestination(c));
+  if ('onended' in osc) {
+    osc.onended = () => {
+      safeDisconnect(osc);
+      safeDisconnect(gain);
+    };
+  }
   osc.start(start);
   osc.stop(start + dur + 0.01);
 }
@@ -243,7 +448,14 @@ function noiseBurst(
   gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
   src.connect(filter);
   filter.connect(gain);
-  gain.connect(c.destination);
+  gain.connect(getAudioDestination(c));
+  if ('onended' in src) {
+    src.onended = () => {
+      safeDisconnect(src);
+      safeDisconnect(filter);
+      safeDisconnect(gain);
+    };
+  }
   src.start(start);
   src.stop(start + dur + 0.01);
 }
@@ -308,9 +520,14 @@ export function playUiSound(kind: UiSoundKind, targetRef?: object | null): boole
   }
 }
 
-/** Подключает глобальные звуки только на доверенные клики (`e.isTrusted`). Без hover и программных событий. */
+/**
+ * Подключает глобальные звуки только на доверенные клики (`e.isTrusted`), а также синхронизацию
+ * жизненного цикла общего AudioContext (`visibilitychange`, `pageshow`, `storage`, восстановление по жесту).
+ */
 export function installUiClickSounds(): () => void {
   if (typeof document === 'undefined') return () => {};
+  pageHidden = Boolean(document.hidden);
+
   const onClick = (e: MouseEvent) => {
     if (!e.isTrusted) return;
     if (typeof Element === 'undefined' || !(e.target instanceof Element)) return;
@@ -319,17 +536,63 @@ export function installUiClickSounds(): () => void {
     const targetEl = e.target.closest(UI_SOUND_CLICK_SELECTOR) ?? e.target;
     playUiSound(kind, targetEl);
   };
+
+  const onVisibilityChange = () => {
+    pageHidden = Boolean(document.hidden);
+    syncSharedContextPower(pageHidden);
+  };
+
+  const onPageShow = () => {
+    pageHidden = Boolean(document.hidden);
+    if (!pageHidden && enabled && sharedUnlocked) {
+      syncSharedContextPower(false);
+    }
+  };
+
+  const onRecoveryGesture = (e: Event) => {
+    if (!e.isTrusted || !enabled || isDocumentHidden()) return;
+    if (ctx && isAudioContextResumableState(ctx.state)) {
+      void resumeSharedAudio();
+    }
+  };
+
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== SOUND_KEY) return;
+    const next = resolveSoundEnabledFromValue(e.newValue);
+    if (next === enabled) return;
+    enabled = next;
+    syncSharedContextPower(false);
+    notifyEnabledSubscribers();
+  };
+
   document.addEventListener('click', onClick, { passive: true, capture: true });
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  document.addEventListener('pointerdown', onRecoveryGesture, { passive: true, capture: true });
+  document.addEventListener('keydown', onRecoveryGesture, { passive: true, capture: true });
+  const win = typeof window !== 'undefined' ? window : undefined;
+  win?.addEventListener('pageshow', onPageShow);
+  win?.addEventListener('storage', onStorage);
+
   return () => {
     document.removeEventListener('click', onClick, true);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    document.removeEventListener('pointerdown', onRecoveryGesture, true);
+    document.removeEventListener('keydown', onRecoveryGesture, true);
+    win?.removeEventListener('pageshow', onPageShow);
+    win?.removeEventListener('storage', onStorage);
   };
 }
 
 /** Сбрасывает внутреннее состояние аудио-модуля (только для модульных тестов). */
 export function resetSoundStateForTests(opts?: { enabled?: boolean }): void {
+  clearSuspendTimer();
   enabled = opts?.enabled ?? readSoundSetting();
   ctx = null;
+  masterGain = null;
   noiseCache = null;
+  sharedUnlocked = false;
+  pageHidden = false;
+  resumeInFlight = null;
   lastAnyAt = -Infinity;
   lastTargetAt = -Infinity;
   lastTargetRef = null;

@@ -2,9 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   SOUND_KEY,
+  SHARED_AUDIO_SUSPEND_DELAY_MS,
   UI_SOUND_COOLDOWN_MS,
   UI_SOUND_DEDUP_MS,
+  acquireSharedAudioContext,
   installUiClickSounds,
+  isAudioContextResumableState,
+  isSharedAudioUnlocked,
   isSoundEnabled,
   playBad,
   playFinish,
@@ -18,6 +22,7 @@ import {
   resolveUiClickSoundKind,
   setSoundEnabled,
   shouldPlayUiSound,
+  shouldRecreateAudioContext,
   writeSoundSetting,
   type SoundStorageLike,
   type UiClickElementLike,
@@ -408,3 +413,242 @@ test('playUiSound respects mute, unlocks lazily, synthesizes short low-volume so
     resetSoundStateForTests({ enabled: true });
   }
 });
+
+test('shared AudioContext helpers handle suspended, interrupted, and closed states and disconnect ended nodes', async () => {
+  assert.equal(isAudioContextResumableState('suspended'), true);
+  assert.equal(isAudioContextResumableState('interrupted'), true);
+  assert.equal(isAudioContextResumableState('running'), false);
+  assert.equal(isAudioContextResumableState('closed'), false);
+  assert.equal(isAudioContextResumableState(undefined), false);
+
+  assert.equal(shouldRecreateAudioContext(undefined), true);
+  assert.equal(shouldRecreateAudioContext('closed'), true);
+  assert.equal(shouldRecreateAudioContext('suspended'), false);
+  assert.equal(shouldRecreateAudioContext('interrupted'), false);
+  assert.equal(shouldRecreateAudioContext('running'), false);
+
+  const prevWin = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const prevDoc = Object.getOwnPropertyDescriptor(globalThis, 'document');
+
+  const instances: Array<{
+    state: string;
+    resumeCalls: number;
+    suspendCalls: number;
+    disconnected: number;
+    onstatechange: (() => void) | null;
+    triggerEnded: () => void;
+  }> = [];
+
+  class LifecycleAudioContext {
+    state: string = 'running';
+    currentTime = 0;
+    sampleRate = 44100;
+    destination = {};
+    resumeCalls = 0;
+    suspendCalls = 0;
+    disconnected = 0;
+    onstatechange: (() => void) | null = null;
+    private endHandlers: Array<() => void> = [];
+
+    constructor() {
+      instances.push(this);
+    }
+
+    resume() {
+      this.resumeCalls += 1;
+      this.state = 'running';
+      return Promise.resolve();
+    }
+
+    suspend() {
+      this.suspendCalls += 1;
+      this.state = 'suspended';
+      return Promise.resolve();
+    }
+
+    createBuffer(_ch: number, len: number) {
+      return { getChannelData: () => new Float32Array(len) };
+    }
+
+    createGain() {
+      const ctxRef = this;
+      const gain = {
+        value: 1,
+        cancelScheduledValues: () => {},
+        setValueAtTime: (v: number) => {
+          gain.value = v;
+        },
+        linearRampToValueAtTime: (v: number) => {
+          gain.value = v;
+        },
+        exponentialRampToValueAtTime: (v: number) => {
+          gain.value = v;
+        },
+      };
+      return {
+        gain,
+        connect: () => {},
+        disconnect: () => {
+          ctxRef.disconnected += 1;
+        },
+      };
+    }
+
+    createBiquadFilter() {
+      const ctxRef = this;
+      return {
+        type: 'bandpass',
+        frequency: { setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} },
+        Q: { setValueAtTime: () => {} },
+        connect: () => {},
+        disconnect: () => {
+          ctxRef.disconnected += 1;
+        },
+      };
+    }
+
+    createOscillator() {
+      const ctxRef = this;
+      const node = {
+        type: 'sine',
+        frequency: { setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} },
+        onended: null as (() => void) | null,
+        connect: () => {},
+        disconnect: () => {
+          ctxRef.disconnected += 1;
+        },
+        start: () => {},
+        stop: () => {
+          ctxRef.endHandlers.push(() => node.onended?.());
+        },
+      };
+      return node;
+    }
+
+    createBufferSource() {
+      const ctxRef = this;
+      const node = {
+        buffer: null,
+        onended: null as (() => void) | null,
+        connect: () => {},
+        disconnect: () => {
+          ctxRef.disconnected += 1;
+        },
+        start: () => {},
+        stop: () => {
+          ctxRef.endHandlers.push(() => node.onended?.());
+        },
+      };
+      return node;
+    }
+
+    triggerEnded() {
+      const list = this.endHandlers.splice(0, this.endHandlers.length);
+      list.forEach((fn) => fn());
+    }
+  }
+
+  const docListeners = new Map<string, Set<(e: unknown) => void>>();
+  const winListeners = new Map<string, Set<(e: unknown) => void>>();
+  const fakeDoc = {
+    hidden: false,
+    addEventListener: (name: string, fn: (e: unknown) => void) => {
+      if (!docListeners.has(name)) docListeners.set(name, new Set());
+      docListeners.get(name)!.add(fn);
+    },
+    removeEventListener: (name: string, fn: (e: unknown) => void) => {
+      docListeners.get(name)?.delete(fn);
+    },
+  };
+  const fakeWin = {
+    AudioContext: LifecycleAudioContext,
+    addEventListener: (name: string, fn: (e: unknown) => void) => {
+      if (!winListeners.has(name)) winListeners.set(name, new Set());
+      winListeners.get(name)!.add(fn);
+    },
+    removeEventListener: (name: string, fn: (e: unknown) => void) => {
+      winListeners.get(name)?.delete(fn);
+    },
+  };
+
+  Object.defineProperty(globalThis, 'document', { value: fakeDoc, configurable: true });
+  Object.defineProperty(globalThis, 'window', { value: fakeWin, configurable: true });
+
+  const emit = (map: Map<string, Set<(e: unknown) => void>>, name: string, e: unknown = {}) => {
+    map.get(name)?.forEach((fn) => fn(e));
+  };
+
+  try {
+    resetSoundStateForTests({ enabled: true });
+    const cleanup = installUiClickSounds();
+
+    // Разблокировка по первому действию
+    const firstCtx = acquireSharedAudioContext({ fromUserGesture: true });
+    assert.ok(firstCtx);
+    assert.equal(instances.length, 1);
+    assert.equal(isSharedAudioUnlocked(), true);
+
+    // onended отключает одноразовые узлы (button = 1 noise(3) + 1 osc(2) = 5 disconnect)
+    assert.equal(playUiSound('button'), true);
+    instances[0]!.triggerEnded();
+    assert.equal(instances[0]!.disconnected, 5);
+
+    // iOS Safari 'interrupted' восстанавливается при следующем запросе / жесте
+    instances[0]!.state = 'interrupted';
+    emit(docListeners, 'pointerdown', { isTrusted: true });
+    await Promise.resolve();
+    assert.equal(instances[0]!.resumeCalls, 1);
+    assert.equal(instances[0]!.state, 'running');
+
+    // Скрытие вкладки немедленно переводит контекст в suspend
+    fakeDoc.hidden = true;
+    emit(docListeners, 'visibilitychange');
+    assert.equal(instances[0]!.suspendCalls, 1);
+    assert.equal(instances[0]!.state, 'suspended');
+
+    // Пока вкладка скрыта, новый AudioContext не создаётся
+    assert.equal(acquireSharedAudioContext({ fromUserGesture: true }), null);
+
+    // Возвращение из фона / pageshow восстанавливает контекст
+    fakeDoc.hidden = false;
+    emit(winListeners, 'pageshow');
+    await Promise.resolve();
+    assert.equal(instances[0]!.resumeCalls, 2);
+    assert.equal(instances[0]!.state, 'running');
+
+    // Если система перевела контекст в 'closed', следующий запрос пересоздаёт его
+    instances[0]!.state = 'closed';
+    instances[0]!.onstatechange?.();
+    const secondCtx = acquireSharedAudioContext({ fromUserGesture: true });
+    assert.ok(secondCtx);
+    assert.equal(instances.length, 2);
+
+    // Выключение звука через событие storage в другой вкладке
+    emit(winListeners, 'storage', { key: SOUND_KEY, newValue: '0' });
+    assert.equal(isSoundEnabled(), false);
+    await new Promise((r) => setTimeout(r, SHARED_AUDIO_SUSPEND_DELAY_MS + 40));
+    assert.equal(instances[1]!.suspendCalls, 1);
+
+    // Повторное включение через storage пробуждает контекст
+    emit(winListeners, 'storage', { key: SOUND_KEY, newValue: '1' });
+    await Promise.resolve();
+    assert.equal(isSoundEnabled(), true);
+    assert.equal(instances[1]!.resumeCalls, 1);
+
+    // После cleanup слушатели снимаются
+    cleanup();
+    assert.equal(docListeners.get('click')?.size ?? 0, 0);
+    assert.equal(docListeners.get('visibilitychange')?.size ?? 0, 0);
+    assert.equal(docListeners.get('pointerdown')?.size ?? 0, 0);
+    assert.equal(docListeners.get('keydown')?.size ?? 0, 0);
+    assert.equal(winListeners.get('pageshow')?.size ?? 0, 0);
+    assert.equal(winListeners.get('storage')?.size ?? 0, 0);
+  } finally {
+    if (prevWin) Object.defineProperty(globalThis, 'window', prevWin);
+    else delete (globalThis as { window?: unknown }).window;
+    if (prevDoc) Object.defineProperty(globalThis, 'document', prevDoc);
+    else delete (globalThis as { document?: unknown }).document;
+    resetSoundStateForTests({ enabled: true });
+  }
+});
+

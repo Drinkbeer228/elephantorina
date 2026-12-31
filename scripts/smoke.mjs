@@ -75,27 +75,40 @@ async function runLesson(page, onAnswer, answers) {
     if (await page.locator('.opt').count()) {
       let clicked = false;
       if (answers) {
-        const q = ((await page.locator('.q').textContent()) ?? '').trim();
+        const promptLoc = page.locator('.q, .case-text').first();
+        const q = (await promptLoc.count()) ? ((await promptLoc.textContent()) ?? '').trim() : '';
         const want = answers.get(q);
         if (want) {
           const txts = await page.locator('.opt .opt-txt').allTextContents();
           const idx = txts.findIndex((t) => want.has(t.trim()));
-          if (idx >= 0) { await page.locator('.opt').nth(idx).click(); clicked = true; }
+          if (idx >= 0) { await page.locator('.opt').nth(idx).click({ force: true }); clicked = true; }
         }
       }
-      if (!clicked) await page.locator('.opt').first().click();
-      await page.locator('.go').click();
+      if (!clicked) await page.locator('.opt').first().click({ force: true });
+      await page.locator('.go:not([disabled])').waitFor({ state: 'visible', timeout: 5000 });
+      await page.locator('.go:not([disabled])').click({ force: true });
       await page.waitForSelector('.verdict');
       if (onAnswer) await onAnswer();
     }
-    await page.locator('.go').click();
+    await page.locator('.go:not([disabled])').waitFor({ state: 'visible', timeout: 5000 });
+    await page.locator('.go:not([disabled])').click({ force: true });
     steps++;
   }
   return steps;
 }
 
+/** Закрывает приветственное окно «Термин дня» (MotdModal), если оно открыто в текущей сессии. */
+async function dismissMotd(page, timeout = 2500) {
+  const modal = page.locator('[data-testid="motd-modal"]');
+  const appeared = await modal.waitFor({ state: 'visible', timeout }).then(() => true).catch(() => false);
+  if (!appeared) return false;
+  await page.locator('[data-testid="motd-cta"]').click();
+  await modal.waitFor({ state: 'hidden', timeout: 3000 });
+  return true;
+}
+
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 420, height: 860 }, locale: 'ru-RU' });
+const ctx = await browser.newContext({ viewport: { width: 420, height: 860 }, locale: 'ru-RU', reducedMotion: 'reduce' });
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
@@ -103,15 +116,35 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await goto(page, BASE);
 await page.waitForSelector('.node');
+// Приветственное окно со случайным термином открывается один раз за сессию.
+const motdShown = await page.locator('[data-testid="motd-modal"]').waitFor({ state: 'visible', timeout: 5000 }).then(() => true).catch(() => false);
+if (motdShown) {
+  await page.waitForSelector('.motd-term-name', { timeout: 5000 });
+  const termName = ((await page.locator('.motd-term-name').textContent()) ?? '').trim();
+  ok(termName.length > 0, `приветствие (MOTD): показан термин «${termName}»`);
+  await page.locator('[data-testid="motd-cta"]').click();
+  await page.locator('[data-testid="motd-modal"]').waitFor({ state: 'hidden', timeout: 3000 });
+  ok((await page.locator('[data-testid="motd-modal"]').count()) === 0, 'приветствие (MOTD): закрывается по кнопке');
+} else {
+  ok(false, 'приветствие (MOTD): не открылось при первом визите');
+}
 const manifest = await page.evaluate(async (b) => (await fetch(b + 'content/manifest.json')).json(), BASE);
+const slonCourseMeta = manifest.courses.find((c) => c.slug === 'slonovedenie');
 
-// Главный экран — путь выбранного курса.
+// Главный экран — путь выбранного курса (один активный раздел-биом на экране).
 ok((await page.textContent('h1')).includes('Слоноведение'), 'путь: открыт курс «Слоноведение»');
-ok((await page.locator('.unit').count()) === 9 && (await page.locator('.banner').count()) === 1, 'путь: 9 разделов и общая плашка');
+ok(
+  (await page.locator('[data-testid="biome-block-view"]').count()) === 1 &&
+  (await page.locator('.unit').count()) === 1 &&
+  (await page.locator('.banner').count()) === 1,
+  'путь: активный раздел-биом и общая плашка раздела',
+);
 ok((await page.locator('.tabbar .tab:visible').count()) === 3, 'нижняя панель: 3 вкладки');
 await page.locator('.node.cur').click();
 await page.waitForSelector('.pop');
-ok((await page.textContent('.pop')).includes('+10 XP'), 'путь: карточка урока с опытом');
+const popHeading = ((await page.locator('.pop h3').textContent()) ?? '').trim();
+const popSub = ((await page.locator('.pop .sub').textContent()) ?? '').trim();
+ok(popHeading.length > 0 && popSub.includes('Урок') && (await page.locator('.pop .btn').count()) === 1, 'путь: карточка урока с заголовком, номером и кнопкой старта');
 await page.click('.pop .btn');
 await page.waitForSelector('.md');
 ok(page.url().includes('#/lesson/slonovedenie/'), 'путь: «Начать» открывает урок');
@@ -129,23 +162,28 @@ ok(!page.url().includes('#/lesson/'), 'урок: «Выйти» уходит и�
 await page.goBack().catch(() => {});
 await page.goto(BASE + '#/lesson/slonovedenie/lsn%3Aslon-1-1', { waitUntil: 'load' });
 
-// Список модулей (курсов): открывается с плашки пути.
+// Навигатор курсов и разделов (ModulePicker): открывается с плашки пути.
 await goto(page, BASE);
+await page.waitForSelector('.banner-main');
+ok((await page.locator('[data-testid="motd-modal"]').count()) === 0, 'приветствие (MOTD): повторно в той же сессии не открывается');
 await page.locator('.banner-main').click();
-await page.waitForSelector('.mpick-card');
-ok((await page.locator('.mpick-card').count()) === manifest.courses.length, `модули: ${manifest.courses.length}`);
+await page.waitForSelector('[data-testid="courses-picker"]');
+ok((await page.locator('[data-testid^="courses-dot-"]').count()) === manifest.courses.length, `модули: ${manifest.courses.length} курса в переключателе`);
+ok((await page.locator('.mpick-unit-row').count()) === slonCourseMeta.units, `модули: ${slonCourseMeta.units} разделов в «Слоноведении»`);
+await page.locator('[data-testid="courses-next"]').click();
+ok((await page.locator('[data-testid="courses-picker"]').getAttribute('data-course-slug')) !== 'slonovedenie', 'модули: стрелка переключает курс');
 await page.keyboard.press('Escape');
 ok((await page.locator('.mpick').count()) === 0, 'модули: Escape закрывает список');
 
 // Все уроки всех курсов.
-let lessons = 0, steps = 0, badges = 0;
+let lessons = 0, steps = 0, verdicts = 0;
 for (const c of manifest.courses) {
   const course = await page.evaluate(async ([b, f]) => (await fetch(b + f)).json(), [BASE, c.file]);
   const answers = buildAnswerMap(course);
   for (const u of course.units) for (const l of u.lessons) {
     lessons++;
     await goto(page, lessonUrl(c.slug, l.id));
-    steps += await runLesson(page, async () => { badges += (await page.locator('.evid').count()) > 0 ? 1 : 0; }, answers);
+    steps += await runLesson(page, async () => { verdicts += (await page.locator('.verdict-rich').count()) > 0 ? 1 : 0; }, answers);
     if (!(await page.locator(END).count())) { fails.push(`урок не завершился: ${l.id}`); console.log('✗ урок не завершился', l.id); }
   }
 }
@@ -171,24 +209,35 @@ ok(lessons === manifest.stats.lessons, `прошли все ${manifest.stats.les
   ok(hiddenText.includes('Такого урока нет') && !/JSON|Unexpected|<!doctype/i.test(hiddenText), `ссылка на урок скрытого курса: «${hiddenText.trim()}»`);
 }
 const shownEx = manifest.stats.exercises.draft + manifest.stats.exercises.editorial + manifest.stats.exercises.expert;
-ok(shownEx > 0 && badges >= shownEx, `у каждого разбора есть шторка источников (${badges} из ${shownEx} заданий)`);
+ok(shownEx > 0 && verdicts >= shownEx, `у каждого задания показан разбор ответа (${verdicts} из ${shownEx} заданий)`);
 
-// Настройки, темы и «Что нового».
+// Настройки: звук, приветствие, сводка прогресса, офлайн-статус и «Что нового».
 await goto(page, BASE + '#/settings');
 await page.waitForSelector('.settings-card');
 ok((await page.locator('[data-testid="settings-changelog"]').count()) === 1, 'настройки: раздел «Что нового» на месте');
-await page.locator('.opts-seg button:has-text("Светлая")').click();
-ok((await page.getAttribute('html', 'data-theme')) === 'light', 'настройки: светлая тема включается');
-await page.locator('.opts-seg button:has-text("Тёмная")').click();
-ok((await page.getAttribute('html', 'data-theme')) === 'dark', 'настройки: тёмная тема включается');
+ok((await page.locator('[data-testid="settings-offline-row"]').count()) === 1, 'настройки: строка офлайн-режима на месте');
+await page.waitForSelector('[data-testid="settings-course-prog-slonovedenie"]');
+const slonProgText = ((await page.locator('[data-testid="settings-course-prog-slonovedenie"]').textContent()) ?? '').trim();
+ok(slonProgText.includes(`${slonCourseMeta.lessons} / ${slonCourseMeta.lessons}`), `настройки: прогресс «Слоноведения» отражён полностью (${slonProgText})`);
+await page.locator('[data-sound-toggle="off"]').click();
+ok((await page.locator('[data-sound-toggle="off"]').getAttribute('aria-pressed')) === 'true', 'настройки: переключение звука работает');
+await page.locator('[data-sound-toggle="on"]').click();
+await page.locator('[data-testid="settings-motd-off"]').click();
+ok((await page.locator('[data-testid="settings-motd-off"]').getAttribute('aria-pressed')) === 'true', 'настройки: переключение приветствия работает');
+await page.locator('[data-testid="settings-motd-on"]').click();
 await goto(page, BASE + '#/profile');
 await page.waitForSelector('.settings-card');
 ok((await page.locator('[data-testid="settings-changelog"]').count()) === 1, 'настройки: прежний адрес #/profile тоже открывает настройки');
 
-// Повторение раздела.
+// Повторение раздела и отметка пройденных уроков на активном разделе пути.
 await goto(page, BASE + '#/course/slonovedenie');
 await page.waitForSelector('.node');
-ok((await page.locator('.node.done').count()) >= 36, 'путь: пройденные уроки отмечены');
+const activeDoneNodes = await page.locator('.node.done').count();
+const totalDoneInStore = await page.evaluate(() => {
+  const p = JSON.parse(localStorage.getItem('slonolingo.progress.v1') || '{}');
+  return Object.values(p.lessons || {}).filter((x) => x && x.done).length;
+});
+ok(activeDoneNodes >= 6 && totalDoneInStore === manifest.stats.lessons, `путь: пройденные уроки отмечены (в активном разделе ${activeDoneNodes}, всего ${totalDoneInStore})`);
 await goto(page, lessonUrl('slonovedenie', 'review:unit:slon-1'));
 await page.waitForSelector('.go');
 const rsteps = await runLesson(page);
@@ -207,9 +256,9 @@ ok((await page.locator('.libitem').count()) === expectedLibItems && (await page.
 await page.click('.libgroup >> nth=0 >> summary');
 ok(await page.locator('.libitem >> nth=0').isVisible(), 'библиотека: аккордеон раскрывается на месте');
 
-// Новый ученик: статьи библиотеки открыты сразу без замка; окно источника в уроке открывается поверх и закрывается по Escape.
+// Новый ученик: статьи библиотеки открыты сразу без замка; панель материала в уроке и шторка источника в глоссарии открываются поверх и закрываются.
 {
-  const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ru-RU' });
+  const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'ru-RU', reducedMotion: 'reduce' });
   const f = await fresh.newPage();
   f.on('pageerror', (e) => errors.push(e.message));
   const sampleBook = Object.keys(manifest.legacyBooks)[0] ?? manifest.sources.find((s) => s.library_book_id)?.library_book_id;
@@ -219,13 +268,27 @@ ok(await page.locator('.libitem >> nth=0').isVisible(), 'библиотека: �
     ok((await f.locator('.lockbox').count()) === 0 && (await f.locator('.article').count()) === 1, 'открытый доступ: прямая ссылка сразу открывает статью без замка');
   }
   await goto(f, lessonUrl('slonovedenie', manifest.courses.find((c) => c.slug === 'slonovedenie').lesson_ids[0]));
-  const src = f.locator('.cardfoot .srclink').first();
+  await f.waitForSelector('.go');
+  while (!(await f.locator('.peekbtn').count())) {
+    await f.locator('.go:not([disabled])').click({ force: true });
+    await f.waitForSelector('.go');
+  }
+  const lessonHref = f.url();
+  await f.locator('.peekbtn').click();
+  await f.waitForSelector('.notes-pane');
+  ok((await f.locator('.notes-pane').count()) === 1 && f.url() === lessonHref, 'урок: панель теории открывается поверх, урок на месте');
+  await f.locator('.notes-close').click();
+  ok((await f.locator('.notes-pane').count()) === 0 && (await f.locator('.leavebox').count()) === 0, 'урок: панель теории закрывается без выхода');
+
+  await goto(f, BASE + '#/glossary');
+  const src = f.locator('.term-sources .srclink').first();
   await src.waitFor();
-  const url = f.url();
+  const glosUrl = f.url();
   await src.click();
-  ok((await f.locator('.sheet').count()) === 1 && f.url() === url, 'урок: источник открывается поверх, урок на месте');
+  await f.waitForSelector('.sheet');
+  ok((await f.locator('.sheet').count()) === 1 && f.url() === glosUrl, 'глоссарий: источник открывается поверх в шторке');
   await f.keyboard.press('Escape');
-  ok((await f.locator('.sheet').count()) === 0 && (await f.locator('.leavebox').count()) === 0, 'урок: источник закрывается');
+  ok((await f.locator('.sheet').count()) === 0, 'глоссарий: шторка источника закрывается по Escape');
   await fresh.close();
 }
 
@@ -247,6 +310,7 @@ await page.waitForSelector('.term');
 ok((await page.locator('.term').count()) === manifest.stats.terms.draft + manifest.stats.terms.editorial + manifest.stats.terms.expert, 'глоссарий: все термины');
 
 await goto(page, BASE + '#/about');
+await page.waitForSelector('[data-testid="about-sources"]');
 ok((await page.textContent('main')).includes('Об источниках') && (await page.locator('[data-testid="about-sources"]').count()) === 1, 'об источниках: сводка на месте');
 
 // Прежние ссылки без ошибок открывают приложение (для скрытых книг — перенаправление на главную пути).
@@ -257,23 +321,69 @@ await goto(page, BASE + '#/test/book/veterinary/clinical-podiatry-and-foot-care?
 await page.waitForSelector('.unit');
 ok(page.url().includes('#/'), 'старая ссылка #/test/book/ корректно перенаправляет на путь');
 
-// Перенос прежнего прогресса.
-const ctx2 = await browser.newContext({ locale: 'ru-RU' });
-const p2 = await ctx2.newPage();
-await p2.addInitScript(() => localStorage.setItem('elephantorina.progress.v2', JSON.stringify({ questions: { 'resp-vocal-01': { ok: false, n: 1, at: '2026-11-01T00:00:00Z' } }, topics: {} })));
-await goto(p2, BASE);
-await p2.waitForSelector('.node');
-await p2.waitForFunction(() => JSON.parse(localStorage.getItem('slonolingo.progress.v1') || '{}').ex?.['ex:resp-vocal-01']);
-ok(true, 'старый прогресс перенесён по таблице id');
+// Перенос прежнего прогресса и полный сброс без воскрешения старых данных.
+{
+  const ctx2 = await browser.newContext({ locale: 'ru-RU' });
+  const p2 = await ctx2.newPage();
+  p2.on('pageerror', (e) => errors.push(e.message));
+  await goto(p2, BASE);
+  await p2.waitForSelector('.node');
+  await dismissMotd(p2);
+  await p2.evaluate(() => {
+    localStorage.removeItem('slonolingo.progress.v1');
+    localStorage.setItem('elephantorina.progress.v2', JSON.stringify({ questions: { 'resp-vocal-01': { ok: false, n: 1, at: '2026-11-01T00:00:00Z' } }, topics: {} }));
+    localStorage.setItem('elephantorina.trainers.v1', JSON.stringify({ 'ethogram-body-signals': { score: 80, at: '2026-11-20T12:00:00Z' } }));
+  });
+  await p2.reload({ waitUntil: 'load' });
+  await p2.waitForSelector('.node');
+  await p2.waitForFunction(() => {
+    const p = JSON.parse(localStorage.getItem('slonolingo.progress.v1') || '{}');
+    return Boolean(p.ex?.['ex:resp-vocal-01'] && p.trainers?.['ethogram-body-signals']?.score === 80);
+  });
+  ok(true, 'старый прогресс перенесён по таблице id (progress.v2 + trainers.v1)');
+
+  await goto(p2, BASE + '#/settings');
+  await p2.waitForSelector('.settings-danger-row button.danger');
+  await p2.locator('.settings-danger-row button.danger').click();
+  await p2.waitForSelector('.sheet button.danger');
+  await p2.locator('.sheet button.danger').click();
+  await p2.waitForSelector('.sheet', { state: 'detached' });
+
+  const afterReset = await p2.evaluate(() => ({
+    current: JSON.parse(localStorage.getItem('slonolingo.progress.v1') || '{}'),
+    legacyProgress: localStorage.getItem('elephantorina.progress.v2'),
+    legacyTrainers: localStorage.getItem('elephantorina.trainers.v1'),
+  }));
+  ok(
+    Object.keys(afterReset.current.lessons || {}).length === 0 &&
+    Object.keys(afterReset.current.ex || {}).length === 0 &&
+    afterReset.legacyProgress === null &&
+    afterReset.legacyTrainers === null,
+    'сброс прогресса: очищает текущий прогресс и удаляет elephantorina.progress.v2 и elephantorina.trainers.v1',
+  );
+
+  // Даже после перезагрузки миграция не воскрешает сброшенное.
+  await p2.reload({ waitUntil: 'load' });
+  await p2.waitForSelector('.settings-card');
+  const afterReload = await p2.evaluate(() => JSON.parse(localStorage.getItem('slonolingo.progress.v1') || '{}'));
+  ok(
+    Object.keys(afterReload.lessons || {}).length === 0 &&
+    Object.keys(afterReload.ex || {}).length === 0 &&
+    !afterReload.trainers,
+    'сброс прогресса: после перезагрузки старые данные не воскресают',
+  );
+  await ctx2.close();
+}
 
 // ── Английский интерфейс ──
-const ctxEn = await browser.newContext({ viewport: { width: 420, height: 860 }, locale: 'de-DE' });
+const ctxEn = await browser.newContext({ viewport: { width: 420, height: 860 }, locale: 'de-DE', reducedMotion: 'reduce' });
 const en = await ctxEn.newPage();
 const enErrors = [];
 en.on('pageerror', (e) => enErrors.push(e.message));
 en.on('console', (m) => { if (m.type() === 'error') enErrors.push(m.text()); });
 await goto(en, BASE);
 await en.waitForSelector('.node');
+await dismissMotd(en);
 ok((await en.getAttribute('html', 'lang')) === 'en', 'английский: язык по умолчанию для чужого браузера');
 ok((await en.textContent('.tabbar')).includes('Path') && (await en.textContent('.tabbar')).includes('Library'), 'английский: нижняя панель');
 await en.waitForFunction(() => document.querySelector('h1')?.textContent === 'Elephant Studies', null, { timeout: 15000 }).catch(() => undefined);
@@ -317,10 +427,17 @@ for (const c of manifest.courses) {
 ok(enLessons === manifest.stats.lessons, `английский: прошли все ${enLessons} уроков`);
 await goto(en, BASE + '#/settings');
 await en.click('.langs button:visible:has-text("RU")');
+await en.waitForSelector('[data-testid="settings-course-prog-slonovedenie"]');
+const slonLessons = slonCourseMeta.lessons;
+const sharedProgText = ((await en.locator('[data-testid="settings-course-prog-slonovedenie"]').textContent()) ?? '').trim();
 await goto(en, BASE + '#/course/slonovedenie');
 await en.waitForSelector('.node');
-const slonLessons = manifest.courses.find((c) => c.slug === 'slonovedenie').lessons;
-ok((await en.locator('.node.done').count()) === slonLessons, `прогресс общий для обоих языков: все ${slonLessons} уроков курса пройдены`);
+const activeUnitNodesEn = await en.locator('.node:not(.review)').count();
+const activeUnitDoneEn = await en.locator('.node.done:not(.review)').count();
+ok(
+  sharedProgText.includes(`${slonLessons} / ${slonLessons}`) && activeUnitNodesEn > 0 && activeUnitDoneEn === activeUnitNodesEn,
+  `прогресс общий для обоих языков: все ${slonLessons} уроков курса пройдены (${sharedProgText})`,
+);
 await goto(en, BASE + '#/settings');
 await en.click('.langs button:visible:has-text("EN")');
 // Второй курс по-английски: названия курса, разделов и уроков — на английском, без русского в оболочке.
@@ -332,9 +449,9 @@ ok(heads.every((x) => !/[А-Яа-я]/.test(x)), `английский: назв�
 await en.locator('.node').first().click();
 await en.waitForSelector('.pop');
 ok(!/[А-Яа-я]/.test(await en.locator('.pop h3').textContent()), 'английский: название урока в карточке без русского');
-const pop = await en.locator('.pop').boundingBox();
 const z = await en.evaluate(() => [getComputedStyle(document.querySelector('.pop')).zIndex, getComputedStyle(document.querySelector('.banner')).zIndex]);
-ok(Number(z[0]) > Number(z[1]), `карточка урока выше плашек разделов (z ${z[0]} > ${z[1]})`);
+const parseZ = (v) => (v === 'auto' ? 0 : Number(v));
+ok(parseZ(z[0]) > parseZ(z[1]), `карточка урока выше плашек разделов (z ${z[0]} > ${z[1]})`);
 for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/settings']) {
   await goto(en, BASE + p);
   await en.waitForSelector('main');

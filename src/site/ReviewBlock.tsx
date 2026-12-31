@@ -16,8 +16,8 @@ export function ReviewBlock() {
   const slugs = [...new Set(due.map((id) => p.ex[id].c).filter(Boolean))];
   const courses = useAsync(async () => Promise.all(slugs.map(async (s) => ({ c: await loadCourse(s), ov: await loadLangCourse(lang, s) }))), [slugs.join('|'), lang]);
   if (shown.state === 'loading' || courses.state === 'loading') return <Loading />;
-  if (shown.state === 'error') return <ErrorBox message={shown.message} />;
-  if (courses.state === 'error') return <ErrorBox message={courses.message} />;
+  if (shown.state === 'error') return <ErrorBox message={shown.message} offline={shown.offline} onRetry={shown.retry} />;
+  if (courses.state === 'error') return <ErrorBox message={courses.message} offline={courses.offline} onRetry={courses.retry} />;
   const info = new Map<string, { course: string; lesson: string; lessonTitle: string; title: string; ru: boolean }>();
   for (const { c, ov } of courses.value) for (const u of c.units) for (const l of u.lessons) {
     const lti = displayLessonTitle(l, ov, Math.max(0, u.lessons.findIndex((x) => x.id === l.id)), lang, t).text;

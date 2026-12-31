@@ -1,27 +1,50 @@
 /** Загрузка данных сайта: манифест, курсы, глоссарий, таблица прежних id. Каждый файл — один раз. */
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { CourseOverlay, GlossaryEntry, LangManifest, Manifest, SiteCourse, SiteData, TItem } from '../content-model/siteData';
 import type { Lang } from './i18n';
+import { isLikelyOfflineError } from './pwaModel';
 
 const base = () => (import.meta.env?.BASE_URL ?? '/').replace(/\/?$/, '/');
 let version = '';
 let manifestPromise: Promise<Manifest> | null = null;
 const cache = new Map<string, Promise<unknown>>();
 
+export class OfflineResourceError extends Error {
+  readonly offline = true;
+  readonly resource: string;
+
+  constructor(resource: string, cause?: unknown) {
+    super(`${resource}: offline`);
+    this.name = 'OfflineResourceError';
+    this.resource = resource;
+    if (cause !== undefined) {
+      (this as Error & { cause?: unknown }).cause = cause;
+    }
+  }
+}
+
+function isBrowserOffline(): boolean {
+  return typeof navigator !== 'undefined' && navigator.onLine === false;
+}
+
 async function fetchJsonOnce<T>(url: string, path: string): Promise<{ data?: T; retryable?: boolean; error?: Error }> {
   try {
     const r = await fetch(url);
     if (!r.ok) {
-      const retryable = r.status === 502 || r.status === 503 || r.status === 504;
+      const retryable = !isBrowserOffline() && (r.status === 502 || r.status === 503 || r.status === 504);
       return { retryable, error: new Error(`${path}: ${r.status}`) };
     }
     const ct = r.headers.get('content-type') || '';
     if (ct.includes('text/html')) {
-      return { retryable: true, error: new Error(`${path}: ожидался JSON, но получен HTML (${ct})`) };
+      return { retryable: !isBrowserOffline(), error: new Error(`${path}: ожидался JSON, но получен HTML (${ct})`) };
     }
     return { data: (await r.json()) as T };
   } catch (e) {
-    return { retryable: true, error: e instanceof Error ? e : new Error(String(e)) };
+    const offlineNow = isBrowserOffline();
+    if (isLikelyOfflineError(e, !offlineNow)) {
+      return { retryable: !offlineNow, error: new OfflineResourceError(path, e) };
+    }
+    return { retryable: !offlineNow, error: e instanceof Error ? e : new Error(String(e)) };
   }
 }
 
@@ -56,14 +79,45 @@ export const loadArticleTitles = async (lang: Lang): Promise<Record<string, stri
   return loadEnArticleIndex();
 };
 
+async function fetchMarkdownOnce(url: string, id: string): Promise<string> {
+  let r: Response;
+  try {
+    r = await fetch(url);
+  } catch (e) {
+    if (isLikelyOfflineError(e, !isBrowserOffline())) {
+      throw new OfflineResourceError(id, e);
+    }
+    throw e instanceof Error ? e : new Error(String(e));
+  }
+  if (!r.ok) {
+    throw new Error(`${id}: ${r.status}`);
+  }
+  const ct = r.headers.get('content-type') || '';
+  if (ct.includes('text/html')) {
+    throw new Error(`${id}: 404`);
+  }
+  return r.text();
+}
+
 /** Текст статьи: отдельный файл, чтобы не скачивать всю библиотеку сразу. */
 export const loadArticle = async (id: string, lang: Lang = 'ru'): Promise<{ text: string; title: string | null; translated: boolean }> => {
   const m = await loadManifest();
   const en = lang === 'en' ? await load<Record<string, string>>('content/articles-en/index.json').catch(() => null) : null;
   const translated = !!en && id in en;
-  const r = await fetch(`${base()}content/${translated ? 'articles-en' : 'articles'}/${id}.md?v=${m.version}`);
-  if (!r.ok) throw new Error(`${id}: ${r.status}`);
-  return { text: await r.text(), title: translated ? en[id] || null : null, translated };
+  const ruUrl = `${base()}content/articles/${id}.md?v=${m.version}`;
+  if (translated) {
+    const enUrl = `${base()}content/articles-en/${id}.md?v=${m.version}`;
+    try {
+      const text = await fetchMarkdownOnce(enUrl, id);
+      return { text, title: en[id] || null, translated: true };
+    } catch {
+      // Если EN-файл недоступен (например, не попал в кеш), пробуем оригинальную русскую версию.
+      const fallbackText = await fetchMarkdownOnce(ruUrl, id);
+      return { text: fallbackText, title: null, translated: false };
+    }
+  }
+  const text = await fetchMarkdownOnce(ruUrl, id);
+  return { text, title: null, translated: false };
 };
 export const loadManifest = (): Promise<Manifest> => {
   if (!manifestPromise) {
@@ -156,11 +210,12 @@ function isValidChangelogData(raw: unknown): raw is ChangelogData {
 
 export const loadChangelog = async (): Promise<ChangelogData | null> => {
   const url = `${base()}changelog.json`;
-  for (let attempt = 0; attempt < 2; attempt++) {
+  const maxAttempts = isBrowserOffline() ? 1 : 2;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
       const r = await fetch(url, { cache: 'no-cache' });
       if (!r.ok) {
-        if (attempt === 0) {
+        if (attempt + 1 < maxAttempts) {
           await new Promise((res) => setTimeout(res, 250));
           continue;
         }
@@ -168,7 +223,7 @@ export const loadChangelog = async (): Promise<ChangelogData | null> => {
       }
       const ct = r.headers.get('content-type') || '';
       if (ct.includes('text/html')) {
-        if (attempt === 0) {
+        if (attempt + 1 < maxAttempts) {
           await new Promise((res) => setTimeout(res, 250));
           continue;
         }
@@ -178,7 +233,7 @@ export const loadChangelog = async (): Promise<ChangelogData | null> => {
       if (!isValidChangelogData(data)) return null;
       return data;
     } catch {
-      if (attempt === 0) {
+      if (attempt + 1 < maxAttempts) {
         await new Promise((res) => setTimeout(res, 250));
         continue;
       }
@@ -188,16 +243,33 @@ export const loadChangelog = async (): Promise<ChangelogData | null> => {
   return null;
 };
 
-export type Async<T> = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; value: T };
+export type Async<T> =
+  | { state: 'loading' }
+  | { state: 'error'; message: string; offline: boolean; retry: () => void }
+  | { state: 'ready'; value: T };
 
 export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]): Async<T> {
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
   const [s, setS] = useState<Async<T>>({ state: 'loading' });
   useEffect(() => {
     let alive = true;
     setS({ state: 'loading' });
-    fn().then((value) => alive && setS({ state: 'ready', value }), (e: unknown) => alive && setS({ state: 'error', message: e instanceof Error ? e.message : String(e) }));
+    fn().then(
+      (value) => alive && setS({ state: 'ready', value }),
+      (e: unknown) => {
+        if (!alive) return;
+        const offline = isLikelyOfflineError(e, !isBrowserOffline());
+        setS({
+          state: 'error',
+          message: e instanceof Error ? e.message : String(e),
+          offline,
+          retry,
+        });
+      },
+    );
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+  }, [...deps, attempt]);
   return s;
 }

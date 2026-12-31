@@ -449,6 +449,15 @@ export function migrateTrainerProgress(
   return { progress: next, moved };
 }
 
+/** Чистое состояние прогресса после осознанного сброса (флаги миграций уже выставлены). */
+export const createResetProgress = (): Progress => ({
+  v: 1,
+  lessons: {},
+  ex: {},
+  migrated: true,
+  trainersMigrated: true,
+});
+
 /** Удаляет прежний ключ практикумов при полном сбросе прогресса, чтобы старые записи не перенеслись повторно. */
 export function clearLegacyTrainerProgress(storage: Pick<Storage, 'removeItem'> | undefined = safe()): void {
   try {
@@ -456,6 +465,19 @@ export function clearLegacyTrainerProgress(storage: Pick<Storage, 'removeItem'> 
   } catch {
     /* хранилище недоступно */
   }
+}
+
+/**
+ * Удаляет все устаревшие ключи прогресса (`elephantorina.progress.v2` и `elephantorina.trainers.v1`)
+ * при полном сбросе, чтобы миграция никогда не воскресила сброшенные данные.
+ */
+export function clearAllLegacyProgress(storage: Pick<Storage, 'removeItem'> | undefined = safe()): void {
+  try {
+    storage?.removeItem(LEGACY_PROGRESS_KEY);
+  } catch {
+    /* хранилище недоступно */
+  }
+  clearLegacyTrainerProgress(storage);
 }
 
 export function loadProgress(

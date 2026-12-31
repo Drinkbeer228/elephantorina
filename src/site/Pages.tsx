@@ -1,6 +1,6 @@
 import { ArticleBody, resolveArticleLang } from './article';
 import { Mascot } from './icons';
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import type { GlossaryEntry, SiteSource } from '../content-model/siteData';
 import {
   buildArticleCourseIndex,
@@ -24,12 +24,13 @@ import {
   useAsync,
 } from './data';
 import { translate, useT } from './i18n';
+import { lazyRetry } from './lazyRetry';
 import { href } from './logic';
 import { locCourseMeta, locUnitTitle, stripStagePrefix } from './localize';
 import { filterLibraryGroupsByQuery, groupLibraryArticles, resolveLibraryDisciplineKey } from './libraryModel';
 import { ErrorBox, LibTabs, Loading, Page, SourceLink } from './ui';
 
-const LazyReviewBlock = lazy(() =>
+const LazyReviewBlock = lazyRetry(() =>
   import('./ReviewBlock').then((m) => ({ default: m.ReviewBlock })),
 );
 
@@ -55,7 +56,7 @@ function Articles() {
   );
 
   if (man.state === 'loading') return <Page><Loading /></Page>;
-  if (man.state === 'error') return <Page><ErrorBox message={man.message} /></Page>;
+  if (man.state === 'error') return <Page><ErrorBox message={man.message} offline={man.offline} onRetry={man.retry} /></Page>;
   const m = man.value;
   const enTitles = enIdx.state === 'ready' ? enIdx.value : {};
   const meta = (slug: string) => {
@@ -211,7 +212,7 @@ function AllSources({ source }: { source?: string }) {
   }, [man.state, source]);
   const back = { to: href.library(), label: t('lib.title') };
   if (man.state === 'loading') return <Page back={back}><Loading /></Page>;
-  if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
+  if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} offline={man.offline} onRetry={man.retry} /></Page>;
   const ql = q.trim().toLowerCase();
   const match = (s: SiteSource) => !ql || `${s.title} ${(s.authors ?? []).join(' ')} ${s.year ?? ''} ${s.library_book_id ?? ''}`.toLowerCase().includes(ql);
   const visible = man.value.sources.filter(match);
@@ -247,9 +248,9 @@ export function ArticlePage({ id }: { id: string }) {
   }, [mc, id]);
   const back = { to: href.library(), label: t('lib.title') };
   if (man.state === 'loading' || text.state === 'loading') return <Page back={back}><Loading /></Page>;
-  if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
+  if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} offline={man.offline} onRetry={man.retry} /></Page>;
   const title = (text.state === 'ready' ? text.value.title : null) ?? man.value.sources.find((s) => s.library_book_id === id)?.title ?? id;
-  if (text.state === 'error') return <Page back={back}><ErrorBox message={text.message} /></Page>;
+  if (text.state === 'error') return <Page back={back}><ErrorBox message={text.message} offline={text.offline} onRetry={text.retry} /></Page>;
   const articleLang = resolveArticleLang(text.value.translated);
   const langManifest = ov.state === 'ready' ? ov.value.langManifest : null;
   const overlays = ov.state === 'ready' ? ov.value.overlays : {};
@@ -358,7 +359,7 @@ export function Glossary() {
     }).sort((a, b) => a.term.localeCompare(b.term, lang)).filter((x) => !q.trim() || `${x.term} ${x.definition}`.toLowerCase().includes(q.trim().toLowerCase()));
   }, [g, go, q, lang]);
   if (g.state === 'loading' || man.state === 'loading') return <Page><Loading /></Page>;
-  if (g.state === 'error') return <Page><ErrorBox message={g.message} /></Page>;
+  if (g.state === 'error') return <Page><ErrorBox message={g.message} offline={g.offline} onRetry={g.retry} /></Page>;
   const sources = new Map((man.state === 'ready' ? man.value.sources : []).map((s) => [s.id, s]));
   return (
     <Page title={t('glossary.title')} hideTitleOn="all">
@@ -388,7 +389,7 @@ export function About() {
   const man = useAsync(loadManifest, []);
   const back = { to: href.settings, label: t('tab.settings') };
   if (man.state === 'loading') return <Page back={back}><Loading /></Page>;
-  if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} /></Page>;
+  if (man.state === 'error') return <Page back={back}><ErrorBox message={man.message} offline={man.offline} onRetry={man.retry} /></Page>;
   const s = man.value.stats;
   const articleCount = groupLibraryArticles(man.value, {}).all.length;
   const termCount = s.terms.draft + s.terms.editorial + s.terms.expert;

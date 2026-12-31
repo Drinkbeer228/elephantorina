@@ -56,3 +56,5 @@ tmp_*.jpeg
 tmp_*.webp
 изображение.png_*
 
+# Local browser verification artifacts
+.playwright-cli/

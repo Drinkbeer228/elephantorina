@@ -350,6 +350,7 @@ export const ModulePicker = memo(function ModulePicker({
             aria-label={prevCourseMeta ? prevCourseMeta.text.title : t('courses.switcherAria')}
             title={prevCourseMeta?.text.title}
             data-testid="courses-prev"
+            data-no-ui-sound="1"
           >
             <NavArrowIcon dir="left" />
           </button>
@@ -388,6 +389,7 @@ export const ModulePicker = memo(function ModulePicker({
                       title={meta.text.title}
                       data-testid={`courses-dot-${course.slug}`}
                       data-active={isActive ? '1' : undefined}
+                      data-no-ui-sound="1"
                       onClick={() => setSelectedSlug(course.slug)}
                     >
                       <span className="mpick-dot-bar" aria-hidden="true" />
@@ -406,6 +408,7 @@ export const ModulePicker = memo(function ModulePicker({
             aria-label={nextCourseMeta ? nextCourseMeta.text.title : t('courses.switcherAria')}
             title={nextCourseMeta?.text.title}
             data-testid="courses-next"
+            data-no-ui-sound="1"
           >
             <NavArrowIcon dir="right" />
           </button>
@@ -445,6 +448,7 @@ export const ModulePicker = memo(function ModulePicker({
                       aria-current={item.isHere ? 'location' : undefined}
                       aria-label={t('courses.unitJumpAria', { n: item.unitIndex + 1, title: cleanTitle })}
                       data-unit-id={item.unit.id}
+                      data-no-ui-sound="1"
                       onClick={() => triggerJump(selectedCourse.slug, item.unit.id)}
                     >
                       <span className="mpick-unit-idx tabnum" aria-hidden="true">

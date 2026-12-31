@@ -6262,3 +6262,138 @@ body:has(.lessonview){
 @media (prefers-reduced-motion:reduce){
   .biome-atmosphere{display:none}
 }
+
+/* ── Офлайн-индикатор и состояние ошибок сети ── */
+.state.err .err-msg{
+  margin:0;
+}
+.state.err .err-actions{
+  margin-top:12px;
+  display:flex;
+  justify-content:center;
+}
+.state.err .err-retry-btn{
+  min-height:38px;
+  padding:7px 16px;
+  font-size:14px;
+}
+
+.net-status-wrap{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:calc(80px + env(safe-area-inset-bottom));
+  width:100%;
+  max-width:var(--app-max-w);
+  margin:0 auto;
+  padding:0 12px;
+  z-index:24;
+  display:flex;
+  justify-content:flex-end;
+  pointer-events:none;
+}
+.net-status-wrap.is-lesson{
+  bottom:calc(86px + env(safe-area-inset-bottom));
+  top:auto;
+}
+.net-status-pill{
+  pointer-events:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  max-width:min(100%, 340px);
+  padding:5px 11px;
+  border-radius:999px;
+  background:rgba(248,243,232,.95);
+  border:1px solid #C9BC9F;
+  color:#242823;
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.25;
+  box-shadow:0 4px 14px rgba(38,24,10,.14);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.net-status-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex:none;
+  background:#8C6E3B;
+}
+.net-status-pill.is-offline .net-status-dot{
+  background:#B85D42;
+}
+.net-status-pill.is-caching .net-status-dot{
+  background:#A97B2E;
+}
+.net-status-pill.is-ready-toast .net-status-dot{
+  background:#2E6B47;
+}
+.net-status-pill.is-update-ready .net-status-dot{
+  background:#2E6B47;
+}
+.net-status-pill.is-quota-error .net-status-dot{
+  background:#B85D42;
+}
+.net-status-text{
+  min-width:0;
+}
+.net-status-action{
+  border:1px solid #2E6B47;
+  background:#2E6B47;
+  color:#FAF5E8;
+  border-radius:999px;
+  padding:3px 9px;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+  cursor:pointer;
+  flex:none;
+}
+.net-status-action:hover{
+  background:#245538;
+}
+.net-status-close{
+  border:0;
+  background:transparent;
+  color:#6B6356;
+  padding:0 2px;
+  font-size:15px;
+  line-height:1;
+  cursor:pointer;
+  flex:none;
+}
+.net-status-close:hover{
+  color:#242823;
+}
+
+.settings-offline-val{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:#4A463D;
+  font-size:13.5px;
+  font-weight:600;
+  text-align:right;
+}
+.settings-offline-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex:none;
+  background:#A69A84;
+}
+.settings-offline-dot.is-ready{
+  background:#2E6B47;
+}
+.settings-offline-dot.is-offline,
+.settings-offline-dot.is-warn{
+  background:#B85D42;
+}
+.settings-offline-dot.is-update{
+  background:#A97B2E;
+}
+.settings-offline-actions{
+  padding-top:10px;
+}

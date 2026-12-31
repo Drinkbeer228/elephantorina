@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ALL_QUESTS_BONUS_XP, COMBO_BONUS, LESSON_PASS_PCT, LESSON_XP, PERFECT_BONUS, PROGRESS_KEY, QUEST_XP_REWARD,
+  ALL_QUESTS_BONUS_XP, COMBO_BONUS, LEGACY_PROGRESS_KEY, LESSON_PASS_PCT, LESSON_XP, PERFECT_BONUS, PROGRESS_KEY, QUEST_XP_REWARD,
   REPEAT_PERFECT_BONUS, REPEAT_XP, TRAINER_PROGRESS_KEY,
-  claimQuestRewards, clearLegacyTrainerProgress, completeLesson, completeReviewSession, dayKey, dueForReview, emptyProgress,
-  lessonXp, loadProgress, migrateLegacy, migrateTrainerProgress, mistakeCount, parseProgress, recordAnswer, recordTrainerScore,
-  streak, visitLesson,
+  claimQuestRewards, clearAllLegacyProgress, clearLegacyTrainerProgress, completeLesson, completeReviewSession, createResetProgress,
+  dayKey, dueForReview, emptyProgress, lessonXp, loadProgress, migrateLegacy, migrateTrainerProgress, mistakeCount, parseProgress,
+  recordAnswer, recordTrainerScore, saveProgress, streak, visitLesson,
 } from './store';
 import { isDevToolEnabled, legacySearchToHash, optionOrder, parseHash, plural, termPairRounds, termQuestions } from './logic';
 import type { Term } from '../content-model/types';
@@ -410,4 +410,57 @@ test('безопасная миграция elephantorina.trainers.v1 в slonoli
   storeMap.set(PROGRESS_KEY, JSON.stringify({ v: 1, lessons: {}, ex: {}, migrated: true, trainersMigrated: true }));
   const afterReset = loadProgress(mockStorage);
   assert.equal(afterReset.trainers, undefined);
+});
+
+test('полный сброс удаляет elephantorina.progress.v2 и elephantorina.trainers.v1 и не даёт миграции воскресить прогресс', () => {
+  const storeMap = new Map<string, string>();
+  const mockStorage = {
+    getItem: (k: string) => storeMap.get(k) ?? null,
+    setItem: (k: string, v: string) => { storeMap.set(k, v); },
+    removeItem: (k: string) => { storeMap.delete(k); },
+  };
+
+  // На устройстве есть активный прогресс и оба старых ключа миграции
+  const active = completeLesson(recordAnswer(emptyProgress(), 'ex:resp-vocal-01', 'slonovedenie', false, T0), 'lsn:slon-1-1', 'slonovedenie', 100, T0);
+  saveProgress({ ...active, migrated: true, trainersMigrated: true }, mockStorage);
+  storeMap.set(
+    LEGACY_PROGRESS_KEY,
+    JSON.stringify({ questions: { 'resp-vocal-01': { ok: true, n: 3, at: '2026-11-01T00:00:00Z' } }, topics: {} }),
+  );
+  storeMap.set(
+    TRAINER_PROGRESS_KEY,
+    JSON.stringify({ 'ethogram-body-signals': { score: 90, at: '2026-11-20T12:00:00.000Z' } }),
+  );
+
+  // Обычная загрузка без сброса сохраняет весь текущий прогресс
+  const beforeReset = loadProgress(mockStorage);
+  assert.equal(beforeReset.lessons['lsn:slon-1-1']?.done, true);
+  assert.equal(beforeReset.ex['ex:resp-vocal-01']?.n, 1);
+
+  // Выполняем полный сброс так же, как SettingsPage.confirmReset
+  clearAllLegacyProgress(mockStorage);
+  saveProgress(createResetProgress(), mockStorage);
+
+  assert.equal(storeMap.has(LEGACY_PROGRESS_KEY), false, 'elephantorina.progress.v2 должен быть удалён');
+  assert.equal(storeMap.has(TRAINER_PROGRESS_KEY), false, 'elephantorina.trainers.v1 должен быть удалён');
+
+  const afterReset = loadProgress(mockStorage);
+  assert.deepEqual(afterReset.lessons, {});
+  assert.deepEqual(afterReset.ex, {});
+  assert.equal(afterReset.trainers, undefined);
+  assert.equal(afterReset.migrated, true);
+  assert.equal(afterReset.trainersMigrated, true);
+
+  // Даже если основной ключ позже сотрётся или повредится, повторная миграция не воскресит сброшенное
+  storeMap.delete(PROGRESS_KEY);
+  const reloadedFresh = loadProgress(mockStorage);
+  const remigrated = migrateLegacy(
+    reloadedFresh,
+    mockStorage.getItem(LEGACY_PROGRESS_KEY),
+    { 'resp-vocal-01': 'ex:resp-vocal-01' },
+    { 'ex:resp-vocal-01': 'slonovedenie' },
+  );
+  assert.equal(remigrated.moved, 0);
+  assert.deepEqual(remigrated.progress.ex, {});
+  assert.equal(remigrated.progress.trainers, undefined);
 });

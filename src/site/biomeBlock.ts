@@ -7,7 +7,13 @@
 import type { SiteCourse, SiteUnit } from '../content-model/siteData';
 import type { SectionBiome } from '../content-model/pathLayout';
 import { unitColor } from './header';
-import { isSoundEnabled } from './sound';
+import {
+  acquireSharedAudioContext,
+  getAudioDestination,
+  isAudioContextResumableState,
+  isSoundEnabled,
+  shouldRecreateAudioContext,
+} from './sound';
 import type { UnifiedNodeInfo, UnifiedUnitEntry } from './unifiedPath';
 
 /** Целевой пилотный раздел первого среза («Этап 1. Знакомство»). */
@@ -180,6 +186,8 @@ export interface BiomeBlockSpec {
     stridePx: number;
     kinds: readonly BiomePropKind[];
     seed: number;
+    /** Типы пропов, отключённые без изменения индексов и раскладки остальных слотов пула. */
+    disabledKinds?: readonly BiomePropKind[];
   };
 }
 
@@ -231,6 +239,19 @@ const CANOPY_TREE_KINDS: ReadonlySet<BiomePropKind> = new Set([
   'banyanCanopy',
   'palmFrond',
 ]);
+
+/** Типы пропов, отключённые во всех зонах саванны с сохранением индексов остальных слотов пула. */
+export const SAVANNA_DISABLED_PROP_KINDS: readonly BiomePropKind[] = [
+  'bush',
+  'acacia',
+  'baobab',
+  'feverAcacia',
+  'oldAcacia',
+  'charredTrunk',
+  'moistGrass',
+  'sedgeClump',
+  'cliff',
+];
 
 /** Проверяет, рисуется ли проп в нижнем грунтовом слое (под объёмными ориентирами). */
 export function isGroundLayerPropKind(kind: BiomePropKind): boolean {
@@ -1111,6 +1132,7 @@ export function buildBiomeBlockSpec(
       stridePx,
       kinds: propKinds,
       seed: hashString(`${entry.course.slug}:${entry.unit.id}`),
+      ...(kind === 'savanna' ? { disabledKinds: SAVANNA_DISABLED_PROP_KINDS } : {}),
     },
   };
 }
@@ -1177,6 +1199,7 @@ export function computeRecycledPropSlots({
   // поэтому в узкой центральной колонке (`safeW <= 560`) прячем краевые обрезы и высокие кроны,
   // оставляя приземную флору (`fallenLog`, `buttressRoot`, `fern`, `mossRock` и т. д.) для цельной склейки.
   const shouldHideNarrowDesktop = hideEdgeAndTreesOnNarrowDesktop ?? true;
+  const disabledKinds = pool.disabledKinds?.length ? new Set<BiomePropKind>(pool.disabledKinds) : null;
 
   for (let offset = 0; offset < size; offset++) {
     const virtualIndex = firstVirtual + offset;
@@ -1192,6 +1215,7 @@ export function computeRecycledPropSlots({
     const isEdgeAnchored = EDGE_ANCHORED_KINDS.has(kind);
     const isGround = GROUND_LAYER_KINDS.has(kind);
     const isCanopyTree = CANOPY_TREE_KINDS.has(kind);
+    const isDisabledKind = Boolean(disabledKinds?.has(kind));
 
     const isWideDesktop = isDesktop && safeW > 720;
 
@@ -1396,7 +1420,7 @@ export function computeRecycledPropSlots({
       scale,
       flip,
       opacity,
-      visible: inBounds && inWindow && !hiddenOnDesktop && !blockedByAvoidRect,
+      visible: !isDisabledKind && inBounds && inWindow && !hiddenOnDesktop && !blockedByAvoidRect,
     };
   }
 
@@ -1423,24 +1447,190 @@ interface AudioCtorWindow {
 
 /**
  * Создаёт лёгкий автономный Web Audio контроллер атмосферы блока.
- * Работает на собственном контексте (не мешает SFX в `sound.ts`), уважает `isSoundEnabled()`
- * и гарантированно освобождает все узлы при быстром входе/выходе из урока.
+ * По умолчанию переиспользует общий AudioContext из `sound.ts` (без закрытия при размонтировании блока),
+ * уважает `isSoundEnabled()`, обрабатывает `'suspended'`/`'interrupted'`/`'closed'`,
+ * останавливает шумовые узлы при выключении звука и скрытой вкладке и чисто освобождает ресурсы в `dispose()`.
  */
+export const SAVANNA_AMBIENT_AUDIO_PATH = 'audio/savanna-wind-v2.m4a';
+export const SAVANNA_AMBIENT_LOOP_DURATION_SEC = 48;
+const AMBIENT_AUDIO_RETRY_COOLDOWN_MS = 30_000;
+
+/** Возвращает URL оптимизированного фонового файла для профиля биома (для джунглей и silent — `null`). */
+export function resolveAmbientAudioUrl(
+  profile: AmbientAudioProfile,
+  baseUrl?: string,
+): string | null {
+  if (profile !== 'savanna-day') return null;
+  const rawBase = baseUrl ?? (typeof import.meta !== 'undefined' ? import.meta.env?.BASE_URL : undefined) ?? '/';
+  const normalizedBase = rawBase.replace(/\/?$/, '/');
+  return `${normalizedBase}${SAVANNA_AMBIENT_AUDIO_PATH}`;
+}
+
+interface AmbientBufferCacheEntry {
+  ctx: AudioContext;
+  url: string;
+  buffer: AudioBuffer;
+}
+
+interface AmbientPlaybackAnchor {
+  ctx: AudioContext;
+  url: string;
+  startedAt: number;
+  offset: number;
+  loopDuration: number;
+}
+
+let cachedAmbientAudio: AmbientBufferCacheEntry | null = null;
+let ambientLoadPromises = new WeakMap<AudioContext, Map<string, Promise<AudioBuffer | null>>>();
+let ambientFailedAt = new WeakMap<AudioContext, Map<string, number>>();
+let activeSharedAmbientStop: (() => void) | null = null;
+let savannaPlaybackAnchor: AmbientPlaybackAnchor | null = null;
+
+/** Сбрасывает кэш декодированного фонового буфера и позицию петли (для модульных тестов). */
+export function clearAmbientAudioCacheForTests(): void {
+  cachedAmbientAudio = null;
+  ambientLoadPromises = new WeakMap();
+  ambientFailedAt = new WeakMap();
+  activeSharedAmbientStop = null;
+  savannaPlaybackAnchor = null;
+}
+
+function getExactLoopDuration(buffer: AudioBuffer): number {
+  const dur = Number.isFinite(buffer.duration) && buffer.duration > 0 ? buffer.duration : 0;
+  // Защита от возможного хвостового AAC-паддинга длиннее ровно 48.000 с в отдельных декодерах.
+  if (dur > SAVANNA_AMBIENT_LOOP_DURATION_SEC + 0.02) {
+    return SAVANNA_AMBIENT_LOOP_DURATION_SEC;
+  }
+  return dur;
+}
+
+function computeLoopOffset(ctx: AudioContext, url: string, loopDuration: number): number {
+  if (loopDuration <= 0) return 0;
+  const anchor = savannaPlaybackAnchor;
+  if (!anchor || anchor.ctx !== ctx || anchor.url !== url || anchor.loopDuration <= 0) return 0;
+  const elapsed = Math.max(0, ctx.currentTime - anchor.startedAt);
+  const offset = (anchor.offset + elapsed) % loopDuration;
+  return Number.isFinite(offset) && offset >= 0 && offset < loopDuration ? offset : 0;
+}
+
+function saveLoopOffset(ctx: AudioContext, url: string, loopDuration: number): void {
+  const anchor = savannaPlaybackAnchor;
+  if (!anchor || anchor.ctx !== ctx || anchor.url !== url || loopDuration <= 0) return;
+  const elapsed = Math.max(0, ctx.currentTime - anchor.startedAt);
+  const nextOffset = (anchor.offset + elapsed) % loopDuration;
+  if (Number.isFinite(nextOffset)) {
+    savannaPlaybackAnchor = {
+      ctx,
+      url,
+      startedAt: ctx.currentTime,
+      offset: nextOffset,
+      loopDuration,
+    };
+  }
+}
+
+function decodeAudioDataCompat(ctx: AudioContext, raw: ArrayBuffer): Promise<AudioBuffer> {
+  return new Promise<AudioBuffer>((resolve, reject) => {
+    let settled = false;
+    const onResolve = (buf: AudioBuffer) => {
+      if (settled) return;
+      settled = true;
+      resolve(buf);
+    };
+    const onReject = (err: unknown) => {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    };
+    try {
+      const maybePromise = ctx.decodeAudioData(raw, onResolve, onReject);
+      if (maybePromise && typeof (maybePromise as Promise<AudioBuffer>).then === 'function') {
+        (maybePromise as Promise<AudioBuffer>).then(onResolve, onReject);
+      }
+    } catch (err) {
+      onReject(err);
+    }
+  });
+}
+
+function loadAmbientAudioBuffer(
+  audioCtx: AudioContext,
+  url: string,
+  fetchFn: typeof fetch,
+): Promise<AudioBuffer | null> {
+  if (cachedAmbientAudio && cachedAmbientAudio.ctx === audioCtx && cachedAmbientAudio.url === url) {
+    return Promise.resolve(cachedAmbientAudio.buffer);
+  }
+  const failedMap = ambientFailedAt.get(audioCtx);
+  const lastFailAt = failedMap?.get(url);
+  if (lastFailAt !== undefined && Date.now() - lastFailAt < AMBIENT_AUDIO_RETRY_COOLDOWN_MS) {
+    return Promise.resolve(null);
+  }
+
+  let byUrl = ambientLoadPromises.get(audioCtx);
+  if (!byUrl) {
+    byUrl = new Map();
+    ambientLoadPromises.set(audioCtx, byUrl);
+  }
+  const existing = byUrl.get(url);
+  if (existing) return existing;
+
+  const task = fetchFn(url, { credentials: 'same-origin' })
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.arrayBuffer();
+    })
+    .then((raw) => decodeAudioDataCompat(audioCtx, raw))
+    .then((buffer) => {
+      if (!shouldRecreateAudioContext(audioCtx.state)) {
+        cachedAmbientAudio = { ctx: audioCtx, url, buffer };
+        failedMap?.delete(url);
+      }
+      return buffer;
+    })
+    .catch(() => {
+      let map = ambientFailedAt.get(audioCtx);
+      if (!map) {
+        map = new Map();
+        ambientFailedAt.set(audioCtx, map);
+      }
+      map.set(url, Date.now());
+      return null;
+    })
+    .finally(() => {
+      ambientLoadPromises.get(audioCtx)?.delete(url);
+    });
+
+  byUrl.set(url, task);
+  return task;
+}
+
 export function createBiomeAmbientController(
   config: BiomeBlockSpec['ambientAudio'],
   opts?: {
     createContext?: () => AudioContext | null;
     isGlobalSoundEnabled?: () => boolean;
+    fetchAudio?: typeof fetch;
+    ambientAudioUrl?: string | null;
   },
 ): BiomeAmbientController {
   const checkSound = opts?.isGlobalSoundEnabled ?? isSoundEnabled;
   const targetGain = Math.max(0, Math.min(0.12, config.gain));
+  const ownsContext = Boolean(opts?.createContext);
+  const resolvedAudioUrl =
+    opts?.ambientAudioUrl !== undefined ? opts.ambientAudioUrl : resolveAmbientAudioUrl(config.profile);
+  const fetchImpl = opts?.fetchAudio ?? (typeof fetch === 'function' ? fetch : undefined);
+  const IDLE_TEARDOWN_DELAY_MS = 160;
 
   let disposed = false;
   let unlocked = false;
   let enabled = checkSound();
   let paused = false;
   let running = false;
+  let activeAudioMode: 'none' | 'file' | 'procedural' = 'none';
+  let activeLoopDuration = 0;
+  let loadGeneration = 0;
+  let loadingBuffer = false;
 
   let ctx: AudioContext | null = null;
   let noiseSource: AudioBufferSourceNode | null = null;
@@ -1448,35 +1638,53 @@ export function createBiomeAmbientController(
   let lfoOsc: OscillatorNode | null = null;
   let lfoGain: GainNode | null = null;
   let masterGain: GainNode | null = null;
+  let idleTeardownTimer: ReturnType<typeof setTimeout> | null = null;
+  let resumeInFlight: Promise<void> | null = null;
 
-  const makeContext = (): AudioContext | null => {
-    if (opts?.createContext) return opts.createContext();
-    if (typeof window === 'undefined') return null;
-    const w = window as unknown as AudioCtorWindow;
-    const Ctor = w.AudioContext ?? w.webkitAudioContext;
-    if (!Ctor) return null;
-    try {
-      return new Ctor();
-    } catch {
-      return null;
+  const clearIdleTimer = () => {
+    if (idleTeardownTimer !== null) {
+      clearTimeout(idleTeardownTimer);
+      idleTeardownTimer = null;
     }
   };
 
+  const makeContext = (): AudioContext | null => {
+    if (opts?.createContext) return opts.createContext();
+    return acquireSharedAudioContext({ fromUserGesture: unlocked });
+  };
+
+  const canUseFileAudio = (audioCtx: AudioContext): boolean =>
+    Boolean(resolvedAudioUrl && fetchImpl && typeof audioCtx.decodeAudioData === 'function');
+
   const applyGain = (rampSec = 0.25) => {
-    if (disposed || !ctx || !masterGain) return;
+    if (disposed || !ctx || !masterGain || shouldRecreateAudioContext(ctx.state)) return;
     const active = enabled && !paused && config.profile !== 'silent' && targetGain > 0;
     const now = ctx.currentTime;
     try {
-      masterGain.gain.cancelScheduledValues(now);
-      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value || 0.0001), now);
+      if (typeof masterGain.gain.cancelScheduledValues === 'function') {
+        masterGain.gain.cancelScheduledValues(now);
+      }
+      const cur =
+        typeof masterGain.gain.value === 'number' && Number.isFinite(masterGain.gain.value)
+          ? Math.max(0.0001, masterGain.gain.value)
+          : 0.0001;
+      masterGain.gain.setValueAtTime(cur, now);
       masterGain.gain.linearRampToValueAtTime(active ? targetGain : 0.0001, now + rampSec);
     } catch {
       /* AudioParam недоступен в закрытом контексте */
     }
   };
 
-  const teardownNodes = () => {
+  const stopImmediate = () => {
+    if (activeAudioMode === 'file' && ctx && resolvedAudioUrl && activeLoopDuration > 0) {
+      saveLoopOffset(ctx, resolvedAudioUrl, activeLoopDuration);
+    }
+    if (activeSharedAmbientStop === stopImmediate) {
+      activeSharedAmbientStop = null;
+    }
     running = false;
+    activeAudioMode = 'none';
+    activeLoopDuration = 0;
     try {
       noiseSource?.stop();
     } catch {
@@ -1517,10 +1725,27 @@ export function createBiomeAmbientController(
     lfoOsc = null;
     lfoGain = null;
     masterGain = null;
+  };
+
+  const teardownGraphNodes = () => {
+    loadGeneration += 1;
+    loadingBuffer = false;
+    stopImmediate();
+  };
+
+  const teardownNodes = (closeOwnedContext: boolean) => {
+    clearIdleTimer();
+    resumeInFlight = null;
+    teardownGraphNodes();
 
     const closing = ctx;
     ctx = null;
-    if (closing && closing.state !== 'closed') {
+    const dropSharedCache = (closeOwnedContext && ownsContext) || (closing ? shouldRecreateAudioContext(closing.state) : false);
+    if (closing && dropSharedCache) {
+      if (cachedAmbientAudio?.ctx === closing) cachedAmbientAudio = null;
+      if (savannaPlaybackAnchor?.ctx === closing) savannaPlaybackAnchor = null;
+    }
+    if (closeOwnedContext && ownsContext && closing && !shouldRecreateAudioContext(closing.state)) {
       try {
         closing.close().catch(() => undefined);
       } catch {
@@ -1529,9 +1754,81 @@ export function createBiomeAmbientController(
     }
   };
 
-  const buildGraph = (audioCtx: AudioContext): boolean => {
+  const scheduleIdleTeardown = () => {
+    clearIdleTimer();
+    if (!running && !loadingBuffer) return;
+    idleTeardownTimer = setTimeout(() => {
+      idleTeardownTimer = null;
+      if (!disposed && (!enabled || paused)) {
+        teardownGraphNodes();
+      }
+    }, IDLE_TEARDOWN_DELAY_MS);
+  };
+
+  const claimSharedPlaybackSlot = () => {
+    if (ownsContext) return;
+    if (activeSharedAmbientStop && activeSharedAmbientStop !== stopImmediate) {
+      activeSharedAmbientStop();
+    }
+    activeSharedAmbientStop = stopImmediate;
+  };
+
+  const buildFileGraph = (audioCtx: AudioContext, buffer: AudioBuffer): boolean => {
+    if (!resolvedAudioUrl) return false;
     try {
-      // Мягкий 2-секундный буфер розового/тёплого шума дневного ветра саванны.
+      stopImmediate();
+      claimSharedPlaybackSlot();
+
+      const loopDuration = getExactLoopDuration(buffer);
+      const startOffset = computeLoopOffset(audioCtx, resolvedAudioUrl, loopDuration);
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+      if (loopDuration > 0) {
+        src.loopStart = 0;
+        src.loopEnd = loopDuration;
+      }
+
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+
+      src.connect(master);
+      master.connect(ownsContext ? audioCtx.destination : getAudioDestination(audioCtx));
+
+      src.start(0, startOffset);
+
+      if (!ownsContext) {
+        savannaPlaybackAnchor = {
+          ctx: audioCtx,
+          url: resolvedAudioUrl,
+          startedAt: audioCtx.currentTime,
+          offset: startOffset,
+          loopDuration,
+        };
+      }
+
+      noiseSource = src;
+      filterNode = null;
+      lfoOsc = null;
+      lfoGain = null;
+      masterGain = master;
+      running = true;
+      activeAudioMode = 'file';
+      activeLoopDuration = loopDuration;
+      return true;
+    } catch {
+      stopImmediate();
+      return false;
+    }
+  };
+
+  const buildProceduralGraph = (audioCtx: AudioContext): boolean => {
+    try {
+      stopImmediate();
+      claimSharedPlaybackSlot();
+
+      // Мягкий 2-секундный буфер розового/тёплого шума (основной для джунглей и fallback для саванны).
       const sampleRate = Math.max(8000, audioCtx.sampleRate || 44100);
       const length = Math.floor(sampleRate * 2);
       const buffer = audioCtx.createBuffer(1, length, sampleRate);
@@ -1571,7 +1868,7 @@ export function createBiomeAmbientController(
       lfoG.connect(filter.frequency);
       src.connect(filter);
       filter.connect(master);
-      master.connect(audioCtx.destination);
+      master.connect(ownsContext ? audioCtx.destination : getAudioDestination(audioCtx));
 
       src.start();
       lfo.start();
@@ -1582,10 +1879,110 @@ export function createBiomeAmbientController(
       lfoGain = lfoG;
       masterGain = master;
       running = true;
+      activeAudioMode = 'procedural';
+      activeLoopDuration = 0;
       return true;
     } catch {
-      teardownNodes();
+      teardownNodes(ownsContext);
       return false;
+    }
+  };
+
+  const ensureGraphAndFadeIn = (activeCtx: AudioContext, rampSec: number) => {
+    if (disposed || ctx !== activeCtx || !enabled || paused || shouldRecreateAudioContext(activeCtx.state)) {
+      return;
+    }
+    if (running) {
+      applyGain(rampSec);
+      return;
+    }
+
+    if (canUseFileAudio(activeCtx) && resolvedAudioUrl && fetchImpl) {
+      if (
+        cachedAmbientAudio &&
+        cachedAmbientAudio.ctx === activeCtx &&
+        cachedAmbientAudio.url === resolvedAudioUrl
+      ) {
+        if (buildFileGraph(activeCtx, cachedAmbientAudio.buffer)) {
+          applyGain(rampSec);
+        }
+        return;
+      }
+
+      if (loadingBuffer) return;
+      const gen = ++loadGeneration;
+      loadingBuffer = true;
+      void loadAmbientAudioBuffer(activeCtx, resolvedAudioUrl, fetchImpl).then((buffer) => {
+        if (gen !== loadGeneration) return;
+        loadingBuffer = false;
+        if (disposed || ctx !== activeCtx || !enabled || paused || shouldRecreateAudioContext(activeCtx.state)) {
+          return;
+        }
+        if (running) return;
+        const ok = buffer ? buildFileGraph(activeCtx, buffer) : buildProceduralGraph(activeCtx);
+        if (ok && !isAudioContextResumableState(activeCtx.state)) {
+          applyGain(rampSec);
+        }
+      });
+      return;
+    }
+
+    if (buildProceduralGraph(activeCtx) && !isAudioContextResumableState(activeCtx.state)) {
+      applyGain(rampSec);
+    }
+  };
+
+  const ensureRunningAndFadeIn = (rampSec: number) => {
+    if (disposed || config.profile === 'silent' || targetGain <= 0 || !enabled || paused) return;
+    clearIdleTimer();
+
+    if (ctx && shouldRecreateAudioContext(ctx.state)) {
+      if (cachedAmbientAudio?.ctx === ctx) cachedAmbientAudio = null;
+      if (savannaPlaybackAnchor?.ctx === ctx) savannaPlaybackAnchor = null;
+      teardownGraphNodes();
+      ctx = null;
+      resumeInFlight = null;
+    }
+
+    if (!ctx) {
+      ctx = makeContext();
+      if (!ctx) return;
+    }
+
+    const activeCtx = ctx;
+    if (!running) {
+      ensureGraphAndFadeIn(activeCtx, rampSec);
+    }
+
+    if (isAudioContextResumableState(activeCtx.state)) {
+      if (resumeInFlight) return;
+      if (typeof activeCtx.resume !== 'function') return;
+      let rawResume: Promise<void>;
+      try {
+        rawResume = Promise.resolve(activeCtx.resume());
+      } catch {
+        return;
+      }
+      const attempt = rawResume
+        .then(() => {
+          if (disposed || ctx !== activeCtx) return;
+          if (!enabled || paused) {
+            scheduleIdleTeardown();
+            return;
+          }
+          if (!running) {
+            ensureGraphAndFadeIn(activeCtx, rampSec);
+          } else {
+            applyGain(rampSec);
+          }
+        })
+        .catch(() => undefined)
+        .finally(() => {
+          if (resumeInFlight === attempt) resumeInFlight = null;
+        });
+      resumeInFlight = attempt;
+    } else if (running) {
+      applyGain(rampSec);
     }
   };
 
@@ -1594,28 +1991,7 @@ export function createBiomeAmbientController(
     unlocked = true;
     enabled = checkSound();
     if (!enabled || paused) return;
-
-    if (!ctx) {
-      ctx = makeContext();
-      if (!ctx) return;
-      if (!buildGraph(ctx)) return;
-    }
-
-    const activeCtx = ctx;
-    if (activeCtx.state === 'suspended') {
-      activeCtx
-        .resume()
-        .then(() => {
-          if (disposed || ctx !== activeCtx) {
-            teardownNodes();
-            return;
-          }
-          applyGain(0.45);
-        })
-        .catch(() => undefined);
-    } else {
-      applyGain(0.45);
-    }
+    ensureRunningAndFadeIn(0.45);
   };
 
   const setEnabled = (nextEnabled: boolean) => {
@@ -1623,11 +1999,11 @@ export function createBiomeAmbientController(
     if (disposed) return;
     if (!enabled) {
       applyGain(0.12);
+      scheduleIdleTeardown();
       return;
     }
     if (unlocked && !paused) {
-      if (!ctx) start();
-      else applyGain(0.35);
+      ensureRunningAndFadeIn(0.35);
     }
   };
 
@@ -1636,25 +2012,28 @@ export function createBiomeAmbientController(
     if (disposed) return;
     if (paused) {
       applyGain(0.1);
+      scheduleIdleTeardown();
     } else if (unlocked && enabled) {
-      if (!ctx) start();
-      else applyGain(0.35);
+      ensureRunningAndFadeIn(0.35);
     }
   };
 
   const dispose = () => {
     if (disposed) return;
     disposed = true;
+    clearIdleTimer();
     if (ctx && masterGain) {
       try {
         const now = ctx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
+        if (typeof masterGain.gain.cancelScheduledValues === 'function') {
+          masterGain.gain.cancelScheduledValues(now);
+        }
         masterGain.gain.setValueAtTime(0.0001, now);
       } catch {
         /* игнор */
       }
     }
-    teardownNodes();
+    teardownNodes(true);
   };
 
   return {

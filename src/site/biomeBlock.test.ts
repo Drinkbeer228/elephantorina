@@ -5,6 +5,7 @@ import {
   BIOME_BLOCK_ALL_SECTIONS_ENABLED,
   BIOME_ZONE_PRESETS,
   buildBiomeBlockSpec,
+  clearAmbientAudioCacheForTests,
   computeJungleCorridorBands,
   computeRecycledPropSlots,
   computeRiverGeometry,
@@ -15,6 +16,10 @@ import {
   PILOT_BLOCK_UNIT_ID,
   PILOT_BLOCK_UNIT_IDS,
   resolveActivePilotBlockId,
+  resolveAmbientAudioUrl,
+  SAVANNA_AMBIENT_AUDIO_PATH,
+  SAVANNA_AMBIENT_LOOP_DURATION_SEC,
+  SAVANNA_DISABLED_PROP_KINDS,
 } from './biomeBlock';
 import {
   NODE_PLAQUE_HEIGHT,
@@ -538,6 +543,470 @@ test('ambient audio controller supports jungle-day profile, prevents duplicate g
   assert.equal(createdContexts, 1);
 });
 
+test('ambient audio controller recovers from interrupted/closed, stops nodes when muted or hidden, and keeps shared AudioContext alive', async () => {
+  const { resetSoundStateForTests } = await import('./sound');
+
+  // 1) Проверка восстановления из 'interrupted', пересоздания из 'closed' и остановки DSP при mute/hidden
+  const ownedInstances: Array<{
+    state: string;
+    resumeCalls: number;
+    stopped: number;
+    disconnected: number;
+    closed: number;
+  }> = [];
+
+  const makeOwnedCtx = () => {
+    const rec = {
+      state: 'interrupted',
+      resumeCalls: 0,
+      stopped: 0,
+      disconnected: 0,
+      closed: 0,
+    };
+    ownedInstances.push(rec);
+    const param = {
+      value: 0.01,
+      cancelScheduledValues: () => undefined,
+      setValueAtTime: () => undefined,
+      linearRampToValueAtTime: () => undefined,
+    };
+    const mkNode = () => ({
+      connect: () => undefined,
+      disconnect: () => {
+        rec.disconnected += 1;
+      },
+      start: () => undefined,
+      stop: () => {
+        rec.stopped += 1;
+      },
+      buffer: null,
+      loop: false,
+      type: 'sine',
+      frequency: param,
+      Q: param,
+      gain: param,
+    });
+    return {
+      get state() {
+        return rec.state;
+      },
+      currentTime: 0,
+      sampleRate: 44100,
+      destination: {},
+      createBuffer: (_ch: number, len: number) => ({ getChannelData: () => new Float32Array(len) }),
+      createBufferSource: mkNode,
+      createBiquadFilter: mkNode,
+      createOscillator: mkNode,
+      createGain: mkNode,
+      resume: async () => {
+        rec.resumeCalls += 1;
+        rec.state = 'running';
+      },
+      close: async () => {
+        rec.closed += 1;
+        rec.state = 'closed';
+      },
+    } as unknown as AudioContext;
+  };
+
+  const ctrl = createBiomeAmbientController(
+    { profile: 'savanna-day', gain: 0.032, unlockOnFirstTap: true },
+    { createContext: makeOwnedCtx, isGlobalSoundEnabled: () => true },
+  );
+  ctrl.start();
+  await Promise.resolve();
+  assert.equal(ownedInstances.length, 1);
+  assert.equal(ownedInstances[0]!.resumeCalls, 1, 'interrupted context resumed');
+  assert.equal(ctrl.getState().running, true);
+
+  // Mute останавливает шумовые узлы после короткого fade-out
+  ctrl.setEnabled(false);
+  await new Promise((r) => setTimeout(r, 200));
+  assert.equal(ctrl.getState().running, false);
+  assert.equal(ownedInstances[0]!.stopped, 2);
+  assert.equal(ownedInstances[0]!.disconnected, 5);
+
+  // Unmute пересобирает граф (а если контекст был закрыт — создаёт новый)
+  ownedInstances[0]!.state = 'closed';
+  ctrl.setEnabled(true);
+  await Promise.resolve();
+  assert.equal(ownedInstances.length, 2);
+  assert.equal(ctrl.getState().running, true);
+
+  // Hidden останавливает граф, возвращение восстанавливает
+  ctrl.setPaused(true);
+  await new Promise((r) => setTimeout(r, 200));
+  assert.equal(ctrl.getState().running, false);
+  ctrl.setPaused(false);
+  await Promise.resolve();
+  assert.equal(ctrl.getState().running, true);
+  ctrl.dispose();
+
+  // 2) Два блока без createContext делят один общий AudioContext из sound.ts, и dispose() его не закрывает
+  const prevWin = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  let sharedCreated = 0;
+  let sharedClosed = 0;
+  let sharedDisconnected = 0;
+
+  class SharedFakeAudioContext {
+    state = 'running';
+    currentTime = 0;
+    sampleRate = 44100;
+    destination = {};
+    onstatechange: (() => void) | null = null;
+    constructor() {
+      sharedCreated += 1;
+    }
+    createBuffer(_ch: number, len: number) {
+      return { getChannelData: () => new Float32Array(len) };
+    }
+    createGain() {
+      return {
+        gain: {
+          value: 1,
+          cancelScheduledValues: () => {},
+          setValueAtTime: () => {},
+          linearRampToValueAtTime: () => {},
+        },
+        connect: () => {},
+        disconnect: () => {
+          sharedDisconnected += 1;
+        },
+      };
+    }
+    createBiquadFilter() {
+      return {
+        type: 'bandpass',
+        frequency: { value: 340 },
+        Q: { value: 0.7 },
+        connect: () => {},
+        disconnect: () => {
+          sharedDisconnected += 1;
+        },
+      };
+    }
+    createOscillator() {
+      return {
+        type: 'sine',
+        frequency: { value: 0.11 },
+        connect: () => {},
+        disconnect: () => {
+          sharedDisconnected += 1;
+        },
+        start: () => {},
+        stop: () => {},
+      };
+    }
+    createBufferSource() {
+      return {
+        buffer: null,
+        loop: false,
+        connect: () => {},
+        disconnect: () => {
+          sharedDisconnected += 1;
+        },
+        start: () => {},
+        stop: () => {},
+      };
+    }
+    resume() {
+      return Promise.resolve();
+    }
+    suspend() {
+      this.state = 'suspended';
+      return Promise.resolve();
+    }
+    close() {
+      sharedClosed += 1;
+      this.state = 'closed';
+      return Promise.resolve();
+    }
+  }
+
+  Object.defineProperty(globalThis, 'window', {
+    value: { AudioContext: SharedFakeAudioContext },
+    configurable: true,
+  });
+
+  try {
+    resetSoundStateForTests({ enabled: true });
+    const a = createBiomeAmbientController({ profile: 'savanna-day', gain: 0.032, unlockOnFirstTap: true });
+    const b = createBiomeAmbientController({ profile: 'jungle-day', gain: 0.028, unlockOnFirstTap: true });
+    a.start();
+    a.dispose();
+    b.start();
+    b.dispose();
+    assert.equal(sharedCreated, 1, 'both blocks reuse single shared AudioContext');
+    assert.equal(sharedClosed, 0, 'single-block dispose does not close shared AudioContext');
+    assert.equal(sharedDisconnected, 10, 'each block disconnects all 5 of its own nodes');
+  } finally {
+    if (prevWin) Object.defineProperty(globalThis, 'window', prevWin);
+    else delete (globalThis as { window?: unknown }).window;
+    resetSoundStateForTests({ enabled: true });
+  }
+});
+
+test('savanna V2 ambient audio resolves only for savanna-day, caches once, loops seamlessly, guards duplicates, hands off offset, and falls back on error', async () => {
+  const { resetSoundStateForTests } = await import('./sound');
+
+  // 1) URL resolution: savanna gets V2, jungle and silent get null
+  assert.equal(resolveAmbientAudioUrl('savanna-day', '/'), `/${SAVANNA_AMBIENT_AUDIO_PATH}`);
+  assert.equal(
+    resolveAmbientAudioUrl('savanna-day', '/elephantorina/'),
+    `/elephantorina/${SAVANNA_AMBIENT_AUDIO_PATH}`,
+  );
+  assert.equal(resolveAmbientAudioUrl('jungle-day', '/'), null);
+  assert.equal(resolveAmbientAudioUrl('silent', '/'), null);
+
+  const prevWin = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const prevFetch = Object.getOwnPropertyDescriptor(globalThis, 'fetch');
+
+  let currentTime = 0;
+  let createdCtx = 0;
+  let closedCtx = 0;
+  let fetchCalls = 0;
+  let decodeCalls = 0;
+  let activeSources = 0;
+  let maxConcurrentSources = 0;
+  let biquadCount = 0;
+  let oscCount = 0;
+  const startedOffsets: number[] = [];
+  const loopBounds: Array<{ loop: boolean; loopStart: number; loopEnd: number }> = [];
+  let disconnectedCount = 0;
+  let shouldFailFetch = false;
+  let fakeDecodedDuration = 48.042; // simulate trailing AAC padding > 48.02s
+
+  class V2FakeAudioContext {
+    state = 'running';
+    sampleRate = 48000;
+    destination = {};
+    onstatechange: (() => void) | null = null;
+    get currentTime() {
+      return currentTime;
+    }
+    constructor() {
+      createdCtx += 1;
+    }
+    decodeAudioData(_raw: ArrayBuffer) {
+      decodeCalls += 1;
+      return Promise.resolve({ duration: fakeDecodedDuration } as unknown as AudioBuffer);
+    }
+    createBuffer(_ch: number, len: number) {
+      return { getChannelData: () => new Float32Array(len) };
+    }
+    createGain() {
+      return {
+        gain: {
+          value: 1,
+          cancelScheduledValues: () => {},
+          setValueAtTime: () => {},
+          linearRampToValueAtTime: () => {},
+        },
+        connect: () => {},
+        disconnect: () => {
+          disconnectedCount += 1;
+        },
+      };
+    }
+    createBiquadFilter() {
+      biquadCount += 1;
+      return {
+        type: 'bandpass',
+        frequency: { value: 340 },
+        Q: { value: 0.7 },
+        connect: () => {},
+        disconnect: () => {
+          disconnectedCount += 1;
+        },
+      };
+    }
+    createOscillator() {
+      oscCount += 1;
+      return {
+        type: 'sine',
+        frequency: { value: 0.11 },
+        connect: () => {},
+        disconnect: () => {
+          disconnectedCount += 1;
+        },
+        start: () => {},
+        stop: () => {},
+      };
+    }
+    createBufferSource() {
+      const node = {
+        buffer: null as AudioBuffer | null,
+        loop: false,
+        loopStart: 0,
+        loopEnd: 0,
+        stopped: false,
+        connect: () => {},
+        disconnect: () => {
+          disconnectedCount += 1;
+        },
+        start: (_when = 0, offset = 0) => {
+          activeSources += 1;
+          if (activeSources > maxConcurrentSources) maxConcurrentSources = activeSources;
+          startedOffsets.push(offset);
+          loopBounds.push({ loop: node.loop, loopStart: node.loopStart, loopEnd: node.loopEnd });
+        },
+        stop: () => {
+          if (!node.stopped) {
+            node.stopped = true;
+            activeSources = Math.max(0, activeSources - 1);
+          }
+        },
+      };
+      return node;
+    }
+    resume() {
+      this.state = 'running';
+      return Promise.resolve();
+    }
+    suspend() {
+      this.state = 'suspended';
+      return Promise.resolve();
+    }
+    close() {
+      closedCtx += 1;
+      this.state = 'closed';
+      return Promise.resolve();
+    }
+  }
+
+  const fakeFetch = (async () => {
+    fetchCalls += 1;
+    if (shouldFailFetch) throw new Error('offline');
+    return {
+      ok: true,
+      status: 200,
+      arrayBuffer: async () => new ArrayBuffer(16),
+    } as unknown as Response;
+  }) as unknown as typeof fetch;
+
+  Object.defineProperty(globalThis, 'window', {
+    value: { AudioContext: V2FakeAudioContext },
+    configurable: true,
+  });
+  Object.defineProperty(globalThis, 'fetch', {
+    value: fakeFetch,
+    configurable: true,
+  });
+
+  const flush = () => new Promise((r) => setTimeout(r, 15));
+
+  try {
+    resetSoundStateForTests({ enabled: true });
+    clearAmbientAudioCacheForTests();
+
+    // A) First savanna block fetches & decodes V2 once, uses seamless 48.000s loop (clamping AAC pad)
+    const sav1 = createBiomeAmbientController({
+      profile: 'savanna-day',
+      gain: 0.032,
+      unlockOnFirstTap: true,
+    });
+    sav1.start();
+    await flush();
+    assert.equal(createdCtx, 1);
+    assert.equal(fetchCalls, 1, 'V2 file fetched once');
+    assert.equal(decodeCalls, 1, 'V2 file decoded once');
+    assert.equal(biquadCount, 0, 'no procedural bandpass created on V2 path');
+    assert.equal(oscCount, 0, 'no procedural LFO created on V2 path');
+    assert.deepEqual(loopBounds[0], {
+      loop: true,
+      loopStart: 0,
+      loopEnd: SAVANNA_AMBIENT_LOOP_DURATION_SEC,
+    });
+    assert.equal(activeSources, 1);
+    assert.equal(startedOffsets[0], 0);
+
+    // B) Starting a second savanna block WITHOUT disposing the first stops the first (zero overlap!) and preserves offset
+    currentTime = 12.5;
+    const sav2 = createBiomeAmbientController({
+      profile: 'savanna-day',
+      gain: 0.032,
+      unlockOnFirstTap: true,
+    });
+    sav2.start();
+    await flush();
+    assert.equal(createdCtx, 1, 'shared AudioContext reused');
+    assert.equal(fetchCalls, 1, 'second savanna block reuses cached V2 buffer');
+    assert.equal(decodeCalls, 1);
+    assert.equal(maxConcurrentSources, 1, 'never plays two savanna sources simultaneously');
+    assert.equal(activeSources, 1);
+    assert.ok(Math.abs(startedOffsets[1]! - 12.5) < 0.01, `expected offset ~12.5, got ${startedOffsets[1]}`);
+
+    // C) Mute/unmute stops nodes cleanly and restarts from cached buffer with zero extra fetches
+    currentTime = 20;
+    sav2.setEnabled(false);
+    await new Promise((r) => setTimeout(r, 200));
+    assert.equal(activeSources, 0, 'mute stops active V2 source');
+    assert.equal(sav2.getState().running, false);
+
+    sav2.setEnabled(true);
+    await flush();
+    assert.equal(fetchCalls, 1, 'unmute reuses cached buffer');
+    assert.equal(activeSources, 1);
+    assert.ok(Math.abs(startedOffsets[2]! - 20) < 0.01);
+
+    // D) Dispose cleans up without closing shared AudioContext AND preserves cache + loop offset for next block
+    currentTime = 26.25;
+    sav1.dispose();
+    sav2.dispose();
+    assert.equal(activeSources, 0);
+    assert.equal(closedCtx, 0);
+    assert.ok(disconnectedCount >= 6, 'all source & gain nodes disconnected');
+
+    const sav3 = createBiomeAmbientController({
+      profile: 'savanna-day',
+      gain: 0.032,
+      unlockOnFirstTap: true,
+    });
+    sav3.start();
+    await flush();
+    assert.equal(fetchCalls, 1, 'block after dispose() still reuses cached V2 buffer');
+    assert.equal(decodeCalls, 1, 'block after dispose() does not re-decode V2 buffer');
+    assert.equal(activeSources, 1);
+    assert.ok(Math.abs(startedOffsets[3]! - 26.25) < 0.01, `expected offset ~26.25 after dispose, got ${startedOffsets[3]}`);
+    sav3.dispose();
+
+    // E) Jungle block NEVER fetches savanna audio and keeps its 5-node procedural graph
+    const jungle = createBiomeAmbientController({
+      profile: 'jungle-day',
+      gain: 0.028,
+      unlockOnFirstTap: true,
+    });
+    jungle.start();
+    await flush();
+    assert.equal(fetchCalls, 1, 'jungle must never fetch savanna audio');
+    assert.equal(biquadCount, 1, 'jungle keeps procedural bandpass filter');
+    assert.equal(oscCount, 1, 'jungle keeps procedural LFO oscillator');
+    jungle.dispose();
+
+    // F) Savanna gracefully falls back to procedural wind if fetch fails
+    clearAmbientAudioCacheForTests();
+    shouldFailFetch = true;
+    const fallbackSav = createBiomeAmbientController({
+      profile: 'savanna-day',
+      gain: 0.032,
+      unlockOnFirstTap: true,
+    });
+    fallbackSav.start();
+    await flush();
+    assert.equal(fallbackSav.getState().running, true, 'fallback procedural graph starts on fetch error');
+    assert.equal(biquadCount, 2, 'fallback uses procedural bandpass');
+    assert.equal(oscCount, 2, 'fallback uses procedural LFO');
+    fallbackSav.dispose();
+  } finally {
+    clearAmbientAudioCacheForTests();
+    if (prevWin) Object.defineProperty(globalThis, 'window', prevWin);
+    else delete (globalThis as { window?: unknown }).window;
+    if (prevFetch) Object.defineProperty(globalThis, 'fetch', prevFetch);
+    else delete (globalThis as { fetch?: unknown }).fetch;
+    resetSoundStateForTests({ enabled: true });
+  }
+});
+
 test('real published manifest (all 19 sections) maps cleanly to blocks, slon-9 <-> vet #1 seam, and ?pilot=0 rollback', async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
@@ -733,4 +1202,110 @@ test('computeRiverGeometry locks creek and mask fade coordinates to real block h
   }
 });
 
+test('SAVANNA_DISABLED_PROP_KINDS disables expected kinds across all 9 savanna zones without shifting other slots or affecting other biomes', () => {
+  const expectedDisabled = [
+    'bush',
+    'acacia',
+    'baobab',
+    'feverAcacia',
+    'oldAcacia',
+    'charredTrunk',
+    'moistGrass',
+    'sedgeClump',
+    'cliff',
+  ];
+  assert.deepEqual([...SAVANNA_DISABLED_PROP_KINDS], expectedDisabled);
+  const disabledSet = new Set<string>(expectedDisabled);
 
+  const viewports = [
+    { width: 390, height: 844, viewportWidth: 390 },
+    { width: 440, height: 900, viewportWidth: 1440 },
+    { width: 1440, height: 900, viewportWidth: 1440 },
+  ];
+  const scrollPositions = [0, 600, 1200, 1800];
+
+  let sawGrassVisible = false;
+  let sawPebbleVisible = false;
+
+  for (let i = 0; i < 9; i++) {
+    const unitId = `unit:slon-${i + 1}`;
+    const entry = makeEntry('slonovedenie', unitId, {
+      courseIndex: 0,
+      unitIndex: i,
+      globalUnitIndex: i,
+      lessonCount: 6,
+      withReview: true,
+      biome: 'savanna',
+    });
+    const spec = buildBiomeBlockSpec(entry, null);
+    assert.deepEqual(spec.propPool.disabledKinds, SAVANNA_DISABLED_PROP_KINDS, `${unitId} uses SAVANNA_DISABLED_PROP_KINDS`);
+
+    const baselinePool = {
+      size: spec.propPool.size,
+      stridePx: spec.propPool.stridePx,
+      kinds: spec.propPool.kinds,
+      seed: spec.propPool.seed,
+    };
+
+    for (const vp of viewports) {
+      for (const scrollTop of scrollPositions) {
+        const masked = computeRecycledPropSlots({
+          pool: spec.propPool,
+          scrollTop,
+          viewportHeight: vp.height,
+          containerWidth: vp.width,
+          containerHeight: 2600,
+          viewportWidth: vp.viewportWidth,
+        });
+        const baseline = computeRecycledPropSlots({
+          pool: baselinePool,
+          scrollTop,
+          viewportHeight: vp.height,
+          containerWidth: vp.width,
+          containerHeight: 2600,
+          viewportWidth: vp.viewportWidth,
+        });
+
+        assert.equal(masked.length, baseline.length, `${unitId} pool length preserved`);
+        for (let s = 0; s < masked.length; s++) {
+          const m = masked[s]!;
+          const b = baseline[s]!;
+          if (disabledSet.has(m.kind)) {
+            assert.equal(m.visible, false, `${unitId} ${m.kind} slot ${m.slotIndex} must stay hidden`);
+            assert.equal(m.slotIndex, b.slotIndex);
+            assert.equal(m.virtualIndex, b.virtualIndex);
+          } else {
+            assert.deepEqual(m, b, `${unitId} active slot ${m.slotIndex} (${m.kind}) must match baseline exactly`);
+            if (m.kind === 'grass' && m.visible) sawGrassVisible = true;
+            if (m.kind === 'pebble' && m.visible) sawPebbleVisible = true;
+          }
+        }
+      }
+    }
+  }
+
+  assert.ok(sawGrassVisible, 'grass remains visible in savanna');
+  assert.ok(sawPebbleVisible, 'pebble remains visible in savanna');
+
+  for (const vet of VETERINARY_UNITS) {
+    const entry = makeEntry('veterinary', vet.id, {
+      courseIndex: 1,
+      unitIndex: 0,
+      globalUnitIndex: 9,
+      lessonCount: vet.lessons,
+      biome: 'jungle',
+    });
+    const spec = buildBiomeBlockSpec(entry, null);
+    assert.equal(spec.propPool.disabledKinds, undefined, `${vet.id} jungle must not disable savanna prop kinds`);
+  }
+
+  const neutralEntry = makeEntry('other-course', 'unit:other-1', {
+    courseIndex: 2,
+    unitIndex: 0,
+    globalUnitIndex: 19,
+    lessonCount: 3,
+    biome: 'neutral',
+  });
+  const neutralSpec = buildBiomeBlockSpec(neutralEntry, null);
+  assert.equal(neutralSpec.propPool.disabledKinds, undefined, 'neutral biome must not disable savanna prop kinds');
+});
