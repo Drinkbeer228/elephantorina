@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { inflateSync } from 'node:zlib';
 import {
   buildElephantPixelRuns,
   buildWordmarkLayout,
@@ -14,13 +15,40 @@ import {
   renderIconLogoSvg,
 } from './elephantLogoData';
 
-function readPngDimensions(relPath: string): { width: number; height: number } {
+function inspectPngIcon(relPath: string): { width: number; height: number; fillWidthRatio: number } {
   const buf = readFileSync(resolve(process.cwd(), relPath));
   assert.equal(buf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `${relPath}: неверная сигнатура PNG`);
-  return {
-    width: buf.readUInt32BE(16),
-    height: buf.readUInt32BE(20),
-  };
+  const width = buf.readUInt32BE(16);
+  const height = buf.readUInt32BE(20);
+
+  let off = 8;
+  const idat: Buffer[] = [];
+  while (off < buf.length) {
+    const len = buf.readUInt32BE(off);
+    const type = buf.toString('ascii', off + 4, off + 8);
+    if (type === 'IDAT') idat.push(buf.subarray(off + 8, off + 8 + len));
+    off += 12 + len;
+  }
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = width * 4;
+  // Фоновый цвет — верхний левый угол (#F5EFE2)
+  const bgR = raw[1]!;
+  const bgG = raw[2]!;
+  const bgB = raw[3]!;
+  let minX = width;
+  let maxX = -1;
+  for (let y = 0; y < height; y++) {
+    const rowOff = y * (stride + 1) + 1;
+    for (let x = 0; x < width; x++) {
+      const p = rowOff + x * 4;
+      if (raw[p] !== bgR || raw[p + 1] !== bgG || raw[p + 2] !== bgB) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+      }
+    }
+  }
+  const fillWidthRatio = maxX >= minX ? (maxX - minX + 1) / width : 0;
+  return { width, height, fillWidthRatio };
 }
 
 test('пиксельная сетка ELEPHANT_GRID имеет ровно 50×42 и использует только символы палитры', () => {
@@ -69,7 +97,7 @@ test('SVG-генераторы используют crispEdges и не соде�
   assert.doesNotMatch(icon, /<path\b/);
 });
 
-test('сгенерированные SVG и PWA PNG-иконки в public/ валидны и синхронизированы', () => {
+test('сгенерированные SVG и PWA PNG-иконки в public/ валидны, крупно заполнены и синхронизированы', () => {
   const logoSvg = readFileSync(resolve(process.cwd(), 'public/logo.svg'), 'utf8');
   const iconSvg = readFileSync(resolve(process.cwd(), 'public/logo-icon.svg'), 'utf8');
   const faviconSvg = readFileSync(resolve(process.cwd(), 'public/favicon.svg'), 'utf8');
@@ -78,12 +106,26 @@ test('сгенерированные SVG и PWA PNG-иконки в public/ ва
   assert.equal(iconSvg, renderIconLogoSvg({ title: 'Elephantorina' }));
   assert.match(faviconSvg, /shape-rendering="crispEdges"/);
 
-  assert.deepEqual(readPngDimensions('public/apple-touch-icon.png'), { width: 180, height: 180 });
-  assert.deepEqual(readPngDimensions('public/icon-192.png'), { width: 192, height: 192 });
-  assert.deepEqual(readPngDimensions('public/icon-512.png'), { width: 512, height: 512 });
-  assert.deepEqual(readPngDimensions('public/icon-maskable-512.png'), { width: 512, height: 512 });
+  const apple = inspectPngIcon('public/apple-touch-icon.png');
+  const i192 = inspectPngIcon('public/icon-192.png');
+  const i512 = inspectPngIcon('public/icon-512.png');
+  const mask512 = inspectPngIcon('public/icon-maskable-512.png');
+
+  assert.deepEqual({ w: apple.width, h: apple.height }, { w: 180, h: 180 });
+  assert.deepEqual({ w: i192.width, h: i192.height }, { w: 192, h: 192 });
+  assert.deepEqual({ w: i512.width, h: i512.height }, { w: 512, h: 512 });
+  assert.deepEqual({ w: mask512.width, h: mask512.height }, { w: 512, h: 512 });
+
+  // Обычные иконки занимают ~80–89% ширины кадра
+  assert.ok(apple.fillWidthRatio >= 0.8 && apple.fillWidthRatio <= 0.9, `apple fill=${apple.fillWidthRatio}`);
+  assert.ok(i192.fillWidthRatio >= 0.8 && i192.fillWidthRatio <= 0.9, `192 fill=${i192.fillWidthRatio}`);
+  assert.ok(i512.fillWidthRatio >= 0.8 && i512.fillWidthRatio <= 0.9, `512 fill=${i512.fillWidthRatio}`);
+  // Maskable-иконка оставляет safe-zone (~65–72% ширины)
+  assert.ok(mask512.fillWidthRatio >= 0.65 && mask512.fillWidthRatio <= 0.72, `maskable fill=${mask512.fillWidthRatio}`);
 
   const manifest = JSON.parse(readFileSync(resolve(process.cwd(), 'public/manifest.webmanifest'), 'utf8'));
   assert.ok(manifest.icons.some((i: { src: string }) => i.src === 'logo-icon.svg'));
+  assert.ok(manifest.icons.some((i: { src: string; sizes?: string }) => i.src === 'icon-192.png' && i.sizes === '192x192'));
+  assert.ok(manifest.icons.some((i: { src: string; sizes?: string; purpose?: string }) => i.src === 'icon-512.png' && i.sizes === '512x512' && i.purpose === 'any'));
   assert.ok(manifest.icons.some((i: { src: string; purpose?: string }) => i.src === 'icon-maskable-512.png' && i.purpose === 'maskable'));
 });

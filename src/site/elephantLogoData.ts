@@ -253,10 +253,10 @@ export const LOGO_FULL_GEOMETRY = {
 } as const;
 
 export const LOGO_ICON_GEOMETRY = {
-  viewBoxSize: 280,
+  viewBoxSize: 264,
   cellSize: 5,
-  headX: 15,
-  headY: 35,
+  headX: 7,
+  headY: 27,
 } as const;
 
 /** Генерирует автономный SVG полной версии (для `public/logo.svg` и README). */

@@ -59,9 +59,16 @@ function parseHexRgb(hex: string): [number, number, number] {
 
 /**
  * Рендерит пиксельную голову слона в квадратный RGBA PNG без сглаживания (crisp pixel art).
- * `paddingRatio` задаёт долю отступа по краям (для `maskable` используется >= 0.14 для safe-zone).
+ * `targetWidthRatio` задаёт целевую долю ширины кадра (например, ~0.83–0.88 для обычных иконок
+ * и ~0.68 для maskable-иконки с сохранением safe-zone под круглую/сквиркл-маску).
+ * Если целое кратное ячейки попадает рядом с целевым масштабом, используется строго равномерная
+ * сетка `cellPx × cellPx`; иначе — чёткое nearest-neighbor масштабирование без размытия.
  */
-export function renderElephantIconPng(size: number, paddingRatio = 0.09, bgHex = JOURNAL_BG_HEX): Buffer {
+export function renderElephantIconPng(
+  size: number,
+  targetWidthRatio = 0.86,
+  bgHex = JOURNAL_BG_HEX,
+): Buffer {
   const [bgR, bgG, bgB] = parseHexRgb(bgHex);
   const stride = size * 4;
   const raw = Buffer.alloc((stride + 1) * size);
@@ -79,10 +86,15 @@ export function renderElephantIconPng(size: number, paddingRatio = 0.09, bgHex =
     }
   }
 
-  const maxDraw = size * (1 - paddingRatio * 2);
-  const cellPx = Math.max(1, Math.floor(maxDraw / Math.max(ELEPHANT_GRID_COLS, ELEPHANT_GRID_ROWS)));
-  const drawW = cellPx * ELEPHANT_GRID_COLS;
-  const drawH = cellPx * ELEPHANT_GRID_ROWS;
+  const targetW = Math.round(size * targetWidthRatio);
+  const intCell = Math.max(1, Math.floor(targetW / ELEPHANT_GRID_COLS));
+  const intW = intCell * ELEPHANT_GRID_COLS;
+  // Используем строго целую ячейку, если она покрывает >= 94% целевой ширины; иначе nearest-neighbor.
+  const useIntegerCell = intW / size >= targetWidthRatio - 0.04;
+  const drawW = useIntegerCell ? intW : targetW;
+  const drawH = useIntegerCell
+    ? intCell * ELEPHANT_GRID_ROWS
+    : Math.round((drawW * ELEPHANT_GRID_ROWS) / ELEPHANT_GRID_COLS);
   const offsetX = Math.floor((size - drawW) / 2);
   const offsetY = Math.floor((size - drawH) / 2);
 
@@ -91,30 +103,26 @@ export function renderElephantIconPng(size: number, paddingRatio = 0.09, bgHex =
     rgbCache.set(k, parseHexRgb(hex));
   }
 
-  for (let gy = 0; gy < ELEPHANT_GRID_ROWS; gy++) {
+  for (let dy = 0; dy < drawH; dy++) {
+    const py = offsetY + dy;
+    if (py < 0 || py >= size) continue;
+    const gy = Math.min(ELEPHANT_GRID_ROWS - 1, Math.floor((dy * ELEPHANT_GRID_ROWS) / drawH));
     const row = ELEPHANT_GRID[gy]!;
-    for (let gx = 0; gx < ELEPHANT_GRID_COLS; gx++) {
+    const rowOff = py * (stride + 1) + 1;
+
+    for (let dx = 0; dx < drawW; dx++) {
+      const px = offsetX + dx;
+      if (px < 0 || px >= size) continue;
+      const gx = Math.min(ELEPHANT_GRID_COLS - 1, Math.floor((dx * ELEPHANT_GRID_COLS) / drawW));
       const ch = row[gx]!;
       if (ch === '.') continue;
       const rgb = rgbCache.get(ch);
       if (!rgb) continue;
-      const [r, g, b] = rgb;
-      const startY = offsetY + gy * cellPx;
-      const startX = offsetX + gx * cellPx;
-      for (let dy = 0; dy < cellPx; dy++) {
-        const py = startY + dy;
-        if (py < 0 || py >= size) continue;
-        const rowOff = py * (stride + 1) + 1;
-        for (let dx = 0; dx < cellPx; dx++) {
-          const px = startX + dx;
-          if (px < 0 || px >= size) continue;
-          const p = rowOff + px * 4;
-          raw[p] = r;
-          raw[p + 1] = g;
-          raw[p + 2] = b;
-          raw[p + 3] = 255;
-        }
-      }
+      const p = rowOff + px * 4;
+      raw[p] = rgb[0];
+      raw[p + 1] = rgb[1];
+      raw[p + 2] = rgb[2];
+      raw[p + 3] = 255;
     }
   }
 
@@ -150,12 +158,14 @@ export function generateBrandAssets() {
   writeAsset('public/logo-icon.svg', renderIconLogoSvg({ title: 'Elephantorina' }));
   writeAsset(
     'public/favicon.svg',
-    renderIconLogoSvg({ title: 'Elephantorina', background: JOURNAL_BG_HEX, cornerRadius: 48 }),
+    renderIconLogoSvg({ title: 'Elephantorina', background: JOURNAL_BG_HEX, cornerRadius: 42 }),
   );
-  writeAsset('public/apple-touch-icon.png', renderElephantIconPng(180, 0.1));
-  writeAsset('public/icon-192.png', renderElephantIconPng(192, 0.09));
-  writeAsset('public/icon-512.png', renderElephantIconPng(512, 0.09));
-  writeAsset('public/icon-maskable-512.png', renderElephantIconPng(512, 0.16));
+  // Обычные иконки: ~83–88% по ширине с сохранением пропорций и чётких пикселей
+  writeAsset('public/apple-touch-icon.png', renderElephantIconPng(180, 0.84));
+  writeAsset('public/icon-192.png', renderElephantIconPng(192, 0.86));
+  writeAsset('public/icon-512.png', renderElephantIconPng(512, 0.88));
+  // Maskable: ~68.4% (ровно 7px на ячейку = 350×294), целиком внутри 80% safe-zone Android/iOS
+  writeAsset('public/icon-maskable-512.png', renderElephantIconPng(512, 0.7));
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]).endsWith('generate-brand-assets.ts');
