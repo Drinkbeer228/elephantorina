@@ -11,88 +11,12 @@ import {
   writeMotdLastTermId,
 } from './motd';
 
+import { ElephantLogo } from './ElephantLogo';
+
 function MotdBannerLogo({ label }: { label: string }) {
   return (
     <div className="motd-logo-wrap">
-      <svg
-        className="motd-logo-svg"
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 520 112"
-        width="520"
-        height="112"
-        role="img"
-        aria-label={label}
-      >
-        <g transform="translate(14,20)">
-          <rect x="24" y="0" width="7" height="7" rx="1" fill="#E89A4B" />
-          <rect x="32" y="0" width="7" height="7" rx="1" fill="#E38B4E" />
-          <rect x="40" y="0" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="48" y="0" width="7" height="7" rx="1" fill="#E38B4E" />
-          <rect x="56" y="0" width="7" height="7" rx="1" fill="#E89A4B" />
-          <rect x="0" y="8" width="7" height="7" rx="1" fill="#D4A95A" />
-          <rect x="8" y="8" width="7" height="7" rx="1" fill="#E38B4E" />
-          <rect x="24" y="8" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="32" y="8" width="7" height="7" rx="1" fill="#D16B4F" />
-          <rect x="40" y="8" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="48" y="8" width="7" height="7" rx="1" fill="#D16B4F" />
-          <rect x="56" y="8" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="72" y="8" width="7" height="7" rx="1" fill="#E38B4E" />
-          <rect x="80" y="8" width="7" height="7" rx="1" fill="#D4A95A" />
-          <rect x="0" y="16" width="7" height="7" rx="1" fill="#C9A258" />
-          <rect x="8" y="16" width="7" height="7" rx="1" fill="#D98A4E" />
-          <rect x="16" y="16" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="24" y="16" width="7" height="7" rx="1" fill="#D16B4F" />
-          <rect x="32" y="16" width="7" height="7" rx="1" fill="#E38B4E" />
-          <rect x="40" y="16" width="7" height="7" rx="1" fill="#E8A85C" />
-          <rect x="48" y="16" width="7" height="7" rx="1" fill="#E38B4E" />
-          <rect x="56" y="16" width="7" height="7" rx="1" fill="#D16B4F" />
-          <rect x="64" y="16" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="72" y="16" width="7" height="7" rx="1" fill="#D98A4E" />
-          <rect x="80" y="16" width="7" height="7" rx="1" fill="#C9A258" />
-          <rect x="0" y="24" width="7" height="7" rx="1" fill="#98A364" />
-          <rect x="8" y="24" width="7" height="7" rx="1" fill="#BFA054" />
-          <rect x="16" y="24" width="7" height="7" rx="1" fill="#D98A4E" />
-          <rect x="24" y="24" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="32" y="24" width="7" height="7" rx="1" fill="#242823" />
-          <rect x="40" y="24" width="7" height="7" rx="1" fill="#E38B4E" />
-          <rect x="48" y="24" width="7" height="7" rx="1" fill="#242823" />
-          <rect x="56" y="24" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="64" y="24" width="7" height="7" rx="1" fill="#D98A4E" />
-          <rect x="72" y="24" width="7" height="7" rx="1" fill="#BFA054" />
-          <rect x="80" y="24" width="7" height="7" rx="1" fill="#98A364" />
-          <rect x="0" y="32" width="7" height="7" rx="1" fill="#6E9A68" />
-          <rect x="8" y="32" width="7" height="7" rx="1" fill="#8EA663" />
-          <rect x="16" y="32" width="7" height="7" rx="1" fill="#C4A05A" />
-          <rect x="24" y="32" width="7" height="7" rx="1" fill="#D98A4E" />
-          <rect x="32" y="32" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="40" y="32" width="7" height="7" rx="1" fill="#D16B4F" />
-          <rect x="48" y="32" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="56" y="32" width="7" height="7" rx="1" fill="#D98A4E" />
-          <rect x="64" y="32" width="7" height="7" rx="1" fill="#C4A05A" />
-          <rect x="72" y="32" width="7" height="7" rx="1" fill="#8EA663" />
-          <rect x="80" y="32" width="7" height="7" rx="1" fill="#6E9A68" />
-          <rect x="8" y="40" width="7" height="7" rx="1" fill="#4D8662" />
-          <rect x="16" y="40" width="7" height="7" rx="1" fill="#709B68" />
-          <rect x="24" y="40" width="7" height="7" rx="1" fill="#F5EFE2" />
-          <rect x="32" y="40" width="7" height="7" rx="1" fill="#C48F58" />
-          <rect x="40" y="40" width="7" height="7" rx="1" fill="#D97757" />
-          <rect x="48" y="40" width="7" height="7" rx="1" fill="#C48F58" />
-          <rect x="56" y="40" width="7" height="7" rx="1" fill="#F5EFE2" />
-          <rect x="64" y="40" width="7" height="7" rx="1" fill="#709B68" />
-          <rect x="72" y="40" width="7" height="7" rx="1" fill="#4D8662" />
-          <rect x="32" y="48" width="7" height="7" rx="1" fill="#5B8A68" />
-          <rect x="40" y="48" width="7" height="7" rx="1" fill="#7EA66E" />
-          <rect x="48" y="48" width="7" height="7" rx="1" fill="#5B8A68" />
-          <rect x="32" y="56" width="7" height="7" rx="1" fill="#3C7A63" />
-          <rect x="40" y="56" width="7" height="7" rx="1" fill="#5B8A68" />
-          <rect x="48" y="56" width="7" height="7" rx="1" fill="#3C7A63" />
-          <rect x="40" y="64" width="7" height="7" rx="1" fill="#2F5E4E" />
-        </g>
-        <g fontFamily="'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fontWeight="900" fontSize="44" letterSpacing="1.5">
-          <text x="128" y="75" fill="none" stroke="#9E4F36" strokeWidth="2">ELEPHANTORINA</text>
-          <text x="124" y="71" fill="#D97757">ELEPHANTORINA</text>
-        </g>
-      </svg>
+      <ElephantLogo variant="full" label={label} className="motd-logo-svg" />
     </div>
   );
 }

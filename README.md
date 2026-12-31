@@ -1,8 +1,21 @@
-<img src=".github/readme-banner.svg" alt="Elephantorina" width="100%" />
+<div align="center">
+  <img src="public/logo.svg" alt="ELEPHANTORINA" width="460" />
 
-Двуязычное (RU / EN) веб-приложение с учебными курсами о слонах: короткие уроки с карточками, задания выбора ответа, клинические разборы, сортировка, глоссарий, повторение и библиотека первоисточников. Работает без регистрации; прогресс хранится локально в браузере.
+  <p>
+    <strong>Открытое двуязычное (RU / EN) веб-приложение с научными учебными курсами о слонах</strong><br />
+    Короткие уроки с гравюрами и карточками, задания с разбором вариантов, повторение ошибок, глоссарий и библиотека первоисточников — без регистрации, с локальным хранением и экспортом прогресса.
+  </p>
 
-**Демо:** <https://drinkbeer228.github.io/elephantorina/>
+  <p>
+    <a href="https://drinkbeer228.github.io/elephantorina/"><img src="https://img.shields.io/badge/Demo-GitHub%20Pages-3E6342?style=flat-square" alt="Live Demo" /></a>
+    <img src="https://img.shields.io/badge/Courses-2%20%7C%20120%20lessons-D66D4E?style=flat-square" alt="2 courses, 120 lessons" />
+    <img src="https://img.shields.io/badge/Languages-RU%20%2F%20EN-55785F?style=flat-square" alt="RU / EN" />
+    <img src="https://img.shields.io/badge/React%2018-TypeScript%20%2B%20Vite%206-7B3A29?style=flat-square" alt="React 18 + TypeScript + Vite 6" />
+    <img src="https://img.shields.io/badge/PWA-Ready-909E73?style=flat-square" alt="PWA Ready" />
+  </p>
+</div>
+
+---
 
 ## Стек
 

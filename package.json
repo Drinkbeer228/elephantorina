@@ -14,7 +14,8 @@
     "workshop:ingest": "tsx scripts/content/import.ts",
     "workshop:library-check": "tsx scripts/workshop/library-check.ts",
     "content:review-page": "tsx scripts/content/review-page.ts",
-    "content:site": "tsx scripts/content/build-site-data.ts && node scripts/content/changelog.mjs"
+    "content:site": "tsx scripts/content/build-site-data.ts && node scripts/content/changelog.mjs",
+    "brand:build": "tsx scripts/generate-brand-assets.ts"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^5.2.9",
