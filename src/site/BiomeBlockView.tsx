@@ -401,7 +401,15 @@ export const BiomeBlockView = memo(function BiomeBlockView({
           : null;
     const centerX = layout.width * 0.5;
     // Придорожная привязка: тропа вьётся по коридору между левыми и правыми табличками-указателями.
-    const innerPull = isCompact ? 30 : layout.viewportWidth >= 720 ? 54 : 38;
+    const innerPull = isCompact
+      ? 30
+      : layout.viewportWidth >= 1440
+        ? 74
+        : layout.viewportWidth >= 1024
+          ? 66
+          : layout.viewportWidth >= 720
+            ? 54
+            : 38;
     const anchorPoint = (node: { x: number; y: number }): { x: number; y: number } => {
       if (!roadKind) return node;
       const side = node.x < centerX ? -1 : 1;

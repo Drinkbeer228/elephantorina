@@ -16,6 +16,8 @@ const DESKTOP_PLAQUE_OFFSETS: readonly number[] = [20, 28, -20, -28, 18, 26, -24
 const SAVANNA_MOBILE_PLAQUE_OFFSETS: readonly number[] = [-58, 56, -54, 58, -56, 54, -58, 56];
 const SAVANNA_TABLET_PLAQUE_OFFSETS: readonly number[] = [-72, 74, -70, 72, -74, 70, -72, 74];
 const SAVANNA_DESKTOP_PLAQUE_OFFSETS: readonly number[] = [-118, 122, -124, 118, -120, 124, -118, 120];
+const SAVANNA_WIDE_PLAQUE_OFFSETS: readonly number[] = [-148, 152, -154, 148, -150, 154, -148, 150];
+const SAVANNA_XL_PLAQUE_OFFSETS: readonly number[] = [-168, 172, -174, 168, -170, 174, -168, 170];
 
 /**
  * Переводит бинарный статус прохождения и блокировки узла в 3 визуальных состояния указателя:
@@ -49,7 +51,11 @@ export function resolveSavannaPlaqueOffset(index: number, viewportWidth: number)
       ? SAVANNA_MOBILE_PLAQUE_OFFSETS
       : viewportWidth < 720
         ? SAVANNA_TABLET_PLAQUE_OFFSETS
-        : SAVANNA_DESKTOP_PLAQUE_OFFSETS;
+        : viewportWidth >= 1440
+          ? SAVANNA_XL_PLAQUE_OFFSETS
+          : viewportWidth >= 1024
+            ? SAVANNA_WIDE_PLAQUE_OFFSETS
+            : SAVANNA_DESKTOP_PLAQUE_OFFSETS;
   const safe = Math.max(0, Math.trunc(index));
   return table[safe % table.length]!;
 }
