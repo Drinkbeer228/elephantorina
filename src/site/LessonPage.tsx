@@ -1,26 +1,291 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import type { CaseDecision, Exercise, IntroCard, LessonOrigin, SingleChoice, SortExercise, Term } from '../content-model/types';
 import { buildSortDemoRuntime } from '../content-model/sortDemoFixture';
 import { shownStatus, type ShownStatus } from '../content-model/status';
 import type { CourseOverlay, Manifest, SiteCourse, SiteLesson } from '../content-model/siteData';
 import { loadCourse, loadLangCourse, loadLangManifest, loadManifest, loadShown, useAsync } from './data';
 import { useT, type Key, type Lang } from './i18n';
-import { hash, href, interleave, optionOrder, REVIEW_PREFIX, reviewPool, termPairRounds, termQuestions, unlockedLessons, type TermPair } from './logic';
+import { hash, href, interleave, optionOrder, REVIEW_PREFIX, reviewPool, termPairRounds, termQuestions, type TermPair } from './logic';
 import { displayLessonTitle, locCourseMeta, locExercise, locLesson, locTerm, type Loc, type LocExercise } from './localize';
 import { SortExerciseView } from './SortExerciseView';
 import { Markup } from './md';
 import { playBad, playFinish, playFlip, playOk, playTap } from './sound';
 import { getProgress, updateProgress, useProgress } from './state';
-import { completeLesson, completeReviewSession, dayKey, dueForReview, recordAnswer, visitLesson } from './store';
+import { completeLesson, completeReviewSession, dayKey, dueForReview, LESSON_PASS_PCT, recordAnswer, visitLesson } from './store';
 import { ErrorBox, Loading, Page } from './ui';
-import { Confetti, StarBurst } from './fx';
-import { IconCheck, IconCross, IconNotes, Mascot } from './icons';
+import { Confetti } from './fx';
+import { IconCheck, IconCross, IconNotes, Mascot, type Pose } from './icons';
 import { ImageLightbox } from './ImageLightbox';
 import { resolveFocusTrapIndex, shouldDismissOnBackdropClick } from './modulePickerLogic';
 import { computeNewlyUnlockedNodeIds, enqueueUnlockedNodes } from './nodeUnlock';
+import { computeFeedbackScrollDelta, computeStepCounter, hasMoreScrollContent } from './lessonUiLogic';
+import { LessonProgressBar } from './LessonProgressBar';
+import { resolveLessonProgressBiome } from './lessonProgressModel';
 
 const DIALOG_FOCUSABLE_SELECTOR =
   'button:not([disabled]):not([tabindex="-1"]), [href]:not([tabindex="-1"]), input:not([disabled]):not([tabindex="-1"]), [tabindex="0"]';
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function LessonNotesDrawer({
+  cards,
+  ruLang,
+  triggerRef,
+  onClose,
+}: {
+  cards: IntroCard[];
+  ruLang: boolean;
+  triggerRef: RefObject<HTMLButtonElement | null>;
+  onClose: () => void;
+}) {
+  const { t } = useT();
+  const dialogRef = useRef<HTMLElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const pointerStartedInsideRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const [hasMore, setHasMore] = useState(false);
+
+  const syncScrollHint = () => {
+    const el = scrollRef.current;
+    if (!el) {
+      setHasMore(false);
+      return;
+    }
+    setHasMore(
+      hasMoreScrollContent({
+        scrollTop: el.scrollTop,
+        clientHeight: el.clientHeight,
+        scrollHeight: el.scrollHeight,
+      }),
+    );
+  };
+
+  useEffect(() => {
+    const prevFocused =
+      triggerRef.current ??
+      (document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+        ? document.activeElement
+        : null);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus({ preventScroll: true });
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const dialogEl = dialogRef.current;
+        if (!dialogEl) return;
+        const focusables = Array.from(dialogEl.querySelectorAll<HTMLElement>(DIALOG_FOCUSABLE_SELECTOR));
+        if (focusables.length === 0) return;
+        const currentIdx =
+          document.activeElement instanceof HTMLElement ? focusables.indexOf(document.activeElement) : -1;
+        const nextIdx = resolveFocusTrapIndex(currentIdx, focusables.length, e.shiftKey);
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          focusables[nextIdx]?.focus({ preventScroll: true });
+        }
+      }
+    };
+
+    const onHash = () => onCloseRef.current();
+    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('hashchange', onHash);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('hashchange', onHash);
+      document.body.style.overflow = prevOverflow;
+      if (prevFocused && prevFocused.isConnected) {
+        prevFocused.focus({ preventScroll: true });
+      }
+    };
+  }, [triggerRef]);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollTop = 0;
+    const raf = window.requestAnimationFrame(syncScrollHint);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncScrollHint) : null;
+    ro?.observe(el);
+    window.addEventListener('resize', syncScrollHint);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      ro?.disconnect();
+      window.removeEventListener('resize', syncScrollHint);
+    };
+  }, [cards]);
+
+  const biome =
+    typeof document !== 'undefined'
+      ? document.querySelector('.lessonview')?.getAttribute('data-lesson-biome') ?? 'archive'
+      : 'archive';
+
+  return createPortal(
+    <div
+      className="lessonview lessonnotes-portal"
+      data-lesson-biome={biome}
+    >
+      <div
+        className="notes-backdrop"
+        onClick={(e) => {
+          e.stopPropagation();
+          const startedInside = pointerStartedInsideRef.current;
+          pointerStartedInsideRef.current = false;
+          if (
+            shouldDismissOnBackdropClick({
+              isDirectBackdropTarget: e.target === e.currentTarget,
+              pointerStartedInsideDialog: startedInside,
+              isJumping: false,
+            })
+          ) {
+            onClose();
+          }
+        }}
+        aria-hidden="true"
+      />
+      <aside
+        ref={dialogRef}
+        id="lesson-notes-dialog"
+        className="notes-pane"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="peek-t"
+        onPointerDown={() => {
+          pointerStartedInsideRef.current = true;
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="notes-head">
+          <h2 id="peek-t">{t('lesson.peekTitle')}</h2>
+          <button
+            ref={closeBtnRef}
+            className="notes-close"
+            type="button"
+            onClick={onClose}
+            aria-label={t('lesson.peekClose')}
+          >
+            ✕
+          </button>
+        </div>
+        <div className={`peekscroll-wrap${hasMore ? ' has-more' : ''}`}>
+          <div
+            ref={scrollRef}
+            className="peekscroll"
+            onScroll={syncScrollHint}
+            {...(ruLang ? { lang: 'ru' } : {})}
+          >
+            {cards.map((c, i) => (
+              <div key={i} className="peekcard">
+                <h3>{c.heading}</h3>
+                <Markup text={c.body} />
+              </div>
+            ))}
+          </div>
+          {hasMore && (
+            <div className="peekscroll-more" aria-hidden="true">
+              <span className="peekscroll-arrow">↓</span>
+            </div>
+          )}
+        </div>
+        <button className="go notes-mobile-close" type="button" onClick={onClose}>
+          {t('lesson.peekClose')}
+        </button>
+      </aside>
+    </div>,
+    document.body,
+  );
+}
+
+function scrollStepToTop() {
+  if (typeof window === 'undefined') return;
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+}
+
+function LessonEndScreen({
+  title,
+  context,
+  passed,
+  perfect,
+  mascotPose,
+  mascotAnim,
+  ok,
+  total,
+  pct,
+  note,
+  secondaryNote,
+  originNote,
+  actions,
+}: {
+  title: string;
+  context?: string;
+  passed: boolean;
+  perfect: boolean;
+  mascotPose: Pose;
+  mascotAnim: 'enter' | 'cheer';
+  ok: number;
+  total: number;
+  pct: number;
+  note?: string;
+  secondaryNote?: string;
+  originNote?: ReactNode;
+  actions: ReactNode;
+}) {
+  const { t } = useT();
+  return (
+    <main className="page lessonpad lesson-end-page">
+      <div className="end-sheet step-anim">
+        <section className={`end end-reward-panel${passed ? ' is-passed' : ' is-not-passed'}${perfect ? ' perfect' : ''}`}>
+          {perfect && <Confetti />}
+          <Mascot pose={mascotPose} size={104} anim={mascotAnim} />
+          {context && <p className="end-lesson-title">{context}</p>}
+          <h1>{title}</h1>
+          {total > 0 && (
+            <div className="end-summary">
+              <div className="end-score tabnum">{pct}%</div>
+              <div className="end-score-detail tabnum">{t('end.scoreOf', { ok, total })}</div>
+            </div>
+          )}
+          {(note || secondaryNote) && (
+            <div className="end-notes">
+              {note && <p className="end-note">{note}</p>}
+              {secondaryNote && <p className="end-note-sub">{secondaryNote}</p>}
+            </div>
+          )}
+        </section>
+        {originNote}
+        <div className="end-actions">
+          {actions}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function RetryIntroView({ count }: { count: number }) {
+  const { t, tp } = useT();
+  return (
+    <div className="lesson retry-intro step-anim">
+      <section className="retry-card">
+        <Mascot pose="thinking" size={96} anim="enter" />
+        <h1>{t('lesson.retryBannerTitle')}</h1>
+        <p className="retry-text">{t('lesson.retryBannerText')}</p>
+        <p className="retry-count tabnum">{tp('lesson.retryBannerCount', count)}</p>
+      </section>
+    </div>
+  );
+}
 
 function LeaveDialog({
   titleId,
@@ -116,7 +381,7 @@ function LeaveDialog({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 id={titleId}>{title}</h3>
+        <h2 id={titleId}>{title}</h2>
         <p className="mut">{text}</p>
         <button ref={stayRef} className="go" type="button" onClick={onStay}>{stayLabel}</button>
         <button className="btn alt" type="button" onClick={onLeave}>{leaveLabel}</button>
@@ -258,7 +523,6 @@ function NotFound({ slug }: { slug: string }) {
 
 function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = false, onRetry }: { course: SiteCourse; lesson: SiteLesson; unitId: string; manifest: Manifest; ov: CourseOverlay | null; lang: Lang; review: boolean; demo?: boolean; onRetry: () => void }) {
   const { t, tp } = useT();
-  const progress = useProgress();
   const lm = useAsync(() => loadLangManifest(lang), [lang]);
   const steps = useMemo(() => {
     return buildSteps(lesson, course, ov, lang, (id) => getProgress().ex[id]?.n ?? 0, (term) => t('lesson.termQ', { term }), (def) => t('lesson.termExpl', { def }));
@@ -287,27 +551,21 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<{ src: string; caption: string; trigger: HTMLElement | null; lang?: string } | null>(null);
   const peekBtnRef = useRef<HTMLButtonElement>(null);
-  const notesCloseRef = useRef<HTMLButtonElement>(null);
-  const wasTheoryOpenRef = useRef(false);
   const exitTo = demo ? href.home : href.course(course.slug, unitId);
   useEffect(() => {
-    if (showTheory) {
-      wasTheoryOpenRef.current = true;
-      notesCloseRef.current?.focus({ preventScroll: true });
-    } else if (wasTheoryOpenRef.current) {
-      wasTheoryOpenRef.current = false;
-      peekBtnRef.current?.focus({ preventScroll: true });
-    }
-  }, [showTheory]);
+    setShowTheory(false);
+    scrollStepToTop();
+  }, [idx, inRetryIntro, finished]);
   useEffect(() => {
     if (finished) return;
     history.pushState({ lessonGuard: true }, '');
-    const onPop = () => { history.pushState({ lessonGuard: true }, ''); setLeaveTo((cur) => cur ?? exitTo); };
+    const onPop = () => { history.pushState({ lessonGuard: true }, ''); setShowTheory(false); setLeaveTo((cur) => cur ?? exitTo); };
     const onUnload = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[href^="#/"]') as HTMLAnchorElement | null;
       if (!a || a.closest('.leavebox')) return;
       e.preventDefault();
+      setShowTheory(false);
       setLeaveTo(a.getAttribute('href'));
     };
     window.addEventListener('popstate', onPop);
@@ -318,6 +576,18 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const leave = (to: string) => { setLeaveTo(null); location.hash = to.replace(/^#/, ''); };
   const cm = locCourseMeta(course, lm.state === 'ready' ? lm.value : null);
   const unit = course.units.find((u) => u.id === unitId)!;
+  const reviewCardsByEx = useMemo(() => {
+    if (!review) return null;
+    const map = new Map<string, { cards: IntroCard[]; cardsTranslated: boolean }>();
+    for (const l of unit.lessons) {
+      const ll = locLesson(l, ov);
+      if (ll.text.cards.length === 0) continue;
+      for (const e of l.exercises) {
+        map.set(e.id, { cards: ll.text.cards, cardsTranslated: ll.cardsTranslated });
+      }
+    }
+    return map;
+  }, [review, unit.lessons, ov]);
   const loc = review ? { text: { title: t('path.reviewTitle'), cards: [] as IntroCard[] }, translated: true, tstatus: undefined, cardsTranslated: true } : { ...locLesson(lesson, ov), text: { ...locLesson(lesson, ov).text, title: displayLessonTitle(lesson, ov, Math.max(0, unit.lessons.findIndex((l) => l.id === lesson.id)), lang, t).text } };
   const back = demo ? { to: href.home, label: t('end.toMap') } : { to: href.course(course.slug, unitId), label: cm.text.title };
   const sources = new Map(manifest.sources.map((s) => [s.id, s]));
@@ -437,84 +707,114 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
     const total = results.reduce((a, r) => a + (r.possible ?? 1), 0);
     const pct = total > 0 ? Math.round((ok / total) * 100) : 100;
     const wrong = total - ok;
-    const perfect = !wrong && total > 0;
-    const nextLessonId = !demo && !review ? unlockedLessons(course, (id) => !!progress.lessons[id]?.done).next : undefined;
-    const hasNextLesson = Boolean(nextLessonId && nextLessonId !== lesson.id);
+    const passed = pct >= LESSON_PASS_PCT;
+    const perfect = passed && !wrong && total > 0;
+    const mapHref = demo ? href.home : href.course(course.slug, unitId);
+    const retryHref = demo ? href.demoSort : href.lesson(course.slug, lesson.id);
+    const handleRetryClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      playTap();
+      onRetry();
+    };
+    const note = total === 0
+      ? t('end.read')
+      : !passed
+        ? t('end.notPassedText', { min: LESSON_PASS_PCT })
+        : wrong === 0
+          ? t('end.clean')
+          : !demo
+            ? t('end.mistakes')
+            : undefined;
+    const secondaryNote = total > 0 && !passed && wrong > 0 && !demo ? t('end.mistakes') : undefined;
     return (
-      <main className="page lessonpad">
-        <div className={`end end-reward-panel step-anim${perfect ? ' perfect' : ''}`}>
-          {perfect && <Confetti />}
-          <Mascot pose={perfect ? 'congrats' : 'joy'} size={118} anim={perfect ? 'cheer' : 'enter'} />
-          <h1>{perfect ? t('end.perfect') : t('end.title')}</h1>
-          {total > 0 && (
-            <div className="endstats">
-              <div className={`es pct${wrong ? '' : ' full'}`}><b>{t('end.scorePct')}</b><span className="tabnum">{pct}%</span></div>
-              <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span className="tabnum">{ok}/{total}</span></div>
-            </div>
-          )}
-          {total > 0 ? <p>{t('end.result', { ok, total })} {wrong && !demo ? t('end.mistakes') : wrong ? '' : t('end.clean')}</p> : <p>{t('end.read')}</p>}
-        </div>
-        {originNote}
-        <div className="checkbar ok"><div className="in">
-          {wrong > 0 && !demo && (
-            <div className="row" style={{ justifyContent: 'center' }}>
-              <a className="btn alt" href={href.reviewSession}>{t('end.repeat')}</a>
-            </div>
-          )}
-          {hasNextLesson ? (
+      <LessonEndScreen
+        title={passed ? t('end.title') : t('end.notPassedTitle')}
+        context={loc.text.title}
+        passed={passed}
+        perfect={perfect}
+        mascotPose={passed ? (perfect ? 'congrats' : 'joy') : 'thinking'}
+        mascotAnim={passed && perfect ? 'cheer' : 'enter'}
+        ok={ok}
+        total={total}
+        pct={pct}
+        note={note}
+        secondaryNote={secondaryNote}
+        originNote={originNote}
+        actions={
+          passed ? (
             <>
-              <a className="go" style={{ textAlign: 'center' }} href={href.lesson(course.slug, nextLessonId!)}>{t('end.next')}</a>
-              <a className="btn alt" style={{ textAlign: 'center' }} href={href.course(course.slug, unitId)}>{t('end.toMap')}</a>
+              <a className="go" href={mapHref}>{t('end.toMap')}</a>
+              {wrong > 0 && !demo && (
+                <a className="btn alt" href={href.reviewSession}>{t('end.repeat')}</a>
+              )}
+              <a className="btn ghost end-retry" href={retryHref} onClick={handleRetryClick}>
+                {t('end.retry')}
+              </a>
             </>
           ) : (
-            <a className="go" style={{ textAlign: 'center' }} href={demo ? href.home : href.course(course.slug)}>{t('end.toMap')}</a>
-          )}
-          {(wrong > 0 || demo) && (
-            <a
-              className="btn ghost end-retry"
-              href={demo ? href.demoSort : href.lesson(course.slug, lesson.id)}
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                e.preventDefault();
-                playTap();
-                onRetry();
-              }}
-            >
-              {t('end.retry')}
-            </a>
-          )}
-        </div></div>
-      </main>
+            <>
+              <a className="go end-retry" href={retryHref} onClick={handleRetryClick}>
+                {t('end.retry')}
+              </a>
+              {wrong > 0 && !demo && (
+                <a className="btn alt" href={href.reviewSession}>{t('end.repeat')}</a>
+              )}
+              <a className="btn ghost" href={mapHref}>{t('end.toMap')}</a>
+            </>
+          )
+        }
+      />
     );
   }
 
-  const canPeek = !inRetryIntro && step.t !== 'card' && loc.text.cards.length > 0;
+  const currentExId =
+    step.t === 'q' ? step.item.exId : step.t === 'sort' ? step.ex.id : undefined;
+  const activeNotes = review
+    ? (currentExId ? reviewCardsByEx?.get(currentExId) ?? null : null)
+    : loc.text.cards.length > 0
+      ? { cards: loc.text.cards, cardsTranslated: loc.cardsTranslated }
+      : null;
+  const canPeek = !inRetryIntro && step.t !== 'card' && !!activeNotes && activeNotes.cards.length > 0;
   const answeredOk = !inRetryIntro && step.t === 'q' && checked && pick !== null && step.item.opts[pick].correct;
-  const heat = run >= 6 ? 'hot' : run >= 3 ? 'warm' : '';
-  const stepCounter = `${Math.min(idx + 1, all.length)}/${all.length}`;
+  const counterState = computeStepCounter({
+    idx,
+    mainCount: steps.length,
+    extraCount: extra.length,
+    inRetryIntro,
+    answeredOk,
+  });
+  const stepCounter =
+    counterState.phase === 'retry'
+      ? `${t('lesson.retryShort')} ${counterState.current}/${counterState.total}`
+      : `${counterState.current}/${counterState.total}`;
   const bar = (
     <header className="lhead">
       <div className="lbar">
         <button className="x" type="button" onClick={() => setLeaveTo(exitTo)} aria-label={t('lesson.close')}>✕</button>
-        <div
-          className={`prog ${heat}`}
-          role="progressbar"
-          aria-valuenow={Math.min(idx + (answeredOk ? 1 : 0), all.length)}
-          aria-valuemin={0}
-          aria-valuemax={all.length}
-        >
-          {run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}
-          <i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} />
-        </div>
-        <span className="lbar-count tabnum">{stepCounter}</span>
-        {canPeek && (
-          <button ref={peekBtnRef} className={`peekbtn${showTheory ? ' on' : ''}`} type="button" aria-expanded={showTheory} onClick={() => { playTap(); setShowTheory((v) => !v); }} title={t('lesson.peekTitle')}>
-            <IconNotes size={16} /><span>{t('lesson.peekMaterial')}</span>
-          </button>
-        )}
+        <LessonProgressBar
+          current={counterState.barValue}
+          total={counterState.barMax}
+          biome={resolveLessonProgressBiome(course.slug)}
+          ariaLabel={review ? t('review.progressAria') : t('lesson.progressAria')}
+        />
+        <span className={`lbar-count tabnum${counterState.phase === 'retry' ? ' is-retry' : ''}`}>{stepCounter}</span>
       </div>
     </header>
   );
+  const peekButton = canPeek ? (
+    <button
+      ref={peekBtnRef}
+      className={`peekbtn${showTheory ? ' on' : ''}`}
+      type="button"
+      aria-expanded={showTheory}
+      aria-controls={showTheory ? 'lesson-notes-dialog' : undefined}
+      onClick={() => { playTap(); setShowTheory((v) => !v); }}
+      title={t('lesson.peekTitle')}
+    >
+      <IconNotes size={16} /><span>{t('lesson.peekMaterial')}</span>
+    </button>
+  ) : null;
   const leaveBox = leaveTo && (
     <LeaveDialog
       titleId="leave-t"
@@ -526,25 +826,13 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       onLeave={() => leave(leaveTo)}
     />
   );
-  const theoryPane = showTheory && (
-    <>
-      <div className="notes-backdrop" onClick={() => setShowTheory(false)} aria-hidden="true" />
-      <aside className="notes-pane" aria-labelledby="peek-t">
-        <div className="notes-head">
-          <h3 id="peek-t">{t('lesson.peekTitle')}</h3>
-          <button ref={notesCloseRef} className="notes-close" type="button" onClick={() => setShowTheory(false)} aria-label={t('lesson.peekClose')}>✕</button>
-        </div>
-        <div className="peekscroll" {...(ruShown && !loc.cardsTranslated ? { lang: 'ru' } : {})}>
-          {loc.text.cards.map((c, i) => (
-            <div key={i} className="peekcard">
-              <h4>{c.heading}</h4>
-              <Markup text={c.body} />
-            </div>
-          ))}
-        </div>
-        <button className="go notes-mobile-close" type="button" onClick={() => setShowTheory(false)}>{t('lesson.peekClose')}</button>
-      </aside>
-    </>
+  const theoryPane = showTheory && canPeek && activeNotes && (
+    <LessonNotesDrawer
+      cards={activeNotes.cards}
+      ruLang={ruShown && !activeNotes.cardsTranslated}
+      triggerRef={peekBtnRef}
+      onClose={() => setShowTheory(false)}
+    />
   );
   const head = null;
   const fallbackNote = (translated: boolean) => (ruShown && !translated ? <p className="mut small fallback">{t('fallback.note')}</p> : null);
@@ -553,15 +841,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   if (inRetryIntro) {
     return (
       <main className="lessonpad">{bar}{leaveBox}
-        <div className="lesson retry-intro step-anim" key="retry-intro">
-          {head}
-          <div className="end">
-            <Mascot pose="thinking" size={112} anim="enter" />
-            <h2>{t('lesson.retryBannerTitle')}</h2>
-            <p className="mut">{t('lesson.retryBannerText')}</p>
-            <p><b>{tp('lesson.retryBannerCount', extra.length)}</b></p>
-          </div>
-        </div>
+        <RetryIntroView count={extra.length} />
         {nextBar(t('lesson.continue'), next)}
       </main>
     );
@@ -573,9 +853,12 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
     return (
       <main className="lessonpad">{bar}{leaveBox}
         <div className="lesson step-anim" key={`card-${idx}`}>{head}
+          <div className="ex-head row tight">
+            <span className="ex-kind is-theory">{t('lesson.kind.card')}</span>
+          </div>
           {fallbackNote(cardTranslated)}
           <article className="card-stage" {...(cardLang ? { lang: cardLang } : {})}>
-            <h2>{step.card.heading}</h2>
+            <h1>{step.card.heading}</h1>
             <Markup text={step.card.body} />
             {step.card.images && step.card.images.length > 0 && (
               <div className="cardpics-wrap">
@@ -633,6 +916,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
               <span className="ex-kind">{t('lesson.flash')}</span>
               {step.retry && <span className="ex-retry">{t('lesson.retryTag')}</span>}
             </div>
+            <h1 className="sr-only">{t('lesson.flash')}: {step.text.term}</h1>
             {fallbackNote(step.translated)}
             <button
               className={`flash${flip ? ' flip' : ''}`}
@@ -659,9 +943,17 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
           {theoryPane}
         </div>
         {flip ? (
+          <div className="checkbar"><div className="in checkrow checkrow-flash-flipped">
+            {peekButton}
+            <div className="checkrow-flash-btns">
+              <button className="btn alt" type="button" onClick={againFlash}>{t('lesson.flashAgain')}</button>
+              <button className="go" type="button" onClick={() => { playOk(); next(); }}>{t('lesson.flashKnow')}</button>
+            </div>
+          </div></div>
+        ) : peekButton ? (
           <div className="checkbar"><div className="in checkrow">
-            <button className="btn alt skip" type="button" onClick={againFlash}>{t('lesson.flashAgain')}</button>
-            <button className="go" type="button" onClick={() => { playOk(); next(); }}>{t('lesson.flashKnow')}</button>
+            {peekButton}
+            <button className="go" type="button" onClick={() => { playTap(); next(); }}>{t('lesson.next')}</button>
           </div></div>
         ) : nextBar(t('lesson.next'), next)}
       </main>
@@ -679,6 +971,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
         theoryBox={theoryPane}
         footerNote={originNote}
         withNotes={showTheory}
+        peekButton={peekButton}
         ruShown={ruShown}
         onFinish={(hadMistake) => {
           const nextResults = [...results, { ok: !hadMistake }];
@@ -692,12 +985,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
             setRun(0);
           }
           next(nextResults, nextBest);
-        }}
-        onSkip={() => {
-          const nextResults = [...results, { ok: false }];
-          setResults(nextResults);
-          setRun(0);
-          next(nextResults, bestRun);
         }}
       />
     );
@@ -717,6 +1004,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
         leaveBox={leaveBox}
         theoryBox={theoryPane}
         withNotes={showTheory}
+        peekButton={peekButton}
         ruShown={ruShown}
         head={head}
         footerNote={originNote}
@@ -736,15 +1024,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
           if (nextBest > bestRun) setBestRun(nextBest);
           next(nextResults, nextBest);
         }}
-        onSkip={() => {
-          const nextResults = step.retry
-            ? results
-            : [...results, { ok: false, earned: 0, possible: step.ex.cards.length }];
-          if (!step.retry) setResults(nextResults);
-          setRun(0);
-          updateProgress((p) => recordAnswer(p, step.ex.id, course.slug, false));
-          next(nextResults, bestRun);
-        }}
       />
     );
   }
@@ -752,7 +1031,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const it = step.item;
   const correct = pick !== null && it.opts[pick].correct;
   const check = () => { if (pick !== null) answerQuestion(it.opts[pick].correct, it, step.retry); };
-  const skip = () => answerQuestion(false, it, step.retry);
   const attempts = getProgress().ex[it.key]?.n ?? 0;
   return (
     <QuestionStepLayout
@@ -762,6 +1040,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       leaveBox={leaveBox}
       theoryPane={theoryPane}
       withNotes={showTheory}
+      peekButton={peekButton}
       item={it}
       retry={step.retry}
       pick={pick}
@@ -773,7 +1052,6 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
       onPick={(i) => { playTap(); setPick(i); }}
       onCheck={check}
-      onSkip={skip}
       onNext={() => { playTap(); next(); }}
     />
   );
@@ -787,9 +1065,9 @@ function PairsStep({
   theoryBox,
   footerNote,
   withNotes,
+  peekButton,
   ruShown,
   onFinish,
-  onSkip,
 }: {
   step: Extract<Step, { t: 'pairs' }>;
   head: React.ReactNode;
@@ -798,9 +1076,9 @@ function PairsStep({
   theoryBox: React.ReactNode;
   footerNote?: ReactNode;
   withNotes: boolean;
+  peekButton?: ReactNode;
   ruShown: boolean;
   onFinish: (hadMistake: boolean) => void;
-  onSkip: () => void;
 }) {
   const { t } = useT();
   const leftList = useMemo(() => [...step.pairs].sort((a, b) => hash(`${step.id}:L:${a.id}`) - hash(`${step.id}:L:${b.id}`)), [step]);
@@ -813,7 +1091,6 @@ function PairsStep({
 
   const matchedSet = useMemo(() => new Set(matched), [matched]);
   const done = matched.length === step.pairs.length;
-  const pct = step.pairs.length > 0 ? Math.round((matched.length / step.pairs.length) * 100) : 0;
 
   useEffect(() => {
     if (!selLeft || !selRight) return;
@@ -852,9 +1129,8 @@ function PairsStep({
           </div>
           {ruShown && !step.translated && <p className="mut small fallback">{t('fallback.note')}</p>}
           <div className="q-stage">
-            <div className="q">{t('lesson.pairsPrompt')}</div>
+            <h1 className="q">{t('lesson.pairsPrompt')}</h1>
             <div className="pairs-progress-row">
-              <div className="pairs-track" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
               <span className="pairs-count tabnum">{t('lesson.pairsProgress', { done: matched.length, total: step.pairs.length })}</span>
             </div>
           </div>
@@ -906,16 +1182,19 @@ function PairsStep({
         {theoryBox}
       </div>
       {done ? (
-        <div className="checkbar ok"><div className="in checkbar-feedback">
+        <div className="checkbar ok" aria-live="polite"><div className="in checkbar-feedback">
           <div className="verdict">
-            <span className="verdict-circle" aria-hidden="true"><StarBurst /><IconCheck size={32} /></span>
+            <span className="verdict-circle" aria-hidden="true"><IconCheck size={18} /></span>
             <div className="verdict-body"><div className="verdict-title">{t('lesson.pairsDone')}</div></div>
           </div>
-          <button className="go checkbar-next" type="button" onClick={() => { playTap(); onFinish(hadMistake); }}>{t('lesson.continue')}</button>
+          <div className="checkrow checkbar-actions">
+            {peekButton}
+            <button className="go checkbar-next" type="button" onClick={() => { playTap(); onFinish(hadMistake); }}>{t('lesson.continue')}</button>
+          </div>
         </div></div>
       ) : (
         <div className="checkbar"><div className="in checkrow">
-          <button className="btn alt skip" type="button" onClick={() => { playTap(); onSkip(); }}>{t('lesson.skip')}</button>
+          {peekButton}
           <button className="go" type="button" disabled>{t('lesson.continue')}</button>
         </div></div>
       )}
@@ -967,13 +1246,13 @@ export function ReviewSession() {
     return <Page><Loading what="lesson" /></Page>;
   }
 
-  const byEx = new Map<string, { course: string; ex: SingleChoice | CaseDecision; ov: CourseOverlay | null }>();
+  const byEx = new Map<string, { course: string; ex: SingleChoice | CaseDecision; ov: CourseOverlay | null; lesson: SiteLesson }>();
   for (const { slug, c, ov } of loaded.value) {
     for (const u of c.units) {
       for (const l of u.lessons) {
         for (const e of l.exercises) {
           if (e.type === 'sort') continue;
-          byEx.set(e.id, { course: slug, ex: e, ov });
+          byEx.set(e.id, { course: slug, ex: e, ov, lesson: l });
         }
       }
     }
@@ -982,7 +1261,13 @@ export function ReviewSession() {
     .filter((id) => shown.value.has(id) && byEx.has(id))
     .map((id) => {
       const hit = byEx.get(id)!;
-      return { courseSlug: hit.course, item: toItem(hit.ex, progress.ex[id]?.n ?? 0, hit.ov) };
+      const ll = locLesson(hit.lesson, hit.ov);
+      return {
+        courseSlug: hit.course,
+        item: toItem(hit.ex, progress.ex[id]?.n ?? 0, hit.ov),
+        cards: ll.text.cards,
+        cardsTranslated: ll.cardsTranslated,
+      };
     });
 
   if (!items.length) {
@@ -1016,7 +1301,7 @@ function ReviewRunner({
   onRetry,
   onNextBatch,
 }: {
-  initialItems: { courseSlug: string; item: Item }[];
+  initialItems: { courseSlug: string; item: Item; cards: IntroCard[]; cardsTranslated: boolean }[];
   manifest: Manifest;
   lang: Lang;
   onRetry: () => void;
@@ -1028,13 +1313,15 @@ function ReviewRunner({
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [results, setResults] = useState<{ ok: boolean }[]>([]);
-  const [extra, setExtra] = useState<{ courseSlug: string; item: Item; retry: true }[]>([]);
+  const [extra, setExtra] = useState<{ courseSlug: string; item: Item; cards: IntroCard[]; cardsTranslated: boolean; retry: true }[]>([]);
   const [inRetryIntro, setInRetryIntro] = useState(false);
   const [retryIntroShown, setRetryIntroShown] = useState(false);
+  const [showTheory, setShowTheory] = useState(false);
   const [finished, setFinished] = useState(false);
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
   const [run, setRun] = useState(0);
   const [bestRun, setBestRun] = useState(0);
+  const peekBtnRef = useRef<HTMLButtonElement>(null);
   const all = useMemo(() => [...initialItems.map((x) => ({ ...x, retry: false })), ...extra], [initialItems, extra]);
   const ruShown = lang !== 'ru';
   const hasAnswered = results.length > 0 || checked;
@@ -1043,9 +1330,15 @@ function ReviewRunner({
     window.location.hash = to;
   };
   const handleRequestClose = () => {
+    setShowTheory(false);
     if (!hasAnswered) leave(href.review);
     else setLeaveTo(href.review);
   };
+
+  useEffect(() => {
+    setShowTheory(false);
+    scrollStepToTop();
+  }, [idx, inRetryIntro, finished]);
 
   const finish = (rs: { ok: boolean }[]) => {
     const okCount = rs.filter((r) => r.ok).length;
@@ -1083,7 +1376,7 @@ function ReviewRunner({
     if (nextRun > bestRun) setBestRun(nextRun);
     if (!ok && !entry.retry) {
       const order = optionOrder(`${entry.item.key}#retry`, entry.item.opts.length, 0);
-      setExtra((e) => [...e, { courseSlug: entry.courseSlug, retry: true, item: { ...entry.item, opts: order.map((i) => entry.item.opts[i]) } }]);
+      setExtra((e) => [...e, { courseSlug: entry.courseSlug, cards: entry.cards, cardsTranslated: entry.cardsTranslated, retry: true, item: { ...entry.item, opts: order.map((i) => entry.item.opts[i]) } }]);
     }
     updateProgress((p) => recordAnswer(p, entry.item.exId ?? entry.item.key, entry.courseSlug, ok, undefined, entry.retry));
   };
@@ -1092,6 +1385,10 @@ function ReviewRunner({
     if (finished || !all.length) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (showTheory) {
+        if (e.key === 'Escape') { e.preventDefault(); setShowTheory(false); }
+        return;
+      }
       if (leaveTo) {
         if (e.key === 'Escape') { e.preventDefault(); setLeaveTo(null); }
         return;
@@ -1112,83 +1409,104 @@ function ReviewRunner({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [finished, leaveTo, all, idx, checked, pick, inRetryIntro, run, bestRun, results, extra, retryIntroShown]);
+  }, [finished, leaveTo, showTheory, all, idx, checked, pick, inRetryIntro, run, bestRun, results, extra, retryIntroShown]);
 
   if (finished) {
     const ok = results.filter((r) => r.ok).length;
-    const pct = results.length > 0 ? Math.round((ok / results.length) * 100) : 100;
-    const wrong = results.length - ok;
-    const perfect = !wrong && results.length > 0;
+    const total = results.length;
+    const pct = total > 0 ? Math.round((ok / total) * 100) : 100;
+    const wrong = total - ok;
+    const passed = pct >= LESSON_PASS_PCT;
+    const perfect = !wrong && total > 0;
     const remainingDue = dueForReview(progress).length;
     return (
-      <main className="page lessonpad">
-        <div className={`end end-reward-panel step-anim${perfect ? ' perfect' : ''}`}>
-          {perfect && <Confetti />}
-          <Mascot pose={perfect ? 'congrats' : 'joy'} size={118} anim={perfect ? 'cheer' : 'enter'} />
-          <h1>{perfect ? t('review.endPerfect') : t('review.endTitle')}</h1>
-          <div className="endstats">
-            <div className={`es pct${wrong ? '' : ' full'}`}><b>{t('end.scorePct')}</b><span className="tabnum">{pct}%</span></div>
-            <div className={`es acc${wrong ? '' : ' full'}`}><b>{t('end.acc')}</b><span className="tabnum">{ok}/{results.length}</span></div>
-          </div>
-          <p>{t('end.result', { ok, total: results.length })} {wrong ? t('end.mistakes') : t('end.clean')}</p>
-        </div>
-        <div className="checkbar ok"><div className="in">
-          <div className="row" style={{ justifyContent: 'center' }}>
+      <LessonEndScreen
+        title={perfect ? t('review.endPerfect') : t('review.endTitle')}
+        passed={passed}
+        perfect={perfect}
+        mascotPose={passed ? (perfect ? 'congrats' : 'joy') : 'thinking'}
+        mascotAnim={passed && perfect ? 'cheer' : 'enter'}
+        ok={ok}
+        total={total}
+        pct={pct}
+        note={wrong ? t('end.mistakes') : t('end.clean')}
+        actions={
+          <>
+            {remainingDue > 0 ? (
+              <button
+                className="go"
+                type="button"
+                onClick={() => {
+                  playTap();
+                  onNextBatch();
+                }}
+              >
+                {t('review.again')}
+              </button>
+            ) : (
+              <a className="go" href={href.home}>{t('back.home')}</a>
+            )}
             <a className="btn alt" href={href.review}>{t('review.backList')}</a>
-          </div>
-          {remainingDue > 0 ? (
-            <button
-              className="go"
-              type="button"
-              onClick={() => {
-                playTap();
-                onNextBatch();
-              }}
-            >
-              {t('review.again')}
-            </button>
-          ) : (
-            <a className="go" style={{ textAlign: 'center' }} href={href.home}>{t('back.home')}</a>
-          )}
-          {wrong > 0 && (
-            <a
-              className="btn ghost end-retry"
-              href={href.reviewSession}
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                e.preventDefault();
-                playTap();
-                onRetry();
-              }}
-            >
-              {t('end.retry')}
-            </a>
-          )}
-        </div></div>
-      </main>
+            {wrong > 0 && (
+              <a
+                className="btn ghost end-retry"
+                href={href.reviewSession}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  playTap();
+                  onRetry();
+                }}
+              >
+                {t('end.retry')}
+              </a>
+            )}
+          </>
+        }
+      />
     );
   }
 
   const answeredOk = !inRetryIntro && checked && pick !== null && entry.item.opts[pick].correct;
-  const heat = run >= 6 ? 'hot' : run >= 3 ? 'warm' : '';
+  const canPeek = !inRetryIntro && !!entry && entry.cards.length > 0;
+  const counterState = computeStepCounter({
+    idx,
+    mainCount: initialItems.length,
+    extraCount: extra.length,
+    inRetryIntro,
+    answeredOk,
+  });
+  const stepCounter =
+    counterState.phase === 'retry'
+      ? `${t('lesson.retryShort')} ${counterState.current}/${counterState.total}`
+      : `${counterState.current}/${counterState.total}`;
   const bar = (
     <header className="lhead">
       <div className="lbar">
         <button className="x" type="button" onClick={handleRequestClose} aria-label={t('review.close')}>✕</button>
-        <div
-          className={`prog ${heat}`}
-          role="progressbar"
-          aria-valuenow={Math.min(idx + (answeredOk ? 1 : 0), all.length)}
-          aria-valuemin={0}
-          aria-valuemax={all.length}
-        >
-          {run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}
-          <i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} />
-        </div>
-        <span className="lbar-count tabnum">{Math.min(idx + 1, all.length)}/{all.length}</span>
+        <LessonProgressBar
+          current={counterState.barValue}
+          total={counterState.barMax}
+          biome={resolveLessonProgressBiome(entry?.courseSlug)}
+          ariaLabel={t('review.progressAria')}
+        />
+        <span className={`lbar-count tabnum${counterState.phase === 'retry' ? ' is-retry' : ''}`}>{stepCounter}</span>
       </div>
     </header>
   );
+  const peekButton = canPeek ? (
+    <button
+      ref={peekBtnRef}
+      className={`peekbtn${showTheory ? ' on' : ''}`}
+      type="button"
+      aria-expanded={showTheory}
+      aria-controls={showTheory ? 'lesson-notes-dialog' : undefined}
+      onClick={() => { playTap(); setShowTheory((v) => !v); }}
+      title={t('lesson.peekTitle')}
+    >
+      <IconNotes size={16} /><span>{t('lesson.peekMaterial')}</span>
+    </button>
+  ) : null;
   const leaveBox = leaveTo && (
     <LeaveDialog
       titleId="rv-leave-t"
@@ -1201,18 +1519,19 @@ function ReviewRunner({
       onLeave={() => leave(leaveTo)}
     />
   );
+  const theoryPane = showTheory && canPeek && (
+    <LessonNotesDrawer
+      cards={entry.cards}
+      ruLang={ruShown && !entry.cardsTranslated}
+      triggerRef={peekBtnRef}
+      onClose={() => setShowTheory(false)}
+    />
+  );
 
   if (inRetryIntro) {
     return (
       <main className="lessonpad">{bar}{leaveBox}
-        <div className="lesson retry-intro step-anim">
-          <div className="end">
-            <Mascot pose="thinking" size={112} anim="enter" />
-            <h2>{t('lesson.retryBannerTitle')}</h2>
-            <p className="mut">{t('lesson.retryBannerText')}</p>
-            <p><b>{tp('lesson.retryBannerCount', extra.length)}</b></p>
-          </div>
-        </div>
+        <RetryIntroView count={extra.length} />
         <div className="checkbar"><div className="in nextbar"><button className="go" type="button" onClick={() => { playTap(); next(); }}>{t('lesson.continue')}</button></div></div>
       </main>
     );
@@ -1226,8 +1545,9 @@ function ReviewRunner({
       head={null}
       bar={bar}
       leaveBox={leaveBox}
-      theoryPane={null}
-      withNotes={false}
+      theoryPane={theoryPane}
+      withNotes={showTheory}
+      peekButton={peekButton}
       item={it}
       retry={entry.retry}
       pick={pick}
@@ -1238,7 +1558,6 @@ function ReviewRunner({
       buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
       onPick={(i) => { playTap(); setPick(i); }}
       onCheck={() => { if (pick !== null) answer(it.opts[pick].correct); }}
-      onSkip={() => answer(false)}
       onNext={() => { playTap(); next(); }}
     />
   );
@@ -1252,6 +1571,7 @@ function QuestionStepLayout({
   theoryPane,
   footerNote,
   withNotes,
+  peekButton,
   item,
   retry,
   pick,
@@ -1262,7 +1582,6 @@ function QuestionStepLayout({
   buttonLabel,
   onPick,
   onCheck,
-  onSkip,
   onNext,
 }: {
   stepKey: string;
@@ -1272,6 +1591,7 @@ function QuestionStepLayout({
   theoryPane: React.ReactNode;
   footerNote?: ReactNode;
   withNotes: boolean;
+  peekButton?: ReactNode;
   item: Item;
   retry?: boolean;
   pick: number | null;
@@ -1282,18 +1602,15 @@ function QuestionStepLayout({
   buttonLabel: string;
   onPick: (i: number) => void;
   onCheck: () => void;
-  onSkip: () => void;
   onNext: () => void;
 }) {
   const { t, tp, lang } = useT();
-  const [checkbarH, setCheckbarH] = useState(0);
   const kindLabel = item.kind === 'case' ? t('lesson.kind.case') : item.kind === 'term' ? t('lesson.kind.term') : null;
   const showSubject = item.kind === 'case' && item.subject && (lang === 'ru' || !item.translated);
   const ruAttr = ruShown && !item.translated ? { lang: 'ru' as const } : {};
-  const padStyle = checked && checkbarH > 0 ? ({ paddingBottom: `${checkbarH + 30}px` } as const) : undefined;
 
   return (
-    <main className={`lessonpad${checked ? ' checked' : ''}${withNotes ? ' with-notes' : ''}`} style={padStyle}>
+    <main className={`lessonpad${checked ? ' checked' : ''}${withNotes ? ' with-notes' : ''}`}>
       {bar}
       {leaveBox}
       <div className={`lesson-split${withNotes ? ' with-notes' : ''}`}>
@@ -1311,8 +1628,11 @@ function QuestionStepLayout({
             {item.kind === 'case' ? (
               <>
                 <section className="case-card" aria-label={t('lesson.caseSituation')}>
-                  <div className="case-label">{t('lesson.caseSituation')}</div>
-                  {item.title && <h2 className="case-title">{item.title}</h2>}
+                  {item.title ? (
+                    <h1 className="case-title">{item.title}</h1>
+                  ) : (
+                    <h1 className="sr-only">{item.prompt}</h1>
+                  )}
                   {showSubject && item.subject && (
                     <div className="case-subject">
                       <span className="case-subject-name">{item.subject.name}</span>
@@ -1325,7 +1645,7 @@ function QuestionStepLayout({
               </>
             ) : (
               <div className="q-stage">
-                <div className="q">{item.prompt}</div>
+                <h1 className="q">{item.prompt}</h1>
               </div>
             )}
 
@@ -1393,7 +1713,7 @@ function QuestionStepLayout({
 
       {!checked ? (
         <div className="checkbar"><div className="in checkrow">
-          <button className="btn alt skip" type="button" onClick={onSkip}>{t('lesson.skip')}</button>
+          {peekButton}
           <button className="go" type="button" disabled={pick === null} onClick={onCheck}>{t('lesson.check')}</button>
         </div></div>
       ) : (
@@ -1402,12 +1722,16 @@ function QuestionStepLayout({
           item={item}
           ruShown={ruShown}
           buttonLabel={buttonLabel}
+          peekButton={peekButton}
           onNext={onNext}
-          onHeightChange={setCheckbarH}
         />
       )}
     </main>
   );
+}
+
+function normalizeCompareText(value: string): string {
+  return value.trim().toLowerCase().replace(/[.!?:;«»"']+$/g, '').replace(/\s+/g, ' ');
 }
 
 function FeedbackBar({
@@ -1415,46 +1739,61 @@ function FeedbackBar({
   item,
   ruShown,
   buttonLabel,
+  peekButton,
   onNext,
-  onHeightChange,
 }: {
   correct: boolean;
   item: Item;
   ruShown: boolean;
   buttonLabel: string;
+  peekButton?: ReactNode;
   onNext: () => void;
-  onHeightChange?: (h: number) => void;
 }) {
   const { t } = useT();
   const barRef = useRef<HTMLDivElement>(null);
   const rightOpt = item.opts.find((o) => o.correct);
-  const rightOption = !correct ? rightOpt?.text : undefined;
-  // Пояснение всегда показываем открыто; для разборов случаев без общего explanation
-  // берём пояснение верного варианта, чтобы оно было сразу читаемым даже при прокрутке.
-  const visibleExplanation = item.explanation || (item.kind === 'case' && rightOpt?.note ? rightOpt.note : '');
+  // Не дублируем текст верного варианта: в разборе случая пояснение уже раскрыто на карточке ответа,
+  // а в вопросах на термины explanation дословно повторяет выбранное определение.
+  const rawExplanation = item.kind === 'term' ? '' : item.explanation.trim();
+  const duplicatesRightOpt =
+    !!rawExplanation &&
+    !!rightOpt?.text &&
+    normalizeCompareText(rawExplanation) === normalizeCompareText(rightOpt.text);
+  const visibleExplanation = duplicatesRightOpt ? '' : rawExplanation;
 
   useEffect(() => {
-    if (!onHeightChange || !barRef.current) return;
-    const el = barRef.current;
-    const update = () => onHeightChange(el.getBoundingClientRect().height);
-    update();
-    if (typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [onHeightChange, visibleExplanation, rightOption]);
+    const raf = window.requestAnimationFrame(() => {
+      const el = barRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const delta = computeFeedbackScrollDelta({
+        top: rect.top,
+        bottom: rect.bottom,
+        viewportHeight: window.innerHeight,
+        margin: 12,
+      });
+      if (delta > 0) {
+        window.scrollBy({
+          top: delta,
+          left: 0,
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        });
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [item.key, correct]);
 
   return (
-    <div ref={barRef} className={`checkbar ${correct ? 'ok' : 'bad'}`} aria-live="polite">
+    <div ref={barRef} className={`checkbar checkbar-inflow ${correct ? 'ok' : 'bad'}`} aria-live="polite">
       <div className="in checkbar-feedback">
         <div className="verdict verdict-rich">
           <div className="verdict-top">
             <span className="verdict-circle" aria-hidden="true">
-              {correct ? <><StarBurst /><IconCheck size={26} /></> : <IconCross size={24} />}
+              {correct ? <IconCheck size={18} /> : <IconCross size={16} />}
             </span>
-            <div className="verdict-head" {...(ruShown && !item.translated ? { lang: 'ru' } : {})}>
-              <div className="verdict-title">{correct ? t('lesson.correct') : t('lesson.rightAnswer')}</div>
-              {rightOption && <p className="rightans">{rightOption}</p>}
+            <div className="verdict-head">
+              <div className="verdict-title">{correct ? t('lesson.correct') : t('lesson.wrong')}</div>
+              {!correct && <p className="verdict-sub">{t('lesson.correctMarkedAbove')}</p>}
             </div>
           </div>
           {visibleExplanation && (
@@ -1466,7 +1805,10 @@ function FeedbackBar({
             </div>
           )}
         </div>
-        <button className={`go checkbar-next${correct ? '' : ' bad'}`} type="button" onClick={onNext}>{buttonLabel}</button>
+        <div className="checkrow checkbar-actions">
+          {peekButton}
+          <button className={`go checkbar-next${correct ? '' : ' bad'}`} type="button" onClick={onNext}>{buttonLabel}</button>
+        </div>
       </div>
     </div>
   );

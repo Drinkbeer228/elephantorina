@@ -69,7 +69,6 @@ export const PathBanner = memo(function PathBanner({
   activeColor,
   activeTitle,
   courseTranslated,
-  unitIndex,
   unitTitle,
   unitTranslated,
   courseSlug,
@@ -77,7 +76,6 @@ export const PathBanner = memo(function PathBanner({
   biome,
   onOpenPicker,
   pickerOpen = false,
-  dueCount = 0,
 }: PathBannerProps) {
   const { t, lang } = useT();
   const chromeBiome = resolvePathChromeBiome(biome, courseSlug);
@@ -116,8 +114,6 @@ export const PathBanner = memo(function PathBanner({
           <span className="banner-copy">
             <span className="banner-kicker" {...(lang !== 'ru' && !courseTranslated ? { lang: 'ru' } : {})}>
               <span className="banner-kicker-course">{activeTitle}</span>
-              <span className="banner-kicker-sep" aria-hidden="true">·</span>
-              <span className="banner-kicker-unit">{t('path.section', { n: unitIndex + 1 })}</span>
             </span>
             <span
               className="bh"
@@ -127,16 +123,6 @@ export const PathBanner = memo(function PathBanner({
               {cleanUnitTitle}
             </span>
           </span>
-          {dueCount > 0 && (
-            <span
-              className="banner-due-badge tabnum"
-              data-testid="banner-due-badge"
-              aria-label={t('topbar.reviewDue', { n: dueCount })}
-              title={t('topbar.reviewDue', { n: dueCount })}
-            >
-              {dueCount > 99 ? '99+' : dueCount}
-            </span>
-          )}
           <IconChevronDown size={16} />
         </button>
         <a
