@@ -45,6 +45,8 @@ export const ru = {
   'lesson.notFound': 'Такого урока нет. Возможно, ссылка устарела.',
   'lesson.openCourse': 'К курсу',
   'lesson.aiDrawings': 'Рисунки сделаны нейросетью: это схемы, а не фотографии.',
+  'lesson.zoomImage': 'Открыть иллюстрацию крупно: {caption}',
+  'lesson.closeImage': 'Закрыть иллюстрацию',
   'lesson.kind.case': 'Разбор случая',
   'lesson.kind.term': 'Термин',
   'lesson.caseSituation': 'Ситуация',
@@ -338,6 +340,16 @@ export const ru = {
   'settings.offlineUnsupported': 'Не поддерживается браузером',
   'settings.offlineCheckBtn': 'Проверить обновления',
   'settings.offlineChecking': 'Проверяем…',
+  'settings.offlineAssetsLabel': 'Аудио и иллюстрации',
+  'settings.offlineAssetsReady': 'Сохранены',
+  'settings.offlineAssetsPartial': 'Аудио {audio}/{audioTotal} · илл. {img}/{imgTotal}',
+  'settings.offlineSaveBtn': 'Сохранить для офлайна',
+  'settings.offlineSaving': 'Сохраняем…',
+  'settings.offlineSavedNote': 'Аудио и иллюстрации сохранены для офлайна.',
+  'settings.offlineSaveErrOffline': 'Нет подключения к интернету — сохранить ресурсы сейчас не удалось.',
+  'settings.offlineSaveErrUnsupported': 'Локальный кеш недоступен в этом браузере.',
+  'settings.offlineSaveErrQuota': 'Недостаточно памяти устройства для сохранения всех файлов.',
+  'settings.offlineSaveErrNetwork': 'Не удалось загрузить часть файлов. Попробуйте позже.',
 } as const satisfies Record<string, Msg>;
 
 export type Key = keyof typeof ru;

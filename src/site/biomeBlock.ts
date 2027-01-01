@@ -1455,7 +1455,11 @@ export const SAVANNA_AMBIENT_AUDIO_PATH = 'audio/savanna-wind-v2.m4a';
 export const SAVANNA_AMBIENT_LOOP_DURATION_SEC = 48;
 const AMBIENT_AUDIO_RETRY_COOLDOWN_MS = 30_000;
 
-/** Возвращает URL оптимизированного фонового файла для профиля биома (для джунглей и silent — `null`). */
+/**
+ * Возвращает URL оптимизированного фонового файла для профиля биома.
+ * Для `jungle-day` пока возвращает `null` (процедурный фолбэк): когда появится
+ * `public/audio/jungle-day.m4a`, подключить его здесь по аналогии с `savanna-day`.
+ */
 export function resolveAmbientAudioUrl(
   profile: AmbientAudioProfile,
   baseUrl?: string,

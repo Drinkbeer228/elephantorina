@@ -67,6 +67,53 @@ test('название урока можно перевести без карт�
   assert.equal(r.text.cards[0].heading, 'З');
 });
 
+test('locLesson применяет локализованные image_captions к карточкам и сохраняет фолбэк', () => {
+  const lesson = {
+    id: 'lsn:img',
+    title: 'Урок',
+    status: 'draft' as const,
+    review: { status: 'draft' as const },
+    cards: [{
+      heading: 'З',
+      body: 'Т',
+      images: [
+        { file: 'img/atlas/savanna.webp', caption: 'Африканский саванный слон' },
+        { file: 'img/atlas/forest.webp', caption: 'Африканский лесной слон' },
+      ],
+    }],
+    source_ids: [],
+    legacy_lesson_ids: [],
+    exercises: [],
+    terms: [],
+  };
+  const ov = {
+    lang: 'en' as const,
+    units: {},
+    exercises: {},
+    terms: {},
+    lessons: {
+      'lsn:img': {
+        status: 'draft' as const,
+        text: {
+          title: 'Lesson',
+          cards: [{ heading: 'H', body: 'B', image_captions: ['African savanna elephant', 'African forest elephant'] }],
+        },
+      },
+    },
+  };
+  const r = locLesson(lesson, ov);
+  assert.equal(r.cardsTranslated, true);
+  assert.equal(r.text.cards[0].images?.[0].caption, 'African savanna elephant');
+  assert.equal(r.text.cards[0].images?.[1].caption, 'African forest elephant');
+  assert.equal('image_captions' in r.text.cards[0], false);
+  // Без image_captions исходные подписи сохраняются
+  const ovNoCap = {
+    ...ov,
+    lessons: { 'lsn:img': { status: 'draft' as const, text: { title: 'Lesson', cards: [{ heading: 'H', body: 'B' }] } } },
+  };
+  assert.equal(locLesson(lesson, ovNoCap).text.cards[0].images?.[0].caption, 'Африканский саванный слон');
+});
+
 test('в исходниках сайта нет русских строк в разметке (всё идёт через словарь)', () => {
   const dir = fileURLToPath(new URL('.', import.meta.url));
   const files = readdirSync(dir).filter((f) => /\.tsx$/.test(f) && f !== 'md.tsx');

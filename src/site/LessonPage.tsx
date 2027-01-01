@@ -15,7 +15,115 @@ import { completeLesson, completeReviewSession, dayKey, dueForReview, recordAnsw
 import { ErrorBox, Loading, Page } from './ui';
 import { Confetti, StarBurst } from './fx';
 import { IconCheck, IconCross, IconNotes, Mascot } from './icons';
+import { ImageLightbox } from './ImageLightbox';
+import { resolveFocusTrapIndex, shouldDismissOnBackdropClick } from './modulePickerLogic';
 import { computeNewlyUnlockedNodeIds, enqueueUnlockedNodes } from './nodeUnlock';
+
+const DIALOG_FOCUSABLE_SELECTOR =
+  'button:not([disabled]):not([tabindex="-1"]), [href]:not([tabindex="-1"]), input:not([disabled]):not([tabindex="-1"]), [tabindex="0"]';
+
+function LeaveDialog({
+  titleId,
+  title,
+  text,
+  stayLabel,
+  leaveLabel,
+  testId,
+  onStay,
+  onLeave,
+}: {
+  titleId: string;
+  title: string;
+  text: string;
+  stayLabel: string;
+  leaveLabel: string;
+  testId?: string;
+  onStay: () => void;
+  onLeave: () => void;
+}) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const stayRef = useRef<HTMLButtonElement>(null);
+  const pointerStartedInsideRef = useRef(false);
+  const onStayRef = useRef(onStay);
+  onStayRef.current = onStay;
+
+  useEffect(() => {
+    const prevFocused =
+      document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+        ? document.activeElement
+        : null;
+    stayRef.current?.focus({ preventScroll: true });
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onStayRef.current();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const dialogEl = dialogRef.current;
+        if (!dialogEl) return;
+        const focusables = Array.from(dialogEl.querySelectorAll<HTMLElement>(DIALOG_FOCUSABLE_SELECTOR));
+        if (focusables.length === 0) return;
+        const currentIdx =
+          document.activeElement instanceof HTMLElement ? focusables.indexOf(document.activeElement) : -1;
+        const nextIdx = resolveFocusTrapIndex(currentIdx, focusables.length, e.shiftKey);
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          focusables[nextIdx]?.focus({ preventScroll: true });
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      if (prevFocused && prevFocused.isConnected) {
+        prevFocused.focus({ preventScroll: true });
+      }
+    };
+  }, []);
+
+  return (
+    <div
+      className="leavebox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      data-testid={testId}
+      onClick={(e) => {
+        e.stopPropagation();
+        const startedInside = pointerStartedInsideRef.current;
+        pointerStartedInsideRef.current = false;
+        if (
+          shouldDismissOnBackdropClick({
+            isDirectBackdropTarget: e.target === e.currentTarget,
+            pointerStartedInsideDialog: startedInside,
+            isJumping: false,
+          })
+        ) {
+          onStay();
+        }
+      }}
+    >
+      <div
+        ref={dialogRef}
+        className="in"
+        onPointerDown={() => {
+          pointerStartedInsideRef.current = true;
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h3 id={titleId}>{title}</h3>
+        <p className="mut">{text}</p>
+        <button ref={stayRef} className="go" type="button" onClick={onStay}>{stayLabel}</button>
+        <button className="btn alt" type="button" onClick={onLeave}>{leaveLabel}</button>
+      </div>
+    </div>
+  );
+}
 
 interface Opt { text: string; correct: boolean; note?: string | null }
 interface Item {
@@ -177,7 +285,20 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const all = useMemo(() => [...steps, ...extra], [steps, extra]);
   // Выход из урока — только с подтверждением (✕, ссылки внутри урока, кнопка «назад» браузера, закрытие страницы).
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
+  const [lightbox, setLightbox] = useState<{ src: string; caption: string; trigger: HTMLElement | null; lang?: string } | null>(null);
+  const peekBtnRef = useRef<HTMLButtonElement>(null);
+  const notesCloseRef = useRef<HTMLButtonElement>(null);
+  const wasTheoryOpenRef = useRef(false);
   const exitTo = demo ? href.home : href.course(course.slug, unitId);
+  useEffect(() => {
+    if (showTheory) {
+      wasTheoryOpenRef.current = true;
+      notesCloseRef.current?.focus({ preventScroll: true });
+    } else if (wasTheoryOpenRef.current) {
+      wasTheoryOpenRef.current = false;
+      peekBtnRef.current?.focus({ preventScroll: true });
+    }
+  }, [showTheory]);
   useEffect(() => {
     if (finished) return;
     history.pushState({ lessonGuard: true }, '');
@@ -229,6 +350,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
     setPick(null);
     setChecked(false);
     setFlip(false);
+    setLightbox(null);
     if (inRetryIntro) {
       setInRetryIntro(false);
       setIdx((i) => i + 1);
@@ -265,6 +387,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (lightbox) return;
       if (e.key === 'Escape') {
         if (showTheory) { setShowTheory(false); return; }
         if (leaveTo) { setLeaveTo(null); return; }
@@ -278,7 +401,8 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       const cur = all[idx];
       if (!cur) return;
       if (cur.t === 'card') {
-        if (e.key === 'Enter') { e.preventDefault(); playTap(); next(); }
+        const targetEl = e.target as HTMLElement | null;
+        if (e.key === 'Enter' && !targetEl?.closest('button, a, summary')) { e.preventDefault(); playTap(); next(); }
       } else if (cur.t === 'flash') {
         if (e.key === ' ') { e.preventDefault(); playFlip(); setFlip((f) => !f); }
         else if (e.key === 'Enter') { e.preventDefault(); playTap(); next(); }
@@ -304,7 +428,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [finished, all, idx, checked, pick, leaveTo, showTheory, inRetryIntro, run, bestRun, results, extra, retryIntroShown]);
+  }, [finished, all, idx, checked, pick, leaveTo, showTheory, lightbox, inRetryIntro, run, bestRun, results, extra, retryIntroShown]);
 
   if (!all.length) return <Page back={back}><div className="state">{t('lesson.empty')}</div></Page>;
 
@@ -372,10 +496,19 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
     <header className="lhead">
       <div className="lbar">
         <button className="x" type="button" onClick={() => setLeaveTo(exitTo)} aria-label={t('lesson.close')}>✕</button>
-        <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
+        <div
+          className={`prog ${heat}`}
+          role="progressbar"
+          aria-valuenow={Math.min(idx + (answeredOk ? 1 : 0), all.length)}
+          aria-valuemin={0}
+          aria-valuemax={all.length}
+        >
+          {run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}
+          <i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} />
+        </div>
         <span className="lbar-count tabnum">{stepCounter}</span>
         {canPeek && (
-          <button className={`peekbtn${showTheory ? ' on' : ''}`} type="button" aria-expanded={showTheory} onClick={() => { playTap(); setShowTheory((v) => !v); }} title={t('lesson.peekTitle')}>
+          <button ref={peekBtnRef} className={`peekbtn${showTheory ? ' on' : ''}`} type="button" aria-expanded={showTheory} onClick={() => { playTap(); setShowTheory((v) => !v); }} title={t('lesson.peekTitle')}>
             <IconNotes size={16} /><span>{t('lesson.peekMaterial')}</span>
           </button>
         )}
@@ -383,14 +516,15 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
     </header>
   );
   const leaveBox = leaveTo && (
-    <div className="leavebox" role="dialog" aria-modal="true" aria-labelledby="leave-t">
-      <div className="in">
-        <h3 id="leave-t">{t('lesson.leaveTitle')}</h3>
-        <p className="mut">{t('lesson.leaveText')}</p>
-        <button className="go" autoFocus onClick={() => setLeaveTo(null)}>{t('lesson.leaveStay')}</button>
-        <button className="btn alt" onClick={() => leave(leaveTo)}>{t('lesson.leaveGo')}</button>
-      </div>
-    </div>
+    <LeaveDialog
+      titleId="leave-t"
+      title={t('lesson.leaveTitle')}
+      text={t('lesson.leaveText')}
+      stayLabel={t('lesson.leaveStay')}
+      leaveLabel={t('lesson.leaveGo')}
+      onStay={() => setLeaveTo(null)}
+      onLeave={() => leave(leaveTo)}
+    />
   );
   const theoryPane = showTheory && (
     <>
@@ -398,7 +532,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       <aside className="notes-pane" aria-labelledby="peek-t">
         <div className="notes-head">
           <h3 id="peek-t">{t('lesson.peekTitle')}</h3>
-          <button className="notes-close" type="button" onClick={() => setShowTheory(false)} aria-label={t('lesson.peekClose')}>✕</button>
+          <button ref={notesCloseRef} className="notes-close" type="button" onClick={() => setShowTheory(false)} aria-label={t('lesson.peekClose')}>✕</button>
         </div>
         <div className="peekscroll" {...(ruShown && !loc.cardsTranslated ? { lang: 'ru' } : {})}>
           {loc.text.cards.map((c, i) => (
@@ -435,22 +569,51 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
 
   if (step.t === 'card') {
     const cardTranslated = loc.cardsTranslated;
+    const cardLang = ruShown && !cardTranslated ? 'ru' : undefined;
     return (
       <main className="lessonpad">{bar}{leaveBox}
         <div className="lesson step-anim" key={`card-${idx}`}>{head}
           {fallbackNote(cardTranslated)}
-          <article className="card-stage" {...(ruShown && !cardTranslated ? { lang: 'ru' } : {})}>
+          <article className="card-stage" {...(cardLang ? { lang: cardLang } : {})}>
             <h2>{step.card.heading}</h2>
             <Markup text={step.card.body} />
             {step.card.images && step.card.images.length > 0 && (
               <div className="cardpics-wrap">
-                <div className="cardpics">{step.card.images.map((p) => <figure key={p.file}><img src={`${import.meta.env.BASE_URL}${p.file}`} alt={p.caption} loading="lazy" decoding="async" /><figcaption>{p.caption}</figcaption></figure>)}</div>
+                <div className="cardpics">
+                  {step.card.images.map((p) => {
+                    const src = `${import.meta.env.BASE_URL}${p.file}`;
+                    return (
+                      <figure key={p.file}>
+                        <button
+                          type="button"
+                          className="cardpic-btn"
+                          data-testid="cardpic-trigger"
+                          aria-label={t('lesson.zoomImage', { caption: p.caption })}
+                          onClick={(e) => setLightbox({ src, caption: p.caption, trigger: e.currentTarget, lang: cardLang })}
+                        >
+                          <img src={src} alt={p.caption} loading="lazy" decoding="async" />
+                          <span className="cardpic-zoom-hint" aria-hidden="true">⤢</span>
+                        </button>
+                        <figcaption>{p.caption}</figcaption>
+                      </figure>
+                    );
+                  })}
+                </div>
                 <p className="cardpics-note">{t('lesson.aiDrawings')}</p>
               </div>
             )}
           </article>
         </div>
         {nextBar(t('lesson.next'), next)}
+        {lightbox && (
+          <ImageLightbox
+            src={lightbox.src}
+            caption={lightbox.caption}
+            triggerEl={lightbox.trigger}
+            lang={lightbox.lang}
+            onClose={() => setLightbox(null)}
+          />
+        )}
       </main>
     );
   }
@@ -1012,20 +1175,31 @@ function ReviewRunner({
     <header className="lhead">
       <div className="lbar">
         <button className="x" type="button" onClick={handleRequestClose} aria-label={t('review.close')}>✕</button>
-        <div className={`prog ${heat}`}>{run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}<i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} /></div>
+        <div
+          className={`prog ${heat}`}
+          role="progressbar"
+          aria-valuenow={Math.min(idx + (answeredOk ? 1 : 0), all.length)}
+          aria-valuemin={0}
+          aria-valuemax={all.length}
+        >
+          {run >= 2 && <span className="runlbl">{t('lesson.run', { n: run })}</span>}
+          <i style={{ width: `${((idx + (answeredOk ? 1 : 0)) / all.length) * 100}%` }} />
+        </div>
         <span className="lbar-count tabnum">{Math.min(idx + 1, all.length)}/{all.length}</span>
       </div>
     </header>
   );
   const leaveBox = leaveTo && (
-    <div className="leavebox" role="dialog" aria-modal="true" aria-labelledby="rv-leave-t" data-testid="review-leave-dialog">
-      <div className="in">
-        <h3 id="rv-leave-t">{t('review.leaveTitle')}</h3>
-        <p className="mut">{t('review.leaveText')}</p>
-        <button className="go" type="button" autoFocus onClick={() => setLeaveTo(null)}>{t('lesson.leaveStay')}</button>
-        <button className="btn alt" type="button" onClick={() => leave(leaveTo)}>{t('lesson.leaveGo')}</button>
-      </div>
-    </div>
+    <LeaveDialog
+      titleId="rv-leave-t"
+      title={t('review.leaveTitle')}
+      text={t('review.leaveText')}
+      stayLabel={t('lesson.leaveStay')}
+      leaveLabel={t('lesson.leaveGo')}
+      testId="review-leave-dialog"
+      onStay={() => setLeaveTo(null)}
+      onLeave={() => leave(leaveTo)}
+    />
   );
 
   if (inRetryIntro) {
@@ -1155,7 +1329,22 @@ function QuestionStepLayout({
               </div>
             )}
 
-            <div className="opt-group" role="radiogroup" aria-label={t('lesson.options')}>
+            <div
+              className="opt-group"
+              role="radiogroup"
+              aria-label={t('lesson.options')}
+              onKeyDown={(e) => {
+                if (checked || item.opts.length === 0) return;
+                if (e.key !== 'ArrowDown' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                const delta = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
+                const curIdx = pick ?? (delta > 0 ? -1 : 0);
+                const nextIdx = (curIdx + delta + item.opts.length) % item.opts.length;
+                onPick(nextIdx);
+                const buttons = e.currentTarget.querySelectorAll<HTMLButtonElement>('button[role="radio"]');
+                buttons[nextIdx]?.focus();
+              }}
+            >
               {item.opts.map((o, i) => {
                 const isPicked = pick === i;
                 const cls = checked

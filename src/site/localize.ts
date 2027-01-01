@@ -31,7 +31,21 @@ export function locLesson(l: SiteLesson, ov: CourseOverlay | null): Loc<{ title:
   const it = ov?.lessons[l.id];
   if (!it) return { text: { title: l.title, cards: l.cards }, translated: false, cardsTranslated: false };
   const tc = it.text.cards;
-  const cards = l.cards.map((c, i) => ({ ...c, ...(tc?.[i] ?? {}) }));
+  const cards = l.cards.map((c, i) => {
+    const tr = tc?.[i];
+    if (!tr) return c;
+    const caps = tr.image_captions;
+    const images = c.images?.map((img, imgIdx) => {
+      const cap = caps?.[imgIdx]?.trim();
+      return cap ? { ...img, caption: cap } : img;
+    });
+    return {
+      ...c,
+      heading: tr.heading,
+      body: tr.body,
+      ...(images ? { images } : {}),
+    };
+  });
   return { text: { title: it.text.title, cards }, translated: true, tstatus: it.status, cardsTranslated: !!tc && tc.length === l.cards.length };
 }
 

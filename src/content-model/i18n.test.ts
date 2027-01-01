@@ -270,3 +270,31 @@ test('покрытие английского: «Слоноведение» пе
   const unitTr = Object.values(d.courses).reduce((a, o) => a + Object.keys(o.units).length, 0);
   assert.equal(unitTr, real.courses.reduce((a, c) => a + c.units.length, 0), 'у каждого раздела есть английское название');
 });
+
+test('подписи всех 15 гравюр/этологических иллюстраций переведены на английский и не содержат кириллицы', () => {
+  const d = buildLangData(real).en!;
+  const engravingRe = /^img\/(?:atlas|keepers|practice)\//;
+  let totalEngravings = 0;
+  for (const c of real.courses) {
+    const slug = c.id.replace(/^crs:/, '');
+    const ov = d.courses[slug];
+    for (const u of c.units) {
+      for (const l of u.lessons) {
+        (l.intro_cards ?? []).forEach((card, ci) => {
+          const imgs = card.images ?? [];
+          if (!imgs.some((img) => engravingRe.test(img.file))) return;
+          const locCard = ov?.lessons[l.id]?.text.cards?.[ci];
+          assert.ok(locCard?.image_captions, `${l.id} card[${ci}]: нет image_captions в EN`);
+          assert.equal(locCard.image_captions.length, imgs.length, `${l.id} card[${ci}]: число подписей не совпадает`);
+          locCard.image_captions.forEach((cap, ii) => {
+            assert.ok(cap.trim().length > 0, `${l.id} card[${ci}].image_captions[${ii}]: пустая подпись`);
+            assert.doesNotMatch(cap, /[А-Яа-яЁё]/, `${l.id} card[${ci}].image_captions[${ii}]: кириллица в EN-подписи`);
+            totalEngravings++;
+          });
+        });
+      }
+    }
+  }
+  assert.equal(totalEngravings, 15);
+});
+

@@ -14,6 +14,10 @@ import {
   renderFullLogoSvg,
   renderIconLogoSvg,
 } from './elephantLogoData';
+import {
+  renderCompactFullLogoSvg,
+  renderCompactIconLogoSvg,
+} from '../../scripts/generate-brand-assets';
 
 function inspectPngIcon(relPath: string): { width: number; height: number; fillWidthRatio: number } {
   const buf = readFileSync(resolve(process.cwd(), relPath));
@@ -97,14 +101,62 @@ test('SVG-генераторы используют crispEdges и не соде�
   assert.doesNotMatch(icon, /<path\b/);
 });
 
+function verifySvgHeadGridMatchesSource(svg: string, label: string): void {
+  const headMatch = /<g transform="translate\(\d+,\d+\) scale\(\d+\)" shape-rendering="crispEdges">([\s\S]*?)<\/g>/.exec(svg);
+  assert.ok(headMatch, `${label}: отсутствует группа головы с crispEdges`);
+  const hexToKey = new Map<string, string>(
+    Object.entries(ELEPHANT_PALETTE).map(([k, hex]) => [hex.toUpperCase(), k]),
+  );
+  const grid: string[][] = Array.from({ length: ELEPHANT_GRID_ROWS }, () =>
+    Array.from({ length: ELEPHANT_GRID_COLS }, () => '.'),
+  );
+  const pathRe = /<path fill="(#[0-9A-Fa-f]{6})" d="([^"]+)"\/>/g;
+  let pathCount = 0;
+  let m: RegExpExecArray | null;
+  while ((m = pathRe.exec(headMatch[1]!))) {
+    pathCount++;
+    const ch = hexToKey.get(m[1]!.toUpperCase());
+    assert.ok(ch, `${label}: неизвестный цвет ${m[1]}`);
+    const rectRe = /M(\d+) (\d+)h(\d+)v(\d+)h-(\d+)z/g;
+    let rm: RegExpExecArray | null;
+    while ((rm = rectRe.exec(m[2]!))) {
+      const x = Number(rm[1]);
+      const y = Number(rm[2]);
+      const w = Number(rm[3]);
+      const h = Number(rm[4]);
+      assert.equal(Number(rm[5]), w, `${label}: несимметричное закрытие h-${rm[5]} при w=${w}`);
+      for (let dy = 0; dy < h; dy++) {
+        for (let dx = 0; dx < w; dx++) {
+          assert.equal(grid[y + dy]?.[x + dx], '.', `${label}: перекрытие пикселя (${x + dx},${y + dy})`);
+          grid[y + dy]![x + dx] = ch;
+        }
+      }
+    }
+  }
+  assert.ok(pathCount > 0 && pathCount <= Object.keys(ELEPHANT_PALETTE).length, `${label}: неожидаемое число <path>: ${pathCount}`);
+  assert.deepEqual(
+    grid.map((row) => row.join('')),
+    ELEPHANT_GRID,
+    `${label}: попиксельное покрытие SVG должно совпадать с ELEPHANT_GRID 1-в-1`,
+  );
+}
+
 test('сгенерированные SVG и PWA PNG-иконки в public/ валидны, крупно заполнены и синхронизированы', () => {
   const logoSvg = readFileSync(resolve(process.cwd(), 'public/logo.svg'), 'utf8');
   const iconSvg = readFileSync(resolve(process.cwd(), 'public/logo-icon.svg'), 'utf8');
   const faviconSvg = readFileSync(resolve(process.cwd(), 'public/favicon.svg'), 'utf8');
 
-  assert.equal(logoSvg, renderFullLogoSvg('Elephantorina'));
-  assert.equal(iconSvg, renderIconLogoSvg({ title: 'Elephantorina' }));
-  assert.match(faviconSvg, /shape-rendering="crispEdges"/);
+  assert.equal(logoSvg, renderCompactFullLogoSvg('Elephantorina'));
+  assert.equal(iconSvg, renderCompactIconLogoSvg({ title: 'Elephantorina' }));
+  assert.equal(
+    faviconSvg,
+    renderCompactIconLogoSvg({ title: 'Elephantorina', background: '#F5EFE2', cornerRadius: 42 }),
+  );
+  assert.ok(Buffer.byteLength(logoSvg, 'utf8') < Buffer.byteLength(renderFullLogoSvg('Elephantorina'), 'utf8') / 3);
+  assert.ok(Buffer.byteLength(iconSvg, 'utf8') < Buffer.byteLength(renderIconLogoSvg({ title: 'Elephantorina' }), 'utf8') / 4);
+  verifySvgHeadGridMatchesSource(logoSvg, 'public/logo.svg');
+  verifySvgHeadGridMatchesSource(iconSvg, 'public/logo-icon.svg');
+  verifySvgHeadGridMatchesSource(faviconSvg, 'public/favicon.svg');
 
   const apple = inspectPngIcon('public/apple-touch-icon.png');
   const i192 = inspectPngIcon('public/icon-192.png');

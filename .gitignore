@@ -45,6 +45,7 @@ coverage/
 .nyc_output/
 
 public/content/
+public/changelog.json
 workshop/.cache/
 
 .antigravity/
@@ -58,3 +59,4 @@ tmp_*.webp
 
 # Local browser verification artifacts
 .playwright-cli/
+public/assets/aistudio/

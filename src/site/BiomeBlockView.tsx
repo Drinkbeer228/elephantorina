@@ -824,7 +824,7 @@ export const BiomeBlockView = memo(function BiomeBlockView({
                   })}
                   aria-label={title}
                   aria-expanded={isOpen}
-                  aria-controls={`pop-${n.id}`}
+                  aria-controls={isOpen ? `pop-${n.id}` : undefined}
                   onClick={(e) => {
                     e.stopPropagation();
                     setOpen(isOpen ? null : n.id);

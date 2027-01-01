@@ -21,7 +21,7 @@
   </head>
   <body>
     <div id="root">
-      <div data-boot-fallback="1" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font:15px/1.5 system-ui,-apple-system,sans-serif;color:#334155;background:#f8fafc;text-align:center;">
+      <div data-boot-fallback="1" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font:15px/1.5 system-ui,-apple-system,sans-serif;color:#242823;background:#F5EFE2;text-align:center;">
         <span data-boot-msg="1">Загрузка…</span>
       </div>
     </div>
@@ -33,17 +33,17 @@
           var msg = (err && (err.message || String(err))) || 'Ошибка запуска приложения';
           box.textContent = '';
           var wrap = document.createElement('div');
-          wrap.style.cssText = 'max-width:420px;background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:18px 20px;box-shadow:0 8px 24px rgba(15,23,42,.08);text-align:left;';
+          wrap.style.cssText = 'max-width:420px;background:#FAF6EE;border:1px solid #C9BC9F;border-radius:16px;padding:18px 20px;box-shadow:0 8px 24px rgba(36,40,35,.12);text-align:left;';
           var h = document.createElement('div');
-          h.style.cssText = 'font-weight:700;color:#0f172a;margin-bottom:6px;';
+          h.style.cssText = 'font-weight:700;color:#242823;margin-bottom:6px;';
           h.textContent = 'Не удалось запустить приложение';
           var d = document.createElement('div');
-          d.style.cssText = 'font-size:13px;color:#475569;word-break:break-word;margin-bottom:12px;';
+          d.style.cssText = 'font-size:13px;color:#54594E;word-break:break-word;margin-bottom:12px;';
           d.textContent = msg;
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.textContent = 'Перезагрузить';
-          btn.style.cssText = 'padding:8px 14px;border-radius:10px;border:0;background:#2bb673;color:#fff;font-weight:700;cursor:pointer;';
+          btn.style.cssText = 'padding:8px 14px;border-radius:10px;border:0;background:#4F5B48;color:#F7F3E9;font-weight:700;cursor:pointer;';
           btn.onclick = function () { window.location.reload(); };
           wrap.appendChild(h);
           wrap.appendChild(d);

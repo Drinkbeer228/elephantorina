@@ -34,7 +34,6 @@ export default defineConfig({
           "img/savanna/savanna_horizon_vivid_day_1798115416352.jpg",
           "img/savanna/savanna_world_flanks_day_1798115415299.jpg",
           "img/jungle/*.webp",
-          "img/jungle/jungle_world_flanks_day_1798450883435.jpg",
         ],
         navigateFallback: "index.html",
         navigateFallbackDenylist: [
@@ -73,22 +72,6 @@ export default defineConfig({
               },
               cacheableResponse: {
                 statuses: [0, 200],
-              },
-            },
-          },
-          {
-            urlPattern: ({ url }) =>
-              /\/content\/.+\.(?:json|md)$/i.test(url.pathname),
-            handler: "StaleWhileRevalidate",
-            options: {
-              cacheName: "elephantorina-content-runtime-v1",
-              expiration: {
-                maxEntries: 120,
-                maxAgeSeconds: 60 * 60 * 24 * 30,
-                purgeOnQuotaError: true,
-              },
-              cacheableResponse: {
-                statuses: [200],
               },
             },
           },

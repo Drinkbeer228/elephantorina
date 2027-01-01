@@ -8,15 +8,125 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { deflateSync } from 'node:zlib';
 import {
+  buildElephantPixelRuns,
   ELEPHANT_GRID,
   ELEPHANT_GRID_COLS,
   ELEPHANT_GRID_ROWS,
   ELEPHANT_PALETTE,
-  renderFullLogoSvg,
-  renderIconLogoSvg,
+  ELEPHANT_WORDMARK,
+  LOGO_FULL_GEOMETRY,
+  LOGO_ICON_GEOMETRY,
+  WORDMARK_COLORS,
+  type PixelRectRun,
 } from '../src/site/elephantLogoData';
 
 const JOURNAL_BG_HEX = '#F5EFE2';
+
+/**
+ * Объединяет соседние одноцветные пиксели: сначала горизонтально (run-length merging по строкам),
+ * затем вертикально для совпадающих по `(x, w, fill)` сегментов — без изменения геометрии или цвета.
+ */
+export function mergeElephantPixelRuns(
+  runs: readonly PixelRectRun[] = buildElephantPixelRuns(),
+): PixelRectRun[] {
+  // 1. Горизонтальное слияние (на случай передачи сырых 1×1-ячеек)
+  const byRow = [...runs].sort((a, b) => a.y - b.y || a.x - b.x || a.fill.localeCompare(b.fill));
+  const hMerged: PixelRectRun[] = [];
+  for (const r of byRow) {
+    const prev = hMerged[hMerged.length - 1];
+    if (prev && prev.y === r.y && prev.h === r.h && prev.fill === r.fill && prev.x + prev.w === r.x) {
+      prev.w += r.w;
+    } else {
+      hMerged.push({ ...r });
+    }
+  }
+  // 2. Вертикальное слияние совпадающих по (x, w, fill) отрезков
+  hMerged.sort((a, b) => a.fill.localeCompare(b.fill) || a.x - b.x || a.w - b.w || a.y - b.y);
+  const merged: PixelRectRun[] = [];
+  for (const r of hMerged) {
+    const prev = merged[merged.length - 1];
+    if (prev && prev.fill === r.fill && prev.x === r.x && prev.w === r.w && prev.y + prev.h === r.y) {
+      prev.h += r.h;
+    } else {
+      merged.push({ ...r });
+    }
+  }
+  return merged;
+}
+
+/** Группирует объединённые прямоугольники по цвету в компактные `<path>` (по одному на цвет палитры). */
+function renderCompactHeadPaths(runs: readonly PixelRectRun[]): string {
+  const paletteOrder = Object.values(ELEPHANT_PALETTE);
+  const groups = new Map<string, PixelRectRun[]>();
+  for (const r of runs) {
+    const list = groups.get(r.fill);
+    if (list) list.push(r);
+    else groups.set(r.fill, [r]);
+  }
+  const orderedColors = [
+    ...paletteOrder.filter((hex) => groups.has(hex)),
+    ...[...groups.keys()].filter((hex) => !(paletteOrder as readonly string[]).includes(hex)),
+  ];
+  return orderedColors
+    .map((fill) => {
+      const list = groups.get(fill)!;
+      list.sort((a, b) => a.y - b.y || a.x - b.x);
+      const d = list.map((r) => `M${r.x} ${r.y}h${r.w}v${r.h}h-${r.w}z`).join('');
+      return `<path fill="${fill}" d="${d}"/>`;
+    })
+    .join('\n');
+}
+
+/** Компактный автономный SVG полной версии логотипа (`public/logo.svg`) с попиксельной точностью. */
+export function renderCompactFullLogoSvg(title = 'Elephantorina'): string {
+  const { viewBoxWidth, viewBoxHeight, cellSize, headX, headY, wordmarkX, wordmarkY, wordmarkScale } =
+    LOGO_FULL_GEOMETRY;
+  const headPaths = renderCompactHeadPaths(mergeElephantPixelRuns());
+  const glyphPaths = ELEPHANT_WORDMARK.glyphs
+    .map((g) => `<path transform="translate(${g.x},0)" d="${g.d}" fill-rule="evenodd"/>`)
+    .join('');
+
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewBoxWidth} ${viewBoxHeight}" width="${viewBoxWidth}" height="${viewBoxHeight}" role="img" aria-label="${title}">`,
+    `<title>${title}</title>`,
+    `<defs><linearGradient id="el-wordmark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${WORDMARK_COLORS.fillTop}"/><stop offset="100%" stop-color="${WORDMARK_COLORS.fillBottom}"/></linearGradient></defs>`,
+    `<g transform="translate(${headX},${headY}) scale(${cellSize})" shape-rendering="crispEdges">`,
+    headPaths,
+    `</g>`,
+    `<g transform="translate(${wordmarkX},${wordmarkY}) scale(${wordmarkScale})">`,
+    `<g transform="translate(2.6,3.8)" fill="${WORDMARK_COLORS.shadow}" stroke="${WORDMARK_COLORS.shadow}" stroke-width="10.2" stroke-linejoin="round" stroke-linecap="round">${glyphPaths}</g>`,
+    `<g fill="${WORDMARK_COLORS.outline}" stroke="${WORDMARK_COLORS.outline}" stroke-width="8.6" stroke-linejoin="round" stroke-linecap="round">${glyphPaths}</g>`,
+    `<g fill="url(#el-wordmark-fill)">${glyphPaths}</g>`,
+    `</g>`,
+    `</svg>`,
+    '',
+  ].join('\n');
+}
+
+/** Компактный автономный квадратный SVG головы слона (`public/logo-icon.svg` и `public/favicon.svg`). */
+export function renderCompactIconLogoSvg(opts: {
+  title?: string;
+  background?: string | null;
+  cornerRadius?: number;
+} = {}): string {
+  const { title = 'Elephantorina', background = null, cornerRadius = 0 } = opts;
+  const { viewBoxSize, cellSize, headX, headY } = LOGO_ICON_GEOMETRY;
+  const headPaths = renderCompactHeadPaths(mergeElephantPixelRuns());
+  const bgLine = background
+    ? `<rect width="${viewBoxSize}" height="${viewBoxSize}"${cornerRadius > 0 ? ` rx="${cornerRadius}"` : ''} fill="${background}"/>`
+    : null;
+
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewBoxSize} ${viewBoxSize}" width="${viewBoxSize}" height="${viewBoxSize}" role="img" aria-label="${title}">`,
+    `<title>${title}</title>`,
+    ...(bgLine ? [bgLine] : []),
+    `<g transform="translate(${headX},${headY}) scale(${cellSize})" shape-rendering="crispEdges">`,
+    headPaths,
+    `</g>`,
+    `</svg>`,
+    '',
+  ].join('\n');
+}
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -153,13 +263,17 @@ function writeAsset(relPath: string, data: string | Buffer) {
   console.log(`brand: ${relPath} (${bytes} B)`);
 }
 
-export function generateBrandAssets() {
-  writeAsset('public/logo.svg', renderFullLogoSvg('Elephantorina'));
-  writeAsset('public/logo-icon.svg', renderIconLogoSvg({ title: 'Elephantorina' }));
+export function generateBrandSvgAssets() {
+  writeAsset('public/logo.svg', renderCompactFullLogoSvg('Elephantorina'));
+  writeAsset('public/logo-icon.svg', renderCompactIconLogoSvg({ title: 'Elephantorina' }));
   writeAsset(
     'public/favicon.svg',
-    renderIconLogoSvg({ title: 'Elephantorina', background: JOURNAL_BG_HEX, cornerRadius: 42 }),
+    renderCompactIconLogoSvg({ title: 'Elephantorina', background: JOURNAL_BG_HEX, cornerRadius: 42 }),
   );
+}
+
+export function generateBrandAssets() {
+  generateBrandSvgAssets();
   // Обычные иконки: ~83–88% по ширине с сохранением пропорций и чётких пикселей
   writeAsset('public/apple-touch-icon.png', renderElephantIconPng(180, 0.84));
   writeAsset('public/icon-192.png', renderElephantIconPng(192, 0.86));
@@ -170,5 +284,9 @@ export function generateBrandAssets() {
 
 const isMain = process.argv[1] && resolve(process.argv[1]).endsWith('generate-brand-assets.ts');
 if (isMain) {
-  generateBrandAssets();
+  if (process.argv.includes('--svg-only')) {
+    generateBrandSvgAssets();
+  } else {
+    generateBrandAssets();
+  }
 }

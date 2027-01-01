@@ -1,9 +1,13 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { SiteSource } from '../content-model/siteData';
 import { href } from './logic';
 import { LANGS, setLang, useT, type Lang } from './i18n';
+import { resolveFocusTrapIndex, shouldDismissOnBackdropClick } from './modulePickerLogic';
 import { playUiSound } from './sound';
+
+const SHEET_FOCUSABLE_SELECTOR =
+  'button:not([disabled]):not([tabindex="-1"]), [href]:not([tabindex="-1"]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]):not([tabindex="-1"]), [tabindex="0"]';
 
 export type SheetTheme = 'archive' | 'savanna' | 'jungle';
 
@@ -138,6 +142,13 @@ export function sourceBibLabel(source: SiteSource | undefined, fallbackId: strin
 /** Окно поверх страницы: страница под ним остаётся как была (урок не теряется). */
 export function Sheet({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   const { t } = useT();
+  const titleId = useId();
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const pointerStartedInsideRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const ctxTheme = useContext(SheetThemeContext);
   const sheetTheme: SheetTheme = (() => {
     if (ctxTheme) return ctxTheme;
@@ -148,22 +159,93 @@ export function Sheet({ title, onClose, children, wide }: { title: string; onClo
     return 'archive';
   })();
   useEffect(() => {
-    // Перехватываем клавиши, чтобы Enter и цифры не управляли уроком под окном.
-    const onKey = (e: KeyboardEvent) => {
-      e.stopPropagation();
+    const prevFocused =
+      document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+        ? document.activeElement
+        : null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus({ preventScroll: true });
+
+    const onWindowKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
         if (e.isTrusted) playUiSound('close');
-        onClose();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const dialogEl = dialogRef.current;
+        if (!dialogEl) return;
+        const focusables = Array.from(dialogEl.querySelectorAll<HTMLElement>(SHEET_FOCUSABLE_SELECTOR));
+        if (focusables.length === 0) return;
+        const currentIdx =
+          document.activeElement instanceof HTMLElement ? focusables.indexOf(document.activeElement) : -1;
+        const nextIdx = resolveFocusTrapIndex(currentIdx, focusables.length, e.shiftKey);
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          focusables[nextIdx]?.focus({ preventScroll: true });
+        }
       }
     };
-    window.addEventListener('keydown', onKey, true);
-    window.addEventListener('hashchange', onClose);
-    return () => { window.removeEventListener('keydown', onKey, true); window.removeEventListener('hashchange', onClose); };
-  }, [onClose]);
+    // Останавливаем всплытие клавиш на контейнере Sheet, чтобы горячие клавиши урока под окном не срабатывали,
+    // но все кнопки и ссылки внутри Sheet продолжали получать Enter/Space штатно.
+    const onSheetBubbleKey = (e: KeyboardEvent) => {
+      e.stopPropagation();
+    };
+    const sheetEl = sheetRef.current;
+    const onHash = () => onCloseRef.current();
+    window.addEventListener('keydown', onWindowKey, true);
+    sheetEl?.addEventListener('keydown', onSheetBubbleKey);
+    window.addEventListener('hashchange', onHash);
+    return () => {
+      window.removeEventListener('keydown', onWindowKey, true);
+      sheetEl?.removeEventListener('keydown', onSheetBubbleKey);
+      window.removeEventListener('hashchange', onHash);
+      document.body.style.overflow = prevOverflow;
+      if (prevFocused && prevFocused.isConnected) {
+        prevFocused.focus({ preventScroll: true });
+      }
+    };
+  }, []);
   return createPortal(
-    <div className="sheet" data-sheet-theme={sheetTheme} onClick={(e) => { e.stopPropagation(); if (e.target === e.currentTarget) { if (e.nativeEvent.isTrusted) playUiSound('close'); onClose(); } }}>
-      <div className={`in${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
-        <div className="notes-head"><b>{title}</b><button className="notes-close" type="button" autoFocus onClick={onClose} aria-label={t('sheet.close')}>✕</button></div>
+    <div
+      ref={sheetRef}
+      className="sheet"
+      data-sheet-theme={sheetTheme}
+      onClick={(e) => {
+        e.stopPropagation();
+        const startedInside = pointerStartedInsideRef.current;
+        pointerStartedInsideRef.current = false;
+        if (
+          shouldDismissOnBackdropClick({
+            isDirectBackdropTarget: e.target === e.currentTarget,
+            pointerStartedInsideDialog: startedInside,
+            isJumping: false,
+          })
+        ) {
+          if (e.nativeEvent.isTrusted) playUiSound('close');
+          onClose();
+        }
+      }}
+    >
+      <div
+        ref={dialogRef}
+        className={`in${wide ? ' wide' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        onPointerDown={() => {
+          pointerStartedInsideRef.current = true;
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="notes-head">
+          <h2 id={titleId} className="sheet-title">{title}</h2>
+          <button ref={closeBtnRef} className="notes-close" type="button" onClick={onClose} aria-label={t('sheet.close')}>✕</button>
+        </div>
         <div className="sheet-body">{children}</div>
       </div>
     </div>,

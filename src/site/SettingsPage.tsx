@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import {
   loadChangelog,
   loadLangManifest,
@@ -26,6 +26,13 @@ import { clearAllLegacyProgress, createResetProgress } from './store';
 import { clearPendingUnlocks } from './nodeUnlock';
 import { LangSwitch, Page, Sheet } from './ui';
 import { applyAppUpdate, checkForAppUpdate, usePwaStatus } from './pwa';
+import {
+  buildOfflineAssetsPlan,
+  checkOfflineAssetsStatus,
+  prewarmOfflineAssets,
+  type OfflineAssetsStatus,
+  type OfflinePrewarmErrorReason,
+} from './offlineResources';
 
 const CHANGELOG_TYPE_KEYS: Record<ChangelogType, 'changelog.type.content' | 'changelog.type.feat' | 'changelog.type.fix' | 'changelog.type.design'> = {
   content: 'changelog.type.content',
@@ -46,6 +53,13 @@ const BACKUP_ERROR_KEYS: Record<BackupErrorReason, Key> = {
   invalid_format: 'settings.backupErrFormat',
   unsupported_version: 'settings.backupErrVersion',
   invalid_progress: 'settings.backupErrProgress',
+};
+
+const PREWARM_ERROR_KEYS: Record<OfflinePrewarmErrorReason, Key> = {
+  offline: 'settings.offlineSaveErrOffline',
+  unsupported: 'settings.offlineSaveErrUnsupported',
+  quota: 'settings.offlineSaveErrQuota',
+  network: 'settings.offlineSaveErrNetwork',
 };
 
 interface ChangelogDayGroup {
@@ -128,6 +142,9 @@ export function Settings() {
   const [showAllChangelog, setShowAllChangelog] = useState(false);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
   const [backupNotice, setBackupNotice] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [assetsStatus, setAssetsStatus] = useState<OfflineAssetsStatus | null>(null);
+  const [prewarmBusy, setPrewarmBusy] = useState(false);
+  const [prewarmNotice, setPrewarmNotice] = useState<{ kind: 'ok' | 'err'; key: Key } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const progressSummary = useMemo(() => {
@@ -135,6 +152,37 @@ export function Settings() {
     const shownIds = shown.state === 'ready' ? shown.value : undefined;
     return summarizeCourseProgress(courses, progress, shownIds);
   }, [mc, progress, shown]);
+
+  const offlineAssetsPlan = useMemo(
+    () => buildOfflineAssetsPlan(mc.state === 'ready' ? mc.value.courses : []),
+    [mc],
+  );
+
+  useEffect(() => {
+    if (mc.state !== 'ready') return;
+    let cancelled = false;
+    void checkOfflineAssetsStatus(offlineAssetsPlan).then((status) => {
+      if (!cancelled) setAssetsStatus(status);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [mc.state, offlineAssetsPlan]);
+
+  const handlePrewarmOfflineAssets = async () => {
+    if (prewarmBusy || mc.state !== 'ready') return;
+    setPrewarmBusy(true);
+    setPrewarmNotice(null);
+    const res = await prewarmOfflineAssets(offlineAssetsPlan, { online: pwa.online });
+    setAssetsStatus(res.status);
+    setPrewarmBusy(false);
+    if (res.ok) {
+      setPrewarmNotice({ kind: 'ok', key: 'settings.offlineSavedNote' });
+    } else {
+      const reason = res.reason ?? 'network';
+      setPrewarmNotice({ kind: 'err', key: PREWARM_ERROR_KEYS[reason] });
+    }
+  };
 
   const sortedItems = useMemo(
     () => (changelog.state === 'ready' && changelog.value ? sortChangelogItems(changelog.value.items) : []),
@@ -377,30 +425,74 @@ export function Settings() {
                 </span>
               </span>
             </div>
-            {pwa.online && pwa.cacheState === 'update-ready' && (
-              <div className="settings-offline-actions">
-                <button
-                  type="button"
-                  className="settings-backup-btn"
-                  onClick={() => void applyAppUpdate()}
-                  data-testid="settings-pwa-update-btn"
-                >
-                  {t('pwa.updateBtn')}
-                </button>
+            {assetsStatus && (
+              <div className="settings-metarow settings-offline-assets-row" data-testid="settings-offline-assets-row">
+                <span>{t('settings.offlineAssetsLabel')}</span>
+                <span className="settings-offline-val tabnum">
+                  <span
+                    className={`settings-offline-dot${assetsStatus.complete ? ' is-ready' : !assetsStatus.supported ? ' is-warn' : ''}`}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {!assetsStatus.supported
+                      ? t('settings.offlineUnsupported')
+                      : assetsStatus.complete
+                        ? t('settings.offlineAssetsReady')
+                        : t('settings.offlineAssetsPartial', {
+                            audio: assetsStatus.audio.cached,
+                            audioTotal: assetsStatus.audio.total,
+                            img: assetsStatus.illustrations.cached,
+                            imgTotal: assetsStatus.illustrations.total,
+                          })}
+                  </span>
+                </span>
               </div>
             )}
-            {pwa.online && pwa.cacheState === 'ready' && (
+            {((pwa.online && (pwa.cacheState === 'update-ready' || pwa.cacheState === 'ready')) ||
+              (assetsStatus && !assetsStatus.complete)) && (
               <div className="settings-offline-actions">
-                <button
-                  type="button"
-                  className="settings-backup-btn"
-                  disabled={pwa.updateChecking}
-                  onClick={() => void checkForAppUpdate(true)}
-                  data-testid="settings-pwa-check-btn"
-                >
-                  {pwa.updateChecking ? t('settings.offlineChecking') : t('settings.offlineCheckBtn')}
-                </button>
+                {pwa.online && pwa.cacheState === 'update-ready' && (
+                  <button
+                    type="button"
+                    className="settings-backup-btn"
+                    onClick={() => void applyAppUpdate()}
+                    data-testid="settings-pwa-update-btn"
+                  >
+                    {t('pwa.updateBtn')}
+                  </button>
+                )}
+                {pwa.online && pwa.cacheState === 'ready' && (
+                  <button
+                    type="button"
+                    className="settings-backup-btn"
+                    disabled={pwa.updateChecking}
+                    onClick={() => void checkForAppUpdate(true)}
+                    data-testid="settings-pwa-check-btn"
+                  >
+                    {pwa.updateChecking ? t('settings.offlineChecking') : t('settings.offlineCheckBtn')}
+                  </button>
+                )}
+                {assetsStatus && !assetsStatus.complete && (
+                  <button
+                    type="button"
+                    className="settings-backup-btn"
+                    disabled={prewarmBusy}
+                    onClick={() => void handlePrewarmOfflineAssets()}
+                    data-testid="settings-offline-save-btn"
+                  >
+                    {prewarmBusy ? t('settings.offlineSaving') : t('settings.offlineSaveBtn')}
+                  </button>
+                )}
               </div>
+            )}
+            {prewarmNotice && (
+              <p
+                className={`settings-backup-status is-${prewarmNotice.kind}`}
+                role={prewarmNotice.kind === 'err' ? 'alert' : 'status'}
+                data-testid="settings-offline-save-status"
+              >
+                {t(prewarmNotice.key)}
+              </p>
             )}
             <div className="settings-danger-row">
               <button type="button" className="danger" onClick={() => setConfirmResetOpen(true)}>{t('settings.reset')}</button>

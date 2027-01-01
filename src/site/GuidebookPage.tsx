@@ -13,6 +13,7 @@ import {
 } from './guidebookNav';
 import { useT } from './i18n';
 import { IconArrowLeft, IconBook } from './icons';
+import { ImageLightbox } from './ImageLightbox';
 import { displayLessonTitle, locCourseMeta, locLesson, locTerm, locUnitTitle, stripStagePrefix } from './localize';
 import { href } from './logic';
 import { Markup } from './md';
@@ -161,6 +162,7 @@ function GuidebookUnitContent({
   const [openLessons, setOpenLessons] = useState<Set<string>>(() =>
     initialOpenLessonIds(lessonNotes.map((ln) => ln.id)),
   );
+  const [lightbox, setLightbox] = useState<{ src: string; caption: string; trigger: HTMLElement | null; lang?: string } | null>(null);
 
   const activeTab = resolveActiveGuideTab(tabs, selectedTab);
 
@@ -290,12 +292,24 @@ function GuidebookUnitContent({
                                   {card.images && card.images.length > 0 && (
                                     <div className="cardpics-wrap">
                                       <div className="cardpics">
-                                        {card.images.map((pic) => (
-                                          <figure key={pic.file}>
-                                            <img src={`${import.meta.env.BASE_URL}${pic.file}`} alt={pic.caption} loading="lazy" decoding="async" />
-                                            <figcaption>{pic.caption}</figcaption>
-                                          </figure>
-                                        ))}
+                                        {card.images.map((pic) => {
+                                          const src = `${import.meta.env.BASE_URL}${pic.file}`;
+                                          return (
+                                            <figure key={pic.file}>
+                                              <button
+                                                type="button"
+                                                className="cardpic-btn"
+                                                data-testid="cardpic-trigger"
+                                                aria-label={t('lesson.zoomImage', { caption: pic.caption })}
+                                                onClick={(e) => setLightbox({ src, caption: pic.caption, trigger: e.currentTarget, lang: ruCards ? 'ru' : undefined })}
+                                              >
+                                                <img src={src} alt={pic.caption} loading="lazy" decoding="async" />
+                                                <span className="cardpic-zoom-hint" aria-hidden="true">⤢</span>
+                                              </button>
+                                              <figcaption>{pic.caption}</figcaption>
+                                            </figure>
+                                          );
+                                        })}
                                       </div>
                                       <p className="cardpics-note">{t('lesson.aiDrawings')}</p>
                                     </div>
@@ -417,6 +431,15 @@ function GuidebookUnitContent({
           </div>
         </div>
       </div>
+      {lightbox && (
+        <ImageLightbox
+          src={lightbox.src}
+          caption={lightbox.caption}
+          triggerEl={lightbox.trigger}
+          lang={lightbox.lang}
+          onClose={() => setLightbox(null)}
+        />
+      )}
     </Page>
   );
 }

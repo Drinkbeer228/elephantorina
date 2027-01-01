@@ -529,7 +529,7 @@ export function PathPage({ slug, unit }: { slug?: string; unit?: string }) {
         const flanksUrl =
           incomingBlock.spec.biome.kind === 'savanna'
             ? `${imgBase}savanna/savanna_world_flanks_day_1798115415299.jpg`
-            : `${imgBase}jungle/jungle_world_flanks_day_1798450883435.jpg`;
+            : `${imgBase}jungle/jungle_world_flanks_day_1798450883435.webp`;
         return (
           <div
             className="biome-transition-world-bg"

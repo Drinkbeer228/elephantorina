@@ -459,6 +459,83 @@ for (const p of ['#/library', '#/glossary', '#/about', '#/review', '#/settings']
   const ruAllowed = ['#/library', '#/glossary', '#/review'].includes(p);
   ok(ruAllowed || !/[А-Яа-я]{4}/.test(ruText), `английский: ${p} без русского интерфейсного текста`);
 }
+// Подпись гравюры в EN-режиме должна быть переведена на английский и совпадать в alt, figcaption и лайтбоксе.
+await goto(en, lessonUrl('slonovedenie', 'lsn:slon-2-6'));
+await en.waitForSelector('[data-testid="cardpic-trigger"]');
+const enCap = ((await en.locator('.cardpics figcaption').first().textContent()) ?? '').trim();
+const enAlt = ((await en.locator('.cardpics img').first().getAttribute('alt')) ?? '').trim();
+ok(enCap.length > 0 && enCap === enAlt && !/[А-Яа-яЁё]/.test(enCap), `английский: подпись гравюры локализована (${enCap})`);
+await en.locator('[data-testid="cardpic-trigger"]').first().click();
+await en.waitForSelector('[data-testid="image-lightbox"][role="dialog"][aria-modal="true"]');
+const lbEnCap = ((await en.locator('[data-testid="image-lightbox-caption"]').textContent()) ?? '').trim();
+ok(lbEnCap === enCap && !/[А-Яа-яЁё]/.test(lbEnCap), `английский: лайтбокс показывает локализованную подпись (${lbEnCap})`);
+await en.keyboard.press('Escape');
+await en.waitForSelector('[data-testid="image-lightbox"]', { state: 'detached' });
+
+// ── Проверка переполнения, 404, console.error и лайтбокса на 390×844 и 1440×900 ──
+const keyRoutes = [
+  { hash: '#/', waitFor: '.node' },
+  { hash: '#/library', waitFor: 'main' },
+  { hash: '#/review', waitFor: 'main' },
+  { hash: '#/settings', waitFor: 'main' },
+  { hash: '#/lesson/slonovedenie/lsn%3Aslon-2-6', waitFor: '[data-testid="cardpic-trigger"]' },
+];
+for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+  const tag = `${vp.width}×${vp.height}`;
+  const vpCtx = await browser.newContext({ viewport: vp, locale: 'ru-RU', reducedMotion: 'reduce' });
+  const vpPage = await vpCtx.newPage();
+  const vpErrors = [];
+  const vp404 = [];
+  vpPage.on('pageerror', (e) => vpErrors.push(e.message));
+  vpPage.on('console', (m) => { if (m.type() === 'error') vpErrors.push(m.text()); });
+  vpPage.on('response', (res) => { if (res.status() === 404) vp404.push(res.url()); });
+
+  for (const route of keyRoutes) {
+    await goto(vpPage, BASE + route.hash);
+    await vpPage.waitForSelector(route.waitFor, { timeout: 15000 });
+    if (route.hash === '#/') await dismissMotd(vpPage);
+    await vpPage.waitForTimeout(120);
+    const overflow = await vpPage.evaluate(() => ({
+      scrollW: document.documentElement.scrollWidth,
+      innerW: window.innerWidth,
+    }));
+    ok(
+      overflow.scrollW <= overflow.innerW,
+      `${tag} ${route.hash}: нет горизонтального переполнения (${overflow.scrollW} <= ${overflow.innerW})`,
+    );
+
+    if (route.hash.includes('lsn%3Aslon-2-6')) {
+      const trigger = vpPage.locator('[data-testid="cardpic-trigger"]').first();
+      await trigger.click();
+      const dialog = vpPage.locator('[data-testid="image-lightbox"][role="dialog"][aria-modal="true"]');
+      await dialog.waitFor({ state: 'visible', timeout: 5000 });
+      const lbState = await vpPage.evaluate(() => {
+        const img = document.querySelector('.lightbox-img');
+        const cap = document.querySelector('[data-testid="image-lightbox-caption"]');
+        return {
+          complete: Boolean(img && img.complete && img.naturalWidth > 0),
+          captionLen: (cap?.textContent ?? '').trim().length,
+          scrollW: document.documentElement.scrollWidth,
+          innerW: window.innerWidth,
+        };
+      });
+      ok(
+        lbState.complete && lbState.captionLen > 0 && lbState.scrollW <= lbState.innerW,
+        `${tag}: лайтбокс гравюры открылся без переполнения и с загруженным изображением`,
+      );
+      await vpPage.keyboard.press('Escape');
+      await dialog.waitFor({ state: 'detached', timeout: 5000 });
+      const focusRestored = await vpPage.evaluate(() =>
+        Boolean(document.activeElement?.matches('[data-testid="cardpic-trigger"]')),
+      );
+      ok(focusRestored, `${tag}: после закрытия лайтбокса по Escape фокус вернулся на кнопку гравюры`);
+    }
+  }
+  ok(vp404.length === 0, `${tag}: нет 404 ответов (${vp404.length} ${vp404.slice(0, 3).join(' | ')})`);
+  ok(vpErrors.length === 0, `${tag}: нет console.error/pageerror (${vpErrors.length} ${vpErrors.slice(0, 3).join(' | ')})`);
+  await vpCtx.close();
+}
+
 ok(enErrors.length === 0, `английский: ошибок в консоли: ${enErrors.length} ${enErrors.slice(0, 3).join(' | ')}`);
 ok(errors.length === 0, `ошибок в консоли: ${errors.length} ${errors.slice(0, 3).join(' | ')}`);
 await browser.close();

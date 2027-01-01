@@ -47,6 +47,14 @@ jobs:
       - name: Build project
         run: npm run build
 
+      - name: Run browser smoke tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          npx vite preview --port 4318 &
+          sleep 3
+          node scripts/smoke.mjs
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

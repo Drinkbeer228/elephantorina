@@ -19,7 +19,7 @@ export interface SortCardText { id: string; text: string; feedback: string; imag
 export type TextOf =
   | { kind: 'course'; title: string; subtitle?: string }
   | { kind: 'unit'; title: string }
-  | { kind: 'lesson'; title: string; cards?: { heading: string; body: string }[] }
+  | { kind: 'lesson'; title: string; cards?: { heading: string; body: string; image_captions?: string[] }[] }
   | { kind: 'choice'; prompt: string; options: string[]; explanation: string; option_notes?: (string | null)[] }
   | { kind: 'case'; title: string; situation: string; options: CaseOptionText[] }
   | { kind: 'sort'; prompt: string; categories: SortCategoryText[]; cards: SortCardText[]; explanation?: string }
@@ -99,6 +99,25 @@ export function validateTranslations(set: ContentSet, files: TranslationFile[]):
       if (orig.kind !== e.text.kind) { f('error', 'i18n_kind', where, `оригинал «${orig.kind}», перевод «${e.text.kind}»`); continue; }
       if (hashText(orig) !== e.src_hash) f('warning', 'i18n_stale', where, 'оригинал изменился после перевода: на сайте показывается оригинал');
       checkShape(orig, e.text, where, f);
+      if ('exercise_ids' in o && e.text.kind === 'lesson' && e.text.cards && o.intro_cards) {
+        e.text.cards.forEach((tc, ci) => {
+          const origImgs = o.intro_cards?.[ci]?.images ?? [];
+          if (tc.image_captions !== undefined) {
+            if (!Array.isArray(tc.image_captions) || tc.image_captions.length !== origImgs.length) {
+              f('error', 'i18n_image_captions_count', where, `карточка ${ci}: подписей ${Array.isArray(tc.image_captions) ? tc.image_captions.length : 0}, в оригинале ${origImgs.length}`);
+            } else {
+              tc.image_captions.forEach((cap, ii) => {
+                if (!nonEmpty(cap)) f('error', 'i18n_empty', where, `пустое поле «cards[${ci}].image_captions[${ii}]»`);
+                else if (file.lang === 'en' && /[А-Яа-яЁё]/.test(cap)) {
+                  f('error', 'i18n_image_caption_untranslated', where, `карточка ${ci}: подпись к иллюстрации ${ii + 1} содержит кириллицу`);
+                }
+              });
+            }
+          } else if (file.lang === 'en' && origImgs.some((img) => /^img\/(?:atlas|keepers|practice)\//.test(img.file))) {
+            f('error', 'i18n_image_caption_untranslated', where, `карточка ${ci}: нет английского перевода подписи к гравюре`);
+          }
+        });
+      }
       if (e.review.status === 'verified') {
         if (e.review.level !== 'editorial' && e.review.level !== 'expert') f('error', 'i18n_no_level', where, 'проверенный перевод без уровня проверки');
         if (!e.review.reviewer || !e.review.reviewed_at) f('error', 'i18n_no_reviewer', where, 'проверенный перевод без проверяющего и даты');
