@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {
   computeProgressFraction,
   computeProgressPercent,
+  computeStepMarkerPercent,
   countActiveBambooNodes,
+  extractProgressStepMarkers,
   normalizeProgressAriaValues,
   resolveLessonProgressBiome,
 } from './lessonProgressModel';
@@ -59,4 +61,22 @@ test('normalizeProgressAriaValues clamps aria-valuenow within [0, aria-valuemax]
   assert.deepEqual(normalizeProgressAriaValues(2, 10), { valueNow: 2, valueMax: 10 });
   assert.deepEqual(normalizeProgressAriaValues(12, 10), { valueNow: 10, valueMax: 10 });
   assert.deepEqual(normalizeProgressAriaValues(-2, 10), { valueNow: 0, valueMax: 10 });
+});
+
+test('extractProgressStepMarkers positions only error and fixed steps safely inside track bounds', () => {
+  const markers = extractProgressStepMarkers(
+    ['ok', 'error', 'pending', 'fixed', 'ok'],
+    5,
+    'savanna',
+  );
+  assert.equal(markers.length, 2);
+  assert.equal(markers[0].index, 1);
+  assert.equal(markers[0].status, 'error');
+  assert.equal(markers[1].index, 3);
+  assert.equal(markers[1].status, 'fixed');
+  assert.ok(markers[0].leftPct >= 14 && markers[0].leftPct <= 81);
+  assert.ok(markers[1].leftPct > markers[0].leftPct && markers[1].leftPct <= 81);
+
+  assert.equal(computeStepMarkerPercent(0, 1, 'jungle'), 49.5);
+  assert.deepEqual(extractProgressStepMarkers(undefined, 10, 'savanna'), []);
 });

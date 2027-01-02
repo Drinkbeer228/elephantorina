@@ -395,7 +395,7 @@ ok((await en.textContent('.tabbar')).includes('Путь') && (await en.getAttrib
 await en.click('.langs button:visible:has-text("EN")');
 await goto(en, BASE + '#/lesson/slonovedenie/lsn%3Aslon-1-1');
 await en.waitForSelector('.md');
-ok((await en.textContent('main h2')) === 'How many species?', 'английский: карточки первого урока');
+ok((await en.textContent('main h1')) === 'How many species?', 'английский: карточки первого урока');
 ok((await en.locator('.badge.tb.t-draft').count()) === 0, 'английский: пометки о черновом переводе нет');
 while (!(await en.locator('.opt').count())) await en.click('.go');
 await en.waitForSelector('.opt');

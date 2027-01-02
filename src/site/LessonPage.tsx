@@ -21,7 +21,7 @@ import { resolveFocusTrapIndex, shouldDismissOnBackdropClick } from './modulePic
 import { computeNewlyUnlockedNodeIds, enqueueUnlockedNodes } from './nodeUnlock';
 import { computeFeedbackScrollDelta, computeStepCounter, hasMoreScrollContent } from './lessonUiLogic';
 import { LessonProgressBar } from './LessonProgressBar';
-import { resolveLessonProgressBiome } from './lessonProgressModel';
+import { resolveLessonProgressBiome, type ProgressStepStatus } from './lessonProgressModel';
 
 const DIALOG_FOCUSABLE_SELECTOR =
   'button:not([disabled]):not([tabindex="-1"]), [href]:not([tabindex="-1"]), input:not([disabled]):not([tabindex="-1"]), [tabindex="0"]';
@@ -398,10 +398,10 @@ type SortLoc = Loc<Extract<LocExercise, { kind: 'sort' }>>;
 interface StepResult { ok: boolean; earned?: number; possible?: number }
 type Step =
   | { t: 'card'; card: IntroCard }
-  | { t: 'flash'; term: Term; text: { term: string; definition: string }; tstatus?: ShownStatus; translated: boolean; retry?: boolean }
+  | { t: 'flash'; term: Term; text: { term: string; definition: string }; tstatus?: ShownStatus; translated: boolean; retry?: boolean; originIdx?: number }
   | { t: 'pairs'; id: string; pairs: TermPair[]; status: ShownStatus; tstatus?: ShownStatus; translated: boolean }
   | { t: 'sort'; ex: SortExercise; loc: SortLoc; status: ShownStatus; retry?: boolean }
-  | { t: 'q'; item: Item; retry?: boolean };
+  | { t: 'q'; item: Item; retry?: boolean; originIdx?: number };
 
 function toItem(e: SingleChoice | CaseDecision, attempt: number, ov: CourseOverlay | null): Item {
   const status = shownStatus(e.review);
@@ -538,6 +538,8 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   const [finished, setFinished] = useState(false);
   /** Ошибочные вопросы возвращаются в конец урока (по одному разу). */
   const [extra, setExtra] = useState<Step[]>([]);
+  /** Статусы основных шагов для меток ошибок/исправлений на шкале прогресса. */
+  const [stepStatuses, setStepStatuses] = useState<ProgressStepStatus[]>(() => steps.map(() => 'pending'));
   /** Экран-перебивка перед работой над ошибками. */
   const [inRetryIntro, setInRetryIntro] = useState(false);
   const [retryIntroShown, setRetryIntroShown] = useState(false);
@@ -615,8 +617,21 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
     setFinished(true);
   };
 
+  const markStep = (index: number, status: ProgressStepStatus) => {
+    if (index < 0 || index >= steps.length) return;
+    setStepStatuses((prev) => {
+      if (prev[index] === status) return prev;
+      const nextArr = prev.length === steps.length ? prev.slice() : steps.map((_, i) => prev[i] ?? 'pending');
+      nextArr[index] = status;
+      return nextArr;
+    });
+  };
+
   const step = all[idx];
   const next = (overrideResults?: StepResult[], overrideBestRun?: number) => {
+    if (!inRetryIntro && step?.t === 'card') {
+      markStep(idx, 'ok');
+    }
     setPick(null);
     setChecked(false);
     setFlip(false);
@@ -635,17 +650,31 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
     else setIdx(idx + 1);
   };
 
-  const answerQuestion = (ok: boolean, curItem: Item, isRetry?: boolean) => {
+  const completeFlashStep = (cur: Extract<Step, { t: 'flash' }>) => {
+    if (cur.retry) {
+      if (cur.originIdx !== undefined) markStep(cur.originIdx, 'fixed');
+    } else {
+      markStep(idx, 'ok');
+    }
+    next();
+  };
+
+  const answerQuestion = (ok: boolean, curItem: Item, isRetry?: boolean, originIdx?: number) => {
     setChecked(true);
     if (ok) playOk(); else playBad();
     if (!isRetry) setResults((r) => [...r, { ok }]);
     const nextRun = ok ? run + 1 : 0;
     setRun(nextRun);
     if (nextRun > bestRun) setBestRun(nextRun);
+    if (!isRetry) {
+      markStep(idx, ok ? 'ok' : 'error');
+    } else if (ok && originIdx !== undefined) {
+      markStep(originIdx, 'fixed');
+    }
     // Ошибка (или пропуск) возвращает вопрос в конец урока с другим порядком вариантов, но один раз.
     if (!ok && !isRetry) {
       const order = optionOrder(`${curItem.key}#retry`, curItem.opts.length, 0);
-      setExtra((e) => [...e, { t: 'q', retry: true, item: { ...curItem, opts: order.map((i) => curItem.opts[i]) } }]);
+      setExtra((e) => [...e, { t: 'q', retry: true, originIdx: idx, item: { ...curItem, opts: order.map((i) => curItem.opts[i]) } }]);
     }
     updateProgress((p) => recordAnswer(p, curItem.exId ?? curItem.key, course.slug, ok, undefined, Boolean(isRetry)));
   };
@@ -675,7 +704,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
         if (e.key === 'Enter' && !targetEl?.closest('button, a, summary')) { e.preventDefault(); playTap(); next(); }
       } else if (cur.t === 'flash') {
         if (e.key === ' ') { e.preventDefault(); playFlip(); setFlip((f) => !f); }
-        else if (e.key === 'Enter') { e.preventDefault(); playTap(); next(); }
+        else if (e.key === 'Enter') { e.preventDefault(); playTap(); completeFlashStep(cur); }
       } else if (cur.t === 'q') {
         if (!checked && ['1', '2', '3', '4'].includes(e.key)) {
           const n = Number(e.key) - 1;
@@ -687,7 +716,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
         } else if (e.key === 'Enter') {
           if (!checked && pick !== null) {
             e.preventDefault();
-            answerQuestion(cur.item.opts[pick].correct, cur.item, cur.retry);
+            answerQuestion(cur.item.opts[pick].correct, cur.item, cur.retry, cur.originIdx);
           } else if (checked) {
             e.preventDefault();
             next();
@@ -777,12 +806,14 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
       : null;
   const canPeek = !inRetryIntro && step.t !== 'card' && !!activeNotes && activeNotes.cards.length > 0;
   const answeredOk = !inRetryIntro && step.t === 'q' && checked && pick !== null && step.item.opts[pick].correct;
+  const answeredWrong = !inRetryIntro && step.t === 'q' && checked && (pick === null || !step.item.opts[pick].correct);
   const counterState = computeStepCounter({
     idx,
     mainCount: steps.length,
     extraCount: extra.length,
     inRetryIntro,
     answeredOk,
+    answeredWrong,
   });
   const stepCounter =
     counterState.phase === 'retry'
@@ -797,6 +828,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
           total={counterState.barMax}
           biome={resolveLessonProgressBiome(course.slug)}
           ariaLabel={review ? t('review.progressAria') : t('lesson.progressAria')}
+          stepStatuses={stepStatuses}
         />
         <span className={`lbar-count tabnum${counterState.phase === 'retry' ? ' is-retry' : ''}`}>{stepCounter}</span>
       </div>
@@ -904,7 +936,10 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
   if (step.t === 'flash') {
     const againFlash = () => {
       playTap();
-      if (!step.retry) setExtra((e) => [...e, { ...step, retry: true }]);
+      if (!step.retry) {
+        markStep(idx, 'error');
+        setExtra((e) => [...e, { ...step, retry: true, originIdx: idx }]);
+      }
       next();
     };
     return (
@@ -947,15 +982,15 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
             {peekButton}
             <div className="checkrow-flash-btns">
               <button className="btn alt" type="button" onClick={againFlash}>{t('lesson.flashAgain')}</button>
-              <button className="go" type="button" onClick={() => { playOk(); next(); }}>{t('lesson.flashKnow')}</button>
+              <button className="go" type="button" onClick={() => { playOk(); completeFlashStep(step); }}>{t('lesson.flashKnow')}</button>
             </div>
           </div></div>
         ) : peekButton ? (
           <div className="checkbar"><div className="in checkrow">
             {peekButton}
-            <button className="go" type="button" onClick={() => { playTap(); next(); }}>{t('lesson.next')}</button>
+            <button className="go" type="button" onClick={() => { playTap(); completeFlashStep(step); }}>{t('lesson.next')}</button>
           </div></div>
-        ) : nextBar(t('lesson.next'), next)}
+        ) : nextBar(t('lesson.next'), () => completeFlashStep(step))}
       </main>
     );
   }
@@ -974,6 +1009,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
         peekButton={peekButton}
         ruShown={ruShown}
         onFinish={(hadMistake) => {
+          markStep(idx, hadMistake ? 'error' : 'ok');
           const nextResults = [...results, { ok: !hadMistake }];
           setResults(nextResults);
           let nextBest = bestRun;
@@ -1011,6 +1047,16 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
         sources={sources}
         buttonLabel={idx + 1 >= all.length ? t('lesson.finish') : t('lesson.continue')}
         onCheck={(grade) => {
+          setStepStatuses((prev) => {
+            if (idx < 0 || idx >= steps.length) return prev;
+            const nextStatus: ProgressStepStatus = grade.allCorrect
+              ? (prev[idx] === 'error' ? 'fixed' : 'ok')
+              : 'error';
+            if (prev[idx] === nextStatus) return prev;
+            const nextArr = prev.length === steps.length ? prev.slice() : steps.map((_, i) => prev[i] ?? 'pending');
+            nextArr[idx] = nextStatus;
+            return nextArr;
+          });
           updateProgress((p) => recordAnswer(p, step.ex.id, course.slug, grade.allCorrect));
         }}
         onContinue={(grade) => {
@@ -1030,7 +1076,7 @@ function Runner({ course, lesson, unitId, manifest, ov, lang, review, demo = fal
 
   const it = step.item;
   const correct = pick !== null && it.opts[pick].correct;
-  const check = () => { if (pick !== null) answerQuestion(it.opts[pick].correct, it, step.retry); };
+  const check = () => { if (pick !== null) answerQuestion(it.opts[pick].correct, it, step.retry, step.originIdx); };
   const attempts = getProgress().ex[it.key]?.n ?? 0;
   return (
     <QuestionStepLayout
@@ -1313,7 +1359,8 @@ function ReviewRunner({
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [results, setResults] = useState<{ ok: boolean }[]>([]);
-  const [extra, setExtra] = useState<{ courseSlug: string; item: Item; cards: IntroCard[]; cardsTranslated: boolean; retry: true }[]>([]);
+  const [extra, setExtra] = useState<{ courseSlug: string; item: Item; cards: IntroCard[]; cardsTranslated: boolean; retry: true; originIdx: number }[]>([]);
+  const [stepStatuses, setStepStatuses] = useState<ProgressStepStatus[]>(() => initialItems.map(() => 'pending'));
   const [inRetryIntro, setInRetryIntro] = useState(false);
   const [retryIntroShown, setRetryIntroShown] = useState(false);
   const [showTheory, setShowTheory] = useState(false);
@@ -1322,7 +1369,7 @@ function ReviewRunner({
   const [run, setRun] = useState(0);
   const [bestRun, setBestRun] = useState(0);
   const peekBtnRef = useRef<HTMLButtonElement>(null);
-  const all = useMemo(() => [...initialItems.map((x) => ({ ...x, retry: false })), ...extra], [initialItems, extra]);
+  const all = useMemo(() => [...initialItems.map((x, i) => ({ ...x, retry: false as const, originIdx: i })), ...extra], [initialItems, extra]);
   const ruShown = lang !== 'ru';
   const hasAnswered = results.length > 0 || checked;
   const leave = (to: string) => {
@@ -1374,9 +1421,20 @@ function ReviewRunner({
     const nextRun = ok ? run + 1 : 0;
     setRun(nextRun);
     if (nextRun > bestRun) setBestRun(nextRun);
+    setStepStatuses((prev) => {
+      const targetIdx = entry.originIdx;
+      if (targetIdx < 0 || targetIdx >= initialItems.length) return prev;
+      const nextStatus: ProgressStepStatus | null = !entry.retry
+        ? (ok ? 'ok' : 'error')
+        : (ok ? 'fixed' : null);
+      if (!nextStatus || prev[targetIdx] === nextStatus) return prev;
+      const nextArr = prev.length === initialItems.length ? prev.slice() : initialItems.map((_, i) => prev[i] ?? 'pending');
+      nextArr[targetIdx] = nextStatus;
+      return nextArr;
+    });
     if (!ok && !entry.retry) {
       const order = optionOrder(`${entry.item.key}#retry`, entry.item.opts.length, 0);
-      setExtra((e) => [...e, { courseSlug: entry.courseSlug, cards: entry.cards, cardsTranslated: entry.cardsTranslated, retry: true, item: { ...entry.item, opts: order.map((i) => entry.item.opts[i]) } }]);
+      setExtra((e) => [...e, { courseSlug: entry.courseSlug, cards: entry.cards, cardsTranslated: entry.cardsTranslated, retry: true, originIdx: idx, item: { ...entry.item, opts: order.map((i) => entry.item.opts[i]) } }]);
     }
     updateProgress((p) => recordAnswer(p, entry.item.exId ?? entry.item.key, entry.courseSlug, ok, undefined, entry.retry));
   };
@@ -1468,6 +1526,7 @@ function ReviewRunner({
   }
 
   const answeredOk = !inRetryIntro && checked && pick !== null && entry.item.opts[pick].correct;
+  const answeredWrong = !inRetryIntro && checked && (pick === null || !entry.item.opts[pick].correct);
   const canPeek = !inRetryIntro && !!entry && entry.cards.length > 0;
   const counterState = computeStepCounter({
     idx,
@@ -1475,6 +1534,7 @@ function ReviewRunner({
     extraCount: extra.length,
     inRetryIntro,
     answeredOk,
+    answeredWrong,
   });
   const stepCounter =
     counterState.phase === 'retry'
@@ -1489,6 +1549,7 @@ function ReviewRunner({
           total={counterState.barMax}
           biome={resolveLessonProgressBiome(entry?.courseSlug)}
           ariaLabel={t('review.progressAria')}
+          stepStatuses={stepStatuses}
         />
         <span className={`lbar-count tabnum${counterState.phase === 'retry' ? ' is-retry' : ''}`}>{stepCounter}</span>
       </div>

@@ -1,6 +1,54 @@
 {
   "items": [
     {
+      "date": "2027-01-02",
+      "hash": "m20270102a",
+      "type": "design",
+      "scope": "lessons",
+      "text": "Обновлён вид тестовых карточек (лесной зелёный и терракота), добавлена походка слонёнка и метки ошибок на непрерывной шкале без отката в начало при работе над ошибками",
+      "text_en": "Refreshed quiz cards in forest green and terracotta, added elephant walking animation and error markers on a continuous progress bar without resetting on mistake review"
+    },
+    {
+      "date": "2027-01-01",
+      "hash": "m20270101c",
+      "type": "design",
+      "scope": "lessons",
+      "text": "Биомный индикатор прогресса урока: слонёнок идёт по тропе к акации в саванне, а в джунглях растёт бамбук",
+      "text_en": "Biome-themed lesson progress bar: a mini elephant walks toward acacia leaves in the savanna and bamboo grows in the jungle"
+    },
+    {
+      "date": "2027-01-01",
+      "hash": "m20270101b",
+      "type": "design",
+      "scope": "ui",
+      "text": "Улучшена ПК-версия: широкие таблички на карте, аккуратный угол для плашки сети и тёплый скроллбар",
+      "text_en": "Refined desktop layout: wider trail plaques, clean corner placement for the network banner, and a warm scrollbar"
+    },
+    {
+      "date": "2027-01-01",
+      "hash": "m20270101a",
+      "type": "feat",
+      "scope": "lessons",
+      "text": "Просмотр гравюр во весь экран (лайтбокс), перевод подписей иллюстраций на EN и кнопка «Сохранить для офлайна» в Настройках",
+      "text_en": "Fullscreen engraving lightbox, English illustration captions, and a “Save for offline” button in Settings"
+    },
+    {
+      "date": "2026-12-31",
+      "hash": "m20261231b",
+      "type": "feat",
+      "scope": "core",
+      "text": "Полноценный офлайн-режим с индикатором сети и живой амбиент ветра саванны",
+      "text_en": "Full offline mode with a network status indicator and live savanna wind ambience"
+    },
+    {
+      "date": "2026-12-31",
+      "hash": "m20261231a",
+      "type": "design",
+      "scope": "ui",
+      "text": "Обновлённый пиксельный логотип, окно приветствия и иконки PWA",
+      "text_en": "Updated pixel logo, welcome card, and PWA icons"
+    },
+    {
       "date": "2026-12-30",
       "hash": "m20261230d",
       "type": "content",

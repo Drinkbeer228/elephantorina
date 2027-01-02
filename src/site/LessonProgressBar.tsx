@@ -1,9 +1,12 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   computeProgressFraction,
   computeProgressPercent,
+  extractProgressStepMarkers,
   normalizeProgressAriaValues,
   type LessonProgressBiome,
+  type ProgressStepMarker,
+  type ProgressStepStatus,
 } from './lessonProgressModel';
 
 export interface LessonProgressBarProps {
@@ -11,6 +14,7 @@ export interface LessonProgressBarProps {
   total: number;
   biome: LessonProgressBiome;
   ariaLabel: string;
+  stepStatuses?: readonly ProgressStepStatus[];
 }
 
 const SAVANNA_FOOTPRINTS = [
@@ -30,11 +34,32 @@ const BAMBOO_NODES = [
   { pos: 0.96, leaves: 'tip' as const },
 ];
 
-export function LessonProgressBar({ current, total, biome, ariaLabel }: LessonProgressBarProps) {
+export function LessonProgressBar({
+  current,
+  total,
+  biome,
+  ariaLabel,
+  stepStatuses,
+}: LessonProgressBarProps) {
   const frac = computeProgressFraction(current, total);
   const pct = computeProgressPercent(current, total);
   const { valueNow, valueMax } = normalizeProgressAriaValues(current, total);
   const isComplete = frac >= 1 && valueMax > 0;
+  const markers = extractProgressStepMarkers(stepStatuses, valueMax, biome);
+  const errorCount = markers.filter((m) => m.status === 'error').length;
+  const fixedCount = markers.filter((m) => m.status === 'fixed').length;
+
+  // Alternate a step pulse whenever progress moves forward so the elephant walks with a gentle gait.
+  const prevFracRef = useRef(frac);
+  const [stepTick, setStepTick] = useState(0);
+  useEffect(() => {
+    if (frac > prevFracRef.current + 1e-4) {
+      setStepTick((n) => n + 1);
+    }
+    prevFracRef.current = frac;
+  }, [frac]);
+
+  const stepClass = stepTick === 0 ? '' : stepTick % 2 === 1 ? ' is-step-a' : ' is-step-b';
 
   const cssVars = {
     '--prog-frac': String(frac),
@@ -51,18 +76,79 @@ export function LessonProgressBar({ current, total, biome, ariaLabel }: LessonPr
       aria-valuenow={valueNow}
       data-biome={biome}
       data-pct={pct}
+      data-error-count={errorCount}
+      data-fixed-count={fixedCount}
       style={cssVars}
     >
       {biome === 'savanna' ? (
-        <SavannaProgressArt frac={frac} isComplete={isComplete} />
+        <SavannaProgressArt
+          frac={frac}
+          isComplete={isComplete}
+          stepClass={stepClass}
+          markers={markers}
+        />
       ) : (
-        <JungleProgressArt frac={frac} isComplete={isComplete} />
+        <JungleProgressArt
+          frac={frac}
+          isComplete={isComplete}
+          markers={markers}
+        />
       )}
     </div>
   );
 }
 
-function SavannaProgressArt({ frac, isComplete }: { frac: number; isComplete: boolean }) {
+function StepTrailMarkers({ markers }: { markers: readonly ProgressStepMarker[] }) {
+  if (markers.length === 0) return null;
+  return (
+    <>
+      {markers.map((m) => (
+        <span
+          key={m.index}
+          className={`lp-step-marker is-${m.status}`}
+          data-step-index={m.index}
+          data-step-status={m.status}
+          style={{ left: `${m.leftPct}%` }}
+        >
+          {m.status === 'error' ? (
+            <svg viewBox="0 0 10 10" focusable="false">
+              <path
+                d="M 3 3 L 7 7 M 7 3 L 3 7"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 10 10" focusable="false">
+              <path
+                d="M 2.5 5.2 L 4.3 7 L 7.6 3.3"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          )}
+        </span>
+      ))}
+    </>
+  );
+}
+
+function SavannaProgressArt({
+  frac,
+  isComplete,
+  stepClass,
+  markers,
+}: {
+  frac: number;
+  isComplete: boolean;
+  stepClass: string;
+  markers: readonly ProgressStepMarker[];
+}) {
   return (
     <span className="lp-scene lp-savanna" aria-hidden="true">
       {/* Subtle dusty sandy trail */}
@@ -99,6 +185,9 @@ function SavannaProgressArt({ frac, isComplete }: { frac: number; isComplete: bo
         </span>
       ))}
 
+      {/* Mistake / fixed step knots along the trail */}
+      <StepTrailMarkers markers={markers} />
+
       {/* Target: botanical acacia branch with green leaves */}
       <span className="lp-acacia">
         <svg viewBox="0 0 28 24" focusable="false">
@@ -125,7 +214,7 @@ function SavannaProgressArt({ frac, isComplete }: { frac: number; isComplete: bo
       </span>
 
       {/* Walking mini-elephant */}
-      <span className="lp-elephant">
+      <span className={`lp-elephant${stepClass}`}>
         <svg viewBox="0 0 38 26" focusable="false">
           {/* Soft ground shadow */}
           <ellipse cx="15.5" cy="23.4" rx="10.8" ry="1.8" fill="#8C7653" opacity="0.22" />
@@ -215,7 +304,15 @@ function SavannaProgressArt({ frac, isComplete }: { frac: number; isComplete: bo
   );
 }
 
-function JungleProgressArt({ frac, isComplete }: { frac: number; isComplete: boolean }) {
+function JungleProgressArt({
+  frac,
+  isComplete,
+  markers,
+}: {
+  frac: number;
+  isComplete: boolean;
+  markers: readonly ProgressStepMarker[];
+}) {
   return (
     <span className="lp-scene lp-jungle" aria-hidden="true">
       {/* Unfilled bamboo guide channel */}
@@ -306,6 +403,9 @@ function JungleProgressArt({ frac, isComplete }: { frac: number; isComplete: boo
           );
         })}
       </span>
+
+      {/* Mistake / fixed step knots along the bamboo trail */}
+      <StepTrailMarkers markers={markers} />
 
       {/* Cute bamboo shoot bud on the left so 0% feels alive */}
       <span className="lp-bamboo-shoot">
