@@ -1,10 +1,22 @@
-\<div align="center">   \<img src="public/logo.svg" alt="ELEPHANTORINA" width="460" />
+<div align="center">
+  <img src="public/logo.svg" alt="ELEPHANTORINA" width="460" />
 
-&#x20; \<p>\<a href="README.md">Русский\</a> · English\</p>
+  <p><a href="README.md">Русский</a> · English</p>
 
-&#x20; \<p>     \<strong>An open bilingual web app with science-based educational courses about elephants\</strong>\<br />     Short lessons, engravings, interactive exercises with answer explanations, spaced repetition, a glossary, and a library of scientific sources.   \</p>
+  <p>
+    <strong>An open bilingual web app with science-based educational courses about elephants</strong><br />
+    Short lessons, engravings, interactive exercises with answer explanations, spaced repetition, a glossary, and a library of scientific sources.
+  </p>
 
-&#x20; \<p>     \<a href="[https://drinkbeer228.github.io/elephantorina/](https://drinkbeer228.github.io/elephantorina/)">       \<img src="[https://img.shields.io/badge/Open%20app-GitHub%20Pages-3E6342?style=flat-square](https://img.shields.io/badge/Open%20app-GitHub%20Pages-3E6342?style=flat-square)" alt="Open the app" />     \</a>     \<img src="[https://img.shields.io/badge/Languages-RU%20%2F%20EN-55785F?style=flat-square](https://img.shields.io/badge/Languages-RU%20%2F%20EN-55785F?style=flat-square)" alt="Russian and English" />     \<img src="[https://img.shields.io/badge/PWA-Offline-909E73?style=flat-square](https://img.shields.io/badge/PWA-Offline-909E73?style=flat-square)" alt="PWA and offline support" />   \</p> \</div>
+  <p>
+    <a href="https://drinkbeer228.github.io/elephantorina/">
+      <img src="https://img.shields.io/badge/Open%20app-GitHub%20Pages-3E6342?style=flat-square" alt="Open the app" />
+    </a>
+    <img src="https://img.shields.io/badge/Languages-RU%20%2F%20EN-55785F?style=flat-square" alt="Russian and English" />
+    <img src="https://img.shields.io/badge/PWA-Offline-909E73?style=flat-square" alt="PWA and offline support" />
+  </p>
+</div>
+
 
 ---
 
